@@ -1,0 +1,93 @@
+schema_version: 0
+id: unitree/r1-a-d
+vendor: Unitree Robotics
+model: R1-A-D
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: shop_unitree_com
+  quote: '"available":true,"name":"Unitree R1-A/R1-A-D Dual-Arm Humanoid Robot - R1-A5-D Standard Edition (with L2 LiDAR)"'
+sources:
+  shop_unitree_com:
+    url: https://shop.unitree.com/products/unitree-r1-d.js
+    type: vendor
+    retrieved: 2026-11-30
+  unitree_com:
+    url: https://www.unitree.com/R1-D
+    type: vendor
+    retrieved: 2026-11-30
+  shop_unitree_com_2:
+    url: https://shop.unitree.com/products/unitree-r1-d.json
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  mass_kg:
+    - value: 30
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight Approx. 11kg(with external power supply) Approx. 13kg(with external power supply) Approx. 30kg Approx. 32kg
+      conditions:
+        note: R1-A5-D; R1-A7-D approx. 32kg
+  dof:
+    - value: 18
+      kind: claimed
+      source: unitree_com
+      vendor_term: Degrees of Freedom (with Gripper)
+      stated_unit: DOF
+      quote: Degrees of Freedom (with Gripper) 15 19 18 22
+      conditions:
+        note: R1-A5-D, with gripper; R1-A7-D 22
+  peak_joint_torque_nm:
+    - value: 60
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum torque of the shoulder
+      stated_unit: N·m
+      quote: Maximum torque of the shoulder 60N·m 60N·m 60N·m 60N·m
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: unitree_com
+      vendor_term: Max Arm Payload
+      stated_unit: kg
+      quote: Max Arm Payload [1] 3~5kg 3~5kg 3~5kg 3~5kg
+      conditions:
+        note: stated as 3~5kg
+prices:
+  - amount: 6490
+    currency: USD
+    source: shop_unitree_com_2
+    quote: '"title":"R1-A5-D Standard Edition (with L2 LiDAR)","price":"6490.00"'
+    seller: Unitree official store (shop.unitree.com)
+    availability: in_stock
+    note: R1-A5-D with L2 LiDAR
+  - amount: 7090
+    currency: USD
+    source: shop_unitree_com_2
+    quote: '"title":"R1-A5-D Standard Edition (with MID360 LiDAR)","price":"7090.00"'
+    seller: Unitree official store (shop.unitree.com)
+    availability: in_stock
+    note: R1-A5-D with MID360 LiDAR
+  - amount: 7090
+    currency: USD
+    source: shop_unitree_com_2
+    quote: '"title":"R1-A7-D Standard Edition (with L2 LiDAR)","price":"7090.00"'
+    seller: Unitree official store (shop.unitree.com)
+    availability: in_stock
+    note: R1-A7-D with L2 LiDAR
+  - amount: 7690
+    currency: USD
+    source: shop_unitree_com_2
+    quote: '"title":"R1-A7-D Standard Edition (with MID360 LiDAR)","price":"7690.00"'
+    seller: Unitree official store (shop.unitree.com)
+    availability: in_stock
+    note: R1-A7-D with MID360 LiDAR
+actuators:
+  - label: Low-Inertia High-Speed Inner Rotor PMSM
+    where: joints (Joint Motor)
+    source: unitree_com
+    quote: Joint Motor Low-Inertia High-Speed Inner Rotor PMSM (Superior Responsiveness & Heat Dissipation)
+notes: Wheeled-base humanoid upper body (dual arm, waist, head on a 3-DOF chassis). Covers R1-A5-D and R1-A7-D; fixed-base R1-A5/R1-A7 excluded.

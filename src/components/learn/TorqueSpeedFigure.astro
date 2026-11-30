@@ -1,0 +1,43 @@
+---
+// The torque–speed plane of a typical actuator: a voltage-limited line from stall torque to
+// no-load speed; under it, a short-time region capped at peak torque and a continuous region
+// capped at rated torque. The corners are computed where each cap meets the line, so no region
+// strays past what the supply allows. Illustration of the shape, not any one actuator.
+const X0 = 70;
+const Y0 = 250;
+const stall = { x: X0, y: 40 };
+const noLoad = { x: 580, y: Y0 };
+// x where the voltage line reaches torque level y
+const onLine = (y: number) => stall.x + ((y - stall.y) / (noLoad.y - stall.y)) * (noLoad.x - stall.x);
+const PEAK = 110;
+const RATED = 180;
+const short = `M${X0} ${PEAK} L${onLine(PEAK)} ${PEAK} L${noLoad.x} ${Y0} L${X0} ${Y0} Z`;
+const cont = `M${X0} ${RATED} L${onLine(RATED)} ${RATED} L${noLoad.x} ${Y0} L${X0} ${Y0} Z`;
+---
+
+<figure class="fig">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Torque against speed: stall torque, peak short-time region, rated continuous region and no-load speed">
+    <path class="shade" d={short} />
+    <path d={cont} style="fill: var(--line)" />
+    <line class="ink" x1={stall.x} y1={stall.y} x2={noLoad.x} y2={noLoad.y} />
+    <line class="thin dash" x1={X0} y1={PEAK} x2={onLine(PEAK)} y2={PEAK} />
+    <line class="thin dash" x1={X0} y1={RATED} x2={onLine(RATED)} y2={RATED} />
+    <line class="ink" x1={X0} y1={Y0} x2="610" y2={Y0} />
+    <line class="ink" x1={X0} y1={Y0} x2={X0} y2="20" />
+    <text x="610" y={Y0 + 24} text-anchor="end">speed →</text>
+    <text x="40" y={Y0} transform={`rotate(-90 40 ${Y0})`}>torque →</text>
+
+    <circle class="fill" cx={stall.x} cy={stall.y} r="4.5" />
+    <text x={X0 + 14} y="30" class="strong">stall torque</text>
+    <text x={X0 + 112} y="30">zero speed, full voltage; overheats fast</text>
+    <text x={X0 + 12} y={PEAK + 20} class="strong">peak</text>
+    <text x={X0 + 12} y={PEAK + 35}>seconds at a time</text>
+    <text x={X0 + 12} y={RATED + 24} class="strong">rated (continuous)</text>
+    <text x={X0 + 12} y={RATED + 39}>all day: heat in = heat out</text>
+    <circle class="fill" cx={noLoad.x} cy={noLoad.y} r="4.5" />
+    <text x={noLoad.x - 50} y={Y0 + 24} text-anchor="end" class="strong">no-load speed</text>
+    <line class="thin" x1={noLoad.x - 46} y1={Y0 + 20} x2={noLoad.x - 6} y2={Y0 + 6} />
+    <text x={onLine((stall.y + PEAK) / 2) + 34} y={(stall.y + PEAK) / 2 + 4}>what the supply voltage allows</text>
+  </svg>
+  <figcaption><b>Rated</b> torque is where the actuator can stay; <b>peak</b> is where it can visit; neither goes past the line the supply voltage allows. Shape illustrated, not any one actuator.</figcaption>
+</figure>

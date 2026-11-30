@@ -1,0 +1,75 @@
+schema_version: 0
+id: neura/4ne1-mini
+vendor: NEURA Robotics
+model: 4NE1 Mini
+variant: null
+type: humanoid
+availability:
+  status: preorder
+  source: neura_robotics_com
+  quote: Both 4NE1 Mini Standard and 4NE1 Mini Pro are expected to be available in 2026.
+sources:
+  neura_robotics_com:
+    url: https://neura-robotics.com/product/4ne1-mini-reservation/
+    type: vendor
+    retrieved: 2026-11-30
+  neurarobotics_px_media:
+    url: https://neurarobotics.px.media/plk/Jj/4NE1Minidatasheet.pdf
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1320
+      kind: claimed
+      source: neurarobotics_px_media
+      vendor_term: Height
+      stated_unit: cm
+      quote: Height 132 cm
+  mass_kg:
+    - value: 36
+      kind: claimed
+      source: neurarobotics_px_media
+      vendor_term: Weight
+      stated_unit: kg
+      quote: 36 kg 79 lbs
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: neurarobotics_px_media
+      vendor_term: Payload
+      stated_unit: kg
+      quote: 3 kg 6.6 lbs
+  walking_speed_m_s:
+    - value: 1.28
+      kind: claimed
+      source: neurarobotics_px_media
+      vendor_term: Speed
+      stated_unit: km/h
+      quote: 4.6 km/h 2.9 mph
+      conditions:
+        note: max
+  dof:
+    - value: 25
+      kind: claimed
+      source: neurarobotics_px_media
+      vendor_term: DoF
+      stated_unit: count
+      quote: DoF* 25
+      conditions:
+        note: base unit only; excludes hands (up to 12 DoF each)
+prices:
+  - amount: 19999
+    currency: EUR
+    source: neura_robotics_com
+    quote: Estimated price 19,999 € (excluding taxes and shipping)
+    seller: NEURA Robotics
+    availability: preorder
+    note: Standard; estimated price; 100 € refundable reservation fee
+  - amount: 29999
+    currency: EUR
+    source: neura_robotics_com
+    quote: 29,999 € (excluding taxes and shipping) Reservation fee 100€
+    seller: NEURA Robotics
+    availability: preorder
+    note: Pro (adds 12-DoF dexterous hands); estimated price
+notes: Legged compact humanoid; Standard and Pro versions.

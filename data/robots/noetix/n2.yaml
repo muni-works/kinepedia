@@ -1,0 +1,57 @@
+schema_version: 0
+id: noetix/n2
+vendor: NOETIX
+model: N2
+variant: null
+type: humanoid
+availability:
+  status: preorder
+  source: aifitlab_com
+  quote: NOETIX N2 Robot - N2 is backordered and will ship as soon as it is back in stock
+sources:
+  aifitlab_com:
+    url: https://aifitlab.com/products/noetix-n2-robot
+    type: vendor
+    retrieved: 2026-11-30
+  aifitlab_com_2:
+    url: https://aifitlab.com/products/noetix-n2-robot.json
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1180
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Dimensions (Standing)
+      stated_unit: cm
+      quote: Dimensions (Standing) 118cm/47cm/25.5cm 118cm/47cm/25.5cm
+  mass_kg:
+    - value: 30
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Total Weight
+      stated_unit: kg
+      quote: Total Weight 30kg 30kg DoF per Leg 5 5
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Max Arm Payload
+      stated_unit: kg
+      quote: Max Arm Payload 5kg 5kg
+prices:
+  - amount: 18000
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"N2","price":"18000.00"'
+    seller: aifitlab.com (reseller)
+    availability: backorder
+    note: N2
+  - amount: 27000
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"N2 EDU","price":"27000.00"'
+    seller: aifitlab.com (reseller)
+    availability: backorder
+    note: N2 EDU
+notes: Legged (bipedal). Vendor site is JavaScript-only; reseller listing. DOF per leg 5, per arm 4 (no total stated). Battery 48v 7Ah (no Wh).

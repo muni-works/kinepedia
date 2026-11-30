@@ -1,0 +1,49 @@
+schema_version: 0
+id: the-university-of-tokyo/mevius2
+vendor: The University of Tokyo
+model: MEVIUS2
+variant: null
+type: quadruped
+availability:
+  status: open_source
+  source: arxiv_org
+  quote: we developed MEVIUS2, an open-source quadruped robot with a size comparable to Boston Dynamics’ Spot
+sources:
+  arxiv_org:
+    url: https://arxiv.org/html/2603.22031
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  mass_kg:
+    - value: 22.9
+      kind: claimed
+      source: arxiv_org
+      vendor_term: Weight
+      stated_unit: kg
+      quote: MEVIUS2 (this study) 22.9 kg 0.30 m
+  dof:
+    - value: 12
+      kind: claimed
+      source: arxiv_org
+      vendor_term: motors
+      stated_unit: count
+      quote: MEVIUS2 uses 12 Robstride03 motors, each with a continuous torque of 20 Nm and a peak torque of 60 Nm.
+  peak_joint_torque_nm:
+    - value: 60
+      kind: claimed
+      source: arxiv_org
+      vendor_term: peak torque
+      stated_unit: Nm
+      quote: MEVIUS2 uses 12 Robstride03 motors, each with a continuous torque of 20 Nm and a peak torque of 60 Nm.
+      conditions:
+        note: motor peak torque
+  runtime_h:
+    - value: 1
+      kind: claimed
+      source: arxiv_org
+      vendor_term: continuous operation
+      stated_unit: hour
+      quote: approximately one hour of continuous operation is possible
+      conditions:
+        note: approximate
+notes: Spot-sized metal quadruped (JSK lab). ~13k USD is a build cost, not a price.

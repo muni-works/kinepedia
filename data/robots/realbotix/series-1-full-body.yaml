@@ -1,0 +1,50 @@
+schema_version: 0
+id: realbotix/series-1-full-body
+vendor: Realbotix
+model: Series 1
+variant: Full-body
+type: humanoid
+availability:
+  status: preorder
+  source: realbotix_com
+  quote: $199 deposit reserves your order and goes toward the final price.
+sources:
+  realbotix_com:
+    url: https://www.realbotix.com/series-1
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  dof:
+    - value: 39
+      kind: claimed
+      source: realbotix_com
+      vendor_term: Degrees of freedom
+      stated_unit: count
+      quote: Degrees of freedom 39 Units in first run 25
+  height_mm:
+    - value: 1829
+      kind: claimed
+      source: realbotix_com
+      vendor_term: Height
+      stated_unit: in
+      quote: Height 72 in Female 77 in Male Weight 88 lb
+      conditions:
+        note: female version; male 77 in (1956 mm); approximate
+  mass_kg:
+    - value: 39.9
+      kind: claimed
+      source: realbotix_com
+      vendor_term: Weight
+      stated_unit: lb
+      quote: Height 72 in Female 77 in Male Weight 88 lb
+      conditions:
+        note: approximate
+prices:
+  - amount: 59950
+    currency: USD
+    source: realbotix_com
+    quote: Full-body Price $ 59,950 Plus a monthly AI subscription
+    seller: Realbotix
+    availability: preorder
+    note: plus monthly AI subscription; ships 2027
+notes: Lifelike social humanoid with silicone skin; vendor does not state whether it walks (28x28 in footprint) — likely stationary. Tabletop bust version excluded.

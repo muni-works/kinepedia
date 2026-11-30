@@ -1,0 +1,28 @@
+schema_version: 0
+id: university-of-michigan/m-blue-improved-hip-module
+vendor: University of Michigan
+model: M-BLUE
+variant: Improved hip module
+type: exoskeleton
+availability:
+  status: research
+  source: arxiv_org
+  quote: The controller was implemented on the bilateral hip exoskeleton in Fig. 2 (right), an improved hip module of the M-BLUE system
+sources:
+  arxiv_org:
+    url: https://arxiv.org/html/2603.22580
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  peak_joint_torque_nm:
+    - value: 25
+      kind: claimed
+      source: arxiv_org
+      vendor_term: peak torque
+      stated_unit: Nm
+      quote: each providing up to 25 Nm peak torque
+      conditions:
+        note: per hip actuator (T-motor AK80-9 with Dephy FASTER driver)
+aliases:
+  - M-BLUE hip exoskeleton (modified)
+notes: Bilateral hip configuration.

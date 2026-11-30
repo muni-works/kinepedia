@@ -1,0 +1,96 @@
+schema_version: 0
+id: deep-robotics/dr02
+vendor: DEEP Robotics
+model: DR02
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: maverickdrone_com
+  quote: '"available":true,"name":"Deep Robotics DR-02 All-Weather Humanoid Robot"'
+sources:
+  maverickdrone_com:
+    url: https://www.maverickdrone.com/products/dr-02.js
+    type: vendor
+    retrieved: 2026-11-30
+  deeprobotics_cn:
+    url: https://www.deeprobotics.cn/en/products/detail/5.html
+    type: vendor
+    retrieved: 2026-11-30
+  maverickdrone_com_2:
+    url: https://www.maverickdrone.com/products/dr-02.json
+    type: vendor
+    retrieved: 2026-11-30
+  aifitlab_com:
+    url: https://aifitlab.com/products/deep-robotics-dr02-robot.json
+    type: reseller
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1800
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Standing dimensions
+      stated_unit: mm
+      quote: Standing dimensions approx.1800mm×558mm×400mm Weight (with battery) approx. 68 kg
+      conditions:
+        note: DR02 (standard)
+  mass_kg:
+    - value: 68
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Weight (with battery)
+      stated_unit: kg
+      quote: Weight (with battery) approx. 68 kg Continuous payload 10kg
+      conditions:
+        note: DR02; DR02 Pro approx. 78kg
+  payload_kg:
+    - value: 10
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Continuous payload
+      stated_unit: kg
+      quote: Weight (with battery) approx. 68 kg Continuous payload 10kg
+  runtime_h:
+    - value: 3
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Unloaded runtime
+      stated_unit: h
+      quote: Continuous payload 10kg Unloaded runtime approx.3h Loaded runtime approx. 2.5h
+      conditions:
+        note: unloaded; loaded approx. 2.5h
+  dof:
+    - value: 21
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Active degrees of freedom
+      stated_unit: DoF
+      quote: Active degrees of freedom 21 DoF per arm 4 DoF per leg 6
+      conditions:
+        note: DR02; DR02 Pro 31
+  walking_speed_m_s:
+    - value: 1.5
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Walking speed
+      stated_unit: m/s
+      quote: Walking speed 1.5m/s ，top speed 4m/s
+      conditions:
+        note: spec table gives max operating speed 1m/s, top tested 4m/s
+prices:
+  - amount: 75600
+    currency: USD
+    source: maverickdrone_com_2
+    quote: '"title":"Default Title","price":"75600.00"'
+    seller: Maverick Drone
+    availability: in_stock
+    note: reseller listing 'Deep Robotics DR-02 All-Weather Humanoid Robot'
+  - amount: 180000
+    currency: USD
+    source: aifitlab_com
+    quote: '"title":"DR02","price":"180000.00"'
+    seller: AIFitLab
+    availability: in_stock
+    note: reseller; conflicts strongly with Maverick Drone price
+notes: "Legged (bipedal), IP66 industrial humanoid. Vendor page has 'Place an Order' CTA but no price. Doubtful: the two reseller prices differ by >2x; walking speed headline (1.5m/s) differs from table max operating speed (1m/s)."

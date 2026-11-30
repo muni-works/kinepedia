@@ -1,0 +1,90 @@
+schema_version: 0
+id: 1x/neo
+vendor: 1X
+model: NEO
+variant: null
+type: humanoid
+availability:
+  status: preorder
+  source: 1x_tech
+  quote: $200 Deposit Due Today Fully Refundable US Deliveries start 2026
+sources:
+  1x_tech:
+    url: https://www.1x.tech/order
+    type: vendor
+    retrieved: 2026-11-30
+  1x_tech_2:
+    url: https://www.1x.tech/neo
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1676
+      kind: claimed
+      source: 1x_tech_2
+      vendor_term: Robot Height
+      stated_unit: ft/in
+      quote: Robot Height 5’6” Weight 66 lbs
+  mass_kg:
+    - value: 29.9
+      kind: claimed
+      source: 1x_tech_2
+      vendor_term: Weight
+      stated_unit: lbs
+      quote: Robot Height 5’6” Weight 66 lbs
+  payload_kg:
+    - value: 24.9
+      kind: claimed
+      source: 1x_tech_2
+      vendor_term: Carry
+      stated_unit: lbs
+      quote: Lift 154 lbs Carry 55 lbs Arm Payload 18 lbs
+    - value: 8.2
+      kind: claimed
+      source: 1x_tech_2
+      vendor_term: Arm Payload
+      stated_unit: lbs
+      quote: Lift 154 lbs Carry 55 lbs Arm Payload 18 lbs
+  dof:
+    - value: 75
+      kind: claimed
+      source: 1x_tech_2
+      vendor_term: Degrees of Freedom
+      stated_unit: count
+      quote: Degrees of Freedom Hands 22x2 Arms 7x2 Neck 3 Spine 2 Legs 6x2
+      conditions:
+        note: vendor gives per-group counts only; 75 is their sum (31 excluding hands)
+  walking_speed_m_s:
+    - value: 1.4
+      kind: claimed
+      source: 1x_tech_2
+      vendor_term: Walking speed
+      stated_unit: m/s
+      quote: Max run speed 6.2 m/s Walking speed 1.4 m/s
+  battery_wh:
+    - value: 842
+      kind: claimed
+      source: 1x_tech_2
+      vendor_term: Battery Capacity
+      stated_unit: Wh
+      quote: Battery Capacity 842 Wh Run-time 4h
+  runtime_h:
+    - value: 4
+      kind: claimed
+      source: 1x_tech_2
+      vendor_term: Run-time
+      stated_unit: h
+      quote: Battery Capacity 842 Wh Run-time 4h
+prices:
+  - amount: 20000
+    currency: USD
+    source: 1x_tech
+    quote: Early Access $20,000 Ownership Ownership with 3-Year Warranty
+    seller: 1X
+    availability: preorder
+    note: Early Access ownership; alternative Standard subscription at $499/mo; $200 refundable deposit
+actuators:
+  - label: 1X Tendon Drive
+    source: 1x_tech_2
+    quote: Safe Movements 1X Tendon Drive actuation creates precise, low-energy movements necessary for home use.
+notes: Legged home humanoid.

@@ -1,0 +1,40 @@
+schema_version: 0
+id: university-of-massachusetts-amherst/pat
+vendor: University of Massachusetts Amherst
+model: Pat
+variant: null
+type: other
+availability:
+  status: research
+  source: arxiv_org
+  quote: this paper presents a new small point-foot biped named Pat designed and built to experimentally validate the proposed whole-body framework.
+sources:
+  arxiv_org:
+    url: https://arxiv.org/html/2210.03713
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 700
+      kind: claimed
+      source: arxiv_org
+      vendor_term: tall
+      stated_unit: cm
+      quote: Pat is a 70cm tall 5.4kg 6-DoF point-foot biped
+  mass_kg:
+    - value: 5.4
+      kind: claimed
+      source: arxiv_org
+      vendor_term: kg
+      stated_unit: kg
+      quote: Pat is a 70cm tall 5.4kg 6-DoF point-foot biped
+  dof:
+    - value: 6
+      kind: claimed
+      source: arxiv_org
+      vendor_term: DoF
+      stated_unit: count
+      quote: Pat is a 70cm tall 5.4kg 6-DoF point-foot biped
+aliases:
+  - Pat (point-foot biped)
+notes: Point-foot biped (legs only).

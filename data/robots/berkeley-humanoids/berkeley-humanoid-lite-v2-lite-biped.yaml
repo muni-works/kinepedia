@@ -1,0 +1,28 @@
+schema_version: 0
+id: berkeley-humanoids/berkeley-humanoid-lite-v2-lite-biped
+vendor: Berkeley Humanoids
+model: Berkeley Humanoid Lite V2
+variant: lite_biped
+type: humanoid
+availability:
+  status: open_source
+  source: github_com
+  quote: This repository has the robot descriptions of the Berkeley Humanoid Lite V2, an open-source humanoid
+sources:
+  github_com:
+    url: https://github.com/berkeley-humanoids/lite_description
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  dof:
+    - value: 14
+      kind: claimed
+      source: github_com
+      vendor_term: DoF
+      stated_unit: count
+      quote: "`lite_biped` | V2 legs: 3-DoF hip, knee, 3-DoF ankle, and the battery chest | 14"
+      conditions:
+        note: lite_biped variant (legs-only floating base); full-body lite is 72 incl. hands
+aliases:
+  - Berkeley Humanoid Lite V2 (lite_biped legs)
+notes: lite_biped is the legs-only V2 configuration with RobStride actuators. Specs of the earlier V1 (3D-printed gearboxes) are not used.

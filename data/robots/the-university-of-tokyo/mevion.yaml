@@ -1,0 +1,53 @@
+schema_version: 0
+id: the-university-of-tokyo/mevion
+vendor: The University of Tokyo
+model: MEVION
+variant: null
+type: other
+availability:
+  status: open_source
+  source: arxiv_org
+  quote: we developed MEVION, a low-cost and open-source dual-arm robot data collection system capable of generating greater force and speed.
+sources:
+  arxiv_org:
+    url: https://arxiv.org/html/2607.17970
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  dof:
+    - value: 6
+      kind: claimed
+      source: arxiv_org
+      vendor_term: 6-DoF
+      stated_unit: count
+      quote: MEVION is equipped with four 6-DoF arms with parallel grippers.
+      conditions:
+        note: per arm; four arms (two leader, two follower)
+  mass_kg:
+    - value: 7
+      kind: claimed
+      source: arxiv_org
+      vendor_term: weighs
+      stated_unit: kg
+      quote: Each arm weighs 7.0 kg and has a maximum torque of 60 Nm
+      conditions:
+        note: per arm
+  peak_joint_torque_nm:
+    - value: 60
+      kind: claimed
+      source: arxiv_org
+      vendor_term: maximum torque
+      stated_unit: Nm
+      quote: Each arm weighs 7.0 kg and has a maximum torque of 60 Nm
+  payload_kg:
+    - value: 7.6
+      kind: claimed
+      source: arxiv_org
+      vendor_term: peak payload at maximum extension
+      stated_unit: kg
+      quote: The peak payload at maximum extension is 7.6 kg for MEVION
+      conditions:
+        note: peak, at maximum extension
+aliases:
+  - MEVION (dual-arm data collection system)
+notes: Leader-follower bimanual data collection system (JSK lab). USD 14,000 is the paper's build cost, not a price.

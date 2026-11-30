@@ -1,0 +1,28 @@
+schema_version: 0
+id: kare-halvorsen-zenta/mx-phoenix
+vendor: Kåre Halvorsen (Zenta)
+model: MX-Phoenix
+variant: null
+type: other
+availability:
+  status: research
+  source: laughingsquid_com
+  quote: has created the MX-Phoenix , a 3D printed spider inspired hexapod robot that uses 18 different motors to crawl over uneven ground
+sources:
+  laughingsquid_com:
+    url: https://laughingsquid.com/?p=656197
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  dof:
+    - value: 18
+      kind: claimed
+      source: laughingsquid_com
+      vendor_term: motors
+      stated_unit: count
+      quote: I’ll use 6 MX-64T as coxa servos and 12 MX-106T for the femur and tibia sections.
+      conditions:
+        note: 6 coxa + 12 femur/tibia servos (sum)
+aliases:
+  - MX-Phoenix hexapod
+notes: Personal hobby hexapod by a Norwegian engineer, covered by a blog; not offered for sale and no published design found. "research" here means a one-off prototype.

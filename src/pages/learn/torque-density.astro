@@ -3,6 +3,7 @@ import Guide from "../../components/Guide.astro";
 import { actuators, shortVendor } from "../../lib/data";
 import { torqueDensity } from "../../lib/headline";
 import { median } from "../../lib/stats";
+import DensityStripFigure from "../../components/learn/DensityStripFigure.astro";
 
 const ranked = actuators
   .map((a) => ({ a, d: torqueDensity(a) }))
@@ -28,6 +29,9 @@ const values = ranked.map((x) => x.d!.value);
     <li><strong>It ignores speed.</strong> A high-ratio actuator can post high torque density and still be too slow for a leg.</li>
   </ul>
 
-  <p class="data"><span class="label">From the records</span>{values.length} actuators have both figures. Median torque density {Math.round(median(values))} N·m/kg; highest {ranked.slice(0, 5).map((x) => `${shortVendor(x.a.vendor)} ${x.a.model} (${Math.round(x.d!.value)})`).join(", ")}.</p>
-  <p><a href="/actuators/high-torque-density/">See actuators at 50 N·m/kg or more →</a></p>
+  <DensityStripFigure />
+  <p class="data">Median torque density {Math.round(median(values))} N·m/kg across {values.length} actuators; highest {ranked.slice(0, 5).map((x, i) => (
+    <>
+      {i > 0 && ", "}<a href={`/a/${x.a.id}/`} data-card={x.a.id}>{shortVendor(x.a.vendor)} {x.a.model}</a> ({Math.round(x.d!.value)})</>
+  ))}. <a href="/actuators/high-torque-density/">All at 50 N·m/kg or more →</a></p>
 </Guide>

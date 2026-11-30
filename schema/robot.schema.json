@@ -1,0 +1,388 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://actuator.wiki/schema/robot.schema.json",
+  "title": "Robot",
+  "description": "A robot sold, preordered or published, with sourced specs. Every value is a claim with a source and a quote, as for actuators.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "vendor",
+    "model",
+    "type",
+    "availability",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 0
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+      "description": "<vendor-slug>/<model-slug>, matching the file path under data/robots/."
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "variant": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "enum": [
+        "humanoid",
+        "quadruped",
+        "arm",
+        "exoskeleton",
+        "mobile_manipulator",
+        "other"
+      ]
+    },
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source",
+        "quote"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "on_sale",
+            "preorder",
+            "announced",
+            "discontinued",
+            "open_source",
+            "research"
+          ],
+          "description": "on_sale: can be ordered for delivery now. preorder: a deposit or order is taken for later delivery. announced: shown but not yet orderable. open_source: designs published for anyone to build. research: built for a study and not offered."
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
+    },
+    "sources": {
+      "description": "Pages the values in this record were read from, keyed by a short local name.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/source"
+      }
+    },
+    "specs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "height_mm": {
+          "$ref": "#/definitions/claims",
+          "description": "Standing height"
+        },
+        "mass_kg": {
+          "$ref": "#/definitions/claims",
+          "description": "Mass of the robot, battery included if the vendor says so"
+        },
+        "dof": {
+          "$ref": "#/definitions/claims",
+          "description": "Degrees of freedom (actuated joints) as the vendor counts them"
+        },
+        "payload_kg": {
+          "$ref": "#/definitions/claims",
+          "description": "Rated payload"
+        },
+        "walking_speed_m_s": {
+          "$ref": "#/definitions/claims",
+          "description": "Top walking speed"
+        },
+        "battery_wh": {
+          "$ref": "#/definitions/claims",
+          "description": "Battery capacity"
+        },
+        "runtime_h": {
+          "$ref": "#/definitions/claims",
+          "description": "Run time on one charge"
+        },
+        "peak_joint_torque_nm": {
+          "$ref": "#/definitions/claims",
+          "description": "Highest joint torque the vendor quotes"
+        }
+      }
+    },
+    "prices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "amount",
+          "currency",
+          "source"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "seller": {
+            "description": "Store name as the seller presents itself.",
+            "type": "string"
+          },
+          "availability": {
+            "enum": [
+              "in_stock",
+              "out_of_stock",
+              "backorder",
+              "preorder",
+              "discontinued",
+              "unknown"
+            ]
+          },
+          "includes": {
+            "description": "What the listing includes when it is more than the bare actuator.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "actuators": {
+      "type": "array",
+      "description": "Actuators the robot uses, as its sources state.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "actuator": {
+            "type": "string",
+            "description": "An actuator id in data/actuators when the actuator is in the database."
+          },
+          "label": {
+            "type": "string",
+            "description": "The actuator as the source names it."
+          },
+          "where": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Other names the robot goes by in sources, such as the name an actuator record uses for it."
+    }
+  },
+  "definitions": {
+    "sourceKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "type",
+        "retrieved"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "type": {
+          "enum": [
+            "vendor",
+            "reseller",
+            "independent"
+          ]
+        },
+        "retrieved": {
+          "type": "string",
+          "format": "date"
+        },
+        "title": {
+          "type": "string"
+        },
+        "extraction": {
+          "description": "text: quotes are copied from page text. image: values were read from an image on the page, so quotes are transcriptions.",
+          "enum": [
+            "text",
+            "image"
+          ]
+        },
+        "page": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "For a source that is an image or file, the page it appears on. Shown as the source name; url stays what the quote was read from."
+        }
+      }
+    },
+    "claims": {
+      "description": "Every statement found for this spec. Several entries are normal: one per voltage, per source, or claimed next to measured.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/claim"
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "kind",
+        "source"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "kind": {
+          "description": "claimed: stated by the vendor or a reseller (unit conversion to the canonical unit does not change this). measured: independent test. derived: computed from other values.",
+          "enum": [
+            "claimed",
+            "measured",
+            "derived"
+          ]
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "vendor_term": {
+          "description": "The label the source uses, verbatim.",
+          "type": "string"
+        },
+        "stated_unit": {
+          "description": "Unit as the source writes it, before conversion to the canonical unit in the field name. Carries meaning the canonical unit drops, e.g. Apk vs Arms.",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Verbatim text from the source containing the number.",
+          "type": "string"
+        },
+        "conditions": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "voltage_v": {
+              "type": "number"
+            },
+            "current_a": {
+              "type": "number"
+            },
+            "speed_rpm": {
+              "type": "number"
+            },
+            "duration_s": {
+              "type": "number"
+            },
+            "temperature_c": {
+              "type": "number"
+            },
+            "side": {
+              "enum": [
+                "output",
+                "motor"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "tolerance": {
+          "description": "Tolerance as the source states it, e.g. \"± 10%\".",
+          "type": "string"
+        }
+      }
+    },
+    "textClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "kind",
+          "source"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "claimed",
+              "measured",
+              "derived"
+            ]
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

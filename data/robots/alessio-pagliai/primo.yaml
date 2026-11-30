@@ -1,0 +1,53 @@
+schema_version: 0
+id: alessio-pagliai/primo
+vendor: Alessio Pagliai
+model: Primo
+variant: null
+type: humanoid
+availability:
+  status: open_source
+  source: github_com
+  quote: "Open source humanoid robot. ... Still in design, not built yet: shared now so it can be built together."
+sources:
+  github_com:
+    url: https://github.com/AlessioPagliai/primo
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1400
+      kind: claimed
+      source: github_com
+      vendor_term: height
+      stated_unit: m
+      quote: height ≈ 1.40 m
+      conditions:
+        note: design estimate; not yet built
+  mass_kg:
+    - value: 45
+      kind: claimed
+      source: github_com
+      vendor_term: finished estimate
+      stated_unit: kg
+      quote: purchased mass 33 kg, finished estimate ≈ 45 kg
+      conditions:
+        note: design estimate; purchased parts 33 kg
+  dof:
+    - value: 30
+      kind: claimed
+      source: github_com
+      vendor_term: DoF
+      stated_unit: count
+      quote: "30 DoF: legs 6 + 6, arms 7 + 7, waist 2, neck 2"
+      conditions:
+        note: design; excludes hands
+  battery_wh:
+    - value: 421
+      kind: claimed
+      source: github_com
+      vendor_term: Li-ion
+      stated_unit: Wh
+      quote: 48 V 13S2P Li-ion 421 Wh
+      conditions:
+        note: design
+notes: Design-stage open-source humanoid (CC0), not built yet; repo links to River Family (riverfamily.art). Cost figures in the README are build estimates, not prices.

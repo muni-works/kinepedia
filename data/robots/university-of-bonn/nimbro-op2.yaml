@@ -1,0 +1,33 @@
+schema_version: 0
+id: university-of-bonn/nimbro-op2
+vendor: University of Bonn
+model: NimbRo-OP2
+variant: null
+type: humanoid
+availability:
+  status: open_source
+  source: ar5iv_arxiv_org
+  quote: In this work, we introduce NimbRo-OP2, an affordable, fully open-source platform in terms of both hardware and software.
+sources:
+  ar5iv_arxiv_org:
+    url: https://ar5iv.arxiv.org/html/1809.11144
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1345
+      kind: claimed
+      source: ar5iv_arxiv_org
+      vendor_term: Height & Weight
+      stated_unit: mm
+      quote: Height & Weight 1345 mm
+  mass_kg:
+    - value: 18
+      kind: claimed
+      source: ar5iv_arxiv_org
+      vendor_term: weight
+      stated_unit: kg
+      quote: Being almost 135 cm tall and only 18 kg in weight
+      conditions:
+        note: abstract value; the spec table gives 17.5 kg
+notes: Adult-size 3D-printed open humanoid from the AIS group, University of Bonn.

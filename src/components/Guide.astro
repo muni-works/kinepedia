@@ -1,7 +1,8 @@
 ---
 // The frame for a Learn guide: title and summary, the article, then the lists that go with it
-// and the next guide. Prose is editorial; figures from the database are marked "from the records".
+// and the next guide. Prose is editorial; figures from the database link to what they are drawn from.
 import Base from "../layouts/Base.astro";
+import HoverCard from "./HoverCard.astro";
 import { GUIDES } from "../lib/guides";
 import { published } from "../lib/topics";
 
@@ -49,17 +50,18 @@ const jsonLd = {
         </nav>
       )
     }
-    <p class="note meta">Explanations here are general guidance written for this site. Figures marked “from the records” are worked out from the actuators in the database, each of which links to its sources.</p>
+    <p class="note meta">Explanations here are general guidance written for this site; figures link to the actuators they are drawn from.</p>
     <a class="next" href={`/learn/${next.slug}/`}>
       <span class="meta">Next guide</span>
       <span class="title">{next.title} →</span>
     </a>
   </article>
+  <HoverCard />
 </Base>
 
 <style>
   .guide {
-    max-width: 720px;
+    max-width: 760px;
     padding-top: clamp(40px, 7vw, 88px);
   }
   .kicker {
@@ -131,6 +133,84 @@ const jsonLd = {
   .body :global(th) {
     font: 600 12px/18px var(--mono);
     color: var(--label);
+  }
+  /* figures: diagrams and charts in ink on the paper, captioned once */
+  .body :global(.fig) {
+    margin: 28px 0 32px;
+  }
+  .body :global(.fig svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--mono);
+    overflow: visible;
+  }
+  .body :global(.fig figcaption) {
+    margin-top: 10px;
+    font: 400 13px/20px var(--mono);
+    color: var(--label);
+  }
+  .body :global(.fig figcaption b) {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .body :global(.fig .ink) {
+    stroke: var(--text);
+    fill: none;
+    stroke-width: 1.5;
+  }
+  .body :global(.fig .thin) {
+    stroke: var(--text);
+    fill: none;
+    stroke-width: 1;
+  }
+  .body :global(.fig .faint) {
+    stroke: var(--line-hi);
+    fill: none;
+    stroke-width: 1;
+  }
+  .body :global(.fig .grid) {
+    stroke: var(--line);
+    fill: none;
+    stroke-width: 1;
+  }
+  .body :global(.fig .dash) {
+    stroke-dasharray: 4 4;
+  }
+  .body :global(.fig .fill) {
+    fill: var(--text);
+    stroke: none;
+  }
+  .body :global(.fig .shade) {
+    fill: var(--raised);
+    stroke: none;
+  }
+  .body :global(.fig .paper) {
+    fill: var(--surface);
+  }
+  .body :global(.fig text) {
+    font-size: 12px;
+    fill: var(--label);
+  }
+  .body :global(.fig text.strong) {
+    fill: var(--text);
+    font-weight: 600;
+  }
+  .body :global(.fig text.big) {
+    font-size: 14px;
+  }
+  .body :global(.fig .dot) {
+    fill: var(--text);
+    fill-opacity: 0.55;
+    stroke: var(--surface);
+    stroke-width: 1.5;
+  }
+  .body :global(.fig .dot.hi) {
+    fill-opacity: 1;
+  }
+  .body :global(.fig a:hover text) {
+    fill: var(--text);
+    text-decoration: underline;
   }
   .lists {
     margin-top: 48px;

@@ -1,0 +1,104 @@
+schema_version: 0
+id: rainbow/rb-y1
+vendor: Rainbow Robotics
+model: RB-Y1
+variant: null
+type: humanoid
+availability:
+  status: preorder
+  source: roboticstomorrow_com
+  quote: During the pre-order period, the research platform is sold for $80,000 USD and the commercial platform is sold for $120,000 USD (VAT excluded).
+sources:
+  roboticstomorrow_com:
+    url: https://www.roboticstomorrow.com/news/2024/05/08/rainbow-robotics-begins-pre-orders-of-bimanual-mobile-manipulator-rb-y1-the-worlds-first-research-platform-for-ai-experts-for-80000-usd/22544/
+    type: vendor
+    retrieved: 2026-11-30
+  rainbow_robotics_com:
+    url: https://rainbow-robotics.com/products/rb-y1/
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1400
+      kind: claimed
+      source: rainbow_robotics_com
+      vendor_term: 크기
+      stated_unit: mm
+      quote: 크기 600 x 690 x 1,400mm (W x D x H)
+  dof:
+    - value: 24
+      kind: claimed
+      source: rainbow_robotics_com
+      vendor_term: 자유도
+      stated_unit: count
+      quote: 전체 시스템 기준 24자유도(24 DOF)를 갖춘 로봇입니다
+      conditions:
+        note: whole system incl. neck, arms, legs, mobility; spec table lists Total 20 DOF (A) / 26 DOF (M)
+  mass_kg:
+    - value: 131
+      kind: claimed
+      source: rainbow_robotics_com
+      vendor_term: Total
+      stated_unit: kg
+      quote: "Mobile: 51kg Total: 131kg"
+      conditions:
+        note: Type A
+    - value: 170
+      kind: claimed
+      source: rainbow_robotics_com
+      vendor_term: Total
+      stated_unit: kg
+      quote: "Mobile: 90kg Total: 170kg"
+      conditions:
+        note: Type M
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: rainbow_robotics_com
+      vendor_term: 팔 가반하중
+      stated_unit: kg
+      quote: 팔 가반하중 3kg (한팔 당)
+      conditions:
+        note: per arm
+  walking_speed_m_s:
+    - value: 1.5
+      kind: claimed
+      source: rainbow_robotics_com
+      vendor_term: 주행 운용 속도
+      stated_unit: m/s
+      quote: 주행 운용 속도 1.5m/s
+      conditions:
+        note: wheeled base
+  battery_wh:
+    - value: 1250
+      kind: claimed
+      source: rainbow_robotics_com
+      vendor_term: 배터리 용량
+      stated_unit: Wh
+      quote: 50V, 25Ah (1,250Wh)
+      conditions:
+        note: Type A
+    - value: 2500
+      kind: claimed
+      source: rainbow_robotics_com
+      vendor_term: 배터리 용량
+      stated_unit: Wh
+      quote: 50V, 50Ah (2,500Wh)
+      conditions:
+        note: Type M
+prices:
+  - amount: 80000
+    currency: USD
+    source: roboticstomorrow_com
+    quote: the research platform is sold for $80,000 USD
+    seller: Rainbow Robotics
+    availability: preorder
+    note: research platform, 2024 pre-order price, VAT excluded (vendor press release reprinted by RoboticsTomorrow)
+  - amount: 120000
+    currency: USD
+    source: roboticstomorrow_com
+    quote: the commercial platform is sold for $120,000 USD (VAT excluded)
+    seller: Rainbow Robotics
+    availability: preorder
+    note: commercial platform, 2024 pre-order price
+notes: Wheeled bimanual humanoid (Type A two-wheel, Type M four-wheel). Specs from Korean product page. Pricing/availability evidence is a May 2024 pre-order release; current status not stated on vendor site.

@@ -1,0 +1,66 @@
+schema_version: 0
+id: pal/kangaroo
+vendor: PAL Robotics
+model: KANGAROO
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: pal_robotics_com
+  quote: Request a quote Download Datasheet KANGAROO A Development-ready Humanoid
+sources:
+  pal_robotics_com:
+    url: https://pal-robotics.com/robot/kangaroo/
+    type: vendor
+    retrieved: 2026-11-30
+  pal_robotics_com_2:
+    url: https://pal-robotics.com/datasheet/kangaroo/
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1600
+      kind: claimed
+      source: pal_robotics_com_2
+      vendor_term: Height
+      stated_unit: m
+      quote: Height 1,60 m
+  mass_kg:
+    - value: 65
+      kind: claimed
+      source: pal_robotics_com_2
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 50-65 kg
+      conditions:
+        note: 50-65 kg depending on configuration; value is upper bound
+  dof:
+    - value: 40
+      kind: claimed
+      source: pal_robotics_com_2
+      vendor_term: Total DoF
+      stated_unit: count
+      quote: Total DoF 14-40 (Platform configuration)
+      conditions:
+        note: 14-40 depending on configuration; value is upper bound
+  walking_speed_m_s:
+    - value: 2
+      kind: claimed
+      source: pal_robotics_com_2
+      vendor_term: Speed
+      stated_unit: m/s
+      quote: Speed up to 2 m/s
+      conditions:
+        note: up to
+  runtime_h:
+    - value: 3
+      kind: claimed
+      source: pal_robotics_com_2
+      vendor_term: autonomy
+      stated_unit: hrs
+      quote: 15 Ah Battery 3 hrs autonomy
+actuators:
+  - label: Highly Efficient Linear Actuators
+    source: pal_robotics_com_2
+    quote: Highly Efficient Linear Actuators
+notes: Legged biped research platform with configurable arms; quote-only.

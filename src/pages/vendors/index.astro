@@ -8,6 +8,8 @@ import { actuators, vendors, vendorSlug, vendorRecords } from "../../lib/data";
 import { topTorque } from "../../lib/headline";
 import { roundText } from "../../lib/round";
 import images from "../../data/images.json";
+import robotImages from "../../data/robot-images.json";
+import { robotsOf } from "../../lib/robots";
 
 const photos = images as Record<string, { src: string; page: string; shows?: string }>;
 const usd = (n: number) => `$${Math.round(n)}`;
@@ -23,7 +25,12 @@ const cards = vendors
       .filter((x): x is number => x !== undefined);
     // the tile shows the vendor's strongest actuator that has a photo
     const flagship = [...items].filter((a) => photos[a.id]).sort((x, y) => (topTorque(y)?.value ?? 0) - (topTorque(x)?.value ?? 0))[0];
+    const robots = robotsOf(v.slug);
+    // a vendor with no actuator photo shows one of its robots instead
+    const robotPhoto = robots.map((r) => (robotImages as Record<string, { src: string; page: string }>)[r.slug]).find(Boolean);
     return {
+      robots: robots.length,
+      robotPhoto,
       slug: v.slug,
       name: v.name,
       count: items.length,
@@ -34,10 +41,10 @@ const cards = vendors
       price: prices.length ? usd(Math.min(...prices)) : null,
     };
   })
-  .sort((x, y) => y.count - x.count || x.name.localeCompare(y.name));
+  .sort((x, y) => y.count + y.robots - (x.count + x.robots) || x.name.localeCompare(y.name));
 ---
 
-<Base edit="data/vendors" crumbs={["Vendors"]} title="Actuator vendors — actuator.wiki" description={`${cards.length} makers of robotic actuators, with where they are, when they started and what they make.`}>
+<Base edit="data/vendors" crumbs={["Vendors"]} title="Actuator and robot vendors — actuator.wiki" description={`${cards.length} makers of robotic actuators and robots, with where they are, when they started and what they make.`}>
   <header class="head">
     <h1 class="display">Vendors</h1>
   </header>
@@ -46,7 +53,7 @@ const cards = vendors
     {
       cards.map((c) => (
         <a class="card" href={`/a/${c.slug}/`}>
-          <ProductMedia photo={c.flagship ? photos[c.flagship.id] : undefined} alt={c.flagship ? `${c.name} ${c.flagship.model}` : c.name} />
+          <ProductMedia photo={c.flagship ? photos[c.flagship.id] : c.robotPhoto} alt={c.flagship ? `${c.name} ${c.flagship.model}` : c.name} />
           <span class="name">{c.name}</span>
           <span class="meta">
             {[c.headquarters, c.founded && `since ${c.founded}`].filter(Boolean).join(" · ")}
@@ -57,8 +64,8 @@ const cards = vendors
               <dd>{c.count}</dd>
             </div>
             <div>
-              <dt>Peak, N·m</dt>
-              <dd>{c.torque ?? ""}</dd>
+              <dt>Robots</dt>
+              <dd>{c.robots || ""}</dd>
             </div>
             <div>
               <dt>Price, from</dt>

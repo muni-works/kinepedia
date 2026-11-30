@@ -1,0 +1,50 @@
+schema_version: 0
+id: neura/4ne1-gen-3-5
+vendor: NEURA Robotics
+model: 4NE1
+variant: Gen 3.5
+type: humanoid
+availability:
+  status: preorder
+  source: neura_robotics_com
+  quote: 4NE1 Gen 3.5 is expected to be available end of 2026.
+sources:
+  neura_robotics_com:
+    url: https://neura-robotics.com/product/4ne1-reservation/
+    type: vendor
+    retrieved: 2026-11-30
+  neurarobotics_px_media:
+    url: https://neurarobotics.px.media/plk/Qc/4NE1Gen3.5Datasheet.pdf
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1800
+      kind: claimed
+      source: neurarobotics_px_media
+      vendor_term: Height
+      stated_unit: cm
+      quote: 180 cm 5’11”
+  mass_kg:
+    - value: 80
+      kind: claimed
+      source: neurarobotics_px_media
+      vendor_term: Weight
+      stated_unit: kg
+      quote: 80 kg 176 lbs
+  walking_speed_m_s:
+    - value: 1.39
+      kind: claimed
+      source: neurarobotics_px_media
+      vendor_term: Speed
+      stated_unit: km/h
+      quote: 5 km/h 3.1 mph
+prices:
+  - amount: 98000
+    currency: EUR
+    source: neura_robotics_com
+    quote: Estimated price/unit 98,000 € (excluding taxes and shipping, volume discounts may apply )
+    seller: NEURA Robotics
+    availability: preorder
+    note: estimated; 100 € refundable reservation fee
+notes: Full-size legged humanoid.

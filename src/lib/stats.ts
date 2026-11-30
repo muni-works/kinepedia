@@ -1,4 +1,4 @@
-// Small summaries of the records for the guides' "from the records" figures.
+// Small summaries of the records for the guides' figures.
 import { actuators, type Actuator } from "./data";
 import { headline, topTorque, torqueDensity } from "./headline";
 

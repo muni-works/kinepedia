@@ -9,20 +9,26 @@ import { topTorque, headline, fmt } from "../../../lib/headline";
 import { roundText } from "../../../lib/round";
 import models from "../../../data/models.json";
 import images from "../../../data/images.json";
+import robotImages from "../../../data/robot-images.json";
+import { robotsOf, TYPE_LABEL, AVAILABILITY_LABEL } from "../../../lib/robots";
 
 export function getStaticPaths() {
   return vendors.map((v) => ({
     params: { vendor: v.slug },
-    props: { name: v.name, items: actuators.filter((a) => vendorSlug(a) === v.slug) },
+    props: { slug: v.slug, name: v.name, items: actuators.filter((a) => vendorSlug(a) === v.slug) },
   }));
 }
 
 interface Props {
+  slug: string;
   name: string;
   items: Actuator[];
 }
-const { name, items } = Astro.props;
-const slug = vendorSlug(items[0]);
+// a vendor may make actuators, robots or both (Unitree sells both)
+const { slug, name, items } = Astro.props;
+const robots = robotsOf(slug);
+const robotPhotos = robotImages as Record<string, { src: string }>;
+const makes = [items.length && `${items.length} ${items.length === 1 ? "actuator" : "actuators"}`, robots.length && `${robots.length} ${robots.length === 1 ? "robot" : "robots"}`].filter(Boolean).join(" and ");
 const glb = models as Record<string, { glb: string; source: string }>;
 
 // every actuator gets a tile: its studio photo, with its 3D model a click away where there is one
@@ -88,7 +94,7 @@ const summary = (a: Actuator) => {
 };
 ---
 
-<Base edit={`data/vendors/${slug}.yaml`} crumbs={[name]} title={`${name} actuators — actuator.wiki`} description={`${items.length} ${name} actuators with sourced specs, prices, 3D models and photos.`}>
+<Base edit={`data/vendors/${slug}.yaml`} crumbs={[{ label: "Vendors", href: "/vendors/" }, name]} title={`${name}: ${makes} — actuator.wiki`} description={`${name}: ${makes} with sourced specs, prices and photos.`}>
   <header class="head">
     <h1 class="display">{name}</h1>
     {record?.summary && <p class="reading">{record.summary}</p>}
@@ -136,9 +142,30 @@ const summary = (a: Actuator) => {
     )
   }
 
-  <section class="table">
-    <RecordsTable items={items} showVendor={false} />
-  </section>
+  {
+    items.length > 0 && (
+      <section class="table">
+        <RecordsTable items={items} showVendor={false} />
+      </section>
+    )
+  }
+
+  {
+    robots.length > 0 && (
+      <section class="robots">
+        <h2 class="label">Robots</h2>
+        <div class="robot-grid">
+          {robots.map((r) => (
+            <a class="robot" href={`/robots/${r.slug}/`}>
+              <div class="frame">{robotPhotos[r.slug] ? <img src={robotPhotos[r.slug].src} alt={r.name} loading="lazy" /> : <span class="none">no photo yet</span>}</div>
+              <span class="model">{r.name}</span>
+              <span class="meta">{[r.record && TYPE_LABEL[r.record.type], r.record && AVAILABILITY_LABEL[r.record.availability.status]].filter(Boolean).join(" · ")}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
   <PageMeta path={`data/vendors/${slug}.yaml`} record={slug} />
   <HoverCard />
 </Base>
@@ -247,5 +274,48 @@ const summary = (a: Actuator) => {
   }
   .table {
     margin-top: 72px;
+  }
+  .robots .label {
+    margin: 72px 0 16px;
+    font: 600 13px/18px var(--mono);
+    color: var(--label);
+  }
+  .robot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 32px 20px;
+  }
+  .robot {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+  .robot .frame {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .robot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .robot .none {
+    font: 400 12px/16px var(--mono);
+    color: var(--faint);
+  }
+  .robot .model {
+    margin-top: 10px;
+    font: 600 18px/24px var(--sans);
+  }
+  .robot:hover .model {
+    text-decoration: underline;
+  }
+  .robot .meta {
+    font-size: 13px;
   }
 </style>

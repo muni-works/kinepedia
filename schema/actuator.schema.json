@@ -472,6 +472,12 @@
             "text",
             "image"
           ]
+        },
+        "page": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "For a source that is an image or file, the page it appears on. Shown as the source name; url stays what the quote was read from."
         }
       }
     },

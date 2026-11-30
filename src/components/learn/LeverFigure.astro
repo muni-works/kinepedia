@@ -1,0 +1,40 @@
+---
+// Torque from a load held out at a distance: the joint, the arm, the mass and its weight,
+// and the torque the joint must hold against it. Illustration, not to scale.
+const J = { x: 110, y: 120 };
+const R = 40;
+const pt = (deg: number) => [J.x + R * Math.cos((deg * Math.PI) / 180), J.y + R * Math.sin((deg * Math.PI) / 180)].map((v) => v.toFixed(1));
+const [ax, ay] = pt(-25);
+const [bx, by] = pt(-155);
+---
+
+<figure class="fig">
+  <svg viewBox="0 0 640 240" role="img" aria-label="A joint holding a mass at distance r: torque equals mass times g times r">
+    <line class="faint" x1="40" y1="206" x2="200" y2="206" />
+    <!-- arm first, so the joint sits on top of it -->
+    <rect class="ink paper" x={J.x} y={J.y - 8} width="380" height="16" />
+    <rect class="ink paper" x={J.x - 34} y={J.y} width="68" height="86" />
+    <circle class="ink paper" cx={J.x} cy={J.y} r="22" />
+    <circle class="fill" cx={J.x} cy={J.y} r="4" />
+    <!-- mass hanging at the end -->
+    <line class="thin" x1="490" y1={J.y + 8} x2="490" y2={J.y + 20} />
+    <rect class="ink" x="460" y={J.y + 20} width="60" height="44" style="fill: var(--raised)" />
+    <text x="490" y={J.y + 47} text-anchor="middle" class="strong big">m</text>
+    <line class="ink" x1="490" y1={J.y + 66} x2="490" y2={J.y + 104} />
+    <path class="fill" d={`M484 ${J.y + 98} L490 ${J.y + 110} L496 ${J.y + 98} Z`} />
+    <text x="502" y={J.y + 102}>m · g</text>
+    <!-- distance -->
+    <line class="thin" x1={J.x} y1="56" x2="490" y2="56" />
+    <line class="thin" x1={J.x} y1="48" x2={J.x} y2="64" />
+    <line class="thin" x1="490" y1="48" x2="490" y2="64" />
+    <text x="300" y="48" text-anchor="middle" class="strong big">r</text>
+    <!-- torque the joint holds: counter-clockwise, against the load -->
+    <path class="ink" d={`M ${ax} ${ay} A ${R} ${R} 0 0 0 ${bx} ${by}`} />
+    <path class="fill" d={`M${Number(bx) - 6} ${Number(by) - 4} L${Number(bx) - 1} ${Number(by) + 9} L${Number(bx) + 6} ${Number(by) - 2} Z`} />
+    <text x={J.x - 58} y={J.y - 30} class="strong big">τ</text>
+    <!-- formula -->
+    <text x="630" y="24" text-anchor="end" class="strong big">τ = m · g · r</text>
+    <text x="630" y="40" text-anchor="end">worst case: arm horizontal</text>
+  </svg>
+  <figcaption>The joint must hold <b>τ = m·g·r</b> for every mass beyond it, each at its own distance. Illustration, not to scale.</figcaption>
+</figure>

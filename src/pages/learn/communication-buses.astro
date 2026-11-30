@@ -3,6 +3,7 @@ import Guide from "../../components/Guide.astro";
 import { actuators } from "../../lib/data";
 import { INTERFACES } from "../../lib/specs";
 import { listHref } from "../../lib/topics";
+import BusFigure from "../../components/learn/BusFigure.astro";
 
 const keys = Object.keys(INTERFACES);
 const count = Object.fromEntries(keys.map((k) => [k, actuators.filter((a) => (a.interfaces ?? []).includes(k))]));
@@ -21,6 +22,7 @@ const ROWS: { key: string; text: string }[] = [
 <Guide slug="communication-buses">
   <p>Every actuator here has a driver built in, so the robot's computer doesn't drive the motor directly. It sends targets (a position, a velocity, a torque) over a bus and reads back state. The bus decides how many joints can share a cable, how fast the control loop can run, and what controller you need.</p>
 
+  <BusFigure />
   <h2>The common buses</h2>
   <table>
     <thead><tr><th>Bus</th><th>What it is</th><th>In the records</th></tr></thead>

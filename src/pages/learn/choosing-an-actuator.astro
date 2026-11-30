@@ -1,5 +1,7 @@
 ---
 import Guide from "../../components/Guide.astro";
+import LeverFigure from "../../components/learn/LeverFigure.astro";
+import TorqueSpeedFigure from "../../components/learn/TorqueSpeedFigure.astro";
 import { actuators, shortVendor } from "../../lib/data";
 import { headline, topTorque } from "../../lib/headline";
 
@@ -21,7 +23,7 @@ const pool = actuators
 
   <h2>1. Find the torque the joint has to hold</h2>
   <p>For a joint that holds a load out against gravity, the worst case is usually the arm horizontal. The torque is the weight times its distance from the joint axis:</p>
-  <p class="formula">torque (N·m) = mass (kg) × 9.81 × distance (m)</p>
+  <LeverFigure />
   <p>Add every mass beyond the joint: the payload, the links, and the actuators further out, each at its own distance. A 2 kg payload 0.4 m out needs about 7.8 N·m before counting the arm itself.</p>
   <p>Moving the load fast adds torque to accelerate it, and legged robots see impact loads several times body weight when a foot lands. Static torque is the floor, not the answer.</p>
 
@@ -30,6 +32,7 @@ const pool = actuators
   <p>A safety factor of 1.5 to 2 over the calculated load is common, because real motion, friction and cable drag add to it and vendors rarely say under what cooling a rating holds.</p>
 
   <h2>3. Check speed</h2>
+  <TorqueSpeedFigure />
   <p>The joint's top speed in rpm is its no-load speed at your supply voltage, and it falls as torque rises. Convert what the motion needs: a joint that swings 90° in 0.2 s averages 75 rpm and peaks higher. Higher gear ratios give torque but cost speed.</p>
 
   <h2>4. Weigh the actuator itself</h2>

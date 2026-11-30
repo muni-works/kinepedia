@@ -1,0 +1,64 @@
+---
+// Every actuator's torque density as a dot on one axis, stacked where they
+// would overlap, with the median marked and the top five named.
+import { actuators, shortVendor } from "../../lib/data";
+import { torqueDensity } from "../../lib/headline";
+import { median } from "../../lib/stats";
+
+const pts = actuators
+  .map((a) => ({ a, d: torqueDensity(a)?.value }))
+  .filter((p): p is { a: (typeof actuators)[number]; d: number } => p.d !== undefined)
+  .sort((x, y) => x.d - y.d);
+const W = 640;
+const M = { l: 20, r: 20 };
+const max = Math.ceil(Math.max(...pts.map((p) => p.d)) / 20) * 20;
+const sx = (d: number) => M.l + (d / max) * (W - M.l - M.r);
+// stack dots that would overlap, upward from the axis
+const placed: { x: number; y: number }[] = [];
+const dots = pts.map((p) => {
+  const x = sx(p.d);
+  let level = 0;
+  while (placed.some((q) => Math.abs(q.x - x) < 11 && q.y === level)) level++;
+  placed.push({ x, y: level });
+  return { ...p, x, level };
+});
+const top = Math.max(...dots.map((d) => d.level));
+const base = 40 + top * 12 + 16 + 48;
+const H = base + 46;
+const med = median(pts.map((p) => p.d));
+// the top three, labelled in a staircase: the lowest of them on the lowest step, so each
+// label ends at its own dot and its leader line drops without crossing another label
+const leaders = [...dots].sort((x, y) => y.d - x.d).slice(0, 3).sort((x, y) => x.d - y.d);
+const stepY = (i: number) => base - 30 - top * 12 - i * 16;
+---
+
+<figure class="fig">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Torque density of ${pts.length} actuators; median ${Math.round(med)} N·m/kg`}>
+    <line class="ink" x1={M.l} x2={W - M.r} y1={base} y2={base} />
+    {Array.from({ length: max / 20 + 1 }, (_, i) => i * 20).map((v) => (
+      <g>
+        <line class="thin" x1={sx(v)} x2={sx(v)} y1={base} y2={base + 5} />
+        <text x={sx(v)} y={base + 20} text-anchor="middle">{v}</text>
+      </g>
+    ))}
+    <text x={W - M.r} y={base + 38} text-anchor="end">N·m/kg →</text>
+    <line class="thin dash" x1={sx(med)} x2={sx(med)} y1="20" y2={base} />
+    <text x={sx(med) + 6} y="28">median {Math.round(med)}</text>
+    {
+      dots.map((d) => (
+        <a href={`/a/${d.a.id}/`} data-card={d.a.id} aria-label={`${shortVendor(d.a.vendor)} ${d.a.model}: ${Math.round(d.d)} N·m/kg`}>
+          <circle class:list={["dot", { hi: leaders.includes(d) }]} cx={d.x} cy={base - 8 - d.level * 12} r="5.5" />
+        </a>
+      ))
+    }
+    {leaders.map((d, i) => (
+      <g>
+        <text x={d.x - 4} y={stepY(i)} text-anchor="end" class="strong">
+          {shortVendor(d.a.vendor)} {d.a.model}
+        </text>
+        <line class="thin" x1={d.x} y1={stepY(i) - 4} x2={d.x} y2={base - 15 - d.level * 12} />
+      </g>
+    ))}
+  </svg>
+  <figcaption>Torque density for {pts.length} actuators, one dot each. Hover a dot for its card.</figcaption>
+</figure>

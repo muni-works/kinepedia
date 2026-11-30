@@ -1,0 +1,40 @@
+---
+// Gear ratio against torque density for every actuator that states both,
+// with the QDD zone (planetary or direct at 10:1 or less) shaded and QDD actuators solid.
+import { actuators, shortVendor } from "../../lib/data";
+import { headline, torqueDensity, isQdd, QDD_MAX_RATIO } from "../../lib/headline";
+
+const pts = actuators
+  .map((a) => ({ a, r: headline(a, "gear_ratio")?.value, d: torqueDensity(a)?.value }))
+  .filter((p): p is { a: (typeof actuators)[number]; r: number; d: number } => !!p.r && !!p.d && p.r > 0);
+const W = 640;
+const H = 300;
+const M = { l: 60, r: 20, t: 16, b: 40 };
+const R = [1, 3000];
+const D = [10, 200];
+const sx = (r: number) => M.l + ((Math.log10(r) - Math.log10(R[0])) / (Math.log10(R[1]) - Math.log10(R[0]))) * (W - M.l - M.r);
+const sy = (d: number) => H - M.b - ((Math.log10(d) - Math.log10(D[0])) / (Math.log10(D[1]) - Math.log10(D[0]))) * (H - M.t - M.b);
+const qdd = pts.filter((p) => isQdd(p.a)).length;
+---
+
+<figure class="fig">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Gear ratio against torque density for ${pts.length} actuators; ${qdd} qualify as QDD`}>
+    <rect class="shade" x={M.l} y={M.t} width={sx(QDD_MAX_RATIO) - M.l} height={H - M.t - M.b} />
+    <text x={M.l + 8} y={M.t + 16} class="strong">QDD zone</text>
+    <text x={M.l + 8} y={M.t + 30}>≤ {QDD_MAX_RATIO}:1</text>
+    {[1, 10, 100, 1000].map((r) => <line class="grid" x1={sx(r)} x2={sx(r)} y1={M.t} y2={H - M.b} />)}
+    {[10, 20, 50, 100, 200].map((d) => <line class="grid" y1={sy(d)} y2={sy(d)} x1={M.l} x2={W - M.r} />)}
+    {[1, 10, 100, 1000].map((r) => <text x={sx(r)} y={H - M.b + 18} text-anchor="middle">{r}:1</text>)}
+    {[10, 20, 50, 100, 200].map((d) => <text x={M.l - 8} y={sy(d) + 4} text-anchor="end">{d}</text>)}
+    <text x={W - M.r} y={H - 4} text-anchor="end">gear ratio →</text>
+    <text x={M.l - 44} y={M.t} text-anchor="end" transform={`rotate(-90 ${M.l - 44} ${M.t})`}>N·m/kg →</text>
+    {
+      pts.map((p) => (
+        <a href={`/a/${p.a.id}/`} data-card={p.a.id} aria-label={`${shortVendor(p.a.vendor)} ${p.a.model}`}>
+          <circle class:list={["dot", { hi: isQdd(p.a) }]} cx={sx(Math.min(Math.max(p.r, R[0]), R[1]))} cy={sy(Math.min(Math.max(p.d, D[0]), D[1]))} r="6" />
+        </a>
+      ))
+    }
+  </svg>
+  <figcaption>{pts.length} actuators with both a gear ratio and a torque density. Solid dots are the {qdd} that qualify as QDD; hover one for its card.</figcaption>
+</figure>

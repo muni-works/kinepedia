@@ -1,0 +1,44 @@
+schema_version: 0
+id: university-of-bonn/nimbro-op
+vendor: University of Bonn
+model: NimbRo-OP
+variant: null
+type: humanoid
+availability:
+  status: open_source
+  source: ais_uni_bonn_de
+  quote: "Hardware CAD files and initial software sources: Github"
+sources:
+  ais_uni_bonn_de:
+    url: https://ais.uni-bonn.de/nimbro/OP/NimbRo-OP.html
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 950
+      kind: claimed
+      source: ais_uni_bonn_de
+      vendor_term: Height
+      stated_unit: cm
+      quote: "Height: 95cm"
+      conditions:
+        note: first prototype
+  mass_kg:
+    - value: 6.6
+      kind: claimed
+      source: ais_uni_bonn_de
+      vendor_term: Weight
+      stated_unit: kg
+      quote: "Weight: 6.6kg"
+      conditions:
+        note: first prototype
+  dof:
+    - value: 20
+      kind: claimed
+      source: ais_uni_bonn_de
+      vendor_term: networked actuators
+      stated_unit: count
+      quote: 20 networked actuators (Robotis Dynamixel)
+aliases:
+  - NimbRo-OP (TeenSize)
+notes: TeenSize humanoid open platform from the Autonomous Intelligent Systems group (NimbRo); first prototype of the igus Humanoid Open Platform.

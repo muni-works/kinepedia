@@ -1,0 +1,63 @@
+---
+// How the common buses are wired: a terminated two-wire bus (CAN, CAN FD, RS-485), a line
+// that runs out and back through every node (EtherCAT), and a single-wire daisy chain (TTL).
+// Illustrations.
+const nodes = [200, 300, 400, 500];
+---
+
+<figure class="fig">
+  <svg viewBox="0 0 640 330" role="img" aria-label="Wiring of CAN or RS-485 bus, EtherCAT line, and TTL daisy chain">
+    <!-- CAN / RS-485 -->
+    <g transform="translate(0 20)">
+      <text x="0" y="0" class="strong">CAN · CAN FD · RS-485</text>
+      <text x="0" y="16">two wires, many nodes, a terminator at each end</text>
+      <rect class="ink paper" x="40" y="40" width="80" height="34" />
+      <text x="80" y="62" text-anchor="middle" class="strong">controller</text>
+      <line class="ink" x1="120" y1="50" x2="590" y2="50" />
+      <line class="ink" x1="120" y1="64" x2="590" y2="64" />
+      <rect class="fill" x="132" y="46" width="10" height="22" />
+      <rect class="fill" x="584" y="46" width="10" height="22" />
+      <text x="600" y="62">120 Ω</text>
+      {nodes.map((x) => (
+        <g>
+          <line class="thin" x1={x} y1="50" x2={x} y2="86" />
+          <line class="thin" x1={x + 10} y1="64" x2={x + 10} y2="86" />
+          <rect class="ink paper" x={x - 15} y="86" width="40" height="26" />
+          <circle class="thin" cx={x + 5} cy="99" r="7" />
+        </g>
+      ))}
+    </g>
+    <!-- EtherCAT -->
+    <g transform="translate(0 150)">
+      <text x="0" y="0" class="strong">EtherCAT</text>
+      <text x="0" y="16">one line through every node, processed on the fly, back to the master</text>
+      <rect class="ink paper" x="40" y="36" width="80" height="34" />
+      <text x="80" y="58" text-anchor="middle" class="strong">master</text>
+      {nodes.map((x, i) => (
+        <g>
+          <rect class="ink paper" x={x - 15} y="36" width="40" height="34" />
+          <circle class="thin" cx={x + 5} cy="53" r="7" />
+          <line class="ink" x1={i === 0 ? 120 : nodes[i - 1] + 25} y1="46" x2={x - 15} y2="46" />
+          <path class="fill" d={`M${x - 21} 42 L${x - 15} 46 L${x - 21} 50 Z`} />
+          <line class="thin dash" x1={i === 0 ? 120 : nodes[i - 1] + 25} y1="62" x2={x - 15} y2="62" />
+        </g>
+      ))}
+      <path class="thin" d="M525 46 H545 V62 H525" />
+    </g>
+    <!-- TTL -->
+    <g transform="translate(0 260)">
+      <text x="0" y="0" class="strong">TTL</text>
+      <text x="0" y="16">one shared signal wire, servo to servo</text>
+      <rect class="ink paper" x="40" y="30" width="80" height="34" />
+      <text x="80" y="52" text-anchor="middle" class="strong">controller</text>
+      {nodes.map((x, i) => (
+        <g>
+          <line class="ink" x1={i === 0 ? 120 : nodes[i - 1] + 25} y1="47" x2={x - 15} y2="47" />
+          <rect class="ink paper" x={x - 15} y="30" width="40" height="34" />
+          <rect class="thin" x={x - 5} y="38" width="20" height="18" />
+        </g>
+      ))}
+    </g>
+  </svg>
+  <figcaption>How each bus is wired. Illustrations; real buses add power, ground and connectors.</figcaption>
+</figure>

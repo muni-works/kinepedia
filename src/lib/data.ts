@@ -73,7 +73,33 @@ export const actuators: Actuator[] = Object.values(files)
 export const vendorSlug = (a: Actuator) => a.id.split("/")[0];
 // the vendor's name for tight places like tables: "Westwood Robotics" → "Westwood", "HEBI Robotics" → "HEBI"
 export const shortVendor = (name: string) => name.replace(/\s+Robotics$/i, "");
-export const vendors = [...new Map(actuators.map((a) => [vendorSlug(a), a.vendor])).entries()].map(([slug, name]) => ({ slug, name }));
+/** vendors that make actuators in the database */
+export const actuatorVendors = [...new Map(actuators.map((a) => [vendorSlug(a), a.vendor])).entries()].map(([slug, name]) => ({ slug, name }));
+
+// robots with records of their own (data/robots/<vendor>/<model>.yaml), as robot.schema.json
+export type RobotRecord = {
+  id: string;
+  vendor: string;
+  model: string;
+  variant?: string | null;
+  type: "humanoid" | "quadruped" | "arm" | "exoskeleton" | "mobile_manipulator" | "other";
+  availability: { status: "on_sale" | "preorder" | "announced" | "discontinued" | "open_source" | "research"; source: string; quote: string };
+  sources: Record<string, Source>;
+  specs?: Record<string, Claim[]>;
+  prices?: Price[];
+  actuators?: { actuator?: string; label: string; where?: string; source: string; quote: string }[];
+  aliases?: string[];
+  notes?: string;
+};
+const robotFiles = import.meta.glob("../../data/robots/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+export const robotRecords: RobotRecord[] = Object.values(robotFiles)
+  .map((raw) => parse(raw) as RobotRecord)
+  .sort((a, b) => a.id.localeCompare(b.id));
+
+/** every vendor: makers of actuators, of robots, or both (Unitree sells both) */
+export const vendors = [
+  ...new Map([...actuators.map((a) => [vendorSlug(a), a.vendor] as const), ...robotRecords.map((r) => [r.id.split("/")[0], r.vendor] as const)]).entries(),
+].map(([slug, name]) => ({ slug, name }));
 
 export type VendorClaim = { value: string; url: string; source_type: "vendor" | "third_party"; quote: string; retrieved: string; note?: string };
 export type Vendor = {

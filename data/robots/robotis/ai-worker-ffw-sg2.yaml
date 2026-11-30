@@ -1,0 +1,82 @@
+schema_version: 0
+id: robotis/ai-worker-ffw-sg2
+vendor: ROBOTIS
+model: AI Worker
+variant: FFW-SG2
+type: humanoid
+availability:
+  status: on_sale
+  source: robotis_us
+  quote: Contact us for pricing, configuration options, and deployment guidance.
+sources:
+  robotis_us:
+    url: https://www.robotis.us/collections/ai-worker
+    type: vendor
+    retrieved: 2026-11-30
+  ai_robotis_com:
+    url: https://ai.robotis.com/ai_worker/hardware_ai_worker.html
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1623
+      kind: claimed
+      source: ai_robotis_com
+      vendor_term: Dimensions (WxDxH)
+      stated_unit: mm
+      quote: Dimensions (WxDxH) 604x602x1,623 (mm)
+  mass_kg:
+    - value: 90
+      kind: claimed
+      source: ai_robotis_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 90 kg (198 lb)
+  dof:
+    - value: 25
+      kind: claimed
+      source: ai_robotis_com
+      vendor_term: Degrees of Freedom
+      stated_unit: count
+      quote: "Total: 25 DOF - Arm: 7 DOF x 2 - Gripper: 1 DOF x 2 - Head: 2 DOF x 1 - Lift: 1 DOF x 1 - Mobile: 6 DOF"
+      conditions:
+        note: includes 6 mobile-base DOF and grippers
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: ai_robotis_com
+      vendor_term: Arm Payload (Nominal)
+      stated_unit: kg
+      quote: Arm Payload (Nominal) 3.0 kg (single arm)
+      conditions:
+        note: nominal, single arm; 5.0 kg peak
+  walking_speed_m_s:
+    - value: 1.5
+      kind: claimed
+      source: ai_robotis_com
+      vendor_term: Mobile Operation Velocity
+      stated_unit: m/s
+      quote: Mobile Operation Velocity 1.5 m/s
+      conditions:
+        note: wheeled swerve-drive base
+  battery_wh:
+    - value: 2040
+      kind: claimed
+      source: ai_robotis_com
+      vendor_term: Battery
+      stated_unit: Wh
+      quote: "Battery: 25V, 80Ah (2,040Wh)"
+actuators:
+  - label: DYNAMIXEL-Y
+    where: arm joints 1-6, lift
+    source: ai_robotis_com
+    quote: "Arm Joint 1~6: DYNAMIXEL-Y Arm Joint 7: DYNAMIXEL-P Head: DYNAMIXEL-X Lift: DYNAMIXEL-Y"
+  - label: DYNAMIXEL-P
+    where: arm joint 7
+    source: ai_robotis_com
+    quote: "Arm Joint 1~6: DYNAMIXEL-Y Arm Joint 7: DYNAMIXEL-P Head: DYNAMIXEL-X Lift: DYNAMIXEL-Y"
+  - label: DYNAMIXEL-X
+    where: head
+    source: ai_robotis_com
+    quote: "Arm Joint 1~6: DYNAMIXEL-Y Arm Joint 7: DYNAMIXEL-P Head: DYNAMIXEL-X Lift: DYNAMIXEL-Y"
+notes: Wheeled (swerve-drive) semi-humanoid, dual 7-DOF arms. Listed in ROBOTIS US store with price on request. Stationary FFW-BG2 is Korea-only.

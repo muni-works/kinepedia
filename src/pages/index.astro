@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Explorer from "../components/Explorer.astro";
+import { actuatorExplore } from "../lib/explore";
 import RecordsTable from "../components/RecordsTable.astro";
 import HoverCard from "../components/HoverCard.astro";
 import { actuators } from "../lib/data";
@@ -10,7 +11,7 @@ import { actuators } from "../lib/data";
 <Base title="actuator.wiki — an open database of robotic actuators" description="Specs for robotic actuators, normalized and comparable, with a source for every value.">
   <section class="first">
 
-    <Explorer />
+    <Explorer data={actuatorExplore()} />
   </section>
 
   <section class="records">

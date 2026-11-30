@@ -1,11 +1,12 @@
 ---
 import Guide from "../../components/Guide.astro";
-import { torqueCoverage } from "../../lib/stats";
-const c = torqueCoverage();
+import TorqueSpeedFigure from "../../components/learn/TorqueSpeedFigure.astro";
+import CoverageFigure from "../../components/learn/CoverageFigure.astro";
 ---
 
 <Guide slug="torque-ratings">
-  <p>Most actuator datasheets give more than one torque, and the numbers can differ by a factor of three or more. They are not contradictions. Each describes a different limit.</p>
+  <p>Most actuator datasheets give more than one torque, and the numbers can differ by a factor of three or more. They are not contradictions. Each describes a different limit, and they sit on one picture.</p>
+  <TorqueSpeedFigure />
 
   <h2>Rated torque: what it can do all day</h2>
   <p>Rated, nominal or continuous torque is what the actuator can deliver without overheating. Torque comes from current, current makes heat in the windings, and the rated figure is where heat in balances heat out. Hold a load above it for long and the motor gets hot, and the driver usually cuts power to protect it.</p>
@@ -26,5 +27,5 @@ const c = torqueCoverage();
 
   <h2>How this site handles it</h2>
   <p>Every torque figure is stored as its own claim, with the vendor's wording and a quote, so nothing is silently merged. Tables show <strong>peak</strong> torque, falling back to stall torque, marked in blue, when no peak is published. When claims for the same figure disagree, the value is marked in amber and the actuator's page lists them all.</p>
-  <p class="data"><span class="label">From the records</span>Of {c.total} actuators, {c.peak} state a peak torque, {c.rated} a rated torque and {c.stall} a stall torque. {c.stallOnly} give stall torque but no peak.</p>
+  <CoverageFigure />
 </Guide>

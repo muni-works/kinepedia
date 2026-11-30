@@ -1,0 +1,79 @@
+schema_version: 0
+id: robotera/l7
+vendor: ROBOTERA
+model: L7
+variant: null
+type: humanoid
+availability:
+  status: preorder
+  source: aifitlab_com
+  quote: ROBOTERA L7 - ROBOTERA L7 is backordered and will ship as soon as it is back in stock
+sources:
+  aifitlab_com:
+    url: https://aifitlab.com/products/robotera-l7
+    type: vendor
+    retrieved: 2026-11-30
+  aifitlab_com_2:
+    url: https://aifitlab.com/products/robotera-l7.json
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1710
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Height
+      stated_unit: m
+      quote: Product Model ROBOTERA L7 Height 1.71 m
+  mass_kg:
+    - value: 65
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Weight (without dexterous hand)
+      stated_unit: Kg
+      quote: Weight (without dexterous hand) 65 Kg
+      conditions:
+        note: without dexterous hand
+  dof:
+    - value: 31
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Whole-body DOF (excluding dexterous hands)
+      stated_unit: DOF
+      quote: Whole-body DOF (excluding dexterous hands) 31
+      conditions:
+        note: excluding hands; 55 with dexterous hands
+  peak_joint_torque_nm:
+    - value: 400
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Knee Joint Peak Torque
+      stated_unit: N·m
+      quote: Knee Joint Peak Torque 400 N·m
+  payload_kg:
+    - value: 20
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Dual-arm Payload
+      stated_unit: Kg
+      quote: Dual-arm Payload (with arms flexed at 90 degrees) 20 Kg
+      conditions:
+        note: dual-arm, arms flexed at 90 degrees
+  walking_speed_m_s:
+    - value: 4
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Running Speed
+      stated_unit: m/s
+      quote: Running Speed 4 m/s
+      conditions:
+        note: running speed
+prices:
+  - amount: 100000
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"ROBOTERA L7","price":"100000.00"'
+    seller: aifitlab.com (reseller)
+    availability: backorder
+    note: listing says backordered
+notes: Legged (bipedal). Vendor site (robotera.com) is JavaScript-only; all data from a reseller listing. Battery stated only as 60 V 15 Ah (no Wh).

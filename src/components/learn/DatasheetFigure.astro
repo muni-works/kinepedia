@@ -1,0 +1,116 @@
+---
+// One actuator's datasheet as its vendor wrote it, next to how this site
+// stores each figure. Picks the record whose claims carry the most distinct vendor labels.
+import { actuators } from "../../lib/data";
+import { SPECS } from "../../lib/specs";
+import { fmt } from "../../lib/headline";
+
+type C = { value: number; vendor_term?: string; stated_unit?: string; quote?: string };
+const rowsOf = (a: (typeof actuators)[number]) =>
+  Object.entries(a.specs)
+    .filter(([k]) => SPECS[k])
+    .map(([k, cs]) => ({ k, c: (cs as C[]).find((c) => c.vendor_term) }))
+    .filter((r): r is { k: string; c: C } => !!r.c);
+const pick = [...actuators].sort((x, y) => rowsOf(y).length - rowsOf(x).length)[0];
+const ORDER = ["peak_torque_nm", "rated_torque_nm", "no_load_speed_rpm", "gear_ratio", "nominal_voltage_v", "rated_current_a", "torque_constant_nm_per_a", "mass_g", "backlash_arcmin", "encoder_counts_per_rev"];
+const rows = rowsOf(pick)
+  .sort((x, y) => (ORDER.indexOf(x.k) + 1 || 99) - (ORDER.indexOf(y.k) + 1 || 99))
+  .slice(0, 9);
+const name = `${pick.vendor} ${pick.model}${pick.variant ? ` ${pick.variant}` : ""}`;
+---
+
+<figure class="fig sheet-fig">
+  <div class="cols">
+    <div class="col">
+      <p class="hd">On the datasheet</p>
+      {
+        rows.map((r) => (
+          <p class="row">
+            <span class="term">{r.c.vendor_term}</span>
+            <span class="val">{r.c.stated_unit ?? ""}</span>
+          </p>
+        ))
+      }
+    </div>
+    <div class="arrows" aria-hidden="true">{rows.map(() => <span>→</span>)}</div>
+    <div class="col">
+      <p class="hd">On actuator.wiki</p>
+      {
+        rows.map((r) => (
+          <p class="row">
+            <span class="term">
+              <a href={`/learn/glossary/#${SPECS[r.k].label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}>{SPECS[r.k].label}</a>
+            </span>
+            <span class="val">
+              {fmt(r.c.value)} {SPECS[r.k].unit}
+            </span>
+          </p>
+        ))
+      }
+    </div>
+  </div>
+  <figcaption>
+    The <a href={`/a/${pick.id}/`}>{name}</a>, with each label and unit as its vendor wrote them, and the field and value (converted to one unit) it is stored as here.
+  </figcaption>
+</figure>
+
+<style>
+  .sheet-fig .cols {
+    display: grid;
+    grid-template-columns: 1fr 28px 1fr;
+    gap: 0 8px;
+    font: 400 13px/20px var(--mono);
+  }
+  .sheet-fig .col {
+    border: 1px solid var(--text);
+    background: var(--surface);
+  }
+  .sheet-fig .hd {
+    margin: 0;
+    padding: 6px 10px;
+    background: var(--text);
+    color: var(--bg);
+    font: 600 11px/16px var(--mono);
+  }
+  .sheet-fig .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0;
+    padding: 5px 10px;
+    border-top: 1px solid var(--line);
+    min-height: 31px;
+  }
+  .sheet-fig .term {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sheet-fig .val {
+    color: var(--label);
+    white-space: nowrap;
+  }
+  .sheet-fig .arrows {
+    display: flex;
+    flex-direction: column;
+    padding-top: 28px;
+  }
+  .sheet-fig .arrows span {
+    height: 31px;
+    line-height: 31px;
+    text-align: center;
+    color: var(--label);
+  }
+  .sheet-fig a {
+    color: inherit;
+  }
+  @media (max-width: 640px) {
+    .sheet-fig .cols {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .sheet-fig .arrows {
+      display: none;
+    }
+  }
+</style>

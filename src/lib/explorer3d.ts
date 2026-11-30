@@ -26,7 +26,7 @@ import {
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
 
-type Point = { id: string; vendor: string; name: string; v: Record<string, number> };
+type Point = { id: string; href: string; card: boolean; vendor: string; name: string; v: Record<string, number> };
 type Metric = { label: string; unit: string };
 type Axes = {
   domain: (vals: number[]) => number[];
@@ -190,8 +190,9 @@ export function mount3d(
   renderer.domElement.addEventListener("pointermove", (e) => {
     const p = pickAt(e);
     renderer.domElement.style.cursor = p ? "pointer" : "";
-    if (p) document.dispatchEvent(new CustomEvent("card:show", { detail: { id: p.id, x: e.clientX, y: e.clientY, from: stage } }));
+    if (p?.card) document.dispatchEvent(new CustomEvent("card:show", { detail: { id: p.id, x: e.clientX, y: e.clientY, from: stage } }));
     else if (hovered) document.dispatchEvent(new Event("card:hide"));
+    renderer.domElement.title = p && !p.card ? p.name : "";
     if ((p?.id ?? null) !== hovered) {
       hovered = p?.id ?? null;
       light();
@@ -207,7 +208,7 @@ export function mount3d(
   renderer.domElement.addEventListener("click", (e) => {
     if (down.distanceTo(new Vector2(e.clientX, e.clientY)) > 4) return; // that was a drag
     const p = pickAt(e as PointerEvent);
-    if (p) location.href = `/a/${p.id}/`;
+    if (p) location.href = p.href;
   });
 
   let frameId = 0;

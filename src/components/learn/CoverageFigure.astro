@@ -1,0 +1,33 @@
+---
+// How many actuators state each torque figure.
+import { torqueCoverage } from "../../lib/stats";
+const c = torqueCoverage();
+const rows = [
+  { k: "Peak torque", n: c.peak },
+  { k: "Rated torque", n: c.rated },
+  { k: "Stall torque", n: c.stall },
+];
+const W = 640;
+const x0 = 140;
+const x = (n: number) => x0 + (n / c.total) * (W - x0 - 60);
+---
+
+<figure class="fig">
+  <svg viewBox={`0 0 ${W} 130`} role="img" aria-label={`Of ${c.total} actuators: ${rows.map((r) => `${r.n} state ${r.k.toLowerCase()}`).join(", ")}`}>
+    {
+      rows.map((r, i) => (
+        <g transform={`translate(0 ${12 + i * 36})`}>
+          <text x={x0 - 12} y="17" text-anchor="end" class="strong">
+            {r.k}
+          </text>
+          <rect class="grid" x={x0} y="2" width={W - x0 - 60} height="22" />
+          <rect class="fill" x={x0} y="2" width={x(r.n) - x0} height="22" style="fill-opacity: 0.75" />
+          <text x={x(r.n) + 8} y="17">
+            {r.n}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+  <figcaption>How many of the <a href="/">{c.total} actuators</a> state each figure. {c.stallOnly} give only stall torque.</figcaption>
+</figure>

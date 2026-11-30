@@ -1,0 +1,42 @@
+schema_version: 0
+id: university-of-massachusetts-amherst/staccatoe
+vendor: University of Massachusetts Amherst
+model: StaccaToe
+variant: null
+type: other
+availability:
+  status: research
+  source: arxiv_org
+  quote: "We propose a new hopping robot, named StaccaToe: a human-scale single-leg robot that can perform stable balance control as well as explosive jump."
+sources:
+  arxiv_org:
+    url: https://arxiv.org/html/2404.05039v1
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1200
+      kind: claimed
+      source: arxiv_org
+      vendor_term: stands approximately ... tall
+      stated_unit: m
+      quote: It stands approximately 1.2 m
+  mass_kg:
+    - value: 16
+      kind: claimed
+      source: arxiv_org
+      vendor_term: weighs
+      stated_unit: kg
+      quote: tall (Fig. 2 (c)), weighs 16 kg
+  peak_joint_torque_nm:
+    - value: 100
+      kind: claimed
+      source: arxiv_org
+      vendor_term: knee joint torque
+      stated_unit: N m
+      quote: during the push-off phase, the knee joint generated over 100 N m
+      conditions:
+        note: measured at the knee during a jump with co-actuation; the knee actuator alone gives 80 N m after the belt reduction
+aliases:
+  - StaccaToe (single-leg robot)
+notes: Single-leg robot.

@@ -1,51 +1,28 @@
 ---
-// The explorer: any two specs against each other on log axes, or three as a 3D plot you can
-// turn. Marks are ink; pointing at a vendor (key or table row) lights its marks in the focus
-// colour, and clicking a vendor in the key keeps it lit (and narrows the table on the same page).
-// Mass against torque draws lines of constant torque density.
-import { actuators, vendorSlug, vendors, shortVendor } from "../lib/data";
-import { topTorque, headline, torqueDensity, nominalVoltages } from "../lib/headline";
+// The explorer: any two metrics against each other on log axes, or three as a 3D plot you can
+// turn. Fed by lib/explore.ts (actuators or robots). Marks are ink; pointing at a vendor (key or
+// table row) lights its marks in the focus colour, and clicking a vendor in the key keeps it lit
+// (and narrows the table on the same page). Actuators draw lines of constant torque density.
+import { shortVendor } from "../lib/data";
+import type { ExploreData } from "../lib/explore";
 
-const lowestUsd = (a: (typeof actuators)[number]) =>
-  (a.prices ?? []).filter((p) => p.currency === "USD").sort((x, y) => x.amount - y.amount)[0]?.amount;
-
-// every axis the explorer can use, in the same short names as the table's headings;
-// values are canonical units from the records (Peak is top torque: peak, or stall where no
-// peak is published; Current is peak current)
-const METRICS = {
-  mass: { label: "Mass", unit: "g", get: (a) => headline(a, "mass_g")?.value },
-  torque: { label: "Peak", unit: "N·m", get: (a) => topTorque(a)?.value },
-  rated: { label: "Rated", unit: "N·m", get: (a) => headline(a, "rated_torque_nm")?.value },
-  speed: { label: "Speed", unit: "rpm", get: (a) => headline(a, "no_load_speed_rpm")?.value },
-  density: { label: "Density", unit: "N·m/kg", get: (a) => torqueDensity(a)?.value },
-  price: { label: "Price", unit: "USD", get: lowestUsd },
-  ratio: { label: "Ratio", unit: ": 1", get: (a) => headline(a, "gear_ratio")?.value },
-  voltage: { label: "Voltage", unit: "V", get: (a) => nominalVoltages(a).at(-1) },
-  current: { label: "Current", unit: "A", get: (a) => headline(a, "peak_current_a")?.value },
-} satisfies Record<string, { label: string; unit: string; get: (a: (typeof actuators)[number]) => number | undefined }>;
-
-const points = actuators.map((a) => ({
-  id: a.id,
-  vendor: vendorSlug(a),
-  name: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`,
-  v: Object.fromEntries(
-    Object.entries(METRICS)
-      .map(([k, m]) => [k, m.get(a)])
-      .filter(([, v]) => typeof v === "number" && (v as number) > 0),
-  ),
-}));
-const metrics = Object.fromEntries(Object.entries(METRICS).map(([k, m]) => [k, { label: m.label, unit: m.unit }]));
+interface Props {
+  data: ExploreData;
+}
+const { data } = Astro.props;
+const { points, metrics, vendors, x: defaultX, y: defaultY, densityGuides } = data;
 const options = Object.entries(metrics);
+const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCase()}`;
 ---
 
 <figure class="explorer frame">
-  <div class="frame-bar"><span class="title">Peak vs mass</span></div>
+  <div class="frame-bar"><span class="title">{title}</span></div>
   <div class="controls" role="group" aria-label="Chart axes">
     <label><span>x</span>
-      <select name="x">{options.map(([k, m]) => <option value={k} selected={k === "mass"}>{m.label}</option>)}</select>
+      <select name="x">{options.map(([k, m]) => <option value={k} selected={k === defaultX}>{m.label}</option>)}</select>
     </label>
     <label><span>y</span>
-      <select name="y">{options.map(([k, m]) => <option value={k} selected={k === "torque"}>{m.label}</option>)}</select>
+      <select name="y">{options.map(([k, m]) => <option value={k} selected={k === defaultY}>{m.label}</option>)}</select>
     </label>
     <label><span>z</span>
       <select name="z">
@@ -55,9 +32,9 @@ const options = Object.entries(metrics);
     </label>
   </div>
   <div class="plot">
-    <svg viewBox="0 0 1000 560" role="img" aria-label="Scatter plot of actuators, log scales"></svg>
+    <svg viewBox="0 0 1000 560" role="img" aria-label={`Scatter plot of ${data.noun}, log scales`}></svg>
     <div class="stage3d" hidden></div>
-    <div class="key" role="group" aria-label="Vendors: point to light one, click to focus">
+    <div class:list={["key", { long: vendors.length > 14 }]} role="group" aria-label="Vendors: point to light one, click to focus">
       {
         vendors.map((v) => (
           <button type="button" data-vendor-toggle={v.slug} aria-pressed="false">
@@ -68,7 +45,7 @@ const options = Object.entries(metrics);
       }
     </div>
   </div>
-  <script type="application/json" id="explorer-data" set:html={JSON.stringify({ points, metrics })} />
+  <script type="application/json" id="explorer-data" set:html={JSON.stringify({ points, metrics, densityGuides })} />
 </figure>
 
 <style>
@@ -236,6 +213,14 @@ const options = Object.entries(metrics);
     background: var(--surface);
     border: 1px solid var(--line);
   }
+  /* a long key would cover the marks: it wraps in a row under the plot instead */
+  .key.long {
+    position: static;
+    flex-flow: row wrap;
+    gap: 2px 6px;
+    border-width: 1px 0 0;
+    padding: 8px 12px;
+  }
   .key button {
     display: inline-flex;
     align-items: center;
@@ -286,12 +271,13 @@ const options = Object.entries(metrics);
 </style>
 
 <script>
-  type Point = { id: string; vendor: string; name: string; v: Record<string, number> };
+  type Point = { id: string; href: string; card: boolean; vendor: string; name: string; v: Record<string, number> };
   type Metric = { label: string; unit: string };
   const root = document.querySelector<HTMLElement>(".explorer")!;
-  const { points, metrics } = JSON.parse(document.getElementById("explorer-data")!.textContent!) as {
+  const { points, metrics, densityGuides } = JSON.parse(document.getElementById("explorer-data")!.textContent!) as {
     points: Point[];
     metrics: Record<string, Metric>;
+    densityGuides?: { x: string; y: string[] };
   };
   const svg = root.querySelector<SVGSVGElement>("svg")!;
   const stage3d = root.querySelector<HTMLElement>(".stage3d")!;
@@ -339,7 +325,7 @@ const options = Object.entries(metrics);
     svg.toggleAttribute("data-lit", lit.size > 0);
     svg.querySelectorAll<SVGAElement>(".pt").forEach((p) => {
       p.classList.toggle("lit", lit.has(p.dataset.vendor!));
-      p.classList.toggle("here", p.dataset.card === hereId);
+      p.classList.toggle("here", p.dataset.point === hereId);
       if (lit.has(p.dataset.vendor!)) p.parentNode!.append(p); // lit marks draw on top
     });
     keys.forEach((k) => k.classList.toggle("lit", k.dataset.vendorToggle === hoverVendor));
@@ -357,10 +343,11 @@ const options = Object.entries(metrics);
       light();
     });
   });
-  document.querySelectorAll<HTMLTableRowElement>("#records tbody tr").forEach((row) => {
+  // rows of the table on the same page (actuators or robots) light their vendor too
+  document.querySelectorAll<HTMLTableRowElement>("#records tbody tr, #robots tbody tr").forEach((row) => {
     row.addEventListener("pointerenter", () => {
       hoverVendor = row.dataset.vendor!;
-      hereId = row.querySelector<HTMLElement>("[data-card]")?.dataset.card ?? null;
+      hereId = row.dataset.point ?? row.querySelector<HTMLElement>("[data-card]")?.dataset.card ?? null;
       light();
     });
     row.addEventListener("pointerleave", () => ((hoverVendor = null), (hereId = null), light()));
@@ -391,7 +378,7 @@ const options = Object.entries(metrics);
     svg.append(defs, grid);
 
     // mass against torque: lines of constant torque density, torque = d × mass in kg
-    if (x === "mass" && (y === "torque" || y === "rated")) {
+    if (densityGuides && x === densityGuides.x && densityGuides.y.includes(y)) {
       const guides = el("g", { class: "guides", "clip-path": "url(#plot-area)" });
       const labels = el("g", { class: "guide-labels" });
       const angle = -(Math.atan2((H - M.t - M.b) / (Math.log10(Y[1]) - Math.log10(Y[0])), (W - M.l - M.r) / (Math.log10(X[1]) - Math.log10(X[0]))) * 180) / Math.PI;
@@ -417,7 +404,7 @@ const options = Object.entries(metrics);
 
     const marks = el("g", { class: "marks" });
     for (const p of shown) {
-      const a = el("a", { href: `/a/${p.id}/`, "data-card": p.id, "data-vendor": p.vendor, class: "pt", "aria-label": `${p.name}: ${metrics[x].label} ${p.v[x]} ${metrics[x].unit}, ${metrics[y].label} ${p.v[y]} ${metrics[y].unit}` });
+      const a = el("a", { href: p.href, ...(p.card ? { "data-card": p.id } : { title: p.name }), "data-point": p.id, "data-vendor": p.vendor, class: "pt", "aria-label": `${p.name}: ${metrics[x].label} ${p.v[x]} ${metrics[x].unit}, ${metrics[y].label} ${p.v[y]} ${metrics[y].unit}` });
       const [cx, cy] = [sx(p.v[x]), sy(p.v[y])];
       a.append(el("circle", { class: "hit", cx, cy, r: 15 }), el("circle", { class: "mark", cx, cy, r: 6.5 }));
       marks.append(a);

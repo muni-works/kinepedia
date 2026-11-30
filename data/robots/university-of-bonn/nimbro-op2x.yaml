@@ -1,0 +1,40 @@
+schema_version: 0
+id: university-of-bonn/nimbro-op2x
+vendor: University of Bonn
+model: NimbRo-OP2X
+variant: null
+type: humanoid
+availability:
+  status: open_source
+  source: ar5iv_labs_arxiv_org
+  quote: Both the hardware [ 17 ] and software components [ 18 ] of the robot are completely open-source.
+sources:
+  ar5iv_labs_arxiv_org:
+    url: https://ar5iv.labs.arxiv.org/html/2010.09308
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1350
+      kind: claimed
+      source: ar5iv_labs_arxiv_org
+      vendor_term: height
+      stated_unit: cm
+      quote: With a height of 135 cm
+  mass_kg:
+    - value: 19
+      kind: claimed
+      source: ar5iv_labs_arxiv_org
+      vendor_term: weight
+      stated_unit: kg
+      quote: weight of only 19 kg
+  dof:
+    - value: 18
+      kind: claimed
+      source: ar5iv_labs_arxiv_org
+      vendor_term: joints
+      stated_unit: count
+      quote: The robot is equipped with 34 actuators, organized into 18 joints
+      conditions:
+        note: 34 actuators drive 18 joints
+notes: Adult-size 3D-printed open-source humanoid from the AIS group, University of Bonn.

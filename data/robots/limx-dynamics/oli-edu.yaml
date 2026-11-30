@@ -1,0 +1,92 @@
+schema_version: 0
+id: limx-dynamics/oli-edu
+vendor: LimX Dynamics
+model: Oli
+variant: EDU
+type: humanoid
+availability:
+  status: on_sale
+  source: knoxlabs_com
+  quote: '"available":true,"name":"LimX Oli Full-Size Humanoid Robot"'
+sources:
+  knoxlabs_com:
+    url: https://www.knoxlabs.com/products/limx-oli-full-size-humanoid-robot.js
+    type: vendor
+    retrieved: 2026-11-30
+  limxdynamics_com:
+    url: https://www.limxdynamics.com/en/products/oli/spec
+    type: vendor
+    retrieved: 2026-11-30
+  knoxlabs_com_2:
+    url: https://www.knoxlabs.com/products/limx-oli-full-size-humanoid-robot.json
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1650
+      kind: claimed
+      source: limxdynamics_com
+      vendor_term: Height
+      stated_unit: cm
+      quote: Height 165cm / 5'5" 165cm / 5'5"
+  mass_kg:
+    - value: 55
+      kind: claimed
+      source: limxdynamics_com
+      vendor_term: Weight (Battery Included)
+      stated_unit: kg
+      quote: Weight (Battery Included) ≤55kg / 121.3lbs ≤55kg / 121.3lbs
+      conditions:
+        note: stated as ≤55kg
+  dof:
+    - value: 31
+      kind: claimed
+      source: limxdynamics_com
+      vendor_term: Active DoF (Total)
+      stated_unit: DoF
+      quote: Active DoF (Total) 31 31
+      conditions:
+        note: excludes end effectors
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: limxdynamics_com
+      vendor_term: Maximum Load Capacity (Single Arm)
+      stated_unit: kg
+      quote: Maximum Load Capacity (Single Arm) 3kg / 6.6lbs 3kg / 6.6lbs
+      conditions:
+        note: single arm
+  walking_speed_m_s:
+    - value: 1.39
+      kind: claimed
+      source: limxdynamics_com
+      vendor_term: Maximum Moving Speed
+      stated_unit: km/h
+      quote: Maximum Moving Speed 5km/h 5km/h
+      conditions:
+        note: max; 5 km/h converted
+  peak_joint_torque_nm:
+    - value: 150
+      kind: claimed
+      source: limxdynamics_com
+      vendor_term: Maximum Joint Torque
+      stated_unit: N·m
+      quote: Maximum Joint Torque [1] 150N·m 150N·m
+      conditions:
+        note: highest-torque motor
+  runtime_h:
+    - value: 1.5
+      kind: claimed
+      source: limxdynamics_com
+      vendor_term: Battery Life
+      stated_unit: h
+      quote: Battery Life About 1.5h About 1.5h
+prices:
+  - amount: 69999.99
+    currency: USD
+    source: knoxlabs_com_2
+    quote: '"title":"Default Title","price":"69999.99"'
+    seller: Knoxlabs
+    availability: in_stock
+    note: Knoxlabs reseller listing 'LimX Oli Full-Size Humanoid Robot'; edition not stated in the price row
+notes: Legged (bipedal). Vendor spec page covers Oli EDU; vendor 'Buy Now' links to contact form, so price is from a US reseller (Knoxlabs). Launch press cited RMB 158,000 starting price (not recorded; press source).

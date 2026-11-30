@@ -1,0 +1,58 @@
+schema_version: 0
+id: seeed-studio/rebot-arm-b601-rs
+vendor: Seeed Studio
+model: reBot Arm B601-RS
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: seeedstudio_com
+  quote: "reBot Arm B601-RS Assembled with Gripper (without power supply) SKU: 100019336 $1799.00"
+sources:
+  seeedstudio_com:
+    url: https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  dof:
+    - value: 7
+      kind: claimed
+      source: seeedstudio_com
+      vendor_term: Degrees of Freedom
+      stated_unit: count
+      quote: Degrees of Freedom 6+1
+      conditions:
+        note: 6 arm joints + gripper
+  payload_kg:
+    - value: 2.5
+      kind: claimed
+      source: seeedstudio_com
+      vendor_term: Payload (Rated load)
+      stated_unit: kg
+      quote: Payload 2.5kg （Rated load） 5kg（Maximum load）
+      conditions:
+        note: rated
+    - value: 5
+      kind: claimed
+      source: seeedstudio_com
+      vendor_term: Payload (Maximum load)
+      stated_unit: kg
+      quote: Payload 2.5kg （Rated load） 5kg（Maximum load）
+      conditions:
+        note: maximum
+  mass_kg:
+    - value: 6.7
+      kind: claimed
+      source: seeedstudio_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 6.7kg Servos ROBSTRIDE 06 x3
+prices:
+  - amount: 1799
+    currency: USD
+    source: seeedstudio_com
+    quote: "reBot Arm B601-RS Assembled with Gripper (without power supply) SKU: 100019336 $1799.00"
+    seller: Seeed Studio
+    availability: unknown
+    note: assembled with gripper, without power supply (power adapter kit $79.00 extra)
+notes: Also published as open-source hardware/software by Seeed.

@@ -1,0 +1,39 @@
+---
+// Reflected inertia grows with the square of the gear ratio: the same rotor feels 81× heavier
+// through 9:1 and 10 000× through 100:1. Pure arithmetic, drawn on log axes.
+const W = 640;
+const H = 250;
+const M = { l: 70, r: 30, t: 20, b: 40 };
+const lx = (n: number) => M.l + (Math.log10(n) / Math.log10(200)) * (W - M.l - M.r);
+const ly = (v: number) => H - M.b - (Math.log10(v) / Math.log10(40000)) * (H - M.t - M.b);
+const curve = Array.from({ length: 60 }, (_, i) => 10 ** ((i / 59) * Math.log10(200))).map((n) => `${lx(n).toFixed(1)},${ly(n * n).toFixed(1)}`).join(" ");
+const marks = [
+  { n: 9, label: "QDD, 9:1", sub: "81×", end: false },
+  { n: 100, label: "harmonic, 100:1", sub: "10 000×", end: true },
+];
+---
+
+<figure class="fig">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Reflected inertia multiplier equals gear ratio squared: 81 times at 9 to 1, 10000 times at 100 to 1">
+    {[1, 10, 100].map((n) => <line class="grid" x1={lx(n)} x2={lx(n)} y1={M.t} y2={H - M.b} />)}
+    {[1, 100, 10000].map((v) => <line class="grid" y1={ly(v)} y2={ly(v)} x1={M.l} x2={W - M.r} />)}
+    {[1, 10, 100].map((n) => <text x={lx(n)} y={H - M.b + 18} text-anchor="middle">{n}:1</text>)}
+    {[1, 100, 10000].map((v) => <text x={M.l - 8} y={ly(v) + 4} text-anchor="end">{v}×</text>)}
+    <text x={W - M.r} y={H - 4} text-anchor="end">gear ratio →</text>
+    <polyline class="ink" points={curve} />
+    {
+      marks.map((m) => (
+        <g>
+          <circle class="fill" cx={lx(m.n)} cy={ly(m.n * m.n)} r="4.5" />
+          <text x={lx(m.n) + (m.end ? -12 : 10)} y={ly(m.n * m.n) + 4} text-anchor={m.end ? "end" : "start"} class="strong">
+            {m.label}
+          </text>
+          <text x={lx(m.n) + (m.end ? -12 : 10)} y={ly(m.n * m.n) + 18} text-anchor={m.end ? "end" : "start"}>
+            {m.sub} the rotor's inertia
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+  <figcaption>How heavy the motor feels from the output: <b>ratio²</b> times its own inertia. Arithmetic, not measurement.</figcaption>
+</figure>

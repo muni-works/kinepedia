@@ -1,0 +1,90 @@
+schema_version: 0
+id: agibot/a2-lite
+vendor: AGIBOT
+model: A2 Lite
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: store_agibot_com
+  quote: '"available":true,"name":"AGIBOT A2 Lite"'
+sources:
+  store_agibot_com:
+    url: https://store.agibot.com/products/a2-lite.js
+    type: vendor
+    retrieved: 2026-11-30
+  agibot_com:
+    url: https://www.agibot.com/products/A2_Ultra
+    type: vendor
+    retrieved: 2026-11-30
+  store_agibot_com_2:
+    url: https://store.agibot.com/products/a2-lite.json
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1690
+      kind: claimed
+      source: agibot_com
+      vendor_term: Height
+      stated_unit: cm
+      quote: Height 169cm 169cm
+  mass_kg:
+    - value: 64
+      kind: claimed
+      source: agibot_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight ≈69kg ≈64kg
+      conditions:
+        note: A2 Lite; A2 Ultra ≈69kg
+  dof:
+    - value: 23
+      kind: claimed
+      source: agibot_com
+      vendor_term: Total DOF
+      stated_unit: DOF
+      quote: Total DOF 40 23
+      conditions:
+        note: A2 Lite; A2 Ultra 40
+  peak_joint_torque_nm:
+    - value: 270
+      kind: claimed
+      source: agibot_com
+      vendor_term: Peak Knee Torque
+      stated_unit: N·m
+      quote: Peak Knee Torque 270N·m 270N·m
+  walking_speed_m_s:
+    - value: 0.8
+      kind: claimed
+      source: agibot_com
+      vendor_term: Speed
+      stated_unit: m/s
+      quote: Speed Max 1.2m/s Max 0.8m/s
+      conditions:
+        note: A2 Lite max; A2 Ultra max 1.2m/s
+  payload_kg:
+    - value: 2
+      kind: claimed
+      source: agibot_com
+      vendor_term: Max Arm Load
+      stated_unit: kg
+      quote: Max Arm Load ≈2kg ≈2kg
+  runtime_h:
+    - value: 1.5
+      kind: claimed
+      source: agibot_com
+      vendor_term: Battery Life
+      stated_unit: h
+      quote: "Battery Life Standing : 3h, Walking : 1.5h+ Standing : 4.5h Walking : 1.5h+"
+      conditions:
+        note: walking 1.5h+; A2 Lite standing 4.5h
+prices:
+  - amount: 44560
+    currency: USD
+    source: store_agibot_com_2
+    quote: '"title":"AGIBOT A2 Lite" ... "title":"Default Title","price":"44560.00"'
+    seller: AGIBOT Store (store.agibot.com)
+    availability: in_stock
+    note: Shopify store currency USD
+notes: Legged (bipedal) full-size. Specs from the A2 Ultra product page's A2 Ultra vs A2 LITE table (no separate A2 Lite page).

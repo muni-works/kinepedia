@@ -104,4 +104,39 @@ for (const file of vendorFiles) {
 }
 if (vendorFiles.length) console.log(`${vendorFiles.length - vendorFailures}/${vendorFiles.length} vendor files valid`);
 
-if (failures.length > 0 || files.length === 0 || vendorFailures > 0) process.exit(1);
+// robot records: schema check, id matches path, every source referenced and every reference known
+const robotDir = join(root, "data", "robots");
+const validateRobot = ajv.compile(JSON.parse(readFileSync(join(root, "schema", "robot.schema.json"), "utf8")));
+const robotFiles = process.argv[2] ? [] : (() => {
+  try {
+    return yamlFiles(robotDir);
+  } catch {
+    return [];
+  }
+})();
+let robotFailures = 0;
+for (const file of robotFiles) {
+  type R = { id: string; sources: Record<string, unknown>; availability: { source: string }; specs?: Record<string, Claim[]>; prices?: { source: string }[]; actuators?: { source: string }[] };
+  const doc = parse(readFileSync(file, "utf8")) as R;
+  const errors = validateRobot(doc) ? [] : (validateRobot.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
+  if (!errors.length) {
+    const expected = relative(robotDir, file).replace(/\.yaml$/, "");
+    if (doc.id !== expected) errors.push(`id "${doc.id}" does not match path (expected "${expected}")`);
+    const known = new Set(Object.keys(doc.sources));
+    const used = new Set<string>();
+    const ref = (k: string, where: string) => (used.add(k), known.has(k) || errors.push(`${where}: unknown source "${k}"`));
+    ref(doc.availability.source, "availability");
+    for (const [k, cs] of Object.entries(doc.specs ?? {})) cs.forEach((c, i) => (ref(c.source, `specs.${k}[${i}]`), !c.quote && errors.push(`specs.${k}[${i}]: claimed value needs a quote`)));
+    (doc.prices ?? []).forEach((p, i) => ref(p.source, `prices[${i}]`));
+    (doc.actuators ?? []).forEach((x, i) => ref(x.source, `actuators[${i}]`));
+    for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
+  }
+  if (errors.length) {
+    robotFailures++;
+    console.error(`✗ ${relative(root, file)}`);
+    for (const error of errors) console.error(`    ${error}`);
+  }
+}
+if (robotFiles.length) console.log(`${robotFiles.length - robotFailures}/${robotFiles.length} robot files valid`);
+
+if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || robotFailures > 0) process.exit(1);

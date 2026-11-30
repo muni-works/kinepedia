@@ -43,7 +43,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "reading-datasheets",
     title: "How to read an actuator datasheet",
-    description: "Every common datasheet field explained, with the different words vendors use for the same thing, taken from the records.",
+    description: "Every common datasheet field explained, with the different words vendors use for the same thing.",
     topics: [],
   },
 ];

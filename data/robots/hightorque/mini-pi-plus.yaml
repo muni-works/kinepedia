@@ -1,0 +1,84 @@
+schema_version: 0
+id: hightorque/mini-pi-plus
+vendor: HighTorque Robotics
+model: Mini Pi+
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: store_hightorque_cn
+  quote: '"available":true,"name":"Pi Plus Pro (NVIDIA Jetson Orin NX + D435i Camera) - Pi plus (RK3588)"'
+sources:
+  store_hightorque_cn:
+    url: https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus.js
+    type: vendor
+    retrieved: 2026-11-30
+  store_hightorque_cn_2:
+    url: https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus.json
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 680
+      kind: claimed
+      source: store_hightorque_cn_2
+      vendor_term: Standing dimensions
+      stated_unit: mm
+      quote: Standing at 680 mm and weighing 15.4 kg
+  mass_kg:
+    - value: 15.4
+      kind: claimed
+      source: store_hightorque_cn_2
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Standing at 680 mm and weighing 15.4 kg
+      conditions:
+        note: Base; Pro 15.6 kg
+  dof:
+    - value: 22
+      kind: claimed
+      source: store_hightorque_cn_2
+      vendor_term: Degrees of freedom
+      stated_unit: DOF
+      quote: is a 22-DOF small-scale humanoid robot platform
+  peak_joint_torque_nm:
+    - value: 21
+      kind: claimed
+      source: store_hightorque_cn_2
+      vendor_term: Max joint torque
+      stated_unit: Nm
+      quote: "joint torque: 21 Nm"
+  walking_speed_m_s:
+    - value: 1.1
+      kind: claimed
+      source: store_hightorque_cn_2
+      vendor_term: Max speed
+      stated_unit: m/s
+      quote: "speed: 1.1 m/s"
+      conditions:
+        note: max speed
+  runtime_h:
+    - value: 1
+      kind: claimed
+      source: store_hightorque_cn_2
+      vendor_term: Operating time
+      stated_unit: min
+      quote: "time: 60 min"
+      conditions:
+        note: 60 min
+prices:
+  - amount: 6000
+    currency: USD
+    source: store_hightorque_cn_2
+    quote: '"title":"Pi plus (RK3588)","price":"6000.00"'
+    seller: HighTorque official store (store.hightorque.cn)
+    availability: in_stock
+    note: Base (RK3588)
+  - amount: 8000
+    currency: USD
+    source: store_hightorque_cn_2
+    quote: '"title":"Pi plus Pro(NVIDIA Jetson Orin NX + D435i Camera)","price":"8000.00"'
+    seller: HighTorque official store (store.hightorque.cn)
+    availability: in_stock
+    note: Pro (Jetson Orin NX + RealSense D435i)
+notes: Legged (bipedal), small-scale (680 mm) humanoid. Battery stated as 21.6V / 4500mAh (no Wh given, not computed).

@@ -2,6 +2,7 @@
 import Guide from "../../components/Guide.astro";
 import { byDrive, r1 } from "../../lib/stats";
 import { listHref } from "../../lib/topics";
+import GearsFigure from "../../components/learn/GearsFigure.astro";
 const d = byDrive();
 const rows = ["planetary", "harmonic", "cycloidal", "spur", "direct"].filter((t) => d[t]);
 const fmt = (n: number, suffix = "") => (Number.isNaN(n) ? "" : `${r1(n)}${suffix}`);
@@ -9,6 +10,7 @@ const fmt = (n: number, suffix = "") => (Number.isNaN(n) ? "" : `${r1(n)}${suffi
 
 <Guide slug="gear-types">
   <p>The gearbox decides much of an actuator's character: how much torque it gets from its motor, how much play the output has, whether it can be pushed back by hand, and how big it is. Four types cover nearly every robot actuator.</p>
+  <GearsFigure />
 
   <h2>Planetary</h2>
   <p>A central sun gear drives several planet gears that roll inside a ring gear. Planetary stages are compact, efficient and cheap to make, and a single stage gives roughly 3:1 to 10:1. That range is exactly what <a href="/learn/quasi-direct-drive/">quasi-direct drive</a> actuators want, so planetary is the most common choice for legged robots. Higher ratios stack stages, adding backlash and losing back-drivability.</p>
@@ -25,7 +27,7 @@ const fmt = (n: number, suffix = "") => (Number.isNaN(n) ? "" : `${r1(n)}${suffi
   <h2>Direct drive</h2>
   <p>No gearbox at all: the motor is the actuator. Perfect back-drivability and no backlash, but torque density is low, so direct drive is mostly found where weight matters less than transparency.</p>
 
-  <h2>From the records</h2>
+  <h2>By drive type</h2>
   <p>Medians across the actuators in the database, by recorded drive type. Small groups are noisy, and many vendors don't state the drive type at all.</p>
   <table>
     <thead><tr><th>Drive</th><th>Actuators</th><th>Gear ratio</th><th>Torque density</th><th>Mass</th></tr></thead>

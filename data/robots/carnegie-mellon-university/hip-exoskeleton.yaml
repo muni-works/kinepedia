@@ -1,0 +1,34 @@
+schema_version: 0
+id: carnegie-mellon-university/hip-exoskeleton
+vendor: Carnegie Mellon University
+model: Hip exoskeleton
+variant: null
+type: exoskeleton
+availability:
+  status: research
+  source: arxiv_org
+  quote: We developed a robotic hip exoskeleton capable of applying bilateral torque
+sources:
+  arxiv_org:
+    url: https://arxiv.org/html/2606.17455
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  mass_kg:
+    - value: 4.5
+      kind: claimed
+      source: arxiv_org
+      vendor_term: total mass
+      stated_unit: kg
+      quote: The device had a total mass of 4.5 kg
+  peak_joint_torque_nm:
+    - value: 22
+      kind: claimed
+      source: arxiv_org
+      vendor_term: joint torque
+      stated_unit: N·m
+      quote: provided joint torque up to 22 N·m in the sagittal plane
+      conditions:
+        note: sagittal plane
+aliases:
+  - Robotic hip exoskeleton (unnamed)

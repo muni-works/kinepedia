@@ -1,0 +1,892 @@
+{
+ "robots": [
+  {
+   "vendor": "I2RT",
+   "model": "YAM",
+   "variant": null,
+   "used_in_name": "YAM / YAM Pro / YAM Ultra / Big YAM",
+   "type": "arm",
+   "product_url": "https://i2rt.com/",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.roboticscenter.ai/store/product/i2rt-yam-6dof",
+    "quote": "i2rt YAM 6-DOF Robot Arm $2,999.00 In stock Buy"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 6,
+     "stated_unit": "count",
+     "vendor_term": "six-DOF",
+     "url": "https://github.com/i2rt-robotics/i2rt",
+     "source_type": "vendor",
+     "quote": "Every arm is six-DOF except the two `yam_7dof_*` arms."
+    },
+    {
+     "key": "mass_kg",
+     "value": 4.292,
+     "stated_unit": "kg",
+     "vendor_term": "Arm mass",
+     "url": "https://github.com/i2rt-robotics/i2rt",
+     "source_type": "vendor",
+     "quote": "| YAM | `yam` | 4.292 kg | 0.807 m |",
+     "conditions": "arm only; \"Arm mass\" excludes the gripper and tips"
+    },
+    {
+     "key": "mass_kg",
+     "value": 5.02,
+     "stated_unit": "kg",
+     "vendor_term": "Arm weight (including gripper)",
+     "url": "https://www.roboticscenter.ai/store/product/i2rt-yam-6dof",
+     "source_type": "reseller",
+     "quote": "Arm weight (including gripper): 5.02 kg"
+    },
+    {
+     "key": "payload_kg",
+     "value": 2,
+     "stated_unit": "kg",
+     "vendor_term": "Nominal Payload",
+     "url": "https://www.roboticscenter.ai/store/product/i2rt-yam-6dof",
+     "source_type": "reseller",
+     "quote": "Nominal Payload: 2 kg"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 2999,
+     "currency": "USD",
+     "url": "https://www.roboticscenter.ai/store/product/i2rt-yam-6dof",
+     "quote": "i2rt YAM 6-DOF Robot Arm $2,999.00 In stock",
+     "seller": "Robotics Center",
+     "availability": "in_stock",
+     "note": "base YAM; international inbound shipping extra"
+    }
+   ],
+   "note": "Record covers the YAM family named in the actuator records; YAM Pro, YAM Ultra and Big YAM are separate arms in the I2RT SDK (YAM Ultra 2 adds a DM4340 on joint 4). Specs and price are for the base YAM. i2rt.com blocks non-JS fetches, so a reseller page is cited."
+  },
+  {
+   "vendor": "Shockley",
+   "model": "10-DOF bipedal robot",
+   "variant": null,
+   "used_in_name": "10-DOF bipedal robot built on the RDK X5 (Shockley's design)",
+   "type": "other",
+   "product_url": "https://forum-en.d-robotics.cc/t/zero-to-one-the-guide-to-building-a-bipedal-robot-with-the-rdk-x5/484",
+   "availability": {
+    "status": "open_source",
+    "url": "https://forum-en.d-robotics.cc/t/zero-to-one-the-guide-to-building-a-bipedal-robot-with-the-rdk-x5/484",
+    "quote": "Today, I am open-sourcing this low-cost, miniaturized 10-DOF bipedal robot solution."
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 10,
+     "stated_unit": "count",
+     "vendor_term": "active DOFs",
+     "url": "https://forum-en.d-robotics.cc/t/zero-to-one-the-guide-to-building-a-bipedal-robot-with-the-rdk-x5/484",
+     "source_type": "vendor",
+     "quote": "It features a lower-body-only configuration with 10 active DOFs, keeping the total weight strictly around 8kg."
+    },
+    {
+     "key": "mass_kg",
+     "value": 8,
+     "stated_unit": "kg",
+     "vendor_term": "total weight",
+     "url": "https://forum-en.d-robotics.cc/t/zero-to-one-the-guide-to-building-a-bipedal-robot-with-the-rdk-x5/484",
+     "source_type": "vendor",
+     "quote": "It features a lower-body-only configuration with 10 active DOFs, keeping the total weight strictly around 8kg.",
+     "conditions": "approximate (\"around 8kg\")"
+    }
+   ],
+   "prices": [],
+   "note": "Unnamed lower-body-only biped (legs only); community build posted on the D-Robotics forum with code repos."
+  },
+  {
+   "vendor": "Suzhou University of Technology",
+   "model": "8006DOG",
+   "variant": null,
+   "used_in_name": "ROBOCON 2026 quadruped (Team 2, '8006DOG')",
+   "type": "quadruped",
+   "product_url": "https://github.com/Childhood-zml/ROBOCON2026-8006DOG",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/Childhood-zml/ROBOCON2026-8006DOG/blob/main/README_EN.md",
+    "quote": "Open-source project for the 2026 ROBOCON quadruped robot (Team 2) of Suzhou University of Technology"
+   },
+   "claims": [],
+   "prices": [],
+   "note": "ROBOCON 2026 competition quadruped (Team 2). Firmware published, but the repo has no LICENSE file and asks users to contact the author before reuse."
+  },
+  {
+   "vendor": "Suzhou University of Technology",
+   "model": "8009DOG",
+   "variant": null,
+   "used_in_name": "ROBOCON 2025 quadruped (Team 2, '8009DOG')",
+   "type": "quadruped",
+   "product_url": "https://github.com/Childhood-zml/ROBOCON2025-8009DOG",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/Childhood-zml/ROBOCON2025-8009DOG/blob/main/README_EN.md",
+    "quote": "Open-source sorting for the 2025 Robocon quadruped robot (Team 2) project of Suzhou University of Technology"
+   },
+   "claims": [],
+   "prices": [],
+   "note": "ROBOCON 2025 competition quadruped (Team 2); firmware archived by a later team member. No LICENSE file in the repo."
+  },
+  {
+   "vendor": "University of Bonn",
+   "model": "NimbRo-OP",
+   "variant": null,
+   "used_in_name": "NimbRo-OP (TeenSize)",
+   "type": "humanoid",
+   "product_url": "https://ais.uni-bonn.de/nimbro/OP/NimbRo-OP.html",
+   "availability": {
+    "status": "open_source",
+    "url": "https://ais.uni-bonn.de/nimbro/OP/NimbRo-OP.html",
+    "quote": "Hardware CAD files and initial software sources: Github"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 950,
+     "stated_unit": "cm",
+     "vendor_term": "Height",
+     "url": "https://ais.uni-bonn.de/nimbro/OP/NimbRo-OP.html",
+     "source_type": "vendor",
+     "quote": "Height: 95cm",
+     "conditions": "first prototype"
+    },
+    {
+     "key": "mass_kg",
+     "value": 6.6,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://ais.uni-bonn.de/nimbro/OP/NimbRo-OP.html",
+     "source_type": "vendor",
+     "quote": "Weight: 6.6kg",
+     "conditions": "first prototype"
+    },
+    {
+     "key": "dof",
+     "value": 20,
+     "stated_unit": "count",
+     "vendor_term": "networked actuators",
+     "url": "https://ais.uni-bonn.de/nimbro/OP/NimbRo-OP.html",
+     "source_type": "vendor",
+     "quote": "20 networked actuators (Robotis Dynamixel)"
+    }
+   ],
+   "prices": [],
+   "note": "TeenSize humanoid open platform from the Autonomous Intelligent Systems group (NimbRo); first prototype of the igus Humanoid Open Platform."
+  },
+  {
+   "vendor": "University of Bonn",
+   "model": "NimbRo-OP2",
+   "variant": null,
+   "used_in_name": "NimbRo-OP2",
+   "type": "humanoid",
+   "product_url": "https://ar5iv.arxiv.org/html/1809.11144",
+   "availability": {
+    "status": "open_source",
+    "url": "https://ar5iv.arxiv.org/html/1809.11144",
+    "quote": "In this work, we introduce NimbRo-OP2, an affordable, fully open-source platform in terms of both hardware and software."
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1345,
+     "stated_unit": "mm",
+     "vendor_term": "Height & Weight",
+     "url": "https://ar5iv.arxiv.org/html/1809.11144",
+     "source_type": "vendor",
+     "quote": "Height & Weight 1345 mm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 18,
+     "stated_unit": "kg",
+     "vendor_term": "weight",
+     "url": "https://ar5iv.arxiv.org/html/1809.11144",
+     "source_type": "vendor",
+     "quote": "Being almost 135 cm tall and only 18 kg in weight",
+     "conditions": "abstract value; the spec table gives 17.5 kg"
+    }
+   ],
+   "prices": [],
+   "note": "Adult-size 3D-printed open humanoid from the AIS group, University of Bonn."
+  },
+  {
+   "vendor": "Pollen Robotics",
+   "model": "Reachy",
+   "variant": "2021",
+   "used_in_name": "Reachy (2019/2021 arm)",
+   "type": "humanoid",
+   "product_url": "https://pollen-robotics.github.io/reachy-2021-docs/",
+   "availability": {
+    "status": "open_source",
+    "url": "https://hackaday.com/2021/01/14/reachy-the-open-source-robot-says-bonjour/",
+    "quote": "Pollen Robotics has open sourced a lot of Reachy details"
+   },
+   "claims": [
+    {
+     "key": "mass_kg",
+     "value": 6.2,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/general-specs",
+     "source_type": "vendor",
+     "quote": "Weight: 6.2kg without metal fixation",
+     "conditions": "full/starter kit, without metal fixation"
+    },
+    {
+     "key": "payload_kg",
+     "value": 0.5,
+     "stated_unit": "g",
+     "vendor_term": "Maximum payload",
+     "url": "https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/arm-specs",
+     "source_type": "vendor",
+     "quote": "Maximum payload: 500g (this may vary depending on the holding and duration configuration)",
+     "conditions": "per arm"
+    }
+   ],
+   "prices": [],
+   "note": "Upper-body humanoid (torso, arms, head). Specs from the Reachy 2021 docs; open-source status from Hackaday coverage. No current sale or discontinuation statement found; superseded by Reachy 2."
+  },
+  {
+   "vendor": "Kåre Halvorsen (Zenta)",
+   "model": "MX-Phoenix",
+   "variant": null,
+   "used_in_name": "MX-Phoenix hexapod",
+   "type": "other",
+   "product_url": "https://laughingsquid.com/?p=656197",
+   "availability": {
+    "status": "research",
+    "url": "https://laughingsquid.com/?p=656197",
+    "quote": "has created the MX-Phoenix , a 3D printed spider inspired hexapod robot that uses 18 different motors to crawl over uneven ground"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 18,
+     "stated_unit": "count",
+     "vendor_term": "motors",
+     "url": "https://laughingsquid.com/?p=656197",
+     "source_type": "independent",
+     "quote": "I’ll use 6 MX-64T as coxa servos and 12 MX-106T for the femur and tibia sections.",
+     "conditions": "6 coxa + 12 femur/tibia servos (sum)"
+    }
+   ],
+   "prices": [],
+   "note": "Personal hobby hexapod by a Norwegian engineer, covered by a blog; not offered for sale and no published design found. \"research\" here means a one-off prototype."
+  },
+  {
+   "vendor": "University of Bonn",
+   "model": "NimbRo-OP2X",
+   "variant": null,
+   "used_in_name": "NimbRo-OP2X",
+   "type": "humanoid",
+   "product_url": "https://ar5iv.labs.arxiv.org/html/2010.09308",
+   "availability": {
+    "status": "open_source",
+    "url": "https://ar5iv.labs.arxiv.org/html/2010.09308",
+    "quote": "Both the hardware [ 17 ] and software components [ 18 ] of the robot are completely open-source."
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1350,
+     "stated_unit": "cm",
+     "vendor_term": "height",
+     "url": "https://ar5iv.labs.arxiv.org/html/2010.09308",
+     "source_type": "vendor",
+     "quote": "With a height of 135 cm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 19,
+     "stated_unit": "kg",
+     "vendor_term": "weight",
+     "url": "https://ar5iv.labs.arxiv.org/html/2010.09308",
+     "source_type": "vendor",
+     "quote": "weight of only 19 kg"
+    },
+    {
+     "key": "dof",
+     "value": 18,
+     "stated_unit": "count",
+     "vendor_term": "joints",
+     "url": "https://ar5iv.labs.arxiv.org/html/2010.09308",
+     "source_type": "vendor",
+     "quote": "The robot is equipped with 34 actuators, organized into 18 joints",
+     "conditions": "34 actuators drive 18 joints"
+    }
+   ],
+   "prices": [],
+   "note": "Adult-size 3D-printed open-source humanoid from the AIS group, University of Bonn."
+  },
+  {
+   "vendor": "Jess Moss",
+   "model": "Koch v1.1",
+   "variant": "Follower Arm",
+   "used_in_name": "Koch v1.1 (follower arm)",
+   "type": "arm",
+   "product_url": "https://github.com/jess-moss/koch-v1-1",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/jess-moss/koch-v1-1",
+    "quote": "This page contains the instructions to build a low-cost robot arm."
+   },
+   "claims": [],
+   "prices": [],
+   "note": "Improved version of Alexander Koch's low-cost arm; repo also covers the leader arm. Apache-2.0 per GitHub."
+  },
+  {
+   "vendor": "Alexander Koch",
+   "model": "Low-Cost Robot Arm",
+   "variant": "Follower Arm",
+   "used_in_name": "Low-Cost Robot Arm (Koch v1.0, follower)",
+   "type": "arm",
+   "product_url": "https://github.com/AlexanderKoch-Koch/low_cost_robot",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/AlexanderKoch-Koch/low_cost_robot",
+    "quote": "This repository contains the files to build and control a low-cost robot arm"
+   },
+   "claims": [],
+   "prices": [],
+   "note": "Koch v1.0; repo also covers a leader arm. The ~$250 figure is a build cost, not a sale price."
+  },
+  {
+   "vendor": "University of California, Berkeley",
+   "model": "GELLO",
+   "variant": null,
+   "used_in_name": "GELLO teleoperation controller",
+   "type": "other",
+   "product_url": "https://wuphilipp.github.io/gello/",
+   "availability": {
+    "status": "open_source",
+    "url": "https://arxiv.org/html/2309.13037",
+    "quote": "All software and hardware are open-sourced and can be found on our website"
+   },
+   "claims": [],
+   "prices": [],
+   "note": "Low-cost teleoperation controller (scaled kinematic replica of the target arm). Worklist listed it as research; the paper states it is open-sourced."
+  },
+  {
+   "vendor": "Westwood Robotics",
+   "model": "EN02-OP",
+   "variant": null,
+   "used_in_name": "EN02-OP end-effector / gripper",
+   "type": "other",
+   "product_url": "https://github.com/Westwood-Robotics/EN02-OP",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/Westwood-Robotics/EN02-OP",
+    "quote": "EN02-OP is the Open Source 3-Finger End-Effector created by Westwood Robotics"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 7,
+     "stated_unit": "count",
+     "vendor_term": "7DoF",
+     "url": "https://github.com/Westwood-Robotics/EN02-OP",
+     "source_type": "vendor",
+     "quote": "A very simple yet versital 7DoF design is adopter"
+    }
+   ],
+   "prices": [],
+   "note": "3-finger end-effector used on THEMIS; official version available on request (no public price). GPL-3.0."
+  },
+  {
+   "vendor": "ROBOTIS",
+   "model": "OMX-AI",
+   "variant": null,
+   "used_in_name": "ROBOTIS OMX-AI (leader and follower)",
+   "type": "arm",
+   "product_url": "https://www.generationrobots.com/en/404372-robotis-omx-ai-robotic-arm.html",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.generationrobots.com/en/404372-robotis-omx-ai-robotic-arm.html",
+    "quote": "Robotis | A-000000-07850 €444.00 VAT incl. ... Delivery within 3 to 4 weeks Add to cart"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 6,
+     "stated_unit": "count",
+     "vendor_term": "Degrees of Freedom (DOF)",
+     "url": "https://www.generationrobots.com/en/404372-robotis-omx-ai-robotic-arm.html",
+     "source_type": "reseller",
+     "quote": "Degrees of Freedom (DOF) 5 + 1 gripper 5 + 1 gripper",
+     "conditions": "5 arm joints + 1 gripper, for both leader and follower"
+    },
+    {
+     "key": "mass_kg",
+     "value": 0.56,
+     "stated_unit": "g",
+     "vendor_term": "Weight",
+     "url": "https://www.generationrobots.com/en/404372-robotis-omx-ai-robotic-arm.html",
+     "source_type": "reseller",
+     "quote": "Weight 360 g 560 g",
+     "conditions": "follower; leader is 360 g"
+    },
+    {
+     "key": "mass_kg",
+     "value": 0.36,
+     "stated_unit": "g",
+     "vendor_term": "Weight",
+     "url": "https://www.generationrobots.com/en/404372-robotis-omx-ai-robotic-arm.html",
+     "source_type": "reseller",
+     "quote": "Weight 360 g 560 g",
+     "conditions": "leader"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 444,
+     "currency": "EUR",
+     "url": "https://www.generationrobots.com/en/404372-robotis-omx-ai-robotic-arm.html",
+     "quote": "Robotis | A-000000-07850 €444.00 VAT incl.",
+     "seller": "Generation Robots",
+     "availability": "unknown",
+     "note": "VAT incl. (€370.00 excl.); delivery within 3 to 4 weeks; listing does not say whether leader and follower are both included"
+    }
+   ]
+  },
+  {
+   "vendor": "ROBOTIS",
+   "model": "OpenMANIPULATOR-X",
+   "variant": null,
+   "used_in_name": "OpenMANIPULATOR-X",
+   "type": "arm",
+   "product_url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/overview/",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.generationrobots.com/en/403344-openmanipulator-rm-x52-tnm-robot-arm-with-servo-motors.html",
+    "quote": "OpenManipulator RM-X52-TNM robot arm (with servo motors) Robotis | A-000000-04142 €1,739.56 VAT incl. ... Add to cart"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 5,
+     "stated_unit": "count",
+     "vendor_term": "DOF",
+     "url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+     "source_type": "vendor",
+     "quote": "DOF - 5 (4 DOF + 1 DOF Gripper)",
+     "conditions": "4 arm joints + 1 gripper"
+    },
+    {
+     "key": "payload_kg",
+     "value": 0.5,
+     "stated_unit": "g",
+     "vendor_term": "Payload",
+     "url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+     "source_type": "vendor",
+     "quote": "Payload g 500"
+    },
+    {
+     "key": "mass_kg",
+     "value": 0.7,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+     "source_type": "vendor",
+     "quote": "Weight kg (lb) 0.70 (1.54)"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 1739.56,
+     "currency": "EUR",
+     "url": "https://www.generationrobots.com/en/403344-openmanipulator-rm-x52-tnm-robot-arm-with-servo-motors.html",
+     "quote": "Robotis | A-000000-04142 €1,739.56 VAT incl.",
+     "seller": "Generation Robots",
+     "availability": "unknown",
+     "note": "RM-X52-TNM, with servo motors; VAT incl.; delivery time on request"
+    }
+   ],
+   "note": "Sold as RM-X52-TNM."
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "model": "WidowX 250 S",
+   "variant": null,
+   "used_in_name": "Interbotix WidowX 250 6DOF",
+   "type": "arm",
+   "product_url": "https://www.trossenrobotics.com/widowx-250",
+   "availability": {
+    "status": "discontinued",
+    "url": "https://www.trossenrobotics.com/widowx-250",
+    "quote": "THIS PRODUCT HAS BEEN DISCONTINUED WidowX 250 S"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 6,
+     "stated_unit": "count",
+     "vendor_term": "Degrees of Freedom",
+     "url": "https://www.trossenrobotics.com/widowx-250",
+     "source_type": "vendor",
+     "quote": "WidowX 250 S Features 650mm Reach 1300mm Span 6 Degrees of Freedom 250g Payload"
+    },
+    {
+     "key": "payload_kg",
+     "value": 0.25,
+     "stated_unit": "g",
+     "vendor_term": "Payload",
+     "url": "https://www.trossenrobotics.com/widowx-250",
+     "source_type": "vendor",
+     "quote": "WidowX 250 S Features 650mm Reach 1300mm Span 6 Degrees of Freedom 250g Payload"
+    }
+   ],
+   "prices": [],
+   "note": "Interbotix X-Series arm, documented as \"WidowX-250 6DOF\" (docs.trossenrobotics.com)."
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "model": "ViperX 300 S",
+   "variant": null,
+   "used_in_name": "Interbotix ViperX 300 6DOF",
+   "type": "arm",
+   "product_url": "https://www.trossenrobotics.com/viperx-300",
+   "availability": {
+    "status": "discontinued",
+    "url": "https://www.trossenrobotics.com/viperx-300",
+    "quote": "THIS PRODUCT HAS BEEN DISCONTINUED ViperX 300 S"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 6,
+     "stated_unit": "count",
+     "vendor_term": "Degrees of Freedom",
+     "url": "https://www.trossenrobotics.com/viperx-300",
+     "source_type": "vendor",
+     "quote": "ViperX 300 S Features 750mm Reach 1500mm Span 6 Degrees of Freedom 750g Payload"
+    },
+    {
+     "key": "payload_kg",
+     "value": 0.75,
+     "stated_unit": "g",
+     "vendor_term": "Payload",
+     "url": "https://www.trossenrobotics.com/viperx-300",
+     "source_type": "vendor",
+     "quote": "ViperX 300 S Features 750mm Reach 1500mm Span 6 Degrees of Freedom 750g Payload"
+    }
+   ],
+   "prices": [],
+   "note": "Interbotix X-Series arm, documented as \"ViperX-300 6DOF\" (docs.trossenrobotics.com)."
+  },
+  {
+   "vendor": "Stanford University",
+   "model": "ALOHA",
+   "variant": null,
+   "used_in_name": "ALOHA",
+   "type": "other",
+   "product_url": "https://tonyzhaozh.github.io/aloha/",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/tonyzhaozh/aloha",
+    "quote": "ALOHA: A Low-cost Open-source Hardware System for Bimanual Teleoperation"
+   },
+   "claims": [],
+   "prices": [],
+   "note": "Bimanual teleoperation and data-collection rig built from Interbotix arms (Tony Zhao et al.; Stanford University, UC Berkeley, Meta). A kit is also sold by Trossen Robotics."
+  },
+  {
+   "vendor": "K-Scale Labs",
+   "model": "K-Bot",
+   "variant": null,
+   "used_in_name": "K-Bot",
+   "type": "humanoid",
+   "product_url": "https://github.com/kscalelabs/kbot",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/kscalelabs/kbot",
+    "quote": "K-Bot is an open-source humanoid robot from K-Scale Labs."
+   },
+   "claims": [],
+   "prices": [],
+   "note": "Hardware CERN-OHL-S, software GPL v3 per the repo. kscale.dev returned empty pages, so no store or spec page could be cited."
+  },
+  {
+   "vendor": "Virgile Batto",
+   "model": "LeRobot Humanoid",
+   "variant": null,
+   "used_in_name": "LeRobot Humanoid",
+   "type": "humanoid",
+   "product_url": "https://github.com/Virgileboat/lerobot-humanoid-hardware",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/Virgileboat/lerobot-humanoid-hardware",
+    "quote": "This repo stores the practical build assets needed to reproduce the robot hardware"
+   },
+   "claims": [],
+   "prices": [],
+   "note": "Current hardware repo covers the biped platform only (upper body out of scope for now). Apache-2.0 per GitHub."
+  },
+  {
+   "vendor": "Seeed Studio",
+   "model": "reBot Arm B601-RS",
+   "variant": null,
+   "used_in_name": "reBot Arm B601-RS",
+   "type": "arm",
+   "product_url": "https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html",
+    "quote": "reBot Arm B601-RS Assembled with Gripper (without power supply) SKU: 100019336 $1799.00"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 7,
+     "stated_unit": "count",
+     "vendor_term": "Degrees of Freedom",
+     "url": "https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html",
+     "source_type": "vendor",
+     "quote": "Degrees of Freedom 6+1",
+     "conditions": "6 arm joints + gripper"
+    },
+    {
+     "key": "payload_kg",
+     "value": 2.5,
+     "stated_unit": "kg",
+     "vendor_term": "Payload (Rated load)",
+     "url": "https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html",
+     "source_type": "vendor",
+     "quote": "Payload 2.5kg （Rated load） 5kg（Maximum load）",
+     "conditions": "rated"
+    },
+    {
+     "key": "payload_kg",
+     "value": 5,
+     "stated_unit": "kg",
+     "vendor_term": "Payload (Maximum load)",
+     "url": "https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html",
+     "source_type": "vendor",
+     "quote": "Payload 2.5kg （Rated load） 5kg（Maximum load）",
+     "conditions": "maximum"
+    },
+    {
+     "key": "mass_kg",
+     "value": 6.7,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html",
+     "source_type": "vendor",
+     "quote": "Weight 6.7kg Servos ROBSTRIDE 06 x3"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 1799,
+     "currency": "USD",
+     "url": "https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html",
+     "quote": "reBot Arm B601-RS Assembled with Gripper (without power supply) SKU: 100019336 $1799.00",
+     "seller": "Seeed Studio",
+     "availability": "unknown",
+     "note": "assembled with gripper, without power supply (power adapter kit $79.00 extra)"
+    }
+   ],
+   "note": "Also published as open-source hardware/software by Seeed."
+  },
+  {
+   "vendor": "Alessio Pagliai",
+   "model": "Primo",
+   "variant": null,
+   "used_in_name": "Primo",
+   "type": "humanoid",
+   "product_url": "https://github.com/AlessioPagliai/primo",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/AlessioPagliai/primo",
+    "quote": "Open source humanoid robot. ... Still in design, not built yet: shared now so it can be built together."
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1400,
+     "stated_unit": "m",
+     "vendor_term": "height",
+     "url": "https://github.com/AlessioPagliai/primo",
+     "source_type": "vendor",
+     "quote": "height ≈ 1.40 m",
+     "conditions": "design estimate; not yet built"
+    },
+    {
+     "key": "mass_kg",
+     "value": 45,
+     "stated_unit": "kg",
+     "vendor_term": "finished estimate",
+     "url": "https://github.com/AlessioPagliai/primo",
+     "source_type": "vendor",
+     "quote": "purchased mass 33 kg, finished estimate ≈ 45 kg",
+     "conditions": "design estimate; purchased parts 33 kg"
+    },
+    {
+     "key": "dof",
+     "value": 30,
+     "stated_unit": "count",
+     "vendor_term": "DoF",
+     "url": "https://github.com/AlessioPagliai/primo",
+     "source_type": "vendor",
+     "quote": "30 DoF: legs 6 + 6, arms 7 + 7, waist 2, neck 2",
+     "conditions": "design; excludes hands"
+    },
+    {
+     "key": "battery_wh",
+     "value": 421,
+     "stated_unit": "Wh",
+     "vendor_term": "Li-ion",
+     "url": "https://github.com/AlessioPagliai/primo",
+     "source_type": "vendor",
+     "quote": "48 V 13S2P Li-ion 421 Wh",
+     "conditions": "design"
+    }
+   ],
+   "prices": [],
+   "note": "Design-stage open-source humanoid (CC0), not built yet; repo links to River Family (riverfamily.art). Cost figures in the README are build estimates, not prices."
+  },
+  {
+   "vendor": "Berkeley Humanoids",
+   "model": "Berkeley Humanoid Lite V2",
+   "variant": "lite_biped",
+   "used_in_name": "Berkeley Humanoid Lite V2 (lite_biped legs)",
+   "type": "humanoid",
+   "product_url": "https://github.com/berkeley-humanoids/lite_description",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/berkeley-humanoids/lite_description",
+    "quote": "This repository has the robot descriptions of the Berkeley Humanoid Lite V2, an open-source humanoid"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 14,
+     "stated_unit": "count",
+     "vendor_term": "DoF",
+     "url": "https://github.com/berkeley-humanoids/lite_description",
+     "source_type": "vendor",
+     "quote": "`lite_biped` | V2 legs: 3-DoF hip, knee, 3-DoF ankle, and the battery chest | 14",
+     "conditions": "lite_biped variant (legs-only floating base); full-body lite is 72 incl. hands"
+    }
+   ],
+   "prices": [],
+   "note": "lite_biped is the legs-only V2 configuration with RobStride actuators. Specs of the earlier V1 (3D-printed gearboxes) are not used."
+  },
+  {
+   "vendor": "The University of Tokyo",
+   "model": "MEVION",
+   "variant": null,
+   "used_in_name": "MEVION (dual-arm data collection system)",
+   "type": "other",
+   "product_url": "https://github.com/haraduka/mevion",
+   "availability": {
+    "status": "open_source",
+    "url": "https://arxiv.org/html/2607.17970",
+    "quote": "we developed MEVION, a low-cost and open-source dual-arm robot data collection system capable of generating greater force and speed."
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 6,
+     "stated_unit": "count",
+     "vendor_term": "6-DoF",
+     "url": "https://arxiv.org/html/2607.17970",
+     "source_type": "vendor",
+     "quote": "MEVION is equipped with four 6-DoF arms with parallel grippers.",
+     "conditions": "per arm; four arms (two leader, two follower)"
+    },
+    {
+     "key": "mass_kg",
+     "value": 7.0,
+     "stated_unit": "kg",
+     "vendor_term": "weighs",
+     "url": "https://arxiv.org/html/2607.17970",
+     "source_type": "vendor",
+     "quote": "Each arm weighs 7.0 kg and has a maximum torque of 60 Nm",
+     "conditions": "per arm"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 60,
+     "stated_unit": "Nm",
+     "vendor_term": "maximum torque",
+     "url": "https://arxiv.org/html/2607.17970",
+     "source_type": "vendor",
+     "quote": "Each arm weighs 7.0 kg and has a maximum torque of 60 Nm"
+    },
+    {
+     "key": "payload_kg",
+     "value": 7.6,
+     "stated_unit": "kg",
+     "vendor_term": "peak payload at maximum extension",
+     "url": "https://arxiv.org/html/2607.17970",
+     "source_type": "vendor",
+     "quote": "The peak payload at maximum extension is 7.6 kg for MEVION",
+     "conditions": "peak, at maximum extension"
+    }
+   ],
+   "prices": [],
+   "note": "Leader-follower bimanual data collection system (JSK lab). USD 14,000 is the paper's build cost, not a price."
+  },
+  {
+   "vendor": "The University of Tokyo",
+   "model": "MEVIUS2",
+   "variant": null,
+   "used_in_name": "MEVIUS2",
+   "type": "quadruped",
+   "product_url": "https://github.com/haraduka/mevius2",
+   "availability": {
+    "status": "open_source",
+    "url": "https://arxiv.org/html/2603.22031",
+    "quote": "we developed MEVIUS2, an open-source quadruped robot with a size comparable to Boston Dynamics’ Spot"
+   },
+   "claims": [
+    {
+     "key": "mass_kg",
+     "value": 22.9,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://arxiv.org/html/2603.22031",
+     "source_type": "vendor",
+     "quote": "MEVIUS2 (this study) 22.9 kg 0.30 m"
+    },
+    {
+     "key": "dof",
+     "value": 12,
+     "stated_unit": "count",
+     "vendor_term": "motors",
+     "url": "https://arxiv.org/html/2603.22031",
+     "source_type": "vendor",
+     "quote": "MEVIUS2 uses 12 Robstride03 motors, each with a continuous torque of 20 Nm and a peak torque of 60 Nm."
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 60,
+     "stated_unit": "Nm",
+     "vendor_term": "peak torque",
+     "url": "https://arxiv.org/html/2603.22031",
+     "source_type": "vendor",
+     "quote": "MEVIUS2 uses 12 Robstride03 motors, each with a continuous torque of 20 Nm and a peak torque of 60 Nm.",
+     "conditions": "motor peak torque"
+    },
+    {
+     "key": "runtime_h",
+     "value": 1,
+     "stated_unit": "hour",
+     "vendor_term": "continuous operation",
+     "url": "https://arxiv.org/html/2603.22031",
+     "source_type": "vendor",
+     "quote": "approximately one hour of continuous operation is possible",
+     "conditions": "approximate"
+    }
+   ],
+   "prices": [],
+   "note": "Spot-sized metal quadruped (JSK lab). ~13k USD is a build cost, not a price."
+  }
+ ],
+ "not_included": []
+}

@@ -1,0 +1,28 @@
+schema_version: 0
+id: university-of-michigan/m-blue
+vendor: University of Michigan
+model: M-BLUE
+variant: null
+type: exoskeleton
+availability:
+  status: research
+  source: arxiv_org
+  quote: This paper introduces the Modular Backdrivable Lower-limb Unloading Exoskeleton (M-BLUE), which implements high torque, low mechanical impedance actuators on commercial orthoses
+sources:
+  arxiv_org:
+    url: https://arxiv.org/html/2110.01562
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  peak_joint_torque_nm:
+    - value: 30
+      kind: claimed
+      source: arxiv_org
+      vendor_term: torque up to
+      stated_unit: Nm
+      quote: the analysis suggests that the actuator can provide torque up to 30 Nm
+      conditions:
+        note: from the authors' actuator analysis, per joint actuator
+aliases:
+  - Modular backdrivable powered hip and knee orthoses
+notes: Gregg lab; hip and/or knee configurations.

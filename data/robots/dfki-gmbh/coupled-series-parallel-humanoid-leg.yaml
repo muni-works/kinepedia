@@ -1,0 +1,33 @@
+schema_version: 0
+id: dfki-gmbh/coupled-series-parallel-humanoid-leg
+vendor: DFKI GmbH
+model: Coupled series-parallel humanoid leg
+variant: null
+type: other
+availability:
+  status: research
+  source: arxiv_org
+  quote: This paper presents a novel series-parallel leg design combining a knee parallel mechanism, an ankle parallel mechanism, and a nonlinear knee-ankle coupling
+sources:
+  arxiv_org:
+    url: https://arxiv.org/html/2610.16604
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  dof:
+    - value: 6
+      kind: claimed
+      source: arxiv_org
+      vendor_term: actuated degrees of freedom
+      stated_unit: count
+      quote: which is equipped with 6 ... actuated degrees of freedom (DOF)
+  mass_kg:
+    - value: 6.1
+      kind: claimed
+      source: arxiv_org
+      vendor_term: weighs
+      stated_unit: kg
+      quote: designed to be lightweight and weighs approximately 6.1
+aliases:
+  - Humanoid leg with nonlinear parallel-mechanism coupling (unnamed)
+notes: Single humanoid leg; DFKI Robotics Innovation Center with University of Bremen.

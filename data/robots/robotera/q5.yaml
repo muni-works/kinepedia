@@ -1,0 +1,68 @@
+schema_version: 0
+id: robotera/q5
+vendor: ROBOTERA
+model: Q5
+variant: null
+type: humanoid
+availability:
+  status: preorder
+  source: aifitlab_com
+  quote: ROBOTERA Q5 - ROBOTERA Q5 is backordered and will ship as soon as it is back in stock
+sources:
+  aifitlab_com:
+    url: https://aifitlab.com/products/robotera-q5
+    type: vendor
+    retrieved: 2026-11-30
+  aifitlab_com_2:
+    url: https://aifitlab.com/products/robotera-q5.json
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1650
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Overall Dimensions (Standing)
+      stated_unit: mm
+      quote: Overall Dimensions (Standing) 582*519*1650 mm
+  mass_kg:
+    - value: 70
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Weight
+      stated_unit: Kg
+      quote: Weight 70 Kg Arm Span 1380 mm
+  dof:
+    - value: 44
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: DoF(Degree of Freedom)
+      stated_unit: DoF
+      quote: DoF(Degree of Freedom) 44 Weight 70 Kg
+  payload_kg:
+    - value: 10
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Max Dual-Arm Payload
+      stated_unit: kg
+      quote: Max Dual-Arm Payload 10 kg
+      conditions:
+        note: dual-arm
+  runtime_h:
+    - value: 4
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Load Runtime
+      stated_unit: hour
+      quote: Load Runtime ＞4 hour
+      conditions:
+        note: stated as >4 hour under load
+prices:
+  - amount: 105000
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"ROBOTERA Q5","price":"105000.00"'
+    seller: aifitlab.com (reseller)
+    availability: backorder
+    note: listing says backordered
+notes: Wheeled-base humanoid upper body (service robot). Vendor site is JavaScript-only; all data from a reseller listing.

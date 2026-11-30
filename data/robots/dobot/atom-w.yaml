@@ -1,0 +1,39 @@
+schema_version: 0
+id: dobot/atom-w
+vendor: DOBOT
+model: ATOM-W
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: openelab_io
+  quote: '"available":true,"name":"DOBOT ATOM-W Wheeled Humanoid Robot for Embodied AI - Standard Version"'
+sources:
+  openelab_io:
+    url: https://openelab.io/products/dobot-atom-w-wheeled-humanoid.js
+    type: vendor
+    retrieved: 2026-11-30
+  openelab_io_2:
+    url: https://openelab.io/products/dobot-atom-w-wheeled-humanoid.json
+    type: reseller
+    retrieved: 2026-11-30
+specs:
+  dof:
+    - value: 20
+      kind: claimed
+      source: openelab_io_2
+      vendor_term: DoF excluding hands
+      stated_unit: DoF
+      quote: "The listed platform has 20 DoF excluding hands: 2 in the head, 7 in each arm"
+      conditions:
+        note: excludes hands
+  payload_kg:
+    - value: 3.5
+      kind: claimed
+      source: openelab_io_2
+      vendor_term: payload per arm
+      stated_unit: kg
+      quote: 600 mm arm reach, 3.5 kg payload per arm
+      conditions:
+        note: per arm
+notes: Wheeled-base humanoid upper body. Specs and availability from reseller OpenELAB (vendor ATOM page specs not in static HTML). OpenELAB's EUR price varies by client (curl saw 71,671.90 Standard / 93,712.45 Education; Node fetch saw 78,497.79 / 102,637.44), so no price recorded.

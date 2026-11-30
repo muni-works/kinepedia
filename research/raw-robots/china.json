@@ -1,0 +1,2586 @@
+{
+ "robots": [
+  {
+   "vendor": "Unitree Robotics",
+   "model": "G1",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.unitree.com/g1",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://shop.unitree.com/products/unitree-g1.js",
+    "quote": "\"available\":true,\"name\":\"Unitree G1 - G1\""
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1320,
+     "stated_unit": "mm",
+     "vendor_term": "Height, Width and Thickness（Stand）",
+     "url": "https://www.unitree.com/g1",
+     "source_type": "vendor",
+     "quote": "Height, Width and Thickness（Stand） 1320x450x200mm 1320x450x200mm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 35,
+     "stated_unit": "kg",
+     "vendor_term": "Weight (With Battery)",
+     "url": "https://www.unitree.com/g1",
+     "source_type": "vendor",
+     "quote": "Weight (With Battery) About 35kg About 35kg+",
+     "conditions": "G1 EDU: About 35kg+"
+    },
+    {
+     "key": "dof",
+     "value": 23,
+     "stated_unit": "DOF",
+     "vendor_term": "Total Degrees of Freedom（Joint Freedom）",
+     "url": "https://www.unitree.com/g1",
+     "source_type": "vendor",
+     "quote": "Total Degrees of Freedom（Joint Freedom） 23 23 - 43",
+     "conditions": "G1 EDU: 23 - 43 (with optional hands, wrist and waist DOF)"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 90,
+     "stated_unit": "N.m",
+     "vendor_term": "Maximum Torque of Knee Joint",
+     "url": "https://www.unitree.com/g1",
+     "source_type": "vendor",
+     "quote": "Maximum Torque of Knee Joint【1】 90N.m 120N.m",
+     "conditions": "G1; G1 EDU: 120N.m"
+    },
+    {
+     "key": "payload_kg",
+     "value": 2,
+     "stated_unit": "Kg",
+     "vendor_term": "Arm Maximum Load",
+     "url": "https://www.unitree.com/g1",
+     "source_type": "vendor",
+     "quote": "Arm Maximum Load【2】 About 2Kg About 3Kg",
+     "conditions": "per arm, G1; G1 EDU: About 3Kg"
+    },
+    {
+     "key": "runtime_h",
+     "value": 2,
+     "stated_unit": "h",
+     "vendor_term": "Battery Life",
+     "url": "https://www.unitree.com/g1",
+     "source_type": "vendor",
+     "quote": "Battery Life About 2h About 2h"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 13500,
+     "currency": "USD",
+     "url": "https://shop.unitree.com/products/unitree-g1.json",
+     "quote": "\"title\":\"G1\",\"price\":\"13500.00\"",
+     "seller": "Unitree official store (shop.unitree.com)",
+     "availability": "in_stock",
+     "note": "G1 base version; tax and shipping excluded per vendor page"
+    },
+    {
+     "amount": 21500,
+     "currency": "USD",
+     "url": "https://shop.unitree.com/products/unitree-g1.json",
+     "quote": "\"title\":\"G1 Pro\",\"price\":\"21500.00\"",
+     "seller": "Unitree official store (shop.unitree.com)",
+     "availability": "in_stock",
+     "note": "G1 Pro variant as named in store; G1 EDU on vendor page is 'Contact sales'"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)",
+     "where": "all joints (Joint motor)",
+     "url": "https://www.unitree.com/g1",
+     "quote": "Joint motor Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)"
+    }
+   ],
+   "note": "Legged (bipedal). Vendor page lists G1 and G1 EDU columns; EDU price is 'Contact sales'."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "model": "G1+",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.unitree.com/G1pl",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.unitree.com/G1pl",
+    "quote": "Price(Tax and Shipping cost excluded) US $15K Contact sales"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1340,
+     "stated_unit": "mm",
+     "vendor_term": "Height, Width and Thickness（Stand）",
+     "url": "https://www.unitree.com/G1pl",
+     "source_type": "vendor",
+     "quote": "Height, Width and Thickness（Stand） 1340mm x 450mm x 200mm 1340mm x 450mm x 200mm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 35,
+     "stated_unit": "kg",
+     "vendor_term": "Weight (With Battery)",
+     "url": "https://www.unitree.com/G1pl",
+     "source_type": "vendor",
+     "quote": "Weight (With Battery) Approx. 35kg Approx. 35kg+",
+     "conditions": "G1+ EDU: Approx. 35kg+"
+    },
+    {
+     "key": "dof",
+     "value": 25,
+     "stated_unit": "DOF",
+     "vendor_term": "Total Degrees of Freedom (Joint Motor)",
+     "url": "https://www.unitree.com/G1pl",
+     "source_type": "vendor",
+     "quote": "Total Degrees of Freedom (Joint Motor) 25 25 - 45",
+     "conditions": "G1+ EDU: 25 - 45"
+    },
+    {
+     "key": "payload_kg",
+     "value": 3,
+     "stated_unit": "kg",
+     "vendor_term": "Arm Maximum Load",
+     "url": "https://www.unitree.com/G1pl",
+     "source_type": "vendor",
+     "quote": "Arm Maximum Load [1] Approx. 3kg Approx. 4kg",
+     "conditions": "per arm, G1+; G1+ EDU: Approx. 4kg"
+    },
+    {
+     "key": "runtime_h",
+     "value": 2,
+     "stated_unit": "h",
+     "vendor_term": "Battery Life",
+     "url": "https://www.unitree.com/G1pl",
+     "source_type": "vendor",
+     "quote": "Battery Life Approx. 2h Approx. 2h"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 15000,
+     "currency": "USD",
+     "url": "https://www.unitree.com/G1pl",
+     "quote": "Price(Tax and Shipping cost excluded) US $15K Contact sales",
+     "seller": "Unitree (vendor page)",
+     "availability": "unknown",
+     "note": "G1+ base; G1+ EDU is 'Contact sales'; tax and shipping excluded"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Low-inertia, high-speed inner rotor PMSM",
+     "where": "all joints (Joint Motor)",
+     "url": "https://www.unitree.com/G1pl",
+     "quote": "Joint Motor Low-inertia, high-speed inner rotor PMSM (enhanced response & heat dissipation)"
+    }
+   ],
+   "note": "Legged (bipedal). Upgraded G1 with 2-DOF neck. Not yet listed in the Shopify store; price taken from vendor spec table."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "model": "H2",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.unitree.com/H2",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.unitree.com/H2",
+    "quote": "Model Price（Tax and Shipping cost excluded） H2 $29,900 H2 EDU Contact Sales"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1820,
+     "stated_unit": "mm",
+     "vendor_term": "Height, Width and Thickness（Stand）",
+     "url": "https://www.unitree.com/H2",
+     "source_type": "vendor",
+     "quote": "Height, Width and Thickness（Stand） 1820 x 456 x 218mm 1820 x 456 x 218mm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 70,
+     "stated_unit": "kg",
+     "vendor_term": "Weight (With Battery)",
+     "url": "https://www.unitree.com/H2",
+     "source_type": "vendor",
+     "quote": "Weight (With Battery) About 70kg About 70kg"
+    },
+    {
+     "key": "dof",
+     "value": 31,
+     "stated_unit": "DOF",
+     "vendor_term": "Degree of Freedom(Total Joints)",
+     "url": "https://www.unitree.com/H2",
+     "source_type": "vendor",
+     "quote": "Degree of Freedom(Total Joints) 31 31"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 360,
+     "stated_unit": "N.m",
+     "vendor_term": "Maximum Torque of Leg Joint",
+     "url": "https://www.unitree.com/H2",
+     "source_type": "vendor",
+     "quote": "Maximum Torque of Leg Joint [1] 360N.m 360N.m"
+    },
+    {
+     "key": "payload_kg",
+     "value": 15,
+     "stated_unit": "kg",
+     "vendor_term": "Arm Maximum Payload",
+     "url": "https://www.unitree.com/H2",
+     "source_type": "vendor",
+     "quote": "Arm Maximum Payload [1] Peak: ~15 kg; Rated: ~7 kg",
+     "conditions": "peak; rated ~7 kg"
+    },
+    {
+     "key": "battery_wh",
+     "value": 972,
+     "stated_unit": "KWh",
+     "vendor_term": "Battery Capacity",
+     "url": "https://www.unitree.com/H2",
+     "source_type": "vendor",
+     "quote": "Battery Capacity 15Ah(0.972KWh) 15Ah(0.972KWh)"
+    },
+    {
+     "key": "runtime_h",
+     "value": 3,
+     "stated_unit": "h",
+     "vendor_term": "Battery Life",
+     "url": "https://www.unitree.com/H2",
+     "source_type": "vendor",
+     "quote": "Battery Life About 3h About 3h"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 2,
+     "stated_unit": "m/s",
+     "vendor_term": "Operating Speed",
+     "url": "https://www.unitree.com/H2",
+     "source_type": "vendor",
+     "quote": "Operating Speed Max Speed ≥2m/s Max Speed ≥2m/s",
+     "conditions": "max speed, stated as ≥2m/s"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 29900,
+     "currency": "USD",
+     "url": "https://www.unitree.com/H2",
+     "quote": "Model Price（Tax and Shipping cost excluded） H2 $29,900 H2 EDU Contact Sales",
+     "seller": "Unitree (vendor page)",
+     "availability": "unknown",
+     "note": "H2 base; also listed in shop.unitree.com at 29900.00 but marked unavailable (\"available\":false); EDU is Contact Sales"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)",
+     "where": "all joints (Joint motor)",
+     "url": "https://www.unitree.com/H2",
+     "quote": "Joint motor Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)"
+    }
+   ],
+   "note": "Legged (bipedal). Doubtful: Shopify listing shows the H2 variant as not available, though the vendor page states the $29,900 price."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "model": "H2-X",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.unitree.com/H2-X",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.unitree.com/H2-X",
+    "quote": "Model Price（Tax and Shipping cost excluded） H2-X $25400 H2-X EDU Contact Sales"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1725,
+     "stated_unit": "mm",
+     "vendor_term": "Height, Width and Thickness（Stand）",
+     "url": "https://www.unitree.com/H2-X",
+     "source_type": "vendor",
+     "quote": "Height, Width and Thickness（Stand） 1725*455*245mm 1725*455*245mm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 65,
+     "stated_unit": "Kg",
+     "vendor_term": "Weight (With Battery)",
+     "url": "https://www.unitree.com/H2-X",
+     "source_type": "vendor",
+     "quote": "Weight (With Battery)[1] 65+Kg 65+Kg",
+     "conditions": "stated as 65+Kg"
+    },
+    {
+     "key": "dof",
+     "value": 31,
+     "stated_unit": "DOF",
+     "vendor_term": "Degree of Freedom(Total Joints)",
+     "url": "https://www.unitree.com/H2-X",
+     "source_type": "vendor",
+     "quote": "Degree of Freedom(Total Joints) 31 31"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 300,
+     "stated_unit": "N.m",
+     "vendor_term": "Maximum Torque of Leg Joint",
+     "url": "https://www.unitree.com/H2-X",
+     "source_type": "vendor",
+     "quote": "Maximum Torque of Leg Joint [2] 300N.m 300N.m"
+    },
+    {
+     "key": "payload_kg",
+     "value": 15,
+     "stated_unit": "kg",
+     "vendor_term": "Arm Maximum Payload",
+     "url": "https://www.unitree.com/H2-X",
+     "source_type": "vendor",
+     "quote": "Arm Maximum Payload [2] Peak: ~15 kg; Rated: ~7 kg",
+     "conditions": "peak; rated ~7 kg"
+    },
+    {
+     "key": "battery_wh",
+     "value": 1152,
+     "stated_unit": "kWh",
+     "vendor_term": "Battery Capacity",
+     "url": "https://www.unitree.com/H2-X",
+     "source_type": "vendor",
+     "quote": "Battery Capacity Dual Battery Capacity: 20 Ah (1.152 kWh), Hot-Swappable"
+    },
+    {
+     "key": "runtime_h",
+     "value": 4,
+     "stated_unit": "h",
+     "vendor_term": "Continuous Walking Battery Life",
+     "url": "https://www.unitree.com/H2-X",
+     "source_type": "vendor",
+     "quote": "Continuous Walking Battery Life Approx. 4h Approx. 4h",
+     "conditions": "continuous walking; static approx. 8h"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 25400,
+     "currency": "USD",
+     "url": "https://www.unitree.com/H2-X",
+     "quote": "Model Price（Tax and Shipping cost excluded） H2-X $25400 H2-X EDU Contact Sales",
+     "seller": "Unitree (vendor page)",
+     "availability": "unknown",
+     "note": "H2-X base; EDU is Contact Sales"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)",
+     "where": "all joints (Joint Motor)",
+     "url": "https://www.unitree.com/H2-X",
+     "quote": "Joint Motor Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)"
+    }
+   ],
+   "note": "Legged (bipedal). Not listed in the Shopify store; price from vendor spec table."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "model": "R1",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.unitree.com/R1",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://shop.unitree.com/products/unitree-r1.js",
+    "quote": "\"available\":true,\"name\":\"Unitree R1 - R1 (White)\""
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1230,
+     "stated_unit": "mm",
+     "vendor_term": "Height, Width and Thickness（Stand）",
+     "url": "https://www.unitree.com/R1",
+     "source_type": "vendor",
+     "quote": "Height, Width and Thickness（Stand） 1230x357x190mm 1230x357x190mm 1230x357x190mm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 29,
+     "stated_unit": "kg",
+     "vendor_term": "Weight (With Battery)",
+     "url": "https://www.unitree.com/R1",
+     "source_type": "vendor",
+     "quote": "Weight (With Battery) About 27kg About 29kg About 29kg",
+     "conditions": "R1 and R1 EDU; R1 AIR about 27kg"
+    },
+    {
+     "key": "dof",
+     "value": 26,
+     "stated_unit": "DOF",
+     "vendor_term": "Degree of Freedom(Total Joints)",
+     "url": "https://www.unitree.com/R1",
+     "source_type": "vendor",
+     "quote": "Degree of Freedom(Total Joints) 20 26 26-40",
+     "conditions": "R1; R1 AIR 20; R1 EDU 26-40"
+    },
+    {
+     "key": "runtime_h",
+     "value": 1,
+     "stated_unit": "h",
+     "vendor_term": "Battery Life",
+     "url": "https://www.unitree.com/R1",
+     "source_type": "vendor",
+     "quote": "Battery Life About 1h About 1h About 1h"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 4900,
+     "currency": "USD",
+     "url": "https://shop.unitree.com/products/unitree-r1.json",
+     "quote": "\"title\":\"R1 Air (White)\",\"price\":\"4900.00\"",
+     "seller": "Unitree official store (shop.unitree.com)",
+     "availability": "in_stock",
+     "note": "R1 Air"
+    },
+    {
+     "amount": 5900,
+     "currency": "USD",
+     "url": "https://shop.unitree.com/products/unitree-r1.json",
+     "quote": "\"title\":\"R1 (White)\",\"price\":\"5900.00\"",
+     "seller": "Unitree official store (shop.unitree.com)",
+     "availability": "in_stock",
+     "note": "R1"
+    },
+    {
+     "amount": 10500,
+     "currency": "USD",
+     "url": "https://shop.unitree.com/products/unitree-r1.json",
+     "quote": "\"title\":\"R1 EDU (White)\",\"price\":\"10500.00\"",
+     "seller": "Unitree official store (shop.unitree.com)",
+     "availability": "in_stock",
+     "note": "R1 EDU (vendor page says Contact Sales; store lists this price)"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)",
+     "where": "all joints (Joint motor)",
+     "url": "https://www.unitree.com/R1",
+     "quote": "Joint motor Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)"
+    }
+   ],
+   "note": "Legged (bipedal). Vendor table row 'Maximum Torque of Arm Joint' gives 'About 3~5kg' (a payload in kg, mislabelled) so neither torque nor payload recorded."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "model": "R1-A-D",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.unitree.com/R1-D",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://shop.unitree.com/products/unitree-r1-d.js",
+    "quote": "\"available\":true,\"name\":\"Unitree R1-A/R1-A-D Dual-Arm Humanoid Robot - R1-A5-D Standard Edition (with L2 LiDAR)\""
+   },
+   "claims": [
+    {
+     "key": "mass_kg",
+     "value": 30,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://www.unitree.com/R1-D",
+     "source_type": "vendor",
+     "quote": "Weight Approx. 11kg(with external power supply) Approx. 13kg(with external power supply) Approx. 30kg Approx. 32kg",
+     "conditions": "R1-A5-D; R1-A7-D approx. 32kg"
+    },
+    {
+     "key": "dof",
+     "value": 18,
+     "stated_unit": "DOF",
+     "vendor_term": "Degrees of Freedom (with Gripper)",
+     "url": "https://www.unitree.com/R1-D",
+     "source_type": "vendor",
+     "quote": "Degrees of Freedom (with Gripper) 15 19 18 22",
+     "conditions": "R1-A5-D, with gripper; R1-A7-D 22"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 60,
+     "stated_unit": "N·m",
+     "vendor_term": "Maximum torque of the shoulder",
+     "url": "https://www.unitree.com/R1-D",
+     "source_type": "vendor",
+     "quote": "Maximum torque of the shoulder 60N·m 60N·m 60N·m 60N·m"
+    },
+    {
+     "key": "payload_kg",
+     "value": 3,
+     "stated_unit": "kg",
+     "vendor_term": "Max Arm Payload",
+     "url": "https://www.unitree.com/R1-D",
+     "source_type": "vendor",
+     "quote": "Max Arm Payload [1] 3~5kg 3~5kg 3~5kg 3~5kg",
+     "conditions": "stated as 3~5kg"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 6490,
+     "currency": "USD",
+     "url": "https://shop.unitree.com/products/unitree-r1-d.json",
+     "quote": "\"title\":\"R1-A5-D Standard Edition (with L2 LiDAR)\",\"price\":\"6490.00\"",
+     "seller": "Unitree official store (shop.unitree.com)",
+     "availability": "in_stock",
+     "note": "R1-A5-D with L2 LiDAR"
+    },
+    {
+     "amount": 7090,
+     "currency": "USD",
+     "url": "https://shop.unitree.com/products/unitree-r1-d.json",
+     "quote": "\"title\":\"R1-A5-D Standard Edition (with MID360 LiDAR)\",\"price\":\"7090.00\"",
+     "seller": "Unitree official store (shop.unitree.com)",
+     "availability": "in_stock",
+     "note": "R1-A5-D with MID360 LiDAR"
+    },
+    {
+     "amount": 7090,
+     "currency": "USD",
+     "url": "https://shop.unitree.com/products/unitree-r1-d.json",
+     "quote": "\"title\":\"R1-A7-D Standard Edition (with L2 LiDAR)\",\"price\":\"7090.00\"",
+     "seller": "Unitree official store (shop.unitree.com)",
+     "availability": "in_stock",
+     "note": "R1-A7-D with L2 LiDAR"
+    },
+    {
+     "amount": 7690,
+     "currency": "USD",
+     "url": "https://shop.unitree.com/products/unitree-r1-d.json",
+     "quote": "\"title\":\"R1-A7-D Standard Edition (with MID360 LiDAR)\",\"price\":\"7690.00\"",
+     "seller": "Unitree official store (shop.unitree.com)",
+     "availability": "in_stock",
+     "note": "R1-A7-D with MID360 LiDAR"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Low-Inertia High-Speed Inner Rotor PMSM",
+     "where": "joints (Joint Motor)",
+     "url": "https://www.unitree.com/R1-D",
+     "quote": "Joint Motor Low-Inertia High-Speed Inner Rotor PMSM (Superior Responsiveness & Heat Dissipation)"
+    }
+   ],
+   "note": "Wheeled-base humanoid upper body (dual arm, waist, head on a 3-DOF chassis). Covers R1-A5-D and R1-A7-D; fixed-base R1-A5/R1-A7 excluded."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "model": "H1",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.unitree.com/h1",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://top3dshop.com/product/unitree-robotics-h1",
+    "quote": "Price $94,905.00 + - View add-ons & extras Add to Cart Talk to an expert Lead time is 3-6 weeks."
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1800,
+     "stated_unit": "CM",
+     "vendor_term": "Height",
+     "url": "https://www.unitree.com/h1",
+     "source_type": "vendor",
+     "quote": "Unitree H1 Full-size universal humanoid robot Body Size Value Height about 180CM Weight about 47kg"
+    },
+    {
+     "key": "mass_kg",
+     "value": 47,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://www.unitree.com/h1",
+     "source_type": "vendor",
+     "quote": "Unitree H1 Full-size universal humanoid robot Body Size Value Height about 180CM Weight about 47kg"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 3.3,
+     "stated_unit": "m/s",
+     "vendor_term": "Moving speed",
+     "url": "https://www.unitree.com/h1",
+     "source_type": "vendor",
+     "quote": "Mobility Moving speed of 3.3m/s Potential mobility"
+    },
+    {
+     "key": "battery_wh",
+     "value": 864,
+     "stated_unit": "Wh",
+     "vendor_term": "Battery capacity",
+     "url": "https://www.unitree.com/h1",
+     "source_type": "vendor",
+     "quote": "Endurance Battery capacity: 864Wh, quickly replaceable"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 360,
+     "stated_unit": "N.m",
+     "vendor_term": "Maximum Joint Torque",
+     "url": "https://www.unitree.com/h1",
+     "source_type": "vendor",
+     "quote": "Maximum Joint Torque 360N.m"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 94905,
+     "currency": "USD",
+     "url": "https://top3dshop.com/product/unitree-robotics-h1",
+     "quote": "Price $94,905.00 + - View add-ons & extras Add to Cart",
+     "seller": "Top3DShop",
+     "availability": "in_stock",
+     "note": "reseller; lead time 3-6 weeks"
+    },
+    {
+     "amount": 112387.5,
+     "currency": "USD",
+     "url": "https://stemfinity.com/products/unitree-h1-robotic-humanoid.json",
+     "quote": "\"title\":\"Default Title\",\"price\":\"112387.50\"",
+     "seller": "Stemfinity",
+     "availability": "in_stock",
+     "note": "reseller regular price"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Unitree M107 Joint Motor",
+     "where": null,
+     "url": "https://www.unitree.com/h1",
+     "quote": "Unitree M107 Joint Motor Super powerful power performance"
+    }
+   ],
+   "note": "Legged (bipedal). Availability and prices from resellers (source_type reseller for prices); Unitree's own store lists it as 'Contact us for the real price'. H1-2 (178CM, 70kg, 27 DOF) is a separate version on the same page, not separately priced, so not included."
+  },
+  {
+   "vendor": "AGIBOT",
+   "model": "X2 Neo",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.agibot.com/products/X2",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://store.agibot.com/products/x2.js",
+    "quote": "\"available\":true,\"name\":\"AGIBOT X2 Neo\""
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1310,
+     "stated_unit": "mm",
+     "vendor_term": "Dimensions",
+     "url": "https://www.agibot.com/products/X2",
+     "source_type": "vendor",
+     "quote": "Dimensions 1310 × 460 × 210 mm 1310 × 460 × 210 mm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 35,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://www.agibot.com/products/X2",
+     "source_type": "vendor",
+     "quote": "Weight ~35 kg ~39 kg",
+     "conditions": "X2 Neo; X2 Ultra ~39 kg"
+    },
+    {
+     "key": "dof",
+     "value": 30,
+     "stated_unit": "DOF",
+     "vendor_term": "Body DOF",
+     "url": "https://www.agibot.com/products/X2",
+     "source_type": "vendor",
+     "quote": "Body DOF 30 31",
+     "conditions": "X2 Neo body DOF; X2 Ultra 31"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 120,
+     "stated_unit": "N·m",
+     "vendor_term": "Knee Peak Torque",
+     "url": "https://www.agibot.com/products/X2",
+     "source_type": "vendor",
+     "quote": "Knee Peak Torque 120 N·m 120 N·m"
+    },
+    {
+     "key": "payload_kg",
+     "value": 3,
+     "stated_unit": "kg",
+     "vendor_term": "Arm Payload",
+     "url": "https://www.agibot.com/products/X2",
+     "source_type": "vendor",
+     "quote": "Arm Payload Up to 3 kg in specific poses; ≤1 kg over the full range of motion",
+     "conditions": "in specific poses; ≤1 kg over full range of motion"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 2,
+     "stated_unit": "m/s",
+     "vendor_term": "Walking Speed",
+     "url": "https://www.agibot.com/products/X2",
+     "source_type": "vendor",
+     "quote": "Walking Speed Up to 2 m/s (lab); typically ≤0.8 m/s",
+     "conditions": "lab maximum; typically ≤0.8 m/s"
+    },
+    {
+     "key": "battery_wh",
+     "value": 500,
+     "stated_unit": "Wh",
+     "vendor_term": "Battery Capacity",
+     "url": "https://www.agibot.com/products/X2",
+     "source_type": "vendor",
+     "quote": "Battery Capacity ~500 Wh ~500 Wh"
+    },
+    {
+     "key": "runtime_h",
+     "value": 2,
+     "stated_unit": "h",
+     "vendor_term": "Runtime",
+     "url": "https://www.agibot.com/products/X2",
+     "source_type": "vendor",
+     "quote": "Runtime ~2 h (walking at 0.5 m/s)",
+     "conditions": "walking at 0.5 m/s"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 25600,
+     "currency": "USD",
+     "url": "https://store.agibot.com/products/x2.json",
+     "quote": "\"title\":\"AGIBOT X2 Neo\" ... \"title\":\"Default Title\",\"price\":\"25600.00\"",
+     "seller": "AGIBOT Store (store.agibot.com)",
+     "availability": "in_stock",
+     "note": "Shopify store currency USD"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "PowerFlow motors",
+     "where": "whole-body joints",
+     "url": "https://www.agibot.com/products/X2",
+     "quote": "Developed by AGIBOT, PowerFlow motors combine high output with precise control"
+    },
+    {
+     "label": "Low-inertia, high-speed inner-rotor PMSMs",
+     "where": "joints (Joint Motors)",
+     "url": "https://www.agibot.com/products/X2",
+     "quote": "Joint Motors Low-inertia, high-speed inner-rotor PMSMs Low-inertia, high-speed inner-rotor PMSMs"
+    }
+   ],
+   "note": "Legged (bipedal). Spec table compares X2 Neo and X2 Ultra; X2 Ultra/EDU/REC store listings use placeholder prices and are unavailable."
+  },
+  {
+   "vendor": "AGIBOT",
+   "model": "A2 Lite",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.agibot.com/products/A2_Ultra",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://store.agibot.com/products/a2-lite.js",
+    "quote": "\"available\":true,\"name\":\"AGIBOT A2 Lite\""
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1690,
+     "stated_unit": "cm",
+     "vendor_term": "Height",
+     "url": "https://www.agibot.com/products/A2_Ultra",
+     "source_type": "vendor",
+     "quote": "Height 169cm 169cm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 64,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://www.agibot.com/products/A2_Ultra",
+     "source_type": "vendor",
+     "quote": "Weight ≈69kg ≈64kg",
+     "conditions": "A2 Lite; A2 Ultra ≈69kg"
+    },
+    {
+     "key": "dof",
+     "value": 23,
+     "stated_unit": "DOF",
+     "vendor_term": "Total DOF",
+     "url": "https://www.agibot.com/products/A2_Ultra",
+     "source_type": "vendor",
+     "quote": "Total DOF 40 23",
+     "conditions": "A2 Lite; A2 Ultra 40"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 270,
+     "stated_unit": "N·m",
+     "vendor_term": "Peak Knee Torque",
+     "url": "https://www.agibot.com/products/A2_Ultra",
+     "source_type": "vendor",
+     "quote": "Peak Knee Torque 270N·m 270N·m"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 0.8,
+     "stated_unit": "m/s",
+     "vendor_term": "Speed",
+     "url": "https://www.agibot.com/products/A2_Ultra",
+     "source_type": "vendor",
+     "quote": "Speed Max 1.2m/s Max 0.8m/s",
+     "conditions": "A2 Lite max; A2 Ultra max 1.2m/s"
+    },
+    {
+     "key": "payload_kg",
+     "value": 2,
+     "stated_unit": "kg",
+     "vendor_term": "Max Arm Load",
+     "url": "https://www.agibot.com/products/A2_Ultra",
+     "source_type": "vendor",
+     "quote": "Max Arm Load ≈2kg ≈2kg"
+    },
+    {
+     "key": "runtime_h",
+     "value": 1.5,
+     "stated_unit": "h",
+     "vendor_term": "Battery Life",
+     "url": "https://www.agibot.com/products/A2_Ultra",
+     "source_type": "vendor",
+     "quote": "Battery Life Standing : 3h, Walking : 1.5h+ Standing : 4.5h Walking : 1.5h+",
+     "conditions": "walking 1.5h+; A2 Lite standing 4.5h"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 44560,
+     "currency": "USD",
+     "url": "https://store.agibot.com/products/a2-lite.json",
+     "quote": "\"title\":\"AGIBOT A2 Lite\" ... \"title\":\"Default Title\",\"price\":\"44560.00\"",
+     "seller": "AGIBOT Store (store.agibot.com)",
+     "availability": "in_stock",
+     "note": "Shopify store currency USD"
+    }
+   ],
+   "actuators": [],
+   "note": "Legged (bipedal) full-size. Specs from the A2 Ultra product page's A2 Ultra vs A2 LITE table (no separate A2 Lite page)."
+  },
+  {
+   "vendor": "Booster Robotics",
+   "model": "K1",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.booster.tech/booster-k1?target=en",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.generationrobots.com/en/404324-booster-k1-humanoid-robot.html",
+    "quote": "Delivery within 3 to 4 weeks Add to cart"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 950,
+     "stated_unit": "cm",
+     "vendor_term": "Height (standing)",
+     "url": "https://www.booster.tech/booster-k1?target=en",
+     "source_type": "vendor",
+     "quote": "Height (standing): ~95 cm Weight: ~19.5 kg"
+    },
+    {
+     "key": "mass_kg",
+     "value": 19.5,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://www.booster.tech/booster-k1?target=en",
+     "source_type": "vendor",
+     "quote": "Height (standing): ~95 cm Weight: ~19.5 kg"
+    },
+    {
+     "key": "dof",
+     "value": 22,
+     "stated_unit": "DoFs",
+     "vendor_term": "Total DoFs",
+     "url": "https://www.booster.tech/booster-k1?target=en",
+     "source_type": "vendor",
+     "quote": "Total DoFs: 22 DoFs per Leg: 6 DoFs per Arm: 4 Head DoFs: 2"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 60,
+     "stated_unit": "N·m",
+     "vendor_term": "Max Peak Torque",
+     "url": "https://www.booster.tech/booster-k1?target=en",
+     "source_type": "vendor",
+     "quote": "Max Peak Torque: 60 N·m"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 2,
+     "stated_unit": "m/s",
+     "vendor_term": "Walking Speed",
+     "url": "https://www.booster.tech/booster-k1?target=en",
+     "source_type": "vendor",
+     "quote": "Walking Speed: 2 m/s Turning Speed: 1.5 rad/s"
+    },
+    {
+     "key": "runtime_h",
+     "value": 1.17,
+     "stated_unit": "h",
+     "vendor_term": "Battery life",
+     "url": "https://www.booster.tech/booster-k1?target=en",
+     "source_type": "vendor",
+     "quote": "Battery capacity: 5 Ah Battery life: 1 h 10 min (walking at 1.1 m/s)",
+     "conditions": "Education/Professional (5 Ah), walking at 1.1 m/s; Geek Edition 20 min; stated as 1 h 10 min"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 9000,
+     "currency": "EUR",
+     "url": "https://www.generationrobots.com/en/404324-booster-k1-humanoid-robot.html",
+     "quote": "Booster K1 humanoid robot Booster Robotics | A-000000-07707 From €9,000.00 VAT incl. €7,500.00 VAT excl.",
+     "seller": "Generation Robots",
+     "availability": "in_stock",
+     "note": "'From' price (Geek version), VAT incl.; €7,500.00 VAT excl."
+    }
+   ],
+   "actuators": [],
+   "note": "Legged (bipedal). Vendor sells Geek/Education/Professional editions via 'Buy now' inquiry form without public price; price and availability from reseller."
+  },
+  {
+   "vendor": "Booster Robotics",
+   "model": "T2",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.booster.tech/booster-t2?target=en",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.generationrobots.com/en/404468-booster-t2-humanoid-robot-2235.html",
+    "quote": "Quantity 1 Available Get it in 24/48h!"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1400,
+     "stated_unit": "cm",
+     "vendor_term": "Height (standing)",
+     "url": "https://www.booster.tech/booster-t2?target=en",
+     "source_type": "vendor",
+     "quote": "Height (standing): ~1.4 m (140 cm) Weight: ~42 kg*"
+    },
+    {
+     "key": "mass_kg",
+     "value": 42,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://www.booster.tech/booster-t2?target=en",
+     "source_type": "vendor",
+     "quote": "Height (standing): ~1.4 m (140 cm) Weight: ~42 kg*"
+    },
+    {
+     "key": "dof",
+     "value": 31,
+     "stated_unit": "DoFs",
+     "vendor_term": "Total DoFs",
+     "url": "https://www.booster.tech/booster-t2?target=en",
+     "source_type": "vendor",
+     "quote": "Total DoFs: 31 DoFs per Leg: 6 DoFs per Arm: 7 Waist DoFs: 3 Head DoFs: 2"
+    },
+    {
+     "key": "payload_kg",
+     "value": 10,
+     "stated_unit": "kg",
+     "vendor_term": "Maximum Dual-Arm Payload",
+     "url": "https://www.booster.tech/booster-t2?target=en",
+     "source_type": "vendor",
+     "quote": "Maximum Dual-Arm Payload: 10 kg*",
+     "conditions": "dual-arm"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 140,
+     "stated_unit": "N·m",
+     "vendor_term": "Max Peak Torque",
+     "url": "https://www.booster.tech/booster-t2?target=en",
+     "source_type": "vendor",
+     "quote": "Max Peak Torque: 140 N·m"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 3,
+     "stated_unit": "m/s",
+     "vendor_term": "Walking Speed",
+     "url": "https://www.booster.tech/booster-t2?target=en",
+     "source_type": "vendor",
+     "quote": "Walking Speed: 3 m/s Computing & Sensors"
+    },
+    {
+     "key": "runtime_h",
+     "value": 2,
+     "stated_unit": "hours",
+     "vendor_term": "Battery Life",
+     "url": "https://www.booster.tech/booster-t2?target=en",
+     "source_type": "vendor",
+     "quote": "Battery Life: 2 hours of continuous walking",
+     "conditions": "continuous walking"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 27060,
+     "currency": "EUR",
+     "url": "https://www.generationrobots.com/en/404468-booster-t2-humanoid-robot-2235.html",
+     "quote": "Booster T2 humanoid robot Booster Robotics | A-000000-08234 From €27,060.00 VAT incl. €22,500.00 VAT excl.",
+     "seller": "Generation Robots",
+     "availability": "in_stock",
+     "note": "'From' price (Edu E1 package), VAT incl.; €22,500.00 VAT excl."
+    }
+   ],
+   "actuators": [
+    {
+     "label": "High-speed internal-rotor PMSM",
+     "where": "joints",
+     "url": "https://www.booster.tech/booster-t2?target=en",
+     "quote": "Joint Output Bearing: Industrial-grade crossed roller bearings Motor: High-speed internal-rotor PMSM"
+    }
+   ],
+   "note": "Legged (bipedal). Vendor 'Buy now' is an inquiry form; price and availability from reseller."
+  },
+  {
+   "vendor": "UBTECH",
+   "model": "Walker S2",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.aap.com.au/aapreleases/cision20251117ae25955/",
+    "quote": "UBTECH has begun mass production and delivery of the first batch of several hundred full-size industrial humanoid robots, Walker S2"
+   },
+   "claims": [
+    {
+     "key": "payload_kg",
+     "value": 15,
+     "stated_unit": "kg",
+     "vendor_term": "payload",
+     "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+     "source_type": "vendor",
+     "quote": "Walker S2 can lift 15kg payload and reach ±162° rotation angle"
+    }
+   ],
+   "prices": [],
+   "actuators": [],
+   "note": "Legged (bipedal) industrial humanoid. Sold B2B by contract (press release: orders exceeding 800 million yuan); no public list price. Spec table on the vendor page is rendered by JavaScript, so only the payload claim is quotable."
+  },
+  {
+   "vendor": "LimX Dynamics",
+   "model": "Oli",
+   "variant": "EDU",
+   "type": "humanoid",
+   "product_url": "https://www.limxdynamics.com/en/products/oli",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.knoxlabs.com/products/limx-oli-full-size-humanoid-robot.js",
+    "quote": "\"available\":true,\"name\":\"LimX Oli Full-Size Humanoid Robot\""
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1650,
+     "stated_unit": "cm",
+     "vendor_term": "Height",
+     "url": "https://www.limxdynamics.com/en/products/oli/spec",
+     "source_type": "vendor",
+     "quote": "Height 165cm / 5'5\" 165cm / 5'5\""
+    },
+    {
+     "key": "mass_kg",
+     "value": 55,
+     "stated_unit": "kg",
+     "vendor_term": "Weight (Battery Included)",
+     "url": "https://www.limxdynamics.com/en/products/oli/spec",
+     "source_type": "vendor",
+     "quote": "Weight (Battery Included) ≤55kg / 121.3lbs ≤55kg / 121.3lbs",
+     "conditions": "stated as ≤55kg"
+    },
+    {
+     "key": "dof",
+     "value": 31,
+     "stated_unit": "DoF",
+     "vendor_term": "Active DoF (Total)",
+     "url": "https://www.limxdynamics.com/en/products/oli/spec",
+     "source_type": "vendor",
+     "quote": "Active DoF (Total) 31 31",
+     "conditions": "excludes end effectors"
+    },
+    {
+     "key": "payload_kg",
+     "value": 3,
+     "stated_unit": "kg",
+     "vendor_term": "Maximum Load Capacity (Single Arm)",
+     "url": "https://www.limxdynamics.com/en/products/oli/spec",
+     "source_type": "vendor",
+     "quote": "Maximum Load Capacity (Single Arm) 3kg / 6.6lbs 3kg / 6.6lbs",
+     "conditions": "single arm"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 1.39,
+     "stated_unit": "km/h",
+     "vendor_term": "Maximum Moving Speed",
+     "url": "https://www.limxdynamics.com/en/products/oli/spec",
+     "source_type": "vendor",
+     "quote": "Maximum Moving Speed 5km/h 5km/h",
+     "conditions": "max; 5 km/h converted"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 150,
+     "stated_unit": "N·m",
+     "vendor_term": "Maximum Joint Torque",
+     "url": "https://www.limxdynamics.com/en/products/oli/spec",
+     "source_type": "vendor",
+     "quote": "Maximum Joint Torque [1] 150N·m 150N·m",
+     "conditions": "highest-torque motor"
+    },
+    {
+     "key": "runtime_h",
+     "value": 1.5,
+     "stated_unit": "h",
+     "vendor_term": "Battery Life",
+     "url": "https://www.limxdynamics.com/en/products/oli/spec",
+     "source_type": "vendor",
+     "quote": "Battery Life About 1.5h About 1.5h"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 69999.99,
+     "currency": "USD",
+     "url": "https://www.knoxlabs.com/products/limx-oli-full-size-humanoid-robot.json",
+     "quote": "\"title\":\"Default Title\",\"price\":\"69999.99\"",
+     "seller": "Knoxlabs",
+     "availability": "in_stock",
+     "note": "Knoxlabs reseller listing 'LimX Oli Full-Size Humanoid Robot'; edition not stated in the price row"
+    }
+   ],
+   "actuators": [],
+   "note": "Legged (bipedal). Vendor spec page covers Oli EDU; vendor 'Buy Now' links to contact form, so price is from a US reseller (Knoxlabs). Launch press cited RMB 158,000 starting price (not recorded; press source)."
+  },
+  {
+   "vendor": "LimX Dynamics",
+   "model": "Luna",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.limxdynamics.com/en/products/luna",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.knoxlabs.com/products/limx-luna-interactive-humanoid-robot.js",
+    "quote": "\"available\":true,\"name\":\"LimX Luna Interactive Humanoid Robot\""
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1600,
+     "stated_unit": "cm",
+     "vendor_term": "Height",
+     "url": "https://www.limxdynamics.com/en/products/luna/spec",
+     "source_type": "vendor",
+     "quote": "Mechanical Height 160cm 160cm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 56,
+     "stated_unit": "kg",
+     "vendor_term": "Weight (with battery)",
+     "url": "https://www.limxdynamics.com/en/products/luna/spec",
+     "source_type": "vendor",
+     "quote": "Weight (with battery) 56kg 56kg"
+    },
+    {
+     "key": "dof",
+     "value": 27,
+     "stated_unit": "DoF",
+     "vendor_term": "Active DoF",
+     "url": "https://www.limxdynamics.com/en/products/luna/spec",
+     "source_type": "vendor",
+     "quote": "Active DoF 27 27"
+    },
+    {
+     "key": "payload_kg",
+     "value": 3,
+     "stated_unit": "kg",
+     "vendor_term": "Max Arm Payload",
+     "url": "https://www.limxdynamics.com/en/products/luna/spec",
+     "source_type": "vendor",
+     "quote": "Max Arm Payload 3kg 3kg"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 1.39,
+     "stated_unit": "km/h",
+     "vendor_term": "Max Walking Speed",
+     "url": "https://www.limxdynamics.com/en/products/luna/spec",
+     "source_type": "vendor",
+     "quote": "Max Walking Speed 5km/h 5km/h",
+     "conditions": "max; 5 km/h converted"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 200,
+     "stated_unit": "N·m",
+     "vendor_term": "Max Motor Torque",
+     "url": "https://www.limxdynamics.com/en/products/luna/spec",
+     "source_type": "vendor",
+     "quote": "Max Motor Torque [1] 200N·m 200N·m",
+     "conditions": "highest-torque motor"
+    },
+    {
+     "key": "runtime_h",
+     "value": 4,
+     "stated_unit": "h",
+     "vendor_term": "Battery Life",
+     "url": "https://www.limxdynamics.com/en/products/luna/spec",
+     "source_type": "vendor",
+     "quote": "Battery Life ≈4h ≈4h",
+     "conditions": "stated as ≈4h"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 75999.99,
+     "currency": "USD",
+     "url": "https://www.knoxlabs.com/products/limx-luna-interactive-humanoid-robot.json",
+     "quote": "\"title\":\"Default Title\",\"price\":\"75999.99\"",
+     "seller": "Knoxlabs",
+     "availability": "in_stock",
+     "note": "Knoxlabs reseller listing 'LimX Luna Interactive Humanoid Robot'"
+    }
+   ],
+   "actuators": [],
+   "note": "Legged (bipedal) interactive/entertainment humanoid. Price from US reseller (Knoxlabs)."
+  },
+  {
+   "vendor": "MagicLab",
+   "model": "MagicBot Z1",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.magiclab.top/en/z1",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://aifitlab.com/products/magiclab-magicbot-z1-robot.js",
+    "quote": "\"available\":true,\"name\":\"MagicLab MagicBot Z1 Robot - MagicBot Z1\""
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1369,
+     "stated_unit": "mm",
+     "vendor_term": "Height, Width, Thickness (Standing)",
+     "url": "https://www.magiclab.top/en/z1",
+     "source_type": "vendor",
+     "quote": "Height, Width, Thickness (Standing) 1369*422*200mm 1369*422*200mm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 40,
+     "stated_unit": "kg",
+     "vendor_term": "Weight with Battery",
+     "url": "https://www.magiclab.top/en/z1",
+     "source_type": "vendor",
+     "quote": "Weight with Battery Approximately 40kg Approximately 40kg+",
+     "conditions": "Development Version: approximately 40kg+"
+    },
+    {
+     "key": "dof",
+     "value": 24,
+     "stated_unit": "DOF",
+     "vendor_term": "Total Degrees of Freedom (Number of Joints)",
+     "url": "https://www.magiclab.top/en/z1",
+     "source_type": "vendor",
+     "quote": "Total Degrees of Freedom (Number of Joints) 24 24 - 50",
+     "conditions": "Development Version: 24 - 50"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 100,
+     "stated_unit": "N.m",
+     "vendor_term": "Maximum Knee Torque",
+     "url": "https://www.magiclab.top/en/z1",
+     "source_type": "vendor",
+     "quote": "Maximum Knee Torque* 100N.m 130N.m",
+     "conditions": "Z1; Development Version 130N.m"
+    },
+    {
+     "key": "payload_kg",
+     "value": 2,
+     "stated_unit": "kg",
+     "vendor_term": "Maximum Arm Load",
+     "url": "https://www.magiclab.top/en/z1",
+     "source_type": "vendor",
+     "quote": "Maximum Arm Load* 2kg 3kg",
+     "conditions": "Z1; Development Version 3kg"
+    },
+    {
+     "key": "runtime_h",
+     "value": 2,
+     "stated_unit": "h",
+     "vendor_term": "Battery Life",
+     "url": "https://www.magiclab.top/en/z1",
+     "source_type": "vendor",
+     "quote": "Battery Life** Approximately 2h Approximately 2h"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 52800,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/magiclab-magicbot-z1-robot.json",
+     "quote": "\"title\":\"MagicBot Z1\",\"price\":\"52800.00\"",
+     "seller": "AIFitLab",
+     "availability": "in_stock",
+     "note": "standard version; reseller (search snippets indicated backorder on the HTML page; .js says available)"
+    },
+    {
+     "amount": 68300,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/magiclab-magicbot-z1-robot.json",
+     "quote": "\"title\":\"MagicBot Z1 Development\",\"price\":\"68300.00\"",
+     "seller": "AIFitLab",
+     "availability": "in_stock",
+     "note": "Development version; reseller"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Low-inertia, high-speed, high-overload permanent magnet synchronous motor",
+     "where": "joints (Joint Motor)",
+     "url": "https://www.magiclab.top/en/z1",
+     "quote": "Joint Motor Low-inertia, high-speed, high-overload permanent magnet synchronous motor (control frequency 25kHz, high burst power, better heat dissipation)"
+    }
+   ],
+   "note": "Legged (bipedal). Vendor site has only a 'Purchase' contact link; prices from US reseller AIFitLab."
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "model": "Mini Pi+",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus.js",
+    "quote": "\"available\":true,\"name\":\"Pi Plus Pro (NVIDIA Jetson Orin NX + D435i Camera) - Pi plus (RK3588)\""
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 680,
+     "stated_unit": "mm",
+     "vendor_term": "Standing dimensions",
+     "url": "https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus.json",
+     "source_type": "vendor",
+     "quote": "Standing at 680 mm and weighing 15.4 kg"
+    },
+    {
+     "key": "mass_kg",
+     "value": 15.4,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus.json",
+     "source_type": "vendor",
+     "quote": "Standing at 680 mm and weighing 15.4 kg",
+     "conditions": "Base; Pro 15.6 kg"
+    },
+    {
+     "key": "dof",
+     "value": 22,
+     "stated_unit": "DOF",
+     "vendor_term": "Degrees of freedom",
+     "url": "https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus.json",
+     "source_type": "vendor",
+     "quote": "is a 22-DOF small-scale humanoid robot platform"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 21,
+     "stated_unit": "Nm",
+     "vendor_term": "Max joint torque",
+     "url": "https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus.json",
+     "source_type": "vendor",
+     "quote": "joint torque: 21 Nm"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 1.1,
+     "stated_unit": "m/s",
+     "vendor_term": "Max speed",
+     "url": "https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus.json",
+     "source_type": "vendor",
+     "quote": "speed: 1.1 m/s",
+     "conditions": "max speed"
+    },
+    {
+     "key": "runtime_h",
+     "value": 1,
+     "stated_unit": "min",
+     "vendor_term": "Operating time",
+     "url": "https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus.json",
+     "source_type": "vendor",
+     "quote": "time: 60 min",
+     "conditions": "60 min"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 6000,
+     "currency": "USD",
+     "url": "https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus.json",
+     "quote": "\"title\":\"Pi plus (RK3588)\",\"price\":\"6000.00\"",
+     "seller": "HighTorque official store (store.hightorque.cn)",
+     "availability": "in_stock",
+     "note": "Base (RK3588)"
+    },
+    {
+     "amount": 8000,
+     "currency": "USD",
+     "url": "https://store.hightorque.cn/products/bipedal-robot-mini-pi-plus.json",
+     "quote": "\"title\":\"Pi plus Pro(NVIDIA Jetson Orin NX + D435i Camera)\",\"price\":\"8000.00\"",
+     "seller": "HighTorque official store (store.hightorque.cn)",
+     "availability": "in_stock",
+     "note": "Pro (Jetson Orin NX + RealSense D435i)"
+    }
+   ],
+   "actuators": [],
+   "note": "Legged (bipedal), small-scale (680 mm) humanoid. Battery stated as 21.6V / 4500mAh (no Wh given, not computed)."
+  },
+  {
+   "vendor": "DEEP Robotics",
+   "model": "DR02",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.deeprobotics.cn/en/products/detail/5.html",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.maverickdrone.com/products/dr-02.js",
+    "quote": "\"available\":true,\"name\":\"Deep Robotics DR-02 All-Weather Humanoid Robot\""
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1800,
+     "stated_unit": "mm",
+     "vendor_term": "Standing dimensions",
+     "url": "https://www.deeprobotics.cn/en/products/detail/5.html",
+     "source_type": "vendor",
+     "quote": "Standing dimensions approx.1800mm×558mm×400mm Weight (with battery) approx. 68 kg",
+     "conditions": "DR02 (standard)"
+    },
+    {
+     "key": "mass_kg",
+     "value": 68,
+     "stated_unit": "kg",
+     "vendor_term": "Weight (with battery)",
+     "url": "https://www.deeprobotics.cn/en/products/detail/5.html",
+     "source_type": "vendor",
+     "quote": "Weight (with battery) approx. 68 kg Continuous payload 10kg",
+     "conditions": "DR02; DR02 Pro approx. 78kg"
+    },
+    {
+     "key": "payload_kg",
+     "value": 10,
+     "stated_unit": "kg",
+     "vendor_term": "Continuous payload",
+     "url": "https://www.deeprobotics.cn/en/products/detail/5.html",
+     "source_type": "vendor",
+     "quote": "Weight (with battery) approx. 68 kg Continuous payload 10kg"
+    },
+    {
+     "key": "runtime_h",
+     "value": 3,
+     "stated_unit": "h",
+     "vendor_term": "Unloaded runtime",
+     "url": "https://www.deeprobotics.cn/en/products/detail/5.html",
+     "source_type": "vendor",
+     "quote": "Continuous payload 10kg Unloaded runtime approx.3h Loaded runtime approx. 2.5h",
+     "conditions": "unloaded; loaded approx. 2.5h"
+    },
+    {
+     "key": "dof",
+     "value": 21,
+     "stated_unit": "DoF",
+     "vendor_term": "Active degrees of freedom",
+     "url": "https://www.deeprobotics.cn/en/products/detail/5.html",
+     "source_type": "vendor",
+     "quote": "Active degrees of freedom 21 DoF per arm 4 DoF per leg 6",
+     "conditions": "DR02; DR02 Pro 31"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 1.5,
+     "stated_unit": "m/s",
+     "vendor_term": "Walking speed",
+     "url": "https://www.deeprobotics.cn/en/products/detail/5.html",
+     "source_type": "vendor",
+     "quote": "Walking speed 1.5m/s ，top speed 4m/s",
+     "conditions": "spec table gives max operating speed 1m/s, top tested 4m/s"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 75600,
+     "currency": "USD",
+     "url": "https://www.maverickdrone.com/products/dr-02.json",
+     "quote": "\"title\":\"Default Title\",\"price\":\"75600.00\"",
+     "seller": "Maverick Drone",
+     "availability": "in_stock",
+     "note": "reseller listing 'Deep Robotics DR-02 All-Weather Humanoid Robot'"
+    },
+    {
+     "amount": 180000,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/deep-robotics-dr02-robot.json",
+     "quote": "\"title\":\"DR02\",\"price\":\"180000.00\"",
+     "seller": "AIFitLab",
+     "availability": "in_stock",
+     "note": "reseller; conflicts strongly with Maverick Drone price"
+    }
+   ],
+   "actuators": [],
+   "note": "Legged (bipedal), IP66 industrial humanoid. Vendor page has 'Place an Order' CTA but no price. Doubtful: the two reseller prices differ by >2x; walking speed headline (1.5m/s) differs from table max operating speed (1m/s)."
+  },
+  {
+   "vendor": "DOBOT",
+   "model": "ATOM-W",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://openelab.io/products/dobot-atom-w-wheeled-humanoid",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://openelab.io/products/dobot-atom-w-wheeled-humanoid.js",
+    "quote": "\"available\":true,\"name\":\"DOBOT ATOM-W Wheeled Humanoid Robot for Embodied AI - Standard Version\""
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 20,
+     "stated_unit": "DoF",
+     "vendor_term": "DoF excluding hands",
+     "url": "https://openelab.io/products/dobot-atom-w-wheeled-humanoid.json",
+     "source_type": "reseller",
+     "quote": "The listed platform has 20 DoF excluding hands: 2 in the head, 7 in each arm",
+     "conditions": "excludes hands"
+    },
+    {
+     "key": "payload_kg",
+     "value": 3.5,
+     "stated_unit": "kg",
+     "vendor_term": "payload per arm",
+     "url": "https://openelab.io/products/dobot-atom-w-wheeled-humanoid.json",
+     "source_type": "reseller",
+     "quote": "600 mm arm reach, 3.5 kg payload per arm",
+     "conditions": "per arm"
+    }
+   ],
+   "prices": [],
+   "actuators": [],
+   "note": "Wheeled-base humanoid upper body. Specs and availability from reseller OpenELAB (vendor ATOM page specs not in static HTML). OpenELAB's EUR price varies by client (curl saw 71,671.90 Standard / 93,712.45 Education; Node fetch saw 78,497.79 / 102,637.44), so no price recorded."
+  },
+  {
+   "vendor": "EngineAI",
+   "model": "PM01",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://en.engineai.com.cn/product-pm01.html",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://en.engineai.com.cn/product-pm01.html",
+    "quote": "Product Specifications Buy now A lightweight, highly-dynamic, and fully-open embodied intelligent agent."
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1400,
+     "stated_unit": "mm",
+     "vendor_term": "Dimension",
+     "url": "https://en.engineai.com.cn/product-pm01.html",
+     "source_type": "vendor",
+     "quote": "Dimension 1400(H) x 540(W) x 253(D)mm Weight (with Battery） Approx. 44.0kg",
+     "conditions": "2026 Education Edition"
+    },
+    {
+     "key": "mass_kg",
+     "value": 44,
+     "stated_unit": "kg",
+     "vendor_term": "Weight (with Battery)",
+     "url": "https://en.engineai.com.cn/product-pm01.html",
+     "source_type": "vendor",
+     "quote": "Weight (with Battery） Approx. 44.0kg",
+     "conditions": "2026 Education Edition; Navigation Edition approx. 44.5kg"
+    },
+    {
+     "key": "dof",
+     "value": 24,
+     "stated_unit": "DOF",
+     "vendor_term": "Total Degrees of Freedom (Number of Joint Motor)",
+     "url": "https://en.engineai.com.cn/product-pm01.html",
+     "source_type": "vendor",
+     "quote": "Total Degrees of Freedom (Number of Joint Motor) 24 Neck DOF 1"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 164,
+     "stated_unit": "N·m",
+     "vendor_term": "Max Torque",
+     "url": "https://en.engineai.com.cn/product-pm01.html",
+     "source_type": "vendor",
+     "quote": "Max Torque [1] 164 N·m Peak Torque Density[1] 145 Nm/kg"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 2,
+     "stated_unit": "m/s",
+     "vendor_term": "Moving Speed",
+     "url": "https://en.engineai.com.cn/product-pm01.html",
+     "source_type": "vendor",
+     "quote": "Moving Speed ＞2m/s（Hardware Supported）",
+     "conditions": "stated as >2m/s, hardware supported"
+    },
+    {
+     "key": "runtime_h",
+     "value": 2,
+     "stated_unit": "h",
+     "vendor_term": "Battery Life",
+     "url": "https://en.engineai.com.cn/product-pm01.html",
+     "source_type": "vendor",
+     "quote": "Battery Life 2h Charging Power 54.6V/4.5A"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 39500,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/engineai-pm01-robot.json",
+     "quote": "\"title\":\"Education Edition\",\"price\":\"39500.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "Education Edition; listing says it is backordered"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Ultra-High-Speed Internal Rotor Permanent Magnet Synchronous Motor",
+     "where": "joints (Joint Motor)",
+     "url": "https://en.engineai.com.cn/product-pm01.html",
+     "quote": "Joint Motor Ultra-High-Speed Internal Rotor Permanent Magnet Synchronous Motor (Superior Heat Dissipation)"
+    }
+   ],
+   "note": "Legged (bipedal). Vendor 'Buy now' button links to a JD.com store page. Vendor highlights also cite 'peak torque of 130 N·m' for the joint module; table value 164 N·m used."
+  },
+  {
+   "vendor": "EngineAI",
+   "model": "T800",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://en.engineai.com.cn/product-t800.html",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://en.engineai.com.cn/product-t800.html",
+    "quote": "ENGINEAI T800 Hardcore Evolution, Explosive Rebirth. Buy Now"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1730,
+     "stated_unit": "cm",
+     "vendor_term": "Height",
+     "url": "https://en.engineai.com.cn/product-t800.html",
+     "source_type": "vendor",
+     "quote": "Height 173cm Weight Varies by Configuratoin: 75kg~85kg"
+    },
+    {
+     "key": "mass_kg",
+     "value": 75,
+     "stated_unit": "kg",
+     "vendor_term": "Weight",
+     "url": "https://en.engineai.com.cn/product-t800.html",
+     "source_type": "vendor",
+     "quote": "Weight Varies by Configuratoin: 75kg~85kg",
+     "conditions": "varies by configuration, 75-85 kg"
+    },
+    {
+     "key": "dof",
+     "value": 25,
+     "stated_unit": "DOF",
+     "vendor_term": "Total Degrees of Freedom (Number of Joint Motor)",
+     "url": "https://en.engineai.com.cn/product-t800.html",
+     "source_type": "vendor",
+     "quote": "Total Degrees of Freedom (Number of Joint Motor) 25 Single-Hand DOF /",
+     "conditions": "Basic and Open Source editions; Pro 29+14 (hands)=43, Max 32+14=46"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 450,
+     "stated_unit": "N·m",
+     "vendor_term": "Max Torque",
+     "url": "https://en.engineai.com.cn/product-t800.html",
+     "source_type": "vendor",
+     "quote": "Max Torque【1】 450 N·m Structural Material Aviation Aluminum + Titanium"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 2,
+     "stated_unit": "m/s",
+     "vendor_term": "Moving Speed",
+     "url": "https://en.engineai.com.cn/product-t800.html",
+     "source_type": "vendor",
+     "quote": "Moving Speed ≥2m/s（Hardware Supported）",
+     "conditions": "stated as ≥2m/s, hardware supported"
+    },
+    {
+     "key": "runtime_h",
+     "value": 3,
+     "stated_unit": "h",
+     "vendor_term": "Battery Life",
+     "url": "https://en.engineai.com.cn/product-t800.html",
+     "source_type": "vendor",
+     "quote": "Battery Type Lithuim Battery Life 3～5h",
+     "conditions": "3-5 h"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 54000,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/engineai-t800-robot.json",
+     "quote": "\"title\":\"Open Source Edition\",\"price\":\"54000.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "Open Source Edition; listing says backordered"
+    },
+    {
+     "amount": 63000,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/engineai-t800-robot.json",
+     "quote": "\"title\":\"Pro Edition\",\"price\":\"63000.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "Pro Edition; listing says backordered"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Ultra-High-Speed Internal Rotor Permanent Magnet Synchronous Motor",
+     "where": "joints (Joint Motor)",
+     "url": "https://en.engineai.com.cn/product-t800.html",
+     "quote": "Joint Motor Ultra-High-Speed Internal Rotor Permanent Magnet Synchronous Motor (Superior Heat Dissipation)"
+    }
+   ],
+   "note": "Legged (bipedal), full size. Vendor page lists Basic, Open Source, Pro and Max editions."
+  },
+  {
+   "vendor": "ROBOTERA",
+   "model": "L7",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://aifitlab.com/products/robotera-l7",
+   "availability": {
+    "status": "preorder",
+    "url": "https://aifitlab.com/products/robotera-l7",
+    "quote": "ROBOTERA L7 - ROBOTERA L7 is backordered and will ship as soon as it is back in stock"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1710,
+     "stated_unit": "m",
+     "vendor_term": "Height",
+     "url": "https://aifitlab.com/products/robotera-l7",
+     "source_type": "reseller",
+     "quote": "Product Model ROBOTERA L7 Height 1.71 m"
+    },
+    {
+     "key": "mass_kg",
+     "value": 65,
+     "stated_unit": "Kg",
+     "vendor_term": "Weight (without dexterous hand)",
+     "url": "https://aifitlab.com/products/robotera-l7",
+     "source_type": "reseller",
+     "quote": "Weight (without dexterous hand) 65 Kg",
+     "conditions": "without dexterous hand"
+    },
+    {
+     "key": "dof",
+     "value": 31,
+     "stated_unit": "DOF",
+     "vendor_term": "Whole-body DOF (excluding dexterous hands)",
+     "url": "https://aifitlab.com/products/robotera-l7",
+     "source_type": "reseller",
+     "quote": "Whole-body DOF (excluding dexterous hands) 31",
+     "conditions": "excluding hands; 55 with dexterous hands"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 400,
+     "stated_unit": "N·m",
+     "vendor_term": "Knee Joint Peak Torque",
+     "url": "https://aifitlab.com/products/robotera-l7",
+     "source_type": "reseller",
+     "quote": "Knee Joint Peak Torque 400 N·m"
+    },
+    {
+     "key": "payload_kg",
+     "value": 20,
+     "stated_unit": "Kg",
+     "vendor_term": "Dual-arm Payload",
+     "url": "https://aifitlab.com/products/robotera-l7",
+     "source_type": "reseller",
+     "quote": "Dual-arm Payload (with arms flexed at 90 degrees) 20 Kg",
+     "conditions": "dual-arm, arms flexed at 90 degrees"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 4,
+     "stated_unit": "m/s",
+     "vendor_term": "Running Speed",
+     "url": "https://aifitlab.com/products/robotera-l7",
+     "source_type": "reseller",
+     "quote": "Running Speed 4 m/s",
+     "conditions": "running speed"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 100000,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/robotera-l7.json",
+     "quote": "\"title\":\"ROBOTERA L7\",\"price\":\"100000.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "listing says backordered"
+    }
+   ],
+   "actuators": [],
+   "note": "Legged (bipedal). Vendor site (robotera.com) is JavaScript-only; all data from a reseller listing. Battery stated only as 60 V 15 Ah (no Wh)."
+  },
+  {
+   "vendor": "ROBOTERA",
+   "model": "Q5",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://aifitlab.com/products/robotera-q5",
+   "availability": {
+    "status": "preorder",
+    "url": "https://aifitlab.com/products/robotera-q5",
+    "quote": "ROBOTERA Q5 - ROBOTERA Q5 is backordered and will ship as soon as it is back in stock"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1650,
+     "stated_unit": "mm",
+     "vendor_term": "Overall Dimensions (Standing)",
+     "url": "https://aifitlab.com/products/robotera-q5",
+     "source_type": "reseller",
+     "quote": "Overall Dimensions (Standing) 582*519*1650 mm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 70,
+     "stated_unit": "Kg",
+     "vendor_term": "Weight",
+     "url": "https://aifitlab.com/products/robotera-q5",
+     "source_type": "reseller",
+     "quote": "Weight 70 Kg Arm Span 1380 mm"
+    },
+    {
+     "key": "dof",
+     "value": 44,
+     "stated_unit": "DoF",
+     "vendor_term": "DoF(Degree of Freedom)",
+     "url": "https://aifitlab.com/products/robotera-q5",
+     "source_type": "reseller",
+     "quote": "DoF(Degree of Freedom) 44 Weight 70 Kg"
+    },
+    {
+     "key": "payload_kg",
+     "value": 10,
+     "stated_unit": "kg",
+     "vendor_term": "Max Dual-Arm Payload",
+     "url": "https://aifitlab.com/products/robotera-q5",
+     "source_type": "reseller",
+     "quote": "Max Dual-Arm Payload 10 kg",
+     "conditions": "dual-arm"
+    },
+    {
+     "key": "runtime_h",
+     "value": 4,
+     "stated_unit": "hour",
+     "vendor_term": "Load Runtime",
+     "url": "https://aifitlab.com/products/robotera-q5",
+     "source_type": "reseller",
+     "quote": "Load Runtime ＞4 hour",
+     "conditions": "stated as >4 hour under load"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 105000,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/robotera-q5.json",
+     "quote": "\"title\":\"ROBOTERA Q5\",\"price\":\"105000.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "listing says backordered"
+    }
+   ],
+   "actuators": [],
+   "note": "Wheeled-base humanoid upper body (service robot). Vendor site is JavaScript-only; all data from a reseller listing."
+  },
+  {
+   "vendor": "Galbot",
+   "model": "G1",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.galbot.com/g1",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.galbot.com/g1",
+    "quote": "Galbot G1 服务千行百业， 为生产力而打造 前往购买 Buy Now"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1730,
+     "stated_unit": "mm",
+     "vendor_term": "整机高度（最高）",
+     "url": "https://www.galbot.com/g1",
+     "source_type": "vendor",
+     "quote": "整机高度（最高） 1730 mm",
+     "conditions": "maximum height"
+    },
+    {
+     "key": "mass_kg",
+     "value": 92.5,
+     "stated_unit": "kg",
+     "vendor_term": "机身重量",
+     "url": "https://www.galbot.com/g1",
+     "source_type": "vendor",
+     "quote": "机身重量 92.5 kg"
+    },
+    {
+     "key": "dof",
+     "value": 21,
+     "stated_unit": "自由度",
+     "vendor_term": "自由度（不含底盘和末端执行器）",
+     "url": "https://www.galbot.com/g1",
+     "source_type": "vendor",
+     "quote": "自由度（不含底盘和末端执行器） 合计 21",
+     "conditions": "excluding chassis and end effectors"
+    },
+    {
+     "key": "payload_kg",
+     "value": 5,
+     "stated_unit": "kg",
+     "vendor_term": "负载能力（腕部中心）",
+     "url": "https://www.galbot.com/g1",
+     "source_type": "vendor",
+     "quote": "负载能力（腕部中心） 单臂 5 kg 合计 10 kg",
+     "conditions": "per arm at wrist center; 10 kg total"
+    },
+    {
+     "key": "runtime_h",
+     "value": 8,
+     "stated_unit": "小时",
+     "vendor_term": "工作时长",
+     "url": "https://www.galbot.com/g1",
+     "source_type": "vendor",
+     "quote": "续航与充电 工作时长 8 小时"
+    },
+    {
+     "key": "walking_speed_m_s",
+     "value": 1.5,
+     "stated_unit": "m/s",
+     "vendor_term": "最大速度",
+     "url": "https://www.galbot.com/g1",
+     "source_type": "vendor",
+     "quote": "最大速度 1.5 m/s",
+     "conditions": "wheeled chassis max speed"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 206000,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/galbot-g1-robot.json",
+     "quote": "\"title\":\"G1 Robot\",\"price\":\"206000.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "reseller listing, backordered; no vendor price found"
+    }
+   ],
+   "actuators": [],
+   "note": "Wheeled-base humanoid upper body (4-wheel omnidirectional chassis, 2-DOF leg lift). Vendor 'Buy Now' links to a JD.com store page."
+  },
+  {
+   "vendor": "Galbot",
+   "model": "ET1",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.galbot.com/et1",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.galbot.com/et1",
+    "quote": "I See. I Think. I Act. 前往购买 Buy Now"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1250,
+     "stated_unit": "mm",
+     "vendor_term": "Standing Height",
+     "url": "https://www.galbot.com/et1",
+     "source_type": "vendor",
+     "quote": "站立状态尺寸 Standing Height 1250 mm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 32,
+     "stated_unit": "kg",
+     "vendor_term": "Weight (with Battery)",
+     "url": "https://www.galbot.com/et1",
+     "source_type": "vendor",
+     "quote": "带电池重量 Weight (with Battery) 32 kg"
+    },
+    {
+     "key": "dof",
+     "value": 26,
+     "stated_unit": "DOF",
+     "vendor_term": "Degrees of Freedom",
+     "url": "https://www.galbot.com/et1",
+     "source_type": "vendor",
+     "quote": "Standard: 26 Pro / Flagship: 26 + 12 (with dexterous hands)",
+     "conditions": "Standard; Pro/Flagship add 12 hand DOF"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 79000,
+     "currency": "CNY",
+     "url": "https://tech.ifeng.com/c/8wtEwIPttlJ",
+     "quote": "基础版 7.9万 ；",
+     "seller": "Galbot (price reported by QbitAI, via ifeng.com)",
+     "availability": "unknown",
+     "note": "基础版 (Basic); media report, not a vendor price list"
+    },
+    {
+     "amount": 139000,
+     "currency": "CNY",
+     "url": "https://tech.ifeng.com/c/8wtEwIPttlJ",
+     "quote": "专业版 13.9万 （搭载Nano 40TOPS）",
+     "seller": "Galbot (price reported by QbitAI, via ifeng.com)",
+     "availability": "unknown",
+     "note": "专业版 (Pro); media report"
+    },
+    {
+     "amount": 179000,
+     "currency": "CNY",
+     "url": "https://tech.ifeng.com/c/8wtEwIPttlJ",
+     "quote": "旗舰版 17.9万 （搭载NX 100TOPS）",
+     "seller": "Galbot (price reported by QbitAI, via ifeng.com)",
+     "availability": "unknown",
+     "note": "旗舰版 (Flagship); media report"
+    }
+   ],
+   "actuators": [],
+   "note": "Legged (bipedal) entertainment humanoid. Vendor 'Buy Now' links to JD.com. Prices come from a QbitAI article ('银河通用消费级机器人开卖了，7.9万起售'), not a vendor page."
+  },
+  {
+   "vendor": "Kepler Robotics",
+   "model": "K2 Bumblebee",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://www.prnewswire.com/news-releases/worlds-first-commercially-available-hybrid-architecture-humanoid-robot-moves-into-mass-production-kepler-marks-the-start-of-a-new-industrial-era-302568138.html",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://www.prnewswire.com/news-releases/worlds-first-commercially-available-hybrid-architecture-humanoid-robot-moves-into-mass-production-kepler-marks-the-start-of-a-new-industrial-era-302568138.html",
+    "quote": "the world's first commercially available hybrid-architecture humanoid robot has begun shipping to customers"
+   },
+   "claims": [
+    {
+     "key": "payload_kg",
+     "value": 30,
+     "stated_unit": "kg",
+     "vendor_term": "dual-arm payload capacity",
+     "url": "https://www.prnewswire.com/news-releases/worlds-first-commercially-available-hybrid-architecture-humanoid-robot-moves-into-mass-production-kepler-marks-the-start-of-a-new-industrial-era-302568138.html",
+     "source_type": "vendor",
+     "quote": "With a dual-arm payload capacity of up to 30 kg, the system is capable of carrying",
+     "conditions": "dual-arm, up to"
+    },
+    {
+     "key": "runtime_h",
+     "value": 8,
+     "stated_unit": "hours",
+     "vendor_term": "operation on a single charge",
+     "url": "https://www.prnewswire.com/news-releases/worlds-first-commercially-available-hybrid-architecture-humanoid-robot-moves-into-mass-production-kepler-marks-the-start-of-a-new-industrial-era-302568138.html",
+     "source_type": "vendor",
+     "quote": "allowing for up to eight hours of operation on a single charge",
+     "conditions": "up to"
+    },
+    {
+     "key": "battery_wh",
+     "value": 2330,
+     "stated_unit": "kWh",
+     "vendor_term": "high-capacity battery",
+     "url": "https://www.prnewswire.com/news-releases/kepler-debuts-forerunner-k2-humanoid-robot-accelerating-commercial-deployment-302281546.html",
+     "source_type": "vendor",
+     "quote": "It continues to use a 2.33 kWh high-capacity battery, ensuring eight hours of uninterrupted use",
+     "conditions": "Forerunner K2 (Oct 2024 release); not restated for K2 Bumblebee"
+    },
+    {
+     "key": "dof",
+     "value": 52,
+     "stated_unit": "degrees of freedom",
+     "vendor_term": "degrees of freedom throughout the body",
+     "url": "https://www.prnewswire.com/news-releases/kepler-debuts-forerunner-k2-humanoid-robot-accelerating-commercial-deployment-302281546.html",
+     "source_type": "vendor",
+     "quote": "With 52 degrees of freedom throughout the body, the Forerunner K2",
+     "conditions": "Forerunner K2 (Oct 2024 release), includes hands (up to 11 DOF per hand, active and passive)"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 248000,
+     "currency": "CNY",
+     "url": "https://www.prnewswire.com/news-releases/worlds-first-commercially-available-hybrid-architecture-humanoid-robot-moves-into-mass-production-kepler-marks-the-start-of-a-new-industrial-era-302568138.html",
+     "quote": "The K2 \"Bumblebee\" is priced at RMB 248,000 per unit",
+     "seller": "Kepler Robotics (press release)",
+     "availability": "unknown",
+     "note": "per unit"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "roller screw linear actuators",
+     "where": "joints (hybrid serial-parallel design)",
+     "url": "https://www.prnewswire.com/news-releases/worlds-first-commercially-available-hybrid-architecture-humanoid-robot-moves-into-mass-production-kepler-marks-the-start-of-a-new-industrial-era-302568138.html",
+     "quote": "The K2 \"Bumblebee\" features a hybrid serial-parallel design that combines roller screw linear actuators with rotary actuators."
+    },
+    {
+     "label": "rotary actuators",
+     "where": "joints (hybrid serial-parallel design)",
+     "url": "https://www.prnewswire.com/news-releases/worlds-first-commercially-available-hybrid-architecture-humanoid-robot-moves-into-mass-production-kepler-marks-the-start-of-a-new-industrial-era-302568138.html",
+     "quote": "The K2 \"Bumblebee\" features a hybrid serial-parallel design that combines roller screw linear actuators with rotary actuators."
+    }
+   ],
+   "note": "Legged (bipedal). Vendor site gotokepler.com is JavaScript-only; data from vendor-issued PR Newswire releases. Battery and DOF are from the Oct 2024 Forerunner K2 release and may differ on the Bumblebee."
+  },
+  {
+   "vendor": "NOETIX",
+   "model": "N2",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://aifitlab.com/products/noetix-n2-robot",
+   "availability": {
+    "status": "preorder",
+    "url": "https://aifitlab.com/products/noetix-n2-robot",
+    "quote": "NOETIX N2 Robot - N2 is backordered and will ship as soon as it is back in stock"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 1180,
+     "stated_unit": "cm",
+     "vendor_term": "Dimensions (Standing)",
+     "url": "https://aifitlab.com/products/noetix-n2-robot",
+     "source_type": "reseller",
+     "quote": "Dimensions (Standing) 118cm/47cm/25.5cm 118cm/47cm/25.5cm"
+    },
+    {
+     "key": "mass_kg",
+     "value": 30,
+     "stated_unit": "kg",
+     "vendor_term": "Total Weight",
+     "url": "https://aifitlab.com/products/noetix-n2-robot",
+     "source_type": "reseller",
+     "quote": "Total Weight 30kg 30kg DoF per Leg 5 5"
+    },
+    {
+     "key": "payload_kg",
+     "value": 5,
+     "stated_unit": "kg",
+     "vendor_term": "Max Arm Payload",
+     "url": "https://aifitlab.com/products/noetix-n2-robot",
+     "source_type": "reseller",
+     "quote": "Max Arm Payload 5kg 5kg"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 18000,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/noetix-n2-robot.json",
+     "quote": "\"title\":\"N2\",\"price\":\"18000.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "N2"
+    },
+    {
+     "amount": 27000,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/noetix-n2-robot.json",
+     "quote": "\"title\":\"N2 EDU\",\"price\":\"27000.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "N2 EDU"
+    }
+   ],
+   "actuators": [],
+   "note": "Legged (bipedal). Vendor site is JavaScript-only; reseller listing. DOF per leg 5, per arm 4 (no total stated). Battery 48v 7Ah (no Wh)."
+  },
+  {
+   "vendor": "NOETIX",
+   "model": "Bumi",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://aifitlab.com/products/noetix-bumi-robot",
+   "availability": {
+    "status": "preorder",
+    "url": "https://aifitlab.com/products/noetix-bumi-robot",
+    "quote": "NOETIX Bumi Robot - Bumi / Lite is backordered and will ship as soon as it is back in stock"
+   },
+   "claims": [
+    {
+     "key": "height_mm",
+     "value": 940,
+     "stated_unit": "mm",
+     "vendor_term": "Dimensions (Standing)",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot",
+     "source_type": "reseller",
+     "quote": "Dimensions (Standing) 345mm/190mm/940mm 345mm/190mm/940mm 345mm/190mm/940mm 345mm/190mm/940mm 345mm/190mm/940mm 345mm/190mm/940mm 345mm/190mm/940mm",
+     "conditions": "third dimension taken as height"
+    },
+    {
+     "key": "mass_kg",
+     "value": 17,
+     "stated_unit": "kg",
+     "vendor_term": "Total Weight",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot",
+     "source_type": "reseller",
+     "quote": "Total Weight Approx. 17kg Approx. 17kg Approx. 17kg Approx. 17kg Approx. 17kg Approx. 17kg Approx. 17kg"
+    },
+    {
+     "key": "dof",
+     "value": 21,
+     "stated_unit": "DoF",
+     "vendor_term": "Total Degrees of Freedom (DoF)",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot",
+     "source_type": "reseller",
+     "quote": "Total Degrees of Freedom (DoF) 21 21 21 21 21 21 21"
+    },
+    {
+     "key": "peak_joint_torque_nm",
+     "value": 50,
+     "stated_unit": "N.m",
+     "vendor_term": "Knee Joint Max Torque",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot",
+     "source_type": "reseller",
+     "quote": "Knee Joint Max Torque 50 N.m 50 N.m 50 N.m 50 N.m 50 N.m 50 N.m 50 N.m"
+    },
+    {
+     "key": "runtime_h",
+     "value": 2,
+     "stated_unit": "h",
+     "vendor_term": "Battery life",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot",
+     "source_type": "reseller",
+     "quote": "Battery life 2-3h 2-3h 2-3h 2-3h 2-3h 2-3h 2-3h",
+     "conditions": "2-3 h"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 4045,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot.json",
+     "quote": "\"title\":\"Bumi \\/ Lite\",\"price\":\"4045.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "Bumi Lite"
+    },
+    {
+     "amount": 5300,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot.json",
+     "quote": "\"title\":\"Bumi \\/ Air\",\"price\":\"5300.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "Bumi Air"
+    },
+    {
+     "amount": 6065,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot.json",
+     "quote": "\"title\":\"Bumi \\/ Pro\",\"price\":\"6065.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "Bumi Pro"
+    },
+    {
+     "amount": 7760,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot.json",
+     "quote": "\"title\":\"Bumi \\/ Max\",\"price\":\"7760.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "Bumi Max"
+    },
+    {
+     "amount": 12200,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot.json",
+     "quote": "\"title\":\"Bumi EDU \\/ Air\",\"price\":\"12200.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "Bumi EDU Air"
+    },
+    {
+     "amount": 16300,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot.json",
+     "quote": "\"title\":\"Bumi EDU \\/ Pro\",\"price\":\"16300.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "Bumi EDU Pro"
+    },
+    {
+     "amount": 20400,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/noetix-bumi-robot.json",
+     "quote": "\"title\":\"Bumi EDU \\/ Max\",\"price\":\"20400.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "Bumi EDU Max"
+    }
+   ],
+   "actuators": [],
+   "note": "Legged (bipedal), child-size consumer humanoid. Reseller prices are far above the widely reported CNY 9,998 domestic launch price (not verified from a static vendor source)."
+  },
+  {
+   "vendor": "NOETIX",
+   "model": "E1",
+   "variant": null,
+   "type": "humanoid",
+   "product_url": "https://aifitlab.com/products/noetix-e1-robot",
+   "availability": {
+    "status": "preorder",
+    "url": "https://aifitlab.com/products/noetix-e1-robot",
+    "quote": "NOETIX E1 Robot - E1 is backordered and will ship as soon as it is back in stock"
+   },
+   "claims": [
+    {
+     "key": "mass_kg",
+     "value": 36,
+     "stated_unit": "kg",
+     "vendor_term": "Total Weight",
+     "url": "https://aifitlab.com/products/noetix-e1-robot",
+     "source_type": "reseller",
+     "quote": "Total Weight 36kg 36kg"
+    },
+    {
+     "key": "payload_kg",
+     "value": 5,
+     "stated_unit": "kg",
+     "vendor_term": "Max Arm Payload",
+     "url": "https://aifitlab.com/products/noetix-e1-robot",
+     "source_type": "reseller",
+     "quote": "Max Arm Payload 5kg 5kg"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 20500,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/noetix-e1-robot.json",
+     "quote": "\"title\":\"E1\",\"price\":\"20500.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "E1"
+    },
+    {
+     "amount": 38000,
+     "currency": "USD",
+     "url": "https://aifitlab.com/products/noetix-e1-robot.json",
+     "quote": "\"title\":\"E1 EDU\",\"price\":\"38000.00\"",
+     "seller": "aifitlab.com (reseller)",
+     "availability": "backorder",
+     "note": "E1 EDU"
+    }
+   ],
+   "actuators": [],
+   "note": "Legged (bipedal; 6 DoF per leg, 5 or 7 per arm). Reseller lists dimensions as '136mm/47mm/29mm' (apparently cm), so height not recorded."
+  }
+ ],
+ "not_included": [
+  {
+   "vendor": "Unitree Robotics",
+   "model": "H1-2",
+   "why": "Variant shown on the H1 page but no price/order evidence found for it specifically."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "model": "H2 Plus",
+   "why": "Store listing uses a placeholder price (100000.00) and is marked unavailable; no product page or real price."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "model": "R1-A5 / R1-A7",
+   "why": "Fixed-base dual-arm torso (no legs or wheels), though priced in the store ($4,290 / $4,890)."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "model": "G1-A / G1-D",
+   "why": "Dual-arm G1 series (fixed base / lift-column chassis); no price or order evidence on the vendor page."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "model": "H2-A / H2-D",
+   "why": "Dual-arm H2 series (fixed base / chassis); no price or order evidence on the vendor page."
+  },
+  {
+   "vendor": "Fourier",
+   "model": "GR-3",
+   "why": "No price, order page or reseller listing with a price found; fftai.com is JavaScript-only and resellers ask for quotation."
+  },
+  {
+   "vendor": "Fourier",
+   "model": "N1",
+   "why": "No price or order evidence found (resellers: request quotation)."
+  },
+  {
+   "vendor": "Fourier",
+   "model": "GR-2",
+   "why": "No price or order evidence found."
+  },
+  {
+   "vendor": "Fourier",
+   "model": "GR-1",
+   "why": "Superseded; only a stale reseller backorder listing found, no current sale evidence."
+  },
+  {
+   "vendor": "UBTECH",
+   "model": "Walker Tienkung (Tiangong Xingzhe)",
+   "why": "Education/research humanoid; reports of orders but vendor page content is JavaScript-only and no static price/order source found."
+  },
+  {
+   "vendor": "UBTECH",
+   "model": "Walker S1 / Walker S / Walker C / Walker X",
+   "why": "Older or commercial-display models; no current price or order evidence."
+  },
+  {
+   "vendor": "AGIBOT",
+   "model": "A2 Ultra / A3 / A3 Ultra / X2 Ultra / X2 EDU / X2 REC / G2 / G2 Max",
+   "why": "Listed in store.agibot.com only with placeholder prices (999999.00 or 0.00) and marked unavailable; contact sales only."
+  },
+  {
+   "vendor": "AGIBOT",
+   "model": "X1",
+   "why": "Open-source developer model; no price or order evidence found."
+  },
+  {
+   "vendor": "Booster Robotics",
+   "model": "T1",
+   "why": "Dropped from the vendor site (only T2 and K1 listed); remaining reseller listings are used demo units or discontinued."
+  },
+  {
+   "vendor": "LimX Dynamics",
+   "model": "TRON 1",
+   "why": "Biped legs only (point-foot/sole/wheel modules), no humanoid upper body; sold by resellers (~$16k) but not a humanoid."
+  },
+  {
+   "vendor": "LimX Dynamics",
+   "model": "TRON 2",
+   "why": "Modular dual-arm / wheel-leg platform without head or humanoid torso; sold by resellers but not a humanoid form."
+  },
+  {
+   "vendor": "MagicLab",
+   "model": "MagicBot X1 / Gen1",
+   "why": "Vendor pages show only a 'Purchase' contact link; no price or priced reseller listing found."
+  },
+  {
+   "vendor": "DOBOT",
+   "model": "Atom (bipedal) / Atom Max / Atom D",
+   "why": "Launched with pre-orders at RMB 199,000 per 2025 press, and RobotShop lists variants, but RobotShop blocks automated fetch (HTTP 403) and the vendor page has no price; no verifiable static source."
+  },
+  {
+   "vendor": "Astribot",
+   "model": "S1",
+   "why": "Wheeled-base humanoid; quote-only, no price or order page found (only unverified estimates)."
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "model": "Mini Pi",
+   "why": "12-DOF legs-only biped (sold at $3,500 in the official store) - not a humanoid upper body."
+  },
+  {
+   "vendor": "Xiaomi",
+   "model": "CyberOne",
+   "why": "Research/showcase prototype; never offered for sale."
+  },
+  {
+   "vendor": "XPeng",
+   "model": "IRON",
+   "why": "Announced; mass production targeted, no orders or price."
+  },
+  {
+   "vendor": "AiMOGA (Chery)",
+   "model": "Mornine M1",
+   "why": "Press reports it on sale on JD.com at RMB 285,800, but no static vendor or reseller page found to cite; needs a fetchable source."
+  },
+  {
+   "vendor": "EngineAI",
+   "model": "SE01",
+   "why": "Vendor page has no buy link or price; no order evidence found."
+  },
+  {
+   "vendor": "EngineAI",
+   "model": "SA01",
+   "why": "Bipedal legs-only platform (vendor: 12 DOF '高拓展性通用双足机器人'), not a humanoid; sold by 4gltemall at $7,599."
+  },
+  {
+   "vendor": "ROBOTERA",
+   "model": "STAR1",
+   "why": "No price or order page; reseller (roboticscenter.ai) shows only quote/backorder."
+  },
+  {
+   "vendor": "Leju Robotics",
+   "model": "KUAVO (4 Pro / 5 / 5-W / MY)",
+   "why": "No static price or order page found; vendor site gives no price, resellers say contact for pricing (a Tmall store exists but is JavaScript-only)."
+  },
+  {
+   "vendor": "PNDbotics",
+   "model": "Adam / Adam-U / Adam SP",
+   "why": "Vendor site is JavaScript-only with no price; only priced listings are generic electronics resellers (americansatellite.us / europasatellite.com) of unclear legitimacy."
+  },
+  {
+   "vendor": "NOETIX",
+   "model": "Hobbs 3",
+   "why": "Humanoid head/bust only (10.5 kg), not a full humanoid."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+schema_version: 0
+id: dexmate/vega-1-pro
+vendor: Dexmate
+model: Vega 1 Pro
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: dexmate_ai
+  quote: Vega 1 Pro is in production now, sold as a robot platform for developers and researchers.
+sources:
+  dexmate_ai:
+    url: https://www.dexmate.ai/product/vega-1-pro
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  mass_kg:
+    - value: 135
+      kind: claimed
+      source: dexmate_ai
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 298 lbs (135 kg)
+  dof:
+    - value: 23
+      kind: claimed
+      source: dexmate_ai
+      vendor_term: Degrees of Freedom
+      stated_unit: count
+      quote: Degrees of Freedom 23 Arms 14 (7 each) Torso 3 Head 3 Base 3
+      conditions:
+        note: includes 3 base DOF; excludes end effectors
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: dexmate_ai
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Payload 10+ lbs (5 kg) per arm
+      conditions:
+        note: per arm
+  runtime_h:
+    - value: 20
+      kind: claimed
+      source: dexmate_ai
+      vendor_term: Runtime
+      stated_unit: hrs
+      quote: Runtime 20 hrs of operation
+notes: Wheeled (omnidirectional) humanoid, US vendor. Price not on static page (shop blocks automated fetch).

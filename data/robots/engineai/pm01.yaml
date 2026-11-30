@@ -1,0 +1,82 @@
+schema_version: 0
+id: engineai/pm01
+vendor: EngineAI
+model: PM01
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: en_engineai_com_cn
+  quote: Product Specifications Buy now A lightweight, highly-dynamic, and fully-open embodied intelligent agent.
+sources:
+  en_engineai_com_cn:
+    url: https://en.engineai.com.cn/product-pm01.html
+    type: vendor
+    retrieved: 2026-11-30
+  aifitlab_com:
+    url: https://aifitlab.com/products/engineai-pm01-robot.json
+    type: reseller
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1400
+      kind: claimed
+      source: en_engineai_com_cn
+      vendor_term: Dimension
+      stated_unit: mm
+      quote: Dimension 1400(H) x 540(W) x 253(D)mm Weight (with Battery） Approx. 44.0kg
+      conditions:
+        note: 2026 Education Edition
+  mass_kg:
+    - value: 44
+      kind: claimed
+      source: en_engineai_com_cn
+      vendor_term: Weight (with Battery)
+      stated_unit: kg
+      quote: Weight (with Battery） Approx. 44.0kg
+      conditions:
+        note: 2026 Education Edition; Navigation Edition approx. 44.5kg
+  dof:
+    - value: 24
+      kind: claimed
+      source: en_engineai_com_cn
+      vendor_term: Total Degrees of Freedom (Number of Joint Motor)
+      stated_unit: DOF
+      quote: Total Degrees of Freedom (Number of Joint Motor) 24 Neck DOF 1
+  peak_joint_torque_nm:
+    - value: 164
+      kind: claimed
+      source: en_engineai_com_cn
+      vendor_term: Max Torque
+      stated_unit: N·m
+      quote: Max Torque [1] 164 N·m Peak Torque Density[1] 145 Nm/kg
+  walking_speed_m_s:
+    - value: 2
+      kind: claimed
+      source: en_engineai_com_cn
+      vendor_term: Moving Speed
+      stated_unit: m/s
+      quote: Moving Speed ＞2m/s（Hardware Supported）
+      conditions:
+        note: stated as >2m/s, hardware supported
+  runtime_h:
+    - value: 2
+      kind: claimed
+      source: en_engineai_com_cn
+      vendor_term: Battery Life
+      stated_unit: h
+      quote: Battery Life 2h Charging Power 54.6V/4.5A
+prices:
+  - amount: 39500
+    currency: USD
+    source: aifitlab_com
+    quote: '"title":"Education Edition","price":"39500.00"'
+    seller: aifitlab.com (reseller)
+    availability: backorder
+    note: Education Edition; listing says it is backordered
+actuators:
+  - label: Ultra-High-Speed Internal Rotor Permanent Magnet Synchronous Motor
+    where: joints (Joint Motor)
+    source: en_engineai_com_cn
+    quote: Joint Motor Ultra-High-Speed Internal Rotor Permanent Magnet Synchronous Motor (Superior Heat Dissipation)
+notes: Legged (bipedal). Vendor 'Buy now' button links to a JD.com store page. Vendor highlights also cite 'peak torque of 130 N·m' for the joint module; table value 164 N·m used.

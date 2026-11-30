@@ -1,0 +1,50 @@
+schema_version: 0
+id: noetix/e1
+vendor: NOETIX
+model: E1
+variant: null
+type: humanoid
+availability:
+  status: preorder
+  source: aifitlab_com
+  quote: NOETIX E1 Robot - E1 is backordered and will ship as soon as it is back in stock
+sources:
+  aifitlab_com:
+    url: https://aifitlab.com/products/noetix-e1-robot
+    type: vendor
+    retrieved: 2026-11-30
+  aifitlab_com_2:
+    url: https://aifitlab.com/products/noetix-e1-robot.json
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  mass_kg:
+    - value: 36
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Total Weight
+      stated_unit: kg
+      quote: Total Weight 36kg 36kg
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Max Arm Payload
+      stated_unit: kg
+      quote: Max Arm Payload 5kg 5kg
+prices:
+  - amount: 20500
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"E1","price":"20500.00"'
+    seller: aifitlab.com (reseller)
+    availability: backorder
+    note: E1
+  - amount: 38000
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"E1 EDU","price":"38000.00"'
+    seller: aifitlab.com (reseller)
+    availability: backorder
+    note: E1 EDU
+notes: Legged (bipedal; 6 DoF per leg, 5 or 7 per arm). Reseller lists dimensions as '136mm/47mm/29mm' (apparently cm), so height not recorded.

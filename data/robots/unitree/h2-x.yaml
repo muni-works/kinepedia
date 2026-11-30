@@ -1,0 +1,85 @@
+schema_version: 0
+id: unitree/h2-x
+vendor: Unitree Robotics
+model: H2-X
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: unitree_com
+  quote: Model Price（Tax and Shipping cost excluded） H2-X $25400 H2-X EDU Contact Sales
+sources:
+  unitree_com:
+    url: https://www.unitree.com/H2-X
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1725
+      kind: claimed
+      source: unitree_com
+      vendor_term: Height, Width and Thickness（Stand）
+      stated_unit: mm
+      quote: Height, Width and Thickness（Stand） 1725*455*245mm 1725*455*245mm
+  mass_kg:
+    - value: 65
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight (With Battery)
+      stated_unit: Kg
+      quote: Weight (With Battery)[1] 65+Kg 65+Kg
+      conditions:
+        note: stated as 65+Kg
+  dof:
+    - value: 31
+      kind: claimed
+      source: unitree_com
+      vendor_term: Degree of Freedom(Total Joints)
+      stated_unit: DOF
+      quote: Degree of Freedom(Total Joints) 31 31
+  peak_joint_torque_nm:
+    - value: 300
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum Torque of Leg Joint
+      stated_unit: N.m
+      quote: Maximum Torque of Leg Joint [2] 300N.m 300N.m
+  payload_kg:
+    - value: 15
+      kind: claimed
+      source: unitree_com
+      vendor_term: Arm Maximum Payload
+      stated_unit: kg
+      quote: "Arm Maximum Payload [2] Peak: ~15 kg; Rated: ~7 kg"
+      conditions:
+        note: peak; rated ~7 kg
+  battery_wh:
+    - value: 1152
+      kind: claimed
+      source: unitree_com
+      vendor_term: Battery Capacity
+      stated_unit: kWh
+      quote: "Battery Capacity Dual Battery Capacity: 20 Ah (1.152 kWh), Hot-Swappable"
+  runtime_h:
+    - value: 4
+      kind: claimed
+      source: unitree_com
+      vendor_term: Continuous Walking Battery Life
+      stated_unit: h
+      quote: Continuous Walking Battery Life Approx. 4h Approx. 4h
+      conditions:
+        note: continuous walking; static approx. 8h
+prices:
+  - amount: 25400
+    currency: USD
+    source: unitree_com
+    quote: Model Price（Tax and Shipping cost excluded） H2-X $25400 H2-X EDU Contact Sales
+    seller: Unitree (vendor page)
+    availability: unknown
+    note: H2-X base; EDU is Contact Sales
+actuators:
+  - label: Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)
+    where: all joints (Joint Motor)
+    source: unitree_com
+    quote: Joint Motor Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)
+notes: Legged (bipedal). Not listed in the Shopify store; price from vendor spec table.

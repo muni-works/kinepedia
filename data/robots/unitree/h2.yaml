@@ -1,0 +1,90 @@
+schema_version: 0
+id: unitree/h2
+vendor: Unitree Robotics
+model: H2
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: unitree_com
+  quote: Model Price（Tax and Shipping cost excluded） H2 $29,900 H2 EDU Contact Sales
+sources:
+  unitree_com:
+    url: https://www.unitree.com/H2
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  height_mm:
+    - value: 1820
+      kind: claimed
+      source: unitree_com
+      vendor_term: Height, Width and Thickness（Stand）
+      stated_unit: mm
+      quote: Height, Width and Thickness（Stand） 1820 x 456 x 218mm 1820 x 456 x 218mm
+  mass_kg:
+    - value: 70
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight (With Battery)
+      stated_unit: kg
+      quote: Weight (With Battery) About 70kg About 70kg
+  dof:
+    - value: 31
+      kind: claimed
+      source: unitree_com
+      vendor_term: Degree of Freedom(Total Joints)
+      stated_unit: DOF
+      quote: Degree of Freedom(Total Joints) 31 31
+  peak_joint_torque_nm:
+    - value: 360
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum Torque of Leg Joint
+      stated_unit: N.m
+      quote: Maximum Torque of Leg Joint [1] 360N.m 360N.m
+  payload_kg:
+    - value: 15
+      kind: claimed
+      source: unitree_com
+      vendor_term: Arm Maximum Payload
+      stated_unit: kg
+      quote: "Arm Maximum Payload [1] Peak: ~15 kg; Rated: ~7 kg"
+      conditions:
+        note: peak; rated ~7 kg
+  battery_wh:
+    - value: 972
+      kind: claimed
+      source: unitree_com
+      vendor_term: Battery Capacity
+      stated_unit: KWh
+      quote: Battery Capacity 15Ah(0.972KWh) 15Ah(0.972KWh)
+  runtime_h:
+    - value: 3
+      kind: claimed
+      source: unitree_com
+      vendor_term: Battery Life
+      stated_unit: h
+      quote: Battery Life About 3h About 3h
+  walking_speed_m_s:
+    - value: 2
+      kind: claimed
+      source: unitree_com
+      vendor_term: Operating Speed
+      stated_unit: m/s
+      quote: Operating Speed Max Speed ≥2m/s Max Speed ≥2m/s
+      conditions:
+        note: max speed, stated as ≥2m/s
+prices:
+  - amount: 29900
+    currency: USD
+    source: unitree_com
+    quote: Model Price（Tax and Shipping cost excluded） H2 $29,900 H2 EDU Contact Sales
+    seller: Unitree (vendor page)
+    availability: unknown
+    note: H2 base; also listed in shop.unitree.com at 29900.00 but marked unavailable ("available":false); EDU is Contact Sales
+actuators:
+  - label: Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)
+    where: all joints (Joint motor)
+    source: unitree_com
+    quote: Joint motor Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)
+notes: "Legged (bipedal). Doubtful: Shopify listing shows the H2 variant as not available, though the vendor page states the $29,900 price."

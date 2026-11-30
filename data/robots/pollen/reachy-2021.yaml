@@ -1,0 +1,45 @@
+schema_version: 0
+id: pollen/reachy-2021
+vendor: Pollen Robotics
+model: Reachy
+variant: "2021"
+type: humanoid
+availability:
+  status: open_source
+  source: hackaday_com
+  quote: Pollen Robotics has open sourced a lot of Reachy details
+sources:
+  hackaday_com:
+    url: https://hackaday.com/2021/01/14/reachy-the-open-source-robot-says-bonjour/
+    type: vendor
+    retrieved: 2026-11-30
+  pollen_robotics_github_io:
+    url: https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/general-specs
+    type: vendor
+    retrieved: 2026-11-30
+  pollen_robotics_github_io_2:
+    url: https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/arm-specs
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  mass_kg:
+    - value: 6.2
+      kind: claimed
+      source: pollen_robotics_github_io
+      vendor_term: Weight
+      stated_unit: kg
+      quote: "Weight: 6.2kg without metal fixation"
+      conditions:
+        note: full/starter kit, without metal fixation
+  payload_kg:
+    - value: 0.5
+      kind: claimed
+      source: pollen_robotics_github_io_2
+      vendor_term: Maximum payload
+      stated_unit: g
+      quote: "Maximum payload: 500g (this may vary depending on the holding and duration configuration)"
+      conditions:
+        note: per arm
+aliases:
+  - Reachy (2019/2021 arm)
+notes: Upper-body humanoid (torso, arms, head). Specs from the Reachy 2021 docs; open-source status from Hackaday coverage. No current sale or discontinuation statement found; superseded by Reachy 2.

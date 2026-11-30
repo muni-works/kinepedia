@@ -1,0 +1,73 @@
+---
+// Four gearbox types as simple line schematics, one per panel. Illustrations, not to scale.
+// a toothed gear outline: n teeth between radii ri and ro, centred on (cx, cy)
+const gear = (cx: number, cy: number, n: number, ri: number, ro: number, phase = 0) => {
+  const pts: string[] = [];
+  for (let i = 0; i < n * 4; i++) {
+    const a = phase + (i / (n * 4)) * Math.PI * 2;
+    const r = i % 4 < 2 ? ro : ri;
+    pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return pts.join(" ");
+};
+// cycloidal disc: a lobed outline, offset by the eccentric
+const lobes = 11;
+const disc = Array.from({ length: 240 }, (_, i) => {
+  const a = (i / 240) * Math.PI * 2;
+  const r = 52 + 5 * Math.cos(lobes * a);
+  return `${(4 + r * Math.cos(a)).toFixed(1)},${(r * Math.sin(a)).toFixed(1)}`;
+}).join(" ");
+const pins = Array.from({ length: lobes + 1 }, (_, i) => (i / (lobes + 1)) * Math.PI * 2);
+const planets = [-90, 30, 150].map((d) => (d * Math.PI) / 180);
+---
+
+<figure class="fig">
+  <svg viewBox="0 0 640 520" role="img" aria-label="Schematics of planetary, harmonic, cycloidal and spur gearboxes">
+    <!-- planetary -->
+    <g transform="translate(160 130)">
+      <circle class="ink" r="88" />
+      <polygon class="thin" points={gear(0, 0, 36, 80, 86)} />
+      <polygon class="ink paper" points={gear(0, 0, 12, 18, 24)} />
+      {planets.map((a) => <polygon class="ink paper" points={gear(Math.cos(a) * 52, Math.sin(a) * 52, 14, 22, 28, a)} />)}
+      <polygon class="faint dash" points={planets.map((a) => `${(Math.cos(a) * 52).toFixed(1)},${(Math.sin(a) * 52).toFixed(1)}`).join(" ")} />
+      <circle class="fill" r="3" />
+      <text y="118" text-anchor="middle" class="strong big">Planetary</text>
+      <text y="134" text-anchor="middle">sun drives planets inside a ring</text>
+    </g>
+    <!-- harmonic -->
+    <g transform="translate(480 130)">
+      <circle class="ink" r="88" />
+      <polygon class="thin" points={gear(0, 0, 60, 80, 85)} />
+      <ellipse class="ink paper" rx="80" ry="66" />
+      <ellipse class="thin dash" rx="70" ry="56" />
+      <ellipse class="ink" rx="56" ry="42" style="fill: var(--raised)" />
+      <circle class="fill" r="3" />
+      <text x="0" y="4" text-anchor="middle" dy="-10">wave generator</text>
+      <text y="118" text-anchor="middle" class="strong big">Harmonic</text>
+      <text y="134" text-anchor="middle">a flexing cup creeps round a rigid ring</text>
+    </g>
+    <!-- cycloidal -->
+    <g transform="translate(160 380)">
+      <circle class="faint" r="76" />
+      {pins.map((a) => <circle class="ink paper" cx={Math.cos(a) * 66} cy={Math.sin(a) * 66} r="6" />)}
+      <polygon class="ink" points={disc} style="fill: var(--raised)" />
+      <circle class="thin" cx="4" cy="0" r="14" />
+      <circle class="fill" r="3" />
+      <text y="108" text-anchor="middle" class="strong big">Cycloidal</text>
+      <text y="124" text-anchor="middle">a lobed disc rolls round a ring of pins</text>
+    </g>
+    <!-- spur -->
+    <g transform="translate(480 380)">
+      <polygon class="ink paper" points={gear(-62, -10, 10, 18, 24)} />
+      <polygon class="ink paper" points={gear(0, -10, 24, 40, 46, 0.07)} />
+      <polygon class="ink paper" points={gear(0, -10, 8, 12, 17)} />
+      <polygon class="ink paper" points={gear(62, 22, 22, 36, 42)} />
+      <circle class="fill" cx="-62" cy="-10" r="3" />
+      <circle class="fill" cx="0" cy="-10" r="3" />
+      <circle class="fill" cx="62" cy="22" r="3" />
+      <text y="108" text-anchor="middle" class="strong big">Spur train</text>
+      <text y="124" text-anchor="middle">stages of plain gears, each a few to one</text>
+    </g>
+  </svg>
+  <figcaption>The four common reducers, drawn as schematics. Illustrations, not to scale.</figcaption>
+</figure>

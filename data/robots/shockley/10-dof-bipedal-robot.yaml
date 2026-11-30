@@ -1,0 +1,35 @@
+schema_version: 0
+id: shockley/10-dof-bipedal-robot
+vendor: Shockley
+model: 10-DOF bipedal robot
+variant: null
+type: other
+availability:
+  status: open_source
+  source: forum_en_d_robotics_cc
+  quote: Today, I am open-sourcing this low-cost, miniaturized 10-DOF bipedal robot solution.
+sources:
+  forum_en_d_robotics_cc:
+    url: https://forum-en.d-robotics.cc/t/zero-to-one-the-guide-to-building-a-bipedal-robot-with-the-rdk-x5/484
+    type: vendor
+    retrieved: 2026-11-30
+specs:
+  dof:
+    - value: 10
+      kind: claimed
+      source: forum_en_d_robotics_cc
+      vendor_term: active DOFs
+      stated_unit: count
+      quote: It features a lower-body-only configuration with 10 active DOFs, keeping the total weight strictly around 8kg.
+  mass_kg:
+    - value: 8
+      kind: claimed
+      source: forum_en_d_robotics_cc
+      vendor_term: total weight
+      stated_unit: kg
+      quote: It features a lower-body-only configuration with 10 active DOFs, keeping the total weight strictly around 8kg.
+      conditions:
+        note: approximate ("around 8kg")
+aliases:
+  - 10-DOF bipedal robot built on the RDK X5 (Shockley's design)
+notes: Unnamed lower-body-only biped (legs only); community build posted on the D-Robotics forum with code repos.
