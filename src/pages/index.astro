@@ -35,7 +35,7 @@ import { actuators } from "../lib/data";
 </style>
 
 <script>
-  // the table filters itself (maker focus, chip filters) and says how many rows remain
+  // the table filters itself (vendor focus, chip filters) and says how many rows remain
   const empty = document.querySelector<HTMLElement>(".empty");
   document.addEventListener("records:filtered", (e) => {
     if (empty) empty.hidden = (e as CustomEvent<{ shown: number }>).detail.shown > 0;

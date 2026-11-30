@@ -1,0 +1,122 @@
+---
+// The Learn section: guides in reading order, the glossary, and the generated lists.
+import Base from "../../layouts/Base.astro";
+import { GUIDES } from "../../lib/guides";
+import { published } from "../../lib/topics";
+import { actuators } from "../../lib/data";
+
+const lists = published.map((t) => ({ t, n: actuators.filter(t.match).length }));
+---
+
+<Base edit="src/lib/guides.ts" crumbs={["Learn"]} title="Learn about robotic actuators | actuator.wiki" description="Guides to choosing and comparing robotic actuators: sizing a joint, torque ratings, quasi-direct drive, gearboxes, buses and datasheets.">
+  <header class="head">
+    <h1 class="display">Learn</h1>
+    <p class="reading">How to choose and compare actuators for a robot, from sizing a joint to reading a datasheet.</p>
+  </header>
+
+  <ol class="guides">
+    {
+      GUIDES.map((g, i) => (
+        <li>
+          <a href={`/learn/${g.slug}/`}>
+            <span class="n meta">{String(i + 1).padStart(2, "0")}</span>
+            <span class="title">{g.title}</span>
+            <span class="desc">{g.description}</span>
+          </a>
+        </li>
+      ))
+    }
+    <li>
+      <a href="/learn/glossary/">
+        <span class="n meta">A–Z</span>
+        <span class="title">Glossary</span>
+        <span class="desc">Every term the site uses, in a sentence each.</span>
+      </a>
+    </li>
+  </ol>
+
+  <section class="lists">
+    <h2 class="meta">Lists</h2>
+    <ul>
+      {
+        lists.map(({ t, n }) => (
+          <li>
+            <a class="chip" href={`/actuators/${t.slug}/`}>
+              {t.title} <span>{n}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(40px, 7vw, 88px);
+  }
+  .head .display {
+    font-size: clamp(40px, 7.5vw, 88px);
+  }
+  .head .reading {
+    margin: 16px 0 0;
+    color: var(--label);
+  }
+  .guides {
+    max-width: 820px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--text);
+  }
+  .guides a {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 2px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .n {
+    grid-row: span 2;
+    font-size: 13px;
+  }
+  .title {
+    font: 600 20px/26px var(--sans);
+    letter-spacing: -0.01em;
+  }
+  .guides a:hover .title {
+    text-decoration: underline;
+  }
+  .desc {
+    font: 400 16px/24px var(--serif);
+    color: var(--label);
+  }
+  .lists {
+    margin-top: 56px;
+  }
+  .lists h2 {
+    margin: 0 0 10px;
+    font-size: 13px;
+  }
+  .lists ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lists .chip {
+    padding: 2px 9px;
+    font: 500 12px/18px var(--mono);
+    text-decoration: none;
+  }
+  .lists .chip span {
+    color: var(--label);
+    margin-left: 4px;
+  }
+  .lists .chip:hover {
+    border-color: var(--text);
+  }
+</style>

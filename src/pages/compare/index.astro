@@ -1,0 +1,334 @@
+---
+// Two to four actuators side by side. The choice lives in the URL (/compare/?ids=a,b), so a
+// comparison can be shared; the page is static and draws the columns in the browser from data
+// embedded at build time. Values are shown in full (this is where 9.9 against 10 matters), using
+// the same headline() and topTorque() as the table so the two never disagree.
+import Base from "../../layouts/Base.astro";
+import { actuators, shortVendor } from "../../lib/data";
+import { headline, topTorque, torqueDensity, fmt } from "../../lib/headline";
+import { SPECS, SPEC_GROUPS } from "../../lib/specs";
+import { tagsOf } from "../../lib/tags";
+import images from "../../data/images.json";
+
+const photos = images as Record<string, { src: string }>;
+const lowest = (a: (typeof actuators)[number]) => {
+  const prices = a.prices ?? [];
+  const usd = prices.filter((p) => p.currency === "USD");
+  const pool = usd.length ? usd : prices.filter((p) => p.currency === prices[0]?.currency);
+  return pool.length ? [...pool].sort((x, y) => x.amount - y.amount)[0] : null;
+};
+
+// rows in display order: the headline figures first, then every spec group
+const HEADLINE = ["peak", "density", "price"];
+const specRows = SPEC_GROUPS.flatMap((g) => g.keys.map((k) => ({ key: k, group: g.title })));
+// which way is better, for bolding the best in each row
+const BETTER: Record<string, "max" | "min"> = {
+  peak: "max",
+  density: "max",
+  price: "min",
+  rated_torque_nm: "max",
+  no_load_speed_rpm: "max",
+  mass_g: "min",
+  backlash_arcmin: "min",
+};
+
+const data = actuators.map((a) => {
+  const top = topTorque(a);
+  const density = torqueDensity(a);
+  const price = lowest(a);
+  const v: Record<string, { text: string; raw: number; note?: string }> = {};
+  if (top) v.peak = { text: `${fmt(top.value)} N·m`, raw: top.value, note: top.basis === "stall" ? "stall" : undefined };
+  if (density) v.density = { text: `${fmt(Number(density.value.toPrecision(3)))} N·m/kg`, raw: density.value };
+  if (price) v.price = { text: `${price.currency === "USD" ? "$" : `${price.currency} `}${Math.round(price.amount)}`, raw: price.currency === "USD" ? price.amount : NaN };
+  for (const { key } of specRows) {
+    const h = headline(a, key);
+    if (h) v[key] = { text: `${fmt(h.value)}${SPECS[key]?.unit ? ` ${SPECS[key].unit}` : ""}`, raw: h.value, note: h.disputed ? `${h.total} claims disagree` : undefined };
+  }
+  return {
+    id: a.id,
+    vendor: shortVendor(a.vendor),
+    model: a.model,
+    variant: a.variant,
+    photo: photos[a.id]?.src ?? null,
+    tags: tagsOf(a).map((t) => t.label),
+    v,
+  };
+});
+const rows = [
+  { key: "peak", label: "Peak torque", group: "Headline" },
+  { key: "density", label: "Torque density", group: "Headline" },
+  { key: "price", label: "Price, from", group: "Headline" },
+  ...specRows.filter((r) => r.key !== "peak_torque_nm").map((r) => ({ key: r.key, label: SPECS[r.key]?.label ?? r.key, group: r.group })),
+].filter((r) => HEADLINE.includes(r.key) || data.some((d) => d.v[r.key]));
+const options = [...data].sort((x, y) => `${x.vendor} ${x.model}`.localeCompare(`${y.vendor} ${y.model}`));
+---
+
+<Base crumbs={["Compare"]} title="Compare actuators — actuator.wiki" description="Put robotic actuators side by side: torque, speed, mass, price and every sourced spec.">
+  <header class="head">
+    <h1 class="display">Compare</h1>
+  </header>
+
+  <div class="picker">
+    <label>
+      <span class="meta">Add an actuator</span>
+      <select name="add">
+        <option value="">choose…</option>
+        {options.map((d) => <option value={d.id}>{`${d.vendor} ${d.model}${d.variant ? ` ${d.variant}` : ""}`}</option>)}
+      </select>
+    </label>
+    <p class="meta hint">Up to four. The address holds the comparison, so it can be shared.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="compare" hidden>
+      <thead><tr><th scope="col"></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="empty meta">Pick actuators above, or open one and use “Compare”.</p>
+  </div>
+  <script type="application/json" id="compare-data" set:html={JSON.stringify({ data, rows, better: BETTER })} />
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(40px, 7vw, 88px);
+  }
+  .head .display {
+    font-size: clamp(40px, 7.5vw, 88px);
+  }
+  .picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px 20px;
+    margin-top: 28px;
+  }
+  .picker label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .picker select {
+    appearance: none;
+    min-width: 280px;
+    height: 32px;
+    padding: 0 28px 0 10px;
+    border: 1px solid var(--text);
+    border-radius: 0;
+    background:
+      linear-gradient(45deg, transparent 50%, var(--text) 50%) right 14px center / 5px 5px no-repeat,
+      linear-gradient(-45deg, transparent 50%, var(--text) 50%) right 10px center / 5px 5px no-repeat,
+      var(--surface);
+    color: var(--text);
+    font: 500 13px/30px var(--mono);
+  }
+  .picker select:disabled {
+    opacity: 0.5;
+  }
+  .hint {
+    margin: 0;
+    font-size: 13px;
+  }
+  .table-wrap {
+    margin-top: 32px;
+    overflow-x: auto;
+  }
+  .empty {
+    margin: 0;
+  }
+  .compare {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+    font: 400 14px/20px var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .compare :global(thead th) {
+    vertical-align: bottom;
+    text-align: left;
+    padding: 0 12px 12px;
+    font: 600 16px/22px var(--sans);
+  }
+  .compare :global(thead th:first-child),
+  .compare :global(tbody th) {
+    width: 180px;
+  }
+  .compare :global(.photo) {
+    display: block;
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 220px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    margin-bottom: 10px;
+  }
+  .compare :global(.nophoto) {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    max-width: 220px;
+    margin-bottom: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font: 400 12px/16px var(--mono);
+    color: var(--faint);
+  }
+  .compare :global(thead a) {
+    text-decoration: none;
+  }
+  .compare :global(thead a:hover) {
+    text-decoration: underline;
+  }
+  .compare :global(.vendor) {
+    display: block;
+    font: 400 13px/18px var(--sans);
+    color: var(--label);
+  }
+  .compare :global(.remove) {
+    margin-top: 8px;
+    padding: 0 8px;
+    height: 24px;
+    border: 1px solid var(--line-hi);
+    background: none;
+    font: 500 11px/22px var(--mono);
+    color: var(--label);
+    cursor: pointer;
+  }
+  .compare :global(.remove:hover) {
+    border-color: var(--text);
+    color: var(--text);
+  }
+  .compare :global(.tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .compare :global(.tags .chip) {
+    padding: 0 5px;
+    font: 500 11px/16px var(--mono);
+    color: var(--label);
+    border-color: var(--line);
+  }
+  .compare :global(tbody th) {
+    text-align: left;
+    padding: 6px 12px 6px 0;
+    font: 500 13px/20px var(--sans);
+    color: var(--label);
+  }
+  .compare :global(tbody td) {
+    padding: 6px 12px;
+  }
+  .compare :global(tbody tr) {
+    border-top: 1px solid var(--line);
+  }
+  .compare :global(tr.group th) {
+    padding-top: 22px;
+    font: 600 11px/16px var(--mono);
+    color: var(--text);
+    border: 0;
+  }
+  .compare :global(tr.group) {
+    border: 0;
+  }
+  .compare :global(td.best) {
+    font-weight: 700;
+  }
+  .compare :global(td small) {
+    margin-left: 6px;
+    font-size: 11px;
+    color: var(--info);
+  }
+  .compare :global(td small.attention) {
+    color: var(--warn);
+  }
+</style>
+
+<script>
+  type Cell = { text: string; raw: number; note?: string };
+  type Item = { id: string; vendor: string; model: string; variant: string | null; photo: string | null; tags: string[]; v: Record<string, Cell> };
+  type Row = { key: string; label: string; group: string };
+  const { data, rows, better } = JSON.parse(document.getElementById("compare-data")!.textContent!) as { data: Item[]; rows: Row[]; better: Record<string, "max" | "min"> };
+  const byId = new Map(data.map((d) => [d.id, d]));
+  const MAX = 4;
+  const table = document.querySelector<HTMLTableElement>("table.compare")!;
+  const empty = document.querySelector<HTMLElement>(".empty")!;
+  const add = document.querySelector<HTMLSelectElement>('select[name="add"]')!;
+
+  const read = () => (new URLSearchParams(location.search).get("ids") ?? "").split(",").filter((id) => byId.has(id)).slice(0, MAX);
+  const write = (ids: string[]) => {
+    const url = new URL(location.href);
+    ids.length ? url.searchParams.set("ids", ids.join(",")) : url.searchParams.delete("ids");
+    history.replaceState(null, "", url.toString().replace(/%2C/g, ","));
+    render();
+  };
+  const h = (tag: string, attrs: Record<string, string> = {}, ...kids: (Node | string)[]) => {
+    const n = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    n.append(...kids);
+    return n;
+  };
+
+  const render = () => {
+    const ids = read();
+    const items = ids.map((id) => byId.get(id)!);
+    table.hidden = items.length === 0;
+    empty.hidden = items.length > 0;
+    add.disabled = items.length >= MAX;
+    [...add.options].forEach((o) => (o.disabled = !!o.value && ids.includes(o.value)));
+    if (!items.length) return;
+
+    const head = h("tr", {}, h("th", { scope: "col" }));
+    for (const d of items) {
+      const remove = h("button", { type: "button", class: "remove" }, "remove");
+      remove.addEventListener("click", () => write(ids.filter((x) => x !== d.id)));
+      head.append(
+        h(
+          "th",
+          { scope: "col" },
+          d.photo ? h("img", { class: "photo", src: d.photo, alt: `${d.vendor} ${d.model}` }) : h("div", { class: "nophoto" }, "no photo published"),
+          h("a", { href: `/a/${d.id}/` }, h("span", { class: "vendor" }, d.vendor), `${d.model}${d.variant ? ` ${d.variant}` : ""}`),
+          h("div", { class: "tags" }, ...d.tags.map((t) => h("span", { class: "chip" }, t))),
+          remove,
+        ),
+      );
+    }
+    table.tHead!.replaceChildren(head);
+
+    const body: HTMLElement[] = [];
+    let group = "";
+    for (const r of rows) {
+      const cells = items.map((d) => d.v[r.key]);
+      if (cells.every((c) => !c)) continue;
+      if (r.group !== group) {
+        group = r.group;
+        body.push(h("tr", { class: "group" }, h("th", { colspan: String(items.length + 1) }, group)));
+      }
+      const nums = cells.map((c) => (c && Number.isFinite(c.raw) ? c.raw : NaN));
+      const valid = nums.filter((n) => !Number.isNaN(n));
+      const way = better[r.key];
+      const best = way && valid.length > 1 ? (way === "max" ? Math.max(...valid) : Math.min(...valid)) : NaN;
+      body.push(
+        h(
+          "tr",
+          {},
+          h("th", { scope: "row" }, r.label),
+          ...cells.map((c, i) => {
+            const td = h("td", nums[i] === best ? { class: "best" } : {}, c?.text ?? "");
+            if (c?.note) td.append(h("small", c.note.includes("disagree") ? { class: "attention" } : {}, c.note));
+            return td;
+          }),
+        ),
+      );
+    }
+    table.tBodies[0].replaceChildren(...body);
+  };
+
+  add.addEventListener("change", () => {
+    if (add.value) write([...read(), add.value]);
+    add.value = "";
+  });
+  render();
+</script>

@@ -1,0 +1,33 @@
+---
+import Guide from "../../components/Guide.astro";
+import { actuators, shortVendor } from "../../lib/data";
+import { torqueDensity } from "../../lib/headline";
+import { median } from "../../lib/stats";
+
+const ranked = actuators
+  .map((a) => ({ a, d: torqueDensity(a) }))
+  .filter((x) => x.d)
+  .sort((x, y) => y.d!.value - x.d!.value);
+const values = ranked.map((x) => x.d!.value);
+---
+
+<Guide slug="torque-density">
+  <p>Torque density is an actuator's torque divided by its mass, in newton-metres per kilogram. It answers a question every legged or mobile robot faces: how much joint torque do I get for the weight I have to carry?</p>
+
+  <h2>Why it matters</h2>
+  <p>On a leg or an arm, each actuator is load for the joints between it and the body. A heavier knee motor needs a stronger hip motor, which needs a stronger body, and the weight compounds. High torque density breaks that cycle, which is why it is the headline figure for humanoid and quadruped joints. For a fixed robot arm or a gripper on a bench, it matters much less than precision or price.</p>
+
+  <h2>How it is worked out here</h2>
+  <p class="formula">torque density (N·m/kg) = top torque (N·m) ÷ mass (kg)</p>
+  <p>Top torque is the vendor's peak torque, or stall torque when no peak is published. On a log-log chart of torque against mass, every line of constant torque density is a straight diagonal, which is how the <a href="/">explorer</a> draws its guides.</p>
+
+  <h2>Its limits</h2>
+  <ul>
+    <li><strong>Peak, not continuous.</strong> Using peak torque flatters actuators that can't sustain it. Rated torque per kilogram is a fairer measure of what a joint can hold, but fewer vendors publish it. See <a href="/learn/torque-ratings/">torque ratings</a>.</li>
+    <li><strong>Mass of what, exactly.</strong> Some figures include an integrated driver and encoder, some don't. The actuator's page shows what the vendor quoted.</li>
+    <li><strong>It ignores speed.</strong> A high-ratio actuator can post high torque density and still be too slow for a leg.</li>
+  </ul>
+
+  <p class="data"><span class="label">From the records</span>{values.length} actuators have both figures. Median torque density {Math.round(median(values))} N·m/kg; highest {ranked.slice(0, 5).map((x) => `${shortVendor(x.a.vendor)} ${x.a.model} (${Math.round(x.d!.value)})`).join(", ")}.</p>
+  <p><a href="/actuators/high-torque-density/">See actuators at 50 N·m/kg or more →</a></p>
+</Guide>

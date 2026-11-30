@@ -1,0 +1,140 @@
+---
+import Guide from "../../components/Guide.astro";
+import { actuators, shortVendor } from "../../lib/data";
+import { headline, topTorque } from "../../lib/headline";
+
+// the calculator searches these: rated (continuous) and top torque, mass and lowest dollar price
+const pool = actuators
+  .map((a) => ({
+    id: a.id,
+    name: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`,
+    rated: headline(a, "rated_torque_nm")?.value ?? null,
+    peak: topTorque(a)?.value ?? null,
+    mass: headline(a, "mass_g")?.value ?? null,
+    price: (a.prices ?? []).filter((p) => p.currency === "USD").sort((x, y) => x.amount - y.amount)[0]?.amount ?? null,
+  }))
+  .filter((d) => d.rated !== null || d.peak !== null);
+---
+
+<Guide slug="choosing-an-actuator">
+  <p>Choosing an actuator starts with the joint, not the catalogue. Work out what the joint has to do, the torque it must hold, how fast it must move and how much weight it can carry, and most of the field drops away before price or brand come into it.</p>
+
+  <h2>1. Find the torque the joint has to hold</h2>
+  <p>For a joint that holds a load out against gravity, the worst case is usually the arm horizontal. The torque is the weight times its distance from the joint axis:</p>
+  <p class="formula">torque (N·m) = mass (kg) × 9.81 × distance (m)</p>
+  <p>Add every mass beyond the joint: the payload, the links, and the actuators further out, each at its own distance. A 2 kg payload 0.4 m out needs about 7.8 N·m before counting the arm itself.</p>
+  <p>Moving the load fast adds torque to accelerate it, and legged robots see impact loads several times body weight when a foot lands. Static torque is the floor, not the answer.</p>
+
+  <h2>2. Size against rated torque, with margin</h2>
+  <p>An actuator can give its <a href="/learn/torque-ratings/">peak torque</a> only briefly before it overheats. A load it holds all the time should sit within its <strong>rated</strong> (continuous) torque. Peak torque is for short bursts: a jump, a lift, a stumble.</p>
+  <p>A safety factor of 1.5 to 2 over the calculated load is common, because real motion, friction and cable drag add to it and vendors rarely say under what cooling a rating holds.</p>
+
+  <h2>3. Check speed</h2>
+  <p>The joint's top speed in rpm is its no-load speed at your supply voltage, and it falls as torque rises. Convert what the motion needs: a joint that swings 90° in 0.2 s averages 75 rpm and peaks higher. Higher gear ratios give torque but cost speed.</p>
+
+  <h2>4. Weigh the actuator itself</h2>
+  <p>Every actuator out on a limb is load for the joints behind it, so mass compounds. This is why legged robots favour high <a href="/learn/torque-density/">torque density</a>, torque per kilogram, at the hip and knee.</p>
+
+  <h2>5. Match voltage, bus and gearing to the rest of the robot</h2>
+  <ul>
+    <li><strong>Voltage:</strong> pick actuators that share a supply. 24 V and 48 V are the common rails for larger actuators; 12 V and below for hobby servos. Higher voltage gives more speed at the same current.</li>
+    <li><strong>Bus:</strong> all actuators on a chain should speak the same <a href="/learn/communication-buses/">interface</a>, and your controller needs it too.</li>
+    <li><strong>Gearing:</strong> <a href="/learn/quasi-direct-drive/">quasi-direct drive</a> suits legs and anything that touches the world; high-ratio <a href="/learn/gear-types/">harmonic or cycloidal</a> drives suit precise, stiff arms.</li>
+  </ul>
+
+  <h2>Try it: what holds this load?</h2>
+  <p>Enter the load and its distance from the joint. Actuators whose rated torque covers the load with your margin are listed first; ones that manage it only at peak torque come after.</p>
+  <form class="calc" onsubmit="return false">
+    <label>Mass beyond the joint <span><input name="mass" type="number" min="0" step="0.1" value="2" /> kg</span></label>
+    <label>Distance from the axis <span><input name="dist" type="number" min="0" step="0.01" value="0.4" /> m</span></label>
+    <label>Safety factor <span><input name="sf" type="number" min="1" step="0.1" value="1.5" /> ×</span></label>
+  </form>
+  <p class="data"><span class="label">Required torque</span><span class="need"></span></p>
+  <div class="results"></div>
+  <script type="application/json" id="calc-data" set:html={JSON.stringify(pool)} />
+</Guide>
+
+<style>
+  .calc {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 18px;
+    font: 500 14px/20px var(--sans);
+  }
+  .calc label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    max-width: 420px;
+  }
+  .calc span {
+    font: 400 14px/20px var(--mono);
+    color: var(--label);
+  }
+  .calc input {
+    width: 90px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid var(--text);
+    border-radius: 0;
+    background: var(--surface);
+    font: 500 14px/28px var(--mono);
+    color: var(--text);
+    text-align: right;
+  }
+  .results :global(h3) {
+    margin: 20px 0 6px !important;
+  }
+  .results :global(ul) {
+    list-style: none;
+    padding: 0;
+    font: 400 14px/22px var(--mono);
+  }
+  .results :global(li) {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding: 3px 0;
+    margin: 0 !important;
+  }
+  .results :global(li a) {
+    font-family: var(--sans);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .results :global(li a:hover) {
+    text-decoration: underline;
+  }
+  .results :global(li span) {
+    color: var(--label);
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  type D = { id: string; name: string; rated: number | null; peak: number | null; mass: number | null; price: number | null };
+  const pool: D[] = JSON.parse(document.getElementById("calc-data")!.textContent!);
+  const form = document.querySelector<HTMLFormElement>(".calc")!;
+  const need = document.querySelector<HTMLElement>(".need")!;
+  const out = document.querySelector<HTMLElement>(".results")!;
+  const num = (n: string) => Number((form.elements.namedItem(n) as HTMLInputElement).value) || 0;
+  const line = (d: D, v: number, what: string) =>
+    `<li><a href="/a/${d.id}/" data-card="${d.id}">${d.name}</a><span>${Math.round(v * 10) / 10} N·m ${what}${d.mass ? ` · ${Math.round(d.mass)} g` : ""}${d.price ? ` · $${Math.round(d.price)}` : ""}</span></li>`;
+  const run = () => {
+    const t = num("mass") * 9.81 * num("dist") * num("sf");
+    need.textContent = `${Math.round(t * 10) / 10} N·m (${num("mass")} kg × 9.81 × ${num("dist")} m × ${num("sf")})`;
+    // lightest first: mass is what the rest of the robot has to carry
+    const byMass = (x: D, y: D) => (x.mass ?? Infinity) - (y.mass ?? Infinity);
+    const rated = pool.filter((d) => d.rated !== null && d.rated >= t).sort(byMass);
+    const peakOnly = pool.filter((d) => !(d.rated !== null && d.rated >= t) && d.peak !== null && d.peak >= t).sort(byMass);
+    out.innerHTML =
+      `<h3>Rated torque covers it (${rated.length})</h3>` +
+      (rated.length ? `<ul>${rated.slice(0, 12).map((d) => line(d, d.rated!, "rated")).join("")}</ul>` : "<p>None in the database.</p>") +
+      `<h3>Only at peak torque (${peakOnly.length})</h3>` +
+      (peakOnly.length ? `<ul>${peakOnly.slice(0, 8).map((d) => line(d, d.peak!, "peak")).join("")}</ul>` : "<p>None.</p>");
+  };
+  form.addEventListener("input", run);
+  run();
+</script>

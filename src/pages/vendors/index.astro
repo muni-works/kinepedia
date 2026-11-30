@@ -1,0 +1,129 @@
+---
+// Every vendor on the site: a tile with its strongest actuator's photo, then the facts the
+// vendor records hold (sourced) and figures worked out from its actuators. Each links to the
+// vendor's own page.
+import Base from "../../layouts/Base.astro";
+import ProductMedia from "../../components/ProductMedia.astro";
+import { actuators, vendors, vendorSlug, vendorRecords } from "../../lib/data";
+import { topTorque } from "../../lib/headline";
+import { roundText } from "../../lib/round";
+import images from "../../data/images.json";
+
+const photos = images as Record<string, { src: string; page: string; shows?: string }>;
+const usd = (n: number) => `$${Math.round(n)}`;
+const span = (xs: number[], f: (n: number) => string) => (xs.length ? (Math.min(...xs) === Math.max(...xs) ? f(xs[0]) : `${f(Math.min(...xs))}–${f(Math.max(...xs))}`) : null);
+
+const cards = vendors
+  .map((v) => {
+    const items = actuators.filter((a) => vendorSlug(a) === v.slug);
+    const record = vendorRecords[v.slug];
+    const tops = items.map((a) => topTorque(a)?.value).filter((x): x is number => x !== undefined);
+    const prices = items
+      .map((a) => (a.prices ?? []).filter((p) => p.currency === "USD").sort((x, y) => x.amount - y.amount)[0]?.amount)
+      .filter((x): x is number => x !== undefined);
+    // the tile shows the vendor's strongest actuator that has a photo
+    const flagship = [...items].filter((a) => photos[a.id]).sort((x, y) => (topTorque(y)?.value ?? 0) - (topTorque(x)?.value ?? 0))[0];
+    return {
+      slug: v.slug,
+      name: v.name,
+      count: items.length,
+      flagship,
+      headquarters: record?.facts?.headquarters?.[0]?.value,
+      founded: record?.facts?.founded?.[0]?.value,
+      torque: span(tops, roundText),
+      price: prices.length ? usd(Math.min(...prices)) : null,
+    };
+  })
+  .sort((x, y) => y.count - x.count || x.name.localeCompare(y.name));
+---
+
+<Base edit="data/vendors" crumbs={["Vendors"]} title="Actuator vendors — actuator.wiki" description={`${cards.length} makers of robotic actuators, with where they are, when they started and what they make.`}>
+  <header class="head">
+    <h1 class="display">Vendors</h1>
+  </header>
+
+  <section class="grid">
+    {
+      cards.map((c) => (
+        <a class="card" href={`/a/${c.slug}/`}>
+          <ProductMedia photo={c.flagship ? photos[c.flagship.id] : undefined} alt={c.flagship ? `${c.name} ${c.flagship.model}` : c.name} />
+          <span class="name">{c.name}</span>
+          <span class="meta">
+            {[c.headquarters, c.founded && `since ${c.founded}`].filter(Boolean).join(" · ")}
+          </span>
+          <dl class="figures">
+            <div>
+              <dt>Actuators</dt>
+              <dd>{c.count}</dd>
+            </div>
+            <div>
+              <dt>Peak, N·m</dt>
+              <dd>{c.torque ?? ""}</dd>
+            </div>
+            <div>
+              <dt>Price, from</dt>
+              <dd>{c.price ?? ""}</dd>
+            </div>
+          </dl>
+        </a>
+      ))
+    }
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(40px, 7vw, 88px);
+  }
+  .head .display {
+    font-size: clamp(40px, 7.5vw, 88px);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 40px 20px;
+    margin-top: 40px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+  .name {
+    margin-top: 12px;
+    font: 600 20px/26px var(--sans);
+    letter-spacing: -0.01em;
+  }
+  .card:hover .name {
+    text-decoration: underline;
+  }
+  .card .meta {
+    min-height: 20px;
+    font-size: 13px;
+  }
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin: 10px 0 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .figures div {
+    background: var(--bg);
+    padding: 6px 8px 5px;
+    min-width: 0;
+  }
+  .figures dt {
+    font: 500 11px/16px var(--sans);
+    color: var(--label);
+  }
+  .figures dd {
+    margin: 0;
+    font: 500 14px/20px var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>

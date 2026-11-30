@@ -1,0 +1,188 @@
+---
+// Robots and the actuators they use, gathered from every actuator's used_in records. Only what
+// the records hold is shown: the robot's name as its source writes it, who built it, the joints
+// and the source for each link (its quote in the tooltip). No robot descriptions are written here.
+import Base from "../../layouts/Base.astro";
+import HoverCard from "../../components/HoverCard.astro";
+import { actuators, shortVendor, type UsedIn } from "../../lib/data";
+
+const KIND: Record<string, string> = { commercial: "commercial", open_source: "open source", research: "research" };
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
+type Use = { id: string; actuator: string; where?: string; url: string; quote: string };
+const robots = new Map<string, { name: string; maker?: string; kind?: string; uses: Use[] }>();
+for (const a of actuators)
+  for (const u of (a.used_in ?? []) as UsedIn[]) {
+    const r = robots.get(u.robot) ?? { name: u.robot, maker: u.maker, kind: u.kind, uses: [] };
+    r.maker ??= u.maker;
+    r.kind ??= u.kind;
+    r.uses.push({ id: a.id, actuator: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`, where: u.where, url: u.url, quote: u.quote });
+    robots.set(u.robot, r);
+  }
+// robots using the most of our actuators first, then by name
+const list = [...robots.values()].sort((x, y) => y.uses.length - x.uses.length || x.name.localeCompare(y.name));
+const kinds = [...new Set(list.map((r) => r.kind).filter((k): k is string => !!k))];
+---
+
+<Base crumbs={["Robots"]} title="Robots and their actuators — actuator.wiki" description={`${list.length} robots and which actuators they use, with a source for each.`}>
+  <header class="head">
+    <h1 class="display">Robots</h1>
+  </header>
+
+  <nav class="kinds" aria-label="Show robots by kind">
+    <button type="button" class="chip on" data-kind="">all {list.length}</button>
+    {kinds.map((k) => <button type="button" class="chip" data-kind={k}>{KIND[k] ?? k} {list.filter((r) => r.kind === k).length}</button>)}
+  </nav>
+
+  <div class="table-wrap">
+    <table class="robots">
+      <thead>
+        <tr>
+          <th scope="col">Robot</th>
+          <th scope="col">Built by</th>
+          <th scope="col">Actuators</th>
+          <th scope="col">Where</th>
+          <th scope="col">Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          list.map((r) =>
+            r.uses.map((u, i) => (
+              <tr data-kind={r.kind ?? ""} class:list={{ first: i === 0 }}>
+                {i === 0 && (
+                  <th scope="rowgroup" rowspan={r.uses.length} class="robot">
+                    <span class="name">{r.name}</span>
+                    {r.kind && <span class="chip">{KIND[r.kind] ?? r.kind}</span>}
+                  </th>
+                )}
+                {i === 0 && (
+                  <td rowspan={r.uses.length} class="maker">
+                    {r.maker ?? ""}
+                  </td>
+                )}
+                <td class="actuator">
+                  <a href={`/a/${u.id}/`} data-card={u.id}>
+                    {u.actuator}
+                  </a>
+                </td>
+                <td class="where">{u.where ?? ""}</td>
+                <td class="source">
+                  <a href={u.url} rel="noopener" title={`“${u.quote}”`}>
+                    {host(u.url)}
+                  </a>
+                </td>
+              </tr>
+            )),
+          )
+        }
+      </tbody>
+    </table>
+  </div>
+  <HoverCard />
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(40px, 7vw, 88px);
+  }
+  .head .display {
+    font-size: clamp(40px, 7.5vw, 88px);
+  }
+  .kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 28px;
+  }
+  .kinds .chip {
+    padding: 2px 9px;
+    font: 500 12px/18px var(--mono);
+    background: none;
+    cursor: pointer;
+  }
+  .kinds .chip:hover {
+    border-color: var(--text);
+  }
+  .kinds .chip.on {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+  .table-wrap {
+    margin-top: 24px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font: 400 13px/20px var(--sans);
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    text-align: left;
+    padding: 8px 10px 6px;
+    font: 600 11px/20px var(--mono);
+    color: var(--label);
+    box-shadow: inset 0 -1px 0 var(--line);
+  }
+  tbody td,
+  tbody th {
+    padding: 4px 10px;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+  }
+  tbody tr.first > * {
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  .robot {
+    width: 30%;
+  }
+  .robot .name {
+    font-weight: 600;
+    margin-right: 8px;
+  }
+  .robot .chip {
+    padding: 0 5px;
+    font: 500 11px/16px var(--mono);
+    color: var(--label);
+    border-color: var(--line);
+  }
+  .maker,
+  .where {
+    color: var(--label);
+  }
+  .actuator a {
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .actuator a:hover {
+    text-decoration: underline;
+  }
+  .source a {
+    font: 400 12px/20px var(--mono);
+    color: var(--label);
+    white-space: nowrap;
+  }
+  tr[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  // show robots of one kind; the chip for that kind is filled
+  const chips = [...document.querySelectorAll<HTMLButtonElement>(".kinds .chip")];
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>("table.robots tbody tr")];
+  chips.forEach((c) =>
+    c.addEventListener("click", () => {
+      chips.forEach((x) => x.classList.toggle("on", x === c));
+      rows.forEach((r) => (r.hidden = !!c.dataset.kind && r.dataset.kind !== c.dataset.kind));
+    }),
+  );
+</script>

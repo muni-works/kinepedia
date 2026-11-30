@@ -1,6 +1,6 @@
 // The explorer's 3D view: three specs on log axes inside a cube you can turn. Loaded only
 // when someone picks a third axis. Points are ink spheres with a drop line to the floor so
-// depth reads; a lit maker's points take the focus colour. Hovering a point asks the page's
+// depth reads; a lit vendor's points take the focus colour. Hovering a point asks the page's
 // hover card for that actuator; clicking opens its page.
 import {
   WebGLRenderer,

@@ -1,0 +1,30 @@
+---
+import Guide from "../../components/Guide.astro";
+import { torqueCoverage } from "../../lib/stats";
+const c = torqueCoverage();
+---
+
+<Guide slug="torque-ratings">
+  <p>Most actuator datasheets give more than one torque, and the numbers can differ by a factor of three or more. They are not contradictions. Each describes a different limit.</p>
+
+  <h2>Rated torque: what it can do all day</h2>
+  <p>Rated, nominal or continuous torque is what the actuator can deliver without overheating. Torque comes from current, current makes heat in the windings, and the rated figure is where heat in balances heat out. Hold a load above it for long and the motor gets hot, and the driver usually cuts power to protect it.</p>
+  <p>The catch is that the balance depends on cooling: ambient temperature, airflow, what the actuator is bolted to. Vendors rarely say which they assumed, so two rated figures from different vendors are not always measured the same way.</p>
+
+  <h2>Peak torque: what it can do briefly</h2>
+  <p>Peak or maximum torque is the most the actuator can give for a short time, limited by the driver's current limit, magnetic saturation or the gearbox's strength rather than heat. Some vendors say for how long (a few seconds is typical); most don't. Peak torque is what a jump, a lift or a fall draws on.</p>
+
+  <h2>Stall torque: torque at zero speed</h2>
+  <p>Stall torque is the torque the motor makes when held still at full voltage. Hobby servo makers often lead with it because it is the biggest number. It can exceed the vendor's own peak rating, and sustained stall heats a motor quickly, so it is a poor guide to what a servo can hold all day.</p>
+
+  <h2>Why vendors' figures don't line up</h2>
+  <ul>
+    <li><strong>Different words for the same thing.</strong> "Maximum", "instantaneous" and "peak" usually mean the same figure; "nominal" and "continuous" usually mean rated. See <a href="/learn/reading-datasheets/">how to read a datasheet</a>.</li>
+    <li><strong>Different conditions.</strong> Voltage, duration and cooling change the numbers, and are often unstated.</li>
+    <li><strong>Different sides of the gearbox.</strong> Torque at the motor is the output torque divided by the gear ratio. Figures on this site are at the output unless marked.</li>
+  </ul>
+
+  <h2>How this site handles it</h2>
+  <p>Every torque figure is stored as its own claim, with the vendor's wording and a quote, so nothing is silently merged. Tables show <strong>peak</strong> torque, falling back to stall torque, marked in blue, when no peak is published. When claims for the same figure disagree, the value is marked in amber and the actuator's page lists them all.</p>
+  <p class="data"><span class="label">From the records</span>Of {c.total} actuators, {c.peak} state a peak torque, {c.rated} a rated torque and {c.stall} a stall torque. {c.stallOnly} give stall torque but no peak.</p>
+</Guide>

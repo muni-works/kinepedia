@@ -1,0 +1,60 @@
+---
+import Guide from "../../components/Guide.astro";
+import { actuators } from "../../lib/data";
+import { SPECS, SPEC_GROUPS } from "../../lib/specs";
+
+// for each spec, the different labels vendors use for it, from the records' vendor_term
+const terms = (key: string) => {
+  const seen = new Map<string, number>();
+  for (const a of actuators)
+    for (const c of a.specs[key] ?? []) {
+      const t = (c as { vendor_term?: string }).vendor_term?.trim();
+      if (t && t.length < 40 && /[a-z]/i.test(t)) seen.set(t, (seen.get(t) ?? 0) + 1);
+    }
+  return [...seen].sort((x, y) => y[1] - x[1]).slice(0, 6).map(([t]) => t);
+};
+const groups = SPEC_GROUPS.map((g) => ({ title: g.title, keys: g.keys.filter((k) => terms(k).length > 0) })).filter((g) => g.keys.length);
+---
+
+<Guide slug="reading-datasheets">
+  <p>Actuator datasheets cover the same handful of quantities, but no two vendors label them the same way. This guide goes field by field: what each figure means, what to watch for, and the words vendors actually use for it, drawn from the claims in this database.</p>
+
+  <h2>Things to check on any figure</h2>
+  <ul>
+    <li><strong>Which side of the gearbox.</strong> Torque and speed at the output are what the joint sees. Motor-side figures differ by the gear ratio.</li>
+    <li><strong>At what voltage.</strong> Speed scales with voltage; many vendors list figures at two.</li>
+    <li><strong>For how long.</strong> Peak torque without a duration is a ceiling, not a working figure.</li>
+    <li><strong>Which current.</strong> Phase or supply, peak or RMS: vendors rarely say, and the numbers can differ by more than 40%.</li>
+  </ul>
+
+  <h2>Field by field</h2>
+  {
+    groups.map((g) => (
+      <>
+        <h3>{g.title}</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Meaning</th>
+              <th>Vendors call it</th>
+            </tr>
+          </thead>
+          <tbody>
+            {g.keys.map((k) => (
+              <tr>
+                <td>
+                  {SPECS[k].label}
+                  {SPECS[k].unit && <span style="color: var(--label)"> {SPECS[k].unit}</span>}
+                </td>
+                <td style="font-family: var(--serif); font-size: 15px; line-height: 22px">{SPECS[k].desc}</td>
+                <td style="font-size: 13px">{terms(k).join(" · ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    ))
+  }
+  <p>For the precise rule each field follows on this site, see the <a href="/learn/glossary/">glossary</a>.</p>
+</Guide>

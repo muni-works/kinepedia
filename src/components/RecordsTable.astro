@@ -65,7 +65,7 @@ const cell = (h: Headline | null, unit: string) =>
       <table id="records">
         <thead>
           <tr>
-            {showVendor && <th scope="col" data-sort="text" class="maker-head"><button type="button"><span class="t">Maker</span></button></th>}
+            {showVendor && <th scope="col" data-sort="text" class="vendor-head"><button type="button"><span class="t">Vendor</span></button></th>}
             <th scope="col" data-sort="text" class="left name-head"><button type="button"><span class="t">Actuator</span></button></th>
             <th scope="col" data-sort="num" data-best="min" class="left"><button type="button"><span class="t">Price</span><small>from</small></button></th>
             <th scope="col" data-sort="num" data-best="max" aria-sort="descending"><button type="button"><span class="t">Density</span><small>N·m/kg</small></button></th>
@@ -90,7 +90,7 @@ const cell = (h: Headline | null, unit: string) =>
               return (
                 <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()} data-volt={r.volts.map(String).join(" ")} data-bus={buses(r.a).join(" ")}>
                   {showVendor && (
-                    <td class="maker" data-v={shortVendor(r.a.vendor)}>
+                    <td class="vendor" data-v={shortVendor(r.a.vendor)}>
                       <a href={`/a/${r.slug}/`}>{shortVendor(r.a.vendor)}</a>
                     </td>
                   )}
@@ -275,16 +275,16 @@ const cell = (h: Headline | null, unit: string) =>
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  /* the maker sits in its own narrow column, in its short name, set right against the actuator */
-  .maker {
+  /* the vendor sits in its own narrow column, in its short name, set right against the actuator */
+  .vendor {
     font: 400 14px/20px var(--sans);
     padding-right: 4px;
   }
-  .maker a {
+  .vendor a {
     color: var(--label);
     text-decoration: none;
   }
-  .maker a:hover {
+  .vendor a:hover {
     color: var(--text);
     text-decoration: underline;
   }
@@ -398,18 +398,18 @@ const cell = (h: Headline | null, unit: string) =>
     });
   });
 
-  // which rows show: the makers focused in the chart's key (makers:focus) and any chip filters
+  // which rows show: the vendors focused in the chart's key (vendors:focus) and any chip filters
   // (one value per column, clicked again to clear). The page hears the result as records:filtered.
   {
     const body = table?.tBodies[0];
     const rows = [...(body?.rows ?? [])];
-    let makers = new Set<string>();
+    let vendors = new Set<string>();
     const chips = new Map<string, string>();
     const apply = () => {
       let shown = 0;
       for (const row of rows) {
         const ok =
-          (makers.size === 0 || makers.has(row.dataset.vendor!)) &&
+          (vendors.size === 0 || vendors.has(row.dataset.vendor!)) &&
           [...chips].every(([key, value]) => (row.dataset[key] ?? "").split(" ").includes(value));
         row.hidden = !ok;
         if (ok) shown++;
@@ -428,8 +428,8 @@ const cell = (h: Headline | null, unit: string) =>
       chips.get(filter) === value ? chips.delete(filter) : chips.set(filter, value);
       apply();
     });
-    document.addEventListener("makers:focus", (e) => {
-      makers = new Set((e as CustomEvent<string[]>).detail);
+    document.addEventListener("vendors:focus", (e) => {
+      vendors = new Set((e as CustomEvent<string[]>).detail);
       apply();
     });
   }

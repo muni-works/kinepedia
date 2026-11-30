@@ -1,7 +1,7 @@
 ---
 // The explorer: any two specs against each other on log axes, or three as a 3D plot you can
-// turn. Marks are ink; pointing at a maker (key or table row) lights its marks in the focus
-// colour, and clicking a maker in the key keeps it lit (and narrows the table on the same page).
+// turn. Marks are ink; pointing at a vendor (key or table row) lights its marks in the focus
+// colour, and clicking a vendor in the key keeps it lit (and narrows the table on the same page).
 // Mass against torque draws lines of constant torque density.
 import { actuators, vendorSlug, vendors, shortVendor } from "../lib/data";
 import { topTorque, headline, torqueDensity, nominalVoltages } from "../lib/headline";
@@ -57,7 +57,7 @@ const options = Object.entries(metrics);
   <div class="plot">
     <svg viewBox="0 0 1000 560" role="img" aria-label="Scatter plot of actuators, log scales"></svg>
     <div class="stage3d" hidden></div>
-    <div class="key" role="group" aria-label="Makers: point to light one, click to focus">
+    <div class="key" role="group" aria-label="Vendors: point to light one, click to focus">
       {
         vendors.map((v) => (
           <button type="button" data-vendor-toggle={v.slug} aria-pressed="false">
@@ -205,7 +205,7 @@ const options = Object.entries(metrics);
     stroke: var(--sel);
     stroke-width: 2;
   }
-  /* every maker in ink; a lit maker's marks take the focus colour and the rest step back */
+  /* every vendor in ink; a lit vendor's marks take the focus colour and the rest step back */
   .plot :global(.mark) {
     fill: var(--text);
     fill-opacity: 0.55;
@@ -223,7 +223,7 @@ const options = Object.entries(metrics);
     fill: var(--sel);
     fill-opacity: 1;
   }
-  /* maker key in the empty top-left of the plot */
+  /* vendor key in the empty top-left of the plot */
   .key {
     position: absolute;
     top: 26px;
@@ -328,7 +328,7 @@ const options = Object.entries(metrics);
     return n;
   };
 
-  // --- lighting: hover (key or table row) lights one maker; clicks keep makers in focus ---
+  // --- lighting: hover (key or table row) lights one vendor; clicks keep vendors in focus ---
   const focus = new Set<string>();
   let hoverVendor: string | null = null;
   let hereId: string | null = null;
@@ -353,7 +353,7 @@ const options = Object.entries(metrics);
     k.addEventListener("click", () => {
       focus.has(slug) ? focus.delete(slug) : focus.add(slug);
       k.setAttribute("aria-pressed", String(focus.has(slug)));
-      document.dispatchEvent(new CustomEvent("makers:focus", { detail: [...focus] }));
+      document.dispatchEvent(new CustomEvent("vendors:focus", { detail: [...focus] }));
       light();
     });
   });

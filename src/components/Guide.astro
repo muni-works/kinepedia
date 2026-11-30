@@ -1,0 +1,176 @@
+---
+// The frame for a Learn guide: title and summary, the article, then the lists that go with it
+// and the next guide. Prose is editorial; figures from the database are marked "from the records".
+import Base from "../layouts/Base.astro";
+import { GUIDES } from "../lib/guides";
+import { published } from "../lib/topics";
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const i = GUIDES.findIndex((g) => g.slug === slug);
+const guide = GUIDES[i];
+const next = GUIDES[(i + 1) % GUIDES.length];
+const lists = guide.topics.map((s) => published.find((t) => t.slug === s)).filter(Boolean);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: guide.title,
+  description: guide.description,
+  publisher: { "@type": "Organization", name: "actuator.wiki" },
+};
+---
+
+<Base edit={`src/pages/learn/${slug}.astro`} crumbs={[{ label: "Learn", href: "/learn/" }, guide.title]} title={`${guide.title} | actuator.wiki`} description={guide.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article class="guide">
+    <header>
+      <p class="kicker meta">Guide</p>
+      <h1 class="heading">{guide.title}</h1>
+      <p class="dek">{guide.description}</p>
+    </header>
+    <div class="body">
+      <slot />
+    </div>
+    {
+      lists.length > 0 && (
+        <nav class="lists" aria-label="Lists for this guide">
+          <h2 class="meta">Browse</h2>
+          <ul>
+            {lists.map((t) => (
+              <li>
+                <a class="chip" href={`/actuators/${t!.slug}/`}>
+                  {t!.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    <p class="note meta">Explanations here are general guidance written for this site. Figures marked “from the records” are worked out from the actuators in the database, each of which links to its sources.</p>
+    <a class="next" href={`/learn/${next.slug}/`}>
+      <span class="meta">Next guide</span>
+      <span class="title">{next.title} →</span>
+    </a>
+  </article>
+</Base>
+
+<style>
+  .guide {
+    max-width: 720px;
+    padding-top: clamp(40px, 7vw, 88px);
+  }
+  .kicker {
+    margin: 0 0 10px;
+  }
+  .dek {
+    margin: 16px 0 0;
+    font: 400 20px/30px var(--serif);
+    color: var(--label);
+  }
+  .body {
+    margin-top: 40px;
+    font: 400 18px/30px var(--serif);
+  }
+  .body :global(h2) {
+    margin: 48px 0 12px;
+    font: 600 24px/30px var(--sans);
+    letter-spacing: -0.02em;
+  }
+  .body :global(h3) {
+    margin: 32px 0 8px;
+    font: 600 18px/24px var(--sans);
+  }
+  .body :global(p),
+  .body :global(ul),
+  .body :global(ol) {
+    margin: 0 0 18px;
+  }
+  .body :global(li) {
+    margin-bottom: 6px;
+  }
+  .body :global(code),
+  .body :global(.formula) {
+    font: 400 15px/24px var(--mono);
+  }
+  .body :global(.formula) {
+    display: block;
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .body :global(.data) {
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    border-left: 2px solid var(--text);
+    background: var(--surface);
+    font: 400 14px/22px var(--mono);
+  }
+  .body :global(.data .label) {
+    display: block;
+    margin-bottom: 6px;
+    font: 600 11px/16px var(--mono);
+    color: var(--label);
+  }
+  .body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 18px;
+    font: 400 14px/20px var(--mono);
+  }
+  .body :global(th),
+  .body :global(td) {
+    padding: 6px 10px 6px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .body :global(th) {
+    font: 600 12px/18px var(--mono);
+    color: var(--label);
+  }
+  .lists {
+    margin-top: 48px;
+  }
+  .lists h2 {
+    margin: 0 0 10px;
+    font-size: 13px;
+  }
+  .lists ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lists .chip {
+    padding: 2px 9px;
+    font: 500 12px/18px var(--mono);
+    text-decoration: none;
+  }
+  .lists .chip:hover {
+    border-color: var(--text);
+  }
+  .note {
+    margin: 40px 0 0;
+    font-size: 13px;
+  }
+  .next {
+    display: flex;
+    flex-direction: column;
+    margin-top: 32px;
+    padding: 16px 0;
+    border-top: 1px solid var(--text);
+    text-decoration: none;
+  }
+  .next .title {
+    font: 600 20px/26px var(--sans);
+  }
+  .next:hover .title {
+    text-decoration: underline;
+  }
+</style>

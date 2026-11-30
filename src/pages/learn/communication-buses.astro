@@ -1,0 +1,47 @@
+---
+import Guide from "../../components/Guide.astro";
+import { actuators } from "../../lib/data";
+import { INTERFACES } from "../../lib/specs";
+import { listHref } from "../../lib/topics";
+
+const keys = Object.keys(INTERFACES);
+const count = Object.fromEntries(keys.map((k) => [k, actuators.filter((a) => (a.interfaces ?? []).includes(k))]));
+const vendorsOf = (k: string) => [...new Set(count[k].map((a) => a.vendor.replace(/\s+Robotics$/, "")))].join(", ");
+const ROWS: { key: string; text: string }[] = [
+  { key: "can", text: "Two-wire differential bus, robust to noise, many devices on one pair. Classic CAN tops out at 1 Mbit/s with 8-byte frames, enough for a handful of joints at a few hundred hertz." },
+  { key: "can_fd", text: "CAN with a faster data phase (commonly 5 Mbit/s or more) and frames up to 64 bytes. Same wiring, more joints or faster control loops per bus." },
+  { key: "ethercat", text: "Industrial Ethernet with fixed, very short cycle times and precise synchronisation across many devices. Needs a master that supports it; common in commercial humanoids and industrial arms." },
+  { key: "rs485", text: "Differential serial, multi-drop, simple and cheap. Speed depends on the device, from hundreds of kbit/s to several Mbit/s. The protocol on top is usually the vendor's own." },
+  { key: "ttl", text: "Single-wire, half-duplex logic-level serial, the hobby and educational servo standard. Easy to drive from a microcontroller; less tolerant of long cables and noise." },
+  { key: "uart", text: "Point-to-point serial, often for setup or debugging rather than control of many joints." },
+  { key: "pwm", text: "A pulse width sets the target position. No feedback, one wire per servo; the old RC standard." },
+];
+---
+
+<Guide slug="communication-buses">
+  <p>Every actuator here has a driver built in, so the robot's computer doesn't drive the motor directly. It sends targets (a position, a velocity, a torque) over a bus and reads back state. The bus decides how many joints can share a cable, how fast the control loop can run, and what controller you need.</p>
+
+  <h2>The common buses</h2>
+  <table>
+    <thead><tr><th>Bus</th><th>What it is</th><th>In the records</th></tr></thead>
+    <tbody>
+      {
+        ROWS.filter((r) => count[r.key]?.length).map((r) => (
+          <tr>
+            <td>{listHref(r.key.replace("_", "-")) ? <a href={listHref(r.key.replace("_", "-"))!}>{INTERFACES[r.key]}</a> : INTERFACES[r.key]}</td>
+            <td style="font-family: var(--serif); font-size: 15px; line-height: 22px">{r.text}</td>
+            <td>{count[r.key].length}, from {vendorsOf(r.key)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2>How to choose</h2>
+  <ul>
+    <li><strong>Match the controller you have.</strong> A Raspberry Pi or Jetson needs an adapter for CAN; EtherCAT needs a master stack; TTL servos talk to almost anything with a UART.</li>
+    <li><strong>Count joints and loop rate.</strong> Joints × messages per cycle × cycle rate has to fit the bus's bandwidth. A 12-joint quadruped at 1 kHz is comfortable on two or three CAN FD buses and tight on one classic CAN bus.</li>
+    <li><strong>Keep one bus per robot if you can.</strong> Mixing vendors usually means mixing protocols even on the same physical bus, since most vendors define their own messages.</li>
+  </ul>
+  <p>The bus is only the wire. The message format on top of it is usually vendor-specific, so check that the vendor's SDK supports your platform before you buy.</p>
+</Guide>

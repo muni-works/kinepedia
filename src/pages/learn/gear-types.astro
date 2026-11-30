@@ -1,0 +1,55 @@
+---
+import Guide from "../../components/Guide.astro";
+import { byDrive, r1 } from "../../lib/stats";
+import { listHref } from "../../lib/topics";
+const d = byDrive();
+const rows = ["planetary", "harmonic", "cycloidal", "spur", "direct"].filter((t) => d[t]);
+const fmt = (n: number, suffix = "") => (Number.isNaN(n) ? "" : `${r1(n)}${suffix}`);
+---
+
+<Guide slug="gear-types">
+  <p>The gearbox decides much of an actuator's character: how much torque it gets from its motor, how much play the output has, whether it can be pushed back by hand, and how big it is. Four types cover nearly every robot actuator.</p>
+
+  <h2>Planetary</h2>
+  <p>A central sun gear drives several planet gears that roll inside a ring gear. Planetary stages are compact, efficient and cheap to make, and a single stage gives roughly 3:1 to 10:1. That range is exactly what <a href="/learn/quasi-direct-drive/">quasi-direct drive</a> actuators want, so planetary is the most common choice for legged robots. Higher ratios stack stages, adding backlash and losing back-drivability.</p>
+
+  <h2>Harmonic (strain wave)</h2>
+  <p>An elliptical wave generator flexes a thin toothed cup against a rigid ring with slightly more teeth, so the cup creeps around one tooth per turn. A single stage gives very high ratios, often 50:1 to 160:1, with almost no backlash in a small, light package. The cost is torsional springiness, sensitivity to shock loads and poor back-drivability. Harmonic drives are common in robot arms and precise joints.</p>
+
+  <h2>Cycloidal</h2>
+  <p>A disc with lobed edges rolls around a ring of pins on an eccentric shaft. Cycloidal reducers give high ratios with low backlash, and because many lobes share the load they tolerate shock better than harmonic drives. They are heavier and more complex to make, and like harmonics they resist being back-driven.</p>
+
+  <h2>Spur gear trains</h2>
+  <p>Hobby and educational servos usually stack several stages of plain spur gears to reach ratios of a few hundred to one. They are cheap and simple but have noticeable backlash, and the high ratio makes them hard to back-drive.</p>
+
+  <h2>Direct drive</h2>
+  <p>No gearbox at all: the motor is the actuator. Perfect back-drivability and no backlash, but torque density is low, so direct drive is mostly found where weight matters less than transparency.</p>
+
+  <h2>From the records</h2>
+  <p>Medians across the actuators in the database, by recorded drive type. Small groups are noisy, and many vendors don't state the drive type at all.</p>
+  <table>
+    <thead><tr><th>Drive</th><th>Actuators</th><th>Gear ratio</th><th>Torque density</th><th>Mass</th></tr></thead>
+    <tbody>
+      {
+        rows.map((t) => (
+          <tr>
+            <td>{listHref(t) ? <a href={listHref(t)!}>{t}</a> : t}</td>
+            <td>{d[t].count}</td>
+            <td>{fmt(d[t].ratio, ":1")}</td>
+            <td>{fmt(d[t].density, " N·m/kg")}</td>
+            <td>{fmt(d[t].mass, " g")}</td>
+          </tr>
+        ))
+      }
+      {d.unknown && (
+        <tr>
+          <td>not stated</td>
+          <td>{d.unknown.count}</td>
+          <td>{fmt(d.unknown.ratio, ":1")}</td>
+          <td>{fmt(d.unknown.density, " N·m/kg")}</td>
+          <td>{fmt(d.unknown.mass, " g")}</td>
+        </tr>
+      )}
+    </tbody>
+  </table>
+</Guide>

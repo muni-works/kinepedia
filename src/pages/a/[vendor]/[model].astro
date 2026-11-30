@@ -90,6 +90,26 @@ const listings = (a.prices ?? [])
   );
 const cheapest = listings.find((l) => l.availability === undefined || l.availability === "in_stock") ?? listings[0];
 const sellerCount = new Set(listings.map((l) => l.seller)).size;
+// structured data for search: the product, its maker and, where listed, its price range
+const usdListings = listings.filter((l) => l.currency === "USD");
+const productLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: name,
+  brand: { "@type": "Brand", name: a.vendor },
+  ...(a.variant && { model: a.variant }),
+  ...(photo && { image: new URL(photo.src, Astro.site).href }),
+  url: new URL(`/a/${a.id}/`, Astro.site).href,
+  ...(usdListings.length && {
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "USD",
+      lowPrice: Math.min(...usdListings.map((l) => l.amount)),
+      highPrice: Math.max(...usdListings.map((l) => l.amount)),
+      offerCount: usdListings.length,
+    },
+  }),
+};
 // claims that agree (same value, same conditions) share one row, with every source listed
 const sameValue = (claims: Claim[]) =>
   Object.values(
@@ -101,7 +121,8 @@ const sameValue = (claims: Claim[]) =>
 const transmission = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null;
 ---
 
-<Base edit={`data/actuators/${a.id}.yaml`} crumbs={[{ label: a.vendor, href: `/a/${slug}/` }, `${a.model}${a.variant ? ` ${a.variant}` : ""}`]} title={`${name} — actuator.wiki`} description={`Sourced specs for the ${name} actuator: ${claimCount} claims with the vendor's wording and a quote for each.`}>
+<Base image={photo?.src} edit={`data/actuators/${a.id}.yaml`} crumbs={[{ label: a.vendor, href: `/a/${slug}/` }, `${a.model}${a.variant ? ` ${a.variant}` : ""}`]} title={`${name} — actuator.wiki`} description={`Sourced specs for the ${name} actuator: ${claimCount} claims with the vendor's wording and a quote for each.`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
 
   <header class="head">
     {
@@ -115,7 +136,7 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
         </a>
       )
     }
-    <h2 class="maker"><a href={`/a/${slug}/`}>{a.vendor}</a></h2>
+    <h2 class="vendor"><a href={`/a/${slug}/`}>{a.vendor}</a></h2>
     <h1 class="display">{a.model}</h1>
     <ul class="tags">
       {
@@ -127,6 +148,7 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
         ))
       }
     </ul>
+    <a class="compare-link" href={`/compare/?ids=${a.id}`}>Compare <span aria-hidden="true">→</span></a>
   </header>
 
   <section class="viewer">
@@ -385,16 +407,39 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
     position: relative;
     padding-top: clamp(40px, 7vw, 88px);
   }
-  .maker a {
+  .vendor a {
     text-decoration: none;
   }
-  .maker a:hover {
+  .vendor a:hover {
     color: var(--text);
   }
-  .maker {
+  .vendor {
     font: 500 clamp(18px, 2.2vw, 24px) / 1.2 var(--sans);
     letter-spacing: -0.01em;
     color: var(--label);
+  }
+  /* Pilot Light bordered button, small */
+  .compare-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    margin-top: 12px;
+    padding: 0 10px;
+    border: 1px solid var(--text);
+    font: 500 12px/26px var(--sans);
+    text-decoration: none;
+  }
+  .compare-link span {
+    font-family: var(--mono);
+    color: var(--label);
+  }
+  .compare-link:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .compare-link:hover span {
+    color: var(--bg);
   }
   .tags {
     display: flex;
