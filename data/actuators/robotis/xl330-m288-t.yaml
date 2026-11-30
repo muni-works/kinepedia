@@ -1,0 +1,275 @@
+schema_version: 0
+id: robotis/xl330-m288-t
+vendor: ROBOTIS
+model: XL330-M288-T
+variant: null
+class: smart_servo
+transmission:
+  type: unknown
+interfaces:
+  - ttl
+  - pwm
+sources:
+  emanual_robotis_com:
+    url: https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/
+    type: vendor
+    retrieved: 2026-11-29
+  robotis_us:
+    url: https://robotis.us/products/dynamixel-xl330-m288-t
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  encoder_counts_per_rev:
+    - value: 4096
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Resolution
+      stated_unit: pulse/rev
+      quote: 4096 [pulse/rev]
+    - value: 4096
+      kind: claimed
+      source: robotis_us
+      vendor_term: Resolution
+      stated_unit: Steps
+      quote: "Resolution: 4096 Steps"
+  mass_g:
+    - value: 18
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: 18 [g]
+    - value: 18
+      kind: claimed
+      source: robotis_us
+      vendor_term: Weight
+      stated_unit: g
+      quote: "Weight: 18g"
+  width_mm:
+    - value: 20
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: 20.0 x 34.0 x 26.0 [mm]
+      note: stated as "20.0 x 34.0 x 26.0"
+    - value: 20
+      kind: claimed
+      source: robotis_us
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions: 20x34x26mm"
+      note: stated as "20x34x26"
+  height_mm:
+    - value: 34
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: 20.0 x 34.0 x 26.0 [mm]
+      note: stated as "20.0 x 34.0 x 26.0"
+    - value: 34
+      kind: claimed
+      source: robotis_us
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions: 20x34x26mm"
+      note: stated as "20x34x26"
+  length_mm:
+    - value: 26
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: 20.0 x 34.0 x 26.0 [mm]
+      note: stated as "20.0 x 34.0 x 26.0"
+    - value: 26
+      kind: claimed
+      source: robotis_us
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions: 20x34x26mm"
+      note: stated as "20x34x26"
+  gear_ratio:
+    - value: 288.4
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Gear Ratio
+      stated_unit: :1
+      quote: "288.4 : 1"
+  stall_torque_nm:
+    - value: 0.42
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 3.7
+        current_a: 1.11
+      quote: 0.42 [N.m] (at 3.7 [V], 1.11 [A], 0.378 [Nm/A])
+      note: at 3.7 V, 1.11 A
+    - value: 0.52
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 5
+        current_a: 1.47
+      quote: 0.52 [N.m] (at 5.0 [V], 1.47 [A], 0.354 [Nm/A])
+      note: at 5.0 V, 1.47 A
+    - value: 0.6
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 6
+        current_a: 1.74
+      quote: 0.60 [N.m] (at 6.0 [V], 1.74 [A], 0.345 [Nm/A])
+      note: at 6.0 V, 1.74 A
+    - value: 0.52
+      kind: claimed
+      source: robotis_us
+      vendor_term: Stall torque
+      stated_unit: Nm
+      quote: "Stall torque: 0.52Nm"
+      note: "voltage not stated on the row; page lists 'Input voltage: 5v'"
+  no_load_speed_rpm:
+    - value: 76
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 3.7
+      quote: 76 [rev/min] (at 3.7 [V])
+      note: at 3.7 V
+    - value: 103
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 5
+      quote: 103 [rev/min] (at 5.0 [V])
+      note: at 5.0 V
+    - value: 123
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 6
+      quote: 123 [rev/min] (at 6.0 [V])
+      note: at 6.0 V
+    - value: 103
+      kind: claimed
+      source: robotis_us
+      vendor_term: No load rpm
+      stated_unit: RPM
+      quote: "No load rpm: 103RPM"
+      note: "voltage not stated on the row; page lists 'Input voltage: 5v'"
+  operating_temp_min_c:
+    - value: -5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Operating Temperature
+      stated_unit: °C
+      quote: -5 ~ +70 [°C]
+      note: stated as "-5 ~ +70"
+  operating_temp_max_c:
+    - value: 70
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Operating Temperature
+      stated_unit: °C
+      quote: -5 ~ +70 [°C]
+      note: stated as "-5 ~ +70"
+  voltage_min_v:
+    - value: 3.7
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "3.7 ~ 6.0 [V] (Recommended : 5.0 [V])"
+      note: minimum of range
+  voltage_max_v:
+    - value: 6
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "3.7 ~ 6.0 [V] (Recommended : 5.0 [V])"
+      note: maximum of range
+  nominal_voltage_v:
+    - value: 5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "3.7 ~ 6.0 [V] (Recommended : 5.0 [V])"
+      note: Recommended
+    - value: 5
+      kind: claimed
+      source: robotis_us
+      vendor_term: Input voltage
+      stated_unit: V
+      quote: "Input voltage: 5v"
+  standby_current_a:
+    - value: 0.017
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Standby Current
+      stated_unit: mA
+      quote: Standby Current 17 [mA]
+    - value: 0.017
+      kind: claimed
+      source: robotis_us
+      vendor_term: Standby current
+      stated_unit: mA
+      quote: "Standby current: 17mA"
+  rated_torque_nm:
+    - value: 0.1
+      kind: claimed
+      source: robotis_us
+      vendor_term: Estimated rated torque
+      stated_unit: Nm
+      quote: "Estimated rated torque: 0.10Nm"
+      note: This is an estimated value for continuous torque, calculated at 20% of stall torque.
+  stall_current_a:
+    - value: 1.47
+      kind: claimed
+      source: robotis_us
+      vendor_term: Stall current
+      stated_unit: A
+      quote: "Stall current: 1.47A"
+      note: "voltage not stated on the row; page lists 'Input voltage: 5v'"
+attributes:
+  encoder:
+    - value: Contactless absolute encoder (12Bit, 360 [°])
+      kind: claimed
+      source: emanual_robotis_com
+      quote: Contactless absolute encoder (12Bit, 360 [°])
+    - value: AS5601
+      kind: claimed
+      source: emanual_robotis_com
+      quote: "Part No : AS5601"
+      note: "encoder part number; Maker : ams"
+  motor_type:
+    - value: Cored
+      kind: claimed
+      source: emanual_robotis_com
+      quote: Motor Cored
+  gear_material:
+    - value: Engineering Plastic
+      kind: claimed
+      source: emanual_robotis_com
+      quote: Gear Material Engineering Plastic
+prices:
+  - amount: 27.49
+    currency: USD
+    source: robotis_us
+    quote: Regular price $27.49
+    note: ROBOTIS America online store (robotis.us), page viewed 2026-11-29; shipping not included
+notes: "e-Manual page covers XL330-M288 generally (title has no -T suffix). No Backlash, Radial Load or Axial Load rows in e-Manual table; store lists 'Backlash: NA', 'Axial load limit: NA', 'Radial load limit: NA'. Protocols: e-Manual spec table lists only TTL under Physical Connection (physical layer); the control-table section Protocol Type(13) lists DYNAMIXEL Protocol 2.0 (default), 'Experimental S.BUS', 'Experimental iBUS' and RC-PWM; store lists 'TTL, SBUS, iBUS, RC PWM' (consistent, minus the 'Experimental' label). No Protocol 1.0 option listed for XL330. Store page showed 'LEAD TIME REQUIRED End of November'. transmission_type: vendor does not name a gear train type, only Gear Material."

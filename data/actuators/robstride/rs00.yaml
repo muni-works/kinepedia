@@ -1,0 +1,219 @@
+schema_version: 0
+id: robstride/rs00
+vendor: RobStride
+model: RS00
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - can
+  - can_fd
+sources:
+  robstride_com:
+    url: https://www.robstride.com/products/robStride00
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  peak_torque_nm:
+    - value: 14
+      kind: claimed
+      source: robstride_com
+      vendor_term: Peak Load
+      stated_unit: N.m
+      quote: Peak Load 14N.m
+      note: no duration or voltage stated
+    - value: 14
+      kind: claimed
+      source: robstride_com
+      vendor_term: peak torque
+      stated_unit: N.m
+      quote: with a peak torque of 14N.m and weithg of only 310g
+      note: prose description; no duration stated
+  rated_torque_nm:
+    - value: 5
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load
+      stated_unit: N.m
+      quote: Rated Load 5N.m
+      note: Electrical Specs table; no duration stated
+    - value: 5
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load(CW)
+      stated_unit: N.m
+      tolerance: ± 5
+      quote: Rated Load(CW) 5N.m
+      note: Listed under 'Standard Using Status' (rated voltage 48V, using temperature 25 ± 5℃)
+  gear_ratio:
+    - value: 10
+      kind: claimed
+      source: robstride_com
+      vendor_term: Reduction Ratio
+      quote: "Reduction Ratio 10 : 1"
+      note: stated as "10:1"
+  mass_g:
+    - value: 310
+      kind: claimed
+      source: robstride_com
+      vendor_term: Weight
+      stated_unit: g
+      tolerance: ± 10g
+      quote: Weight 310g ± 10g
+      note: ± 10g
+  width_mm:
+    - value: 57
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 57 x 57 x 51 mm
+      note: stated as "57 x 57 x 51"
+  height_mm:
+    - value: 57
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 57 x 57 x 51 mm
+      note: stated as "57 x 57 x 51"
+  length_mm:
+    - value: 51
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 57 x 57 x 51 mm
+      note: stated as "57 x 57 x 51"
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage 48V
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: robstride_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 24-60V
+      note: stated as "24-60"
+  voltage_max_v:
+    - value: 60
+      kind: claimed
+      source: robstride_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 24-60V
+      note: stated as "24-60"
+  no_load_speed_rpm:
+    - value: 315
+      kind: claimed
+      source: robstride_com
+      vendor_term: No-load Speed
+      stated_unit: rpm
+      tolerance: ± 10%
+      quote: No-load Speed 315rpm ± 10%
+      note: ± 10%; voltage not stated in row (rated voltage 48V)
+  no_load_current_a:
+    - value: 0.5
+      kind: claimed
+      source: robstride_com
+      vendor_term: No-load Current
+      stated_unit: Arms
+      quote: No-load Current 0.5Arms
+  rated_speed_rpm:
+    - value: 100
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load Speed
+      stated_unit: rpm
+      tolerance: ± 10%
+      quote: Rated Load Speed 100rpm ± 10%
+      note: ± 10%
+  rated_current_a:
+    - value: 4.7
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load Phase Current(Peak)
+      stated_unit: Apk
+      tolerance: ± 10%
+      quote: Rated Load Phase Current(Peak) 4.7Apk ± 10%
+      note: ± 10%; phase current, peak amplitude
+  peak_current_a:
+    - value: 15.5
+      kind: claimed
+      source: robstride_com
+      vendor_term: Max Load Phase Current(Peak)
+      stated_unit: Apk
+      tolerance: ± 10%
+      quote: Max Load Phase Current(Peak) 15.5Apk ± 10%
+      note: ± 10%; phase current, peak amplitude
+  back_emf_v_per_krpm:
+    - value: 9.5
+      kind: claimed
+      source: robstride_com
+      vendor_term: Back-EMF
+      stated_unit: Vrms/krpm
+      tolerance: ±10%
+      quote: Back-EMF 9.5Vrms/krpm ±10%
+      note: ±10%
+  torque_constant_nm_per_a:
+    - value: 1.48
+      kind: claimed
+      source: robstride_com
+      vendor_term: Torque Constant
+      stated_unit: N.m/Arms
+      quote: Torque Constant 1.48N.m/Arms
+      note: side (motor/output) not stated
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: robstride_com
+      vendor_term: Encoder Resolution
+      stated_unit: bit
+      quote: Encoder Resolution 14bit(Single Absolute)
+      note: Single Absolute
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: robstride_com
+      vendor_term: Temperature Range
+      stated_unit: ℃
+      quote: Temperature Range -20~50℃
+      note: stated as "-20~50"
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: robstride_com
+      vendor_term: Temperature Range
+      stated_unit: ℃
+      quote: Temperature Range -20~50℃
+      note: stated as "-20~50"
+  poles:
+    - value: 28
+      kind: claimed
+      source: robstride_com
+      vendor_term: Poles
+      quote: Poles 28
+attributes:
+  encoder:
+    - value: Magnetic Encoder
+      kind: claimed
+      source: robstride_com
+      quote: Encoder Type Magnetic Encoder
+  gear_material:
+    - value: Machined Steel
+      kind: claimed
+      source: robstride_com
+      quote: Gear Material Machined Steel
+prices:
+  - amount: 125
+    currency: USD
+    source: robstride_com
+    quote: RobStride 00 QDD 14N.m integrated actuator $125
+    note: list price shown in page header ('$'); currency symbol only, vendor site; page links to Amazon and Seeed for ordering
+notes: "Vendor names it 'RobStride 00'. Transmission type is not named on this page (only 'reducer', 10:1, machined steel gears), so transmission_type left null. Vendor uses 'Peak Load'/'Rated Load' in tables and 'peak torque' in prose. Page lists Encoder Number 2 but Encoder Resolution '14bit(Single Absolute)' - unclear how the two encoders are arranged. No IP rating and no rated power on this page. Quotes: the spec table renders label and value as adjacent cells; quotes join them with a single space ('Label Value'). Page is a JS-rendered SPA (read via rendered browser text on 2026-11-29); plain HTTP fetch returns an empty shell. Not in the page's text: backlash, rotor/output inertia, stall torque, peak-torque duration. The page's 'Product Performance Characteristics' section is canvas-rendered charts with no extractable numbers (not recorded as facts). Official manuals are offered through https://www.robstride.com/download (JS-triggered downloads; direct PDF URLs not exposed as links; not downloaded or read)."

@@ -1,0 +1,85 @@
+# Field definitions (schema v0)
+
+The schema is `schema/actuator.schema.json`. This file says what the fields mean and how to map a vendor's wording onto them.
+
+## Record
+
+| Field | Meaning |
+|---|---|
+| `id` | `<vendor-slug>/<model-slug>`. Must equal the file path under `data/actuators/`. |
+| `vendor`, `model` | Names as the vendor writes them. |
+| `variant` | Version, winding or revision that separates this record from its siblings, e.g. `V3.0 KV80`. |
+| `class` | `integrated_rotary` (motor, gearbox, driver and encoder in one unit) or `smart_servo` (hobby-format bus servo). |
+| `transmission.type` | `planetary`, `harmonic`, `cycloidal`, `spur`, `direct`, `other`, or `unknown` when the vendor does not say. |
+| `interfaces` | Control buses the vendor lists. |
+| `sources` | Pages the values were read from, keyed by a short local name. |
+| `specs` | Numeric claims, keyed by spec name. |
+| `attributes` | Text claims: `ip_rating`, `encoder`, `motor_type`, `gear_material`, `connector`. |
+| `prices` | Listed prices with currency and source. Not converted between currencies. |
+| `notes` | Caveats that apply to the whole record. |
+
+## Source
+
+| Field | Meaning |
+|---|---|
+| `url` | The page that was read. |
+| `type` | `vendor`, `reseller` or `independent`. |
+| `retrieved` | Date the page was read. |
+| `extraction` | `image` when the values sit in an image on the page, so quotes are transcriptions and not copied text. Absent or `text` otherwise. |
+
+## Claim
+
+| Field | Meaning |
+|---|---|
+| `value` | The number, in the unit named by the spec key. |
+| `kind` | `claimed`: stated by a vendor or reseller. `measured`: from an independent test. `derived`: computed from other values. Converting units does not make a claim `derived`. |
+| `source` | Key into `sources`. |
+| `vendor_term` | The label the source uses, verbatim. |
+| `stated_unit` | The unit the source uses. Keep it even when it matches, because it can carry meaning the canonical unit drops (`Apk` vs `Arms`). |
+| `quote` | Text from the source containing the number. Required for `claimed`. |
+| `tolerance` | Tolerance as stated, e.g. `± 10%`. |
+| `conditions` | What the value holds for: `voltage_v`, `current_a`, `speed_rpm`, `duration_s`, `temperature_c`, `side` (`output` or `motor`). |
+| `note` | Anything else: how the value was stated, or why it is doubtful. |
+
+## Specs
+
+All torques and speeds are at the output shaft unless `conditions.side` says `motor`.
+
+| Key | Definition | Mapping notes |
+|---|---|---|
+| `rated_torque_nm` | Torque the vendor calls rated, nominal or continuous. | Vendors rarely give the thermal condition. ROBOTIS publishes an estimate at 20% of stall; it is stored here with a note. |
+| `peak_torque_nm` | Torque the vendor calls peak or maximum. | Add `duration_s` when it is given. Most vendors give none. |
+| `stall_torque_nm` | Torque at zero speed. | One claim per voltage or per stall-time point. Can exceed the vendor's own "peak torque". |
+| `backdrive_torque_nm` | Torque needed to turn the unpowered output. | |
+| `no_load_speed_rpm`, `rated_speed_rpm` | Output speed at no load, and at the rated point. | One claim per voltage. |
+| `nominal_voltage_v` | Voltage the vendor calls rated, nominal or recommended. | Several claims when the vendor rates the unit at two voltages. |
+| `voltage_min_v`, `voltage_max_v` | Operating range. | |
+| `rated_current_a`, `peak_current_a`, `stall_current_a`, `no_load_current_a`, `standby_current_a` | Currents at those points. | Phase and supply current, and peak and rms amplitude, all land here. `stated_unit` and `vendor_term` say which. Do not compare across vendors without reading them. |
+| `rated_power_w` | Rated output power as stated. | |
+| `torque_constant_nm_per_a` | Torque per amp. | Vendors seldom say motor side or output side, or peak or rms amps. |
+| `kv_rpm_per_v` | Motor velocity constant. | |
+| `back_emf_v_per_krpm` | Back-EMF constant. | `stated_unit` distinguishes `Vrms` from `Vdc`. |
+| `resistance_ohm`, `inductance_mh` | Winding resistance and inductance. | Line-to-line or per phase as stated in `vendor_term`. |
+| `poles`, `pole_pairs` | Whichever the vendor states. | |
+| `gear_ratio` | Reduction ratio as N in N:1. | |
+| `backlash_arcmin` | Output backlash. | Converted from degrees or arcsec when needed. |
+| `inertia_kg_m2` | Inertia as stated. | Usually rotor inertia, but vendors seldom say. Set `conditions.side` only when they do. |
+| `mass_g` | Mass of the unit. | |
+| `outer_diameter_mm`, `length_mm` | For round units: body diameter and axial length. | |
+| `width_mm`, `height_mm`, `length_mm` | For units given as three dimensions, in the order stated. | |
+| `through_hole_mm` | Hollow-shaft bore diameter. | |
+| `encoder_counts_per_rev` | Encoder resolution in counts per revolution. | Bits are converted as 2^n. One claim per encoder when there are two. |
+| `max_radial_load_n`, `max_axial_load_n` | Permitted load on the output. | Bearing dynamic and static load ratings are not stored in v0. |
+| `operating_temp_min_c`, `operating_temp_max_c` | Ambient operating range. | |
+
+## Known gaps in v0
+
+- **Current basis.** Phase vs supply and peak vs rms are free text, not fields.
+- **Interfaces.** A plain list with no source or conflict slot. It cannot say that a bus is for tuning only, or that two sources disagree.
+- **Transmission type.** Has a source only where the vendor states the type in text. Otherwise it is `unknown`, or (MyActuator) taken from the product naming without a quote.
+- **Extraction is per source.** A page with both text and a spec image is marked `image` as a whole.
+- **Record notes.** The `notes` fields in the seed are research working notes and need an edit.
+- **Curves.** Torque-speed and overload-time curves are not modelled; most vendors publish them only as images.
+- **Brake and no-brake variants.** Stored in one record when the vendor uses one datasheet for both; the claim notes say which is which.
+- **Not stored yet.** Efficiency, time constants, bearing load ratings, positioning accuracy, protection settings, baud rates, control modes.
+- **Prices.** A price is one listing on one day. There is no history.

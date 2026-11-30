@@ -1,0 +1,161 @@
+schema_version: 0
+id: damiao/dm-j8006-2ec-v1-1
+vendor: Damiao
+model: DM-J8006-2EC
+variant: V1.1
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - can
+  - uart
+sources:
+  damiaokeji_com:
+    url: https://www.damiaokeji.com/index.php?c=show&id=103
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+specs:
+  rated_torque_nm:
+    - value: 8
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated torque / 额定扭矩
+      stated_unit: N.m
+      quote: 额定扭矩：8Nm 峰值扭矩：20Nm
+  peak_torque_nm:
+    - value: 20
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Peak torque / 峰值扭矩
+      stated_unit: N.m
+      quote: 额定扭矩：8Nm 峰值扭矩：20Nm
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated voltage / 额定电压
+      stated_unit: V
+      quote: 额定电压 24V（支持 24-48V）
+      note: supports 24-48V
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Supported voltage range / 支持
+      stated_unit: V
+      quote: 额定电压 24V（支持 24-48V）
+      note: stated as "24,48"
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Supported voltage range / 支持
+      stated_unit: V
+      quote: 额定电压 24V（支持 24-48V）
+      note: stated as "24,48"
+  rated_current_a:
+    - value: 9
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated phase current / 额定相电流
+      stated_unit: A
+      quote: 额定相电流 9A
+  peak_current_a:
+    - value: 21
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Peak phase current / 峰值相电流
+      stated_unit: A
+      quote: 峰值相电流 21A
+  rated_speed_rpm:
+    - value: 120
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated speed / 额定转速
+      stated_unit: rpm
+      quote: 额定转速 120rpm
+  no_load_speed_rpm:
+    - value: 190
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Max no-load speed / 空载最大转速
+      stated_unit: rpm
+      quote: 空载最大转速 190rpm@24V
+      note: "@24V"
+    - value: 390
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Max no-load speed / 空载最大转速
+      stated_unit: rpm
+      quote: 空载最大转速 390rpm@24V
+      note: printed as @24V a second time - almost certainly a vendor typo for @48V, but recorded as printed
+  gear_ratio:
+    - value: 6
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Reduction ratio / 减速比
+      quote: 减速比 6:1
+      note: stated as "6:1"
+  pole_pairs:
+    - value: 21
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Pole pairs / 极对数
+      quote: 极对数 21
+  inductance_mh:
+    - value: 0.215
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Phase inductance / 相电感
+      stated_unit: uH
+      quote: 相电感 215uh
+      note: printed 'uh'
+  resistance_ohm:
+    - value: 0.4
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Phase resistance / 相电阻
+      stated_unit: Ohm
+      quote: 相电阻 0.4Ω
+  outer_diameter_mm:
+    - value: 96
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Outer diameter / 外径
+      stated_unit: mm
+      quote: 外径 96mm
+  length_mm:
+    - value: 40
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Height / 高度
+      stated_unit: mm
+      quote: 高度 40mm
+  mass_g:
+    - value: 559
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Motor weight / 电机重量
+      stated_unit: g
+      quote: 电机重量 约 559g
+      note: approx (约)
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Encoder bits / 编码器位数
+      stated_unit: bit
+      quote: 编码器位数 14 位
+attributes:
+  encoder:
+    - value: dual encoder, output-shaft single-turn absolute
+      kind: claimed
+      source: damiaokeji_com
+      quote: 双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。
+      note: HTML text on product page (read via text-extracting fetch)
+    - value: magnetic, single-turn / 磁编（单圈）
+      kind: claimed
+      source: damiaokeji_com
+      quote: 编码器类型 磁编（单圈）
+notes: "Vendor site lists only the V1.1 page for 8006 (no plain DM-J8006-2EC page found in the 21-item joint-motor category). Parameter table image-only (alt 参数), single column. No-load speed row prints '@24V' on both lines. No price fetched (aifitlab.com 8006 page returned HTTP 429). The 2D drawing image on this page was not opened. || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"

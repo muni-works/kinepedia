@@ -1,0 +1,314 @@
+schema_version: 0
+id: robotis/xm430-w350-t
+vendor: ROBOTIS
+model: XM430-W350-T
+variant: null
+class: smart_servo
+transmission:
+  type: unknown
+interfaces:
+  - ttl
+sources:
+  emanual_robotis_com:
+    url: https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/
+    type: vendor
+    retrieved: 2026-11-29
+  robotis_us:
+    url: https://robotis.us/products/dynamixel-xm430-w350-t
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  encoder_counts_per_rev:
+    - value: 4096
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Resolution
+      stated_unit: pulse/rev
+      quote: 4096 [pulse/rev]
+    - value: 4096
+      kind: claimed
+      source: robotis_us
+      vendor_term: Resolution
+      stated_unit: Steps
+      quote: "Resolution: 4096 Steps"
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: 15 [arcmin] (0.25 [°])
+    - value: 15
+      kind: claimed
+      source: robotis_us
+      vendor_term: Backlash
+      stated_unit: arcminutes
+      quote: "Backlash: 15 arcminutes"
+  mass_g:
+    - value: 82
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: 82 [g]
+    - value: 82
+      kind: claimed
+      source: robotis_us
+      vendor_term: Weight
+      stated_unit: g
+      quote: "Weight: 82g"
+  width_mm:
+    - value: 28.5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: 28.5 x 46.5 x 34 [mm]
+      note: stated as "28.5 x 46.5 x 34"
+    - value: 28.5
+      kind: claimed
+      source: robotis_us
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions: 28.5x46.5x34mm"
+      note: stated as "28.5x46.5x34"
+  height_mm:
+    - value: 46.5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: 28.5 x 46.5 x 34 [mm]
+      note: stated as "28.5 x 46.5 x 34"
+    - value: 46.5
+      kind: claimed
+      source: robotis_us
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions: 28.5x46.5x34mm"
+      note: stated as "28.5x46.5x34"
+  length_mm:
+    - value: 34
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: 28.5 x 46.5 x 34 [mm]
+      note: stated as "28.5 x 46.5 x 34"
+    - value: 34
+      kind: claimed
+      source: robotis_us
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions: 28.5x46.5x34mm"
+      note: stated as "28.5x46.5x34"
+  gear_ratio:
+    - value: 353.5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Gear Ratio
+      stated_unit: :1
+      quote: "353.5 : 1"
+  stall_torque_nm:
+    - value: 3.8
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 11.1
+        current_a: 2.1
+      quote: 3.8 [N.m] (at 11.1 [V], 2.1 [A], 1.810 [Nm/A])
+      note: at 11.1 V, 2.1 A
+    - value: 4.1
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 12
+        current_a: 2.3
+      quote: 4.1 [N.m] (at 12.0 [V], 2.3 [A], 1.783 [Nm/A])
+      note: at 12.0 V, 2.3 A
+    - value: 4.8
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 14.8
+        current_a: 2.7
+      quote: 4.8 [N.m] (at 14.8 [V], 2.7 [A], 1.778 [Nm/A])
+      note: at 14.8 V, 2.7 A
+    - value: 4.1
+      kind: claimed
+      source: robotis_us
+      vendor_term: Stall torque
+      stated_unit: Nm
+      quote: "Stall torque: 4.1Nm"
+      note: "voltage not stated on the row; page lists 'Input voltage: 12v'"
+  no_load_speed_rpm:
+    - value: 43
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 11.1
+      quote: 43 [rev/min] (at 11.1 [V])
+      note: at 11.1 V
+    - value: 46
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 12
+      quote: 46 [rev/min] (at 12.0 [V])
+      note: at 12.0 V
+    - value: 57
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 14.8
+      quote: 57 [rev/min] (at 14.8 [V])
+      note: at 14.8 V
+    - value: 46
+      kind: claimed
+      source: robotis_us
+      vendor_term: No load rpm
+      stated_unit: RPM
+      quote: "No load rpm: 46RPM"
+      note: "voltage not stated on the row; page lists 'Input voltage: 12v'"
+  max_radial_load_n:
+    - value: 40
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Radial Load
+      stated_unit: N
+      quote: 40 [N] (10 [mm] away from the horn)
+      note: 10 [mm] away from the horn
+    - value: 40
+      kind: claimed
+      source: robotis_us
+      vendor_term: Radial load limit
+      stated_unit: N
+      quote: "Radial load limit: 40N"
+  max_axial_load_n:
+    - value: 20
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Axial Load
+      stated_unit: N
+      quote: 20 [N]
+    - value: 20
+      kind: claimed
+      source: robotis_us
+      vendor_term: Axial load limit
+      stated_unit: N
+      quote: "Axial load limit: 20N"
+  operating_temp_min_c:
+    - value: -5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Operating Temperature
+      stated_unit: °C
+      quote: -5 ~ +80 [°C]
+      note: stated as "-5 ~ +80"
+  operating_temp_max_c:
+    - value: 80
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Operating Temperature
+      stated_unit: °C
+      quote: -5 ~ +80 [°C]
+      note: stated as "-5 ~ +80"
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+      note: minimum of range
+  voltage_max_v:
+    - value: 14.8
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+      note: maximum of range
+  nominal_voltage_v:
+    - value: 12
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+      note: Recommended
+    - value: 12
+      kind: claimed
+      source: robotis_us
+      vendor_term: Input voltage
+      stated_unit: V
+      quote: "Input voltage: 12v"
+  standby_current_a:
+    - value: 0.04
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Standby Current
+      stated_unit: mA
+      quote: Standby Current 40 [mA]
+    - value: 0.04
+      kind: claimed
+      source: robotis_us
+      vendor_term: Standby current
+      stated_unit: mA
+      quote: "Standby current: 40mA"
+  rated_torque_nm:
+    - value: 0.82
+      kind: claimed
+      source: robotis_us
+      vendor_term: Estimated rated torque
+      stated_unit: Nm
+      quote: "Estimated rated torque: 0.82Nm"
+      note: This is an estimated value for continuous torque, calculated at 20% of stall torque.
+  stall_current_a:
+    - value: 2.3
+      kind: claimed
+      source: robotis_us
+      vendor_term: Stall current
+      stated_unit: A
+      quote: "Stall current: 2.3A"
+      note: "voltage not stated on the row; page lists 'Input voltage: 12v'"
+attributes:
+  encoder:
+    - value: Contactless absolute encoder (12Bit, 360 [°])
+      kind: claimed
+      source: emanual_robotis_com
+      quote: Contactless absolute encoder (12Bit, 360 [°])
+    - value: AS5045
+      kind: claimed
+      source: emanual_robotis_com
+      quote: "Part No : AS5045"
+      note: "encoder part number; Maker : ams"
+  motor_type:
+    - value: Coreless
+      kind: claimed
+      source: emanual_robotis_com
+      quote: Motor Coreless
+  gear_material:
+    - value: Full Metal Gear
+      kind: claimed
+      source: emanual_robotis_com
+      quote: Gear Material Full Metal Gear
+prices:
+  - amount: 310.39
+    currency: USD
+    source: robotis_us
+    quote: Regular price $310.39
+    note: ROBOTIS America online store (robotis.us), page viewed 2026-11-29; shipping not included
+notes: "e-Manual page is shared by XM430-W350-T and -R, so Physical Connection lists both RS-485 and TTL; the -T variant is TTL per the store page ('Communications protocol: TTL'). No value conflicts between e-Manual and store. Store 'Package Contents' table on the -T page lists 'XM430-W350-R' as the servo (apparent typo on vendor page). e-Manual NOTE: stall torque is maximum momentary torque, differs from continuous rating; performance graph (N-T curve) is an image only, not transcribed. transmission_type: vendor does not name a gear train type, only Gear Material."

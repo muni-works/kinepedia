@@ -1,0 +1,273 @@
+schema_version: 0
+id: damiao/dm-j4310-2ec-v1-2
+vendor: Damiao
+model: DM-J4310-2EC
+variant: V1.2
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - can
+  - uart
+sources:
+  damiaokeji_com:
+    url: https://www.damiaokeji.com/index.php?c=show&id=125
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+  openelab_io:
+    url: https://openelab.io/de/products/damiao-brushless-servo-dm-j4310
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  rated_torque_nm:
+    - value: 3.5
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated torque / 额定扭矩
+      stated_unit: N.m
+      quote: 额定扭矩：3.5Nm 峰值扭矩：12.5Nm
+    - value: 3.5
+      kind: claimed
+      source: openelab_io
+      vendor_term: Abtriebsnennmoment (output rated torque)
+      stated_unit: N.m
+      conditions:
+        side: output
+      quote: "Abtriebsnennmoment: 3,5 N·m"
+      note: V4 (V1.2) columns; explicitly output side
+  peak_torque_nm:
+    - value: 12.5
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Peak torque / 峰值扭矩
+      stated_unit: N.m
+      quote: 额定扭矩：3.5Nm 峰值扭矩：12.5Nm
+    - value: 12.5
+      kind: claimed
+      source: openelab_io
+      vendor_term: Abtriebsspitzenmoment (output peak torque)
+      stated_unit: N.m
+      conditions:
+        side: output
+      quote: "Abtriebsspitzenmoment: 12,5 N·m"
+      note: V4 (V1.2) columns; explicitly output side
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated voltage / 额定电压
+      stated_unit: V
+      quote: 额定电压 24V | 48V
+      note: column DM-J4310-2EC V1.2
+    - value: 48
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated voltage / 额定电压
+      stated_unit: V
+      quote: 额定电压 24V | 48V
+      note: column DM-J4310-2EC V1.2（48V）
+  rated_current_a:
+    - value: 4.9
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated phase current / 额定相电流
+      stated_unit: A
+      conditions:
+        voltage_v: 24
+      quote: 额定相/电源电流 4.9A/3.1A@24V
+      note: 24V version (phase current)
+    - value: 3.1
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated supply current / 额定电源电流
+      stated_unit: A
+      conditions:
+        voltage_v: 24
+      quote: 额定相/电源电流 4.9A/3.1A@24V
+      note: 24V version (bus/supply current) @24V
+    - value: 4.8
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated phase current / 额定相电流
+      stated_unit: A
+      conditions:
+        voltage_v: 48
+      quote: 额定相/电源电流 4.8A/1.6A@48V
+      note: 48V version
+    - value: 1.6
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated supply current / 额定电源电流
+      stated_unit: A
+      conditions:
+        voltage_v: 48
+      quote: 额定相/电源电流 4.8A/1.6A@48V
+      note: 48V version @48V
+  peak_current_a:
+    - value: 20
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Peak phase current / 峰值相电流
+      stated_unit: A
+      conditions:
+        voltage_v: 24
+      quote: 峰值相/电源电流 20A/16.5A@24V
+      note: 24V version
+    - value: 16.5
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Peak supply current / 峰值电源电流
+      stated_unit: A
+      conditions:
+        voltage_v: 24
+      quote: 峰值相/电源电流 20A/16.5A@24V
+      note: 24V version @24V
+    - value: 20
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Peak phase current / 峰值相电流
+      stated_unit: A
+      conditions:
+        voltage_v: 48
+      quote: 峰值相/电源电流 20A/12.8A@48V
+      note: 48V version
+    - value: 12.8
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Peak supply current / 峰值电源电流
+      stated_unit: A
+      conditions:
+        voltage_v: 48
+      quote: 峰值相/电源电流 20A/12.8A@48V
+      note: 48V version @48V
+  rated_speed_rpm:
+    - value: 120
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated speed / 额定转速
+      stated_unit: rpm
+      quote: 额定转速 120rpm
+      note: both voltage versions
+    - value: 120
+      kind: claimed
+      source: openelab_io
+      vendor_term: Abtriebsnenndrehzahl (output rated speed)
+      stated_unit: rpm
+      conditions:
+        side: output
+      quote: "Abtriebsnenndrehzahl: 120 U/min"
+      note: all variants; output side
+  no_load_speed_rpm:
+    - value: 200
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Max no-load speed / 空载最大转速
+      stated_unit: rpm
+      conditions:
+        voltage_v: 24
+      quote: 空载最大转速 200rpm | 450rpm
+      note: 24V version
+    - value: 450
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Max no-load speed / 空载最大转速
+      stated_unit: rpm
+      conditions:
+        voltage_v: 48
+      quote: 空载最大转速 200rpm | 450rpm
+      note: 48V version
+  gear_ratio:
+    - value: 10
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Reduction ratio / 减速比
+      quote: 减速比 10:1
+      note: stated as "10:1"
+  pole_pairs:
+    - value: 14
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Pole pairs / 极对数
+      quote: 极对数 14
+  inductance_mh:
+    - value: 0.32
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Phase inductance / 相电感
+      stated_unit: uH
+      quote: 相电感 约 320uH
+      note: approx (约)
+  resistance_ohm:
+    - value: 0.58
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Phase resistance / 相电阻
+      stated_unit: mOhm
+      quote: 相电阻 约 580mΩ
+      note: approx (约)
+  outer_diameter_mm:
+    - value: 57
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Outer diameter / 外径
+      stated_unit: mm
+      quote: 外径 57mm
+    - value: 57
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Outer diameter (drawing)
+      stated_unit: mm
+      quote: Ø57
+  length_mm:
+    - value: 46
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Height / 高度
+      stated_unit: mm
+      quote: 高度 46mm
+    - value: 46
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Overall length (drawing)
+      stated_unit: mm
+      quote: 45 / 46
+      note: drawing also shows 45 as the shorter body dimension
+  mass_g:
+    - value: 306
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Motor weight / 电机重量
+      stated_unit: g
+      quote: 电机重量 约 306g
+      note: approx (约)
+  encoder_counts_per_rev:
+    - value: 65536
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Encoder bits / 编码器位数
+      stated_unit: bit
+      quote: 编码器位数 16 位
+attributes:
+  encoder:
+    - value: dual encoder, output-shaft single-turn absolute
+      kind: claimed
+      source: damiaokeji_com
+      quote: 双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。
+      note: HTML text on product page (read via text-extracting fetch)
+    - value: magnetic, single-turn / 磁编（单圈）
+      kind: claimed
+      source: damiaokeji_com
+      quote: 编码器类型 磁编（单圈）
+prices:
+  - amount: 130.95
+    currency: EUR
+    source: openelab_io
+    quote: V4 / 24V - 130,95 €
+    note: openelab.io (DE storefront), variant V4 / 24V (V4 = motor revision V1.2); listed 2026-11-29
+  - amount: 140.95
+    currency: EUR
+    source: openelab_io
+    quote: V4 / 48V - 140,95 €
+    note: openelab.io, variant V4 / 48V (V1.2)
+notes: "Current revision of DM-J4310-2EC on vendor site (separate page from V1.1, different torque/current/encoder numbers - revisions, not conflicts). Parameter table exists ONLY as an image on the vendor page; table facts are my transcription of that image viewed in a browser. Table has 24V and 48V columns. Vendor does not state transmission type, backlash, torque constant, inertia, power or IP rating. Reseller openelab.io agrees with vendor table on all V1.2 values (resistance given there as 0,58 Ohm, inductance 320 uH, 306 g, 57 x 46 mm, 16 Bit / 2). The other content image (2D drawing) was opened: dimensions only, no gear type/backlash. || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"

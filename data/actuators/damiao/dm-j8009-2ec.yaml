@@ -1,0 +1,297 @@
+schema_version: 0
+id: damiao/dm-j8009-2ec
+vendor: Damiao
+model: DM-J8009-2EC
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - can
+  - uart
+sources:
+  damiaokeji_com:
+    url: https://www.damiaokeji.com/index.php?c=show&id=104
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor
+    type: reseller
+    retrieved: 2026-11-29
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/damiaoj8009
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  rated_torque_nm:
+    - value: 20
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated torque / 额定扭矩
+      stated_unit: N.m
+      quote: 额定扭矩：20Nm 峰值扭矩：40Nm
+    - value: 20
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Nominal Torque
+      stated_unit: N.m
+      quote: "Nominal Torque: 20N.M"
+    - value: 20
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: "Rated Torque: 20 N·m"
+  peak_torque_nm:
+    - value: 40
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Peak torque / 峰值扭矩
+      stated_unit: N.m
+      quote: 额定扭矩：20Nm 峰值扭矩：40Nm
+    - value: 40
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: "Peak Torque: 40N.M"
+    - value: 40
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: "Peak Torque: 40 N·m"
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated voltage / 额定电压
+      stated_unit: V
+      quote: 额定电压 24V（支持 24-48V）
+      note: supports 24-48V
+    - value: 24
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Nominal Voltage
+      stated_unit: V
+      quote: 24V (wide-voltage version, supporting power supply of 24V—48V)
+      note: wide-voltage version, 24V-48V supply
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Supported voltage range / 支持
+      stated_unit: V
+      quote: 额定电压 24V（支持 24-48V）
+      note: stated as "24,48"
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Supported voltage range / 支持
+      stated_unit: V
+      quote: 额定电压 24V（支持 24-48V）
+      note: stated as "24,48"
+  rated_current_a:
+    - value: 20
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated current / 额定电流
+      stated_unit: A
+      quote: 额定电流 20A
+      note: label says 额定电流 (not 相电流) on this table
+    - value: 20
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Nominal Current
+      stated_unit: A
+      quote: "Nominal Current: 20A"
+  peak_current_a:
+    - value: 50
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Peak current / 峰值电流
+      stated_unit: A
+      quote: 峰值电流 50A
+      note: label says 峰值电流
+    - value: 50
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Current
+      stated_unit: A
+      quote: "Peak Current: 50A"
+  rated_speed_rpm:
+    - value: 100
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated speed / 额定转速
+      stated_unit: rpm
+      conditions:
+        voltage_v: 24
+      quote: 额定转速 24V：100rpm；48V：200rpm；
+      note: at 24V
+    - value: 200
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated speed / 额定转速
+      stated_unit: rpm
+      conditions:
+        voltage_v: 48
+      quote: 额定转速 24V：100rpm；48V：200rpm；
+      note: at 48V
+    - value: 100
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Nominal Speed
+      stated_unit: rpm
+      conditions:
+        voltage_v: 24
+      quote: 24V：100rpm 48V：200rpm
+      note: at 24V (200rpm at 48V)
+  no_load_speed_rpm:
+    - value: 160
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Max no-load speed / 空载最大转速
+      stated_unit: rpm
+      conditions:
+        voltage_v: 24
+      quote: 空载最大转速 24V：160rpm；48V：320rpm；
+      note: at 24V
+    - value: 320
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Max no-load speed / 空载最大转速
+      stated_unit: rpm
+      conditions:
+        voltage_v: 48
+      quote: 空载最大转速 24V：160rpm；48V：320rpm；
+      note: at 48V
+    - value: 160
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Max. No-load Speed
+      stated_unit: rpm
+      conditions:
+        voltage_v: 24
+      quote: 24V：160rpm 48V：320rpm
+      note: at 24V (320rpm at 48V)
+  gear_ratio:
+    - value: 9
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Reduction ratio / 减速比
+      quote: 减速比 9:1
+      note: stated as "9:1"
+    - value: 9
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Reduction Ratio
+      quote: "Reduction Ratio: 9:1"
+      note: stated as "9:1"
+  pole_pairs:
+    - value: 21
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Pole pairs / 极对数
+      quote: 极对数 21
+  inductance_mh:
+    - value: 0.061
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Phase inductance / 相电感
+      stated_unit: uH
+      quote: 相电感 61uh(@25℃)
+      note: "@25°C"
+  resistance_ohm:
+    - value: 0.09
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Phase resistance / 相电阻
+      stated_unit: Ohm
+      quote: 相电阻 0.09Ω(@25℃)
+      note: "@25°C"
+  outer_diameter_mm:
+    - value: 98
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Outer diameter / 外径
+      stated_unit: mm
+      quote: 外径 98mm
+    - value: 98
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Outer Diameter
+      stated_unit: mm
+      quote: "Outer Diameter: 98mm"
+  length_mm:
+    - value: 61.7
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Height / 高度
+      stated_unit: mm
+      quote: 高度 61.7mm
+    - value: 61.7
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Height
+      stated_unit: mm
+      quote: "Height: 61.7mm"
+  mass_g:
+    - value: 896
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Motor weight / 电机重量
+      stated_unit: g
+      quote: 电机重量 约 896g
+      note: approx (约)
+    - value: 896
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Weight
+      stated_unit: g
+      quote: "Motor Weight: 896g"
+    - value: 896
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Net weight
+      stated_unit: kg
+      quote: "Net weight: 0.896 kg"
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Encoder bits / 编码器位数
+      stated_unit: bit
+      quote: 编码器位数 14 位
+    - value: 16384
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Encoder Resolution
+      stated_unit: bit
+      quote: "Encoder Resolution: 14Bit"
+      note: 2 encoders, single-turn magnetic
+attributes:
+  encoder:
+    - value: dual encoder, output-shaft single-turn absolute
+      kind: claimed
+      source: damiaokeji_com
+      quote: 双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。
+      note: HTML text on product page (read via text-extracting fetch)
+    - value: magnetic (single-turn; output-shaft one-turn absolute position) / 磁编（单圈 输出轴一圈绝对位置）
+      kind: claimed
+      source: damiaokeji_com
+      quote: 编码器类型 磁编（单圈 输出轴一圈绝对位置）
+prices:
+  - amount: 380
+    currency: USD
+    source: aifitlab_com
+    quote: Regular price $380.00
+    note: aifitlab.com, 'Include Driver' version, no communication module; shown as backordered on 2026-11-29
+  - amount: 780
+    currency: USD
+    source: roboticscenter_ai
+    quote: $780.00
+    note: roboticscenter.ai store listing 'Damiao DM-J8009-2EC', 2026-11-29
+notes: "Vendor has separate pages for DM-J8009P-2EC (id=105) and DM-J8009P-2EC V1.1 (id=137) - different models, not recorded. Parameter table image-only (title 参数). Resellers aifitlab.com and roboticscenter.ai agree with the vendor table on every spec value. PRICE CONFLICT between resellers: $380.00 (aifitlab.com, backordered) vs $780.00 (roboticscenter.ai). The vendor's recommended over-current setting (39A) is below the 50A peak current in the same table and is identical to the 8006 table - possibly copied text. The 2D drawing image on this page was not opened. || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"

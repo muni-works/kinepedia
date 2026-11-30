@@ -1,0 +1,190 @@
+schema_version: 0
+id: damiao/dm-j4310-2ec-v1-1
+vendor: Damiao
+model: DM-J4310-2EC
+variant: V1.1
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - can
+  - uart
+sources:
+  damiaokeji_com:
+    url: https://www.damiaokeji.com/index.php?c=show&id=84
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+  openelab_io:
+    url: https://openelab.io/de/products/damiao-brushless-servo-dm-j4310
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  rated_torque_nm:
+    - value: 3
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated torque / 额定扭矩
+      stated_unit: N.m
+      quote: 额定扭矩：3Nm 峰值扭矩：7Nm
+    - value: 3
+      kind: claimed
+      source: openelab_io
+      vendor_term: Abtriebsnennmoment (output rated torque)
+      stated_unit: N.m
+      conditions:
+        side: output
+      quote: "Abtriebsnennmoment: 3 N·m"
+      note: V3 (V1.1) columns; output side
+  peak_torque_nm:
+    - value: 7
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Peak torque / 峰值扭矩
+      stated_unit: N.m
+      quote: 额定扭矩：3Nm 峰值扭矩：7Nm
+    - value: 7
+      kind: claimed
+      source: openelab_io
+      vendor_term: Abtriebsspitzenmoment (output peak torque)
+      stated_unit: N.m
+      conditions:
+        side: output
+      quote: "Abtriebsspitzenmoment: 7 N·m"
+      note: V3 (V1.1) columns; output side
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated voltage / 额定电压
+      stated_unit: V
+      quote: 额定电压 24V | 48V
+      note: column DM-J4310-2EC V1.1
+    - value: 48
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated voltage / 额定电压
+      stated_unit: V
+      quote: 额定电压 24V | 48V
+      note: column DM-J4310-2EC V1.1（48V）
+  rated_current_a:
+    - value: 2.5
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated phase current / 额定相电流
+      stated_unit: A
+      quote: 额定相电流 2.5A
+      note: both columns
+  peak_current_a:
+    - value: 7.5
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Peak phase current / 峰值相电流
+      stated_unit: A
+      quote: 峰值相电流 7.5A
+      note: both columns
+  rated_speed_rpm:
+    - value: 120
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Rated speed / 额定转速
+      stated_unit: rpm
+      quote: 额定转速 120rpm
+  no_load_speed_rpm:
+    - value: 200
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Max no-load speed / 空载最大转速
+      stated_unit: rpm
+      conditions:
+        voltage_v: 24
+      quote: 空载最大转速 200rpm | 400rpm
+      note: 24V version
+    - value: 400
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Max no-load speed / 空载最大转速
+      stated_unit: rpm
+      conditions:
+        voltage_v: 48
+      quote: 空载最大转速 200rpm | 400rpm
+      note: 48V version
+  gear_ratio:
+    - value: 10
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Reduction ratio / 减速比
+      quote: 减速比 10:1
+      note: stated as "10:1"
+  pole_pairs:
+    - value: 14
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Pole pairs / 极对数
+      quote: 极对数 14
+  inductance_mh:
+    - value: 0.34
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Phase inductance / 相电感
+      stated_unit: uH
+      quote: 相电感 340uH
+  resistance_ohm:
+    - value: 0.65
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Phase resistance / 相电阻
+      stated_unit: Ohm
+      quote: 相电阻 0.65Ω
+  outer_diameter_mm:
+    - value: 57
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Outer diameter / 外径
+      stated_unit: mm
+      quote: 外径 57mm
+  length_mm:
+    - value: 46
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Height / 高度
+      stated_unit: mm
+      quote: 高度 46mm
+  mass_g:
+    - value: 306
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Motor weight / 电机重量
+      stated_unit: g
+      quote: 电机重量 约 306g
+      note: approx (约)
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: Encoder bits / 编码器位数
+      stated_unit: bit
+      quote: 编码器位数 14 位
+attributes:
+  encoder:
+    - value: dual encoder, output-shaft single-turn absolute
+      kind: claimed
+      source: damiaokeji_com
+      quote: 双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。
+      note: HTML text on product page (read via text-extracting fetch)
+    - value: magnetic, single-turn / 磁编（单圈）
+      kind: claimed
+      source: damiaokeji_com
+      quote: 编码器类型 磁编（单圈）
+prices:
+  - amount: 119.95
+    currency: EUR
+    source: openelab_io
+    quote: V3 / 24V - 119,95 €
+    note: openelab.io (DE storefront), variant V3 / 24V (V3 = motor revision V1.1); sale price, regular 166,90 €
+  - amount: 140.95
+    currency: EUR
+    source: openelab_io
+    quote: V3 / 48V - 140,95 €
+    note: openelab.io, variant V3 / 48V (V1.1)
+notes: "Older revision, still listed on vendor site (category page 2). Parameter table is image-only; whole table re-read at enlarged scale. Reseller openelab.io V3 columns agree with vendor table (2,5 A / 7,5 A, 200/400 U/min, 0,65 Ohm, 340 uH, 14 Bit / 2). || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"

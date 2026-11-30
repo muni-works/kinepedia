@@ -1,0 +1,1956 @@
+{
+ "vendor": "ROBOTIS",
+ "vendor_url": "https://www.robotis.us/",
+ "notes": "Sources: official e-Manual HTML (emanual.robotis.com, fetched via HTTP) and ROBOTIS America store (robotis.us, read in a browser because plain HTTP fetch returned a 403 'Verifying your connection' page; store URLs get compare query params appended on load, canonical /products/<handle> recorded). Store quotes join the label line and value line with ': ' (rendered on separate lines on the page). e-Manual quotes that span a label and value join table cells with a space. No files downloaded.",
+ "actuators": [
+  {
+   "model": "XL330-M288-T",
+   "product_url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+   "transmission_type": null,
+   "protocols": [
+    "TTL",
+    "DYNAMIXEL Protocol 2.0",
+    "Experimental S.BUS",
+    "Experimental iBUS",
+    "RC-PWM"
+   ],
+   "facts": [
+    {
+     "vendor_term": "MCU",
+     "value": "ARM CORTEX-M0+ (64 [MHz], 32Bit)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "ARM CORTEX-M0+ (64 [MHz], 32Bit)"
+    },
+    {
+     "vendor_term": "Position Sensor",
+     "value": "Contactless absolute encoder (12Bit, 360 [°])",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "Contactless absolute encoder (12Bit, 360 [°])"
+    },
+    {
+     "vendor_term": "Position Sensor",
+     "value": "AS5601",
+     "unit": null,
+     "conditions": "encoder part number; Maker : ams",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "Part No : AS5601"
+    },
+    {
+     "vendor_term": "Motor",
+     "value": "Cored",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "Motor Cored"
+    },
+    {
+     "vendor_term": "Baud Rate",
+     "value": 9600,
+     "unit": "bps",
+     "conditions": "minimum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "9,600 [bps] ~ 4 [Mbps]"
+    },
+    {
+     "vendor_term": "Baud Rate",
+     "value": 4,
+     "unit": "Mbps",
+     "conditions": "maximum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "9,600 [bps] ~ 4 [Mbps]"
+    },
+    {
+     "vendor_term": "Control Algorithm",
+     "value": "PID control",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "Control Algorithm PID control"
+    },
+    {
+     "vendor_term": "Resolution",
+     "value": 4096,
+     "unit": "pulse/rev",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "4096 [pulse/rev]"
+    },
+    {
+     "vendor_term": "Operating Modes",
+     "value": [
+      "Current Control Mode",
+      "Velocity Control Mode",
+      "Position Control Mode (0 ~ 360 [°])",
+      "Extended Position Control Mode (Multi-turn)",
+      "Current-based Position Control Mode",
+      "PWM Control Mode (Voltage Control Mode)"
+     ],
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "Current Control Mode Velocity Control Mode Position Control Mode (0 ~ 360 [°]) Extended Position Control Mode (Multi-turn) Current-based Position Control Mode PWM Control Mode (Voltage Control Mode)"
+    },
+    {
+     "vendor_term": "Weight",
+     "value": 18,
+     "unit": "g",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "18 [g]"
+    },
+    {
+     "vendor_term": "Dimensions (W x H x D)",
+     "value": "20.0 x 34.0 x 26.0",
+     "unit": "mm",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "20.0 x 34.0 x 26.0 [mm]"
+    },
+    {
+     "vendor_term": "Gear Ratio",
+     "value": 288.4,
+     "unit": ":1",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "288.4 : 1"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 0.42,
+     "unit": "N.m",
+     "conditions": "at 3.7 V, 1.11 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "0.42 [N.m] (at 3.7 [V], 1.11 [A], 0.378 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 0.378,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 3.7 V, 1.11 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "0.42 [N.m] (at 3.7 [V], 1.11 [A], 0.378 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 0.52,
+     "unit": "N.m",
+     "conditions": "at 5.0 V, 1.47 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "0.52 [N.m] (at 5.0 [V], 1.47 [A], 0.354 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 0.354,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 5.0 V, 1.47 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "0.52 [N.m] (at 5.0 [V], 1.47 [A], 0.354 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 0.6,
+     "unit": "N.m",
+     "conditions": "at 6.0 V, 1.74 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "0.60 [N.m] (at 6.0 [V], 1.74 [A], 0.345 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 0.345,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 6.0 V, 1.74 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "0.60 [N.m] (at 6.0 [V], 1.74 [A], 0.345 [Nm/A])"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 76,
+     "unit": "rev/min",
+     "conditions": "at 3.7 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "76 [rev/min] (at 3.7 [V])"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 103,
+     "unit": "rev/min",
+     "conditions": "at 5.0 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "103 [rev/min] (at 5.0 [V])"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 123,
+     "unit": "rev/min",
+     "conditions": "at 6.0 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "123 [rev/min] (at 6.0 [V])"
+    },
+    {
+     "vendor_term": "Operating Temperature",
+     "value": "-5 ~ +70",
+     "unit": "°C",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "-5 ~ +70 [°C]"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 3.7,
+     "unit": "V",
+     "conditions": "minimum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "3.7 ~ 6.0 [V] (Recommended : 5.0 [V])"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 6.0,
+     "unit": "V",
+     "conditions": "maximum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "3.7 ~ 6.0 [V] (Recommended : 5.0 [V])"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 5.0,
+     "unit": "V",
+     "conditions": "Recommended",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "3.7 ~ 6.0 [V] (Recommended : 5.0 [V])"
+    },
+    {
+     "vendor_term": "Command Signal",
+     "value": "Digital Packet",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "Command Signal Digital Packet"
+    },
+    {
+     "vendor_term": "Physical Connection",
+     "value": "TTL Multidrop Bus (3.3V Logic, 5V Compatible) TTL Half Duplex Asynchronous Serial Communication (8bit, 1stop, No Parity)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "TTL Multidrop Bus (3.3V Logic, 5V Compatible) TTL Half Duplex Asynchronous Serial Communication (8bit, 1stop, No Parity)"
+    },
+    {
+     "vendor_term": "ID",
+     "value": "253 ID (0 ~ 252)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "253 ID (0 ~ 252)"
+    },
+    {
+     "vendor_term": "Feedback",
+     "value": "Position, Velocity, Current, Realtime tick, Trajectory, Temperature, Input Voltage, etc",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "Position, Velocity, Current, Realtime tick, Trajectory, Temperature, Input Voltage, etc"
+    },
+    {
+     "vendor_term": "Case Material",
+     "value": "Engineering Plastic",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "Engineering Plastic"
+    },
+    {
+     "vendor_term": "Gear Material",
+     "value": "Engineering Plastic",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "Gear Material Engineering Plastic"
+    },
+    {
+     "vendor_term": "Standby Current",
+     "value": 17,
+     "unit": "mA",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "Standby Current 17 [mA]"
+    },
+    {
+     "vendor_term": "Baud Rate(8)",
+     "value": [
+      4000000,
+      3000000,
+      2000000,
+      1000000,
+      115200,
+      57600,
+      9600
+     ],
+     "unit": "bps",
+     "conditions": "selectable values in control table; default 57,600 [bps]",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "6 4M [bps] 0.000 [%] 5 3M [bps] 0.000 [%] 4 2M [bps] 0.000 [%] 3 1M [bps] 0.000 [%] 2 115,200 [bps] 0.0064 [%] 1(Default) 57,600 [bps] 0.0016 [%] 0 9,600 [bps] 0.000 [%]"
+    },
+    {
+     "vendor_term": "Protocol Type(13)",
+     "value": "DYNAMIXEL Protocol 2.0",
+     "unit": null,
+     "conditions": "value 2 (default)",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "2(default) DYNAMIXEL Protocol 2.0"
+    },
+    {
+     "vendor_term": "Protocol Type(13)",
+     "value": "Experimental S.BUS",
+     "unit": null,
+     "conditions": "value 20",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "20 Experimental S.BUS Compatible with S.BUS Protocol supported RC receivers"
+    },
+    {
+     "vendor_term": "Protocol Type(13)",
+     "value": "Experimental iBUS",
+     "unit": null,
+     "conditions": "value 21",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "21 Experimental iBUS Compatible with iBUS Protocol supported RC receivers"
+    },
+    {
+     "vendor_term": "Protocol Type(13)",
+     "value": "RC-PWM",
+     "unit": null,
+     "conditions": "value 22",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+     "source_type": "vendor",
+     "quote": "22 RC-PWM PWM signal used by RC servos"
+    },
+    {
+     "vendor_term": "Regular price",
+     "value": 27.49,
+     "unit": "USD",
+     "conditions": "ROBOTIS America online store (robotis.us), page viewed 2026-11-29; shipping not included",
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Regular price $27.49"
+    },
+    {
+     "vendor_term": "SKU",
+     "value": "902-0163-000",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "SKU: 902-0163-000"
+    },
+    {
+     "vendor_term": "Communications protocol",
+     "value": [
+      "TTL",
+      "SBUS",
+      "iBUS",
+      "RC PWM"
+     ],
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Communications protocol: TTL, SBUS, iBUS, RC PWM"
+    },
+    {
+     "vendor_term": "Dimensions",
+     "value": "20x34x26",
+     "unit": "mm",
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Dimensions: 20x34x26mm"
+    },
+    {
+     "vendor_term": "Estimated rated torque",
+     "value": 0.1,
+     "unit": "Nm",
+     "conditions": "This is an estimated value for continuous torque, calculated at 20% of stall torque.",
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Estimated rated torque: 0.10Nm"
+    },
+    {
+     "vendor_term": "Input voltage",
+     "value": 5,
+     "unit": "V",
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Input voltage: 5v"
+    },
+    {
+     "vendor_term": "No load rpm",
+     "value": 103,
+     "unit": "RPM",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 5v'",
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "No load rpm: 103RPM"
+    },
+    {
+     "vendor_term": "Resolution",
+     "value": 4096,
+     "unit": "Steps",
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Resolution: 4096 Steps"
+    },
+    {
+     "vendor_term": "Special features",
+     "value": "RC Protocols",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Special features: RC Protocols"
+    },
+    {
+     "vendor_term": "Stall current",
+     "value": 1.47,
+     "unit": "A",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 5v'",
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Stall current: 1.47A"
+    },
+    {
+     "vendor_term": "Stall torque",
+     "value": 0.52,
+     "unit": "Nm",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 5v'",
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Stall torque: 0.52Nm"
+    },
+    {
+     "vendor_term": "Standby current",
+     "value": 17,
+     "unit": "mA",
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Standby current: 17mA"
+    },
+    {
+     "vendor_term": "Supported baudrades",
+     "value": "9,600 ~ 4MBaud",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Supported baudrades: 9,600 ~ 4MBaud"
+    },
+    {
+     "vendor_term": "Weight",
+     "value": 18,
+     "unit": "g",
+     "url": "https://robotis.us/products/dynamixel-xl330-m288-t",
+     "source_type": "vendor",
+     "quote": "Weight: 18g"
+    }
+   ],
+   "notes": "e-Manual page covers XL330-M288 generally (title has no -T suffix). No Backlash, Radial Load or Axial Load rows in e-Manual table; store lists 'Backlash: NA', 'Axial load limit: NA', 'Radial load limit: NA'. Protocols: e-Manual spec table lists only TTL under Physical Connection (physical layer); the control-table section Protocol Type(13) lists DYNAMIXEL Protocol 2.0 (default), 'Experimental S.BUS', 'Experimental iBUS' and RC-PWM; store lists 'TTL, SBUS, iBUS, RC PWM' (consistent, minus the 'Experimental' label). No Protocol 1.0 option listed for XL330. Store page showed 'LEAD TIME REQUIRED End of November'. transmission_type: vendor does not name a gear train type, only Gear Material."
+  },
+  {
+   "model": "XM430-W350-T",
+   "product_url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+   "transmission_type": null,
+   "protocols": [
+    "TTL",
+    "DYNAMIXEL Protocol 2.0",
+    "DYNAMIXEL Protocol 1.0"
+   ],
+   "facts": [
+    {
+     "vendor_term": "MCU",
+     "value": "ARM CORTEX-M3 (72 [MHz], 32Bit)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "ARM CORTEX-M3 (72 [MHz], 32Bit)"
+    },
+    {
+     "vendor_term": "Position Sensor",
+     "value": "Contactless absolute encoder (12Bit, 360 [°])",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "Contactless absolute encoder (12Bit, 360 [°])"
+    },
+    {
+     "vendor_term": "Position Sensor",
+     "value": "AS5045",
+     "unit": null,
+     "conditions": "encoder part number; Maker : ams",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "Part No : AS5045"
+    },
+    {
+     "vendor_term": "Motor",
+     "value": "Coreless",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "Motor Coreless"
+    },
+    {
+     "vendor_term": "Baud Rate",
+     "value": 9600,
+     "unit": "bps",
+     "conditions": "minimum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "9,600 [bps] ~ 4.5 [Mbps]"
+    },
+    {
+     "vendor_term": "Baud Rate",
+     "value": 4.5,
+     "unit": "Mbps",
+     "conditions": "maximum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "9,600 [bps] ~ 4.5 [Mbps]"
+    },
+    {
+     "vendor_term": "Control Algorithm",
+     "value": "PID control",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "Control Algorithm PID control"
+    },
+    {
+     "vendor_term": "Resolution",
+     "value": 4096,
+     "unit": "pulse/rev",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "4096 [pulse/rev]"
+    },
+    {
+     "vendor_term": "Backlash",
+     "value": 15,
+     "unit": "arcmin",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "15 [arcmin] (0.25 [°])"
+    },
+    {
+     "vendor_term": "Operating Modes",
+     "value": [
+      "Current Control Mode",
+      "Velocity Control Mode",
+      "Position Control Mode (0 ~ 360 [°])",
+      "Extended Position Control Mode (Multi-turn)",
+      "Current-based Position Control Mode",
+      "PWM Control Mode (Voltage Control Mode)"
+     ],
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "Current Control Mode Velocity Control Mode Position Control Mode (0 ~ 360 [°]) Extended Position Control Mode (Multi-turn) Current-based Position Control Mode PWM Control Mode (Voltage Control Mode)"
+    },
+    {
+     "vendor_term": "Weight",
+     "value": 82,
+     "unit": "g",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "82 [g]"
+    },
+    {
+     "vendor_term": "Dimensions (W x H x D)",
+     "value": "28.5 x 46.5 x 34",
+     "unit": "mm",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "28.5 x 46.5 x 34 [mm]"
+    },
+    {
+     "vendor_term": "Gear Ratio",
+     "value": 353.5,
+     "unit": ":1",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "353.5 : 1"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 3.8,
+     "unit": "N.m",
+     "conditions": "at 11.1 V, 2.1 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "3.8 [N.m] (at 11.1 [V], 2.1 [A], 1.810 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 1.81,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 11.1 V, 2.1 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "3.8 [N.m] (at 11.1 [V], 2.1 [A], 1.810 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 4.1,
+     "unit": "N.m",
+     "conditions": "at 12.0 V, 2.3 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "4.1 [N.m] (at 12.0 [V], 2.3 [A], 1.783 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 1.783,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 12.0 V, 2.3 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "4.1 [N.m] (at 12.0 [V], 2.3 [A], 1.783 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 4.8,
+     "unit": "N.m",
+     "conditions": "at 14.8 V, 2.7 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "4.8 [N.m] (at 14.8 [V], 2.7 [A], 1.778 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 1.778,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 14.8 V, 2.7 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "4.8 [N.m] (at 14.8 [V], 2.7 [A], 1.778 [Nm/A])"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 43,
+     "unit": "rev/min",
+     "conditions": "at 11.1 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "43 [rev/min] (at 11.1 [V])"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 46,
+     "unit": "rev/min",
+     "conditions": "at 12.0 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "46 [rev/min] (at 12.0 [V])"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 57,
+     "unit": "rev/min",
+     "conditions": "at 14.8 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "57 [rev/min] (at 14.8 [V])"
+    },
+    {
+     "vendor_term": "Radial Load",
+     "value": 40,
+     "unit": "N",
+     "conditions": "10 [mm] away from the horn",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "40 [N] (10 [mm] away from the horn)"
+    },
+    {
+     "vendor_term": "Axial Load",
+     "value": 20,
+     "unit": "N",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "20 [N]"
+    },
+    {
+     "vendor_term": "Operating Temperature",
+     "value": "-5 ~ +80",
+     "unit": "°C",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "-5 ~ +80 [°C]"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 10.0,
+     "unit": "V",
+     "conditions": "minimum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 14.8,
+     "unit": "V",
+     "conditions": "maximum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 12.0,
+     "unit": "V",
+     "conditions": "Recommended",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+    },
+    {
+     "vendor_term": "Command Signal",
+     "value": "Digital Packet",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "Command Signal Digital Packet"
+    },
+    {
+     "vendor_term": "Physical Connection",
+     "value": "RS-485 / TTL Multidrop Bus TTL Half Duplex Asynchronous Serial Communication with 8bit, 1stop, No Parity RS-485 Asynchronous Serial Communication with 8bit, 1stop, No Parity",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "RS-485 / TTL Multidrop Bus TTL Half Duplex Asynchronous Serial Communication with 8bit, 1stop, No Parity RS-485 Asynchronous Serial Communication with 8bit, 1stop, No Parity"
+    },
+    {
+     "vendor_term": "ID",
+     "value": "253 ID (0 ~ 252)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "253 ID (0 ~ 252)"
+    },
+    {
+     "vendor_term": "Feedback",
+     "value": "Position, Velocity, Current, Realtime tick, Trajectory, Temperature, Input Voltage, etc",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "Position, Velocity, Current, Realtime tick, Trajectory, Temperature, Input Voltage, etc"
+    },
+    {
+     "vendor_term": "Case Material",
+     "value": "Metal (Front, Middle), Engineering Plastic (Back)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "Metal (Front, Middle), Engineering Plastic (Back)"
+    },
+    {
+     "vendor_term": "Gear Material",
+     "value": "Full Metal Gear",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "Gear Material Full Metal Gear"
+    },
+    {
+     "vendor_term": "Standby Current",
+     "value": 40,
+     "unit": "mA",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "Standby Current 40 [mA]"
+    },
+    {
+     "vendor_term": "Baud Rate(8)",
+     "value": [
+      4500000,
+      4000000,
+      3000000,
+      2000000,
+      1000000,
+      115200,
+      57600,
+      9600
+     ],
+     "unit": "bps",
+     "conditions": "selectable values in control table; default 57,600 [bps]",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "7 4.5M [bps] 0.000 [%] 6 4M [bps] 0.000 [%] 5 3M [bps] 0.000 [%] 4 2M [bps] 0.000 [%] 3 1M [bps] 0.000 [%] 2 115,200 [bps] 0.000 [%] 1(Default) 57,600 [bps] 0.000 [%] 0 9,600 [bps] 0.000 [%]"
+    },
+    {
+     "vendor_term": "Protocol Type(13)",
+     "value": "DYNAMIXEL Protocol 1.0",
+     "unit": null,
+     "conditions": "value 1",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "1 DYNAMIXEL Protocol 1.0 AX Series, DX Series, RX Series, EX Series, MX Series with Firmware below v39"
+    },
+    {
+     "vendor_term": "Protocol Type(13)",
+     "value": "DYNAMIXEL Protocol 2.0",
+     "unit": null,
+     "conditions": "value 2 (default)",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+     "source_type": "vendor",
+     "quote": "2(default) DYNAMIXEL Protocol 2.0 MX-28/64/106 with Firmware v39 or above, X Series, PRO Series"
+    },
+    {
+     "vendor_term": "Regular price",
+     "value": 310.39,
+     "unit": "USD",
+     "conditions": "ROBOTIS America online store (robotis.us), page viewed 2026-11-29; shipping not included",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Regular price $310.39"
+    },
+    {
+     "vendor_term": "SKU",
+     "value": "902-0124-000",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "SKU: 902-0124-000"
+    },
+    {
+     "vendor_term": "Axial load limit",
+     "value": 20,
+     "unit": "N",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Axial load limit: 20N"
+    },
+    {
+     "vendor_term": "Backlash",
+     "value": 15,
+     "unit": "arcminutes",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Backlash: 15 arcminutes"
+    },
+    {
+     "vendor_term": "Communications protocol",
+     "value": "TTL",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Communications protocol: TTL"
+    },
+    {
+     "vendor_term": "Dimensions",
+     "value": "28.5x46.5x34",
+     "unit": "mm",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Dimensions: 28.5x46.5x34mm"
+    },
+    {
+     "vendor_term": "Estimated rated torque",
+     "value": 0.82,
+     "unit": "Nm",
+     "conditions": "This is an estimated value for continuous torque, calculated at 20% of stall torque.",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Estimated rated torque: 0.82Nm"
+    },
+    {
+     "vendor_term": "Input voltage",
+     "value": 12,
+     "unit": "V",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Input voltage: 12v"
+    },
+    {
+     "vendor_term": "No load rpm",
+     "value": 46,
+     "unit": "RPM",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 12v'",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "No load rpm: 46RPM"
+    },
+    {
+     "vendor_term": "Radial load limit",
+     "value": 40,
+     "unit": "N",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Radial load limit: 40N"
+    },
+    {
+     "vendor_term": "Resolution",
+     "value": 4096,
+     "unit": "Steps",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Resolution: 4096 Steps"
+    },
+    {
+     "vendor_term": "Stall current",
+     "value": 2.3,
+     "unit": "A",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 12v'",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Stall current: 2.3A"
+    },
+    {
+     "vendor_term": "Stall torque",
+     "value": 4.1,
+     "unit": "Nm",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 12v'",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Stall torque: 4.1Nm"
+    },
+    {
+     "vendor_term": "Standby current",
+     "value": 40,
+     "unit": "mA",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Standby current: 40mA"
+    },
+    {
+     "vendor_term": "Supported baudrades",
+     "value": "9,600 ~ 4.5MBaud",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Supported baudrades: 9,600 ~ 4.5MBaud"
+    },
+    {
+     "vendor_term": "Weight",
+     "value": 82,
+     "unit": "g",
+     "url": "https://robotis.us/products/dynamixel-xm430-w350-t",
+     "source_type": "vendor",
+     "quote": "Weight: 82g"
+    }
+   ],
+   "notes": "e-Manual page is shared by XM430-W350-T and -R, so Physical Connection lists both RS-485 and TTL; the -T variant is TTL per the store page ('Communications protocol: TTL'). No value conflicts between e-Manual and store. Store 'Package Contents' table on the -T page lists 'XM430-W350-R' as the servo (apparent typo on vendor page). e-Manual NOTE: stall torque is maximum momentary torque, differs from continuous rating; performance graph (N-T curve) is an image only, not transcribed. transmission_type: vendor does not name a gear train type, only Gear Material."
+  },
+  {
+   "model": "XH540-W270-T",
+   "product_url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+   "transmission_type": null,
+   "protocols": [
+    "TTL",
+    "DYNAMIXEL Protocol 2.0",
+    "DYNAMIXEL Protocol 1.0"
+   ],
+   "facts": [
+    {
+     "vendor_term": "MCU",
+     "value": "ARM CORTEX-M3 (72 [MHz], 32Bit)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "ARM CORTEX-M3 (72 [MHz], 32Bit)"
+    },
+    {
+     "vendor_term": "Position Sensor",
+     "value": "Contactless absolute encoder (12Bit, 360 [°])",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "Contactless absolute encoder (12Bit, 360 [°])"
+    },
+    {
+     "vendor_term": "Position Sensor",
+     "value": "AS5045",
+     "unit": null,
+     "conditions": "encoder part number; Maker : ams",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "Part No : AS5045"
+    },
+    {
+     "vendor_term": "Motor",
+     "value": "Coreless(Maxon)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "Motor Coreless(Maxon)"
+    },
+    {
+     "vendor_term": "Baud Rate",
+     "value": 9600,
+     "unit": "bps",
+     "conditions": "minimum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "9,600 [bps] ~ 4.5 [Mbps]"
+    },
+    {
+     "vendor_term": "Baud Rate",
+     "value": 4.5,
+     "unit": "Mbps",
+     "conditions": "maximum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "9,600 [bps] ~ 4.5 [Mbps]"
+    },
+    {
+     "vendor_term": "Control Algorithm",
+     "value": "PID control",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "Control Algorithm PID control"
+    },
+    {
+     "vendor_term": "Resolution",
+     "value": 4096,
+     "unit": "pulse/rev",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "4096 [pulse/rev]"
+    },
+    {
+     "vendor_term": "Backlash",
+     "value": 15,
+     "unit": "arcmin",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "15 [arcmin] (0.25 [°])"
+    },
+    {
+     "vendor_term": "Operating Modes",
+     "value": [
+      "Current Control Mode",
+      "Velocity Control Mode",
+      "Position Control Mode (0 ~ 360 [°])",
+      "Extended Position Control Mode (Multi-turn)",
+      "Current-based Position Control Mode",
+      "PWM Control Mode (Voltage Control Mode)"
+     ],
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "Current Control Mode Velocity Control Mode Position Control Mode (0 ~ 360 [°]) Extended Position Control Mode (Multi-turn) Current-based Position Control Mode PWM Control Mode (Voltage Control Mode)"
+    },
+    {
+     "vendor_term": "Weight",
+     "value": 165,
+     "unit": "g",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "165 [g]"
+    },
+    {
+     "vendor_term": "Dimensions (W x H x D)",
+     "value": "33.5 x 58.5 x 44",
+     "unit": "mm",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "33.5 x 58.5 x 44 [mm]"
+    },
+    {
+     "vendor_term": "Gear Ratio",
+     "value": 272.5,
+     "unit": ":1",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "272.5 : 1"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 9.2,
+     "unit": "N.m",
+     "conditions": "at 11.1 V, 4.5 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "9.2 [N.m] (at 11.1 [V], 4.5 [A], 2.044 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 2.044,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 11.1 V, 4.5 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "9.2 [N.m] (at 11.1 [V], 4.5 [A], 2.044 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 9.9,
+     "unit": "N.m",
+     "conditions": "at 12.0 V, 4.9 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "9.9 [N.m] (at 12.0 [V], 4.9 [A], 2.020 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 2.02,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 12.0 V, 4.9 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "9.9 [N.m] (at 12.0 [V], 4.9 [A], 2.020 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 11.7,
+     "unit": "N.m",
+     "conditions": "at 14.8 V, 5.9 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "11.7 [N.m] (at 14.8 [V], 5.9 [A], 1.983 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 1.983,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 14.8 V, 5.9 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "11.7 [N.m] (at 14.8 [V], 5.9 [A], 1.983 [Nm/A])"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 36,
+     "unit": "rev/min",
+     "conditions": "at 11.1 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "36 [rev/min] (at 11.1 [V])"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 39,
+     "unit": "rev/min",
+     "conditions": "at 12.0 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "39 [rev/min] (at 12.0 [V])"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 46,
+     "unit": "rev/min",
+     "conditions": "at 14.8 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "46 [rev/min] (at 14.8 [V])"
+    },
+    {
+     "vendor_term": "Radial Load",
+     "value": 40,
+     "unit": "N",
+     "conditions": "10 [mm] away from the horn",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "40 [N] (10 [mm] away from the horn)"
+    },
+    {
+     "vendor_term": "Axial Load",
+     "value": 20,
+     "unit": "N",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "20 [N]"
+    },
+    {
+     "vendor_term": "Operating Temperature",
+     "value": "-5 ~ +80",
+     "unit": "°C",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "-5 ~ +80 [°C]"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 10.0,
+     "unit": "V",
+     "conditions": "minimum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 14.8,
+     "unit": "V",
+     "conditions": "maximum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 12.0,
+     "unit": "V",
+     "conditions": "Recommended",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+    },
+    {
+     "vendor_term": "Command Signal",
+     "value": "Digital Packet",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "Command Signal Digital Packet"
+    },
+    {
+     "vendor_term": "Physical Connection",
+     "value": "RS-485 / TTL Multidrop Bus TTL Half Duplex Asynchronous Serial Communication with 8bit, 1stop, No Parity RS-485 Asynchronous Serial Communication with 8bit, 1stop, No Parity",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "RS-485 / TTL Multidrop Bus TTL Half Duplex Asynchronous Serial Communication with 8bit, 1stop, No Parity RS-485 Asynchronous Serial Communication with 8bit, 1stop, No Parity"
+    },
+    {
+     "vendor_term": "ID",
+     "value": "253 ID (0 ~ 252)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "253 ID (0 ~ 252)"
+    },
+    {
+     "vendor_term": "Feedback",
+     "value": "Position, Velocity, Current, Realtime tick, Trajectory, Temperature, Input Voltage, etc",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "Position, Velocity, Current, Realtime tick, Trajectory, Temperature, Input Voltage, etc"
+    },
+    {
+     "vendor_term": "Case Material",
+     "value": "Metal (Front, Middle), Engineering Plastic (Back)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "Metal (Front, Middle), Engineering Plastic (Back)"
+    },
+    {
+     "vendor_term": "Gear Material",
+     "value": "Full Metal Gear",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "Gear Material Full Metal Gear"
+    },
+    {
+     "vendor_term": "Standby Current",
+     "value": 40,
+     "unit": "mA",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "Standby Current 40 [mA]"
+    },
+    {
+     "vendor_term": "Baud Rate(8)",
+     "value": [
+      4500000,
+      4000000,
+      3000000,
+      2000000,
+      1000000,
+      115200,
+      57600,
+      9600
+     ],
+     "unit": "bps",
+     "conditions": "selectable values in control table; default 57,600 [bps]",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "7 4.5M [bps] 0.000 [%] 6 4M [bps] 0.000 [%] 5 3M [bps] 0.000 [%] 4 2M [bps] 0.000 [%] 3 1M [bps] 0.000 [%] 2 115,200 [bps] 0.000 [%] 1(Default) 57,600 [bps] 0.000 [%] 0 9,600 [bps] 0.000 [%]"
+    },
+    {
+     "vendor_term": "Protocol Type(13)",
+     "value": "DYNAMIXEL Protocol 1.0",
+     "unit": null,
+     "conditions": "value 1",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "1 DYNAMIXEL Protocol 1.0 AX Series, DX Series, RX Series, EX Series, MX Series with Firmware below v39"
+    },
+    {
+     "vendor_term": "Protocol Type(13)",
+     "value": "DYNAMIXEL Protocol 2.0",
+     "unit": null,
+     "conditions": "value 2 (default)",
+     "url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+     "source_type": "vendor",
+     "quote": "2(default) DYNAMIXEL Protocol 2.0 MX-28/64/106 with Firmware v39 or above, X Series, PRO Series"
+    },
+    {
+     "vendor_term": "Regular price",
+     "value": 620.89,
+     "unit": "USD",
+     "conditions": "ROBOTIS America online store (robotis.us), page viewed 2026-11-29; shipping not included",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Regular price $620.89"
+    },
+    {
+     "vendor_term": "SKU",
+     "value": "902-0141-000",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "SKU: 902-0141-000"
+    },
+    {
+     "vendor_term": "Axial load limit",
+     "value": 20,
+     "unit": "N",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Axial load limit: 20N"
+    },
+    {
+     "vendor_term": "Backlash",
+     "value": 15,
+     "unit": "arcminutes",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Backlash: 15 arcminutes"
+    },
+    {
+     "vendor_term": "Communications protocol",
+     "value": "TTL",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Communications protocol: TTL"
+    },
+    {
+     "vendor_term": "Dimensions",
+     "value": "33.5x58.5x45",
+     "unit": "mm",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Dimensions: 33.5x58.5x45mm"
+    },
+    {
+     "vendor_term": "Estimated rated torque",
+     "value": 1.98,
+     "unit": "Nm",
+     "conditions": "This is an estimated value for continuous torque, calculated at 20% of stall torque.",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Estimated rated torque: 1.98Nm"
+    },
+    {
+     "vendor_term": "Input voltage",
+     "value": 12,
+     "unit": "V",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Input voltage: 12v"
+    },
+    {
+     "vendor_term": "No load rpm",
+     "value": 39,
+     "unit": "RPM",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 12v'",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "No load rpm: 39RPM"
+    },
+    {
+     "vendor_term": "Radial load limit",
+     "value": 40,
+     "unit": "N",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Radial load limit: 40N"
+    },
+    {
+     "vendor_term": "Resolution",
+     "value": 4096,
+     "unit": "Steps",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Resolution: 4096 Steps"
+    },
+    {
+     "vendor_term": "Special features",
+     "value": "External Input Port, Dual Joint Port",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Special features: External Input Port, Dual Joint Port"
+    },
+    {
+     "vendor_term": "Stall current",
+     "value": 4.9,
+     "unit": "A",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 12v'",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Stall current: 4.9A"
+    },
+    {
+     "vendor_term": "Stall torque",
+     "value": 9.9,
+     "unit": "Nm",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 12v'",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Stall torque: 9.9Nm"
+    },
+    {
+     "vendor_term": "Standby current",
+     "value": 40,
+     "unit": "mA",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Standby current: 40mA"
+    },
+    {
+     "vendor_term": "Supported baudrades",
+     "value": "9,600 ~ 4.5MBaud",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Supported baudrades: 9,600 ~ 4.5MBaud"
+    },
+    {
+     "vendor_term": "Weight",
+     "value": 165,
+     "unit": "g",
+     "url": "https://robotis.us/products/dynamixel-xh540-w270-t",
+     "source_type": "vendor",
+     "quote": "Weight: 165g"
+    }
+   ],
+   "notes": "CONFLICT (dimensions): e-Manual says '33.5 x 58.5 x 44 [mm]', robotis.us store says '33.5x58.5x45mm' (depth 44 vs 45). Both recorded. e-Manual page is shared by -T and -R variants, so Physical Connection lists both RS-485 and TTL; -T is TTL per store. Performance graph is an image only, not transcribed. transmission_type: vendor does not name a gear train type, only Gear Material."
+  },
+  {
+   "model": "MX-106T (2.0)",
+   "product_url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+   "transmission_type": null,
+   "protocols": [
+    "TTL",
+    "DYNAMIXEL Protocol 2.0",
+    "DYNAMIXEL Protocol 1.0"
+   ],
+   "facts": [
+    {
+     "vendor_term": "MCU",
+     "value": "ARM CORTEX-M3 (72 [MHz], 32Bit)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "ARM CORTEX-M3 (72 [MHz], 32Bit)"
+    },
+    {
+     "vendor_term": "Position Sensor",
+     "value": "Contactless absolute encoder (12Bit, 360 [°])",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "Contactless absolute encoder (12Bit, 360 [°])"
+    },
+    {
+     "vendor_term": "Position Sensor",
+     "value": "AS5045",
+     "unit": null,
+     "conditions": "encoder part number; Maker : ams",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "Part No : AS5045"
+    },
+    {
+     "vendor_term": "Motor",
+     "value": "Coreless(Maxon)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "Motor Coreless(Maxon)"
+    },
+    {
+     "vendor_term": "Baud Rate",
+     "value": 8000,
+     "unit": "bps",
+     "conditions": "minimum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "8,000 [bps] ~ 4.5 [Mbps]"
+    },
+    {
+     "vendor_term": "Baud Rate",
+     "value": 4.5,
+     "unit": "Mbps",
+     "conditions": "maximum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "8,000 [bps] ~ 4.5 [Mbps]"
+    },
+    {
+     "vendor_term": "Control Algorithm",
+     "value": "PID control",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "Control Algorithm PID control"
+    },
+    {
+     "vendor_term": "Resolution",
+     "value": 4096,
+     "unit": "pulse/rev",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "4096 [pulse/rev]"
+    },
+    {
+     "vendor_term": "Backlash",
+     "value": 20,
+     "unit": "arcmin",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "20 [arcmin] (0.33 [°])"
+    },
+    {
+     "vendor_term": "Operating Modes",
+     "value": [
+      "Current Control Mode",
+      "Velocity Control Mode",
+      "Position Control Mode (0 ~ 360 [°])",
+      "Extended Position Control Mode (Multi-turn)",
+      "Current-based Position Control Mode",
+      "PWM Control Mode (Voltage Control Mode)"
+     ],
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "Current Control Mode Velocity Control Mode Position Control Mode (0 ~ 360 [°]) Extended Position Control Mode (Multi-turn) Current-based Position Control Mode PWM Control Mode (Voltage Control Mode)"
+    },
+    {
+     "vendor_term": "Weight",
+     "value": 153,
+     "unit": "g",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "153 [g]"
+    },
+    {
+     "vendor_term": "Dimensions (W x H x D)",
+     "value": "40.2 x 65.1 x 46",
+     "unit": "mm",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "40.2 x 65.1 x 46 [mm]"
+    },
+    {
+     "vendor_term": "Gear Ratio",
+     "value": 225,
+     "unit": ":1",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "225 : 1"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 8.0,
+     "unit": "N.m",
+     "conditions": "at 11.1 V, 4.8 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "8.0 [N.m] (at 11.1 [V], 4.8 [A], 1.667 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 1.667,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 11.1 V, 4.8 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "8.0 [N.m] (at 11.1 [V], 4.8 [A], 1.667 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 8.4,
+     "unit": "N.m",
+     "conditions": "at 12 V, 5.2 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "8.4 [N.m] (at 12[V], 5.2 [A], 1.615 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 1.615,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 12 V, 5.2 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "8.4 [N.m] (at 12[V], 5.2 [A], 1.615 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 10.0,
+     "unit": "N.m",
+     "conditions": "at 14.8 V, 6.3 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "10.0 [N.m] (at 14.8 [V], 6.3 [A], 1.587 [Nm/A])"
+    },
+    {
+     "vendor_term": "Stall Torque",
+     "value": 1.587,
+     "unit": "Nm/A",
+     "conditions": "torque-per-current figure printed inside the Stall Torque cell, at 14.8 V, 6.3 A",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "10.0 [N.m] (at 14.8 [V], 6.3 [A], 1.587 [Nm/A])"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 41,
+     "unit": "rev/min",
+     "conditions": "at 11.1 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "41 [rev/min] (at 11.1 [V]"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 45,
+     "unit": "rev/min",
+     "conditions": "at 12 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "45 [rev/min] (at 12 [V]"
+    },
+    {
+     "vendor_term": "No Load Speed",
+     "value": 55,
+     "unit": "rev/min",
+     "conditions": "at 14.8 V",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "55 [rev/min] (at 14.8 [V]"
+    },
+    {
+     "vendor_term": "Radial Load",
+     "value": 40,
+     "unit": "N",
+     "conditions": "10 [mm] away from the horn; footnote 1 on this row: 'Applies to alumium housing products(MX-28AR/AT, MX-64AR/AT, MX-106R/T).'",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "40 [N] (10 [mm] away from the horn)"
+    },
+    {
+     "vendor_term": "Axial Load",
+     "value": 20,
+     "unit": "N",
+     "conditions": "footnote 1 on this row: 'Applies to alumium housing products(MX-28AR/AT, MX-64AR/AT, MX-106R/T).'",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "20 [N]"
+    },
+    {
+     "vendor_term": "Operating Temperature",
+     "value": "-5 ~ +80",
+     "unit": "°C",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "-5 ~ +80 [°C]"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 10.0,
+     "unit": "V",
+     "conditions": "minimum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 14.8,
+     "unit": "V",
+     "conditions": "maximum of range",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+    },
+    {
+     "vendor_term": "Input Voltage",
+     "value": 12.0,
+     "unit": "V",
+     "conditions": "Recommended",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "10.0 ~ 14.8 [V] (Recommended : 12.0 [V])"
+    },
+    {
+     "vendor_term": "Command Signal",
+     "value": "Digital Packet",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "Command Signal Digital Packet"
+    },
+    {
+     "vendor_term": "Physical Connection",
+     "value": "RS-485 / TTL Multidrop Bus TTL Half Duplex Asynchronous Serial Communication with 8bit, 1stop, No Parity RS-485 Asynchronous Serial Communication with 8bit, 1stop, No Parity",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "RS-485 / TTL Multidrop Bus TTL Half Duplex Asynchronous Serial Communication with 8bit, 1stop, No Parity RS-485 Asynchronous Serial Communication with 8bit, 1stop, No Parity"
+    },
+    {
+     "vendor_term": "ID",
+     "value": "253 ID (0 ~ 252)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "253 ID (0 ~ 252)"
+    },
+    {
+     "vendor_term": "Feedback",
+     "value": "Position, Velocity, Current, Realtime tick, Trajectory, Temperature, Input Voltage, etc",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "Position, Velocity, Current, Realtime tick, Trajectory, Temperature, Input Voltage, etc"
+    },
+    {
+     "vendor_term": "Case Material",
+     "value": "Engineering Plastic(Front, Middle, Back)",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "Engineering Plastic(Front, Middle, Back)"
+    },
+    {
+     "vendor_term": "Gear Material",
+     "value": "Full Metal Gear",
+     "unit": null,
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "Gear Material Full Metal Gear"
+    },
+    {
+     "vendor_term": "Standby Current",
+     "value": 100,
+     "unit": "mA",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "Standby Current 100 [mA]"
+    },
+    {
+     "vendor_term": "Case Material",
+     "value": "Metal(Front)",
+     "unit": null,
+     "conditions": "footnote 1: 'Applies to alumium housing products(MX-28AR/AT, MX-64AR/AT, MX-106R/T).'",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "Metal(Front)"
+    },
+    {
+     "vendor_term": "Baud Rate(8)",
+     "value": [
+      4500000,
+      4000000,
+      3000000,
+      2000000,
+      1000000,
+      115200,
+      57600,
+      9600
+     ],
+     "unit": "bps",
+     "conditions": "selectable values in control table; default 57,600 [bps]",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "7 4.5M [bps] 0.000 [%] 6 4M [bps] 0.000 [%] 5 3M [bps] 0.000 [%] 4 2M [bps] 0.000 [%] 3 1M [bps] 0.000 [%] 2 115,200 [bps] 0.000 [%] 1(Default) 57,600 [bps] 0.000 [%] 0 9,600 [bps] 0.000 [%]"
+    },
+    {
+     "vendor_term": "Protocol Type(13)",
+     "value": "DYNAMIXEL Protocol 1.0",
+     "unit": null,
+     "conditions": "value 1",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "1 DYNAMIXEL Protocol 1.0 AX Series, DX Series, RX Series, EX Series, MX Series with Firmware below v39"
+    },
+    {
+     "vendor_term": "Protocol Type(13)",
+     "value": "DYNAMIXEL Protocol 2.0",
+     "unit": null,
+     "conditions": "value 2 (default)",
+     "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/",
+     "source_type": "vendor",
+     "quote": "2(default) DYNAMIXEL Protocol 2.0 MX-28/64/106 with Firmware v39 or above, X Series, PRO Series"
+    },
+    {
+     "vendor_term": "Regular price",
+     "value": 678.39,
+     "unit": "USD",
+     "conditions": "ROBOTIS America online store (robotis.us), page viewed 2026-11-29; shipping not included",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Regular price $678.39"
+    },
+    {
+     "vendor_term": "SKU",
+     "value": "902-0061-000",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "SKU: 902-0061-000"
+    },
+    {
+     "vendor_term": "Axial load limit",
+     "value": 20,
+     "unit": "N",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Axial load limit: 20N"
+    },
+    {
+     "vendor_term": "Backlash",
+     "value": 20,
+     "unit": "arcminutes",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Backlash: 20 arcminutes"
+    },
+    {
+     "vendor_term": "Communications protocol",
+     "value": "TTL",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Communications protocol: TTL"
+    },
+    {
+     "vendor_term": "Dimensions",
+     "value": "40.2x65.1x46",
+     "unit": "mm",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Dimensions: 40.2x65.1x46mm"
+    },
+    {
+     "vendor_term": "Estimated rated torque",
+     "value": 1.68,
+     "unit": "Nm",
+     "conditions": "This is an estimated value for continuous torque, calculated at 20% of stall torque.",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Estimated rated torque: 1.68Nm"
+    },
+    {
+     "vendor_term": "Input voltage",
+     "value": 12,
+     "unit": "V",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Input voltage: 12v"
+    },
+    {
+     "vendor_term": "No load rpm",
+     "value": 45,
+     "unit": "RPM",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 12v'",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "No load rpm: 45RPM"
+    },
+    {
+     "vendor_term": "Radial load limit",
+     "value": 40,
+     "unit": "N",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Radial load limit: 40N"
+    },
+    {
+     "vendor_term": "Resolution",
+     "value": 4096,
+     "unit": "Steps",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Resolution: 4096 Steps"
+    },
+    {
+     "vendor_term": "Special features",
+     "value": "Dual Joint Port",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Special features: Dual Joint Port"
+    },
+    {
+     "vendor_term": "Stall current",
+     "value": 5.2,
+     "unit": "A",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 12v'",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Stall current: 5.2A"
+    },
+    {
+     "vendor_term": "Stall torque",
+     "value": 8.4,
+     "unit": "Nm",
+     "conditions": "voltage not stated on the row; page lists 'Input voltage: 12v'",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Stall torque: 8.4Nm"
+    },
+    {
+     "vendor_term": "Standby current",
+     "value": 100,
+     "unit": "mA",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Standby current: 100mA"
+    },
+    {
+     "vendor_term": "Supported baudrades",
+     "value": "8,000 ~ 4.5MBaud",
+     "unit": null,
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Supported baudrades: 8,000 ~ 4.5MBaud"
+    },
+    {
+     "vendor_term": "Weight",
+     "value": 153,
+     "unit": "g",
+     "url": "https://robotis.us/products/dynamixel-mx-106t",
+     "source_type": "vendor",
+     "quote": "Weight: 153g"
+    }
+   ],
+   "notes": "e-Manual page 'MX-106T/R(2.0)' is shared by T and R variants (Physical Connection lists RS-485 and TTL; T is TTL per store). The store listing is titled 'DYNAMIXEL MX-106T' with no '(2.0)' label; price recorded against that listing - whether the unit ships with 2.0 firmware was not stated in the text read. No value conflicts between e-Manual and store. Case Material cell reads 'Engineering Plastic(Front, Middle, Back)' plus footnoted 'Metal(Front)' for aluminium-housing products (MX-106R/T); recorded as two facts. Radial/Axial Load rows carry the same footnote. No Load Speed quotes omit the closing bracket because the page uses a full-width ')' character there. Store page shows a banner recommending XH540-W270-T as an X-series upgrade. Performance graph is an image only. transmission_type: vendor does not name a gear train type, only Gear Material."
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+schema_version: 0
+id: cubemars/ak60-6
+vendor: CubeMars
+model: AK60-6
+variant: V3.0 KV80
+class: integrated_rotary
+transmission:
+  type: planetary
+  source: cubemars_com
+  quote: 6:1 planetary gearbox
+interfaces:
+  - can
+sources:
+  cubemars_com:
+    url: https://www.cubemars.com/product/ak60-6-v3-0-kv80-robotic-actuator.html
+    type: vendor
+    retrieved: 2026-11-29
+  cubemars_com_2:
+    url: https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Voltage (v)
+      stated_unit: V
+      quote: Rated Voltage (v) | 24/48 |
+      note: at 24V; pairing with 24V/48V inferred from the order of the vendor's "24/48" rated-voltage cell; vendor gives the pair as "24/48"
+    - value: 48
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Voltage (v)
+      stated_unit: V
+      quote: Rated Voltage (v) | 24/48 |
+      note: at 48V; pairing with 24V/48V inferred from the order of the vendor's "24/48" rated-voltage cell; vendor gives the pair as "24/48"
+  no_load_speed_rpm:
+    - value: 320
+      kind: claimed
+      source: cubemars_com
+      vendor_term: No-load speed (rpm)
+      stated_unit: rpm
+      conditions:
+        voltage_v: 24
+      quote: No-load speed (rpm) | 320/640 |
+      note: at 24V; pairing with 24V/48V inferred from the order of the vendor's "24/48" rated-voltage cell; vendor gives the pair as "320/640"
+    - value: 640
+      kind: claimed
+      source: cubemars_com
+      vendor_term: No-load speed (rpm)
+      stated_unit: rpm
+      conditions:
+        voltage_v: 48
+      quote: No-load speed (rpm) | 320/640 |
+      note: at 48V; pairing with 24V/48V inferred from the order of the vendor's "24/48" rated-voltage cell; vendor gives the pair as "320/640"
+  rated_torque_nm:
+    - value: 3
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Torque (Nm)
+      stated_unit: N.m
+      quote: Rated Torque (Nm) | 3 |
+  rated_speed_rpm:
+    - value: 233
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Speed (rpm)
+      stated_unit: rpm
+      conditions:
+        voltage_v: 24
+      quote: Rated Speed (rpm) | 233/490 |
+      note: at 24V; pairing with 24V/48V inferred from the order of the vendor's "24/48" rated-voltage cell; vendor gives the pair as "233/490"
+    - value: 490
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Speed (rpm)
+      stated_unit: rpm
+      conditions:
+        voltage_v: 48
+      quote: Rated Speed (rpm) | 233/490 |
+      note: at 48V; pairing with 24V/48V inferred from the order of the vendor's "24/48" rated-voltage cell; vendor gives the pair as "233/490"
+  rated_current_a:
+    - value: 3.8
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Current (ADC)
+      stated_unit: A
+      quote: Rated Current (ADC) | 3.8 |
+      note: ADC
+  rated_power_w:
+    - value: 60
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Power (W)
+      stated_unit: W
+      conditions:
+        voltage_v: 24
+      quote: Rated Power (W) | 60/125 |
+      note: at 24V; pairing with 24V/48V inferred from the order of the vendor's "24/48" rated-voltage cell; vendor gives the pair as "60/125"
+    - value: 125
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Power (W)
+      stated_unit: W
+      conditions:
+        voltage_v: 48
+      quote: Rated Power (W) | 60/125 |
+      note: at 48V; pairing with 24V/48V inferred from the order of the vendor's "24/48" rated-voltage cell; vendor gives the pair as "60/125"
+    - value: 74
+      kind: claimed
+      source: cubemars_com_2
+      vendor_term: Rated Power (W)
+      stated_unit: W
+      quote: AK Series Robotic Actuator | AK60-6 V3.0 KV80 | 24/48 | 74 | 3 | 3.8 | 233/490 | 9 | 10.3/11.2 | 320/640 | 6:1 | 380 | Ф79*43 | Yes | Single |
+      note: "CONFLICT with spec table 60/125 W. Product Comparison table row; columns: category | Model | Rated Voltage (V) | Rated Power (W) | Rated Torque (Nm) | Rated Current (A) | Rated Speed (RPM) | Peak Torque (Nm) | Peak Current (A) | No-load Speed (RPM) | Reduction Ratio | Weight (G) | Size (diameter *length) MM | Driver Board | Encoder. Row read on the AK80-9 V3.0 page."
+  peak_torque_nm:
+    - value: 9
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak Torque (Nm)
+      stated_unit: N.m
+      quote: Peak Torque (Nm) | 9 |
+  peak_current_a:
+    - value: 10.3
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak Current (ADC)
+      stated_unit: A
+      conditions:
+        voltage_v: 24
+      quote: Peak Current (ADC) | 10.3/11.2 |
+      note: at 24V; pairing with 24V/48V inferred from the order of the vendor's "24/48" rated-voltage cell; vendor gives the pair as "10.3/11.2"
+    - value: 11.2
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak Current (ADC)
+      stated_unit: A
+      conditions:
+        voltage_v: 48
+      quote: Peak Current (ADC) | 10.3/11.2 |
+      note: at 48V; pairing with 24V/48V inferred from the order of the vendor's "24/48" rated-voltage cell; vendor gives the pair as "10.3/11.2"
+  kv_rpm_per_v:
+    - value: 80
+      kind: claimed
+      source: cubemars_com
+      vendor_term: KV (rpm/V)
+      stated_unit: rpm/V
+      quote: KV (rpm/V) | 80 |
+  torque_constant_nm_per_a:
+    - value: 0.135
+      kind: claimed
+      source: cubemars_com
+      vendor_term: KT (Nm/A)
+      stated_unit: N.m/A
+      quote: KT (Nm/A) | 0.135 |
+      note: motor side vs output side not stated
+  back_emf_v_per_krpm:
+    - value: 12.5
+      kind: claimed
+      source: cubemars_com
+      vendor_term: KE V/krpm
+      stated_unit: V/krpm
+      quote: KE V/krpm | 12.5 |
+  resistance_ohm:
+    - value: 0.595
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase to phase Resistance mΩ
+      stated_unit: mOhm
+      quote: Phase to phase Resistance mΩ | 595 |
+  inductance_mh:
+    - value: 0.676
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase to phase Inductance μH
+      stated_unit: uH
+      quote: Phase to phase Inductance μH | 676 |
+  inertia_kg_m2:
+    - value: 0.00002435
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rotor Inertia (gcm²)
+      stated_unit: g.cm^2
+      quote: Rotor Inertia (gcm²) | 243.5 |
+      note: rotor; reflected/output side not stated
+  gear_ratio:
+    - value: 6
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Reduction Ratio
+      stated_unit: :1
+      quote: Reduction Ratio | 6∶1 |
+      note: vendor writes "6∶1"; planetary gearbox per description
+  pole_pairs:
+    - value: 14
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Pole Pairs
+      quote: Pole Pairs | 14 |
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Temperature Range
+      stated_unit: degC
+      quote: Temperature Range | -20~50℃ |
+      note: stated as "-20~50"
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Temperature Range
+      stated_unit: degC
+      quote: Temperature Range | -20~50℃ |
+      note: stated as "-20~50"
+  backdrive_torque_nm:
+    - value: 0.2
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Back-drive Torque (Nm)
+      stated_unit: N.m
+      quote: Back-drive Torque (Nm) | 0.2 |
+  mass_g:
+    - value: 380
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Weight (g)
+      stated_unit: g
+      quote: Motor Weight (g) | 380 |
+  encoder_counts_per_rev:
+    - value: 2097152
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Inner Ring Encoder Resolution
+      stated_unit: bit
+      quote: Inner Ring Encoder Resolution | 21bit |
+  outer_diameter_mm:
+    - value: 79
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Dimensions
+      stated_unit: mm
+      quote: Motor Dimensions Ф79*43mm
+      note: stated as "Ф79*43"; diameter*length
+  length_mm:
+    - value: 43
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Dimensions
+      stated_unit: mm
+      quote: Motor Dimensions Ф79*43mm
+      note: stated as "Ф79*43"; diameter*length
+attributes:
+  encoder:
+    - value: Magnetic
+      kind: claimed
+      source: cubemars_com
+      quote: Inner Ring Encoder Type | Magnetic |
+    - value: Single
+      kind: claimed
+      source: cubemars_com_2
+      quote: AK Series Robotic Actuator | AK60-6 V3.0 KV80 | 24/48 | 74 | 3 | 3.8 | 233/490 | 9 | 10.3/11.2 | 320/640 | 6:1 | 380 | Ф79*43 | Yes | Single |
+      note: "Product Comparison table row; columns: category | Model | Rated Voltage (V) | Rated Power (W) | Rated Torque (Nm) | Rated Current (A) | Rated Speed (RPM) | Peak Torque (Nm) | Peak Current (A) | No-load Speed (RPM) | Reduction Ratio | Weight (G) | Size (diameter *length) MM | Driver Board | Encoder. Row read on the AK80-9 V3.0 page."
+prices:
+  - amount: 229.9
+    currency: USD
+    source: cubemars_com
+    quote: AK60-6 V3.0 KV80 $229.90
+    note: USD, cubemars.com official store product page, default displayed price; page offers Driver Board YES/NO option and static HTML does not show which option this price is for
+notes: 'Current version is V3.0 KV80 (only KV option on the page). An older AK60-6 V1.1 (KV80/KV140, $298.90) is still listed at https://www.cubemars.com/product/ak60-6-v1-1-kv140-robotic-actuator.html and was not recorded. CONFLICT: rated power is "60/125" W in the spec table but 74 W in the Product Comparison table (read on the AK80-9 page). Price: product page shows $229.90, category page shows "$229.9 ~ $298.9". No backlash figure (only "low backlash"), no outer encoder / encoder-count rows and no connector rows in this spec table; encoder "Single" comes from the comparison table. CAN is evidenced only by the packing list ("Power CAN cable"); Serial cable also included (UART for tuning, not listed as a protocol). Spec-bearing PDFs not read: https://www.cubemars.com/data/cms/202602/ak60-6-v3-0-robotic-actuator-2d-drawing.pdf , https://www.cubemars.com/data/cms/202610/ak-series-motor-module-v3-driver-software-user-manual-en.pdf , https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf ; an AK 3.0 product manual PDF appeared only in search results: https://www.cubemars.com/data/cms/202602/ak-series-prodcut-manual-v3-2-0-for-ak-3-0-robotic-actuator.pdf . Quote convention: quotes are verbatim page text with whitespace collapsed; " | " marks an HTML table-cell boundary (not a character on the page). Values like "24/48" were split into two facts; the 24V/48V pairing is inferred from cell order only. Vendor does not say whether KT / inertia / back-drive torque are motor-side or output-side. Not published on the page: IP rating, stall torque, operating voltage range (only "rated voltage"), peak-torque duration. PDFs/ZIPs were not opened.'

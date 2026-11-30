@@ -1,0 +1,274 @@
+schema_version: 0
+id: robstride/rs03
+vendor: RobStride
+model: RS03
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+  source: robstride_com
+  quote: Driver、Motor、Planetary reducer、Double Encoders are four-in-one, only 880g weight
+interfaces:
+  - can
+  - can_fd
+sources:
+  robstride_com:
+    url: https://www.robstride.com/products/robStride03
+    type: vendor
+    retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/blogs/learn/what-is-robstride03-qdd-60n-m-actuator
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  peak_torque_nm:
+    - value: 60
+      kind: claimed
+      source: robstride_com
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: Peak Torque 60N.m
+      note: no duration or voltage stated
+    - value: 60
+      kind: claimed
+      source: openelab_io
+      vendor_term: Peak torque
+      stated_unit: N.m
+      quote: Peak torque	60 N·m
+      note: described as 'bounded transient'; no duration given
+  rated_torque_nm:
+    - value: 20
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque 20N.m
+      note: no duration stated
+    - value: 21
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated torque
+      stated_unit: N.m
+      conditions:
+        speed_rpm: 100
+      quote: Rated torque	21 N·m at 100 rpm
+      note: at 100 rpm; reseller blog, cites 'current July 2026 source'
+  gear_ratio:
+    - value: 9
+      kind: claimed
+      source: robstride_com
+      vendor_term: Reduction Ratio
+      quote: "Reduction Ratio 9 : 1"
+      note: stated as "9:1"
+  mass_g:
+    - value: 880
+      kind: claimed
+      source: robstride_com
+      vendor_term: Weight
+      stated_unit: g
+      tolerance: ± 20g
+      quote: Weight 880g ± 20g
+      note: ± 20g
+    - value: 900
+      kind: claimed
+      source: openelab_io
+      vendor_term: Mass
+      stated_unit: g
+      tolerance: ±20 g
+      quote: Mass	900 g ±20 g
+      note: ±20 g
+  width_mm:
+    - value: 106
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 106 x 106 x 56 mm
+      note: stated as "106 x 106 x 56"
+  height_mm:
+    - value: 106
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 106 x 106 x 56 mm
+      note: stated as "106 x 106 x 56"
+  length_mm:
+    - value: 56
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 106 x 106 x 56 mm
+      note: stated as "106 x 106 x 56"
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage 48V
+  voltage_min_v:
+    - value: 15
+      kind: claimed
+      source: robstride_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 15-60V
+      note: stated as "15-60"
+  voltage_max_v:
+    - value: 60
+      kind: claimed
+      source: robstride_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 15-60V
+      note: stated as "15-60"
+  rated_power_w:
+    - value: 380
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Output Power
+      stated_unit: W
+      tolerance: ± 10%
+      quote: Rated Output Power 380W ± 10%
+      note: ± 10%
+  no_load_speed_rpm:
+    - value: 195
+      kind: claimed
+      source: robstride_com
+      vendor_term: No-load Speed
+      stated_unit: rpm
+      tolerance: ± 10%
+      quote: No-load Speed 195rpm ± 10%
+      note: ± 10%; voltage not stated in row (rated voltage 48V)
+    - value: 195
+      kind: claimed
+      source: openelab_io
+      vendor_term: no-load speed
+      stated_unit: rpm
+      tolerance: ±10%
+      quote: 9:1; 100 rpm at the quoted rated-torque condition; 195 rpm no-load (±10%)
+      note: ±10%
+  no_load_current_a:
+    - value: 0.6
+      kind: claimed
+      source: robstride_com
+      vendor_term: No-load Current
+      stated_unit: Arms
+      tolerance: ± 10%
+      quote: No-load Current 0.6Arms ± 10%
+      note: ± 10%
+  rated_speed_rpm:
+    - value: 100
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load Speed
+      stated_unit: rpm
+      tolerance: ± 10%
+      quote: Rated Load Speed 100rpm ± 10%
+      note: ± 10%
+  rated_current_a:
+    - value: 12
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load Phase Current
+      stated_unit: Apk
+      tolerance: ± 10%
+      quote: Rated Load Phase Current 12Apk ± 10%
+      note: ± 10%; phase current, peak amplitude
+  peak_current_a:
+    - value: 43
+      kind: claimed
+      source: robstride_com
+      vendor_term: Peak Phase Current
+      stated_unit: Apk
+      tolerance: ± 10%
+      quote: Peak Phase Current 43Apk ± 10%
+      note: ± 10%; phase current, peak amplitude
+  back_emf_v_per_krpm:
+    - value: 17
+      kind: claimed
+      source: robstride_com
+      vendor_term: Back-EMF
+      stated_unit: Vrms/krpm
+      tolerance: ±10%
+      quote: Back-EMF 17Vrms/krpm ±10%
+      note: ±10%
+  resistance_ohm:
+    - value: 0.39
+      kind: claimed
+      source: robstride_com
+      vendor_term: Line Resistance
+      stated_unit: Ω
+      tolerance: ± 10%
+      quote: Line Resistance 0.39Ω ± 10%
+      note: ± 10%
+  torque_constant_nm_per_a:
+    - value: 2.36
+      kind: claimed
+      source: robstride_com
+      vendor_term: Torque Constant
+      stated_unit: N.m/Arms
+      quote: Torque Constant 2.36N.m/Arms
+      note: side (motor/output) not stated
+  inductance_mh:
+    - value: 0.275
+      kind: claimed
+      source: robstride_com
+      vendor_term: Inductance
+      stated_unit: mH
+      tolerance: ± 10%
+      quote: Inductance 0.275mH ± 10%
+      note: ± 10%
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: robstride_com
+      vendor_term: Temperature Range
+      stated_unit: ℃
+      quote: Temperature Range -20~50℃
+      note: stated as "-20~50"
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: robstride_com
+      vendor_term: Temperature Range
+      stated_unit: ℃
+      quote: Temperature Range -20~50℃
+      note: stated as "-20~50"
+  poles:
+    - value: 42
+      kind: claimed
+      source: robstride_com
+      vendor_term: Poles
+      quote: Poles 42
+attributes:
+  connector:
+    - value: XT30 + GH1.25
+      kind: claimed
+      source: robstride_com
+      quote: Electrical Terminal Interface XT30 + GH1.25
+  ip_rating:
+    - value: IP52
+      kind: claimed
+      source: robstride_com
+      quote: Protection level IP52 (Supporting customize IP67)
+      note: IP67 available as customization
+  encoder:
+    - value: Magnetic Encoder x 2
+      kind: claimed
+      source: robstride_com
+      quote: Encoders Magnetic Encoder x 2
+  gear_material:
+    - value: Machined Steel
+      kind: claimed
+      source: robstride_com
+      quote: Gear Material Machined Steel
+prices:
+  - amount: 225
+    currency: USD
+    source: robstride_com
+    quote: RobStride 03 QDD 60N.m integrated actuator $225
+    note: list price shown in page header ('$'); vendor site; page links to Amazon and Seeed for ordering
+notes: "Vendor names it 'RobStride 03'. Page gives no encoder resolution/type row and no baud rate row (table ends at Communication Method). CONFLICTS (vendor page vs reseller blog openelab.io, both recorded): rated torque 20 N.m vs 21 N.m at 100 rpm; weight 880g ± 20g vs 900 g ±20 g; vendor states IP52 while the reseller says no IP rating is stated for the standard RS03. On the 'T-N under 48V' and 'Max Overload' (operation time in s vs load in N.m) charts on the vendor page: values are graphical only. Manual PDF URL surfaced by web search but not fetched/verified: https://robstride.com/assets/product_manual_robStride03-9c54db7a.pdf . Quotes: the spec table renders label and value as adjacent cells; quotes join them with a single space ('Label Value'). Page is a JS-rendered SPA (read via rendered browser text on 2026-11-29); plain HTTP fetch returns an empty shell. Not in the page's text: backlash, rotor/output inertia, stall torque, peak-torque duration. The page's 'Product Performance Characteristics' section is canvas-rendered charts with no extractable numbers (not recorded as facts). Official manuals are offered through https://www.robstride.com/download (JS-triggered downloads; direct PDF URLs not exposed as links; not downloaded or read). Derived observation (my arithmetic, not vendor): rated torque x rated load speed gives much less than the stated Rated Output Power, so the vendor's rated operating point is not self-consistent/explained."

@@ -1,0 +1,213 @@
+schema_version: 0
+id: cubemars/ak10-9
+vendor: CubeMars
+model: AK10-9
+variant: V3.0 KV60
+class: integrated_rotary
+transmission:
+  type: planetary
+  source: cubemars_com
+  quote: 9:1 planetary reducer
+interfaces:
+  - can
+sources:
+  cubemars_com:
+    url: https://www.cubemars.com/product/ak10-9-v3-0-kv60-robotic-actuator.html
+    type: vendor
+    retrieved: 2026-11-29
+  cubemars_com_2:
+    url: https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Voltage (v)
+      stated_unit: V
+      quote: Rated Voltage (v) | 48 |
+  no_load_speed_rpm:
+    - value: 320
+      kind: claimed
+      source: cubemars_com
+      vendor_term: No-load speed (rpm)
+      stated_unit: rpm
+      quote: No-load speed (rpm) | 320 |
+  rated_torque_nm:
+    - value: 18
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Torque (Nm)
+      stated_unit: N.m
+      quote: Rated Torque (Nm) | 18 |
+  rated_speed_rpm:
+    - value: 235
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Speed (rpm)
+      stated_unit: rpm
+      quote: Rated Speed (rpm) | 235 |
+  rated_current_a:
+    - value: 10.7
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Current (ADC)
+      stated_unit: A
+      quote: Rated Current (ADC) | 10.7 |
+      note: ADC
+  rated_power_w:
+    - value: 442
+      kind: claimed
+      source: cubemars_com_2
+      vendor_term: Rated Power (W)
+      stated_unit: W
+      quote: AK Series Robotic Actuator | AK10-9 V3.0 KV60 | 48 | 442 | 18 | 10.7 | 235 | 53 | 31.9 | 320 | 9:1 | 940 | Ф98*61.7 | Yes | Dual |
+      note: "Product Comparison table row; columns: category | Model | Rated Voltage (V) | Rated Power (W) | Rated Torque (Nm) | Rated Current (A) | Rated Speed (RPM) | Peak Torque (Nm) | Peak Current (A) | No-load Speed (RPM) | Reduction Ratio | Weight (G) | Size (diameter *length) MM | Driver Board | Encoder (not in the AK10-9 spec table). Row read on the AK80-9 V3.0 page."
+  peak_torque_nm:
+    - value: 53
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak Torque (Nm)
+      stated_unit: N.m
+      quote: Peak Torque (Nm) | 53 |
+  peak_current_a:
+    - value: 31.9
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak Current (ADC)
+      stated_unit: A
+      quote: Peak Current (ADC) | 31.9 |
+      note: ADC
+  kv_rpm_per_v:
+    - value: 60
+      kind: claimed
+      source: cubemars_com
+      vendor_term: KV (rpm/V)
+      stated_unit: rpm/V
+      quote: KV (rpm/V) | 60 |
+  torque_constant_nm_per_a:
+    - value: 0.16
+      kind: claimed
+      source: cubemars_com
+      vendor_term: KT (Nm/A)
+      stated_unit: N.m/A
+      quote: KT (Nm/A) | 0.16 |
+      note: motor side vs output side not stated
+  back_emf_v_per_krpm:
+    - value: 16.7
+      kind: claimed
+      source: cubemars_com
+      vendor_term: KE V/krpm
+      stated_unit: V/krpm
+      quote: KE V/krpm | 16.7 |
+  resistance_ohm:
+    - value: 0.248
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase to phase resistance mΩ
+      stated_unit: mOhm
+      quote: Phase to phase resistance mΩ | 248 |
+  inductance_mh:
+    - value: 0.213
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase to phase Inductance μH
+      stated_unit: uH
+      quote: Phase to phase Inductance μH | 213 |
+  inertia_kg_m2:
+    - value: 0.0001002
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rotor Inertia (gcm²)
+      stated_unit: g.cm^2
+      quote: Rotor Inertia (gcm²) | 1002 |
+      note: rotor; reflected/output side not stated
+  gear_ratio:
+    - value: 9
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Reduction Ratio
+      stated_unit: :1
+      quote: Reduction Ratio | 9∶1 |
+      note: vendor writes "9∶1"
+  pole_pairs:
+    - value: 21
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Pole Pairs
+      quote: Pole Pairs | 21 |
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Temperature Range
+      stated_unit: degC
+      quote: Temperature Range | -20~50℃ |
+      note: stated as "-20~50"
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Temperature Range
+      stated_unit: degC
+      quote: Temperature Range | -20~50℃ |
+      note: stated as "-20~50"
+  mass_g:
+    - value: 940
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Weight (g)
+      stated_unit: g
+      quote: Motor Weight (g) | 940 |
+  encoder_counts_per_rev:
+    - value: 2097152
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Inner Ring Encoder Resolution
+      stated_unit: bit
+      quote: Inner Ring Encoder Resolution | 21bit |
+    - value: 32768
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Outer Ring Encoder Resolution
+      stated_unit: bit
+      quote: Outer Ring Encoder Resolution | 15bit |
+  outer_diameter_mm:
+    - value: 98
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Dimensions
+      stated_unit: mm
+      quote: Motor Dimensions Ф98*61.7mm
+      note: stated as "Ф98*61.7"; diameter*length
+  length_mm:
+    - value: 61.7
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Dimensions
+      stated_unit: mm
+      quote: Motor Dimensions Ф98*61.7mm
+      note: stated as "Ф98*61.7"; diameter*length
+attributes:
+  encoder:
+    - value: Magnetic
+      kind: claimed
+      source: cubemars_com
+      quote: Inner Ring Encoder Type | Magnetic |
+    - value: Magnetic
+      kind: claimed
+      source: cubemars_com
+      quote: Outer Ring Encoder Type | Magnetic |
+  connector:
+    - value: XT30 2+2 (power + CAN); CJT-3pin (upper computer)
+      kind: claimed
+      source: cubemars_com
+      quote: Black XT30 2+2 connector integrates power and CAN signals; white CJT-3pin connector for upper computer
+prices:
+  - amount: 698.9
+    currency: USD
+    source: cubemars_com
+    quote: AK10-9 V3.0 KV60 $698.90
+    note: USD, cubemars.com official store product page, default displayed price; page offers Driver Board YES/NO option and static HTML does not show which option this price is for
+notes: 'AK10-9 V2.0 KV60 (24/48V, 48Nm peak, 960g) is also still listed and was not recorded. Rated power (442 W) only in the comparison table (read on the AK80-9 page). No backlash, back-drive torque, noise, bearing load or connector rows in this spec table. Dual encoder (inner 21bit, outer 15bit). Price: product page $698.90, category page "$698.9 ~ $798.9". PDFs not read: https://www.cubemars.com/data/cms/202602/ak10-9-v3-0-robotic-actuator-2d-drawing.pdf , https://www.cubemars.com/data/cms/202610/ak-series-motor-module-v3-driver-software-user-manual-en.pdf , https://www.cubemars.com/data/cms/202610/ak60-4820-1c-a2-driver-installation-instructions.pdf . Quote convention: quotes are verbatim page text with whitespace collapsed; " | " marks an HTML table-cell boundary (not a character on the page). Values like "24/48" were split into two facts; the 24V/48V pairing is inferred from cell order only. Vendor does not say whether KT / inertia / back-drive torque are motor-side or output-side. Not published on the page: IP rating, stall torque, operating voltage range (only "rated voltage"), peak-torque duration. PDFs/ZIPs were not opened.'

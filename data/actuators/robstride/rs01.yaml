@@ -1,0 +1,236 @@
+schema_version: 0
+id: robstride/rs01
+vendor: RobStride
+model: RS01
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+  source: robstride_com
+  quote: Driver、Motor、Planetary reducer、Encoders are four-in-one, only 380g weight
+interfaces:
+  - can
+sources:
+  robstride_com:
+    url: https://www.robstride.com/products/robStride01
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  peak_torque_nm:
+    - value: 17
+      kind: claimed
+      source: robstride_com
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: Peak Torque 17N.m
+      note: no duration or voltage stated
+  rated_torque_nm:
+    - value: 6
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque 6N.m
+      note: no duration stated
+  gear_ratio:
+    - value: 7.75
+      kind: claimed
+      source: robstride_com
+      vendor_term: Reduction Ratio
+      quote: "Reduction Ratio 7.75 : 1"
+      note: stated as "7.75:1"
+  mass_g:
+    - value: 380
+      kind: claimed
+      source: robstride_com
+      vendor_term: Weight
+      stated_unit: g
+      tolerance: ± 3g
+      quote: Weight 380g ± 3g
+      note: ± 3g
+  width_mm:
+    - value: 78.5
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 78.5 x 78.5 x 40 mm
+      note: stated as "78.5 x 78.5 x 40"
+  height_mm:
+    - value: 78.5
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 78.5 x 78.5 x 40 mm
+      note: stated as "78.5 x 78.5 x 40"
+  length_mm:
+    - value: 40
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 78.5 x 78.5 x 40 mm
+      note: stated as "78.5 x 78.5 x 40"
+  nominal_voltage_v:
+    - value: 36
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage 36V
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: robstride_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 24-48V
+      note: stated as "24-48"
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: robstride_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 24-48V
+      note: stated as "24-48"
+  rated_power_w:
+    - value: 170
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Output Power
+      stated_unit: W
+      tolerance: ± 10%
+      quote: Rated Output Power 170w ± 10%
+      note: ± 10%
+  no_load_speed_rpm:
+    - value: 315
+      kind: claimed
+      source: robstride_com
+      vendor_term: No-load Speed
+      stated_unit: rpm
+      tolerance: ± 10%
+      quote: No-load Speed 315rpm ± 10%
+      note: ± 10%; voltage not stated in row (rated voltage 36V)
+  no_load_current_a:
+    - value: 0.5
+      kind: claimed
+      source: robstride_com
+      vendor_term: No-load Current
+      stated_unit: Arms
+      quote: No-load Current 0.5Arms
+  rated_speed_rpm:
+    - value: 100
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load Speed
+      stated_unit: rpm
+      tolerance: ± 10%
+      quote: Rated Load Speed 100rpm ± 10%
+      note: ± 10%
+  rated_current_a:
+    - value: 7
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load Phase Current
+      stated_unit: Apk
+      tolerance: ± 10%
+      quote: Rated Load Phase Current 7Apk ± 10%
+      note: ± 10%; phase current, peak amplitude
+  peak_current_a:
+    - value: 23
+      kind: claimed
+      source: robstride_com
+      vendor_term: Peak Phase Current
+      stated_unit: Apk
+      tolerance: ± 10%
+      quote: Peak Phase Current 23Apk ± 10%
+      note: ± 10%; phase current, peak amplitude
+  back_emf_v_per_krpm:
+    - value: 9.6
+      kind: claimed
+      source: robstride_com
+      vendor_term: Back-EMF
+      stated_unit: Vrms/krpm
+      tolerance: ±10%
+      quote: Back-EMF 9.6Vrms/krpm ±10%
+      note: ±10%
+  resistance_ohm:
+    - value: 0.58
+      kind: claimed
+      source: robstride_com
+      vendor_term: Line Resistance
+      stated_unit: Ω
+      quote: Line Resistance 0.58Ω
+  torque_constant_nm_per_a:
+    - value: 1.22
+      kind: claimed
+      source: robstride_com
+      vendor_term: Torque Constant
+      stated_unit: N.m/Arms
+      quote: Torque Constant 1.22N.m/Arms
+      note: side (motor/output) not stated
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: robstride_com
+      vendor_term: Encoder Resolution
+      stated_unit: bit
+      quote: Encoder Resolution 14bit
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: robstride_com
+      vendor_term: Temperature Range
+      stated_unit: ℃
+      quote: Temperature Range -20~50℃
+      note: stated as "-20~50"
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: robstride_com
+      vendor_term: Temperature Range
+      stated_unit: ℃
+      quote: Temperature Range -20~50℃
+      note: stated as "-20~50"
+  poles:
+    - value: 28
+      kind: claimed
+      source: robstride_com
+      vendor_term: Poles
+      quote: Poles 28
+attributes:
+  connector:
+    - value: XT30PB
+      kind: claimed
+      source: robstride_com
+      quote: Electrical Terminal Interface XT30PB
+  ip_rating:
+    - value: IP52
+      kind: claimed
+      source: robstride_com
+      quote: Protection level IP52 (Supporting customize IP67)
+      note: IP67 available as customization
+  encoder:
+    - value: Magnetic Encoder x 1
+      kind: claimed
+      source: robstride_com
+      quote: Encoders Magnetic Encoder x 1
+    - value: Absolute value of single compilation
+      kind: claimed
+      source: robstride_com
+      quote: Encoder Type Absolute value of single compilation
+      note: verbatim; apparently a translation of 'single-turn absolute'
+  gear_material:
+    - value: Machined Steel
+      kind: claimed
+      source: robstride_com
+      quote: Gear Material Machined Steel
+prices:
+  - amount: 130
+    currency: USD
+    source: robstride_com
+    quote: RobStride 01 QDD 17N.m integrated actuator $130
+    note: list price shown in page header ('$'); vendor site; page links to Amazon and Seeed for ordering
+notes: "Vendor names it 'RobStride 01'. Single magnetic encoder (other models list 2). Communication listed as CAN only (no CAN FD), unlike RS00/03/04. Rated voltage 36V, unlike 48V on the others. Quotes: the spec table renders label and value as adjacent cells; quotes join them with a single space ('Label Value'). Page is a JS-rendered SPA (read via rendered browser text on 2026-11-29); plain HTTP fetch returns an empty shell. Not in the page's text: backlash, rotor/output inertia, stall torque, peak-torque duration. The page's 'Product Performance Characteristics' section is canvas-rendered charts with no extractable numbers (not recorded as facts). Official manuals are offered through https://www.robstride.com/download (JS-triggered downloads; direct PDF URLs not exposed as links; not downloaded or read). Derived observation (my arithmetic, not vendor): rated torque x rated load speed gives much less than the stated Rated Output Power, so the vendor's rated operating point is not self-consistent/explained."

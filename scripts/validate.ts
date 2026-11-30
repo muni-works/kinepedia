@@ -1,0 +1,83 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import { Ajv } from "ajv";
+import addFormats from "ajv-formats";
+import { parse } from "yaml";
+
+const root = resolve(import.meta.dirname, "..");
+const dataDir = resolve(process.argv[2] ?? join(root, "data", "actuators"));
+
+const schema = JSON.parse(readFileSync(join(root, "schema", "actuator.schema.json"), "utf8"));
+const ajv = new Ajv({ allErrors: true });
+addFormats.default(ajv);
+const validate = ajv.compile(schema);
+
+const yamlFiles = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return yamlFiles(path);
+    return entry.name.endsWith(".yaml") ? [path] : [];
+  });
+
+type Claim = { source: string; kind: string; quote?: string };
+type Actuator = {
+  id: string;
+  sources: Record<string, unknown>;
+  specs: Record<string, Claim[]>;
+  attributes?: Record<string, Claim[]>;
+  prices?: { source: string }[];
+  transmission?: { source?: string };
+};
+
+// Rules JSON Schema can't express: path/id agreement and source references.
+const semanticErrors = (doc: Actuator, expectedId: string): string[] => {
+  const errors: string[] = [];
+  if (doc.id !== expectedId) errors.push(`id "${doc.id}" does not match path (expected "${expectedId}")`);
+
+  const known = new Set(Object.keys(doc.sources));
+  const used = new Set<string>();
+  const ref = (key: string | undefined, where: string) => {
+    if (key === undefined) return;
+    used.add(key);
+    if (!known.has(key)) errors.push(`${where}: unknown source "${key}"`);
+  };
+
+  for (const group of ["specs", "attributes"] as const) {
+    for (const [name, claims] of Object.entries(doc[group] ?? {})) {
+      claims.forEach((claim, i) => {
+        ref(claim.source, `${group}.${name}[${i}]`);
+        if (claim.kind === "claimed" && !claim.quote) errors.push(`${group}.${name}[${i}]: claimed value needs a quote`);
+      });
+    }
+  }
+  (doc.prices ?? []).forEach((price, i) => ref(price.source, `prices[${i}]`));
+  ref(doc.transmission?.source, "transmission");
+
+  for (const key of known) if (!used.has(key)) errors.push(`source "${key}" is never referenced`);
+  return errors;
+};
+
+const check = (file: string): string[] => {
+  const expectedId = relative(dataDir, file).replace(/\.yaml$/, "");
+  let doc: unknown;
+  try {
+    doc = parse(readFileSync(file, "utf8"));
+  } catch (err) {
+    return [`yaml: ${(err as Error).message}`];
+  }
+  if (!validate(doc)) {
+    return (validate.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
+  }
+  return semanticErrors(doc as Actuator, expectedId);
+};
+
+const files = yamlFiles(dataDir);
+const failures = files.map((file) => ({ file, errors: check(file) })).filter((r) => r.errors.length > 0);
+
+for (const { file, errors } of failures) {
+  console.error(`✗ ${relative(root, file)}`);
+  for (const error of errors) console.error(`    ${error}`);
+}
+
+console.log(`${files.length - failures.length}/${files.length} files valid`);
+if (failures.length > 0 || files.length === 0) process.exit(1);

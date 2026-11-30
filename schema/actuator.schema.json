@@ -1,0 +1,440 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://actuator.wiki/schema/actuator.schema.json",
+  "title": "Actuator",
+  "description": "One actuator SKU. Each gear-ratio or winding variant is its own record. Field definitions live in docs/fields.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "vendor",
+    "model",
+    "class",
+    "sources",
+    "specs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 0
+    },
+    "id": {
+      "description": "<vendor-slug>/<model-slug>; must match the file path under data/actuators/.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "vendor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "description": "Model name exactly as the vendor writes it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "variant": {
+      "description": "Version, winding or revision that distinguishes this record, as the vendor writes it.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "class": {
+      "enum": [
+        "integrated_rotary",
+        "smart_servo"
+      ]
+    },
+    "transmission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "planetary",
+            "harmonic",
+            "cycloidal",
+            "spur",
+            "direct",
+            "other",
+            "unknown"
+          ]
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "can",
+          "can_fd",
+          "ethercat",
+          "rs485",
+          "ttl",
+          "uart",
+          "pwm",
+          "usb"
+        ]
+      }
+    },
+    "sources": {
+      "description": "Pages the values in this record were read from, keyed by a short local name.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/source"
+      }
+    },
+    "specs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rated_torque_nm": {
+          "$ref": "#/definitions/claims"
+        },
+        "peak_torque_nm": {
+          "$ref": "#/definitions/claims"
+        },
+        "stall_torque_nm": {
+          "$ref": "#/definitions/claims"
+        },
+        "backdrive_torque_nm": {
+          "$ref": "#/definitions/claims"
+        },
+        "no_load_speed_rpm": {
+          "$ref": "#/definitions/claims"
+        },
+        "rated_speed_rpm": {
+          "$ref": "#/definitions/claims"
+        },
+        "nominal_voltage_v": {
+          "$ref": "#/definitions/claims"
+        },
+        "voltage_min_v": {
+          "$ref": "#/definitions/claims"
+        },
+        "voltage_max_v": {
+          "$ref": "#/definitions/claims"
+        },
+        "rated_current_a": {
+          "$ref": "#/definitions/claims"
+        },
+        "peak_current_a": {
+          "$ref": "#/definitions/claims"
+        },
+        "stall_current_a": {
+          "$ref": "#/definitions/claims"
+        },
+        "no_load_current_a": {
+          "$ref": "#/definitions/claims"
+        },
+        "standby_current_a": {
+          "$ref": "#/definitions/claims"
+        },
+        "rated_power_w": {
+          "$ref": "#/definitions/claims"
+        },
+        "torque_constant_nm_per_a": {
+          "$ref": "#/definitions/claims"
+        },
+        "kv_rpm_per_v": {
+          "$ref": "#/definitions/claims"
+        },
+        "back_emf_v_per_krpm": {
+          "$ref": "#/definitions/claims"
+        },
+        "resistance_ohm": {
+          "$ref": "#/definitions/claims"
+        },
+        "inductance_mh": {
+          "$ref": "#/definitions/claims"
+        },
+        "poles": {
+          "$ref": "#/definitions/claims"
+        },
+        "pole_pairs": {
+          "$ref": "#/definitions/claims"
+        },
+        "gear_ratio": {
+          "$ref": "#/definitions/claims"
+        },
+        "backlash_arcmin": {
+          "$ref": "#/definitions/claims"
+        },
+        "inertia_kg_m2": {
+          "$ref": "#/definitions/claims"
+        },
+        "mass_g": {
+          "$ref": "#/definitions/claims"
+        },
+        "outer_diameter_mm": {
+          "$ref": "#/definitions/claims"
+        },
+        "length_mm": {
+          "$ref": "#/definitions/claims"
+        },
+        "width_mm": {
+          "$ref": "#/definitions/claims"
+        },
+        "height_mm": {
+          "$ref": "#/definitions/claims"
+        },
+        "through_hole_mm": {
+          "$ref": "#/definitions/claims"
+        },
+        "encoder_counts_per_rev": {
+          "$ref": "#/definitions/claims"
+        },
+        "max_radial_load_n": {
+          "$ref": "#/definitions/claims"
+        },
+        "max_axial_load_n": {
+          "$ref": "#/definitions/claims"
+        },
+        "operating_temp_min_c": {
+          "$ref": "#/definitions/claims"
+        },
+        "operating_temp_max_c": {
+          "$ref": "#/definitions/claims"
+        }
+      }
+    },
+    "attributes": {
+      "description": "Non-numeric facts, with the same provenance rules as specs.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ip_rating": {
+          "$ref": "#/definitions/textClaims"
+        },
+        "encoder": {
+          "$ref": "#/definitions/textClaims"
+        },
+        "motor_type": {
+          "$ref": "#/definitions/textClaims"
+        },
+        "gear_material": {
+          "$ref": "#/definitions/textClaims"
+        },
+        "connector": {
+          "$ref": "#/definitions/textClaims"
+        }
+      }
+    },
+    "prices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "amount",
+          "currency",
+          "source"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "sourceKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "type",
+        "retrieved"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "type": {
+          "enum": [
+            "vendor",
+            "reseller",
+            "independent"
+          ]
+        },
+        "retrieved": {
+          "type": "string",
+          "format": "date"
+        },
+        "title": {
+          "type": "string"
+        },
+        "extraction": {
+          "description": "text: quotes are copied from page text. image: values were read from an image on the page, so quotes are transcriptions.",
+          "enum": [
+            "text",
+            "image"
+          ]
+        }
+      }
+    },
+    "claims": {
+      "description": "Every statement found for this spec. Several entries are normal: one per voltage, per source, or claimed next to measured.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/claim"
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "kind",
+        "source"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "kind": {
+          "description": "claimed: stated by the vendor or a reseller (unit conversion to the canonical unit does not change this). measured: independent test. derived: computed from other values.",
+          "enum": [
+            "claimed",
+            "measured",
+            "derived"
+          ]
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "vendor_term": {
+          "description": "The label the source uses, verbatim.",
+          "type": "string"
+        },
+        "stated_unit": {
+          "description": "Unit as the source writes it, before conversion to the canonical unit in the field name. Carries meaning the canonical unit drops, e.g. Apk vs Arms.",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Verbatim text from the source containing the number.",
+          "type": "string"
+        },
+        "conditions": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "voltage_v": {
+              "type": "number"
+            },
+            "current_a": {
+              "type": "number"
+            },
+            "speed_rpm": {
+              "type": "number"
+            },
+            "duration_s": {
+              "type": "number"
+            },
+            "temperature_c": {
+              "type": "number"
+            },
+            "side": {
+              "enum": [
+                "output",
+                "motor"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "tolerance": {
+          "description": "Tolerance as the source states it, e.g. \"± 10%\".",
+          "type": "string"
+        }
+      }
+    },
+    "textClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "kind",
+          "source"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "claimed",
+              "measured",
+              "derived"
+            ]
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

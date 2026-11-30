@@ -1,0 +1,341 @@
+schema_version: 0
+id: myactuator/rmd-x8-p20-120-e
+vendor: MyActuator
+model: RMD-X8-P20-120-E
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - ethercat
+  - can
+sources:
+  myactuator_com:
+    url: https://www.myactuator.com/x8-120details
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+  openelab_io:
+    url: https://openelab.io/products/myactuator-rmd-x8-p20-actuator
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  gear_ratio:
+    - value: 19.61
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio — 19.61
+    - value: 19.612
+      kind: claimed
+      source: openelab_io
+      vendor_term: Gear ratio
+      quote: Gear ratio	19.612
+      note: "CONFLICT (precision): vendor image says 19.61"
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: Input Voltage V 48
+    - value: 48
+      kind: claimed
+      source: openelab_io
+      vendor_term: Input voltage
+      stated_unit: V
+      quote: Input voltage	48 V
+  voltage_min_v:
+    - value: 20
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range V 20-55
+      note: "stated as \"20-55\"; vendor note: 'The maximum operating voltage of the motor is 55V'"
+    - value: 20
+      kind: claimed
+      source: openelab_io
+      vendor_term: Operating voltage range
+      stated_unit: V
+      quote: Operating voltage range	20-55 V
+      note: stated as "20-55"
+  voltage_max_v:
+    - value: 55
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range V 20-55
+      note: "stated as \"20-55\"; vendor note: 'The maximum operating voltage of the motor is 55V'"
+    - value: 55
+      kind: claimed
+      source: openelab_io
+      vendor_term: Operating voltage range
+      stated_unit: V
+      quote: Operating voltage range	20-55 V
+      note: stated as "20-55"
+  no_load_speed_rpm:
+    - value: 158
+      kind: claimed
+      source: myactuator_com
+      vendor_term: No-Load Speed
+      stated_unit: RPM
+      conditions:
+        voltage_v: 48
+      quote: No-Load Speed RPM 158
+      note: Input Voltage row = 48 V
+    - value: 158
+      kind: claimed
+      source: openelab_io
+      vendor_term: No-load speed
+      stated_unit: RPM
+      quote: No-load speed	158 RPM
+  no_load_current_a:
+    - value: 1.6
+      kind: claimed
+      source: myactuator_com
+      vendor_term: No-Load Input Current
+      stated_unit: A
+      quote: No-Load Input Current A 1.6
+  rated_speed_rpm:
+    - value: 127
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Speed
+      stated_unit: RPM
+      quote: Rated Speed RPM 127
+    - value: 127
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated speed
+      stated_unit: RPM
+      quote: Rated speed	127 RPM
+  rated_torque_nm:
+    - value: 43
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque N.m 43
+    - value: 43
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated torque
+      stated_unit: N.m
+      quote: Rated torque	43 N.m
+  rated_power_w:
+    - value: 574
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Output Power
+      stated_unit: W
+      quote: Rated Output Power W 574
+  rated_current_a:
+    - value: 17.6
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Phase Current
+      stated_unit: A(rms)
+      quote: Rated Phase Current A(rms) 17.6
+  peak_torque_nm:
+    - value: 120
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: Peak Torque N.m 120
+    - value: 120
+      kind: claimed
+      source: openelab_io
+      vendor_term: Peak torque
+      stated_unit: N.m
+      quote: Peak torque	120 N.m
+  peak_current_a:
+    - value: 43.8
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Peak Phase Current
+      stated_unit: A(rms)
+      quote: Peak Phase Current A(rms) 43.8
+  back_emf_v_per_krpm:
+    - value: 19.2
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Motor Back EMF Constant
+      stated_unit: Vdc/Krpm
+      quote: Motor Back EMF Constant Vdc/Krpm 19.2
+  torque_constant_nm_per_a:
+    - value: 2.4
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Module Torque Constant
+      stated_unit: N.m/A
+      quote: Module Torque Constant N.m/A 2.4
+    - value: 2.4
+      kind: claimed
+      source: openelab_io
+      vendor_term: Module torque constant
+      stated_unit: N.m/A
+      quote: Module torque constant	2.4 N.m/A
+      note: cross-check for vendor-image row that was partly clipped when read
+  resistance_ohm:
+    - value: 0.18
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Line Resistance
+      stated_unit: Ω
+      quote: Line Resistance Ω 0.18
+  inductance_mh:
+    - value: 0.31
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Line Inductance
+      stated_unit: mH
+      quote: Line Inductance mH 0.31
+  pole_pairs:
+    - value: 10
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Pole Pairs
+      quote: Pole Pairs — 10
+  backdrive_torque_nm:
+    - value: 1.5
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Backdrive Torque
+      stated_unit: N.m
+      quote: Backdrive Torque N.m 1.5
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Backlash
+      stated_unit: Arcmin
+      quote: Backlash Arcmin ≤15
+      note: stated as "≤15"
+    - value: 15
+      kind: claimed
+      source: openelab_io
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Backlash	15 arcmin or less
+      note: stated as "15 arcmin or less"
+  max_radial_load_n:
+    - value: 4500
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Radial Load
+      stated_unit: KN
+      quote: Radial Load KN 4.5
+  inertia_kg_m2:
+    - value: 0.00015
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Moment of Inertia
+      stated_unit: Kg.cm²
+      quote: Moment of Inertia Kg.cm² 1.5
+      note: side (rotor vs output) not stated
+  mass_g:
+    - value: 1400
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Weight
+      stated_unit: Kg
+      quote: Weight Kg 1.40
+    - value: 1400
+      kind: claimed
+      source: openelab_io
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight	1.40 kg
+  outer_diameter_mm:
+    - value: 96
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Outer diameter (installation drawing)
+      stated_unit: mm
+      quote: Ø96 0/-0.1
+      note: drawing dimension Ø96 with tolerance 0/-0.1
+    - value: 96
+      kind: claimed
+      source: openelab_io
+      vendor_term: Mechanical dimensions
+      stated_unit: mm
+      quote: Mechanical dimensions	96 mm diameter x 76 mm axial length
+      note: stated as "96 x 76"; diameter x axial length
+  length_mm:
+    - value: 76
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Overall length (installation drawing)
+      stated_unit: mm
+      tolerance: ±0.5
+      quote: 76 ±0.5
+      note: drawing dimension, tolerance ±0.5
+    - value: 76
+      kind: claimed
+      source: openelab_io
+      vendor_term: Mechanical dimensions
+      stated_unit: mm
+      quote: Mechanical dimensions	96 mm diameter x 76 mm axial length
+      note: stated as "96 x 76"; diameter x axial length
+  stall_torque_nm:
+    - value: 64.5
+      kind: claimed
+      source: myactuator_com
+      vendor_term: "Stall torque data: Torque"
+      stated_unit: N.m
+      conditions:
+        current_a: 23.3
+        duration_s: 15
+      quote: X8-120 64.5 7 15 23.3
+      note: Stall Time 15 s; Temperature Rise 7 °C; Phase current 23.3 Arms
+    - value: 86
+      kind: claimed
+      source: myactuator_com
+      vendor_term: "Stall torque data: Torque"
+      stated_unit: N.m
+      conditions:
+        current_a: 31.1
+        duration_s: 10
+      quote: 86 10 10 31.1
+      note: Stall Time 10 s; Temperature Rise 10 °C; Phase current 31.1 Arms
+    - value: 107.5
+      kind: claimed
+      source: myactuator_com
+      vendor_term: "Stall torque data: Torque"
+      stated_unit: N.m
+      conditions:
+        current_a: 38.9
+        duration_s: 8
+      quote: 107.5 26 8 38.9
+      note: Stall Time 8 s; Temperature Rise 26 °C; Phase current 38.9 Arms
+    - value: 129
+      kind: claimed
+      source: myactuator_com
+      vendor_term: "Stall torque data: Torque"
+      stated_unit: N.m
+      conditions:
+        current_a: 43.8
+        duration_s: 5
+      quote: 129 30 5 43.8
+      note: Stall Time 5 s; Temperature Rise 30 °C; Phase current 43.8 Arms
+attributes:
+  encoder:
+    - value: Dual Encoder ABS-17BIT (Input) / 17BIT (Output)
+      kind: claimed
+      source: myactuator_com
+      quote: Encoder Type — Dual Encoder ABS-17BIT (Input) / 17BIT (Output)
+prices:
+  - amount: 613.28
+    currency: EUR
+    source: openelab_io
+    quote: Motor (w/o USB-CAN RJ45 Debug Board) - 613,28 €
+    note: OpenELAB (openelab.io), incl. VAT, variant 'Motor (w/o USB-CAN RJ45 Debug Board)', read 2026-11-29
+  - amount: 681.42
+    currency: EUR
+    source: openelab_io
+    quote: Regular price 681,42 €
+    note: OpenELAB (openelab.io), incl. VAT, list price before 10% discount, read 2026-11-29
+notes: "Vendor lists this as 'X8-120' in the 'V4 Series' group; sibling variant RMD-X8-P20-120-C (CAN BUS only) shares the same parameter column. Numeric specs are published only as a JPG spec sheet embedded in the product page (alt 'X8-120-V4-260901-01.jpg'); vendor facts were transcribed by eye from that image, quotes are row transcriptions. Transmission type and protocols from page HTML text: 'P20 ：Planetary reduction ratio', 'E：Support EtherCAT & CAN BUS'. Protocol ambiguity: the HTML naming key says E supports EtherCAT & CAN BUS, while the image's Product Information table lists -C = CAN BUS and -E = EtherCAT. 'P20' in the name is nominal; the table gives 19.61 (reseller OpenELAB: 19.612). Peak Torque is 120 N.m but the stall-torque table goes to 129 N.m for 5 s. Vendor notes on image: '1.The maximum operating voltage of the motor is 55V...' and '2. If voltage exceeds the rated value, the operating speed must not exceed the motor's rated speed.' No IP rating and no price on the vendor page; price is from reseller OpenELAB (page fetched in browser). Reseller spec table otherwise matches the vendor image. Parameter zip (not downloaded): https://www.myactuator.com/_files/archives/cab28a_2f52d96407934978a1b0e6c98b33a928.zip?dn=X8-120%20Motor%20Parameter%20260920.zip ; accessories PDF (not read): https://www.myactuator.com/_files/ugd/cab28a_51094052338f4d07a7ce9b2356b68856.pdf"

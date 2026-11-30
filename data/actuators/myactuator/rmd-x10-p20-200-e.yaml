@@ -1,0 +1,240 @@
+schema_version: 0
+id: myactuator/rmd-x10-p20-200-e
+vendor: MyActuator
+model: RMD-X10-P20-200-E
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - ethercat
+  - can
+sources:
+  myactuator_com:
+    url: https://www.myactuator.com/x10-200-details
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+specs:
+  gear_ratio:
+    - value: 20
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Gear Ratio
+      quote: Gear Ratio — 20
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: Input Voltage V 48
+  voltage_min_v:
+    - value: 20
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range V 20-55
+      note: "stated as \"20-55\"; vendor note: 'The maximum operating voltage of the motor is 55V'"
+  voltage_max_v:
+    - value: 55
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range V 20-55
+      note: "stated as \"20-55\"; vendor note: 'The maximum operating voltage of the motor is 55V'"
+  no_load_speed_rpm:
+    - value: 80
+      kind: claimed
+      source: myactuator_com
+      vendor_term: No-load Speed
+      stated_unit: RPM
+      conditions:
+        voltage_v: 48
+      quote: No-load Speed RPM 80
+      note: Input Voltage row = 48 V
+  no_load_current_a:
+    - value: 1
+      kind: claimed
+      source: myactuator_com
+      vendor_term: No-load InputCurrent
+      stated_unit: A
+      quote: No-load InputCurrent A 1
+  rated_speed_rpm:
+    - value: 74
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Speed
+      stated_unit: RPM
+      quote: Rated Speed RPM 74
+  rated_torque_nm:
+    - value: 60
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque N.m 60
+  rated_power_w:
+    - value: 465
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Output Power
+      stated_unit: W
+      quote: Rated Output Power W 465
+  rated_current_a:
+    - value: 12.7
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Phase Current
+      stated_unit: A(rms)
+      quote: Rated Phase Current A(rms) 12.7
+      note: rms value
+    - value: 17.9
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Phase Current
+      stated_unit: A(peak)
+      quote: Rated Phase Current A(peak) 17.9
+      note: peak-amplitude value of the same rated current
+  peak_torque_nm:
+    - value: 170
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: Peak Torque N.m 170
+      note: "note: model name suffix '200' corresponds to Stall Torque, not this Peak Torque row"
+  stall_torque_nm:
+    - value: 200
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      quote: Stall Torque N.m 200
+  stall_current_a:
+    - value: 56.6
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Stall Phase Current
+      stated_unit: A(rms)
+      quote: Stall Phase Current A(rms) 56.6
+  back_emf_v_per_krpm:
+    - value: 32.4
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Motor Back-EMF Constant
+      stated_unit: Vdc/Krpm
+      quote: Motor Back-EMF Constant Vdc/Krpm 32.4
+  torque_constant_nm_per_a:
+    - value: 5.1
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Module Torque Constant
+      stated_unit: N.m/A(rms)
+      quote: Module Torque Constant N.m/A(rms) 5.1
+      note: per A rms
+    - value: 3.6
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Module Torque Constant
+      stated_unit: N.m/A(peak)
+      quote: Module Torque Constant N.m/A(peak) 3.6
+      note: per A peak
+  resistance_ohm:
+    - value: 0.217
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Motor Line Resistance
+      stated_unit: Ω
+      quote: Motor Line Resistance Ω 0.217
+  inductance_mh:
+    - value: 0.304
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Motor Line Inductance
+      stated_unit: mH
+      quote: Motor Line Inductance mH 0.304
+  pole_pairs:
+    - value: 20
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Pole Pairs
+      quote: Pole Pairs — 20
+  backdrive_torque_nm:
+    - value: 1
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Backdrive Torque
+      stated_unit: N.m
+      quote: Backdrive Torque N.m 1
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Backlash
+      stated_unit: Arcmin
+      quote: Backlash Arcmin 15
+  max_axial_load_n:
+    - value: 1600
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Axial Load C
+      stated_unit: KN
+      quote: Axial Load C KN 1.6
+  max_radial_load_n:
+    - value: 2100
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Radial Load Cr
+      stated_unit: KN
+      quote: Radial Load Cr KN 2.1
+  inertia_kg_m2:
+    - value: 0.003387
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Moment of Inertia
+      stated_unit: Kg.m²
+      quote: Moment of Inertia Kg.m² 0.003387
+      note: side (rotor vs output) not stated
+  mass_g:
+    - value: 1640
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Weight
+      stated_unit: Kg
+      quote: Weight Kg 1.64
+  outer_diameter_mm:
+    - value: 124
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      tolerance: ±0.5
+      quote: Dimensions mm 124×63.5
+      note: stated as "124×63.5"; diameter × length; installation drawing shows Ø124 and 63.5 ±0.5
+  length_mm:
+    - value: 63.5
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      tolerance: ±0.5
+      quote: Dimensions mm 124×63.5
+      note: stated as "124×63.5"; diameter × length; installation drawing shows Ø124 and 63.5 ±0.5
+  through_hole_mm:
+    - value: 12
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Hollow Shaft Diameter
+      stated_unit: mm
+      quote: Hollow Shaft Diameter mm 12
+      note: "installation drawing: 'Through Hole Ø12'"
+attributes:
+  encoder:
+    - value: Dual Encoder ABS-17BIT/ABS-19BIT
+      kind: claimed
+      source: myactuator_com
+      quote: Encoder Type — Dual Encoder ABS-17BIT/ABS-19BIT
+notes: "Vendor lists this as 'X10-200' in the 'Special Series For Robot (V4.1)' group. Numeric specs are published only as a JPG spec sheet embedded in the product page (alt 'X10-200详情 260818-02.jpg'); values transcribed by eye from that image, quotes are row transcriptions. Transmission type from page HTML text 'P20 ：Planetary reduction ratio'. Naming-key says '200: Peak torque' but the table gives Peak Torque 170 N.m and Stall Torque 200 N.m. An 'Insulation Class' row exists but fell on a screenshot boundary and was not recorded. Characteristic-curve test table on the page was too small to transcribe; omitted. No IP rating and no price on the vendor page. Parameter zip (not downloaded): https://www.myactuator.com/_files/archives/cab28a_42e41abf73914f2dac51dcf8decf200b.zip?dn=RMD-X10-P20-200-E%20V4.1%20260920.zip ; accessories PDF (not read): https://www.myactuator.com/_files/ugd/cab28a_7ccd12b1a8c64525937bfd09b3166f9f.pdf"

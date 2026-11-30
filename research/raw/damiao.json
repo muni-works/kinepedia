@@ -1,0 +1,2311 @@
+{
+ "vendor": "Damiao",
+ "vendor_url": "https://www.damiaokeji.com/",
+ "collected": "2026-11-29",
+ "method_note": "Vendor product pages carry only one spec sentence as HTML text (额定扭矩/峰值扭矩); the full parameter table on every page is an embedded image. Text quotes came through a text-extracting fetch tool; table quotes are manual transcriptions ('label value', ' | ' separating the 24V and 48V columns) of the image as rendered in a browser - no files saved. Chinese punctuation/spacing in table quotes is approximate. None of the vendor pages state transmission type (planetary/harmonic), backlash, torque constant, inertia, power, or IP rating; those are omitted, transmission_type left null.",
+ "unfetched_pdfs": [
+  "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened)",
+  "https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"
+ ],
+ "actuators": [
+  {
+   "model": "DM-J4310-2EC V1.2",
+   "requested_model": "DM-J4310-2EC",
+   "product_url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+   "transmission_type": null,
+   "protocols": [
+    "CAN",
+    "UART (tuning/config only)"
+   ],
+   "facts": [
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 3.5,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "额定扭矩：3.5Nm 峰值扭矩：12.5Nm"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 12.5,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "额定扭矩：3.5Nm 峰值扭矩：12.5Nm"
+    },
+    {
+     "vendor_term": "Encoder / 双编码器",
+     "value": "dual encoder, output-shaft single-turn absolute",
+     "unit": null,
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。"
+    },
+    {
+     "vendor_term": "Rated voltage / 额定电压",
+     "value": 24,
+     "unit": "V",
+     "conditions": "column DM-J4310-2EC V1.2; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "额定电压 24V | 48V"
+    },
+    {
+     "vendor_term": "Rated voltage / 额定电压",
+     "value": 48,
+     "unit": "V",
+     "conditions": "column DM-J4310-2EC V1.2（48V）; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "额定电压 24V | 48V"
+    },
+    {
+     "vendor_term": "Rated phase current / 额定相电流",
+     "value": 4.9,
+     "unit": "A",
+     "conditions": "24V version (phase current); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "额定相/电源电流 4.9A/3.1A@24V"
+    },
+    {
+     "vendor_term": "Rated supply current / 额定电源电流",
+     "value": 3.1,
+     "unit": "A",
+     "conditions": "24V version (bus/supply current) @24V; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "额定相/电源电流 4.9A/3.1A@24V"
+    },
+    {
+     "vendor_term": "Rated phase current / 额定相电流",
+     "value": 4.8,
+     "unit": "A",
+     "conditions": "48V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "额定相/电源电流 4.8A/1.6A@48V"
+    },
+    {
+     "vendor_term": "Rated supply current / 额定电源电流",
+     "value": 1.6,
+     "unit": "A",
+     "conditions": "48V version @48V; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "额定相/电源电流 4.8A/1.6A@48V"
+    },
+    {
+     "vendor_term": "Peak phase current / 峰值相电流",
+     "value": 20,
+     "unit": "A",
+     "conditions": "24V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "峰值相/电源电流 20A/16.5A@24V"
+    },
+    {
+     "vendor_term": "Peak supply current / 峰值电源电流",
+     "value": 16.5,
+     "unit": "A",
+     "conditions": "24V version @24V; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "峰值相/电源电流 20A/16.5A@24V"
+    },
+    {
+     "vendor_term": "Peak phase current / 峰值相电流",
+     "value": 20,
+     "unit": "A",
+     "conditions": "48V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "峰值相/电源电流 20A/12.8A@48V"
+    },
+    {
+     "vendor_term": "Peak supply current / 峰值电源电流",
+     "value": 12.8,
+     "unit": "A",
+     "conditions": "48V version @48V; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "峰值相/电源电流 20A/12.8A@48V"
+    },
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 3.5,
+     "unit": "N.m",
+     "conditions": "both voltage versions; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "额定扭矩 3.5NM"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 12.5,
+     "unit": "N.m",
+     "conditions": "both voltage versions; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "峰值扭矩 12.5NM"
+    },
+    {
+     "vendor_term": "Rated speed / 额定转速",
+     "value": 120,
+     "unit": "rpm",
+     "conditions": "both voltage versions; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "额定转速 120rpm"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 200,
+     "unit": "rpm",
+     "conditions": "24V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "空载最大转速 200rpm | 450rpm"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 450,
+     "unit": "rpm",
+     "conditions": "48V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "空载最大转速 200rpm | 450rpm"
+    },
+    {
+     "vendor_term": "Reduction ratio / 减速比",
+     "value": "10:1",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "减速比 10:1"
+    },
+    {
+     "vendor_term": "Pole pairs / 极对数",
+     "value": 14,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "极对数 14"
+    },
+    {
+     "vendor_term": "Phase inductance / 相电感",
+     "value": 320,
+     "unit": "uH",
+     "conditions": "approx (约); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "相电感 约 320uH"
+    },
+    {
+     "vendor_term": "Phase resistance / 相电阻",
+     "value": 580,
+     "unit": "mOhm",
+     "conditions": "approx (约); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "相电阻 约 580mΩ"
+    },
+    {
+     "vendor_term": "Outer diameter / 外径",
+     "value": 57,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "外径 57mm"
+    },
+    {
+     "vendor_term": "Height / 高度",
+     "value": 46,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "高度 46mm"
+    },
+    {
+     "vendor_term": "Motor weight / 电机重量",
+     "value": 306,
+     "unit": "g",
+     "conditions": "approx (约); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "电机重量 约 306g"
+    },
+    {
+     "vendor_term": "Encoder bits / 编码器位数",
+     "value": 16,
+     "unit": "bit",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "编码器位数 16 位"
+    },
+    {
+     "vendor_term": "Encoder count / 编码器个数",
+     "value": 2,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "编码器个数 2"
+    },
+    {
+     "vendor_term": "Encoder type / 编码器类型",
+     "value": "magnetic, single-turn / 磁编（单圈）",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "编码器类型 磁编（单圈）"
+    },
+    {
+     "vendor_term": "Control interface / 控制接口",
+     "value": "CAN@1Mbps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "控制接口 CAN@1Mbps"
+    },
+    {
+     "vendor_term": "Tuning (config) interface / 调参接口",
+     "value": "UART@921600bps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "调参接口 UART@921600bps"
+    },
+    {
+     "vendor_term": "Control modes / 控制模式",
+     "value": [
+      "MIT 模式",
+      "位置速度模式",
+      "速度模式",
+      "力位混控模式"
+     ],
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "控制模式 MIT 模式 / 位置速度模式 / 速度模式 / 力位混控模式"
+    },
+    {
+     "vendor_term": "Driver over-temperature protection / 驱动过温防护",
+     "value": 120,
+     "unit": "degC",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "驱动过温防护，防护温度：120°C，过温电机将退出“使能模式”"
+    },
+    {
+     "vendor_term": "Motor over-temperature protection (recommended max setting) / 电机过温防护",
+     "value": 100,
+     "unit": "degC",
+     "conditions": "user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "电机过温防护，根据使用需求设定，建议不超过 100°C"
+    },
+    {
+     "vendor_term": "Over-voltage protection (recommended max setting) / 电机过压防护",
+     "value": 32,
+     "unit": "V",
+     "conditions": "24V version; user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "电机过压防护，根据使用需求设定，建议不超过 32V"
+    },
+    {
+     "vendor_term": "Over-voltage protection (recommended max setting) / 电机过压防护",
+     "value": 60,
+     "unit": "V",
+     "conditions": "48V version; user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "电机过压防护，根据使用需求设定，建议不超过 60V"
+    },
+    {
+     "vendor_term": "Under-voltage protection: minimum supply voltage / 电机欠压防护",
+     "value": 15,
+     "unit": "V",
+     "conditions": "24V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "电机欠压防护…电源电压不低于15V"
+    },
+    {
+     "vendor_term": "Under-voltage protection: minimum supply voltage / 电机欠压防护",
+     "value": 20,
+     "unit": "V",
+     "conditions": "48V version (recommended); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "电机欠压防护…电源电压不低于20V"
+    },
+    {
+     "vendor_term": "Over-current protection (recommended max setting) / 电机过流防护",
+     "value": 0.98,
+     "unit": null,
+     "conditions": "unitless setting as printed; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789380777907481.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "电机过流防护，根据使用需求设定，建议不超过 0.98"
+    },
+    {
+     "vendor_term": "Price",
+     "value": 130.95,
+     "unit": "EUR",
+     "conditions": "openelab.io (DE storefront), variant V4 / 24V (V4 = motor revision V1.2); listed 2026-11-29",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4310",
+     "source_type": "reseller",
+     "quote": "V4 / 24V - 130,95 €"
+    },
+    {
+     "vendor_term": "Price",
+     "value": 140.95,
+     "unit": "EUR",
+     "conditions": "openelab.io, variant V4 / 48V (V1.2)",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4310",
+     "source_type": "reseller",
+     "quote": "V4 / 48V - 140,95 €"
+    },
+    {
+     "vendor_term": "Abtriebsnennmoment (output rated torque)",
+     "value": 3.5,
+     "unit": "N.m",
+     "conditions": "V4 (V1.2) columns; explicitly output side",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4310",
+     "source_type": "reseller",
+     "quote": "Abtriebsnennmoment: 3,5 N·m"
+    },
+    {
+     "vendor_term": "Abtriebsspitzenmoment (output peak torque)",
+     "value": 12.5,
+     "unit": "N.m",
+     "conditions": "V4 (V1.2) columns; explicitly output side",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4310",
+     "source_type": "reseller",
+     "quote": "Abtriebsspitzenmoment: 12,5 N·m"
+    },
+    {
+     "vendor_term": "Abtriebsnenndrehzahl (output rated speed)",
+     "value": 120,
+     "unit": "rpm",
+     "conditions": "all variants; output side",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4310",
+     "source_type": "reseller",
+     "quote": "Abtriebsnenndrehzahl: 120 U/min"
+    },
+    {
+     "vendor_term": "Outer diameter (drawing)",
+     "value": 57,
+     "unit": "mm",
+     "conditions": "transcribed by eye from 2D dimension drawing image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202512/17667122970b916f.jpg)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "Ø57"
+    },
+    {
+     "vendor_term": "Overall length (drawing)",
+     "value": 46,
+     "unit": "mm",
+     "conditions": "drawing also shows 45 as the shorter body dimension; transcribed by eye from 2D dimension drawing image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202512/17667122970b916f.jpg)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=125",
+     "source_type": "vendor",
+     "quote": "45 / 46"
+    }
+   ],
+   "notes": "Current revision of DM-J4310-2EC on vendor site (separate page from V1.1, different torque/current/encoder numbers - revisions, not conflicts). Parameter table exists ONLY as an image on the vendor page; table facts are my transcription of that image viewed in a browser. Table has 24V and 48V columns. Vendor does not state transmission type, backlash, torque constant, inertia, power or IP rating. Reseller openelab.io agrees with vendor table on all V1.2 values (resistance given there as 0,58 Ohm, inductance 320 uH, 306 g, 57 x 46 mm, 16 Bit / 2). The other content image (2D drawing) was opened: dimensions only, no gear type/backlash. || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"
+  },
+  {
+   "model": "DM-J4310-2EC V1.1",
+   "requested_model": "DM-J4310-2EC",
+   "product_url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+   "transmission_type": null,
+   "protocols": [
+    "CAN",
+    "UART (tuning/config only)"
+   ],
+   "facts": [
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 3,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "额定扭矩：3Nm 峰值扭矩：7Nm"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 7,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "额定扭矩：3Nm 峰值扭矩：7Nm"
+    },
+    {
+     "vendor_term": "Encoder / 双编码器",
+     "value": "dual encoder, output-shaft single-turn absolute",
+     "unit": null,
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。"
+    },
+    {
+     "vendor_term": "Rated voltage / 额定电压",
+     "value": 24,
+     "unit": "V",
+     "conditions": "column DM-J4310-2EC V1.1; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "额定电压 24V | 48V"
+    },
+    {
+     "vendor_term": "Rated voltage / 额定电压",
+     "value": 48,
+     "unit": "V",
+     "conditions": "column DM-J4310-2EC V1.1（48V）; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "额定电压 24V | 48V"
+    },
+    {
+     "vendor_term": "Rated phase current / 额定相电流",
+     "value": 2.5,
+     "unit": "A",
+     "conditions": "both columns; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "额定相电流 2.5A"
+    },
+    {
+     "vendor_term": "Peak phase current / 峰值相电流",
+     "value": 7.5,
+     "unit": "A",
+     "conditions": "both columns; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "峰值相电流 7.5A"
+    },
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 3,
+     "unit": "N.m",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "额定扭矩 3NM"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 7,
+     "unit": "N.m",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "峰值扭矩 7NM"
+    },
+    {
+     "vendor_term": "Rated speed / 额定转速",
+     "value": 120,
+     "unit": "rpm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "额定转速 120rpm"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 200,
+     "unit": "rpm",
+     "conditions": "24V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "空载最大转速 200rpm | 400rpm"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 400,
+     "unit": "rpm",
+     "conditions": "48V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "空载最大转速 200rpm | 400rpm"
+    },
+    {
+     "vendor_term": "Reduction ratio / 减速比",
+     "value": "10:1",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "减速比 10:1"
+    },
+    {
+     "vendor_term": "Pole pairs / 极对数",
+     "value": 14,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "极对数 14"
+    },
+    {
+     "vendor_term": "Phase inductance / 相电感",
+     "value": 340,
+     "unit": "uH",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "相电感 340uH"
+    },
+    {
+     "vendor_term": "Phase resistance / 相电阻",
+     "value": 0.65,
+     "unit": "Ohm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "相电阻 0.65Ω"
+    },
+    {
+     "vendor_term": "Slot count / 槽数",
+     "value": 24,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "槽数 24"
+    },
+    {
+     "vendor_term": "Outer diameter / 外径",
+     "value": 57,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "外径 57mm"
+    },
+    {
+     "vendor_term": "Height / 高度",
+     "value": 46,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "高度 46mm"
+    },
+    {
+     "vendor_term": "Motor weight / 电机重量",
+     "value": 306,
+     "unit": "g",
+     "conditions": "approx (约); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "电机重量 约 306g"
+    },
+    {
+     "vendor_term": "Encoder bits / 编码器位数",
+     "value": 14,
+     "unit": "bit",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "编码器位数 14 位"
+    },
+    {
+     "vendor_term": "Encoder count / 编码器个数",
+     "value": 2,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "编码器个数 2"
+    },
+    {
+     "vendor_term": "Encoder type / 编码器类型",
+     "value": "magnetic, single-turn / 磁编（单圈）",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "编码器类型 磁编（单圈）"
+    },
+    {
+     "vendor_term": "Control interface / 控制接口",
+     "value": "CAN@1Mbps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "控制接口 CAN@1Mbps"
+    },
+    {
+     "vendor_term": "Tuning (config) interface / 调参接口",
+     "value": "UART@921600bps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "调参接口 UART@921600bps"
+    },
+    {
+     "vendor_term": "Control modes / 控制模式",
+     "value": [
+      "MIT 模式",
+      "位置速度模式",
+      "速度模式",
+      "力位混控模式"
+     ],
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "控制模式 MIT 模式 / 位置速度模式 / 速度模式 / 力位混控模式"
+    },
+    {
+     "vendor_term": "Driver over-temperature protection / 驱动过温防护",
+     "value": 120,
+     "unit": "degC",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "驱动过温防护，防护温度：120°C，过温电机将退出“使能模式”"
+    },
+    {
+     "vendor_term": "Motor over-temperature protection (recommended max setting) / 电机过温防护",
+     "value": 100,
+     "unit": "degC",
+     "conditions": "user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "电机过温防护，根据使用需求设定，建议不超过 100°C"
+    },
+    {
+     "vendor_term": "Over-voltage protection (recommended max setting) / 电机过压防护",
+     "value": 32,
+     "unit": "V",
+     "conditions": "24V version; user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "电机过压防护，根据使用需求设定，建议不超过 32V"
+    },
+    {
+     "vendor_term": "Over-voltage protection (recommended max setting) / 电机过压防护",
+     "value": 60,
+     "unit": "V",
+     "conditions": "48V version; user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "电机过压防护，根据使用需求设定，建议不超过 60V"
+    },
+    {
+     "vendor_term": "Under-voltage protection: minimum supply voltage / 电机欠压防护",
+     "value": 15,
+     "unit": "V",
+     "conditions": "24V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "电机欠压防护…电源电压不低于15V"
+    },
+    {
+     "vendor_term": "Under-voltage protection: minimum supply voltage / 电机欠压防护",
+     "value": 20,
+     "unit": "V",
+     "conditions": "48V version (recommended); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "电机欠压防护…电源电压不低于20V"
+    },
+    {
+     "vendor_term": "Price",
+     "value": 119.95,
+     "unit": "EUR",
+     "conditions": "openelab.io (DE storefront), variant V3 / 24V (V3 = motor revision V1.1); sale price, regular 166,90 €",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4310",
+     "source_type": "reseller",
+     "quote": "V3 / 24V - 119,95 €"
+    },
+    {
+     "vendor_term": "Price",
+     "value": 140.95,
+     "unit": "EUR",
+     "conditions": "openelab.io, variant V3 / 48V (V1.1)",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4310",
+     "source_type": "reseller",
+     "quote": "V3 / 48V - 140,95 €"
+    },
+    {
+     "vendor_term": "Abtriebsnennmoment (output rated torque)",
+     "value": 3,
+     "unit": "N.m",
+     "conditions": "V3 (V1.1) columns; output side",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4310",
+     "source_type": "reseller",
+     "quote": "Abtriebsnennmoment: 3 N·m"
+    },
+    {
+     "vendor_term": "Abtriebsspitzenmoment (output peak torque)",
+     "value": 7,
+     "unit": "N.m",
+     "conditions": "V3 (V1.1) columns; output side",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4310",
+     "source_type": "reseller",
+     "quote": "Abtriebsspitzenmoment: 7 N·m"
+    },
+    {
+     "vendor_term": "Over-current protection (recommended max setting) / 电机过流防护",
+     "value": 0.98,
+     "unit": null,
+     "conditions": "unitless setting as printed; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17893807119fb81d.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=84",
+     "source_type": "vendor",
+     "quote": "电机过流防护，根据使用需求设定，建议不超过 0.98"
+    }
+   ],
+   "notes": "Older revision, still listed on vendor site (category page 2). Parameter table is image-only; whole table re-read at enlarged scale. Reseller openelab.io V3 columns agree with vendor table (2,5 A / 7,5 A, 200/400 U/min, 0,65 Ohm, 340 uH, 14 Bit / 2). || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"
+  },
+  {
+   "model": "DM-J4340-2EC V1.1",
+   "requested_model": "DM-J4340-2EC",
+   "product_url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+   "transmission_type": null,
+   "protocols": [
+    "CAN",
+    "UART (tuning/config only)"
+   ],
+   "facts": [
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 12,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "额定扭矩：12Nm 峰值扭矩：40Nm"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 40,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "额定扭矩：12Nm 峰值扭矩：40Nm"
+    },
+    {
+     "vendor_term": "Encoder / 双编码器",
+     "value": "dual encoder, output-shaft single-turn absolute",
+     "unit": null,
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。"
+    },
+    {
+     "vendor_term": "Rated voltage / 额定电压",
+     "value": 24,
+     "unit": "V",
+     "conditions": "column DM-J4340-2EC V1.1; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "额定电压 24V | 48V"
+    },
+    {
+     "vendor_term": "Rated voltage / 额定电压",
+     "value": 48,
+     "unit": "V",
+     "conditions": "column DM-J4340-2EC V1.1（48V）; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "额定电压 24V | 48V"
+    },
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 12,
+     "unit": "N.m",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "额定扭矩 12NM"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 40,
+     "unit": "N.m",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "峰值扭矩 40NM"
+    },
+    {
+     "vendor_term": "Rated speed / 额定转速",
+     "value": 36,
+     "unit": "rpm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "额定转速 36rpm"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 56,
+     "unit": "rpm",
+     "conditions": "24V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "空载最大转速 56rpm | 112rpm"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 112,
+     "unit": "rpm",
+     "conditions": "48V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "空载最大转速 56rpm | 112rpm"
+    },
+    {
+     "vendor_term": "Reduction ratio / 减速比",
+     "value": "40:1",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "减速比 40:1"
+    },
+    {
+     "vendor_term": "Pole pairs / 极对数",
+     "value": 14,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "极对数 14"
+    },
+    {
+     "vendor_term": "Phase inductance / 相电感",
+     "value": 290,
+     "unit": "uH",
+     "conditions": "@25°C; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "相电感 290uH (@25°C)"
+    },
+    {
+     "vendor_term": "Phase resistance / 相电阻",
+     "value": 0.72,
+     "unit": "Ohm",
+     "conditions": "@25°C; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "相电阻 0.72Ω(@25°C)"
+    },
+    {
+     "vendor_term": "Outer diameter / 外径",
+     "value": 57,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "外径 57mm"
+    },
+    {
+     "vendor_term": "Height / 高度",
+     "value": 53.3,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "高度 53.3mm"
+    },
+    {
+     "vendor_term": "Motor weight / 电机重量",
+     "value": 362,
+     "unit": "g",
+     "conditions": "approx (约); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "电机重量 约 362g"
+    },
+    {
+     "vendor_term": "Encoder bits / 编码器位数",
+     "value": 16,
+     "unit": "bit",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "编码器位数 16 位"
+    },
+    {
+     "vendor_term": "Encoder count / 编码器个数",
+     "value": 2,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "编码器个数 2"
+    },
+    {
+     "vendor_term": "Encoder type / 编码器类型",
+     "value": "magnetic, single-turn / 磁编（单圈）",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "编码器类型 磁编（单圈）"
+    },
+    {
+     "vendor_term": "Control interface / 控制接口",
+     "value": "CAN@1Mbps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "控制接口 CAN@1Mbps"
+    },
+    {
+     "vendor_term": "Tuning (config) interface / 调参接口",
+     "value": "UART@921600bps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "调参接口 UART@921600bps"
+    },
+    {
+     "vendor_term": "Control modes / 控制模式",
+     "value": [
+      "MIT 模式",
+      "位置速度模式",
+      "速度模式",
+      "力位混控模式"
+     ],
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "控制模式 MIT 模式 / 位置速度模式 / 速度模式 / 力位混控模式"
+    },
+    {
+     "vendor_term": "Driver over-temperature protection / 驱动过温防护",
+     "value": 120,
+     "unit": "degC",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "驱动过温防护，防护温度：120°C，过温电机将退出“使能模式”"
+    },
+    {
+     "vendor_term": "Motor over-temperature protection (recommended max setting) / 电机过温防护",
+     "value": 100,
+     "unit": "degC",
+     "conditions": "user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "电机过温防护，根据使用需求设定，建议不超过 100°C"
+    },
+    {
+     "vendor_term": "Over-voltage protection (recommended max setting) / 电机过压防护",
+     "value": 32,
+     "unit": "V",
+     "conditions": "24V version; user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "电机过压防护，根据使用需求设定，建议不超过 32V"
+    },
+    {
+     "vendor_term": "Over-voltage protection (recommended max setting) / 电机过压防护",
+     "value": 60,
+     "unit": "V",
+     "conditions": "48V version; user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "电机过压防护，根据使用需求设定，建议不超过 60V"
+    },
+    {
+     "vendor_term": "Under-voltage protection: minimum supply voltage / 电机欠压防护",
+     "value": 15,
+     "unit": "V",
+     "conditions": "single merged row in this table; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "电机欠压防护…电源电压不低于15V"
+    },
+    {
+     "vendor_term": "Price",
+     "value": 179.95,
+     "unit": "EUR",
+     "conditions": "openelab.io (DE storefront), variant V4 / 24V (V4 = Motorrevision V1.1); listed 2026-11-29",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4340",
+     "source_type": "reseller",
+     "quote": "V4 / 24V - 179,95 €"
+    },
+    {
+     "vendor_term": "Price",
+     "value": 190.95,
+     "unit": "EUR",
+     "conditions": "openelab.io, variant V4 / 48V (V1.1)",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4340",
+     "source_type": "reseller",
+     "quote": "V4 / 48V - 190,95 €"
+    },
+    {
+     "vendor_term": "Abtriebsnenndrehmoment (output rated torque)",
+     "value": 12,
+     "unit": "N.m",
+     "conditions": "V4 (V1.1) columns; explicitly output side",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4340",
+     "source_type": "reseller",
+     "quote": "Abtriebsnenndrehmoment 12 N·m"
+    },
+    {
+     "vendor_term": "Abtriebs-Spitzendrehmoment (output peak torque)",
+     "value": 40,
+     "unit": "N.m",
+     "conditions": "V4 (V1.1) columns; output side",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4340",
+     "source_type": "reseller",
+     "quote": "Abtriebs-Spitzendrehmoment 40 N·m"
+    },
+    {
+     "vendor_term": "Phasen-Nennstrom (rated phase current)",
+     "value": 4.11,
+     "unit": "A",
+     "conditions": "V4 columns; reseller labels the first of the vendor's two slash values as phase current",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4340",
+     "source_type": "reseller",
+     "quote": "Phasen-Nennstrom 4,11 A"
+    },
+    {
+     "vendor_term": "Phasen-Spitzenstrom (peak phase current)",
+     "value": 19.85,
+     "unit": "A",
+     "conditions": "V4 columns",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4340",
+     "source_type": "reseller",
+     "quote": "Phasen-Spitzenstrom 19,85 A"
+    },
+    {
+     "vendor_term": "Over-current protection (recommended max setting) / 电机过流防护",
+     "value": 0.98,
+     "unit": null,
+     "conditions": "unitless setting as printed; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "电机过流防护，根据使用需求设定，建议不超过 0.98"
+    },
+    {
+     "vendor_term": "Rated phase current / 额定相电流",
+     "value": 4.11,
+     "unit": "A",
+     "conditions": "24V version; first of two slash-separated values; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "额定相电流 4.11A/3.1A"
+    },
+    {
+     "vendor_term": "Rated current, second value (unlabelled; row label says only 额定相电流)",
+     "value": 3.1,
+     "unit": "A",
+     "conditions": "24V version; second slash value, meaning not stated by vendor (possibly supply current, cf. 4310 V1.2 table); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "额定相电流 4.11A/3.1A"
+    },
+    {
+     "vendor_term": "Rated phase current / 额定相电流",
+     "value": 4.11,
+     "unit": "A",
+     "conditions": "48V version; first of two values; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "额定相电流 4.11A/1.8A"
+    },
+    {
+     "vendor_term": "Rated current, second value (unlabelled)",
+     "value": 1.8,
+     "unit": "A",
+     "conditions": "48V version; second slash value, meaning not stated; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "额定相电流 4.11A/1.8A"
+    },
+    {
+     "vendor_term": "Peak phase current / 峰值相电流",
+     "value": 19.85,
+     "unit": "A",
+     "conditions": "24V version; first of two values; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "峰值相电流 19.85A/16.00A"
+    },
+    {
+     "vendor_term": "Peak current, second value (unlabelled; row label says only 峰值相电流)",
+     "value": 16.0,
+     "unit": "A",
+     "conditions": "24V version; second slash value, meaning not stated; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "峰值相电流 19.85A/16.00A"
+    },
+    {
+     "vendor_term": "Peak phase current / 峰值相电流",
+     "value": 19.85,
+     "unit": "A",
+     "conditions": "48V version; first of two values; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "峰值相电流 19.85A/11.2A"
+    },
+    {
+     "vendor_term": "Peak current, second value (unlabelled)",
+     "value": 11.2,
+     "unit": "A",
+     "conditions": "48V version; second slash value, meaning not stated; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/178911855682b790.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "峰值相电流 19.85A/11.2A"
+    },
+    {
+     "vendor_term": "Outer diameter (drawing)",
+     "value": 57,
+     "unit": "mm",
+     "conditions": "transcribed by eye from 2D dimension drawing image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789118745116d9b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "Ø57"
+    },
+    {
+     "vendor_term": "Overall length (drawing)",
+     "value": 53.3,
+     "unit": "mm",
+     "conditions": "drawing also shows 52.25 as the shorter body dimension; transcribed by eye from 2D dimension drawing image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/1789118745116d9b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=135",
+     "source_type": "vendor",
+     "quote": "52.25 / 53.30"
+    }
+   ],
+   "notes": "Current revision. Parameter table image-only. Current rows give two slash-separated values under a label that names only phase current (reseller openelab.io treats the first as phase current). Reseller openelab.io V4 columns agree with the vendor table on all values; it calls the gearbox only '40:1-Untersetzungsgetriebe' (no gear type). The other content image (2D drawing) was opened: dimensions only, no gear type/backlash. No vendor price. || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"
+  },
+  {
+   "model": "DM-J4340-2EC",
+   "requested_model": "DM-J4340-2EC",
+   "product_url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+   "transmission_type": null,
+   "protocols": [
+    "CAN",
+    "UART (tuning/config only)"
+   ],
+   "facts": [
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 9,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "额定扭矩：9Nm 峰值扭矩：27Nm"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 27,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "额定扭矩：9Nm 峰值扭矩：27Nm"
+    },
+    {
+     "vendor_term": "Encoder / 双编码器",
+     "value": "dual encoder, output-shaft single-turn absolute",
+     "unit": null,
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。"
+    },
+    {
+     "vendor_term": "Rated voltage / 额定电压",
+     "value": 24,
+     "unit": "V",
+     "conditions": "column DM-J4340-2EC; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "额定电压 24V | 48V"
+    },
+    {
+     "vendor_term": "Rated voltage / 额定电压",
+     "value": 48,
+     "unit": "V",
+     "conditions": "column DM-J4340-2EC（48V）; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "额定电压 24V | 48V"
+    },
+    {
+     "vendor_term": "Rated phase current / 额定相电流",
+     "value": 3,
+     "unit": "A",
+     "conditions": "24V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "额定相电流 3A | 2.5A"
+    },
+    {
+     "vendor_term": "Rated phase current / 额定相电流",
+     "value": 2.5,
+     "unit": "A",
+     "conditions": "48V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "额定相电流 3A | 2.5A"
+    },
+    {
+     "vendor_term": "Peak phase current / 峰值相电流",
+     "value": 8,
+     "unit": "A",
+     "conditions": "24V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "峰值相电流 8A | 9A"
+    },
+    {
+     "vendor_term": "Peak phase current / 峰值相电流",
+     "value": 9,
+     "unit": "A",
+     "conditions": "48V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "峰值相电流 8A | 9A"
+    },
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 9,
+     "unit": "N.m",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "额定扭矩 9NM"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 27,
+     "unit": "N.m",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "峰值扭矩 27NM"
+    },
+    {
+     "vendor_term": "Rated speed / 额定转速",
+     "value": 36,
+     "unit": "rpm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "额定转速 36rpm"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 52.5,
+     "unit": "rpm",
+     "conditions": "24V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "空载最大转速 52.5rpm | 100rpm"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 100,
+     "unit": "rpm",
+     "conditions": "48V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "空载最大转速 52.5rpm | 100rpm"
+    },
+    {
+     "vendor_term": "Reduction ratio / 减速比",
+     "value": "40:1",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "减速比 40:1"
+    },
+    {
+     "vendor_term": "Pole pairs / 极对数",
+     "value": 14,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "极对数 14"
+    },
+    {
+     "vendor_term": "Phase inductance / 相电感",
+     "value": 360,
+     "unit": "uH",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "相电感 360uH"
+    },
+    {
+     "vendor_term": "Phase resistance / 相电阻",
+     "value": 0.88,
+     "unit": "Ohm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "相电阻 0.88Ω"
+    },
+    {
+     "vendor_term": "Outer diameter / 外径",
+     "value": 57,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "外径 57mm"
+    },
+    {
+     "vendor_term": "Height / 高度",
+     "value": 53.3,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "高度 53.3mm"
+    },
+    {
+     "vendor_term": "Motor weight / 电机重量",
+     "value": 362,
+     "unit": "g",
+     "conditions": "approx (约); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "电机重量 约 362g"
+    },
+    {
+     "vendor_term": "Encoder bits / 编码器位数",
+     "value": 14,
+     "unit": "bit",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "编码器位数 14 位"
+    },
+    {
+     "vendor_term": "Encoder count / 编码器个数",
+     "value": 2,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "编码器个数 2"
+    },
+    {
+     "vendor_term": "Encoder type / 编码器类型",
+     "value": "magnetic, single-turn / 磁编（单圈）",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "编码器类型 磁编（单圈）"
+    },
+    {
+     "vendor_term": "Control interface / 控制接口",
+     "value": "CAN@1Mbps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "控制接口 CAN@1Mbps"
+    },
+    {
+     "vendor_term": "Tuning (config) interface / 调参接口",
+     "value": "UART@921600bps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "调参接口 UART@921600bps"
+    },
+    {
+     "vendor_term": "Control modes / 控制模式",
+     "value": [
+      "MIT 模式",
+      "位置速度模式",
+      "速度模式",
+      "力位混控模式"
+     ],
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "控制模式 MIT 模式 / 位置速度模式 / 速度模式 / 力位混控模式"
+    },
+    {
+     "vendor_term": "Driver over-temperature protection / 驱动过温防护",
+     "value": 120,
+     "unit": "degC",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "驱动过温防护，防护温度：120°C，过温电机将退出“使能模式”"
+    },
+    {
+     "vendor_term": "Motor over-temperature protection (recommended max setting) / 电机过温防护",
+     "value": 100,
+     "unit": "degC",
+     "conditions": "user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "电机过温防护，根据使用需求设定，建议不超过 100°C"
+    },
+    {
+     "vendor_term": "Over-voltage protection (recommended max setting) / 电机过压防护",
+     "value": 32,
+     "unit": "V",
+     "conditions": "24V version; user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "电机过压防护，根据使用需求设定，建议不超过 32V"
+    },
+    {
+     "vendor_term": "Over-voltage protection (recommended max setting) / 电机过压防护",
+     "value": 52,
+     "unit": "V",
+     "conditions": "48V version; user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "电机过压防护，根据使用需求设定，建议不超过 52V"
+    },
+    {
+     "vendor_term": "Under-voltage protection: minimum supply voltage / 电机欠压防护",
+     "value": 15,
+     "unit": "V",
+     "conditions": "24V version; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "电机欠压防护…电源电压不低于15V"
+    },
+    {
+     "vendor_term": "Under-voltage protection: minimum supply voltage / 电机欠压防护",
+     "value": 20,
+     "unit": "V",
+     "conditions": "48V version (recommended); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "电机欠压防护…电源电压不低于20V"
+    },
+    {
+     "vendor_term": "Price",
+     "value": 179.95,
+     "unit": "EUR",
+     "conditions": "openelab.io (DE storefront), variant V3 / 24V (V3 = Motorrevision 'Original'); listed 2026-11-29",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4340",
+     "source_type": "reseller",
+     "quote": "V3 / 24V - 179,95 €"
+    },
+    {
+     "vendor_term": "Price",
+     "value": 190.95,
+     "unit": "EUR",
+     "conditions": "openelab.io, variant V3 / 48V (Original)",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4340",
+     "source_type": "reseller",
+     "quote": "V3 / 48V - 190,95 €"
+    },
+    {
+     "vendor_term": "Abtriebsnenndrehmoment (output rated torque)",
+     "value": 9,
+     "unit": "N.m",
+     "conditions": "V3 (Original) columns; output side",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4340",
+     "source_type": "reseller",
+     "quote": "Abtriebsnenndrehmoment 9 N·m"
+    },
+    {
+     "vendor_term": "Abtriebs-Spitzendrehmoment (output peak torque)",
+     "value": 27,
+     "unit": "N.m",
+     "conditions": "V3 (Original) columns; output side",
+     "url": "https://openelab.io/de/products/damiao-brushless-servo-dm-j4340",
+     "source_type": "reseller",
+     "quote": "Abtriebs-Spitzendrehmoment 27 N·m"
+    },
+    {
+     "vendor_term": "Over-current protection (recommended max setting) / 电机过流防护",
+     "value": 0.98,
+     "unit": null,
+     "conditions": "unitless setting as printed; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202609/17891170979c5b85.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=100",
+     "source_type": "vendor",
+     "quote": "电机过流防护，根据使用需求设定，建议不超过 0.98"
+    }
+   ],
+   "notes": "Original (pre-V1.1) revision, still listed. Parameter table image-only (alt text 官网参数表). 48V over-voltage recommendation is 52V here vs 60V on V1.1 (verified at enlarged scale). Reseller openelab.io V3 columns agree with vendor table (3 A/2,5 A, 8 A/9 A, 52,5/100 U/min, 0,88 Ohm, 360 uH, 14 Bit / 2). || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"
+  },
+  {
+   "model": "DM-J8006-2EC V1.1",
+   "requested_model": "DM-J8006-2EC",
+   "product_url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+   "transmission_type": null,
+   "protocols": [
+    "CAN",
+    "UART (tuning/config only)"
+   ],
+   "facts": [
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 8,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "额定扭矩：8Nm 峰值扭矩：20Nm"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 20,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "额定扭矩：8Nm 峰值扭矩：20Nm"
+    },
+    {
+     "vendor_term": "Encoder / 双编码器",
+     "value": "dual encoder, output-shaft single-turn absolute",
+     "unit": null,
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。"
+    },
+    {
+     "vendor_term": "Rated voltage / 额定电压",
+     "value": 24,
+     "unit": "V",
+     "conditions": "supports 24-48V; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "额定电压 24V（支持 24-48V）"
+    },
+    {
+     "vendor_term": "Supported voltage range / 支持",
+     "value": [
+      24,
+      48
+     ],
+     "unit": "V",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "额定电压 24V（支持 24-48V）"
+    },
+    {
+     "vendor_term": "Rated phase current / 额定相电流",
+     "value": 9,
+     "unit": "A",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "额定相电流 9A"
+    },
+    {
+     "vendor_term": "Peak phase current / 峰值相电流",
+     "value": 21,
+     "unit": "A",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "峰值相电流 21A"
+    },
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 8,
+     "unit": "N.m",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "额定扭矩 8NM"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 20,
+     "unit": "N.m",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "峰值扭矩 20NM"
+    },
+    {
+     "vendor_term": "Rated speed / 额定转速",
+     "value": 120,
+     "unit": "rpm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "额定转速 120rpm"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 190,
+     "unit": "rpm",
+     "conditions": "@24V; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "空载最大转速 190rpm@24V"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 390,
+     "unit": "rpm",
+     "conditions": "printed as @24V a second time - almost certainly a vendor typo for @48V, but recorded as printed; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "空载最大转速 390rpm@24V"
+    },
+    {
+     "vendor_term": "Reduction ratio / 减速比",
+     "value": "6:1",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "减速比 6:1"
+    },
+    {
+     "vendor_term": "Pole pairs / 极对数",
+     "value": 21,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "极对数 21"
+    },
+    {
+     "vendor_term": "Phase inductance / 相电感",
+     "value": 215,
+     "unit": "uH",
+     "conditions": "printed 'uh'; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "相电感 215uh"
+    },
+    {
+     "vendor_term": "Phase resistance / 相电阻",
+     "value": 0.4,
+     "unit": "Ohm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "相电阻 0.4Ω"
+    },
+    {
+     "vendor_term": "Outer diameter / 外径",
+     "value": 96,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "外径 96mm"
+    },
+    {
+     "vendor_term": "Height / 高度",
+     "value": 40,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "高度 40mm"
+    },
+    {
+     "vendor_term": "Motor weight / 电机重量",
+     "value": 559,
+     "unit": "g",
+     "conditions": "approx (约); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "电机重量 约 559g"
+    },
+    {
+     "vendor_term": "Encoder bits / 编码器位数",
+     "value": 14,
+     "unit": "bit",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "编码器位数 14 位"
+    },
+    {
+     "vendor_term": "Encoder count / 编码器个数",
+     "value": 2,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "编码器个数 2"
+    },
+    {
+     "vendor_term": "Encoder type / 编码器类型",
+     "value": "magnetic, single-turn / 磁编（单圈）",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "编码器类型 磁编（单圈）"
+    },
+    {
+     "vendor_term": "Over-current protection (recommended max setting) / 电机过流防护",
+     "value": 39,
+     "unit": "A",
+     "conditions": "user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "电机过流防护,根据使用需求设定,建议不超过 39A"
+    },
+    {
+     "vendor_term": "Control interface / 控制接口",
+     "value": "CAN@1Mbps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "控制接口 CAN@1Mbps"
+    },
+    {
+     "vendor_term": "Tuning (config) interface / 调参接口",
+     "value": "UART@921600bps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "调参接口 UART@921600bps"
+    },
+    {
+     "vendor_term": "Control modes / 控制模式",
+     "value": [
+      "MIT 模式",
+      "速度模式",
+      "位置模式"
+     ],
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "控制模式 MIT 模式 / 速度模式 / 位置模式"
+    },
+    {
+     "vendor_term": "Driver over-temperature protection / 驱动过温防护",
+     "value": 120,
+     "unit": "degC",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "驱动过温防护，防护温度：120°C，过温电机将退出“使能模式”"
+    },
+    {
+     "vendor_term": "Motor over-temperature protection (recommended max setting) / 电机过温防护",
+     "value": 100,
+     "unit": "degC",
+     "conditions": "user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "电机过温防护，根据使用需求设定，建议不超过 100°C"
+    },
+    {
+     "vendor_term": "Over-voltage protection (recommended max setting) / 电机过压防护",
+     "value": 52,
+     "unit": "V",
+     "conditions": "user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "电机过压防护，根据使用需求设定，建议不超过 52V"
+    },
+    {
+     "vendor_term": "Under-voltage protection: minimum supply voltage / 电机欠压防护",
+     "value": 15,
+     "unit": "V",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/17539424970afc4b.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=103",
+     "source_type": "vendor",
+     "quote": "电机欠压防护…电源电压不低于15V"
+    }
+   ],
+   "notes": "Vendor site lists only the V1.1 page for 8006 (no plain DM-J8006-2EC page found in the 21-item joint-motor category). Parameter table image-only (alt 参数), single column. No-load speed row prints '@24V' on both lines. No price fetched (aifitlab.com 8006 page returned HTTP 429). The 2D drawing image on this page was not opened. || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"
+  },
+  {
+   "model": "DM-J8009-2EC",
+   "requested_model": "DM-J8009-2EC",
+   "product_url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+   "transmission_type": null,
+   "protocols": [
+    "CAN",
+    "UART (tuning/config only)"
+   ],
+   "facts": [
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 20,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "额定扭矩：20Nm 峰值扭矩：40Nm"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 40,
+     "unit": "N.m",
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "额定扭矩：20Nm 峰值扭矩：40Nm"
+    },
+    {
+     "vendor_term": "Encoder / 双编码器",
+     "value": "dual encoder, output-shaft single-turn absolute",
+     "unit": null,
+     "conditions": "HTML text on product page (read via text-extracting fetch)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。"
+    },
+    {
+     "vendor_term": "Rated voltage / 额定电压",
+     "value": 24,
+     "unit": "V",
+     "conditions": "supports 24-48V; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "额定电压 24V（支持 24-48V）"
+    },
+    {
+     "vendor_term": "Supported voltage range / 支持",
+     "value": [
+      24,
+      48
+     ],
+     "unit": "V",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "额定电压 24V（支持 24-48V）"
+    },
+    {
+     "vendor_term": "Rated current / 额定电流",
+     "value": 20,
+     "unit": "A",
+     "conditions": "label says 额定电流 (not 相电流) on this table; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "额定电流 20A"
+    },
+    {
+     "vendor_term": "Peak current / 峰值电流",
+     "value": 50,
+     "unit": "A",
+     "conditions": "label says 峰值电流; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "峰值电流 50A"
+    },
+    {
+     "vendor_term": "Rated torque / 额定扭矩",
+     "value": 20,
+     "unit": "N.m",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "额定扭矩 20NM"
+    },
+    {
+     "vendor_term": "Peak torque / 峰值扭矩",
+     "value": 40,
+     "unit": "N.m",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "峰值扭矩 40NM"
+    },
+    {
+     "vendor_term": "Rated speed / 额定转速",
+     "value": 100,
+     "unit": "rpm",
+     "conditions": "at 24V; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "额定转速 24V：100rpm；48V：200rpm；"
+    },
+    {
+     "vendor_term": "Rated speed / 额定转速",
+     "value": 200,
+     "unit": "rpm",
+     "conditions": "at 48V; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "额定转速 24V：100rpm；48V：200rpm；"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 160,
+     "unit": "rpm",
+     "conditions": "at 24V; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "空载最大转速 24V：160rpm；48V：320rpm；"
+    },
+    {
+     "vendor_term": "Max no-load speed / 空载最大转速",
+     "value": 320,
+     "unit": "rpm",
+     "conditions": "at 48V; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "空载最大转速 24V：160rpm；48V：320rpm；"
+    },
+    {
+     "vendor_term": "Reduction ratio / 减速比",
+     "value": "9:1",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "减速比 9:1"
+    },
+    {
+     "vendor_term": "Pole pairs / 极对数",
+     "value": 21,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "极对数 21"
+    },
+    {
+     "vendor_term": "Phase inductance / 相电感",
+     "value": 61,
+     "unit": "uH",
+     "conditions": "@25°C; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "相电感 61uh(@25℃)"
+    },
+    {
+     "vendor_term": "Phase resistance / 相电阻",
+     "value": 0.09,
+     "unit": "Ohm",
+     "conditions": "@25°C; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "相电阻 0.09Ω(@25℃)"
+    },
+    {
+     "vendor_term": "Outer diameter / 外径",
+     "value": 98,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "外径 98mm"
+    },
+    {
+     "vendor_term": "Height / 高度",
+     "value": 61.7,
+     "unit": "mm",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "高度 61.7mm"
+    },
+    {
+     "vendor_term": "Motor weight / 电机重量",
+     "value": 896,
+     "unit": "g",
+     "conditions": "approx (约); transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "电机重量 约 896g"
+    },
+    {
+     "vendor_term": "Encoder bits / 编码器位数",
+     "value": 14,
+     "unit": "bit",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "编码器位数 14 位"
+    },
+    {
+     "vendor_term": "Encoder count / 编码器个数",
+     "value": 2,
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "编码器个数 2"
+    },
+    {
+     "vendor_term": "Encoder type / 编码器类型",
+     "value": "magnetic (single-turn; output-shaft one-turn absolute position) / 磁编（单圈 输出轴一圈绝对位置）",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "编码器类型 磁编（单圈 输出轴一圈绝对位置）"
+    },
+    {
+     "vendor_term": "Over-current protection (recommended max setting) / 电机过流防护",
+     "value": 39,
+     "unit": "A",
+     "conditions": "user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "电机过流防护,根据使用需求设定,建议不超过 39A"
+    },
+    {
+     "vendor_term": "Control interface / 控制接口",
+     "value": "CAN@1Mbps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "控制接口 CAN@1Mbps"
+    },
+    {
+     "vendor_term": "Tuning (config) interface / 调参接口",
+     "value": "UART@921600bps",
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "调参接口 UART@921600bps"
+    },
+    {
+     "vendor_term": "Control modes / 控制模式",
+     "value": [
+      "MIT 模式",
+      "速度模式",
+      "位置模式"
+     ],
+     "unit": null,
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "控制模式 MIT 模式 / 速度模式 / 位置模式"
+    },
+    {
+     "vendor_term": "Driver over-temperature protection / 驱动过温防护",
+     "value": 120,
+     "unit": "degC",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "驱动过温防护，防护温度：120°C，过温电机将退出“使能模式”"
+    },
+    {
+     "vendor_term": "Motor over-temperature protection (recommended max setting) / 电机过温防护",
+     "value": 100,
+     "unit": "degC",
+     "conditions": "user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "电机过温防护，根据使用需求设定，建议不超过 100°C"
+    },
+    {
+     "vendor_term": "Over-voltage protection (recommended max setting) / 电机过压防护",
+     "value": 52,
+     "unit": "V",
+     "conditions": "user-settable; recommended not above; transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "电机过压防护，根据使用需求设定，建议不超过 52V"
+    },
+    {
+     "vendor_term": "Under-voltage protection: minimum supply voltage / 电机欠压防护",
+     "value": 15,
+     "unit": "V",
+     "conditions": "transcribed by eye from parameter-table image embedded in the product page (https://www.damiaokeji.com/uploadfile/ueditor/image/202507/175394231581081a.png)",
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=104",
+     "source_type": "vendor",
+     "quote": "电机欠压防护…电源电压不低于15V"
+    },
+    {
+     "vendor_term": "Price",
+     "value": 380.0,
+     "unit": "USD",
+     "conditions": "aifitlab.com, 'Include Driver' version, no communication module; shown as backordered on 2026-11-29",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "Regular price $380.00"
+    },
+    {
+     "vendor_term": "Nominal Torque",
+     "value": 20,
+     "unit": "N.m",
+     "conditions": "",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "Nominal Torque: 20N.M"
+    },
+    {
+     "vendor_term": "Peak Torque",
+     "value": 40,
+     "unit": "N.m",
+     "conditions": "",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "Peak Torque: 40N.M"
+    },
+    {
+     "vendor_term": "Nominal Voltage",
+     "value": 24,
+     "unit": "V",
+     "conditions": "wide-voltage version, 24V-48V supply",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "24V (wide-voltage version, supporting power supply of 24V—48V)"
+    },
+    {
+     "vendor_term": "Nominal Current",
+     "value": 20,
+     "unit": "A",
+     "conditions": "",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "Nominal Current: 20A"
+    },
+    {
+     "vendor_term": "Peak Current",
+     "value": 50,
+     "unit": "A",
+     "conditions": "",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "Peak Current: 50A"
+    },
+    {
+     "vendor_term": "Nominal Speed",
+     "value": 100,
+     "unit": "rpm",
+     "conditions": "at 24V (200rpm at 48V)",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "24V：100rpm 48V：200rpm"
+    },
+    {
+     "vendor_term": "Max. No-load Speed",
+     "value": 160,
+     "unit": "rpm",
+     "conditions": "at 24V (320rpm at 48V)",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "24V：160rpm 48V：320rpm"
+    },
+    {
+     "vendor_term": "Reduction Ratio",
+     "value": "9:1",
+     "unit": null,
+     "conditions": "",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "Reduction Ratio: 9:1"
+    },
+    {
+     "vendor_term": "Motor Weight",
+     "value": 896,
+     "unit": "g",
+     "conditions": "",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "Motor Weight: 896g"
+    },
+    {
+     "vendor_term": "Outer Diameter",
+     "value": 98,
+     "unit": "mm",
+     "conditions": "",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "Outer Diameter: 98mm"
+    },
+    {
+     "vendor_term": "Height",
+     "value": 61.7,
+     "unit": "mm",
+     "conditions": "",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "Height: 61.7mm"
+    },
+    {
+     "vendor_term": "Encoder Resolution",
+     "value": 14,
+     "unit": "bit",
+     "conditions": "2 encoders, single-turn magnetic",
+     "url": "https://aifitlab.com/products/damiao-dm-j8009-2ec-servo-motor",
+     "source_type": "reseller",
+     "quote": "Encoder Resolution: 14Bit"
+    },
+    {
+     "vendor_term": "Price",
+     "value": 780.0,
+     "unit": "USD",
+     "conditions": "roboticscenter.ai store listing 'Damiao DM-J8009-2EC', 2026-11-29",
+     "url": "https://www.roboticscenter.ai/store/product/damiaoj8009",
+     "source_type": "reseller",
+     "quote": "$780.00"
+    },
+    {
+     "vendor_term": "Rated Torque",
+     "value": 20,
+     "unit": "N.m",
+     "conditions": "",
+     "url": "https://www.roboticscenter.ai/store/product/damiaoj8009",
+     "source_type": "reseller",
+     "quote": "Rated Torque: 20 N·m"
+    },
+    {
+     "vendor_term": "Peak Torque",
+     "value": 40,
+     "unit": "N.m",
+     "conditions": "",
+     "url": "https://www.roboticscenter.ai/store/product/damiaoj8009",
+     "source_type": "reseller",
+     "quote": "Peak Torque: 40 N·m"
+    },
+    {
+     "vendor_term": "Net weight",
+     "value": 0.896,
+     "unit": "kg",
+     "conditions": "",
+     "url": "https://www.roboticscenter.ai/store/product/damiaoj8009",
+     "source_type": "reseller",
+     "quote": "Net weight: 0.896 kg"
+    }
+   ],
+   "notes": "Vendor has separate pages for DM-J8009P-2EC (id=105) and DM-J8009P-2EC V1.1 (id=137) - different models, not recorded. Parameter table image-only (title 参数). Resellers aifitlab.com and roboticscenter.ai agree with the vendor table on every spec value. PRICE CONFLICT between resellers: $380.00 (aifitlab.com, backordered) vs $780.00 (roboticscenter.ai). The vendor's recommended over-current setting (39A) is below the 50A peak current in the same table and is identical to the 8006 table - possibly copied text. The 2D drawing image on this page was not opened. || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"
+  }
+ ]
+}
