@@ -72,6 +72,16 @@ All torques and speeds are at the output shaft unless `conditions.side` says `mo
 | `max_radial_load_n`, `max_axial_load_n` | Permitted load on the output. | Bearing dynamic and static load ratings are not stored in v0. |
 | `operating_temp_min_c`, `operating_temp_max_c` | Ambient operating range. | |
 
+## Headline values
+
+Tables and plots need one number per spec, but a record holds a list of claims. The site picks one with a fixed rule, implemented once in `src/lib/headline.ts`:
+
+1. Vendor claims beat reseller claims. A reseller figure is used only when no vendor claim exists, and is marked.
+2. Among claims tied to a voltage, use the ones at the nominal voltage (the highest voltage the vendor calls nominal). If none sits at that voltage, use the highest voltage listed.
+3. Take the first remaining claim in file order. If the remaining claims do not all agree, the value is marked as disputed with the number of claims on record.
+
+"Top torque" is peak torque, or stall torque where no peak figure is published; it is labelled as stall when so. Torque density is top torque divided by mass, computed at build time and labelled as derived.
+
 ## Known gaps in v0
 
 - **Current basis.** Phase vs supply and peak vs rms are free text, not fields.

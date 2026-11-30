@@ -1,0 +1,242 @@
+---
+// Torque vs mass on log-log axes. Constant torque density is a straight diagonal, drawn as guide lines.
+import { actuators, vendorSlug } from "../lib/data";
+import { topTorque, headline, fmt } from "../lib/headline";
+import { VENDOR_MARK, shapePath } from "../lib/specs";
+
+const W = 1000;
+const H = 560;
+const M = { l: 62, r: 20, t: 16, b: 46 };
+const X = [10, 3000];
+const Y = [0.1, 300];
+const sx = (g: number) => M.l + ((Math.log10(g) - Math.log10(X[0])) / (Math.log10(X[1]) - Math.log10(X[0]))) * (W - M.l - M.r);
+const sy = (t: number) => H - M.b - ((Math.log10(t) - Math.log10(Y[0])) / (Math.log10(Y[1]) - Math.log10(Y[0]))) * (H - M.t - M.b);
+
+const ticks = (lo: number, hi: number) => {
+  const out: { v: number; major: boolean }[] = [];
+  for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++)
+    for (const m of [1, 2, 5]) {
+      const v = m * 10 ** e;
+      if (v >= lo * 0.999 && v <= hi * 1.001) out.push({ v: Number(v.toPrecision(2)), major: m === 1 });
+    }
+  return out;
+};
+const xt = ticks(X[0], X[1]);
+const yt = ticks(Y[0], Y[1]);
+
+// iso-density guides, N.m/kg: torque = d * mass_kg
+const guides = [3, 10, 30, 100].map((d) => {
+  const t = (g: number) => (d * g) / 1000;
+  const g0 = Math.max(X[0], (Y[0] * 1000) / d);
+  const g1 = Math.min(X[1], (Y[1] * 1000) / d);
+  return { d, x0: sx(g0), y0: sy(t(g0)), x1: sx(g1), y1: sy(t(g1)) };
+});
+
+const pxPerDecadeX = (W - M.l - M.r) / (Math.log10(X[1]) - Math.log10(X[0]));
+const pxPerDecadeY = (H - M.t - M.b) / (Math.log10(Y[1]) - Math.log10(Y[0]));
+const guideAngle = -(Math.atan2(pxPerDecadeY, pxPerDecadeX) * 180) / Math.PI;
+
+const points = actuators
+  .map((a) => {
+    const torque = topTorque(a);
+    const mass = headline(a, "mass_g");
+    if (!torque || !mass) return null;
+    const slug = vendorSlug(a);
+    return {
+      a,
+      slug,
+      mark: VENDOR_MARK[slug],
+      x: sx(mass.value),
+      y: sy(torque.value),
+      torque,
+      mass,
+      density: torque.value / (mass.value / 1000),
+    };
+  })
+  .filter((p) => p !== null);
+const missing = actuators.length - points.length;
+---
+
+<figure class="explorer">
+  <div class="plot">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Scatter plot of top torque against mass for every actuator, log scales">
+      <defs>
+        <clipPath id="plot-area"><rect x={M.l} y={M.t} width={W - M.l - M.r} height={H - M.t - M.b}></rect></clipPath>
+      </defs>
+      <g class="grid">
+        {xt.map((t) => <line x1={sx(t.v)} x2={sx(t.v)} y1={M.t} y2={H - M.b} class={t.major ? "major" : "minor"} />)}
+        {yt.map((t) => <line y1={sy(t.v)} y2={sy(t.v)} x1={M.l} x2={W - M.r} class={t.major ? "major" : "minor"} />)}
+      </g>
+      <g class="guides" clip-path="url(#plot-area)">
+        {guides.map((g) => <line x1={g.x0} y1={g.y0} x2={g.x1} y2={g.y1} />)}
+      </g>
+      <g class="guide-labels">
+        {
+          guides.map((g) => (
+            <text x={g.x1 - 10} y={g.y1 - 2} text-anchor="end" transform={`rotate(${guideAngle.toFixed(1)} ${g.x1} ${g.y1})`}>
+              {g.d} N·m/kg
+            </text>
+          ))
+        }
+      </g>
+      <rect class="frame" x={M.l} y={M.t} width={W - M.l - M.r} height={H - M.t - M.b}></rect>
+      <g class="axis">
+        {xt.filter((t) => t.major || t.v === 3000).map((t) => <text x={sx(t.v)} y={H - M.b + 18} text-anchor="middle">{t.v >= 1000 ? `${t.v / 1000} kg` : `${t.v} g`}</text>)}
+        {yt.filter((t) => t.major).map((t) => <text x={M.l - 8} y={sy(t.v) + 4} text-anchor="end">{t.v}</text>)}
+        <text class="title" x={W - M.r} y={H - 6} text-anchor="end">mass →</text>
+        <text class="title" x={M.l - 8} y={M.t + 4} text-anchor="end" transform={`rotate(-90 ${M.l - 46} ${M.t + 4})`}>top torque, N·m →</text>
+      </g>
+      <g class="marks">
+        {
+          points.map((p) => (
+            <a
+              href={`/a/${p.a.id}/`}
+              class="pt"
+              data-vendor={p.slug}
+              data-name={`${p.a.vendor} ${p.a.model}${p.a.variant ? ` ${p.a.variant}` : ""}`}
+              data-torque={`${fmt(p.torque.value)} N·m ${p.torque.basis}`}
+              data-mass={`${fmt(p.mass.value)} g`}
+              data-density={`${fmt(Number(p.density.toPrecision(3)))} N·m/kg`}
+              aria-label={`${p.a.vendor} ${p.a.model}${p.a.variant ? ` ${p.a.variant}` : ""}: ${fmt(p.torque.value)} N·m ${p.torque.basis} torque, ${fmt(p.mass.value)} g`}
+            >
+              <circle class="hit" cx={p.x} cy={p.y} r="15" />
+              <path
+                d={shapePath(p.mark.shape, p.x, p.y, 6.5)}
+                fill={p.torque.basis === "stall" ? "var(--paper)" : p.mark.color}
+                stroke={p.torque.basis === "stall" ? p.mark.color : "var(--paper)"}
+                stroke-width={p.torque.basis === "stall" ? 2.5 : 2}
+              />
+            </a>
+          ))
+        }
+      </g>
+    </svg>
+    <div class="tip mono" role="status" hidden></div>
+  </div>
+  <figcaption>
+    Top torque is the vendor's peak torque, or stall torque (hollow marks) where no peak figure is published. All values are vendor claims at the nominal voltage; peak durations are mostly unstated, so points are
+    not strictly comparable. Diagonals are constant torque density.{missing > 0 && ` ${missing} records lack torque or mass and are not plotted.`}
+  </figcaption>
+</figure>
+
+<style>
+  .explorer {
+    margin: 0;
+  }
+  .plot {
+    position: relative;
+    background-image: linear-gradient(var(--paper), var(--paper));
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--mono);
+  }
+  .grid line.major {
+    stroke: var(--rule);
+  }
+  .grid line.minor {
+    stroke: var(--rule);
+    stroke-opacity: 0.45;
+    stroke-dasharray: 2 4;
+  }
+  .guides line {
+    stroke: var(--rule-strong);
+    stroke-width: 1;
+    stroke-dasharray: 5 5;
+  }
+  .guide-labels text {
+    font-size: 11px;
+    fill: var(--ink-3);
+  }
+  .frame {
+    fill: none;
+    stroke: var(--rule-strong);
+    stroke-width: 1;
+  }
+  .axis text {
+    font-size: 12px;
+    fill: var(--ink-2);
+  }
+  .axis .title {
+    fill: var(--ink-2);
+    font-size: 12px;
+  }
+  .pt .hit {
+    fill: transparent;
+  }
+  .pt path {
+    transition: transform 120ms ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .pt:hover path,
+  .pt:focus-visible path {
+    transform: scale(1.5);
+  }
+  .pt:focus-visible {
+    outline: none;
+  }
+  .pt:focus-visible .hit {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  .pt[hidden] {
+    display: none;
+  }
+  .tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 8px 10px;
+    border-radius: 6px;
+    min-width: 170px;
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .tip :global(b) {
+    display: block;
+    font-family: var(--body);
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  figcaption {
+    font-size: 13px;
+    color: var(--ink-2);
+    max-width: 78ch;
+    margin-top: 10px;
+  }
+</style>
+
+<script>
+  const plot = document.querySelector<HTMLElement>(".explorer .plot");
+  const tip = plot?.querySelector<HTMLElement>(".tip");
+  if (plot && tip) {
+    const show = (el: Element) => {
+      const d = (el as HTMLElement).dataset;
+      tip.replaceChildren();
+      const name = document.createElement("b");
+      name.textContent = d.name ?? "";
+      tip.append(name, `${d.torque}`, document.createElement("br"), `${d.mass}`, document.createElement("br"), `${d.density}`);
+      tip.hidden = false;
+      const box = plot.getBoundingClientRect();
+      const pt = el.querySelector(".hit")!.getBoundingClientRect();
+      const x = pt.left + pt.width / 2 - box.left;
+      const y = pt.top - box.top;
+      const flip = x > box.width - tip.offsetWidth - 24;
+      tip.style.left = `${flip ? x - tip.offsetWidth - 14 : x + 14}px`;
+      tip.style.top = `${Math.max(0, y - tip.offsetHeight / 2 + 12)}px`;
+    };
+    const hide = () => (tip.hidden = true);
+    plot.querySelectorAll(".pt").forEach((el) => {
+      el.addEventListener("pointerenter", () => show(el));
+      el.addEventListener("pointerleave", hide);
+      el.addEventListener("focus", () => show(el));
+      el.addEventListener("blur", hide);
+    });
+  }
+</script>

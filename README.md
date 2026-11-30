@@ -11,6 +11,7 @@ data/actuators/<vendor>/<model>.yaml   one file per actuator SKU
 schema/actuator.schema.json            JSON Schema for a record
 scripts/validate.ts                    schema + reference checks
 docs/fields.md                         what each field means
+src/                                   the site (Astro, static)
 research/raw/*.json                    facts as collected, before mapping to the schema
 research/convert.mjs                   maps research/raw onto the schema and rewrites data/
 ```
@@ -33,6 +34,18 @@ npm install
 ```bash
 npm run validate
 ```
+
+## Site
+
+```bash
+npm run dev
+```
+
+```bash
+npm run build
+```
+
+`build` runs the validator first, then writes the static site to `dist/`.
 
 ## Contributing a record
 
