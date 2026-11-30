@@ -108,7 +108,10 @@ export function mount3d(
     frame.add(new LineSegments(g, new LineBasicMaterial({ color, transparent: opacity < 1, opacity })));
   };
 
-  const update = (x: string, y: string, z: string) => {
+  // z is up, as in CAD: the chosen x and y lie on the floor and z rises. Internally the
+  // scene's vertical axis is three.js "y", so the two swap here.
+  const update = (x: string, yChoice: string, zChoice: string) => {
+    const [y, z] = [zChoice, yChoice];
     frame.clear();
     labels.domElement.replaceChildren();
     if (dots) {
@@ -140,8 +143,8 @@ export function mount3d(
     for (const t of pick(T.z)) label(axes.tickText(t.v, metrics[z].unit), new Vector3(1.08, -0.04, s(t.v, D.z)));
     for (const t of pick(T.y)) label(axes.tickText(t.v, metrics[y].unit), new Vector3(-0.06, s(t.v, D.y), 1));
     label(`${metrics[x].label}, ${metrics[x].unit} →`, new Vector3(0.5, -0.13, 1.14), "label title");
-    // the depth axis grows toward the viewer, so its title sits past the near end
-    label(`${metrics[z].label}, ${metrics[z].unit} →`, new Vector3(1.1, -0.13, 1.02), "label title");
+    // the depth axis title sits beside its tick labels, halfway along
+    label(`${metrics[z].label}, ${metrics[z].unit} →`, new Vector3(1.26, -0.12, 0.5), "label title");
     label(`${metrics[y].label}, ${metrics[y].unit} ↑`, new Vector3(-0.08, 1.09, 1), "label title");
 
     // points, each with a drop line to the floor

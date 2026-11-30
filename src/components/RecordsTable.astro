@@ -2,7 +2,9 @@
 // The sortable actuator table, shared by the home page and the vendor pages.
 import type { Actuator } from "../lib/data";
 import { vendorSlug, shortVendor } from "../lib/data";
-import { headline, nominalVoltages, topTorque, torqueDensity, fmt, type Headline } from "../lib/headline";
+import { headline, nominalVoltages, topTorque, torqueDensity, fmt, isQdd, QDD_NOTE, type Headline } from "../lib/headline";
+import Num from "./Num.astro";
+import { INTERFACES } from "../lib/specs";
 
 interface Props {
   items: Actuator[];
@@ -31,6 +33,10 @@ const DRIVE_ICON: Record<string, string> = {
   other: "M3 3h10v10H3z",
 };
 
+// interfaces in one fixed order (as listed in specs.ts) so rows with the same buses look alike
+const BUS_ORDER = Object.keys(INTERFACES);
+const buses = (a: Actuator) => [...(a.interfaces ?? [])].sort((x, y) => BUS_ORDER.indexOf(x) - BUS_ORDER.indexOf(y));
+
 // default order: torque density, highest first; records without one go last
 const byDensity = (x: Actuator, y: Actuator) => (torqueDensity(y)?.value ?? -Infinity) - (torqueDensity(x)?.value ?? -Infinity);
 
@@ -50,24 +56,9 @@ const rows = [...items].sort(byDensity).map((a) => {
   };
 });
 
-// A value the source states as a whole number or to one decimal is shown as stated; anything
-// finer is rounded to a whole number and marked "~" (below 1, to one decimal, so it never reads
-// "~0"), with the full value in the tooltip and on the actuator's page. Whole numbers carry an
-// invisible ".0" so decimal points line up.
-const show = (value: number, mark = true) => {
-  const tenths = Math.abs(value * 10 - Math.round(value * 10)) < 1e-9;
-  const small = Math.abs(value) < 1;
-  const whole = Number.isInteger(value) || (!tenths && !small);
-  const shown = whole ? Math.round(value) : Math.round(value * 10) / 10;
-  return { approx: mark && shown !== value, text: whole ? shown.toLocaleString("en-US") : shown.toFixed(1), pad: whole };
-};
-// a value comes from a record or is not shown: no dash, no zero
-const cell = (h: Headline | null, unit: string) => {
-  if (!h) return { n: null, sort: "", h: null, title: undefined };
-  const n = show(h.value);
-  const title = [n.approx && `${fmt(h.value)} ${unit}`.trim(), h.disputed && `${h.total} claims disagree`].filter(Boolean).join(" · ") || undefined;
-  return { n, sort: h.value, h, title };
-};
+// every number renders through Num (lib/round.ts): whole, with "~" or "<1" when not exact
+const cell = (h: Headline | null, unit: string) =>
+  h ? { value: h.value, unit, sort: h.value, h, title: h.disputed ? `${h.total} claims disagree` : undefined } : { value: null, unit, sort: "", h: null, title: undefined };
 ---
 
     <div class="table-wrap">
@@ -76,23 +67,26 @@ const cell = (h: Headline | null, unit: string) => {
           <tr>
             {showVendor && <th scope="col" data-sort="text" class="left maker-head"><button type="button"><span class="t">Maker</span></button></th>}
             <th scope="col" data-sort="text" class="left name-head"><button type="button"><span class="t">Actuator</span></button></th>
-            <th scope="col" data-sort="num" data-best="min"><button type="button"><span class="t">Price</span><small>from</small></button></th>
+            <th scope="col" data-sort="num" data-best="min" class="left"><button type="button"><span class="t">Price</span><small>from</small></button></th>
             <th scope="col" data-sort="num" data-best="max" aria-sort="descending"><button type="button"><span class="t">Density</span><small>N·m/kg</small></button></th>
-            <th scope="col" data-sort="text" class="center"><button type="button"><span class="t">Drive</span><small>type</small></button></th>
-            <th scope="col" data-sort="num" data-best="max"><button type="button"><span class="t">Top torque</span><small>N·m</small></button></th>
-            <th scope="col" data-sort="num" data-best="max"><button type="button"><span class="t">Rated torque</span><small>N·m</small></button></th>
-            <th scope="col" data-sort="num" data-best="max"><button type="button"><span class="t">No-load speed</span><small>rpm</small></button></th>
+            <th scope="col" data-sort="text" class="left"><button type="button"><span class="t">Drive</span><small>type</small></button></th>
+            <th scope="col" data-sort="num" data-best="max"><button type="button" title="Top torque: peak, or stall where no peak is published"><span class="t">Peak</span><small>N·m</small></button></th>
+            <th scope="col" data-sort="num" data-best="max"><button type="button" title="Rated torque"><span class="t">Rated</span><small>N·m</small></button></th>
+            <th scope="col" data-sort="num" data-best="max"><button type="button" title="No-load speed"><span class="t">Speed</span><small>rpm</small></button></th>
             <th scope="col" data-sort="num" data-best="min"><button type="button"><span class="t">Mass</span><small>g</small></button></th>
             <th scope="col" data-sort="num"><button type="button"><span class="t">Ratio</span><small>: 1</small></button></th>
-            <th scope="col" data-sort="num"><button type="button"><span class="t">Voltage</span><small>V</small></button></th>
+            <th scope="col" data-sort="num" class="left"><button type="button"><span class="t">Voltage</span><small>V</small></button></th>
+            <th scope="col" data-sort="text" class="left"><button type="button"><span class="t">Bus</span><small>interface</small></button></th>
           </tr>
         </thead>
         <tbody>
           {
             rows.map((r) => {
-              const cells = [cell(r.top, "N·m"), cell(r.rated, "N·m"), cell(r.speed, "rpm"), cell(r.mass, "g"), cell(r.ratio, ": 1")];
-              // density is worked out from two claims, so it is shown whole, without a "~"
-              const density = r.density ? show(Math.round(r.density.value), false) : null;
+              // a stall figure standing in for peak torque is marked by colour and explained in the tooltip
+              const cells = [cell(r.top, "N·m"), cell(r.rated, "N·m"), cell(r.speed, "rpm"), cell(r.mass, "g"), cell(r.ratio, ": 1")].map((c, i) => {
+                const stall = i === 0 && r.top?.basis === "stall";
+                return { ...c, stall, tip: [stall && "Stall torque: no peak torque published", c.title].filter(Boolean).join("\n") || undefined };
+              });
               return (
                 <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()}>
                   {showVendor && (
@@ -106,13 +100,14 @@ const cell = (h: Headline | null, unit: string) => {
                       {r.a.variant && <span class="variant">{r.a.variant}</span>}
                     </a>
                   </th>
-                  <td data-v={r.price && r.price.currency === "USD" ? r.price.amount : ""} class="price">
+                  <td data-v={r.price && r.price.currency === "USD" ? r.price.amount : ""} class="left price">
                     {r.price && money(r.price.amount, r.price.currency)}
                   </td>
                   <td data-v={r.density ? r.density.value : ""} title={r.density ? `${fmt(r.density.torque.value)} N·m ${r.density.torque.basis} ÷ ${fmt(r.density.mass.value / 1000)} kg` : undefined}>
-                    {density && <>{density.approx && <span class="approx">~</span>}{density.text}{density.pad && <span class="pad" aria-hidden="true">.0</span>}</>}
+                    {/* density is worked out from two claims, so it never carries a "~" */}
+                    {r.density && <Num value={r.density.value} unit="N·m/kg" mark={false} />}
                   </td>
-                  <td class="center drive" data-v={drive(r.a) ?? ""}>
+                  <td class="left drive" data-v={`${isQdd(r.a) ? "0" : "1"}${drive(r.a) ?? "~"}`}>
                     {drive(r.a) && (
                       <span class="drive-icon" title={drive(r.a)} aria-label={drive(r.a)} role="img">
                         <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -120,18 +115,19 @@ const cell = (h: Headline | null, unit: string) => {
                         </svg>
                       </span>
                     )}
+                    {isQdd(r.a) && <span class="qdd" title={QDD_NOTE}>QDD</span>}
                   </td>
-                  {cells.map((c, i) => (
-                    <td data-v={c.sort} class:list={{ attention: c.h?.disputed }} title={c.title}>
-                      {i === 0 && r.top?.basis === "stall" && (
-                        <span class="stall" title="Stall torque: no peak torque published" aria-label="stall torque, no peak published" role="img">
-                          <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
-                        </span>
-                      )}
-                      {c.n && <>{c.n.approx && <span class="approx">~</span>}{c.n.text}{c.n.pad && <span class="pad" aria-hidden="true">.0</span>}</>}
+                  {cells.map((c) => (
+                    <td data-v={c.sort} class:list={{ attention: c.h?.disputed, stall: c.stall }} title={c.tip}>
+                      {c.value !== null && <Num value={c.value} unit={c.unit} />}
                     </td>
                   ))}
-                  <td data-v={r.volts.length ? r.volts[r.volts.length - 1] : ""}>{r.volts.map(fmt).join(" / ")}</td>
+                  <td class="left tags" data-v={r.volts.length ? r.volts[r.volts.length - 1] : ""}>
+                    {r.volts.map((v) => <span class="chip">{fmt(v)}</span>)}
+                  </td>
+                  <td class="left tags" data-v={buses(r.a).join(" ")}>
+                    {buses(r.a).map((i) => <span class="chip">{INTERFACES[i] ?? i}</span>)}
+                  </td>
                 </tr>
               );
             })
@@ -144,6 +140,21 @@ const cell = (h: Headline | null, unit: string) => {
   .table-wrap {
     overflow-x: auto;
   }
+  /* headings stay in view while the page scrolls. A sideways-scrolling wrapper would stop
+     them following the page, so on screens wide enough for the whole table it doesn't scroll */
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+    box-shadow: inset 0 -1px 0 var(--line);
+  }
+  /* the table's 1000px minimum plus the page gutters */
+  @media (min-width: 1080px) {
+    .table-wrap {
+      overflow-x: visible;
+    }
+  }
   table {
     border-collapse: collapse;
     width: 100%;
@@ -154,7 +165,7 @@ const cell = (h: Headline | null, unit: string) => {
   thead th {
     text-align: right;
     vertical-align: top;
-    padding: 0;
+    padding: 8px 0 0;
     font: 600 11px/20px var(--mono);
     color: var(--label);
     white-space: nowrap;
@@ -240,6 +251,11 @@ const cell = (h: Headline | null, unit: string) => {
     z-index: 1;
     background: var(--bg);
   }
+  /* the corner heading is pinned both ways */
+  thead th.name-head {
+    top: 0;
+    z-index: 3;
+  }
   .name {
     font: 400 14px/20px var(--sans);
     width: 260px;
@@ -286,16 +302,6 @@ const cell = (h: Headline | null, unit: string) => {
     color: var(--label);
     margin-left: 1px;
   }
-  /* "~" hangs outside the digits and ".0" pads a whole number, so decimals line up */
-  .approx {
-    display: inline-block;
-    width: 0;
-    direction: rtl;
-    color: var(--label);
-  }
-  .pad {
-    visibility: hidden;
-  }
   .na {
     color: var(--faint);
   }
@@ -303,8 +309,11 @@ const cell = (h: Headline | null, unit: string) => {
   tbody td.center {
     text-align: center;
   }
+  /* drive: the type's icon in a fixed slot, then "QDD" where it applies */
   .drive-icon {
     display: inline-block;
+    width: 16px;
+    margin-right: 6px;
     cursor: help;
     vertical-align: -3px;
   }
@@ -324,11 +333,31 @@ const cell = (h: Headline | null, unit: string) => {
     font-weight: 700;
   }
   /* pinned to the cell's left edge so the marks line up down the column */
-  .stall {
-    float: left;
-    margin-top: 1px;
-    vertical-align: -2px;
+  /* voltage rails and buses are categories, so they read as small chips */
+  .tags .chip {
+    padding: 0 5px;
+    font: 500 11px/16px var(--mono);
+    color: var(--label);
+    border-color: var(--line);
+  }
+  .tags .chip + .chip {
+    margin-left: 4px;
+  }
+  .drive .qdd {
+    font: 500 11px/20px var(--mono);
+    letter-spacing: 0.02em;
+    color: var(--label);
+  }
+  .drive .qdd {
     cursor: help;
+  }
+  .stall {
+    color: var(--info);
+    cursor: help;
+  }
+  /* claims that disagree outrank the stall mark */
+  .stall.attention {
+    color: var(--warn);
   }
 </style>
 

@@ -9,14 +9,17 @@ import "@fontsource/ibm-plex-mono/latin-500.css";
 import "@fontsource/ibm-plex-mono/latin-600.css";
 import "@fontsource/ibm-plex-serif/latin-400.css";
 import { vendors } from "../lib/data";
+import { editHref } from "../lib/wiki";
 
 interface Props {
   title: string;
   description: string;
   /** trail after the wordmark; an object entry is a link */
   crumbs?: (string | { label: string; href: string })[];
+  /** repo path behind this page, for "Edit this page": a record file, or a folder */
+  edit?: string;
 }
-const { title, description, crumbs = [] } = Astro.props;
+const { title, description, crumbs = [], edit = "data/actuators" } = Astro.props;
 ---
 
 <!doctype html>
@@ -30,10 +33,13 @@ const { title, description, crumbs = [] } = Astro.props;
   </head>
   <body>
     <header class="masthead">
-      <nav class="trail" aria-label="Breadcrumb">
-        <a class="wordmark" href="/">actuator.wiki</a>
-        {crumbs.map((c) => (typeof c === "string" ? <span class="crumb">{c}</span> : <a class="crumb" href={c.href}>{c.label}</a>))}
-      </nav>
+      <div class="top">
+        <nav class="trail" aria-label="Breadcrumb">
+          <a class="wordmark" href="/">actuator.wiki</a>
+          {crumbs.map((c) => (typeof c === "string" ? <span class="crumb">{c}</span> : <a class="crumb" href={c.href}>{c.label}</a>))}
+        </nav>
+        <a class="edit" href={editHref(edit)} rel="noopener">Edit this page <span aria-hidden="true">↗</span></a>
+      </div>
       <nav class="vendors" aria-label="Vendors">
         {
           vendors.map((v) => (
@@ -50,6 +56,54 @@ const { title, description, crumbs = [] } = Astro.props;
     <footer class="foot">
       <a class="mark" href="https://muni.works" aria-label="Municipal Robotics"><img src="/muni-squiggle-on-light.svg" alt="" width="64" height="27" /></a>
     </footer>
+    <div class="tip" role="tooltip" hidden></div>
+    <script>
+      // Every tooltip on the site, drawn like the hover card instead of the browser's own.
+      // Any element with a title works: the title moves to data-tip (so the native one never
+      // shows), and titles on the element and its ancestors are shown together, innermost first.
+      const tip = document.querySelector<HTMLElement>(".tip")!;
+      if (matchMedia("(hover: hover)").matches) {
+        let anchor: Element | null = null;
+        const text = (el: Element) => {
+          const lines: string[] = [];
+          for (let n: Element | null = el; n && n !== document.body; n = n.parentElement) {
+            if (n.hasAttribute("title")) {
+              n.setAttribute("data-tip", n.getAttribute("title")!);
+              n.removeAttribute("title");
+            }
+            const t = n.getAttribute("data-tip");
+            if (t) lines.push(...t.split("\n").filter((l) => !lines.includes(l)));
+          }
+          return lines.join("\n");
+        };
+        const place = (e: PointerEvent) => {
+          const { offsetWidth: w, offsetHeight: h } = tip;
+          let x = e.clientX + 14;
+          let y = e.clientY + 18;
+          if (x + w + 12 > innerWidth) x = e.clientX - w - 14;
+          if (y + h + 12 > innerHeight) y = e.clientY - h - 14;
+          tip.style.left = `${Math.max(8, x)}px`;
+          tip.style.top = `${Math.max(8, y)}px`;
+        };
+        document.addEventListener("pointerover", (e) => {
+          const el = (e.target as Element).closest?.("[title], [data-tip]") ?? null;
+          if (el === anchor) return;
+          anchor = el;
+          const t = el && !el.closest(".hover-card") ? text(el) : "";
+          tip.hidden = !t;
+          if (!t) return;
+          tip.textContent = t;
+          place(e as PointerEvent);
+        });
+        document.addEventListener("pointermove", (e) => anchor && !tip.hidden && place(e as PointerEvent));
+        const hide = () => ((anchor = null), (tip.hidden = true));
+        document.addEventListener("pointerout", (e) => {
+          if (anchor && !(e.relatedTarget instanceof Node && anchor.contains(e.relatedTarget))) hide();
+        });
+        addEventListener("scroll", hide, { passive: true });
+        document.addEventListener("pointerdown", hide);
+      }
+    </script>
   </body>
 </html>
 
@@ -131,13 +185,42 @@ const { title, description, crumbs = [] } = Astro.props;
     max-width: 660px;
   }
 
+  /* the same header on every page: the trail with "Edit this page" on the right, makers below */
   .masthead {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px 16px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 12px;
     padding: 20px var(--gutter) 0;
+  }
+  .masthead .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+  }
+  /* Pilot Light bordered button, small */
+  .edit {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--text);
+    font: 500 12px/26px var(--sans);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .edit span {
+    font-family: var(--mono);
+    color: var(--label);
+  }
+  .edit:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .edit:hover span {
+    color: var(--bg);
   }
   .wordmark {
     font: 600 16px/20px var(--sans);
@@ -229,6 +312,22 @@ const { title, description, crumbs = [] } = Astro.props;
   .chip.warn {
     color: var(--warn);
     border-color: var(--warn);
+  }
+  /* site tooltip: the hover card's frame, holding text */
+  .tip {
+    position: fixed;
+    z-index: 60;
+    max-width: 320px;
+    padding: 6px 10px 7px;
+    background: var(--surface);
+    border: 1px solid var(--text);
+    font: 400 12px/17px var(--mono);
+    color: var(--text);
+    white-space: pre-line;
+    pointer-events: none;
+  }
+  .tip[hidden] {
+    display: none;
   }
   .foot {
     padding: 0 var(--gutter) 64px;

@@ -1,7 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { actuators, vendorSlug, type Actuator, type Claim } from "../../../lib/data";
-import { headline, topTorque, torqueDensity, fmt } from "../../../lib/headline";
+import { headline, topTorque, torqueDensity, fmt, isQdd, QDD_NOTE } from "../../../lib/headline";
 import { SPECS, ATTRIBUTES, INTERFACES, SPEC_GROUPS } from "../../../lib/specs";
 import { correctionUrl } from "../../../lib/wiki";
 import ProductMedia from "../../../components/ProductMedia.astro";
@@ -100,7 +100,7 @@ const sameValue = (claims: Claim[]) =>
 const transmission = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null;
 ---
 
-<Base crumbs={[{ label: a.vendor, href: `/a/${slug}/` }, `${a.model}${a.variant ? ` ${a.variant}` : ""}`]} title={`${name} — actuator.wiki`} description={`Sourced specs for the ${name} actuator: ${claimCount} claims with the vendor's wording and a quote for each.`}>
+<Base edit={`data/actuators/${a.id}.yaml`} crumbs={[{ label: a.vendor, href: `/a/${slug}/` }, `${a.model}${a.variant ? ` ${a.variant}` : ""}`]} title={`${name} — actuator.wiki`} description={`Sourced specs for the ${name} actuator: ${claimCount} claims with the vendor's wording and a quote for each.`}>
 
   <header class="head">
     {
@@ -129,6 +129,14 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
         <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2" /><circle cx="6" cy="6" r="4.5" stroke-dasharray="2 1.6" /></svg>
         {transmission ?? "drive not stated"}
       </li>
+      {
+        isQdd(a) && (
+          <li class="chip" title={QDD_NOTE}>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 9l3-3 2 2 3-4" /></svg>
+            QDD
+          </li>
+        )
+      }
       {
         a.interfaces?.map((i) => (
           <li class="chip" title="Interface">

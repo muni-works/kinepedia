@@ -6,6 +6,7 @@ import HoverCard from "../../../components/HoverCard.astro";
 import PageMeta from "../../../components/PageMeta.astro";
 import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "../../../lib/data";
 import { topTorque, headline, fmt } from "../../../lib/headline";
+import { roundText } from "../../../lib/round";
 import models from "../../../data/models.json";
 import images from "../../../data/images.json";
 
@@ -42,7 +43,7 @@ const cells = [
   fact("headquarters") && { k: "Headquarters", v: fact("headquarters")!.value, src: fact("headquarters") },
   fact("founded") && { k: "Founded", v: fact("founded")!.value, src: fact("founded") },
   fact("parent") && { k: "Parent", v: fact("parent")!.value, src: fact("parent") },
-  range(tops, fmt) && { k: "Top torque", v: range(tops, fmt)!, unit: "N·m" },
+  range(tops, roundText) && { k: "Top torque", v: range(tops, roundText)!, unit: "N·m" },
   range(usd, dollars) && { k: "Price, from", v: range(usd, dollars)! },
 ].filter((c) => !!c) as { k: string; v: string; unit?: string; src?: { url: string; quote: string } }[];
 // links as uniform named buttons: one word per kind, and a short qualifier only when a vendor has several of a kind
@@ -80,14 +81,14 @@ const summary = (a: Actuator) => {
   const mass = headline(a, "mass_g");
   const price = a.prices?.length ? [...a.prices].sort((x, y) => x.amount - y.amount)[0] : null;
   return [
-    top && `${fmt(top.value)} N·m ${top.basis}`,
-    mass && `${fmt(mass.value)} g`,
+    top && `${roundText(top.value)} N·m ${top.basis}`,
+    mass && `${roundText(mass.value)} g`,
     price && `from ${Math.round(price.amount).toLocaleString("en-US", { style: "currency", currency: price.currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 })}`,
   ].filter(Boolean);
 };
 ---
 
-<Base crumbs={[name]} title={`${name} actuators — actuator.wiki`} description={`${items.length} ${name} actuators with sourced specs, prices, 3D models and photos.`}>
+<Base edit={`data/vendors/${slug}.yaml`} crumbs={[name]} title={`${name} actuators — actuator.wiki`} description={`${items.length} ${name} actuators with sourced specs, prices, 3D models and photos.`}>
   <header class="head">
     <h1 class="display">{name}</h1>
     {record?.summary && <p class="reading">{record.summary}</p>}

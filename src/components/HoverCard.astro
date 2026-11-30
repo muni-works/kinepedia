@@ -2,7 +2,8 @@
 // One floating card for the whole page: hover (or focus) anything with data-card="<id>"
 // and it shows that actuator's studio photo with its headline specs, and whether a 3D model exists.
 import { actuators } from "../lib/data";
-import { topTorque, headline, torqueDensity, fmt } from "../lib/headline";
+import { topTorque, headline, torqueDensity, isQdd } from "../lib/headline";
+import { roundText } from "../lib/round";
 import models from "../data/models.json";
 import images from "../data/images.json";
 
@@ -22,7 +23,8 @@ const data = Object.fromEntries(
     const mass = headline(a, "mass_g");
     const density = torqueDensity(a);
     const price = lowest(a.prices ?? []);
-    const drive = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null;
+    const type = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null;
+    const drive = [type, isQdd(a) && "QDD"].filter(Boolean).join(" · ") || null;
     return [
       a.id,
       {
@@ -32,9 +34,9 @@ const data = Object.fromEntries(
         has3d: !!glb[a.id],
         photo: photos[a.id]?.src ?? null,
         specs: [
-          top && { k: top.basis === "peak" ? "Peak torque" : "Stall torque", v: fmt(top.value), u: "N·m" },
-          mass && { k: "Mass", v: fmt(mass.value), u: "g" },
-          density && { k: "Density", v: fmt(Number(density.value.toPrecision(3))), u: "N·m/kg" },
+          top && { k: top.basis === "peak" ? "Peak torque" : "Stall torque", v: roundText(top.value), u: "N·m" },
+          mass && { k: "Mass", v: roundText(mass.value), u: "g" },
+          density && { k: "Density", v: roundText(density.value).replace("~", ""), u: "N·m/kg" },
           price && { k: "Price, from", v: money(price.amount, price.currency), u: "" },
         ].filter(Boolean),
         drive,

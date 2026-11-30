@@ -79,6 +79,17 @@ export const torqueDensity = (a: Actuator) => {
   return { value: torque.value / (mass.value / 1000), torque, mass };
 };
 
+// Quasi-direct drive, worked out rather than stored: a planetary or direct drive with a gear
+// ratio of 10:1 or less, low enough to back-drive. Vendors use "QDD" loosely, so the label
+// follows from recorded transmission and ratio, never from a vendor's say-so.
+export const QDD_MAX_RATIO = 10;
+export const isQdd = (a: Actuator): boolean => {
+  const type = a.transmission?.type;
+  const ratio = headline(a, "gear_ratio")?.value;
+  return (type === "planetary" || type === "direct") && ratio !== undefined && ratio <= QDD_MAX_RATIO;
+};
+export const QDD_NOTE = `Quasi-direct drive: planetary or direct drive at ${QDD_MAX_RATIO}:1 or less`;
+
 export const fmt = (n: number): string => {
   if (n === 0) return "0";
   const abs = Math.abs(n);

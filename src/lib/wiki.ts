@@ -10,6 +10,8 @@ const gh = `https://github.com/${REPO}`;
 export const editUrl = (path: string) => `${gh}/edit/${BRANCH}/${path}`;
 export const historyUrl = (path: string) => `${gh}/commits/${BRANCH}/${path}`;
 export const fileUrl = (path: string) => `${gh}/blob/${BRANCH}/${path}`;
+// a file opens in GitHub's editor; a folder opens its listing, where a new file can be added
+export const editHref = (path: string) => (/\.\w+$/.test(path) ? editUrl(path) : `${gh}/tree/${BRANCH}/${path}`);
 
 // a pre-filled correction issue (see .github/ISSUE_TEMPLATE/correction.yml)
 export const correctionUrl = (fields: { record: string; field?: string; current?: string }) => {

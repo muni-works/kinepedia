@@ -5,7 +5,10 @@ model: RS05
 variant: null
 class: integrated_rotary
 transmission:
-  type: unknown
+  type: planetary
+  source: seeedstudio_com
+  quote: RobStride 05 is a highly-integrated QDD actuator module that includes a motor, driver circuitry, planetary reducer
+  note: Seeed product page (reseller). robstride.com is JS-only; RobStride GitHub RS05 manuals give only QDD and ratio 7.75:1. Same sentence also on pakronics.com.au (Seeed SKU 100035437).
 interfaces:
   - can
   - can_fd
@@ -14,6 +17,10 @@ sources:
     url: https://robstride.com/products/robStride05
     type: vendor
     retrieved: 2026-11-29
+  seeedstudio_com:
+    url: https://www.seeedstudio.com/Robostride-05-Actuator-p-6666.html
+    type: reseller
+    retrieved: 2026-11-30
 specs:
   peak_torque_nm:
     - value: 5.5

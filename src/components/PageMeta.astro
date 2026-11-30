@@ -1,7 +1,7 @@
 ---
 // The wiki line at the foot of a record's page: when it was last edited, its history,
-// how to edit it, and the licence.
-import { editUrl, historyUrl, correctionUrl, fileHistory, LICENSE_URL } from "../lib/wiki";
+// how to report a problem, and the licence. ("Edit this page" is in the header.)
+import { historyUrl, correctionUrl, fileHistory, LICENSE_URL } from "../lib/wiki";
 
 interface Props {
   /** repo-relative path of the record file, e.g. data/actuators/robstride/rs03.yaml */
@@ -21,7 +21,6 @@ const { lastEdited, contributors } = fileHistory(path);
     <a href={correctionUrl({ record })} rel="noopener">report a problem</a>
     <a href={LICENSE_URL} rel="license noopener">CC BY-SA 4.0</a>
   </p>
-  <a class="btn" href={editUrl(path)} rel="noopener">Edit this page <span aria-hidden="true">↗</span></a>
 </aside>
 
 <style>
@@ -45,28 +44,5 @@ const { lastEdited, contributors } = fileHistory(path);
   }
   .page-meta p a:hover {
     color: var(--text);
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    height: 32px;
-    padding: 0 12px;
-    border: 1px solid var(--text);
-    font: 500 13px/30px var(--sans);
-    color: var(--text);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .btn span {
-    font-family: var(--mono);
-    color: var(--label);
-  }
-  .btn:hover {
-    background: var(--text);
-    color: var(--bg);
-  }
-  .btn:hover span {
-    color: var(--bg);
   }
 </style>

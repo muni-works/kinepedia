@@ -5,7 +5,10 @@ model: GO-M8010-6
 variant: null
 class: integrated_rotary
 transmission:
-  type: unknown
+  type: planetary
+  source: aifitlab_wiki_super_site
+  quote: GO-M8010-6 ... The core components of a robotic joint motor are the motor driver board, stator, rotor, and planetary gearbox.
+  note: AIFITLAB (reseller) wiki copy of the Unitree GO-M8010-6 user manual. unitree.com/go1/motor and shop.unitree.com only mention a 6.33 reduction and do not name the gear type.
 interfaces:
   - rs485
 sources:
@@ -17,6 +20,10 @@ sources:
     url: https://shop.unitree.com/products/go1-motor
     type: vendor
     retrieved: 2026-11-29
+  aifitlab_wiki_super_site:
+    url: https://aifitlab-wiki.super.site/unitree-motor-docs/unitree-go-m8010-6-motor-user-manual
+    type: reseller
+    retrieved: 2026-11-30
 specs:
   mass_g:
     - value: 530

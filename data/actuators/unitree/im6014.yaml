@@ -5,7 +5,10 @@ model: IM6014
 variant: N6014B-12.6
 class: integrated_rotary
 transmission:
-  type: unknown
+  type: planetary
+  source: aifitlab_wiki_super_site
+  quote: Unitree IM6014 Motor User Manual ... The core components of the motor include the motor driver board, stator, rotor, and planetary gear reducer.
+  note: AIFITLAB (reseller) wiki copy of the Unitree IM6014 user manual. unitree.com/IM6014 lists ratio 3:38 and metal gears but not the gear type.
 interfaces:
   - rs485
 sources:
@@ -17,6 +20,10 @@ sources:
     url: https://shop.unitree.com/products/unitree-im6014-motor
     type: vendor
     retrieved: 2026-11-29
+  aifitlab_wiki_super_site:
+    url: https://aifitlab-wiki.super.site/unitree-motor-docs/unitree-im6014-motor-user-manual
+    type: reseller
+    retrieved: 2026-11-30
 specs:
   mass_g:
     - value: 535

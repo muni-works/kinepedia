@@ -9,17 +9,19 @@ import { topTorque, headline, torqueDensity, nominalVoltages } from "../lib/head
 const lowestUsd = (a: (typeof actuators)[number]) =>
   (a.prices ?? []).filter((p) => p.currency === "USD").sort((x, y) => x.amount - y.amount)[0]?.amount;
 
-// every axis the explorer can use; values are canonical units from the records
+// every axis the explorer can use, in the same short names as the table's headings;
+// values are canonical units from the records (Peak is top torque: peak, or stall where no
+// peak is published; Current is peak current)
 const METRICS = {
   mass: { label: "Mass", unit: "g", get: (a) => headline(a, "mass_g")?.value },
-  torque: { label: "Top torque", unit: "N·m", get: (a) => topTorque(a)?.value },
-  rated: { label: "Rated torque", unit: "N·m", get: (a) => headline(a, "rated_torque_nm")?.value },
-  speed: { label: "No-load speed", unit: "rpm", get: (a) => headline(a, "no_load_speed_rpm")?.value },
-  density: { label: "Torque density", unit: "N·m/kg", get: (a) => torqueDensity(a)?.value },
+  torque: { label: "Peak", unit: "N·m", get: (a) => topTorque(a)?.value },
+  rated: { label: "Rated", unit: "N·m", get: (a) => headline(a, "rated_torque_nm")?.value },
+  speed: { label: "Speed", unit: "rpm", get: (a) => headline(a, "no_load_speed_rpm")?.value },
+  density: { label: "Density", unit: "N·m/kg", get: (a) => torqueDensity(a)?.value },
   price: { label: "Price", unit: "USD", get: lowestUsd },
-  ratio: { label: "Gear ratio", unit: ": 1", get: (a) => headline(a, "gear_ratio")?.value },
+  ratio: { label: "Ratio", unit: ": 1", get: (a) => headline(a, "gear_ratio")?.value },
   voltage: { label: "Voltage", unit: "V", get: (a) => nominalVoltages(a).at(-1) },
-  current: { label: "Peak current", unit: "A", get: (a) => headline(a, "peak_current_a")?.value },
+  current: { label: "Current", unit: "A", get: (a) => headline(a, "peak_current_a")?.value },
 } satisfies Record<string, { label: string; unit: string; get: (a: (typeof actuators)[number]) => number | undefined }>;
 
 const points = actuators.map((a) => ({
@@ -37,7 +39,7 @@ const options = Object.entries(metrics);
 ---
 
 <figure class="explorer frame">
-  <div class="frame-bar"><span class="title">Top torque vs mass</span></div>
+  <div class="frame-bar"><span class="title">Peak vs mass</span></div>
   <div class="controls" role="group" aria-label="Chart axes">
     <label><span>x</span>
       <select name="x">{options.map(([k, m]) => <option value={k} selected={k === "mass"}>{m.label}</option>)}</select>
@@ -153,6 +155,13 @@ const options = Object.entries(metrics);
   }
   .stage3d[hidden] {
     display: none;
+  }
+  .stage3d :global(.failed) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
   }
   .stage3d :global(canvas) {
     display: block;
@@ -428,9 +437,17 @@ const options = Object.entries(metrics);
   const draw3d = async (x: string, y: string, z: string) => {
     if (!view3d) {
       loading3d ??= import("../lib/explorer3d").then(({ mount3d }) => {
+        stage3d.replaceChildren();
         view3d = mount3d(stage3d, points, metrics, { domain, ticks, tickText }, () => ({ lit: litSet(), here: hereId }));
       });
-      await loading3d;
+      try {
+        await loading3d;
+      } catch {
+        // let the next choice try again, and say what happened rather than show an empty box
+        loading3d = null;
+        stage3d.replaceChildren(Object.assign(document.createElement("p"), { className: "meta failed", textContent: "The 3D view didn't load. Pick the axis again to retry." }));
+        return 0;
+      }
     }
     view3d!.start();
     onLight = view3d!.light;
@@ -445,8 +462,9 @@ const options = Object.entries(metrics);
     svg.toggleAttribute("hidden", is3d); // SVG elements have no hidden property
     stage3d.hidden = !is3d;
     root.classList.toggle("is-3d", is3d);
-    const names = [y, x, z].filter(Boolean).map((k) => metrics[k].label.toLowerCase());
-    title.textContent = (is3d ? `${names[0]} vs ${names[1]} and ${names[2]}` : `${names[0]} vs ${names[1]}`).replace(/^./, (c) => c.toUpperCase());
+    // in 3D, z is the vertical axis, so it leads the title
+    const name = (k: string) => metrics[k].label.toLowerCase();
+    title.textContent = (is3d ? `${name(z)} vs ${name(x)} and ${name(y)}` : `${name(y)} vs ${name(x)}`).replace(/^./, (c) => c.toUpperCase());
     let n: number;
     if (is3d) n = await draw3d(x, y, z);
     else {
