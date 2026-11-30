@@ -2,7 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import { actuators, vendorSlug, type Actuator, type Claim } from "../../../lib/data";
 import { headline, topTorque, torqueDensity, fmt } from "../../../lib/headline";
-import { SPECS, ATTRIBUTES, INTERFACES } from "../../../lib/specs";
+import { SPECS, ATTRIBUTES, INTERFACES, SPEC_GROUPS } from "../../../lib/specs";
 import { correctionUrl } from "../../../lib/wiki";
 import ModelViewer from "../../../components/ModelViewer.astro";
 import PageMeta from "../../../components/PageMeta.astro";
@@ -32,6 +32,12 @@ const tiles = [
   headline(a, "gear_ratio") && { label: "Gear ratio", h: headline(a, "gear_ratio")!, unit: ": 1" },
 ].filter((t) => !!t);
 
+// spec sheet groups: every known key in its group, anything unknown under "Other"
+const known = new Set(SPEC_GROUPS.flatMap((g) => g.keys));
+const groups = [
+  ...SPEC_GROUPS.map((g) => ({ title: g.title, keys: g.keys.filter((k) => a.specs[k]) })),
+  { title: "Other", keys: Object.keys(a.specs).filter((k) => !known.has(k)) },
+].filter((g) => g.keys.length > 0);
 const specKeys = [...Object.keys(SPECS).filter((k) => a.specs[k]), ...Object.keys(a.specs).filter((k) => !SPECS[k])];
 const conditions = (c: Claim) =>
   [
@@ -92,7 +98,7 @@ const sameValue = (claims: Claim[]) =>
 const transmission = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null;
 ---
 
-<Base crumbs={[{ label: slug, href: `/a/${slug}/` }, a.id.split("/")[1]]} title={`${name} — actuator.wiki`} description={`Sourced specs for the ${name} actuator: ${claimCount} claims with the vendor's wording and a quote for each.`}>
+<Base crumbs={[{ label: a.vendor, href: `/a/${slug}/` }, `${a.model}${a.variant ? ` ${a.variant}` : ""}`]} title={`${name} — actuator.wiki`} description={`Sourced specs for the ${name} actuator: ${claimCount} claims with the vendor's wording and a quote for each.`}>
 
   <header class="head">
     {
@@ -195,10 +201,13 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
   }
 
 
-  <section class="block">
-    <div class="claims">
+  <section class="sheet">
+    {
+      groups.map((grp) => (
+        <section class="group">
+          <h2 class="group-title">{grp.title}</h2>
       {
-        specKeys.map((key) => {
+        grp.keys.map((key) => {
           const spec = SPECS[key] ?? { label: key, unit: "", desc: "" };
           return (
             <section class="spec" id={key}>
@@ -250,13 +259,14 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
           );
         })
       }
-    </div>
-  </section>
+        </section>
+      ))
+    }
 
   {
     a.attributes && (
-      <section class="block">
-        <div class="claims">
+        <section class="group">
+          <h2 class="group-title">Build</h2>
           {Object.entries(a.attributes).map(([key, list]) => (
             <section class="spec">
               <h3>
@@ -279,8 +289,7 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
               </ul>
             </section>
           ))}
-        </div>
-      </section>
+        </section>
     )
   }
 
@@ -288,11 +297,12 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
 
   {
     a.cad?.length && (
-      <section class="block">
+        <section class="group">
+          <h2 class="group-title">3D model</h2>
         <section class="spec">
           <h3>
-            3D model
-            <span>The vendor's CAD file</span>
+            CAD file
+            <span>The vendor's own model</span>
           </h3>
           <ul>
             {a.cad.map((m) => (
@@ -315,74 +325,71 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
             ))}
           </ul>
         </section>
-      </section>
+        </section>
     )
   }
-
-  {
-    usedIn.length > 0 && (
-      <section class="robots">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Robot</th>
-              <th scope="col">Maker</th>
-              <th scope="col">Where</th>
-              <th scope="col">Source</th>
-            </tr>
-          </thead>
-          <tbody>
-            {usedIn.map((g) => (
-              <tr>
-                <th scope="row">{g.robot}</th>
-                <td>{g.rows[0].maker}</td>
-                <td>{g.rows.find((u) => u.where)?.where}</td>
-                <td class="links">
-                  {g.rows.map((u) => (
-                    <span>
-                      <a href={u.url} rel="noopener nofollow" title={tip(u.quote)}>
-                        {host(u.url)}
-                      </a>
-                      {u.source_type !== "maker" && <span class="chip">{u.source_type.replace("_", " ")}</span>}
-                    </span>
-                  ))}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-    )
-  }
-  <section class="sources-list">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Source</th>
-          <th scope="col">Read</th>
-          <th scope="col"></th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          Object.values(a.sources).map((s) => (
-            <tr>
-              <td class="url">
-                <a href={s.url} rel="noopener nofollow">
-                  {s.url.replace(/^https?:\/\/(www\.)?/, "")}
-                </a>
-              </td>
-              <td class="when">{s.retrieved}</td>
-              <td class="tags">
-                {s.type !== "vendor" && <span class="chip">{s.type}</span>}
-                {s.extraction === "image" && <span class="chip">from image</span>}
-              </td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
   </section>
+
+  <section class="sheet">
+    {
+      usedIn.length > 0 && (
+        <section class="group">
+          <h2 class="group-title">Used in</h2>
+          {usedIn.map((g) => (
+            <section class="spec">
+              <h3>
+                {g.robot}
+                {g.rows[0].maker && <span>{g.rows[0].maker}</span>}
+              </h3>
+              <ul>
+                <li>
+                  <div class="num text">{g.rows.find((u) => u.where)?.where}</div>
+                  <div class="src">
+                    {g.rows.map((u) => (
+                      <span class="one">
+                        <a href={u.url} rel="noopener nofollow" title={tip(u.quote)}>
+                          {host(u.url)}
+                        </a>
+                        {u.source_type !== "maker" && <span class="chip">{u.source_type.replace("_", " ")}</span>}
+                      </span>
+                    ))}
+                  </div>
+                </li>
+              </ul>
+            </section>
+          ))}
+        </section>
+      )
+    }
+
+    <section class="group">
+      <h2 class="group-title">Sources</h2>
+      {
+        Object.values(a.sources).map((s) => (
+          <section class="spec source-row">
+            <h3>
+              <a class="url" href={s.url} rel="noopener nofollow">
+                {host(s.url)}
+              </a>
+              <span>{s.url.replace(/^https?:\/\/(www\.)?[^/]+/, "") || "/"}</span>
+            </h3>
+            <ul>
+              <li>
+                <div class="num text">
+                  {s.type}
+                  {s.extraction === "image" && <span class="chip">from image</span>}
+                </div>
+                <div class="src">
+                  <span class="when">read {s.retrieved}</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+        ))
+      }
+    </section>
+  </section>
+
   <PageMeta path={`data/actuators/${a.id}.yaml`} record={a.id} />
 </Base>
 
@@ -812,5 +819,119 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
     .src a {
       width: auto;
     }
+  }
+
+  /* ---------- spec sheet: titled groups, one hairline row per spec ---------- */
+  .sheet {
+    margin-top: 16px;
+  }
+  .group {
+    margin-top: 56px;
+  }
+  .group-title {
+    font: 600 16px/22px var(--sans);
+    letter-spacing: -0.01em;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--text);
+  }
+  .sheet .spec {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 0 24px;
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .sheet .group-title + .spec {
+    border-top: 0;
+  }
+  .sheet .spec h3 {
+    padding: 0;
+    font: 500 14px/20px var(--sans);
+  }
+  .sheet .spec h3 span {
+    max-width: none;
+    margin-top: 1px;
+    font: 400 12.5px/18px var(--sans);
+    color: var(--label);
+  }
+  .sheet .spec li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+    gap: 4px 24px;
+    margin-top: 6px;
+    align-items: baseline;
+  }
+  .sheet .spec li:first-child {
+    margin-top: 0;
+  }
+  .sheet .spec .num {
+    font: 500 17px/24px var(--mono);
+  }
+  .sheet .spec .num small {
+    font-size: 12px;
+    margin-left: 4px;
+  }
+  .sheet .spec .num.text {
+    font: 400 14px/22px var(--sans);
+  }
+  .sheet .spec .num .chip {
+    font-size: 11px;
+    line-height: 16px;
+    padding: 0 6px;
+  }
+  .sheet .src {
+    justify-content: flex-end;
+    text-align: right;
+    font: 400 12px/20px var(--mono);
+  }
+  .sheet .src .one {
+    justify-content: flex-end;
+  }
+  .sheet .src a {
+    width: auto;
+    color: var(--label);
+    text-decoration: none;
+  }
+  .sheet .src a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+  .sheet .src .chip {
+    font-size: 10.5px;
+    line-height: 15px;
+    padding: 0 5px;
+    color: var(--label);
+    border-color: var(--line-hi);
+  }
+  @media (max-width: 860px) {
+    .sheet .spec {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .sheet .spec li {
+      grid-template-columns: 1fr;
+    }
+    .sheet .src,
+    .sheet .src .one {
+      justify-content: flex-start;
+      text-align: left;
+    }
+  }
+  .sheet .source-row h3 .url {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .sheet .source-row h3 .url:hover {
+    text-decoration: underline;
+  }
+  .sheet .source-row h3 span {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+  }
+  .sheet .source-row .num.text {
+    color: var(--label);
+  }
+  .sheet .source-row .num .chip {
+    margin-left: 8px;
   }
 </style>

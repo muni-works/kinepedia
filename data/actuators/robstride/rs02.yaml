@@ -1,0 +1,244 @@
+schema_version: 0
+id: robstride/rs02
+vendor: RobStride
+model: RS02
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - can
+  - can_fd
+sources:
+  robstride_com:
+    url: https://robstride.com/products/robStride02
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  peak_torque_nm:
+    - value: 17
+      kind: claimed
+      source: robstride_com
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: Peak Torque 17N.m
+      note: page is JavaScript-rendered; text read via browser pane
+  rated_torque_nm:
+    - value: 6
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque 6N.m
+      note: page is JavaScript-rendered; text read via browser pane
+  gear_ratio:
+    - value: 7.75
+      kind: claimed
+      source: robstride_com
+      vendor_term: Reduction Ratio
+      stated_unit: ratio
+      quote: "Reduction Ratio 7.75 : 1"
+      note: page is JavaScript-rendered; text read via browser pane
+  mass_g:
+    - value: 405
+      kind: claimed
+      source: robstride_com
+      vendor_term: Weight
+      stated_unit: g
+      tolerance: ± 5g
+      quote: Weight 405g ± 5g
+      note: ± 5g; page is JavaScript-rendered; text read via browser pane
+  width_mm:
+    - value: 78.5
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 78.5 x 78.5 x 45.5 mm
+      note: stated as "78.5 x 78.5 x 45.5"; page is JavaScript-rendered; text read via browser pane
+  height_mm:
+    - value: 78.5
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 78.5 x 78.5 x 45.5 mm
+      note: stated as "78.5 x 78.5 x 45.5"; page is JavaScript-rendered; text read via browser pane
+  length_mm:
+    - value: 45.5
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 78.5 x 78.5 x 45.5 mm
+      note: stated as "78.5 x 78.5 x 45.5"; page is JavaScript-rendered; text read via browser pane
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: robstride_com
+      vendor_term: Encoder Resolution
+      stated_unit: bit
+      quote: Encoder Resolution 14bit
+      note: page is JavaScript-rendered; text read via browser pane
+  poles:
+    - value: 28
+      kind: claimed
+      source: robstride_com
+      vendor_term: Poles
+      stated_unit: poles
+      quote: Poles 28
+      note: page is JavaScript-rendered; text read via browser pane
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage 48V
+      note: page is JavaScript-rendered; text read via browser pane
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: robstride_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 24-60V
+      note: stated as "24-60"; page is JavaScript-rendered; text read via browser pane
+  voltage_max_v:
+    - value: 60
+      kind: claimed
+      source: robstride_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 24-60V
+      note: stated as "24-60"; page is JavaScript-rendered; text read via browser pane
+  rated_power_w:
+    - value: 170
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Output Power
+      stated_unit: W
+      tolerance: ± 10%
+      quote: Rated Output Power 170w ± 10%
+      note: ± 10%; page is JavaScript-rendered; text read via browser pane
+  no_load_speed_rpm:
+    - value: 410
+      kind: claimed
+      source: robstride_com
+      vendor_term: No-load Speed
+      stated_unit: rpm
+      tolerance: ± 10%
+      quote: No-load Speed 410rpm ± 10%
+      note: ± 10%; page is JavaScript-rendered; text read via browser pane
+  no_load_current_a:
+    - value: 0.5
+      kind: claimed
+      source: robstride_com
+      vendor_term: No-load Current
+      stated_unit: Arms
+      quote: No-load Current 0.5Arms
+      note: page is JavaScript-rendered; text read via browser pane
+  rated_speed_rpm:
+    - value: 100
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load Speed
+      stated_unit: rpm
+      tolerance: ± 10%
+      quote: Rated Load Speed 100rpm ± 10%
+      note: ± 10%; page is JavaScript-rendered; text read via browser pane
+  rated_current_a:
+    - value: 7
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load Phase Current
+      stated_unit: Apk
+      tolerance: ± 10%
+      quote: Rated Load Phase Current 7Apk ± 10%
+      note: peak amplitude, ± 10%; page is JavaScript-rendered; text read via browser pane
+  peak_current_a:
+    - value: 23
+      kind: claimed
+      source: robstride_com
+      vendor_term: Peak Phase Current
+      stated_unit: Apk
+      tolerance: ± 10%
+      quote: Peak Phase Current 23Apk ± 10%
+      note: peak amplitude, ± 10%; page is JavaScript-rendered; text read via browser pane
+  back_emf_v_per_krpm:
+    - value: 9.6
+      kind: claimed
+      source: robstride_com
+      vendor_term: Back-EMF
+      stated_unit: Vrms/krpm
+      quote: Back-EMF 9.6Vrms/krpm ±10%
+      note: page is JavaScript-rendered; text read via browser pane
+  resistance_ohm:
+    - value: 0.58
+      kind: claimed
+      source: robstride_com
+      vendor_term: Line Resistance
+      stated_unit: ohm
+      quote: Line Resistance 0.58Ω
+      note: page is JavaScript-rendered; text read via browser pane
+  torque_constant_nm_per_a:
+    - value: 1.22
+      kind: claimed
+      source: robstride_com
+      vendor_term: Torque Constant
+      stated_unit: N.m/Arms
+      quote: Torque Constant 1.22N.m/Arms
+      note: output side presumably (includes gearing); not stated; page is JavaScript-rendered; text read via browser pane
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: robstride_com
+      vendor_term: Temperature Range
+      stated_unit: degC
+      quote: Temperature Range -20~50℃
+      note: stated as "-20~50"; page is JavaScript-rendered; text read via browser pane
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: robstride_com
+      vendor_term: Temperature Range
+      stated_unit: degC
+      quote: Temperature Range -20~50℃
+      note: stated as "-20~50"; page is JavaScript-rendered; text read via browser pane
+attributes:
+  ip_rating:
+    - value: IP52
+      kind: claimed
+      source: robstride_com
+      quote: Protection level IP52 (Supporting customize IP67)
+      note: IP67 available as customization; separate 'RobStride 02 IP67' product exists; page is JavaScript-rendered; text read via browser pane
+  encoder:
+    - value: "2"
+      kind: claimed
+      source: robstride_com
+      quote: Encoders Magnetic Encoder x 2
+      note: page is JavaScript-rendered; text read via browser pane
+    - value: Dual Magnetic Encoder
+      kind: claimed
+      source: robstride_com
+      quote: Encoder Type Dual Magnetic Encoder
+      note: page is JavaScript-rendered; text read via browser pane
+  gear_material:
+    - value: Machined Steel
+      kind: claimed
+      source: robstride_com
+      quote: Gear Material Machined Steel
+      note: page is JavaScript-rendered; text read via browser pane
+  connector:
+    - value: XT30PB
+      kind: claimed
+      source: robstride_com
+      quote: Electrical Terminal Interface XT30PB
+      note: page is JavaScript-rendered; text read via browser pane
+prices:
+  - amount: 145
+    currency: USD
+    source: robstride_com
+    quote: RobStride 02 QDD 17N.m integrated actuator (Dual Encoders) $145
+    note: listed on vendor product page; page is JavaScript-rendered; text read via browser pane
+notes: Page markets it as 'QDD' with 'Planetary reducer' (7.75:1). Size given as a box (78.5 x 78.5 x 45.5 mm), not diameter x length. Torque constant side (motor vs output) not stated; magnitude implies output side. A separate 'RobStride 02 IP67' product page exists (/products/robStride02Ip67) and was not captured. Hero banner says weight '405g'; spec table '405g ± 5g'.

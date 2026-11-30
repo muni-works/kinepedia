@@ -1,0 +1,148 @@
+schema_version: 0
+id: feetech/scs0009
+vendor: Feetech
+model: SCS0009
+variant: 6V
+class: smart_servo
+transmission:
+  type: unknown
+interfaces:
+  - ttl
+sources:
+  web_archive_org:
+    url: https://web.archive.org/web/20250125063633/https://www.feetechrc.com/6v-23kg-serial-bus-steering-gear_65522.html
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  voltage_min_v:
+    - value: 4
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Voltage Range
+      stated_unit: V
+      quote: "工作电压Operating Voltage Range: 4-7.4V"
+      note: stated as "4-7.4"
+  voltage_max_v:
+    - value: 7.4
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Voltage Range
+      stated_unit: V
+      quote: "工作电压Operating Voltage Range: 4-7.4V"
+      note: stated as "4-7.4"
+  stall_torque_nm:
+    - value: 0.22555295
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Peak stall torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 6
+      quote: "堵转扭矩 Peak stall torque: 2.3kg.cm@6V"
+      note: at 6V
+  rated_torque_nm:
+    - value: 0.06864655
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Rated torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 6
+      quote: "额定扭矩 Rated torque: 0.7kg.cm@6V"
+      note: at 6V
+  no_load_speed_rpm:
+    - value: 100
+      kind: claimed
+      source: web_archive_org
+      vendor_term: No load speed
+      stated_unit: s/60deg
+      conditions:
+        voltage_v: 6
+      quote: "空载速度 No load speed: 0.1sec/60°@6V"
+      note: at 6V
+  no_load_current_a:
+    - value: 0.15
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Runnig current(at no load)
+      stated_unit: mA
+      conditions:
+        voltage_v: 6
+      quote: "空载电流 Runnig current(at no load) : 150 mA@6V"
+      note: at 6V
+  stall_current_a:
+    - value: 1
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Stall current
+      stated_unit: A
+      conditions:
+        voltage_v: 6
+      quote: "堵转电流 Stall current: 1.0A@6V"
+      note: at 6V
+  mass_g:
+    - value: 13.2
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Weight
+      stated_unit: g
+      tolerance: ±1 g
+      quote: "重量 Weight: 13.2± 1g"
+      note: ±1 g
+  width_mm:
+    - value: 23.2
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：23.2mm B：12.1mm C：25.25mm
+      note: stated as "23.2 x 12.1 x 25.25"; A x B x C
+  height_mm:
+    - value: 12.1
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：23.2mm B：12.1mm C：25.25mm
+      note: stated as "23.2 x 12.1 x 25.25"; A x B x C
+  length_mm:
+    - value: 25.25
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：23.2mm B：12.1mm C：25.25mm
+      note: stated as "23.2 x 12.1 x 25.25"; A x B x C
+  operating_temp_min_c:
+    - value: -15
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Temperature Range
+      stated_unit: degC
+      quote: "运行温度 Operating Temperature Range: -15℃～70℃"
+      note: stated as "-15 to 70"
+  operating_temp_max_c:
+    - value: 70
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Temperature Range
+      stated_unit: degC
+      quote: "运行温度 Operating Temperature Range: -15℃～70℃"
+      note: stated as "-15 to 70"
+attributes:
+  motor_type:
+    - value: Core Motor
+      kind: claimed
+      source: web_archive_org
+      quote: "马达 Motor: Core Motor（铁芯马达）"
+  encoder:
+    - value: potentiometer
+      kind: claimed
+      source: web_archive_org
+      quote: high quality potentiometer, 25T output shaft
+    - value: "0.293"
+      kind: claimed
+      source: web_archive_org
+      quote: "位置传感器分辨率 Position Sensor Resolution: 0.293°(300°/1024)"
+      note: 300°/1024
+notes: "Quotes are whitespace-normalised innerText (table cells joined). Vendor page read via Internet Archive snapshot (live feetechrc.com failed DNS resolution from both WebFetch and the browser pane this session); source_type 'vendor' refers to the vendor's own content, url is the archive snapshot actually read. Snapshot dated 2025-01-25. Page description calls it 'SCS009'; model row 'SCS0009'. Internal conflicts: description says '25T output shaft' but spline row says 20T/OD3.95mm; 'Limit angle: No limit' vs 300° effective control angle. A dual-axis variant page exists (https://www.feetechrc.com/6v-23kg-cm-dual-axis-serial-bus-steering-gear.html, not read). Vendor spec PDF (not opened): https://www.feetechrc.com/Data/feetechrc/upload/file/20220915/6379883463905538176347522.pdf. No price captured."

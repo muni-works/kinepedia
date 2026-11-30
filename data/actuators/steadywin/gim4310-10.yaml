@@ -1,0 +1,285 @@
+schema_version: 0
+id: steadywin/gim4310-10
+vendor: Steadywin
+model: GIM4310-10
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - can
+  - rs485
+sources:
+  14180476_s21i_faiusr_com:
+    url: https://14180476.s21i.faiusr.com/2/ABUIABACGAAgxb7y0QYo78nypwEwngs4rQ8.jpg
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/steadywin-gim4310-10-planetary-reducer-servo-motor
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定电压(Rated voltage)
+      stated_unit: V
+      quote: 额定电压(Rated voltage) | V | 48
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+    - value: 24
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Nominal Voltage
+      stated_unit: V
+      quote: |-
+        24 V (12-48V range)
+        Nominal Voltage
+      note: Robotics Center lists Driver Model GDS34
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电压范围(Voltage range)
+      stated_unit: V
+      quote: 电压范围(Voltage range) | V | 12~40
+      note: stated as "12~40"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+    - value: 12
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Voltage range
+      stated_unit: V
+      quote: 24 V (12-48V range)
+      note: stated as "12-48"; Robotics Center listing
+  voltage_max_v:
+    - value: 40
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电压范围(Voltage range)
+      stated_unit: V
+      quote: 电压范围(Voltage range) | V | 12~40
+      note: stated as "12~40"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+    - value: 48
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Voltage range
+      stated_unit: V
+      quote: 24 V (12-48V range)
+      note: stated as "12-48"; Robotics Center listing
+  rated_power_w:
+    - value: 100.8
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定功率(Rated power)
+      stated_unit: W
+      quote: 额定功率(Rated power) | W | 100.8
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  rated_torque_nm:
+    - value: 1.91
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定扭矩(Rated torque)
+      stated_unit: N.M
+      quote: 额定扭矩(Rated torque) | N.M | 1.91
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text; output side (after reducer) implied; table does not state
+    - value: 2.05
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Nominal Torque
+      stated_unit: N·m
+      quote: |-
+        2.05 N·m
+        Nominal Torque
+      note: Robotics Center listing
+  peak_torque_nm:
+    - value: 9.23
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 堵转扭矩(Peak torque)
+      stated_unit: N.M
+      quote: 堵转扭矩(Peak torque) | N.M | 9.23
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text; Chinese term 堵转扭矩 literally = stall torque; the table's English label says 'Peak torque'. Output side (after reducer) implied by context.
+  rated_speed_rpm:
+    - value: 420.5
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速后额定转速 (Rated speed after reduce)
+      stated_unit: rpm
+      quote: 减速后额定转速 (Rated speed after reduce) | rpm | 420.5
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  no_load_speed_rpm:
+    - value: 482.6
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速后最大转速 (Max speed after reduce)
+      stated_unit: rpm
+      quote: 减速后最大转速 (Max speed after reduce) | rpm | 482.6
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+    - value: 228
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Max Speed After Reduction
+      stated_unit: RPM
+      quote: |-
+        228RPM
+        Max Speed After Reduction
+      note: Robotics Center listing
+  rated_current_a:
+    - value: 2.1
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定电流(Rated current)
+      stated_unit: A
+      quote: 额定电流(Rated current) | A | 2.1
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  peak_current_a:
+    - value: 15.3
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 堵转电流(Peak current)
+      stated_unit: A
+      quote: 堵转电流(Peak current) | A | 15.3
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text; Chinese term 堵转电流 literally = stall current; English label says 'Peak current'.
+  resistance_ohm:
+    - value: 1.96
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 线电阻(Line resistance)
+      stated_unit: Ω
+      quote: 线电阻(Line resistance) | Ω | 1.96
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  inductance_mh:
+    - value: 668.47
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 线电感(Line inductance)
+      stated_unit: mH
+      quote: 线电感(Line inductance) | mH | 668.47
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  torque_constant_nm_per_a:
+    - value: 0.78
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 扭矩常数(Torque constant)
+      stated_unit: N.M/A
+      quote: 扭矩常数(Torque constant) | N.M/A | 0.78
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  pole_pairs:
+    - value: 14
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 极对数(Number of pole pairs)
+      stated_unit: Pairs
+      quote: 极对数(Number of pole pairs) | Pairs | 14
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  gear_ratio:
+    - value: 10
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速比(Gear rate)
+      quote: 减速比(Gear rate) | / | 10:1
+      note: stated as "10:1"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速器齿轮背隙 (Reducer gear backlash)
+      stated_unit: arcmin
+      quote: 减速器齿轮背隙 (Reducer gear backlash) | arcmin | 15
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  mass_g:
+    - value: 227
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电机重量带驱动 (Motor weight with driver)
+      stated_unit: g
+      quote: 电机重量带驱动 (Motor weight with driver) | g | 227.0
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+    - value: 1000
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Net weight
+      stated_unit: kg
+      quote: |-
+        1 kg
+        Net weight
+      note: Robotics Center listing; likely shipping/packaged weight - conflicts with vendor 217 g / 227 g
+  outer_diameter_mm:
+    - value: 53
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电机尺寸带驱动 (Size with driver)
+      stated_unit: mm
+      quote: 电机尺寸带驱动 (Size with driver) | mm | Ø53*38
+      note: stated as "Ø53*38"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  length_mm:
+    - value: 38
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电机尺寸带驱动 (Size with driver)
+      stated_unit: mm
+      quote: 电机尺寸带驱动 (Size with driver) | mm | Ø53*38
+      note: stated as "Ø53*38"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  max_axial_load_n:
+    - value: 125
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 轴向最大负载(Max.Axial load)
+      stated_unit: N
+      quote: 轴向最大负载(Max.Axial load) | N | 125
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  max_radial_load_n:
+    - value: 500
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 径向最大负载(Max.Radial load)
+      stated_unit: N
+      quote: 径向最大负载(Max.Radial load) | N | 500
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 板载编码器精度 (Resolution of the encoder on the driver)
+      stated_unit: bit
+      quote: 板载编码器精度 (Resolution of the encoder on the driver) | bit | 14bit
+      note: stated as "14bit"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 工作温度范围(Working temperature)
+      stated_unit: ℃
+      quote: 工作温度范围(Working temperature) | ℃ | -20~+80
+      note: stated as "-20~+80"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  operating_temp_max_c:
+    - value: 80
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 工作温度范围(Working temperature)
+      stated_unit: ℃
+      quote: 工作温度范围(Working temperature) | ℃ | -20~+80
+      note: stated as "-20~+80"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+attributes:
+  gear_material:
+    - value: STELL
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      quote: 减速器齿轮材料 (Reducer gear material) | / | STELL
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+  ip_rating:
+    - value: IP54
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      quote: 防水防尘等级(Protection grade) | / | IP54
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-10.html; quote is a row transcription (label | unit | value), not page text
+prices:
+  - amount: 82
+    currency: USD
+    source: roboticscenter_ai
+    quote: |-
+      $82.00
+      Backorder
+    note: Robotics Center (US reseller), backorder; seen 2026-11-29
+notes: "Vendor facts transcribed from spec-table image '4310-10.jpg' embedded on steadywin.cn/h-pd-10.html (https://14180476.s21i.faiusr.com/2/ABUIABACGAAgxb7y0QYo78nypwEwngs4rQ8.jpg). INTERNAL INCONSISTENCY: rated voltage 48 V but voltage range 12~40 V in the same table; the page also embeds a characteristic-curve image named 'SHS特性曲线_24V.png' (not transcribed). Gear material printed 'STELL' (sic). Encoder on driver 14bit; separate encoder YES; second output encoder NO. CONFLICTS vs Robotics Center reseller: nominal 24 V vs 48 V; nominal torque 2.05 vs 1.91 N·m; max speed 228 vs 482.6 rpm; power 55 vs 100.8 W (reseller likely reflects 24 V operation, driver GDS34). Reseller also lists '1 kg Net weight' (recorded; likely shipping weight). OpenELAB GIM4310-10 URL tried returned 404."

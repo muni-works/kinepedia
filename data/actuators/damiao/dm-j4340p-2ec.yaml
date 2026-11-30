@@ -1,0 +1,182 @@
+schema_version: 0
+id: damiao/dm-j4340p-2ec
+vendor: Damiao
+model: DM-J4340P-2EC
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - can
+  - uart
+sources:
+  damiaokeji_com:
+    url: https://www.damiaokeji.com/index.php?c=show&id=101
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+specs:
+  rated_torque_nm:
+    - value: 9
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定扭矩 (rated torque)
+      stated_unit: N.m
+      quote: 额定扭矩：9Nm 峰值扭矩：27Nm
+      note: page header text
+  peak_torque_nm:
+    - value: 27
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 峰值扭矩 (peak torque)
+      stated_unit: N.m
+      quote: 额定扭矩：9Nm 峰值扭矩：27Nm
+      note: page header text
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定电压 (rated voltage)
+      stated_unit: V
+      quote: 额定电压 24V | 48V
+      note: 24V version column; separate 48V column; transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+    - value: 48
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定电压 (rated voltage)
+      stated_unit: V
+      quote: 额定电压 24V | 48V
+      note: 48V version column (column header 'DM-J4340P-2EC（48V）'); transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  rated_current_a:
+    - value: 3
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定相电流 (rated phase current)
+      stated_unit: A
+      quote: 额定相电流 3A | 2.5A
+      note: 24V column; transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+    - value: 2.5
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定相电流 (rated phase current)
+      stated_unit: A
+      quote: 额定相电流 3A | 2.5A
+      note: 48V column; transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  peak_current_a:
+    - value: 8
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 峰值相电流 (peak phase current)
+      stated_unit: A
+      quote: 峰值相电流 8A | 9A
+      note: 24V column; transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+    - value: 9
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 峰值相电流 (peak phase current)
+      stated_unit: A
+      quote: 峰值相电流 8A | 9A
+      note: 48V column; transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  rated_speed_rpm:
+    - value: 36
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定转速 (rated speed)
+      stated_unit: rpm
+      quote: 额定转速 36rpm
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  no_load_speed_rpm:
+    - value: 52.5
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 空载最大转速 (max no-load speed)
+      stated_unit: rpm
+      quote: 空载最大转速 52.5rpm | 100rpm
+      note: 24V column; transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+    - value: 100
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 空载最大转速 (max no-load speed)
+      stated_unit: rpm
+      quote: 空载最大转速 52.5rpm | 100rpm
+      note: 48V column; transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  gear_ratio:
+    - value: 40
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 减速比 (reduction ratio)
+      stated_unit: ratio
+      quote: "减速比 40 : 1"
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  pole_pairs:
+    - value: 14
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 极对数 (pole pairs)
+      stated_unit: pole pairs
+      quote: 极对数 14
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  inductance_mh:
+    - value: 0.36
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 相电感 (phase inductance)
+      stated_unit: uH
+      quote: 相电感 360uH
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  resistance_ohm:
+    - value: 0.88
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 相电阻 (phase resistance)
+      stated_unit: ohm
+      quote: 相电阻 0.88Ω
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  outer_diameter_mm:
+    - value: 57
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 外径 (outer diameter)
+      stated_unit: mm
+      quote: 外径 57mm
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  length_mm:
+    - value: 56.5
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 高度 (height)
+      stated_unit: mm
+      quote: 高度 56.5mm
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  mass_g:
+    - value: 381
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 电机重量 (motor weight)
+      stated_unit: g
+      quote: 电机重量 约 381g
+      note: 约 = approximately; transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 编码器位数 (encoder bits)
+      stated_unit: bit
+      quote: 编码器位数 14 位
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+  voltage_min_v:
+    - value: 15
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 电机欠压防护 (undervoltage, min supply)
+      stated_unit: V
+      quote: 电源电压不低于 15V
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+attributes:
+  encoder:
+    - value: 磁编（单圈） magnetic, single-turn
+      kind: claimed
+      source: damiaokeji_com
+      quote: 编码器类型 磁编（单圈）
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+notes: "Each page embeds two images in the 产品参数 tab: the first is a dimension drawing (viewed; consistent with the table's 外径/高度), the second the spec table. Specs are only in an embedded image on the '产品参数' (product parameters) tab; transcribed in-browser. Vendor page lists no price, IP rating, backlash, torque constant or inertia. Gear type not stated in the image ('减速比' only); transmission recorded as planetary is NOT vendor-stated - left null. Original (pre-V1.1) version. Table gives two columns: 24V and 48V versions ('DM-J4340P-2EC（48V）'). Damiao also lists a newer 'DM-J4340P-2EC V1.1' (separate entry) with higher torque (12/40 Nm vs 9/27 Nm) - which version OpenArm uses is not established here. Overcurrent line reads '建议不超过 0.98' (ratio, no unit) - not recorded."

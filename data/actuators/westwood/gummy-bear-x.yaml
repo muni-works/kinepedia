@@ -1,0 +1,146 @@
+schema_version: 0
+id: westwood/gummy-bear-x
+vendor: Westwood Robotics
+model: Gummy BEAR X
+variant: GB01X
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - rs485
+sources:
+  docs_westwoodrobotics_io:
+    url: https://docs.westwoodrobotics.io/bear/product-manual.html
+    type: vendor
+    retrieved: 2026-11-29
+  store_westwoodrobotics_io:
+    url: https://store.westwoodrobotics.io/product/gummy-bear-x/
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  mass_g:
+    - value: 248
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight | 248g
+      note: Product manual Table 1
+    - value: 248
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 248 g
+  voltage_min_v:
+    - value: 9
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Supply Voltage
+      stated_unit: V
+      quote: Supply Voltage | 9∼48V (3∼8S)
+      note: stated as "9-48"; Product manual Table 1
+  voltage_max_v:
+    - value: -48
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Supply Voltage
+      stated_unit: V
+      quote: Supply Voltage | 9∼48V (3∼8S)
+      note: stated as "9-48"; Product manual Table 1
+  gear_ratio:
+    - value: 15
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Gear Ratio
+      stated_unit: :1
+      quote: Gear Ratio | 15:1
+      note: Product manual Table 1
+    - value: 15
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Gear Ratio
+      stated_unit: :1
+      quote: "Gear Ratio 15 : 1"
+  inertia_kg_m2:
+    - value: 0.008
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Reflected Inertia (kg⋅m2)
+      stated_unit: kg.m^2
+      quote: Reflected Inertia (kg⋅m2) | 8.0×10−3
+      note: Product manual Table 1
+  kv_rpm_per_v:
+    - value: 14
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Speed Constant KV
+      stated_unit: rpm/V
+      quote: Speed Constant KV | 14 RPM/V
+      note: Product manual Table 1
+  torque_constant_nm_per_a:
+    - value: 0.59
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Torque Constant KT
+      stated_unit: N.m/A
+      quote: Torque Constant KT | 0.59 Nm/A
+      note: Product manual Table 1
+  stall_torque_nm:
+    - value: 5.9
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Stall Torque 15sec
+      stated_unit: N.m
+      conditions:
+        duration_s: 15
+      quote: Stall Torque 15sec | 5.9 Nm
+      note: Product manual Table 1; Stall Torque is the maximum torque BEAR can deliver under given time period, while temperature rise is within 55 °C
+    - value: 14
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Stall Torque 1.5sec
+      stated_unit: N.m
+      conditions:
+        duration_s: 1.5
+      quote: Stall Torque 1.5sec | 14 Nm
+      note: Product manual Table 1; Stall Torque is the maximum torque BEAR can deliver under given time period, while temperature rise is within 55 °C
+  rated_torque_nm:
+    - value: 3.8
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque | 3.8 Nm
+      note: Product manual Table 1; Rated Torque is tested under room temperature allowing maximum temperature rise of 55 °C
+  width_mm:
+    - value: 56
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Dimensions 56 × 56 × 46.65 mm
+      note: stated as "56x56x46.65"
+  height_mm:
+    - value: 56
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Dimensions 56 × 56 × 46.65 mm
+      note: stated as "56x56x46.65"
+  length_mm:
+    - value: 46.65
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Dimensions 56 × 56 × 46.65 mm
+      note: stated as "56x56x46.65"
+prices:
+  - amount: 368
+    currency: USD
+    source: store_westwoodrobotics_io
+    quote: $ 368.00
+    note: store; a 'Gummy BEAR X Pink' promo variant also $368
+notes: "Same website label-swap issue as the Gummy BEAR. Website (bearseries) is responsive: desktop and mobile layouts carry DIFFERENT numbers. Desktop values match the product manual. Mobile-only (hidden on desktop) values are recorded with conditions 'mobile layout block' and look like older figures. Transmission is not named in the manual table, which only gives a gear ratio. The manual calls Mountain BEAR a 'quasi-direct drive (QDD)' actuator. The 'planetary' label is NOT stated on any page fetched. Encoder resolution is not published. The SDK manual says Panda/Mountain/Kodiak have 'battery-backed encoders'. Brochure PDF not read: https://docs.westwoodrobotics.io/files/bear/BEAR-Brochure-EN.pdf. Spec-table quotes: where a quote spans table cells, the label cell and value cell(s) are joined with ' | ' (or, for store.westwoodrobotics.io rows and shop price lines, a single space); each cell's text is verbatim."

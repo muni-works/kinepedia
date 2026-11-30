@@ -1,0 +1,330 @@
+schema_version: 0
+id: steadywin/gim8108-8
+vendor: Steadywin
+model: GIM8108-8
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - can
+  - rs485
+sources:
+  14180476_s21i_faiusr_com:
+    url: https://14180476.s21i.faiusr.com/2/ABUIABACGAAgxr7y0QYok7aA3gIwngs4rQ8.jpg
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+  openelab_com:
+    url: https://openelab.com/products/steadywin-gim8108-8-gearmotor-robotics
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定电压(Rated voltage)
+      stated_unit: V
+      quote: 额定电压(Rated voltage) | V | 48
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+    - value: 48
+      kind: claimed
+      source: openelab_com
+      vendor_term: Nominal Voltage
+      stated_unit: V
+      quote: Nominal Voltage	V	48
+      note: OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电压范围(Voltage range)
+      stated_unit: V
+      quote: 电压范围(Voltage range) | V | 12~48
+      note: stated as "12~48"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+    - value: 12
+      kind: claimed
+      source: openelab_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range	V	12~56
+      note: stated as "12~56"; OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电压范围(Voltage range)
+      stated_unit: V
+      quote: 电压范围(Voltage range) | V | 12~48
+      note: stated as "12~48"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+    - value: 56
+      kind: claimed
+      source: openelab_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range	V	12~56
+      note: stated as "12~56"; OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+  rated_power_w:
+    - value: 302.4
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定功率(Rated power)
+      stated_unit: W
+      quote: 额定功率(Rated power) | W | 302.4
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  rated_torque_nm:
+    - value: 9.54
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定扭矩(Rated torque)
+      stated_unit: N.M
+      quote: 额定扭矩(Rated torque) | N.M | 9.54
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text; output side (after reducer) implied; table does not state
+    - value: 7.5
+      kind: claimed
+      source: openelab_com
+      vendor_term: Nominal Torque
+      stated_unit: N.M
+      quote: Nominal Torque	N.M	7.5
+      note: OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+  peak_torque_nm:
+    - value: 23.09
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 堵转扭矩(Peak torque)
+      stated_unit: N.M
+      quote: 堵转扭矩(Peak torque) | N.M | 23.09
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text; Chinese term 堵转扭矩 literally = stall torque; the table's English label says 'Peak torque'. Output side (after reducer) implied by context.
+  rated_speed_rpm:
+    - value: 242.8
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速后额定转速 (Rated speed after reduce)
+      stated_unit: rpm
+      quote: 减速后额定转速 (Rated speed after reduce) | rpm | 242.8
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+    - value: 110
+      kind: claimed
+      source: openelab_com
+      vendor_term: Nominal Speed after Reduce
+      stated_unit: RPM
+      quote: Nominal Speed after Reduce	RPM	110
+      note: OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+  no_load_speed_rpm:
+    - value: 290
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速后最大转速 (Max speed after reduce)
+      stated_unit: rpm
+      quote: 减速后最大转速 (Max speed after reduce) | rpm | 290
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+    - value: 320
+      kind: claimed
+      source: openelab_com
+      vendor_term: Max Speed after Reduce
+      stated_unit: RPM
+      quote: Max Speed after Reduce	RPM	320
+      note: OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+  rated_current_a:
+    - value: 6.3
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定电流(Rated current)
+      stated_unit: A
+      quote: 额定电流(Rated current) | A | 6.3
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+    - value: 7
+      kind: claimed
+      source: openelab_com
+      vendor_term: Nominal Current
+      stated_unit: A
+      quote: Nominal Current	A	7
+      note: OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+  peak_current_a:
+    - value: 18.86
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 堵转电流(Peak current)
+      stated_unit: A
+      quote: 堵转电流(Peak current) | A | 18.86
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text; Chinese term 堵转电流 literally = stall current; English label says 'Peak current'.
+  resistance_ohm:
+    - value: 0.72
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 线电阻(Line resistance)
+      stated_unit: Ω
+      quote: 线电阻(Line resistance) | Ω | 0.72
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+    - value: 0.67
+      kind: claimed
+      source: openelab_com
+      vendor_term: Phase Resistance
+      stated_unit: Ω
+      quote: Phase Resistance	Ω	0.67
+      note: OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+  inductance_mh:
+    - value: 370.57
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 线电感(Line inductance)
+      stated_unit: mH
+      quote: 线电感(Line inductance) | mH | 370.57
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+    - value: 0.45
+      kind: claimed
+      source: openelab_com
+      vendor_term: Phase Inductance
+      stated_unit: mH
+      quote: Phase Inductance	mH	0.45
+      note: OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+  torque_constant_nm_per_a:
+    - value: 1.3
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 扭矩常数(Torque constant)
+      stated_unit: N.M/A
+      quote: 扭矩常数(Torque constant) | N.M/A | 1.3
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+    - value: 1
+      kind: claimed
+      source: openelab_com
+      vendor_term: Torque Constant
+      stated_unit: N.M/A
+      quote: Torque Constant	N.M/A	1
+      note: OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+  pole_pairs:
+    - value: 21
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 极对数(Number of pole pairs)
+      stated_unit: Pairs
+      quote: 极对数(Number of pole pairs) | Pairs | 21
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  gear_ratio:
+    - value: 8
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速比(Gear rate)
+      quote: 减速比(Gear rate) | / | 8:1
+      note: stated as "8:1"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速器齿轮背隙 (Reducer gear backlash)
+      stated_unit: arcmin
+      quote: 减速器齿轮背隙 (Reducer gear backlash) | arcmin | 15
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  mass_g:
+    - value: 396
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电机重量带驱动 (Motor weight with driver)
+      stated_unit: g
+      quote: 电机重量带驱动 (Motor weight with driver) | g | 396.0
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  outer_diameter_mm:
+    - value: 92
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电机尺寸带驱动 (Size with driver)
+      stated_unit: mm
+      quote: 电机尺寸带驱动 (Size with driver) | mm | Ø92*55
+      note: stated as "Ø92*55"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  length_mm:
+    - value: 55
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电机尺寸带驱动 (Size with driver)
+      stated_unit: mm
+      quote: 电机尺寸带驱动 (Size with driver) | mm | Ø92*55
+      note: stated as "Ø92*55"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  max_axial_load_n:
+    - value: 225
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 轴向最大负载(Max.Axial load)
+      stated_unit: N
+      quote: 轴向最大负载(Max.Axial load) | N | 225
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  max_radial_load_n:
+    - value: 900
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 径向最大负载(Max.Radial load)
+      stated_unit: N
+      quote: 径向最大负载(Max.Radial load) | N | 900
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  encoder_counts_per_rev:
+    - value: 65536
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 板载编码器精度 (Resolution of the encoder on the driver)
+      stated_unit: bit
+      quote: 板载编码器精度 (Resolution of the encoder on the driver) | bit | 16bit
+      note: stated as "16bit"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 工作温度范围(Working temperature)
+      stated_unit: ℃
+      quote: 工作温度范围(Working temperature) | ℃ | -20~+80
+      note: stated as "-20~+80"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  operating_temp_max_c:
+    - value: 80
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 工作温度范围(Working temperature)
+      stated_unit: ℃
+      quote: 工作温度范围(Working temperature) | ℃ | -20~+80
+      note: stated as "-20~+80"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  stall_torque_nm:
+    - value: 22
+      kind: claimed
+      source: openelab_com
+      vendor_term: Stall Torque
+      stated_unit: N.M
+      quote: Stall Torque	N.M	22
+      note: OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+  stall_current_a:
+    - value: 22
+      kind: claimed
+      source: openelab_com
+      vendor_term: Stall Current
+      stated_unit: A
+      quote: Stall Current	A	22
+      note: OpenELAB spec table lists 'Driver Model / SDC104' (older driver than vendor's current GDS68-family)
+attributes:
+  gear_material:
+    - value: STEEL
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      quote: 减速器齿轮材料 (Reducer gear material) | / | STEEL
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+  ip_rating:
+    - value: IP54
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      quote: 防水防尘等级(Protection grade) | / | IP54
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
+prices:
+  - amount: 213.99
+    currency: USD
+    source: openelab_com
+    quote: |-
+      Regular price
+      $229.99
+      Sale price
+      $213.99
+    note: "variant selected by default: SKU SW-GIM8108-8-S68D-48-B (Driver GDS68, Dual Encoder, With brake); 'Duties & Customs Fees Included'; seen 2026-11-29"
+  - amount: 229.99
+    currency: USD
+    source: openelab_com
+    quote: |-
+      Regular price
+      $229.99
+    note: same default variant SW-GIM8108-8-S68D-48-B; seen 2026-11-29
+notes: "Vendor product page (steadywin.cn/h-pd-134.html) has no text specs; all vendor facts are transcribed from the bilingual spec-table image '8108-8.jpg' embedded on that page (https://14180476.s21i.faiusr.com/2/ABUIABACGAAgxr7y0QYok7aA3gIwngs4rQ8.jpg, 1438x1965), viewed in browser pane. Quotes are row transcriptions (label | unit | value). TERMINOLOGY: row '堵转扭矩(Peak torque)' - Chinese says stall torque, English says peak torque. CONFLICTS vs reseller OpenELAB (spec table citing older SDC104 driver): rated torque 9.54 (vendor) vs 7.5 N.M; stall/peak 23.09 vs 22 N.M; rated speed 242.8 vs 110 rpm; max speed 290 vs 320 rpm; voltage range 12~48 vs 12~56 V; power 302.4 vs 336 W; torque constant 1.3 vs 1 N.M/A; line inductance 370.57 mH (vendor, implausibly large - likely µH) vs phase inductance 0.45 mH; comms CAN & 485 vs CAN & Type-C; second encoder Optional vs YES. Reseller data appears to be an older revision. Vendor manual 'GIM8108-8使用说明手册_rev1.4' and 2D/3D drawings are JS download links on the product page - not opened. Firmware filenames reference hardware V3.7/V3.9/V3.11. No price on vendor site. Dimensions 'Ø92*55' = diameter x length (mm)."

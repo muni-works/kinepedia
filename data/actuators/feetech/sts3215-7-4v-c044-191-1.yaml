@@ -1,0 +1,201 @@
+schema_version: 0
+id: feetech/sts3215-7-4v-c044-191-1
+vendor: Feetech
+model: STS3215
+variant: 7.4V C044
+class: smart_servo
+transmission:
+  type: unknown
+interfaces:
+  - ttl
+sources:
+  openelab_io:
+    url: https://openelab.io/products/feetech-sts3215-c044-servo-7
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  voltage_min_v:
+    - value: 5
+      kind: claimed
+      source: openelab_io
+      vendor_term: Input voltage range
+      stated_unit: V
+      quote: Input voltage range	5-8.4 V
+      note: stated as "5-8.4"
+  voltage_max_v:
+    - value: -8.4
+      kind: claimed
+      source: openelab_io
+      vendor_term: Input voltage range
+      stated_unit: V
+      quote: Input voltage range	5-8.4 V
+      note: stated as "5-8.4"
+  stall_torque_nm:
+    - value: 2.6870221
+      kind: claimed
+      source: openelab_io
+      vendor_term: Stall torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 7.4
+      quote: Stall torque	27.4 kg·cm at 7.4 V
+      note: at 7.4 V
+    - value: 2.38301595
+      kind: claimed
+      source: openelab_io
+      vendor_term: Stall torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 6
+      quote: "At 6 V: 24.3 kg·cm stall torque, 8 kg·cm rated torque and 0.137 s/60° no-load speed."
+      note: at 6 V
+  rated_torque_nm:
+    - value: 0.8825985
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 7.4
+      quote: Rated torque	9 kg·cm at 7.4 V
+      note: at 7.4 V
+    - value: 0.784532
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 6
+      quote: "At 6 V: 24.3 kg·cm stall torque, 8 kg·cm rated torque and 0.137 s/60° no-load speed."
+      note: at 6 V
+  no_load_speed_rpm:
+    - value: 86.20689655
+      kind: claimed
+      source: openelab_io
+      vendor_term: No-load speed
+      stated_unit: s/60deg
+      conditions:
+        voltage_v: 7.4
+      quote: No-load speed	0.116 s/60° (86 RPM) at 7.4 V
+      note: at 7.4 V (page also states 86 RPM)
+    - value: 72.99270073
+      kind: claimed
+      source: openelab_io
+      vendor_term: No-load speed
+      stated_unit: s/60deg
+      conditions:
+        voltage_v: 6
+      quote: "At 6 V: 24.3 kg·cm stall torque, 8 kg·cm rated torque and 0.137 s/60° no-load speed."
+      note: at 6 V
+  no_load_current_a:
+    - value: 0.42
+      kind: claimed
+      source: openelab_io
+      vendor_term: No-load current
+      stated_unit: mA
+      conditions:
+        voltage_v: 7.4
+      quote: No-load current	420 mA at 7.4 V
+      note: at 7.4 V
+  stall_current_a:
+    - value: 3.8
+      kind: claimed
+      source: openelab_io
+      vendor_term: Stall current
+      stated_unit: A
+      conditions:
+        voltage_v: 7.4
+      quote: Stall current	3.8 A at 7.4 V
+      note: at 7.4 V
+  rated_current_a:
+    - value: 1.2
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated current
+      stated_unit: mA
+      conditions:
+        voltage_v: 7.4
+      quote: Rated current	1200 mA at 7.4 V
+      note: at 7.4 V
+  gear_ratio:
+    - value: 191
+      kind: claimed
+      source: openelab_io
+      vendor_term: Gear ratio
+      quote: Gear ratio	191:1
+      note: stated as "191:1"
+  backlash_arcmin:
+    - value: 30
+      kind: claimed
+      source: openelab_io
+      vendor_term: Gear backlash
+      stated_unit: deg
+      quote: Gear backlash	≤0.5°
+      note: stated as "≤0.5"
+  width_mm:
+    - value: 45.2
+      kind: claimed
+      source: openelab_io
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size	45.2 × 24.7 × 35 mm
+      note: stated as "45.2 x 24.7 x 35"
+  height_mm:
+    - value: 24.7
+      kind: claimed
+      source: openelab_io
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size	45.2 × 24.7 × 35 mm
+      note: stated as "45.2 x 24.7 x 35"
+  length_mm:
+    - value: 35
+      kind: claimed
+      source: openelab_io
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size	45.2 × 24.7 × 35 mm
+      note: stated as "45.2 x 24.7 x 35"
+  mass_g:
+    - value: 55
+      kind: claimed
+      source: openelab_io
+      vendor_term: Weight
+      stated_unit: g
+      tolerance: ±1 g
+      quote: Weight	55 ± 1 g
+      note: ±1 g
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: openelab_io
+      vendor_term: Operating temperature
+      stated_unit: degC
+      quote: Operating temperature	-20 to +60 °C
+      note: stated as "-20 to +60"
+  operating_temp_max_c:
+    - value: 60
+      kind: claimed
+      source: openelab_io
+      vendor_term: Operating temperature
+      stated_unit: degC
+      quote: Operating temperature	-20 to +60 °C
+      note: stated as "-20 to +60"
+attributes:
+  encoder:
+    - value: 12-bit magnetic; ~0.088° per step
+      kind: claimed
+      source: openelab_io
+      quote: Encoder / electronic resolution	12-bit magnetic; approximately 0.088° per step
+  connector:
+    - value: Half-duplex asynchronous TTL serial
+      kind: claimed
+      source: openelab_io
+      quote: Interface	Half-duplex asynchronous TTL serial; 8 data bits, 1 stop bit, no parity
+prices:
+  - amount: 26.39
+    currency: EUR
+    source: openelab_io
+    quote: STS3215-C044 Servo - 26,39 €
+    note: OpenELAB EU, incl. VAT, servo only
+notes: Not on vendor site as fetched; reseller-only (OpenELAB). Added because the reseller page ties it to SO-ARM101 ('Use the 191:1 C044 where specified in an SO-ARM101 or custom leader/follower joint design'). OpenELAB also lists C046 (147:1, 14.4 kg·cm stall, 4.8 kg·cm rated, 0.094 s/60° at 7.4 V) in a comparison table but C046 was not recorded as a separate actuator. Case/gears 'PA+GF / copper', motor 'Core motor'. Linked datasheet not opened.

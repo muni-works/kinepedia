@@ -1,0 +1,183 @@
+schema_version: 0
+id: feetech/sts3215-7-4v-st-3215-c001
+vendor: Feetech
+model: STS3215
+variant: 7.4V
+class: smart_servo
+transmission:
+  type: unknown
+interfaces:
+  - ttl
+sources:
+  web_archive_org:
+    url: https://web.archive.org/web/20260918052409/https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear.html
+    type: vendor
+    retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/products/feetech-sts3215-c044-servo-7
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  voltage_min_v:
+    - value: 6
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Voltage Range
+      stated_unit: V
+      quote: "工作电压Operating Voltage Range: 6-7.4V"
+      note: stated as "6-7.4"
+  voltage_max_v:
+    - value: 7.4
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Voltage Range
+      stated_unit: V
+      quote: "工作电压Operating Voltage Range: 6-7.4V"
+      note: stated as "6-7.4"
+  stall_torque_nm:
+    - value: 1.91229675
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Peak stall torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 6
+      quote: "堵转扭矩 Peak stall torque: 19.5kg.cm@6V"
+      note: at 6V
+    - value: 1.91229675
+      kind: claimed
+      source: openelab_io
+      vendor_term: Stall Torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 7.4
+      quote: STS3215-C001	7.4 V	345:1	19.5 kg·cm	5 kg·cm	0.192 s/60°
+      note: at 7.4 V test voltage (reseller table)
+  rated_torque_nm:
+    - value: 0.63743225
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Rated torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 6
+      quote: "额定扭矩 Rated torque: 6.5kg.cm@6V"
+      note: at 6V
+    - value: 0.4903325
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated Torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 7.4
+      quote: STS3215-C001	7.4 V	345:1	19.5 kg·cm	5 kg·cm	0.192 s/60°
+      note: at 7.4 V test voltage (reseller table)
+  no_load_speed_rpm:
+    - value: 42.01680672
+      kind: claimed
+      source: web_archive_org
+      vendor_term: No load speed
+      stated_unit: s/60deg
+      conditions:
+        voltage_v: 6
+      quote: "空载速度 No load speed: 0.238sec/60°@6V"
+      note: at 6V
+    - value: 52.08333333
+      kind: claimed
+      source: openelab_io
+      vendor_term: No-Load Speed
+      stated_unit: s/60deg
+      conditions:
+        voltage_v: 7.4
+      quote: STS3215-C001	7.4 V	345:1	19.5 kg·cm	5 kg·cm	0.192 s/60°
+      note: at 7.4 V test voltage (reseller table)
+  no_load_current_a:
+    - value: 0.15
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Runnig current(at no load)
+      stated_unit: mA
+      conditions:
+        voltage_v: 6
+      quote: "空载电流 Runnig current(at no load) : 150 mA@6V"
+      note: at 6V
+  stall_current_a:
+    - value: 2
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Stall current
+      stated_unit: mA
+      conditions:
+        voltage_v: 6
+      quote: "堵转电流 Stall current: 2000mA@6V"
+      note: at 6V
+  mass_g:
+    - value: 55
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Weight
+      stated_unit: g
+      tolerance: ±1 g
+      quote: "重量 Weight: 55± 1g"
+      note: tolerance ±1 g
+  width_mm:
+    - value: 45.2
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：45.2mm B：24.7mm C：35mm
+      note: stated as "45.2 x 24.7 x 35"; A x B x C per drawing
+  height_mm:
+    - value: 24.7
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：45.2mm B：24.7mm C：35mm
+      note: stated as "45.2 x 24.7 x 35"; A x B x C per drawing
+  length_mm:
+    - value: 35
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：45.2mm B：24.7mm C：35mm
+      note: stated as "45.2 x 24.7 x 35"; A x B x C per drawing
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Temperature Range
+      stated_unit: degC
+      quote: "运行温度 Operating Temperature Range: -20℃～70℃"
+      note: stated as "-20 to 70"
+  operating_temp_max_c:
+    - value: 70
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Temperature Range
+      stated_unit: degC
+      quote: "运行温度 Operating Temperature Range: -20℃～70℃"
+      note: stated as "-20 to 70"
+  gear_ratio:
+    - value: 345
+      kind: claimed
+      source: openelab_io
+      vendor_term: Gear ratio
+      quote: STS3215-C001	7.4 V	345:1	19.5 kg·cm	5 kg·cm	0.192 s/60°
+      note: stated as "345:1"; reseller comparison table, C001 row
+attributes:
+  motor_type:
+    - value: Coreless motor
+      kind: claimed
+      source: web_archive_org
+      quote: "马达 Motor: Coreless motor"
+      note: conflicts with description 'core motor'
+  encoder:
+    - value: 12 bit magnetic coding sensor
+      kind: claimed
+      source: web_archive_org
+      quote: 12 bit high precision magnetic coding sensor
+      note: 12-bit
+notes: "Quotes are whitespace-normalised innerText (table cells joined). Vendor page read via Internet Archive snapshot (live feetechrc.com failed DNS resolution from both WebFetch and the browser pane this session); source_type 'vendor' refers to the vendor's own content, url is the archive snapshot actually read. Which suffixes the LeRobot SO-100/SO-101 use was not verified from a fetched page this session (OpenELAB only says to use C044 'where specified in an SO-ARM101'). Vendor page is internally inconsistent: title/description say 'plastic case', 'core motor', 'metal gearbox', but table says Case 'aluminium alloy', Motor 'Coreless motor', Gear type 'Copper'. CONFLICT: OpenELAB lists C001 stall 19.5 kg·cm at 7.4 V; vendor lists 19.5kg.cm at 6V. OpenELAB rated 5 kg·cm @7.4V vs vendor 6.5kg.cm @6V (rated torque lower at higher voltage is suspicious). Vendor spec PDF (not opened): https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf (ST-3215-C001.pdf). Gear ratio only from reseller. No vendor price."

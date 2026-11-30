@@ -1,0 +1,169 @@
+schema_version: 0
+id: damiao/dm-j6006-2ec
+vendor: Damiao
+model: DM-J6006-2EC
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - can
+  - uart
+sources:
+  damiaokeji_com:
+    url: https://www.damiaokeji.com/index.php?c=show&id=102
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+specs:
+  rated_torque_nm:
+    - value: 4
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定扭矩 (rated torque)
+      stated_unit: N.m
+      quote: 额定扭矩：4Nm 峰值扭矩：11Nm
+      note: page header text
+  peak_torque_nm:
+    - value: 11
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 峰值扭矩 (peak torque)
+      stated_unit: N.m
+      quote: 额定扭矩：4Nm 峰值扭矩：11Nm
+      note: page header text
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定电压 (rated voltage)
+      stated_unit: V
+      quote: 额定电压 24V（支持 24-48V）
+      note: supports 24-48V; transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定电压 (supported range)
+      stated_unit: V
+      quote: 额定电压 24V（支持 24-48V）
+      note: stated as "24-48"; transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+    - value: 15
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 电机欠压防护 (undervoltage, min supply)
+      stated_unit: V
+      quote: 电源电压不低于 15V
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定电压 (supported range)
+      stated_unit: V
+      quote: 额定电压 24V（支持 24-48V）
+      note: stated as "24-48"; transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  rated_current_a:
+    - value: 4
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定电流 (rated current)
+      stated_unit: A
+      quote: 额定电流 4A
+      note: phase vs supply not specified; transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  peak_current_a:
+    - value: 13
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 峰值电流 (peak current)
+      stated_unit: A
+      quote: 峰值电流 13A
+      note: phase vs supply not specified; transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  rated_speed_rpm:
+    - value: 150
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定转速 (rated speed)
+      stated_unit: rpm
+      quote: 额定转速 150rpm
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  no_load_speed_rpm:
+    - value: 240
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 空载最大转速 (max no-load speed)
+      stated_unit: rpm
+      quote: 空载最大转速 240rpm
+      note: voltage not stated; transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  gear_ratio:
+    - value: 6
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 减速比 (reduction ratio)
+      stated_unit: ratio
+      quote: 减速比 6：1
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  pole_pairs:
+    - value: 14
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 极对数 (pole pairs)
+      stated_unit: pole pairs
+      quote: 极对数 14
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  inductance_mh:
+    - value: 0.305
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 相电感 (phase inductance)
+      stated_unit: uH
+      quote: 相电感 305uh(@25℃)
+      note: "@25°C; transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser"
+  resistance_ohm:
+    - value: 0.33
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 相电阻 (phase resistance)
+      stated_unit: ohm
+      quote: 相电阻 0.33Ω(@25℃)
+      note: "@25°C; transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser"
+  outer_diameter_mm:
+    - value: 76
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 外径 (outer diameter)
+      stated_unit: mm
+      quote: 外径 76mm
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  length_mm:
+    - value: 36.5
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 高度 (height)
+      stated_unit: mm
+      quote: 高度 36.5mm
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  mass_g:
+    - value: 335
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 电机重量 (motor weight)
+      stated_unit: g
+      quote: 电机重量 约 335g
+      note: 约 = approximately; transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 编码器位数 (encoder bits)
+      stated_unit: bit
+      quote: 编码器位数 14 位
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+attributes:
+  encoder:
+    - value: 磁编（单圈） magnetic, single-turn
+      kind: claimed
+      source: damiaokeji_com
+      quote: 编码器类型 磁编（单圈）
+      note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+notes: "Each page embeds two images in the 产品参数 tab: the first is a dimension drawing (viewed; consistent with the table's 外径/高度), the second the spec table. Specs are only in an embedded image on the '产品参数' (product parameters) tab; transcribed in-browser. Vendor page lists no price, IP rating, backlash, torque constant or inertia. Gear type not stated in the image ('减速比' only); transmission recorded as planetary is NOT vendor-stated - left null. Model exists. Spec image alt text is '参数表更正1' (corrected parameter table); page also embeds 175393965670552b.png (dimension drawing)."

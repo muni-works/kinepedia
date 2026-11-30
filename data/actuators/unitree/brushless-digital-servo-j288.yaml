@@ -1,0 +1,119 @@
+schema_version: 0
+id: unitree/brushless-digital-servo-j288
+vendor: Unitree
+model: Brushless Digital Servo J288
+variant: YS-342026-J288
+class: integrated_rotary
+transmission:
+  type: spur
+interfaces:
+  - ttl
+sources:
+  unitree_com:
+    url: https://www.unitree.com/DigitalServo
+    type: vendor
+    retrieved: 2026-11-29
+  shop_unitree_com:
+    url: https://shop.unitree.com/products/brushless-digital-servo?variant=50927641919721
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  no_load_speed_rpm:
+    - value: 334.2253805
+      kind: claimed
+      source: unitree_com
+      vendor_term: Max (No-Load) Speed
+      stated_unit: rad/s
+      quote: 35rad/s (334rpm)@25.2V
+      note: "@25.2V"
+    - value: 157.5633937
+      kind: claimed
+      source: unitree_com
+      vendor_term: Max (No-Load) Speed
+      stated_unit: rad/s
+      quote: 16.5rad/s (157rpm)@12V
+      note: "@12V"
+  no_load_current_a:
+    - value: 0.45
+      kind: claimed
+      source: unitree_com
+      vendor_term: No-Load Current
+      stated_unit: A
+      quote: 0.45A@25.2V 0.27A@12V
+      note: "@25.2V"
+  nominal_voltage_v:
+    - value: 25.2
+      kind: claimed
+      source: unitree_com
+      vendor_term: Input Voltage (recommended/max)
+      stated_unit: V
+      quote: Input Voltage | Min. | 6.4V | 6.4V | Recommended | 12.6V | 25.2V | Max. | 12.6V | 25.2V
+      note: J288 column; min 6.4 V
+  peak_current_a:
+    - value: 1.92
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum Line Current
+      stated_unit: A
+      quote: Maximum Line Current | 0.84A | 1.92A
+      note: J288 column (second)
+  torque_constant_nm_per_a:
+    - value: 0.554
+      kind: claimed
+      source: unitree_com
+      vendor_term: Torque Constant
+      stated_unit: N.m/A
+      quote: Torque Constant | 0.554Nm/A | 0.554Nm/A
+  gear_ratio:
+    - value: 288.35
+      kind: claimed
+      source: unitree_com
+      vendor_term: Gear Ratio
+      stated_unit: :1
+      quote: Gear Ratio | 288.35:1 | 288.35:1
+  mass_g:
+    - value: 39
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight | 19.5g | 39g
+      note: J288 column (second)
+  width_mm:
+    - value: 20
+      kind: claimed
+      source: unitree_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) | 20mm x 34mm x 26mm
+      note: stated as "20x34x26"
+  height_mm:
+    - value: 34
+      kind: claimed
+      source: unitree_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) | 20mm x 34mm x 26mm
+      note: stated as "20x34x26"
+  length_mm:
+    - value: 26
+      kind: claimed
+      source: unitree_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) | 20mm x 34mm x 26mm
+      note: stated as "20x34x26"
+  encoder_counts_per_rev:
+    - value: 32768
+      kind: claimed
+      source: unitree_com
+      vendor_term: Rotor End Encoder Resolution
+      stated_unit: bit
+      quote: Rotor End Encoder Resolution | 15bit | 15bit
+prices:
+  - amount: 45
+    currency: USD
+    source: shop_unitree_com
+    quote: Unitree Brushless Digital Servo $45.00 USD
+    note: rendered price with variant 'Brushless Digital Servo J288 (Metal)' selected
+notes: "Small servo, included because Unitree sells it as a joint actuator. The spec table has two columns (S288 first, J288 second). Column assignment for weight and line current follows the column order on the page. The page lists the gear material as Engineering Plastic / Steel, but the shop calls the J288 'Metal'. Spec-table quotes: where a quote spans table cells, the label cell and value cell(s) are joined with ' | ' (or, for store.westwoodrobotics.io rows and shop price lines, a single space); each cell's text is verbatim."

@@ -1,0 +1,229 @@
+schema_version: 0
+id: westwood/koala-bear
+vendor: Westwood Robotics
+model: Koala BEAR
+variant: KB02
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - rs485
+sources:
+  docs_westwoodrobotics_io:
+    url: https://docs.westwoodrobotics.io/bear/product-manual.html
+    type: vendor
+    retrieved: 2026-11-29
+  store_westwoodrobotics_io:
+    url: https://store.westwoodrobotics.io/product/koala-bear/
+    type: vendor
+    retrieved: 2026-11-29
+  westwoodrobotics_io:
+    url: https://www.westwoodrobotics.io/bearseries/
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  mass_g:
+    - value: 250
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight | 250g
+      note: Product manual Table 1
+  voltage_min_v:
+    - value: 9
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Supply Voltage
+      stated_unit: V
+      quote: Supply Voltage | 9 ∼ 48 V ( 3 ∼ 8 S) | 9 ∼ 33.6 V ( 3 ∼ 8 S) | 9 ∼ 50.4 V ( 3 ∼ 12 S)
+      note: stated as "9-33.6"; Product manual Table 1; quote is the full row of the manual's comparison table; the value is this model's column
+    - value: 9
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Supply Voltage
+      stated_unit: V
+      quote: Supply Voltage 9 ~ 33.6V (3 ~ 8S LiPo)
+      note: stated as "9-33.6"
+  voltage_max_v:
+    - value: -33.6
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Supply Voltage
+      stated_unit: V
+      quote: Supply Voltage | 9 ∼ 48 V ( 3 ∼ 8 S) | 9 ∼ 33.6 V ( 3 ∼ 8 S) | 9 ∼ 50.4 V ( 3 ∼ 12 S)
+      note: stated as "9-33.6"; Product manual Table 1; quote is the full row of the manual's comparison table; the value is this model's column
+    - value: -33.6
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Supply Voltage
+      stated_unit: V
+      quote: Supply Voltage 9 ~ 33.6V (3 ~ 8S LiPo)
+      note: stated as "9-33.6"
+  gear_ratio:
+    - value: 9
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Gear Ratio
+      stated_unit: :1
+      quote: Gear Ratio | 9:1
+      note: Product manual Table 1
+  inertia_kg_m2:
+    - value: 0.00182
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Reflected Inertia (kg⋅m2)
+      stated_unit: kg.m^2
+      quote: Reflected Inertia (kg ⋅ m 2 ) | 8.0 × 10 − 3 | 1.82 × 10 − 3 | 9.0 × 10 − 3 | 7.44 × 10 − 3 | 1.36 × 10 − 2 | 7.2 × 10 − 2 | 0.115
+      note: Product manual Table 1; quote is the full row of the manual's comparison table; the value is this model's column
+  kv_rpm_per_v:
+    - value: 23.63
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Speed Constant KV
+      stated_unit: rpm/V
+      quote: Speed Constant K V | 14 RPM/V | 14 RPM/V | 23.63 RPM/V | 8.19 RPM/V | 12.34 RPM/V | 7.38 RPM/V | 3.16 RPM/V | 2.89 RPM/V
+      note: Product manual Table 1; quote is the full row of the manual's comparison table; the value is this model's column
+    - value: 27.3
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Speed Constant (Kv)
+      stated_unit: rpm/V
+      quote: Speed Constant (Kv) 27.3 RPM/V
+      note: CONFLICTS with manual 23.63
+  torque_constant_nm_per_a:
+    - value: 0.35
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Torque Constant KT
+      stated_unit: N.m/A
+      quote: Torque Constant K T | 0.59 Nm/A | 0.59 Nm/A | 0.35 Nm/A | 1.17 Nm/A | 0.67 Nm/A | 1.12 Nm/A | 2.61 Nm/A | 2.86 Nm/A
+      note: Product manual Table 1; quote is the full row of the manual's comparison table; the value is this model's column
+    - value: 0.35
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Torque Constant (Kt)
+      stated_unit: N.m/A
+      quote: Torque Constant (Kt) 0.35 Nm/A
+  stall_torque_nm:
+    - value: 3.5
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Stall Torque 15sec
+      stated_unit: N.m
+      conditions:
+        duration_s: 15
+      quote: Stall Torque 15sec | 5.9 Nm | 5.9 Nm | 3.5 Nm | 11.67 Nm | 13.5 Nm | 22.5 Nm | 52.5 Nm | 180 Nm
+      note: Product manual Table 1; Stall Torque is the maximum torque BEAR can deliver under given time period, while temperature rise is within 55 °C; quote is the full row of the manual's comparison table; the value is this model's column
+    - value: 10.5
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Stall Torque 1.5sec
+      stated_unit: N.m
+      conditions:
+        duration_s: 1.5
+      quote: Stall Torque 1.5sec | 10.5 Nm
+      note: Product manual Table 1
+    - value: 3.5
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Stall Torque (15s)
+      stated_unit: N.m
+      conditions:
+        duration_s: 15
+      quote: Stall Torque (15s) 3.5 Nm
+    - value: 10.5
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Stall Torque (1.5s)
+      stated_unit: N.m
+      conditions:
+        duration_s: 1.5
+      quote: Stall Torque (1.5s) 10.5 Nm
+  rated_torque_nm:
+    - value: 2.1
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque | 3.8 Nm | 3.8 Nm | 2.1 Nm | 6.0 Nm | 11.8 Nm | 23 Nm | 53 Nm | 145 Nm
+      note: Product manual Table 1; Rated Torque is tested under room temperature allowing maximum temperature rise of 55 °C; quote is the full row of the manual's comparison table; the value is this model's column
+  width_mm:
+    - value: 63.5
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Dimensions 63.5 x 62 x 37 mm
+      note: stated as "63.5x62x37"
+    - value: 63.5
+      kind: claimed
+      source: westwoodrobotics_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions: 63.5x62x37 mm"
+      note: stated as "63.5x62x37"
+  height_mm:
+    - value: 62
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Dimensions 63.5 x 62 x 37 mm
+      note: stated as "63.5x62x37"
+    - value: 62
+      kind: claimed
+      source: westwoodrobotics_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions: 63.5x62x37 mm"
+      note: stated as "63.5x62x37"
+  length_mm:
+    - value: 37
+      kind: claimed
+      source: store_westwoodrobotics_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Dimensions 63.5 x 62 x 37 mm
+      note: stated as "63.5x62x37"
+    - value: 37
+      kind: claimed
+      source: westwoodrobotics_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions: 63.5x62x37 mm"
+      note: stated as "63.5x62x37"
+  peak_torque_nm:
+    - value: 4.2
+      kind: claimed
+      source: westwoodrobotics_io
+      vendor_term: Peak Torque (15 sec)
+      stated_unit: N.m
+      conditions:
+        duration_s: 15
+      quote: "Peak Torque (15 sec): 4.2Nm"
+      note: desktop layout; footnote says 15 sec is liquid cooled
+    - value: 10.5
+      kind: claimed
+      source: westwoodrobotics_io
+      vendor_term: Peak Torque (1.5 sec)
+      stated_unit: N.m
+      conditions:
+        duration_s: 1.5
+      quote: "Peak Torque (1.5 sec): 10.5Nm"
+      note: desktop layout
+    - value: 14
+      kind: claimed
+      source: westwoodrobotics_io
+      vendor_term: Peak Torque (1.5 sec)
+      stated_unit: N.m
+      conditions:
+        duration_s: 1.5
+      quote: "Peak Torque (1.5 sec): 14Nm"
+      note: mobile layout block (hidden on desktop); conflicts with 10.5
+prices:
+  - amount: 362
+    currency: USD
+    source: store_westwoodrobotics_io
+    quote: $ 362.00
+notes: "CONFLICT: Kv is 23.63 RPM/V in the manual but 27.3 RPM/V on the store. The website mobile layout shows 14 Nm for 1.5 s, while desktop, manual and store show 10.5 Nm. The store prints the inertia unit as 'kg/m²', which is wrong; the manual has kg⋅m². Website (bearseries) is responsive: desktop and mobile layouts carry DIFFERENT numbers. Desktop values match the product manual. Mobile-only (hidden on desktop) values are recorded with conditions 'mobile layout block' and look like older figures. Transmission is not named in the manual table, which only gives a gear ratio. The manual calls Mountain BEAR a 'quasi-direct drive (QDD)' actuator. The 'planetary' label is NOT stated on any page fetched. Encoder resolution is not published. The SDK manual says Panda/Mountain/Kodiak have 'battery-backed encoders'. Brochure PDF not read: https://docs.westwoodrobotics.io/files/bear/BEAR-Brochure-EN.pdf. Spec-table quotes: where a quote spans table cells, the label cell and value cell(s) are joined with ' | ' (or, for store.westwoodrobotics.io rows and shop price lines, a single space); each cell's text is verbatim."

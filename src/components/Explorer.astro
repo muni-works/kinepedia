@@ -2,7 +2,7 @@
 // Torque vs mass on log-log axes. Constant torque density is a straight diagonal, drawn as guide lines.
 import { actuators, vendorSlug, vendors } from "../lib/data";
 import { topTorque, headline, fmt } from "../lib/headline";
-import { VENDOR_MARK, shapePath } from "../lib/specs";
+import { markOf, shapePath } from "../lib/specs";
 
 const W = 1000;
 const H = 560;
@@ -45,7 +45,7 @@ const points = actuators
     return {
       a,
       slug,
-      mark: VENDOR_MARK[slug],
+      mark: markOf(slug),
       x: sx(mass.value),
       y: sy(torque.value),
       torque,
@@ -116,7 +116,7 @@ const missing = actuators.length - points.length;
     <div class="key" role="group" aria-label="Show vendors">
       {
         vendors.map((v) => (
-          <button type="button" data-vendor-toggle={v.slug} aria-pressed="true" style={`--c: ${VENDOR_MARK[v.slug].color}`}>
+          <button type="button" data-vendor-toggle={v.slug} aria-pressed="true" style={`--c: ${markOf(v.slug).color}`}>
             <span class="dot" aria-hidden="true" />
             {v.name}
           </button>

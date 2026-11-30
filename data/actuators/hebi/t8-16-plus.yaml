@@ -1,0 +1,120 @@
+schema_version: 0
+id: hebi/t8-16-plus
+vendor: HEBI Robotics
+model: T8-16+
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces: []
+sources:
+  docs_hebi_us:
+    url: https://docs.hebi.us/hardware.html
+    type: vendor
+    retrieved: 2026-11-29
+  hebirobotics_com:
+    url: https://www.hebirobotics.com/actuators
+    type: vendor
+    retrieved: 2026-11-29
+  shophebi_com:
+    url: https://shophebi.com/products/t-series-actuators.js
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  gear_ratio:
+    - value: 1462.222
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Gear Ratio
+      quote: "T8-16 / T8-16+ R8-16 / R8-16+ 1462.222 : 1 Min: ~140 Nm / rad Max: ~1400 Nm / rad"
+      note: stated as "1462.222:1"
+  torque_constant_nm_per_a:
+    - value: 9.8
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Approximate Torque Constant
+      stated_unit: Nm/A
+      quote: T8-16+ R8-16+ 9.8 Nm / A 0.7 RPM / V 5 gmm^2
+      note: side not stated on page
+  inertia_kg_m2:
+    - value: 6e-8
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Motor Inertia
+      stated_unit: gmm^2
+      quote: T8-3+ R8-3+ 1.8 Nm / A 3.8 RPM / V 3.0 Ω 60 gmm^2 11 gmm^2
+      note: table cell rowspan 3 covering this model's group
+    - value: 5e-9
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Gear Inertia @ Motor
+      stated_unit: gmm^2
+      quote: T8-16+ R8-16+ 9.8 Nm / A 0.7 RPM / V 5 gmm^2
+      note: reflected to motor side
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Rated voltage
+      stated_unit: V
+      quote: While T-Series and R-Series actuators are rated running at 24V, they are capable of increased intermittent output at higher voltages.
+      note: rated running at 24V; increased intermittent output at higher voltages
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Max bus voltage
+      stated_unit: V
+      quote: While the actuators can be run at bus voltages up to 48V, the performance is limited in firmware to the equivalent to 36V
+      note: performance firmware-limited to the equivalent of 36V
+    - value: -48
+      kind: claimed
+      source: hebirobotics_com
+      vendor_term: Supply voltage range
+      stated_unit: V DC
+      quote: runs on anything from 24V to 48V DC and communicates using standard 10/100Mbps Ethernet
+      note: stated as "24-48"
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: hebirobotics_com
+      vendor_term: Supply voltage range
+      stated_unit: V DC
+      quote: runs on anything from 24V to 48V DC and communicates using standard 10/100Mbps Ethernet
+      note: stated as "24-48"
+  operating_temp_min_c:
+    - value: -10
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Operating temperature
+      stated_unit: degC
+      quote: "Operating temperature: -10° to 50° C"
+      note: stated as "-10 to 50"
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Operating temperature
+      stated_unit: degC
+      quote: "Operating temperature: -10° to 50° C"
+      note: stated as "-10 to 50"
+attributes:
+  encoder:
+    - value: multi-turn absolute, ±4 rotations (8 x 360°)
+      kind: claimed
+      source: docs_hebi_us
+      quote: The output encoder in these actuators is multi-turn absolute to +/- 4 rotations (8 x 360-degree total range).
+      note: output encoder
+  ip_rating:
+    - value: IP65
+      kind: claimed
+      source: docs_hebi_us
+      quote: T-Series Designed to IP 65
+      note: T-Series, 'Designed to IP 65'
+prices:
+  - amount: 3500
+    currency: USD
+    source: shophebi_com
+    quote: '"name":"T-Series Actuators - T8-16+ Actuator","public_title":"T8-16+ Actuator","options":["T8-16+ Actuator"],"price":350000'
+    note: shophebi.com variant SKU A-2475-08-16P; JSON 'price' is in cents (product page shows '$' prices)
+notes: "Requested X-Series is DISCONTINUED: docs.hebi.us states 'The X-Series Actuators are Discontinued' and hebirobotics.com/actuators says the X-Series 'have been replaced by the T-Series'; docs say the T5/T8 charts 'can be directly correlated to the corresponding X-Series Actuators'. T-Series substituted. Continuous/peak torque, max speed, mass and dimensions are NOT recorded: they are only in the T-Series datasheet PDF (https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf), speed-torque chart images, and the 'Actuator Performance Range' chart (https://docs.hebi.us/_images/resources/t-series/performance_range/Actuator_Performance_Range.png), which plots continuous/peak stall torque vs max speed as unlabelled markers (no numeric labels, so not transcribed). WebFetch of the datasheet PDF returned undecodable binary and the harness auto-saved a copy to the session tool-results dir; it was not opened or used. Legacy X-Series datasheet PDF (not opened): https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf. Shopify JSON also has \"weight\":907 for every variant — a shipping weight, not recorded as actuator mass. Quotes from docs.hebi.us tables are whitespace-normalised innerText (cells joined with spaces). The news page says 'Moving forward, all new T-Series and R-Series will be the \"+\" versions' and legacy units are offered 'at a 10% discount', yet the store JSON lists legacy and + T8 variants at the same price. Winding resistance/motor inertia from the T8-3+ row (rowspan 3)."

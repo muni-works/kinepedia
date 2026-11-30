@@ -38,6 +38,20 @@ export const SPECS: Record<string, { label: string; unit: string; desc: string }
   operating_temp_max_c: { label: "Operating temp, max", unit: "°C", desc: "Hottest it is rated to run" },
 };
 
+// how the spec sheet groups specs, in display order
+export const SPEC_GROUPS: { title: string; keys: string[] }[] = [
+  { title: "Torque", keys: ["peak_torque_nm", "rated_torque_nm", "stall_torque_nm", "backdrive_torque_nm"] },
+  { title: "Speed", keys: ["no_load_speed_rpm", "rated_speed_rpm"] },
+  {
+    title: "Electrical",
+    keys: ["nominal_voltage_v", "voltage_min_v", "voltage_max_v", "rated_current_a", "peak_current_a", "stall_current_a", "no_load_current_a", "standby_current_a", "rated_power_w", "torque_constant_nm_per_a", "kv_rpm_per_v", "back_emf_v_per_krpm", "resistance_ohm", "inductance_mh", "poles", "pole_pairs"],
+  },
+  { title: "Gearing", keys: ["gear_ratio", "backlash_arcmin", "inertia_kg_m2"] },
+  { title: "Size and mass", keys: ["mass_g", "outer_diameter_mm", "length_mm", "width_mm", "height_mm", "through_hole_mm"] },
+  { title: "Feedback", keys: ["encoder_counts_per_rev"] },
+  { title: "Loads and temperature", keys: ["max_radial_load_n", "max_axial_load_n", "operating_temp_min_c", "operating_temp_max_c"] },
+];
+
 export const ATTRIBUTES: Record<string, { label: string; desc: string }> = {
   ip_rating: { label: "IP rating", desc: "Protection against dust and water" },
   encoder: { label: "Encoder", desc: "How it senses position" },
@@ -67,7 +81,13 @@ export const VENDOR_MARK: Record<string, { color: string; shape: "circle" }> = {
   robotis: { color: "#7a2fa0", shape: "circle" },
   myactuator: { color: "#d4a900", shape: "circle" },
   damiao: { color: "#e87ba4", shape: "circle" },
+  // the only further hue that passes the checker against every other slot (--pairs all, as on a scatter);
+  // the remaining vendors share the neutral "other" tone below
+  unitree: { color: "#008300", shape: "circle" },
 };
+
+// any vendor without an assigned colour is drawn in a neutral "other" tone
+export const markOf = (slug: string) => VENDOR_MARK[slug] ?? { color: "#9a8f80", shape: "circle" as const };
 
 export const shapePath = (shape: string, x: number, y: number, r: number): string => {
   const p = (dx: number, dy: number) => `${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}`;

@@ -1,0 +1,79 @@
+schema_version: 0
+id: unitree/a1-motor
+vendor: Unitree
+model: A1 Motor
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - rs485
+sources:
+  unitree_com:
+    url: https://www.unitree.com/A1/motor
+    type: vendor
+    retrieved: 2026-11-29
+  shop_unitree_com:
+    url: https://shop.unitree.com/products/unitree-a1-motor
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  mass_g:
+    - value: 605
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight | 605g
+  peak_torque_nm:
+    - value: 33.5
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum Instantaneous Torque
+      stated_unit: N.m
+      quote: Maximum Instantaneous Torque | 33.5N·m
+  no_load_speed_rpm:
+    - value: 200.5352283
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum Joint Rotate Speed
+      stated_unit: rad/s
+      quote: Maximum Joint Rotate Speed | 21rad/s
+      note: joint (output) side
+  voltage_min_v:
+    - value: 20
+      kind: claimed
+      source: unitree_com
+      vendor_term: Working Voltage
+      stated_unit: V
+      quote: Working Voltage | 20～40V
+      note: stated as "20-40"
+  voltage_max_v:
+    - value: -40
+      kind: claimed
+      source: unitree_com
+      vendor_term: Working Voltage
+      stated_unit: V
+      quote: Working Voltage | 20～40V
+      note: stated as "20-40"
+  torque_constant_nm_per_a:
+    - value: 0.9287
+      kind: claimed
+      source: unitree_com
+      vendor_term: Torque Constant
+      stated_unit: N.m/A
+      quote: Torque Constant | 0.9287N·m/A
+  encoder_counts_per_rev:
+    - value: 32768
+      kind: claimed
+      source: unitree_com
+      vendor_term: Motor Encoder Resolution
+      stated_unit: bit
+      quote: Motor Encoder Resolution | 15bit
+prices:
+  - amount: 500
+    currency: USD
+    source: shop_unitree_com
+    quote: Unitree A1 Motor $500.00 USD
+    note: shop.unitree.com
+notes: "Unitree's A1 page gives no gear ratio, dimensions or rated torque. The page mentions 'Oversized Industrial Grade Crossed Roller Bearings'. Older product (A1 robot), but it is still listed under Components and sold in the shop. Spec-table quotes: where a quote spans table cells, the label cell and value cell(s) are joined with ' | ' (or, for store.westwoodrobotics.io rows and shop price lines, a single space); each cell's text is verbatim."

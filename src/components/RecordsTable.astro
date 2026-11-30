@@ -3,7 +3,7 @@
 import type { Actuator } from "../lib/data";
 import { vendorSlug } from "../lib/data";
 import { headline, nominalVoltages, topTorque, torqueDensity, fmt, type Headline } from "../lib/headline";
-import { VENDOR_MARK } from "../lib/specs";
+import { markOf } from "../lib/specs";
 
 interface Props {
   items: Actuator[];
@@ -80,7 +80,7 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
                 <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()}>
                   <th scope="row" class="left name" data-v={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`}>
                     <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                      <circle cx="8" cy="8" r="5" fill={VENDOR_MARK[r.slug].color} />
+                      <circle cx="8" cy="8" r="5" fill={markOf(r.slug).color} />
                     </svg>
                     <a href={`/a/${r.a.id}/`} data-card={r.a.id}>
                       {showVendor && <span class="vendor">{r.a.vendor}</span>} {r.a.model}

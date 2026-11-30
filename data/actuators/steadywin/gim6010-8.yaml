@@ -1,0 +1,416 @@
+schema_version: 0
+id: steadywin/gim6010-8
+vendor: Steadywin
+model: GIM6010-8
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - can
+sources:
+  14180476_s21i_faiusr_com:
+    url: https://14180476.s21i.faiusr.com/2/ABUIABACGAAgxr7y0QYotIOoyQUw1As4rQ8.jpg
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+  openelab_com:
+    url: https://openelab.com/products/steadywin-gim6010-8-brushless-gearmotor
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定电压(Rated voltage)
+      stated_unit: V
+      quote: 额定电压(Rated voltage) | V | 24 | 48
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: 48
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定电压(Rated voltage)
+      stated_unit: V
+      quote: 额定电压(Rated voltage) | V | 24 | 48
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table
+    - value: 24
+      kind: claimed
+      source: openelab_com
+      vendor_term: Nominal Voltage
+      stated_unit: V
+      quote: Nominal Voltage	24 V
+      note: OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电压范围(Voltage range)
+      stated_unit: V
+      quote: 电压范围(Voltage range) | V | 12~48 | 12~48
+      note: stated as "12~48"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: 12
+      kind: claimed
+      source: openelab_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range	12–56 V
+      note: stated as "12–56"; OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电压范围(Voltage range)
+      stated_unit: V
+      quote: 电压范围(Voltage range) | V | 12~48 | 12~48
+      note: stated as "12~48"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: 56
+      kind: claimed
+      source: openelab_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range	12–56 V
+      note: stated as "12–56"; OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+  rated_power_w:
+    - value: 158.4
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定功率(Rated power)
+      stated_unit: W
+      quote: 额定功率(Rated power) | W | 158.4 | 230.4
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: 230.4
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定功率(Rated power)
+      stated_unit: W
+      quote: 额定功率(Rated power) | W | 158.4 | 230.4
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table
+  rated_torque_nm:
+    - value: 4.85
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定扭矩(Rated torque)
+      stated_unit: N.M
+      quote: 额定扭矩(Rated torque) | N.M | 4.85 | 7.04
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table; output side (after reducer) implied; table does not state
+    - value: 7.04
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定扭矩(Rated torque)
+      stated_unit: N.M
+      quote: 额定扭矩(Rated torque) | N.M | 4.85 | 7.04
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table; output side (after reducer) implied; table does not state
+    - value: 5
+      kind: claimed
+      source: openelab_com
+      vendor_term: Nominal Torque
+      stated_unit: N·m
+      quote: Nominal Torque	5 N·m
+      note: OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+  peak_torque_nm:
+    - value: 12.39
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 堵转扭矩(Peak torque)
+      stated_unit: N.M
+      quote: 堵转扭矩(Peak torque) | N.M | 12.39 | 17.75
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table; Chinese term 堵转扭矩 literally = stall torque; the table's English label says 'Peak torque'. Output side (after reducer) implied by context.
+    - value: 17.75
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 堵转扭矩(Peak torque)
+      stated_unit: N.M
+      quote: 堵转扭矩(Peak torque) | N.M | 12.39 | 17.75
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table; Chinese term 堵转扭矩 literally = stall torque; the table's English label says 'Peak torque'. Output side (after reducer) implied by context.
+  rated_speed_rpm:
+    - value: 245
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速后额定转速 (Rated speed after reduce)
+      stated_unit: rpm
+      quote: 减速后额定转速 (Rated speed after reduce) | rpm | 245 | 239.5
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: 239.5
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速后额定转速 (Rated speed after reduce)
+      stated_unit: rpm
+      quote: 减速后额定转速 (Rated speed after reduce) | rpm | 245 | 239.5
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table
+    - value: 120
+      kind: claimed
+      source: openelab_com
+      vendor_term: Nominal Speed (Reduced)
+      stated_unit: RPM
+      quote: Nominal Speed (Reduced)	120 RPM
+      note: OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+  no_load_speed_rpm:
+    - value: 291.2
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速后最大转速 (Max speed after reduce)
+      stated_unit: rpm
+      quote: 减速后最大转速 (Max speed after reduce) | rpm | 291.2 | 298.4
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: 298.4
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速后最大转速 (Max speed after reduce)
+      stated_unit: rpm
+      quote: 减速后最大转速 (Max speed after reduce) | rpm | 291.2 | 298.4
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table
+    - value: 420
+      kind: claimed
+      source: openelab_com
+      vendor_term: Max Speed (Reduced)
+      stated_unit: RPM
+      quote: Max Speed (Reduced)	420 RPM
+      note: OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+  rated_current_a:
+    - value: 6.6
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定电流(Rated current)
+      stated_unit: A
+      quote: 额定电流(Rated current) | A | 6.6 | 4.8
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: 4.8
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 额定电流(Rated current)
+      stated_unit: A
+      quote: 额定电流(Rated current) | A | 6.6 | 4.8
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table
+    - value: 10.5
+      kind: claimed
+      source: openelab_com
+      vendor_term: Nominal Current
+      stated_unit: A
+      quote: Nominal Current	10.5 A
+      note: OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+  peak_current_a:
+    - value: 30.47
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 堵转电流(Peak current)
+      stated_unit: A
+      quote: 堵转电流(Peak current) | A | 30.47 | 19.5
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table; Chinese term 堵转电流 literally = stall current; English label says 'Peak current'.
+    - value: 19.5
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 堵转电流(Peak current)
+      stated_unit: A
+      quote: 堵转电流(Peak current) | A | 30.47 | 19.5
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table; Chinese term 堵转电流 literally = stall current; English label says 'Peak current'.
+  resistance_ohm:
+    - value: 0.44
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 线电阻(Line resistance)
+      stated_unit: Ω
+      quote: 线电阻(Line resistance) | Ω | 0.44 | 1.45
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: 1.45
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 线电阻(Line resistance)
+      stated_unit: Ω
+      quote: 线电阻(Line resistance) | Ω | 0.44 | 1.45
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table
+    - value: 0.42
+      kind: claimed
+      source: openelab_com
+      vendor_term: Phase Resistance
+      stated_unit: Ω
+      quote: Phase Resistance	0.42 Ω
+      note: OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+  inductance_mh:
+    - value: 230.77
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 线电感(Line inductance)
+      stated_unit: mH
+      quote: 线电感(Line inductance) | mH | 230.77 | 823.47
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: 823.47
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 线电感(Line inductance)
+      stated_unit: mH
+      quote: 线电感(Line inductance) | mH | 230.77 | 823.47
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table
+    - value: 0.34
+      kind: claimed
+      source: openelab_com
+      vendor_term: Phase Inductance
+      stated_unit: mH
+      quote: Phase Inductance	0.34 mH
+      note: OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+  torque_constant_nm_per_a:
+    - value: 0.61
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 扭矩常数(Torque constant)
+      stated_unit: N.M/A
+      quote: 扭矩常数(Torque constant) | N.M/A | 0.61 | 1.2
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: 1.2
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 扭矩常数(Torque constant)
+      stated_unit: N.M/A
+      quote: 扭矩常数(Torque constant) | N.M/A | 0.61 | 1.2
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table
+    - value: 0.47
+      kind: claimed
+      source: openelab_com
+      vendor_term: Torque Constant
+      stated_unit: N·m/A
+      quote: Torque Constant	0.47 N·m/A
+      note: OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+  pole_pairs:
+    - value: 14
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 极对数(Number of pole pairs)
+      stated_unit: Pairs
+      quote: 极对数(Number of pole pairs) | Pairs | 14 | 14
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+  gear_ratio:
+    - value: 8
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速比(Gear rate)
+      quote: 减速比(Gear rate) | / | 8:1 | 8:1
+      note: stated as "8:1"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 减速器齿轮背隙 (Reducer gear backlash)
+      stated_unit: arcmin
+      quote: 减速器齿轮背隙 (Reducer gear backlash) | arcmin | 15 | 15
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+  mass_g:
+    - value: 388
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电机重量带驱动 (Motor weight with driver)
+      stated_unit: g
+      quote: 电机重量带驱动 (Motor weight with driver) | g | 388.0 | 388.0
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+  outer_diameter_mm:
+    - value: 80
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电机尺寸带驱动 (Size with driver)
+      stated_unit: mm
+      quote: 电机尺寸带驱动 (Size with driver) | mm | Ø80*40 | Ø80*40
+      note: stated as "Ø80*40"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+  length_mm:
+    - value: 40
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 电机尺寸带驱动 (Size with driver)
+      stated_unit: mm
+      quote: 电机尺寸带驱动 (Size with driver) | mm | Ø80*40 | Ø80*40
+      note: stated as "Ø80*40"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+  max_axial_load_n:
+    - value: 200
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 轴向最大负载(Max.Axial load)
+      stated_unit: N
+      quote: 轴向最大负载(Max.Axial load) | N | 200 | 200
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+  max_radial_load_n:
+    - value: 800
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 径向最大负载(Max.Radial load)
+      stated_unit: N
+      quote: 径向最大负载(Max.Radial load) | N | 800 | 800
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+  encoder_counts_per_rev:
+    - value: 65536
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 板载编码器精度 (Resolution of the encoder on the driver)
+      stated_unit: bit
+      quote: 板载编码器精度 (Resolution of the encoder on the driver) | bit | 16bit | 16bit
+      note: stated as "16bit"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 工作温度范围(Working temperature)
+      stated_unit: ℃
+      quote: 工作温度范围(Working temperature) | ℃ | -20~+80 | -20~+80
+      note: stated as "-20~+80"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+  operating_temp_max_c:
+    - value: 80
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      vendor_term: 工作温度范围(Working temperature)
+      stated_unit: ℃
+      quote: 工作温度范围(Working temperature) | ℃ | -20~+80 | -20~+80
+      note: stated as "-20~+80"; transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+  stall_torque_nm:
+    - value: 11
+      kind: claimed
+      source: openelab_com
+      vendor_term: Stall Torque
+      stated_unit: N·m
+      quote: Stall Torque	11 N·m
+      note: OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+  stall_current_a:
+    - value: 23.4
+      kind: claimed
+      source: openelab_com
+      vendor_term: Stall Current
+      stated_unit: A
+      quote: Stall Current	23.4 A
+      note: OpenELAB spec table lists 'Driver Model SDC104' and nominal 24 V
+attributes:
+  gear_material:
+    - value: STEEL
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      quote: 减速器齿轮材料 (Reducer gear material) | / | STEEL | STEEL
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: STEEL
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      quote: 减速器齿轮材料 (Reducer gear material) | / | STEEL | STEEL
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table
+  ip_rating:
+    - value: IP54
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      quote: 防水防尘等级(Protection grade) | / | IP54 | IP54
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 24V column of table
+    - value: IP54
+      kind: claimed
+      source: 14180476_s21i_faiusr_com
+      quote: 防水防尘等级(Protection grade) | / | IP54 | IP54
+      note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table
+prices:
+  - amount: 131.99
+    currency: USD
+    source: openelab_com
+    quote: |-
+      Regular price
+      $142.99
+      Sale price
+      $131.99
+    note: default variant SKU SW-GIM6010-8-S68-2E-24V (Driver GDS68(24V), Dual Encoder, no brake); 'Duties & Customs Fees Included'; seen 2026-11-29
+  - amount: 142.99
+    currency: USD
+    source: openelab_com
+    quote: |-
+      Regular price
+      $142.99
+    note: same default variant; seen 2026-11-29
+notes: "Vendor product page has no text specs; vendor facts transcribed from spec-table image '6010-8.jpg' embedded on steadywin.cn/h-pd-115.html (https://14180476.s21i.faiusr.com/2/ABUIABACGAAgxr7y0QYotIOoyQUw1As4rQ8.jpg), which has two columns: rated voltage 24 V and 48 V (different windings - different Kt, resistance, current). Each fact's conditions names the column. TERMINOLOGY: '堵转扭矩(Peak torque)' = stall torque in Chinese. CONFLICTS vs OpenELAB (SDC104-driver spec table, 24V): rated torque 4.85 (vendor 24V) vs 5 N·m; stall 12.39 vs 11 N·m; rated speed 245 vs 120 rpm; max speed 291.2 vs 420 rpm; torque constant 0.61 vs 0.47; speed constant 11.54 vs 17.5 rpm/V; voltage range 12~48 vs 12–56 V; comms CAN vs CAN & Type-C. Line inductance values (230.77 / 823.47 mH) look like µH mislabeled as mH. Manual 'GIM6010-8使用说明手册_rev2.2' is a download - not opened."

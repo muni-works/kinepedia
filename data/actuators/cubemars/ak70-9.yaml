@@ -1,0 +1,185 @@
+schema_version: 0
+id: cubemars/ak70-9
+vendor: CubeMars
+model: AK70-9
+variant: V3.0 KV60
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - can
+sources:
+  cubemars_com:
+    url: https://www.cubemars.com/product/ak70-9-v3-0-kv60-robotic-actuator.html
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  outer_diameter_mm:
+    - value: 89
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Dimensions
+      stated_unit: mm
+      quote: Motor Dimensions Ф89*49mm
+      note: stated as "Ф89*49"; Core Data block
+  length_mm:
+    - value: 49
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Dimensions
+      stated_unit: mm
+      quote: Motor Dimensions Ф89*49mm
+      note: stated as "Ф89*49"; Core Data block
+  mass_g:
+    - value: 540
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight (g)540
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  peak_torque_nm:
+    - value: 29.2
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: Peak Torque (N·m)29.2
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  rated_torque_nm:
+    - value: 8.5
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque (N·m)8.5
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  peak_current_a:
+    - value: 23.8
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak Current
+      stated_unit: ADC
+      quote: Peak Current (ADC)23.8
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  rated_current_a:
+    - value: 6.25
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Current
+      stated_unit: ADC
+      quote: Rated Current (ADC)6.25
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage (V)48
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  no_load_speed_rpm:
+    - value: 320
+      kind: claimed
+      source: cubemars_com
+      vendor_term: No-Load Speed
+      stated_unit: rpm
+      quote: No-Load Speed (RPM)320
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  rated_speed_rpm:
+    - value: 260
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Speed
+      stated_unit: rpm
+      quote: Rated Speed (RPM)260
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  kv_rpm_per_v:
+    - value: 60
+      kind: claimed
+      source: cubemars_com
+      vendor_term: KV
+      stated_unit: RPM/V
+      quote: KV (RPM/V)60
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  torque_constant_nm_per_a:
+    - value: 0.159
+      kind: claimed
+      source: cubemars_com
+      vendor_term: KT
+      stated_unit: N.m/A
+      quote: KT (N·m/A)0.159
+      note: motor side presumably; not stated; 'Specification' table on product page (label and value in separate cells; quote joins them)
+  back_emf_v_per_krpm:
+    - value: 16.7
+      kind: claimed
+      source: cubemars_com
+      vendor_term: KE
+      stated_unit: V/kRPM
+      quote: KE (V/KRPM)16.7
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  resistance_ohm:
+    - value: 0.475
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase to Phase Resistance
+      stated_unit: ohm
+      quote: Phase to Phase Resistance (Ω)0.475
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  inductance_mh:
+    - value: 0.408
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase to Phase Inductance
+      stated_unit: mH
+      quote: Phase to Phase Inductance (mH)0.408
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  inertia_kg_m2:
+    - value: 0.0000866307
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rotor Inertia
+      stated_unit: g.cm2
+      quote: Rotor Inertia (gcm²)866.307
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  backdrive_torque_nm:
+    - value: 0.8
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Back Drive
+      stated_unit: N.m
+      quote: Back Drive (N·m)0.8
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  backlash_arcmin:
+    - value: 18
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Backlash (arcmin)18
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Operation Ambient Temperature
+      stated_unit: degC
+      quote: Operation Ambient Temperature-20~50℃
+      note: stated as "-20~50"; 'Specification' table on product page (label and value in separate cells; quote joins them)
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Operation Ambient Temperature
+      stated_unit: degC
+      quote: Operation Ambient Temperature-20~50℃
+      note: stated as "-20~50"; 'Specification' table on product page (label and value in separate cells; quote joins them)
+  rated_power_w:
+    - value: 231
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Power (W)
+      stated_unit: W
+      quote: AK70-9 V3.0 KV60 48 231 8.5 6.25 260 29.2 23.8 320 9:1 540 Ф89*49 Yes Dual
+      note: "from 'Product Comparison' table on same page (columns: Rated Voltage, Rated Power, Rated Torque, ...)"
+notes: "Description: '9:1 planetary gearbox'; cross-roller bearing; position/speed/torque/MIT modes. Spec table lists no 'Communication Method' row, only CAN/UART/Power connectors; protocols = CAN inferred from 'CAN Connector' row (UART connector also present). Price: after page scripts load the header shows '$398.90 ~ $498.90'; selecting Driver Board 'YES' shows $498.90; the 'NO' option could not be selected (unavailable), so $398.90 is presumably the no-driver-board price but unconfirmed. 21-bit encoder resolution is as published (unusually high vs AK45-36 16-bit)."

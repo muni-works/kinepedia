@@ -1,0 +1,144 @@
+schema_version: 0
+id: feetech/sts3250
+vendor: Feetech
+model: STS3250
+variant: 12V
+class: smart_servo
+transmission:
+  type: unknown
+interfaces:
+  - ttl
+sources:
+  web_archive_org:
+    url: https://web.archive.org/web/20250211055652/https://www.feetechrc.com/562636.html
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  voltage_min_v:
+    - value: 6
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Voltage Range
+      stated_unit: V
+      quote: "工作电压Operating Voltage Range: 6-12V"
+      note: stated as "6-12"
+  voltage_max_v:
+    - value: 12
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Voltage Range
+      stated_unit: V
+      quote: "工作电压Operating Voltage Range: 6-12V"
+      note: stated as "6-12"
+  stall_torque_nm:
+    - value: 4.903325
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Peak stall torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 12
+      quote: "堵转扭矩 Peak stall torque: 50kg.cm@12V"
+      note: at 12V
+  rated_torque_nm:
+    - value: 1.569064
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Rated torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 12
+      quote: "额定扭矩 Rated torque: 16kg.cm@12V"
+      note: at 12V
+  no_load_speed_rpm:
+    - value: 75.18796992
+      kind: claimed
+      source: web_archive_org
+      vendor_term: No load speed
+      stated_unit: s/60deg
+      conditions:
+        voltage_v: 12
+      quote: "空载速度 No load speed: 0.133sec/60°@12V"
+      note: at 12V
+  no_load_current_a:
+    - value: 0.28
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Runnig current(at no load)
+      stated_unit: mA
+      conditions:
+        voltage_v: 12
+      quote: "空载电流 Runnig current(at no load) : 280mA@12V"
+      note: at 12V
+  stall_current_a:
+    - value: 4.2
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Stall current
+      stated_unit: A
+      conditions:
+        voltage_v: 12
+      quote: "堵转电流 Stall current: 4.2A@12V"
+      note: at 12V
+  mass_g:
+    - value: 74.5
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Weight
+      stated_unit: g
+      tolerance: ±1 g
+      quote: "重量 Weight: 74.5± 1g"
+      note: ±1 g
+  width_mm:
+    - value: 45.22
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：45.22mm B：24.72mm C：35mm
+      note: stated as "45.22 x 24.72 x 35"; A x B x C
+  height_mm:
+    - value: 24.72
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：45.22mm B：24.72mm C：35mm
+      note: stated as "45.22 x 24.72 x 35"; A x B x C
+  length_mm:
+    - value: 35
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：45.22mm B：24.72mm C：35mm
+      note: stated as "45.22 x 24.72 x 35"; A x B x C
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Temperature Range
+      stated_unit: degC
+      quote: "运行温度 Operating Temperature Range: -20℃～60℃"
+      note: stated as "-20 to 60"
+  operating_temp_max_c:
+    - value: 60
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Temperature Range
+      stated_unit: degC
+      quote: "运行温度 Operating Temperature Range: -20℃～60℃"
+      note: stated as "-20 to 60"
+attributes:
+  motor_type:
+    - value: Coreless Motor
+      kind: claimed
+      source: web_archive_org
+      quote: "马达 Motor: Coreless Motor"
+  encoder:
+    - value: 12 bit magnetic coding sensor
+      kind: claimed
+      source: web_archive_org
+      quote: 12 bit high precision magnetic coding sensor
+      note: 12-bit
+notes: "Quotes are whitespace-normalised innerText (table cells joined). Vendor page read via Internet Archive snapshot (live feetechrc.com failed DNS resolution from both WebFetch and the browser pane this session); source_type 'vendor' refers to the vendor's own content, url is the archive snapshot actually read. Snapshot dated 2025-02-11 (most recent available via /web/2026/ redirect). The '0°' rocker phantom (horn free play) is the closest thing to a backlash figure; it is not labelled backlash. Gear ratio not published on page. Vendor spec PDF (not opened): https://www.feetechrc.com/Data/feetechrc/upload/file/20240120/6384135881578380868917773.pdf (STS3250-C001规格书--20240116.pdf). No price captured."

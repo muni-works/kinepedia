@@ -1,0 +1,210 @@
+schema_version: 0
+id: robstride/rs06
+vendor: RobStride
+model: RS06
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - can
+  - can_fd
+sources:
+  robstride_com:
+    url: https://robstride.com/products/robStride06
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  peak_torque_nm:
+    - value: 36
+      kind: claimed
+      source: robstride_com
+      vendor_term: Peak Load
+      stated_unit: N.m
+      quote: Peak Load 36 N.m
+      note: page is JavaScript-rendered; text read via browser pane
+  rated_torque_nm:
+    - value: 11
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load
+      stated_unit: N.m
+      quote: Rated Load 11 N.m
+      note: page is JavaScript-rendered; text read via browser pane
+  gear_ratio:
+    - value: 9
+      kind: claimed
+      source: robstride_com
+      vendor_term: Reduction Ratio
+      stated_unit: ratio
+      quote: "Reduction Ratio 9 : 1"
+      note: page is JavaScript-rendered; text read via browser pane
+  mass_g:
+    - value: 621
+      kind: claimed
+      source: robstride_com
+      vendor_term: Weight
+      stated_unit: g
+      tolerance: ± 10g
+      quote: Weight 621g ± 10g
+      note: ± 10g; page is JavaScript-rendered; text read via browser pane
+  width_mm:
+    - value: 88
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 88 x 88 x 49 mm
+      note: stated as "88 x 88 x 49"; page is JavaScript-rendered; text read via browser pane
+  height_mm:
+    - value: 88
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 88 x 88 x 49 mm
+      note: stated as "88 x 88 x 49"; page is JavaScript-rendered; text read via browser pane
+  length_mm:
+    - value: 49
+      kind: claimed
+      source: robstride_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 88 x 88 x 49 mm
+      note: stated as "88 x 88 x 49"; page is JavaScript-rendered; text read via browser pane
+  poles:
+    - value: 28
+      kind: claimed
+      source: robstride_com
+      vendor_term: Poles
+      stated_unit: poles
+      quote: Poles 28
+      note: page is JavaScript-rendered; text read via browser pane
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage 48 V
+      note: page is JavaScript-rendered; text read via browser pane
+  voltage_min_v:
+    - value: 15
+      kind: claimed
+      source: robstride_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 15-60 V
+      note: stated as "15-60"; page is JavaScript-rendered; text read via browser pane
+  voltage_max_v:
+    - value: 60
+      kind: claimed
+      source: robstride_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 15-60 V
+      note: stated as "15-60"; page is JavaScript-rendered; text read via browser pane
+  no_load_speed_rpm:
+    - value: 480
+      kind: claimed
+      source: robstride_com
+      vendor_term: No-load Speed
+      stated_unit: rpm
+      tolerance: ± 10%
+      quote: No-load Speed 480 rpm±10%
+      note: ± 10%; page is JavaScript-rendered; text read via browser pane
+  no_load_current_a:
+    - value: 0.98
+      kind: claimed
+      source: robstride_com
+      vendor_term: No-load Current
+      stated_unit: Arms
+      quote: No-load Current 0.98 Arms
+      note: page is JavaScript-rendered; text read via browser pane
+  rated_speed_rpm:
+    - value: 100
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load Speed
+      stated_unit: rpm
+      tolerance: ± 10%
+      quote: Rated Load Speed 100rpm ± 10%
+      note: ± 10%; page is JavaScript-rendered; text read via browser pane
+  rated_current_a:
+    - value: 14.3
+      kind: claimed
+      source: robstride_com
+      vendor_term: Rated Load Phase Current(Peak)
+      stated_unit: Apk
+      tolerance: ± 10%
+      quote: Rated Load Phase Current(Peak) 14.3 Apk±10%
+      note: ± 10%; page is JavaScript-rendered; text read via browser pane
+  peak_current_a:
+    - value: 57
+      kind: claimed
+      source: robstride_com
+      vendor_term: Max Load Phase Current(Peak)
+      stated_unit: Apk
+      tolerance: ± 10%
+      quote: Max Load Phase Current(Peak) 57 Apk±10%
+      note: ± 10%; page is JavaScript-rendered; text read via browser pane
+  back_emf_v_per_krpm:
+    - value: 7.6
+      kind: claimed
+      source: robstride_com
+      vendor_term: Back-EMF
+      stated_unit: Vrms/kRPM
+      quote: Back-EMF 7.6 Vrms/kRPM±10%
+      note: page is JavaScript-rendered; text read via browser pane
+  torque_constant_nm_per_a:
+    - value: 1.1
+      kind: claimed
+      source: robstride_com
+      vendor_term: Torque Constant
+      stated_unit: N.m/Arms
+      quote: Torque Constant 1.1 N.m/Arms
+      note: page is JavaScript-rendered; text read via browser pane
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: robstride_com
+      vendor_term: Encoder Resolution
+      stated_unit: bit
+      quote: Encoder Resolution 14bit (Single Absolute)
+      note: single-turn absolute; page is JavaScript-rendered; text read via browser pane
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: robstride_com
+      vendor_term: Temperature Range
+      stated_unit: degC
+      quote: Temperature Range -20~50 ℃
+      note: stated as "-20~50"; page is JavaScript-rendered; text read via browser pane
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: robstride_com
+      vendor_term: Temperature Range
+      stated_unit: degC
+      quote: Temperature Range -20~50 ℃
+      note: stated as "-20~50"; page is JavaScript-rendered; text read via browser pane
+attributes:
+  gear_material:
+    - value: Machined Steel
+      kind: claimed
+      source: robstride_com
+      quote: Gear Material Machined Steel
+      note: page is JavaScript-rendered; text read via browser pane
+  encoder:
+    - value: Magnetic Encoder
+      kind: claimed
+      source: robstride_com
+      quote: Encoder Type Magnetic Encoder
+      note: page is JavaScript-rendered; text read via browser pane
+prices:
+  - amount: 210
+    currency: USD
+    source: robstride_com
+    quote: RobStride 06 QDD 36N.m integrated actuator $210
+    note: listed on vendor product page; page is JavaScript-rendered; text read via browser pane
+notes: Vendor uses 'Peak Load' / 'Rated Load'. Gear type not stated (QDD with 'reducer', 9:1); transmission_type left null (likely planetary by analogy with RS02, unverified). No IP rating on page. Wire design '1 in 1 out'.

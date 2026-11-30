@@ -22,16 +22,61 @@ const VENDOR = {
   ROBOTIS: { slug: "robotis", cls: "smart_servo" },
   MyActuator: { slug: "myactuator", cls: "integrated_rotary" },
   Damiao: { slug: "damiao", cls: "integrated_rotary" },
+  Feetech: { slug: "feetech", cls: "smart_servo" },
 };
-const IFACE = [[/can ?fd/i, "can_fd"], [/^can( bus)?$/i, "can"], [/ethercat/i, "ethercat"], [/^ttl$/i, "ttl"], [/uart/i, "uart"], [/rs-?485/i, "rs485"], [/pwm/i, "pwm"]];
+// vendors not listed above get a slug from their name and count as integrated actuators
+const vendorInfo = (name) => VENDOR[name] ?? { slug: name.toLowerCase().replace(/robotics?$/i, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), cls: "integrated_rotary" };
+const NO_VARIANT = new Set(["HEBI Robotics", "Encos"]);
+const IFACE = [[/can ?fd/i, "can_fd"], [/^can( bus)?$/i, "can"], [/ethercat/i, "ethercat"], [/\bttl\b/i, "ttl"], [/uart/i, "uart"], [/rs-?485/i, "rs485"], [/pwm/i, "pwm"]];
 const TRANS = ["planetary", "harmonic", "cycloidal", "spur", "direct"];
 
 // [term regex, target, kind]. First match wins. target null = deliberately not stored.
 const RULES = [
-  [/protection level|ip rating/i, "attr:ip_rating"],
+  [/protection level|protection grade|ip rating/i, "attr:ip_rating"],
+  // interfaces come from the record's protocol list
+  [/^communication( mode)?$|^protocol type$/i, null],
+  // Westwood labels motor Kv as a speed constant
+  [/speed constant.*kv/i, "kv_rpm_per_v"],
+  // third batch (Unitree, mjbots, Westwood). Liquid-cooled figures are a different build; website labels
+  // Westwood swapped on one page; "instant peak" needs a >200 A supply
+  [/\blc\b|liquid|\[website label\]|instant peak|warranty|overheat|control (frequency|period|rate)|commutation|^model$|connection|data connector|housing|actuator type|peak power|operation environment|angle resolution|^rated torque \(air\/lc\)/i, undefined],
+  [/^(peak|stall) torque \(?\d+(\.\d+)?\s*s(ec)?\)?$|^stall torque \d+(\.\d+)?\s*sec$/i, "timed_torque"],
+  [/^peak torque \((prose|graph caption)\)$|^max(imum)? (\(stall\) |instantaneous )?torque( \((hero|prose)\))?$/i, "peak_torque_nm"],
+  [/^torque - indefinite$/i, "rated_torque_nm"],
+  [/^torque - \d+\s*s$/i, "peak_torque_nm"],
+  [/^max(imum)? \(no-load\) speed|^max(imum)? (joint rotate |rotational )?speed/i, "no_load_speed_rpm"],
+  [/^max(imum)? (phase |line )?current$/i, "peak_current_a"],
+  [/^(supply|working|input) voltage|^voltage input$/i, "voltage"],
+  [/^gear reduction$/i, "gear_ratio"],
+  [/^size \(|^size mm$/i, "dims"],
+  // fourth batch (more RobStride, Damiao, CubeMars, MyActuator)
+  [/^rated power v$|^price \(range\)$|motor constant|slots|winding|driving way|drive method|dielectric|certification|wiring mode|^e$|control (interface|modes)|tuning interface|encoder number|number of encoders?|continuous power|^can connector$|^can & power interface$|communication/i, undefined],
+  [/^supported range$/i, "voltage_range"],
+  [/undervoltage, min supply/i, "voltage_min_v"],
+  [/^maximum operating voltage$/i, "voltage_max_v"],
+  [/^length \(installation drawing\)$/i, "length_mm"],
+  [/^sale price$/i, "price"],
+  [/^price \(/i, "price"],
+  // second batch (Feetech, HEBI, Steadywin, Encos): skip what has no field or would be misread.
+  // speed constants here are output-side, not motor Kv; bus current and input power aren't the rated figures
+  [/without driver|bending moment|cross-moment|bus current|speed constant|input power|^power( output)?$|axial and radial|spring stiffness|efficiency|gear type|^case$|bearing|connector wire|horn|id range|limit angle|running degree|neutral|rocker|^feedback$|communication speed|brake|separate encoder|second encoder|double encoder/i, undefined],
+  [/^max(imum)?\.? bus voltage/i, "voltage_max_v"],
+  [/^max\.? ?speed|^peak speed/i, "no_load_speed_rpm"],
+  [/^peak stall torque$/i, "stall_torque_nm"],
+  [/^rated (stall|rotational) torque/i, "rated_torque_nm"],
+  [/current.*no.?load/i, "no_load_current_a"],
+  [/^gear rate$/i, "gear_ratio"],
+  [/^max\.? ?radial load|^radial load rating/i, "max_radial_load_n"],
+  [/^max\.? ?axial load|^axial load rating/i, "max_axial_load_n"],
+  [/^size with driver$|^motor (size|dimensions)$/i, "dims"],
+  [/^diameter$/i, "outer_diameter_mm"],
+  [/^thickness/i, "length_mm"],
+  [/hole diameter/i, "through_hole_mm"],
+  [/resolution of the encoder/i, "encoder_counts_per_rev"],
+  [/^output encoder$/i, "attr:encoder"],
   [/torque density|weight ratio|torque value|efficiency improvement/i, null],
   [/insulation|storage|humidity|using temperature|temperature sensor|temperature rise|time constant|noise|packing|baud|basic.*load rating|dynamic load|static load|compressive|tensile|accuracy|flange|hole location|callout|protection|second value/i, undefined],
-  [/back.?drive/i, "backdrive_torque_nm"],
+  [/back.?driv/i, "backdrive_torque_nm"],
   [/stall torque data/i, "stall_torque_nm"],
   [/estimated rated torque/i, "rated_torque_nm"],
   [/^(rated|nominal) (torque|load)(\s*\(cw\))?(\s*\(nm\))?$/i, "rated_torque_nm"],
@@ -78,9 +123,10 @@ const UNIT = (u) => (u ?? "").replace(/\s+/g, "").replace(/[．·]/g, ".").toLow
 const convert = (key, unit) => {
   const u = UNIT(unit);
   const table = {
-    _nm: [[/^(n\.?m|nm)?$/, 1]],
-    _rpm: [[/^(rpm|rev\/min|r\/min)?$/, 1]],
-    _v: [[/^v?$/, 1]],
+    _nm: [[/^(n\.?m|nm)?$/, 1], [/^kgf?\.?cm$/, 0.0980665]],
+    // hobby-servo speed: seconds per 60° of travel -> rpm = 10 / t
+    _rpm: [[/^(rpm|rev\/min|r\/min)?$/, 1], [/^(s|sec)\/60(deg|°)$/, "per60"], [/^rad\/s$/, 60 / (2 * Math.PI)], [/^deg\/s$/, 1 / 6]],
+    _v: [[/^v?(dc)?$/, 1]],
     _a: [[/^(a|apk|arms|adc|a\(rms\)|a\(peak\))?$/, 1], [/^ma$/, 1e-3]],
     _w: [[/^w?$/, 1]],
     torque_constant_nm_per_a: [[/^(n\.?m|nm)\/a/, 1]],
@@ -89,12 +135,12 @@ const convert = (key, unit) => {
     resistance_ohm: [[/^(ω|ohm)$/, 1], [/^m(ω|ohm)$/, 1e-3]],
     inductance_mh: [[/^mh$/, 1], [/^(uh|μh|µh)$/, 1e-3]],
     backlash_arcmin: [[/^arcmin(utes)?$/, 1], [/^(deg|°|degree)$/, 60], [/^arcsec$/, 1 / 60]],
-    inertia_kg_m2: [[/^kg\.?m(²|\^2|2)$/, 1], [/^kg\.?cm(²|\^2|2)$/, 1e-4], [/^g\.?cm(²|\^2|2)$/, 1e-7]],
+    inertia_kg_m2: [[/^kg\.?m(²|\^2|2)$/, 1], [/^kg\.?cm(²|\^2|2)$/, 1e-4], [/^g\.?cm(²|\^2|2)$/, 1e-7], [/^kg\.?mm(²|\^2|2)$/, 1e-6], [/^g\.?mm(²|\^2|2)$/, 1e-9]],
     mass_g: [[/^g$/, 1], [/^kg$/, 1000]],
     _mm: [[/^mm$/, 1]],
     _n: [[/^n$/, 1], [/^kn$/, 1000]],
     encoder_counts_per_rev: [[/^(pulse\/rev|cpr|counts|steps)$/, 1], [/^bit$/, "pow2"]],
-    _plain: [[/^(:1)?$/, 1]],
+    _plain: [[/^(:1|ratio|pairs|polepairs|poles|count)?$/, 1]],
   };
   const rows = table[key] ?? (key.endsWith("_nm") ? table._nm : key.endsWith("_rpm") ? table._rpm : key.endsWith("_v") ? table._v : key.endsWith("_a") ? table._a : key.endsWith("_w") ? table._w : key.endsWith("_mm") ? table._mm : key.endsWith("_n") ? table._n : table._plain);
   const hit = rows.find(([re]) => re.test(u));
@@ -103,8 +149,10 @@ const convert = (key, unit) => {
 
 const round = (n) => Number(n.toPrecision(10));
 const nums = (v) => (String(v).replace(/(\d),(\d{3})/g, "$1$2").match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
-const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slugify = (s) => s.toLowerCase().replace(/\+/g, "-plus").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const BOILER = /;?\s*(column '[^']*';?\s*)?transcribed (by eye )?from [^;]*?image '?[^;']*'? ?embedded in the (product )?page( \(not HTML text\)| \(https?:[^)]*\))/i;
+// later research batches phrase it differently; the note text is kept, only the source is tagged
+const IMAGE = /transcri\w* (by eye )?from [^;]*image/i;
 const FETCHED = /;?\s*HTML text on product page \(read via text-extracting fetch\)/i;
 
 const unmapped = {};
@@ -114,10 +162,11 @@ const bump = (vendor, why, f) => {
 };
 
 const build = (vendorName, a) => {
-  const v = VENDOR[vendorName];
+  const v = vendorInfo(vendorName);
   const dm = vendorName === "Damiao" ? a.model.match(/^(\S+)(?: (V[\d.]+))?$/) : null;
-  const sku = vendorName === "MyActuator" ? a.variant.split(" / ")[0] : dm ? dm[1] : a.model;
-  const variant = vendorName === "MyActuator" ? null : dm ? (dm[2] ?? null) : (a.variant?.replace(/ \(.*$/, "") ?? null);
+  const sku = vendorName === "MyActuator" ? (/^(RMD|EPS)-/.test(a.model) ? a.model : (a.variant ?? a.model).split(" / ")[0]) : dm ? dm[1] : a.model;
+  // HEBI and Encos "variants" in the research are researcher notes, not product variants
+  const variant = vendorName === "MyActuator" || NO_VARIANT.has(vendorName) ? null : dm ? (dm[2] ?? a.variant ?? null) : (a.variant?.replace(/ \(.*$/, "") ?? null);
   const id = `${v.slug}/${slugify(dm ? a.model : sku)}`;
 
   // sources keyed by hostname
@@ -139,7 +188,7 @@ const build = (vendorName, a) => {
 
   const push = (key, value, f, extra = {}) => {
     const cond = (f.conditions ?? "").trim();
-    const image = BOILER.test(cond);
+    const image = BOILER.test(cond) || IMAGE.test(cond);
     const text = cond.replace(BOILER, "").replace(FETCHED, "").replace(/^;\s*|;\s*$/g, "").trim();
     const src = sourceKey(f);
     if (image) sources[src].extraction = "image";
@@ -149,9 +198,9 @@ const build = (vendorName, a) => {
     if (volt && !/voltage/.test(key)) conditions.voltage_v = Number(volt[1]);
     const amp = text.match(/(?:,|current)\s*(\d+(?:\.\d+)?)\s*A(rms)?\b/);
     if (amp && /torque/.test(key)) conditions.current_a = Number(amp[1]);
-    const rpm = text.match(/at (\d+(?:\.\d+)?)\s*rpm/i);
+    const rpm = text.match(/at (\d+(?:\.\d+)?)\s*rpm/i) ?? f.vendor_term.match(/\((\d+(?:\.\d+)?)\s*rpm\)/i);
     if (rpm) conditions.speed_rpm = Number(rpm[1]);
-    const dur = text.match(/stall time (\d+(?:\.\d+)?)\s*s\b/i);
+    const dur = text.match(/stall time (\d+(?:\.\d+)?)\s*s\b/i) ?? (/torque/.test(key) ? f.vendor_term.match(/(\d+(?:\.\d+)?)\s*s(?:ec)?\b/i) : null);
     if (dur) conditions.duration_s = Number(dur[1]);
     const tol = text.match(/±\s*\d+(\.\d+)?\s*(%|g)?/);
     const claim = { value: round(value), kind: "claimed", source: src, vendor_term: f.vendor_term };
@@ -173,7 +222,9 @@ const build = (vendorName, a) => {
     if (/variant B \(with brake\)|E-B-D drawing/.test(f.conditions ?? "")) { bump(vendorName, "other SKU (brake variant)", f); continue; }
     const german = f.vendor_term.match(/^(?:Abtriebs|Phasen)\S*\s*\((.+)\)$/);
     const side = /^Abtriebs/.test(f.vendor_term) ? "output" : undefined;
-    const term = (german ? german[1].replace(/^output /, "") : f.vendor_term.split(" / ")[0]).trim();
+    // bilingual labels like "额定扭矩(Rated torque)": match on the English in the last parentheses
+    const english = /[一-鿿]/.test(f.vendor_term) ? f.vendor_term.match(/\(([^()]*[a-z][^()]*)\)?\s*$/i) : null;
+    const term = (german ? german[1].replace(/^output /, "") : english ? english[1] : f.vendor_term.split(" / ")[0]).trim();
     const rule = RULES.find(([re]) => re.test(term));
     if (!rule) { bump(vendorName, "no rule", f); continue; }
     const target = rule[1];
@@ -186,7 +237,7 @@ const build = (vendorName, a) => {
       if (/^[-\/]$/.test(value.trim())) continue; // vendor's "not fitted" cell
       const src = sourceKey(f);
       const cond = (f.conditions ?? "").trim();
-      if (BOILER.test(cond)) sources[src].extraction = "image";
+      if (BOILER.test(cond) || IMAGE.test(cond)) sources[src].extraction = "image";
       const note = cond.replace(BOILER, "").replace(/^;\s*|;\s*$/g, "").trim();
       const claim = { value, kind: "claimed", source: src, quote: f.quote };
       if (note) claim.note = note;
@@ -214,6 +265,17 @@ const build = (vendorName, a) => {
       push(hi, Number(range[2]), f, { note: stated, side });
       continue;
     }
+    if (target === "voltage" && n.length === 2 && /\d\s*(-|~|–|to)\s*\d/.test(String(f.value))) {
+      push("voltage_min_v", n[0], f, { note: stated, side });
+      push("voltage_max_v", n[1], f, { note: stated, side });
+      continue;
+    }
+    if (target === "timed_torque") {
+      const key = /^stall/i.test(term) ? "stall_torque_nm" : "peak_torque_nm";
+      if (n.length !== 1 || convert(key, f.unit) !== 1) { bump(vendorName, "timed torque unparsed", f); continue; }
+      push(key, n[0], f, { note: stated, side });
+      continue;
+    }
     if (target === "voltage") {
       if (n.length !== 1) { bump(vendorName, "multi-value", f); continue; }
       const c = f.conditions ?? "";
@@ -234,7 +296,8 @@ const build = (vendorName, a) => {
     if (value === null) { bump(vendorName, "multi-value", f); continue; }
     const factor = convert(target, f.unit);
     if (factor === null) { bump(vendorName, `unit? -> ${target}`, f); continue; }
-    push(target, factor === "pow2" ? 2 ** value : value * factor, f, { note: stated, side });
+    const converted = factor === "pow2" ? 2 ** value : factor === "per60" ? 10 / value : value * factor;
+    push(target, converted, f, { note: stated, side });
   }
 
   const interfaces = [...new Set((a.protocols ?? []).map((p) => IFACE.find(([re]) => re.test(p))?.[1]).filter(Boolean))];
@@ -267,11 +330,16 @@ const build = (vendorName, a) => {
   return { id, doc, counts: { raw: a.facts.length, claims: Object.values(specs).flat().length + Object.values(attributes).flat().length + prices.length } };
 };
 
-// refuse to overwrite hand-edited records
+// Two modes:
+//   --seed            the original one-off import; refuses if data/actuators/ has records
+//   --new <files...>  add NEW records from raw research files; never touches an existing file
+const newIdx = process.argv.indexOf("--new");
+const newFiles = newIdx >= 0 ? process.argv.slice(newIdx + 1) : null;
 const existing = existsSync(join(repo, "data", "actuators")) && readdirSync(join(repo, "data", "actuators")).length > 0;
-if (existing || !process.argv.includes("--seed")) {
-  console.error("convert.mjs is the one-off seed import and would overwrite data/actuators/.");
-  console.error("Use `node research/apply.mjs` to merge importer output into the existing records.");
+if (!newFiles && (existing || !process.argv.includes("--seed"))) {
+  console.error("convert.mjs would overwrite data/actuators/.");
+  console.error("Add new records with `node research/convert.mjs --new research/raw-new/<file>.json`,");
+  console.error("or merge importer output into existing records with `node research/apply.mjs`.");
   process.exit(1);
 }
 
@@ -310,10 +378,29 @@ const applyRetail = (doc, listings) => {
   for (const k of old) if (!used.has(k)) delete doc.sources[k];
 };
 
-for (const file of readdirSync(rawDir).filter((f) => f.endsWith(".json"))) {
-  const raw = JSON.parse(readFileSync(join(rawDir, file), "utf8"));
+const inputs = newFiles
+  ? newFiles.flatMap((f) => [JSON.parse(readFileSync(f, "utf8"))].flat())
+  : readdirSync(rawDir)
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => JSON.parse(readFileSync(join(rawDir, f), "utf8")));
+// "Encos (南京因克斯智能科技有限公司)" -> "Encos"; the legal name belongs in the vendor record
+for (const raw of inputs) raw.vendor = raw.vendor.replace(/\s*\([^)]*[一-鿿][^)]*\)/, "");
+// a model listed more than once (e.g. 7.4 V and 12 V versions) gets its variant in the file name
+const modelCount = {};
+for (const raw of inputs) for (const a of raw.actuators) modelCount[`${raw.vendor}|${a.model}`] = (modelCount[`${raw.vendor}|${a.model}`] ?? 0) + 1;
+for (const raw of inputs) {
   for (const a of raw.actuators) {
-    const { id, doc, counts } = build(raw.vendor, a);
+    const built = build(raw.vendor, a);
+    const { doc, counts } = built;
+    let id = built.id;
+    if (newFiles && a.variant && modelCount[`${raw.vendor}|${a.model}`] > 1) {
+      id = `${id}-${slugify(a.variant)}`;
+      doc.id = id;
+    }
+    if (newFiles && existsSync(join(repo, "data", "actuators", `${id}.yaml`))) {
+      console.log(`${id}\tskipped: record exists (edit it by hand or with apply.mjs)`);
+      continue;
+    }
     if (retail[id]) applyRetail(doc, retail[id]);
     if (cad[id] || usedIn[id]) {
       const { notes, ...rest } = doc;

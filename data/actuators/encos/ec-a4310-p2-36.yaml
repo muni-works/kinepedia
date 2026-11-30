@@ -1,0 +1,301 @@
+schema_version: 0
+id: encos/ec-a4310-p2-36
+vendor: Encos
+model: EC-A4310-P2-36
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - can
+  - can_fd
+sources:
+  encos_cn:
+    url: https://www.encos.cn/productinfo/57543.html?templateId=6217
+    type: vendor
+    retrieved: 2026-11-29
+  img_wanwang_xin:
+    url: https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+  aifitlab_com:
+    url: https://aifitlab.com/products/encos-ec-a4310-p2-36-motor
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  outer_diameter_mm:
+    - value: 56
+      kind: claimed
+      source: encos_cn
+      vendor_term: 直径 (diameter)
+      stated_unit: mm
+      quote: 直径：56mm
+    - value: 56
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 电机尺寸(外径×厚度)(Motor Size)
+      stated_unit: mm
+      quote: 电机尺寸(外径×厚度)(Motor Size) | mm | 56×60.5
+      note: stated as "56×60.5"; transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 56
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size	56×60.5 mm
+      note: stated as "56×60.5"; AIFITLAB spec table, EC-A4310-P2-36 column
+  length_mm:
+    - value: 60.5
+      kind: claimed
+      source: encos_cn
+      vendor_term: 厚度 (thickness/length)
+      stated_unit: mm
+      quote: 厚度：60.5mm
+    - value: 60.5
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 电机尺寸(外径×厚度)(Motor Size)
+      stated_unit: mm
+      quote: 电机尺寸(外径×厚度)(Motor Size) | mm | 56×60.5
+      note: stated as "56×60.5"; transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 60.5
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size	56×60.5 mm
+      note: stated as "56×60.5"; AIFITLAB spec table, EC-A4310-P2-36 column
+  rated_torque_nm:
+    - value: 12
+      kind: claimed
+      source: encos_cn
+      vendor_term: 额定堵转扭矩 (rated stall torque)
+      stated_unit: Nm
+      quote: 额定堵转扭矩：12Nm
+      note: "selector footnote: '所有数据均为典型值，具体参数以产品规格书为准' (typical values; datasheet governs)"
+    - value: 12
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定堵转扭矩(0RPM)(Rated Stall Torque)
+      stated_unit: Nm
+      conditions:
+        speed_rpm: 0
+      quote: 额定堵转扭矩(0RPM)(Rated Stall Torque) | Nm | 12
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 9
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定转动扭矩(50RPM)(Rated Rotational Torque)
+      stated_unit: Nm
+      conditions:
+        speed_rpm: 50
+      quote: 额定转动扭矩(50RPM)(Rated Rotational Torque) | Nm | 9
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 12
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Torque
+      stated_unit: Nm
+      quote: Rated Torque	12 Nm
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  peak_torque_nm:
+    - value: 36
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值扭矩 (peak torque)
+      stated_unit: Nm
+      quote: 峰值扭矩：36Nm
+      note: "selector footnote: '所有数据均为典型值，具体参数以产品规格书为准' (typical values; datasheet governs)"
+    - value: 36
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 峰值扭矩(Peak Torque)
+      stated_unit: Nm
+      quote: 峰值扭矩(Peak Torque) | Nm | 36
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 36
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Torque
+      stated_unit: Nm
+      quote: Peak Torque	36 Nm
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  no_load_speed_rpm:
+    - value: 167
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值转速 (peak speed)
+      stated_unit: rpm
+      quote: 峰值转速：167rpm
+      note: "selector footnote: '所有数据均为典型值，具体参数以产品规格书为准' (typical values; datasheet governs)"
+    - value: 167
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 峰值转速(Peak Speed)
+      stated_unit: RPM
+      quote: 峰值转速(Peak Speed) | RPM | 167
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 89
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Speed
+      stated_unit: RPM
+      quote: Peak Speed	89 RPM
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  mass_g:
+    - value: 382
+      kind: claimed
+      source: encos_cn
+      vendor_term: 重量 (weight)
+      stated_unit: g
+      quote: 重量：382g
+    - value: 382
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 电机重量(Weight)
+      stated_unit: g
+      quote: 电机重量(Weight) | g | 382
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 382
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight	382 g
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  gear_ratio:
+    - value: 36
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 减速比(Reduction Ratio)
+      quote: 减速比(Reduction Ratio) | - | 36
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 36
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio	36
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定电压(Rated Voltage)
+      stated_unit: V
+      quote: 额定电压(Rated Voltage) | V | 48
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 24
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage	24 V (Supports 48V)
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  rated_current_a:
+    - value: 6.8
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定相电流(Rated Phase Current)
+      stated_unit: A
+      quote: 额定相电流(Rated Phase Current) | A | 6.8
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 7.8
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Phase Current
+      stated_unit: A
+      quote: Rated Phase Current	7.8 A
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  rated_speed_rpm:
+    - value: 50
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定转速(Rated Speed)
+      stated_unit: RPM
+      quote: 额定转速(Rated Speed) | RPM | 50
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 75
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Speed
+      stated_unit: RPM
+      quote: Rated Speed	75 RPM
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  peak_current_a:
+    - value: 30
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 峰值相电流(Peak Phase Current)
+      stated_unit: A
+      quote: 峰值相电流(Peak Phase Current) | A | 30
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 30
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Phase Current
+      stated_unit: A
+      quote: Peak Phase Current	30 A
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  torque_constant_nm_per_a:
+    - value: 1.4
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 扭矩常数(Torque Constant)
+      stated_unit: Nm/A
+      quote: 扭矩常数(Torque Constant) | Nm/A | 1.4
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 1.4
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Torque Constant
+      stated_unit: Nm/A
+      quote: Torque Constant	1.4 Nm/A
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  backlash_arcmin:
+    - value: 18
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 减速器背隙(Backlash)
+      stated_unit: Arcmin
+      quote: 减速器背隙(Backlash) | Arcmin | 18
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 10
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Backlash	10 Arcmin
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  inertia_kg_m2:
+    - value: 0.000019
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 电机的转子惯量(The Rotor Inertia Of The Motor)
+      stated_unit: kgmm²
+      quote: 电机的转子惯量(The Rotor Inertia Of The Motor) | kgmm² | 19
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567784.jpg embedded on vendor product page https://www.encos.cn/productinfo/57543.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 0.000019
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: The Rotor Inertia Of The Motor
+      stated_unit: kg·mm²
+      quote: The Rotor Inertia Of The Motor	19 kgmm²
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+  rated_power_w:
+    - value: 156
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Power
+      stated_unit: W
+      quote: Rated Power	156 W
+      note: AIFITLAB spec table, EC-A4310-P2-36 column
+prices:
+  - amount: 700
+    currency: USD
+    source: aifitlab_com
+    quote: |-
+      Regular price
+      $700.00
+    note: AIFITLAB listing, base version (EC-A4310-P2-36 (CAN & Dual Encoder)), accessory kit 'NOT Include'; seen 2026-11-29
+notes: "Vendor breadcrumb '第一代行星系列'. Datasheet download https://www.encos.cn/filedownload/3063724 - not opened. CONFLICTS vendor vs AIFITLAB: rated voltage 48 V vs '24 V (Supports 48V)'; peak speed 167 vs 89 RPM (consistent with AIFITLAB quoting 24 V); rated speed 50 vs 75 RPM; bus current 5.5 vs 6.5 A; phase current 6.8 vs 7.8 A; power 264 vs 156 W; backlash 18 vs 10 arcmin. Stall 12 Nm, peak 36 Nm, Kt 1.4, 382 g, inertia 19 agree. Vendor rated input power 264 W = 48 V x 5.5 A."

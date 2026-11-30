@@ -4,7 +4,7 @@
 // A single WebGL renderer is reused; each model loads once and is cached.
 import { actuators, vendorSlug } from "../lib/data";
 import { topTorque, headline, torqueDensity, fmt } from "../lib/headline";
-import { VENDOR_MARK } from "../lib/specs";
+import { markOf } from "../lib/specs";
 import models from "../data/models.json";
 
 const glb = models as Record<string, { glb: string }>;
@@ -29,7 +29,7 @@ const data = Object.fromEntries(
         vendor: a.vendor,
         model: a.model,
         variant: a.variant,
-        color: VENDOR_MARK[vendorSlug(a)].color,
+        color: markOf(vendorSlug(a)).color,
         glb: glb[a.id]?.glb ?? null,
         specs: [
           top && { k: top.basis === "peak" ? "Peak torque" : "Stall torque", v: fmt(top.value), u: "N·m" },

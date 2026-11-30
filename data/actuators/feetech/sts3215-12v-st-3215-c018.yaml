@@ -1,0 +1,165 @@
+schema_version: 0
+id: feetech/sts3215-12v-st-3215-c018
+vendor: Feetech
+model: STS3215
+variant: 12V
+class: smart_servo
+transmission:
+  type: unknown
+interfaces:
+  - ttl
+sources:
+  web_archive_org:
+    url: https://web.archive.org/web/20260213193944/https://www.feetechrc.com/525603.html
+    type: vendor
+    retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/products/feetech-sts3215-c044-servo-7
+    type: reseller
+    retrieved: 2026-11-29
+  robotshop_com:
+    url: https://www.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  voltage_min_v:
+    - value: 4
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Voltage Range
+      stated_unit: V
+      quote: "工作电压Operating Voltage Range: 4-14V"
+      note: stated as "4-14"
+  voltage_max_v:
+    - value: 14
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Voltage Range
+      stated_unit: V
+      quote: "工作电压Operating Voltage Range: 4-14V"
+      note: stated as "4-14"
+  stall_torque_nm:
+    - value: 2.941995
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Peak stall torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 12
+      quote: "堵转扭矩 Peak stall torque: 30kg.cm@12V"
+      note: at 12V
+  rated_torque_nm:
+    - value: 0.980665
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Rated torque
+      stated_unit: kg.cm
+      conditions:
+        voltage_v: 12
+      quote: "额定扭矩 Rated torque: 10kg.cm@12V"
+      note: at 12V
+  no_load_speed_rpm:
+    - value: 45.04504505
+      kind: claimed
+      source: web_archive_org
+      vendor_term: No load speed
+      stated_unit: s/60deg
+      conditions:
+        voltage_v: 12
+      quote: "空载速度 No load speed: 0.222sec/60°@12V"
+      note: at 12V
+  no_load_current_a:
+    - value: 0.18
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Runnig current(at no load)
+      stated_unit: mA
+      conditions:
+        voltage_v: 12
+      quote: "空载电流 Runnig current(at no load) : 180 mA@12V"
+      note: at 12V
+  stall_current_a:
+    - value: 2.7
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Stall current
+      stated_unit: A
+      conditions:
+        voltage_v: 12
+      quote: "堵转电流 Stall current: 2.7A@12V"
+      note: at 12V
+  mass_g:
+    - value: 55
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Weight
+      stated_unit: g
+      tolerance: ±1 g
+      quote: "重量 Weight: 55± 1g"
+      note: tolerance ±1 g
+  width_mm:
+    - value: 45.2
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：45.2mm B：24.7mm C：35mm
+      note: stated as "45.2 x 24.7 x 35"; A x B x C per drawing
+  height_mm:
+    - value: 24.7
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：45.2mm B：24.7mm C：35mm
+      note: stated as "45.2 x 24.7 x 35"; A x B x C per drawing
+  length_mm:
+    - value: 35
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：45.2mm B：24.7mm C：35mm
+      note: stated as "45.2 x 24.7 x 35"; A x B x C per drawing
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Temperature Range
+      stated_unit: degC
+      quote: "运行温度 Operating Temperature Range: -20℃～60℃"
+      note: stated as "-20 to 60"
+  operating_temp_max_c:
+    - value: 60
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Operating Temperature Range
+      stated_unit: degC
+      quote: "运行温度 Operating Temperature Range: -20℃～60℃"
+      note: stated as "-20 to 60"
+  gear_ratio:
+    - value: 345
+      kind: claimed
+      source: openelab_io
+      vendor_term: Gear ratio
+      quote: STS3215-C018	12 V	345:1	30 kg·cm	10 kg·cm	0.222 s/60°
+      note: stated as "345:1"; reseller comparison table, C018 row
+attributes:
+  motor_type:
+    - value: Core Motor
+      kind: claimed
+      source: web_archive_org
+      quote: "马达 Motor: Core Motor"
+  encoder:
+    - value: 12 bit magnetic coding sensor
+      kind: claimed
+      source: web_archive_org
+      quote: 12 bit high precision magnetic coding sensor
+      note: 12-bit
+prices:
+  - amount: 31.71
+    currency: USD
+    source: robotshop_com
+    quote: "Price: 31.71 USD"
+    note: RobotShop US, SKU RB-Fit-155, 'Available on backorder'
+notes: "Quotes are whitespace-normalised innerText (table cells joined). Vendor page read via Internet Archive snapshot (live feetechrc.com failed DNS resolution from both WebFetch and the browser pane this session); source_type 'vendor' refers to the vendor's own content, url is the archive snapshot actually read. Gear ratio not stated on vendor page; 345:1 comes from OpenELAB's comparison table. Detailed spec PDF linked from vendor page (not opened): https://www.feetechrc.com/Data/feetechrc/upload/file/20240507/6385067068652648096680943.pdf (ST-3215-C018-串型规格书-20230720.pdf). RobotShop price/quote came via WebFetch's text extraction (browser load blocked by Cloudflare challenge, not bypassed); RobotShop page lists no other numeric specs. Description lists 'current' and 'temperature' among feedback but the Feedback row omits temperature."

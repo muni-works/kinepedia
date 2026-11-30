@@ -84,7 +84,7 @@ const summary = (a: Actuator) => {
 };
 ---
 
-<Base crumbs={[slug]} title={`${name} actuators — actuator.wiki`} description={`${items.length} ${name} actuators with sourced specs, prices and 3D models.`}>
+<Base crumbs={[name]} title={`${name} actuators — actuator.wiki`} description={`${items.length} ${name} actuators with sourced specs, prices and 3D models.`}>
   <header class="head">
     <h1 class="display">{name}</h1>
     {record?.summary && <p class="reading">{record.summary}</p>}

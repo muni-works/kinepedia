@@ -1,0 +1,301 @@
+schema_version: 0
+id: encos/ec-a8112-p1-18
+vendor: Encos
+model: EC-A8112-P1-18
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - can
+  - can_fd
+sources:
+  encos_cn:
+    url: https://www.encos.cn/productinfo/57074.html?templateId=6217
+    type: vendor
+    retrieved: 2026-11-29
+  img_wanwang_xin:
+    url: https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+  aifitlab_com:
+    url: https://aifitlab.com/products/encos-ec-a8112-p1-18-motor
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  outer_diameter_mm:
+    - value: 105
+      kind: claimed
+      source: encos_cn
+      vendor_term: 直径 (diameter)
+      stated_unit: mm
+      quote: 直径：105mm
+    - value: 105
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 电机尺寸(外径×厚度)(Motor Size)
+      stated_unit: mm
+      quote: 电机尺寸(外径×厚度)(Motor Size) | mm | 105x53
+      note: stated as "105x53"; transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 105
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size	105x53 mm
+      note: stated as "105x53"; AIFITLAB spec table, EC-A8112-P1-18 column
+  length_mm:
+    - value: 53
+      kind: claimed
+      source: encos_cn
+      vendor_term: 厚度 (thickness/length)
+      stated_unit: mm
+      quote: 厚度：53mm
+    - value: 53
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 电机尺寸(外径×厚度)(Motor Size)
+      stated_unit: mm
+      quote: 电机尺寸(外径×厚度)(Motor Size) | mm | 105x53
+      note: stated as "105x53"; transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 53
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size	105x53 mm
+      note: stated as "105x53"; AIFITLAB spec table, EC-A8112-P1-18 column
+  rated_torque_nm:
+    - value: 20
+      kind: claimed
+      source: encos_cn
+      vendor_term: 额定堵转扭矩 (rated stall torque)
+      stated_unit: Nm
+      quote: 额定堵转扭矩：20Nm
+      note: "selector footnote: '所有数据均为典型值，具体参数以产品规格书为准' (typical values; datasheet governs)"
+    - value: 20
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定堵转扭矩(0RPM)(Rated Stall Torque)
+      stated_unit: Nm
+      conditions:
+        speed_rpm: 0
+      quote: 额定堵转扭矩(0RPM)(Rated Stall Torque) | Nm | 20
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 17.5
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定转动扭矩(50RPM)(Rated Rotational Torque)
+      stated_unit: Nm
+      conditions:
+        speed_rpm: 50
+      quote: 额定转动扭矩(50RPM)(Rated Rotational Torque) | Nm | 17.5
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 30
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Torque
+      stated_unit: Nm
+      quote: Rated Torque	30 Nm
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  peak_torque_nm:
+    - value: 90
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值扭矩 (peak torque)
+      stated_unit: Nm
+      quote: 峰值扭矩：90Nm
+      note: "selector footnote: '所有数据均为典型值，具体参数以产品规格书为准' (typical values; datasheet governs)"
+    - value: 90
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 峰值扭矩(Peak Torque)
+      stated_unit: Nm
+      quote: 峰值扭矩(Peak Torque) | Nm | 90
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 90
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Torque
+      stated_unit: Nm
+      quote: Peak Torque	90 Nm
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  no_load_speed_rpm:
+    - value: 157
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值转速 (peak speed)
+      stated_unit: rpm
+      quote: 峰值转速：157rpm
+      note: "selector footnote: '所有数据均为典型值，具体参数以产品规格书为准' (typical values; datasheet governs)"
+    - value: 157
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 峰值转速(Peak Speed)
+      stated_unit: RPM
+      quote: 峰值转速(Peak Speed) | RPM | 157
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 157
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Speed
+      stated_unit: RPM
+      quote: Peak Speed	157 RPM
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  mass_g:
+    - value: 868
+      kind: claimed
+      source: encos_cn
+      vendor_term: 重量 (weight)
+      stated_unit: g
+      quote: 重量：868g
+    - value: 868
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 电机重量(Weight)
+      stated_unit: g
+      quote: 电机重量(Weight) | g | 868
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 868
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight	868 g
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  gear_ratio:
+    - value: 18
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 减速比(Reduction Ratio)
+      quote: 减速比(Reduction Ratio) | - | 18
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 18
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio	18
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定电压(Rated Voltage)
+      stated_unit: V
+      quote: 额定电压(Rated Voltage) | V | 48
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 48
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage	48 V
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  rated_current_a:
+    - value: 10.5
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定相电流(Rated Phase Current)
+      stated_unit: A
+      quote: 额定相电流(Rated Phase Current) | A | 10.5
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 15.9
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Phase Current
+      stated_unit: A
+      quote: Rated Phase Current	15.9 A
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  rated_speed_rpm:
+    - value: 50
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定转速(Rated Speed)
+      stated_unit: RPM
+      quote: 额定转速(Rated Speed) | RPM | 50
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 155
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Speed
+      stated_unit: RPM
+      quote: Rated Speed	155 RPM
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  peak_current_a:
+    - value: 60
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 峰值相电流(Peak Phase Current)
+      stated_unit: A
+      quote: 峰值相电流(Peak Phase Current) | A | 60
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 60
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Phase Current
+      stated_unit: A
+      quote: Peak Phase Current	60 A
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  torque_constant_nm_per_a:
+    - value: 2.1
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 扭矩常数(Torque Constant)
+      stated_unit: Nm/A
+      quote: 扭矩常数(Torque Constant) | Nm/A | 2.1
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 2.1
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Torque Constant
+      stated_unit: Nm/A
+      quote: Torque Constant	2.1 Nm/A
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  backlash_arcmin:
+    - value: 18
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 减速器背隙(Backlash)
+      stated_unit: Arcmin
+      quote: 减速器背隙(Backlash) | Arcmin | 18
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 12
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Backlash	12 Arcmin
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  inertia_kg_m2:
+    - value: 0.000149
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 电机的转子惯量(The Rotor Inertia Of The Motor)
+      stated_unit: kgmm²
+      quote: 电机的转子惯量(The Rotor Inertia Of The Motor) | kgmm² | 149
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177567791.jpg embedded on vendor product page https://www.encos.cn/productinfo/57074.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 0.00015
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: The Rotor Inertia Of The Motor
+      stated_unit: kg·mm²
+      quote: The Rotor Inertia Of The Motor	150 kgmm²
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+  rated_power_w:
+    - value: 638.4
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Power
+      stated_unit: W
+      quote: Rated Power	638.4 W
+      note: AIFITLAB spec table, EC-A8112-P1-18 column
+prices:
+  - amount: 1000
+    currency: USD
+    source: aifitlab_com
+    quote: |-
+      Regular price
+      $1,000.00
+    note: AIFITLAB listing, base version (EC-A8112-P1-18 (CAN & Dual Encoder)), accessory kit 'NOT Include'; seen 2026-11-29
+notes: "Vendor page (breadcrumb '第一代行星系列' = gen-1 planetary series; '更新时间：2026/11/19') shows 6 text fields plus a bilingual 性能参数 spec-table image (8333x8767) transcribed here. Datasheet is a download (https://www.encos.cn/filedownload/3063727) - not opened. CONFLICTS vendor image vs reseller AIFITLAB: rated torque - vendor gives 额定堵转扭矩(0RPM) 20 Nm and 额定转动扭矩(50RPM) 17.5 Nm vs AIFITLAB 'Rated Torque 30 Nm'; rated speed 50 vs 155 RPM; rated bus current 3.14 vs 13.3 A; rated phase current 10.5 vs 15.9 A; rated power 150.7 (input) vs 638.4 W; backlash 18 vs 12 arcmin; rotor inertia 149 vs 150 kgmm²; baud 1M/5M + optional CAN FD (vendor) vs 1M. Peak torque 90, peak speed 157, peak current 60 A, Kt 2.1, weight 868 g agree. AIFITLAB appears to use an older/different rating convention. Price only from AIFITLAB (USD 1,000)."

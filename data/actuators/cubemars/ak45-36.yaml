@@ -1,0 +1,198 @@
+schema_version: 0
+id: cubemars/ak45-36
+vendor: CubeMars
+model: AK45-36
+variant: V3.0 KV80
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - can
+sources:
+  cubemars_com:
+    url: https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  outer_diameter_mm:
+    - value: 55
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Size mm
+      stated_unit: mm
+      quote: Size mm φ55*56.5
+      note: stated as "φ55*56.5"; diameter 55 x length 56.5; 'Specification' table on product page (label and value in separate cells; quote joins them)
+  length_mm:
+    - value: 56.5
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Size mm
+      stated_unit: mm
+      quote: Size mm φ55*56.5
+      note: stated as "φ55*56.5"; diameter 55 x length 56.5; 'Specification' table on product page (label and value in separate cells; quote joins them)
+  mass_g:
+    - value: 349
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Weight g
+      stated_unit: g
+      quote: Weight g 349
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  gear_ratio:
+    - value: 36
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Reduction Ratio
+      stated_unit: ratio
+      quote: Reduction Ratio 36:1
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  pole_pairs:
+    - value: 14
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Pole Pairs
+      stated_unit: pole pairs
+      quote: Pole Pairs 14
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  encoder_counts_per_rev:
+    - value: 65536
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Inner Loop Encoder Resolution
+      stated_unit: bit
+      quote: Inner Loop Encoder Resolution 16bit
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  rated_torque_nm:
+    - value: 8
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque N·m 8
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  peak_torque_nm:
+    - value: 24
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: Peak Torque N·m 24
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  rated_speed_rpm:
+    - value: 40
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Speed
+      stated_unit: rpm
+      quote: Rated Speed RPM 40
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  no_load_speed_rpm:
+    - value: 52
+      kind: claimed
+      source: cubemars_com
+      vendor_term: No-Load Speed
+      stated_unit: rpm
+      quote: No-Load Speed RPM 52
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  rated_current_a:
+    - value: 2
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Current
+      stated_unit: A
+      quote: Rated Current A 2
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  peak_current_a:
+    - value: 6.5
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak Current
+      stated_unit: A
+      quote: Peak Current A 6.5
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  torque_constant_nm_per_a:
+    - value: 0.11
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Torque Constant
+      stated_unit: N.m/A
+      quote: Torque Constant N·m/A 0.11
+      note: motor side presumably (0.11 x 36 = ~4 output); not stated; 'Specification' table on product page (label and value in separate cells; quote joins them)
+  back_emf_v_per_krpm:
+    - value: 12.5
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Back-EMF Constant
+      stated_unit: V/kRPM
+      quote: Back-EMF Constant V/kRPM 12.5
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  backlash_arcmin:
+    - value: 12
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Backlash arcmin 12
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  backdrive_torque_nm:
+    - value: 0.8
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Backdrivable Torque
+      stated_unit: N.m
+      quote: Backdrivable Torque N·m 0.8
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  inertia_kg_m2:
+    - value: 0.00001819
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rotor Inertia
+      stated_unit: g.cm2
+      quote: Rotor Inertia g·cm² 181.9
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  resistance_ohm:
+    - value: 1.8
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase Resistance
+      stated_unit: mohm
+      quote: Phase Resistance mΩ 1800
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  inductance_mh:
+    - value: 1.1
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase Inductance
+      stated_unit: uH
+      quote: Phase Inductance uH 1100
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Operating Ambient Temperature
+      stated_unit: degC
+      quote: Operating Ambient Temperature ℃ -20~50
+      note: stated as "-20~50"; 'Specification' table on product page (label and value in separate cells; quote joins them)
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Operating Ambient Temperature
+      stated_unit: degC
+      quote: Operating Ambient Temperature ℃ -20~50
+      note: stated as "-20~50"; 'Specification' table on product page (label and value in separate cells; quote joins them)
+attributes:
+  encoder:
+    - value: Magnetic Encoder MT6835
+      kind: claimed
+      source: cubemars_com
+      quote: Inner Loop Encoder Type Magnetic Encoder MT6835
+      note: "'Specification' table on product page (label and value in separate cells; quote joins them)"
+prices:
+  - amount: 185.9
+    currency: USD
+    source: cubemars_com
+    quote: AK45-36 V3.0 KV80 $185.90
+    note: vendor web store price on product page
+notes: "Description: '36:1 planetary gear reduction'; SERVO and MIT control modes. Spec table states 'Communication Method CAN'; a UART connector (A1257WR-S-3P) is also listed (serial cable in packing list) but not as a communication method, so protocols = CAN only. Price $185.90 confirmed with Model selector on 'AK45-36 V3.0' (the 'AK45-36' option links to a different page). Vendor label typo 'Rated Power V 24' (rated voltage). Product page also offers the older non-V3.0 'AK45-36' (comparison table on page: AK45-36 KV80 24V, 33W, 340 g, φ55*54, single encoder) - not separately captured. Search snippets also showed store.cubemars.com listing; not used. Manuals are PDFs on the Support and Downloads tab (not fetched)."

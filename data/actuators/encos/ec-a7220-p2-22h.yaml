@@ -1,0 +1,157 @@
+schema_version: 0
+id: encos/ec-a7220-p2-22h
+vendor: Encos
+model: EC-A7220-P2-22H
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - can
+  - can_fd
+sources:
+  encos_cn:
+    url: https://www.encos.cn/productinfo/308469.html?templateId=6217
+    type: vendor
+    retrieved: 2026-11-29
+  img_wanwang_xin:
+    url: https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+specs:
+  outer_diameter_mm:
+    - value: 88
+      kind: claimed
+      source: encos_cn
+      vendor_term: 直径 (diameter)
+      stated_unit: mm
+      quote: 直径：88mm
+  rated_torque_nm:
+    - value: 38
+      kind: claimed
+      source: encos_cn
+      vendor_term: 额定堵转扭矩 (rated stall torque)
+      stated_unit: Nm
+      quote: 额定堵转扭矩：38Nm
+      note: "selector footnote: '所有数据均为典型值，具体参数以产品规格书为准' (typical values; datasheet governs)"
+    - value: 38
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定堵转扭矩(0RPM)(Rated Stall Torque)
+      stated_unit: Nm
+      conditions:
+        speed_rpm: 0
+      quote: 额定堵转扭矩(0RPM)(Rated Stall Torque) | Nm | 38
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+    - value: 25
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定转动扭矩(50RPM)(Rated Rotational Torque)
+      stated_unit: Nm
+      conditions:
+        speed_rpm: 50
+      quote: 额定转动扭矩(50RPM)(Rated Rotational Torque) | Nm | 25
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  peak_torque_nm:
+    - value: 160
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值扭矩 (peak torque)
+      stated_unit: Nm
+      quote: 峰值扭矩：160Nm
+      note: "selector footnote: '所有数据均为典型值，具体参数以产品规格书为准' (typical values; datasheet governs)"
+    - value: 160
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 峰值扭矩(Peak Torque)
+      stated_unit: Nm
+      quote: 峰值扭矩(Peak Torque) | Nm | 160
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  no_load_speed_rpm:
+    - value: 264
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值转速 (peak speed)
+      stated_unit: rpm
+      quote: 峰值转速：264rpm
+      note: "selector footnote: '所有数据均为典型值，具体参数以产品规格书为准' (typical values; datasheet governs)"
+    - value: 264
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 峰值转速(Peak Speed)
+      stated_unit: RPM
+      quote: 峰值转速(Peak Speed) | RPM | 264
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  nominal_voltage_v:
+    - value: 72
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定电压(Rated Voltage)
+      stated_unit: V
+      quote: 额定电压(Rated Voltage) | V | 72
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  rated_speed_rpm:
+    - value: 50
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定转速(Rated Speed)
+      stated_unit: RPM
+      quote: 额定转速(Rated Speed) | RPM | 50
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  rated_current_a:
+    - value: 20
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 额定相电流(Rated Phase Current)
+      stated_unit: A
+      quote: 额定相电流(Rated Phase Current) | A | 20
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  peak_current_a:
+    - value: 100
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 峰值相电流(Peak Phase Current)
+      stated_unit: A
+      quote: 峰值相电流(Peak Phase Current) | A | 100
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  torque_constant_nm_per_a:
+    - value: 1.9
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 扭矩常数(Torque Constant)
+      stated_unit: Nm/A
+      quote: 扭矩常数(Torque Constant) | Nm/A | 1.9
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  gear_ratio:
+    - value: 22
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 减速比(Reduction Ratio)
+      quote: 减速比(Reduction Ratio) | - | 22
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  backlash_arcmin:
+    - value: 18
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 减速器背隙(Reducer Backlash)
+      stated_unit: Arcmin
+      quote: 减速器背隙(Reducer Backlash) | Arcmin | ≤18
+      note: stated as "≤18"; transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  through_hole_mm:
+    - value: 5.2
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 中空孔直径(Hole Diameter)
+      stated_unit: mm
+      quote: 中空孔直径(Hole Diameter) | mm | 5.2
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  inertia_kg_m2:
+    - value: 0.000062
+      kind: claimed
+      source: img_wanwang_xin
+      vendor_term: 电机的转子惯量(The Rotor Inertia Of The Motor)
+      stated_unit: kgmm²
+      quote: 电机的转子惯量(The Rotor Inertia Of The Motor) | kgmm² | 62
+      note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+notes: "Gen-2 model (breadcrumb '第二代行星系列' = 2nd-gen planetary series; '更新时间：2026/11/20'), hollow ('H'), 72 V rated. Added so the set includes a current gen-2 part. Spec-table image is 4167x5402, fully visible in one view. No reseller listing checked. Downloads (not opened): datasheet https://www.encos.cn/filedownload/3063897; 3D A/B/C /filedownload/3033120, 3033121, 3045962; '使用手册下载' link is empty (/filedownload/). Vendor page text says thickness for B and C is 74mm '带电源接口'; the image also lists 88×64 without power connector for B/C and 88×67.8 for A. Gen-2 table has no torque-density row."

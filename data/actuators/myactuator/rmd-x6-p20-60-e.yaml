@@ -1,0 +1,274 @@
+schema_version: 0
+id: myactuator/rmd-x6-p20-60-e
+vendor: MyActuator
+model: RMD-X6-P20-60-E
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - ethercat
+  - can
+sources:
+  myactuator_com:
+    url: https://www.myactuator.com/x6-60details
+    type: vendor
+    retrieved: 2026-11-29
+    extraction: image
+  openelab_io:
+    url: https://openelab.io/products/myactuator-rmd-x6-p20-actuator
+    type: reseller
+    retrieved: 2026-11-29
+specs:
+  gear_ratio:
+    - value: 19.612
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Reduction Ratio
+      stated_unit: ratio
+      quote: Reduction Ratio — 19.612
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: Input Voltage V 48
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  voltage_min_v:
+    - value: 20
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range V 20-55
+      note: stated as "20-55"; transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  voltage_max_v:
+    - value: 55
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range V 20-55
+      note: stated as "20-55"; transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+    - value: 55
+      kind: claimed
+      source: myactuator_com
+      vendor_term: maximum operating voltage
+      stated_unit: V
+      quote: The maximum operating voltage of the motor is 55V.
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  no_load_speed_rpm:
+    - value: 176
+      kind: claimed
+      source: myactuator_com
+      vendor_term: No-Load Speed
+      stated_unit: rpm
+      quote: No-Load Speed RPM 176
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  no_load_current_a:
+    - value: 0.9
+      kind: claimed
+      source: myactuator_com
+      vendor_term: No-Load Input Current
+      stated_unit: A
+      quote: No-Load Input Current A 0.9
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  rated_speed_rpm:
+    - value: 153
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Speed
+      stated_unit: rpm
+      quote: Rated Speed RPM 153
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  rated_torque_nm:
+    - value: 20
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque N.m 20
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  rated_power_w:
+    - value: 320
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Output Power
+      stated_unit: W
+      quote: Rated Output Power W 320
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  rated_current_a:
+    - value: 9.5
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Phase Current
+      stated_unit: A(rms)
+      quote: Rated Phase Current A(rms) 9.5
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  peak_torque_nm:
+    - value: 60
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: Peak Torque N.m 60
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  peak_current_a:
+    - value: 29.1
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Peak Phase Current
+      stated_unit: A(rms)
+      quote: Peak Phase Current A(rms) 29.1
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  back_emf_v_per_krpm:
+    - value: 16
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Motor Back EMF Constant
+      stated_unit: Vdc/Krpm
+      quote: Motor Back EMF Constant Vdc/Krpm 16
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  torque_constant_nm_per_a:
+    - value: 2.1
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Module Torque Constant
+      stated_unit: N.m/A
+      quote: Module Torque Constant N.m/A 2.1
+      note: "'Module' torque constant; output-side interpretation inferred, not stated; transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser"
+  resistance_ohm:
+    - value: 0.41
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Line Resistance
+      stated_unit: ohm
+      quote: Line Resistance Ω 0.41
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  inductance_mh:
+    - value: 0.51
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Line Inductance
+      stated_unit: mH
+      quote: Line Inductance mH 0.51
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  pole_pairs:
+    - value: 10
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Pole Pairs
+      stated_unit: pole pairs
+      quote: Pole Pairs — 10
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  backdrive_torque_nm:
+    - value: 1.6
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Backdrive Torque
+      stated_unit: N.m
+      quote: Backdrive Torque N.m 1.6
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Backlash Arcmin ≤15
+      note: stated as "≤15"; upper bound; transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  max_radial_load_n:
+    - value: 2000
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Radial Load
+      stated_unit: kN
+      quote: Radial Load KN 2
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  inertia_kg_m2:
+    - value: 0.000066
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Moment of Inertia
+      stated_unit: kg.cm2
+      quote: Moment of Inertia Kg.cm² 0.66
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  mass_g:
+    - value: 820
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight Kg 0.82
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  outer_diameter_mm:
+    - value: 80
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Outer diameter (installation drawing)
+      stated_unit: mm
+      tolerance: ±0.1
+      quote: Ø80 ±0.1
+      note: read from installation drawing dimension, ±0.1; transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  length_mm:
+    - value: 67.5
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Length (installation drawing)
+      stated_unit: mm
+      tolerance: ±0.5
+      quote: 67.5 ±0.5
+      note: read from installation drawing dimension, ±0.5; transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+  stall_torque_nm:
+    - value: 60
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Stall torque data
+      stated_unit: N.m
+      conditions:
+        current_a: 28.3
+      quote: 60 | 24 | 5 | 28.3
+      note: "stall torque table: 60 N.m for 5 s stall time, 24 °C temperature rise, 28.3 Arms phase current; transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser"
+    - value: 30
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Stall torque data
+      stated_unit: N.m
+      conditions:
+        current_a: 12.7
+      quote: 30 | 17 | 15 | 12.7
+      note: "stall torque table: 30 N.m for 15 s, 17 °C rise, 12.7 Arms; transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser"
+    - value: 40
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Stall torque data
+      stated_unit: N.m
+      conditions:
+        current_a: 17.7
+      quote: 40 | 29 | 10 | 17.7
+      note: "stall torque table: 40 N.m for 10 s, 29 °C rise, 17.7 Arms; transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser"
+    - value: 50
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Stall torque data
+      stated_unit: N.m
+      conditions:
+        current_a: 22.6
+      quote: 50 | 37 | 8 | 22.6
+      note: "stall torque table: 50 N.m for 8 s, 37 °C rise, 22.6 Arms; transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser"
+attributes:
+  encoder:
+    - value: Dual Encoder ABS-17BIT(Input) / 17BIT(Output)
+      kind: claimed
+      source: myactuator_com
+      quote: Encoder Type — Dual Encoder ABS-17BIT(Input) / 17BIT(Output)
+      note: transcribed from spec-sheet image 'X6-60-V4-260901-01.jpg' embedded in the page (Wix static media), viewed in browser
+prices:
+  - amount: 468.71
+    currency: EUR
+    source: openelab_io
+    quote: Regular price 520,79 € Sale price 468,71 € 10 % OFF incl. VAT
+    note: OpenELAB reseller; variant 'Motor (w/o USB-CAN RJ45 Debug Board)', incl. VAT, 10% sale; regular price 520.79 EUR; page showed 'Variant sold out' nearby
+notes: "All specs are in one tall spec-sheet image on the 'Technical Parameters' tab; transcribed in-browser via Wix crop URLs of that same image. CONFLICT on protocol: page text and image 'Communication Interface' row say 'EtherCAT & CAN BUS', but the image's Product Information table lists RMD-X6-P20-60-C = CAN BUS and RMD-X6-P20-60-E = EtherCAT. No price on vendor site; reseller price recorded. No IP rating published. Dimensions are drawing callouts (Ø80, 67.5), not a spec-table row. Stall table temperature-rise column is non-monotonic as published (17/29/37/24 °C for 30/40/50/60 N.m) - re-checked on a tighter crop. Accessories PDF linked on page, not fetched."

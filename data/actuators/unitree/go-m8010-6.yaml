@@ -1,0 +1,141 @@
+schema_version: 0
+id: unitree/go-m8010-6
+vendor: Unitree
+model: GO-M8010-6
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - rs485
+sources:
+  unitree_com:
+    url: https://www.unitree.com/go1/motor
+    type: vendor
+    retrieved: 2026-11-29
+  shop_unitree_com:
+    url: https://shop.unitree.com/products/go1-motor
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  mass_g:
+    - value: 530
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight | About 530g
+      note: approximate ('About')
+  peak_current_a:
+    - value: 40
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum Current
+      stated_unit: A
+      quote: Maximum Current | 40A
+  no_load_speed_rpm:
+    - value: 286.4788976
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum Rotational Speed
+      stated_unit: rad/s
+      quote: Maximum Rotational Speed | 30rad/s (@24VDC)
+      note: "@24VDC; output side implied"
+  gear_ratio:
+    - value: 6.33
+      kind: claimed
+      source: unitree_com
+      vendor_term: Reduction Ratio
+      stated_unit: :1
+      quote: Reduction Ratio | 1:6.33
+  width_mm:
+    - value: 96.5
+      kind: claimed
+      source: unitree_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size | 96.5x92.5x42.3mm
+      note: stated as "96.5x92.5x42.3"; overall envelope; axis order not stated
+  height_mm:
+    - value: 92.5
+      kind: claimed
+      source: unitree_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size | 96.5x92.5x42.3mm
+      note: stated as "96.5x92.5x42.3"; overall envelope; axis order not stated
+  length_mm:
+    - value: 42.3
+      kind: claimed
+      source: unitree_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size | 96.5x92.5x42.3mm
+      note: stated as "96.5x92.5x42.3"; overall envelope; axis order not stated
+  peak_torque_nm:
+    - value: 23.7
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum Torque
+      stated_unit: N.m
+      quote: Maximum Torque | 23.7NM
+    - value: 23.7
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum torque (prose)
+      stated_unit: N.m
+      quote: "The maximum torque of 23.7 NM and the maximum speed of 30 rad/s can be reached at a reduction ratio of 6.33 (Note: Measured at 24°C)."
+      note: measured at 24°C (page text; likely means 24 V but says °C)
+  torque_constant_nm_per_a:
+    - value: 0.63895
+      kind: claimed
+      source: unitree_com
+      vendor_term: Torque Constant
+      stated_unit: N.m/A
+      quote: Torque Constant | 0.63895Nm/A
+      note: side (motor vs output) not stated
+  encoder_counts_per_rev:
+    - value: 32768
+      kind: claimed
+      source: unitree_com
+      vendor_term: Motor Encoder Resolution
+      stated_unit: bit
+      quote: Motor Encoder Resolution | 15bit
+      note: motor (rotor) side
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: unitree_com
+      vendor_term: Working Voltage
+      stated_unit: V DC
+      quote: Working Voltage | 12V～30VDC 24VDC recommend
+      note: stated as "12-30"; range
+  voltage_max_v:
+    - value: -30
+      kind: claimed
+      source: unitree_com
+      vendor_term: Working Voltage
+      stated_unit: V DC
+      quote: Working Voltage | 12V～30VDC 24VDC recommend
+      note: stated as "12-30"; range
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: unitree_com
+      vendor_term: Working Voltage (recommended)
+      stated_unit: V DC
+      quote: Working Voltage | 12V～30VDC 24VDC recommend
+      note: recommended nominal
+attributes:
+  encoder:
+    - value: absolute
+      kind: claimed
+      source: unitree_com
+      quote: It has a built-in FOC control algorithm, a built-in temperature sensor and an absolution value encoder.
+prices:
+  - amount: 369
+    currency: USD
+    source: shop_unitree_com
+    quote: GO-M8010-6 Motor $369.00 USD
+    note: shop.unitree.com, single motor variant ('GO-M8010-6 Motor * 1')
+notes: "Gear type is not stated on the Unitree page; it only gives 'Reduction Ratio 1:6.33'. Prose says 'Measured at 24°C' next to the 23.7 N.m / 30 rad/s claim, while the table puts the speed '@24VDC' — probably a typo for 24 V. Shop add-ons (same product page JSON https://shop.unitree.com/products/go1-motor.js): UART to RS-485 Module 15 USD, XT30(2+2) cable 10 USD, USB to 4-Channel 485 Module 30 USD, CAN to RS-485 module 15 USD, Package 1 30 USD, Package 2 45 USD. A web-search snippet said a reseller lists '45 Nm peak / 195 rpm rated'. I did not fetch that page, so it is not recorded. Spec-table quotes: where a quote spans table cells, the label cell and value cell(s) are joined with ' | ' (or, for store.westwoodrobotics.io rows and shop price lines, a single space); each cell's text is verbatim."

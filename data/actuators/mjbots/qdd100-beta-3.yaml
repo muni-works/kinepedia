@@ -1,0 +1,158 @@
+schema_version: 0
+id: mjbots/qdd100-beta-3
+vendor: mjbots
+model: qdd100 beta 3
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces: []
+sources:
+  mjbots_com:
+    url: https://mjbots.com/products/qdd100-beta-3
+    type: vendor
+    retrieved: 2026-11-29
+  mjbots_com_2:
+    url: https://mjbots.com/products/qdd100-beta-3-developer-kit
+    type: vendor
+    retrieved: 2026-11-29
+  mjbots_com_3:
+    url: https://mjbots.com/products/m05-6x-planetary-gearset
+    type: vendor
+    retrieved: 2026-11-29
+specs:
+  peak_torque_nm:
+    - value: 16
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Peak torque
+      stated_unit: N.m
+      quote: "Peak: 16 Nm (< 1s)"
+      note: < 1 s; measured at zero speed, ambient 20C lab, 24V input, no airflow or heatsink until limiting occurs
+    - value: 10
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Torque - 60s
+      stated_unit: N.m
+      conditions:
+        duration_s: 60
+      quote: 10 Nm - 60s
+      note: 60 s; measured at zero speed, ambient 20C lab, 24V input, no airflow or heatsink until limiting occurs
+    - value: 6
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Torque - 400s
+      stated_unit: N.m
+      conditions:
+        duration_s: 400
+      quote: 6 Nm - 400s
+      note: 400 s; measured at zero speed, ambient 20C lab, 24V input, no airflow or heatsink until limiting occurs
+  rated_torque_nm:
+    - value: 3.3
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Torque - Indefinite
+      stated_unit: N.m
+      quote: 3.3 Nm - Indefinite
+      note: continuous; measured at zero speed, ambient 20C lab, 24V input, no airflow or heatsink until limiting occurs
+  no_load_speed_rpm:
+    - value: 600
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Peak speed
+      stated_unit: deg/s
+      quote: "Peak speed: 3,600 dps @ 36V -- 2,300 dps @ 24V"
+      note: "@36V"
+    - value: 383.3333333
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Peak speed
+      stated_unit: deg/s
+      quote: "Peak speed: 3,600 dps @ 36V -- 2,300 dps @ 24V"
+      note: "@24V"
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Backlash
+      stated_unit: deg
+      quote: "Backlash: +- 0.25 degrees"
+      note: ±
+  mass_g:
+    - value: 507
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: "Weight: 507g"
+  outer_diameter_mm:
+    - value: 100
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Outer diameter
+      stated_unit: mm
+      quote: "Outer diameter: 100mm"
+  length_mm:
+    - value: 44
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Thickness
+      stated_unit: mm
+      quote: "Thickness: 44mm"
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Voltage input
+      stated_unit: V
+      quote: "Voltage input: 10-44V"
+      note: stated as "10-44"
+  voltage_max_v:
+    - value: -44
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Voltage input
+      stated_unit: V
+      quote: "Voltage input: 10-44V"
+      note: stated as "10-44"
+  gear_ratio:
+    - value: 6
+      kind: claimed
+      source: mjbots_com_3
+      vendor_term: Gear reduction
+      stated_unit: :1
+      quote: This is a steel gearset for a 6x planetary gearbox, like used in the qdd100 and other Mini-Cheetah style servos.
+      note: stated on the separate gearset product page, not on the qdd100 page
+attributes:
+  connector:
+    - value: 2x XT-30
+      kind: claimed
+      source: mjbots_com
+      quote: "Power connector: 2x XT-30"
+prices:
+  - amount: 879
+    currency: USD
+    source: mjbots_com
+    quote: Regular price $879.00 USD Sold out
+    note: single unit; sold out
+  - amount: 849
+    currency: USD
+    source: mjbots_com
+    quote: 10 - 49 $849.00
+    note: quantity 10-49
+  - amount: 834
+    currency: USD
+    source: mjbots_com
+    quote: 50 - 99 $834.00
+    note: quantity 50-99
+  - amount: 819
+    currency: USD
+    source: mjbots_com
+    quote: 100 - $819.00
+    note: quantity 100+
+  - amount: 999
+    currency: USD
+    source: mjbots_com_2
+    quote: qdd100 beta 3 developer kit Regular price $999.00 USD
+    note: developer kit (servo + 24V PSU, mjcanfd-usb-1x, cables, stand); out of stock
+notes: "Status: page reads 'NOT CURRENTLY STOCKED, MINIMUM ORDER QTY 50, CONTACT info@mjbots.com' and 'Sold out'. It is still mjbots' only complete servo/actuator product. Gear ratio and planetary transmission come only from the M0.5 6x gearset page ('like used in the qdd100'); the qdd100 page itself states neither. The qdd100 page gives no encoder resolution, torque constant or rated current. Its 'Reference documentation' link goes to the generic moteus docs (github.com/mjbots/moteus/blob/main/docs/reference.md), which I did not use. 2D/3D CAD files are on Google Drive and were not fetched. Developer-kit page (https://mjbots.com/products/qdd100-beta-3-developer-kit) repeats identical specs. Pages were read through the browser pane because mjbots.com returned 403/429 to direct fetches."
