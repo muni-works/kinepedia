@@ -13,6 +13,10 @@ sources:
     url: https://openelab.io/products/feetech-sts3215-c044-servo-7
     type: reseller
     retrieved: 2026-11-29
+  files_seeedstudio_com:
+    url: https://files.seeedstudio.com/products/Feetech/101090141_Feetech_ST-3215-C044_Datasheet.pdf
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   voltage_min_v:
     - value: 5
@@ -181,6 +185,30 @@ specs:
       stated_unit: degC
       quote: Operating temperature	-20 to +60 °C
       note: stated as "-20 to +60"
+  torque_constant_nm_per_a:
+    - value: 0.7061
+      kind: claimed
+      source: files_seeedstudio_com
+      vendor_term: Kt常数
+      stated_unit: kg.cm/A
+      quote: Kt常数 ... 7.2kg.cm/A
+      note: Kt quoted in kg·cm/A; converted × 0.0980665. Feetech datasheet hosted on Seeed's file server.
+  encoder_counts_per_rev:
+    - value: 4096
+      kind: claimed
+      source: files_seeedstudio_com
+      vendor_term: 电子分辨率 Resolution
+      stated_unit: deg/pulse
+      quote: Resolution [deg/pulse] ... 0.088°(360°/4096)
+      note: Feetech datasheet hosted on Seeed's file server.
+  nominal_voltage_v:
+    - value: 7.4
+      kind: claimed
+      source: openelab_io
+      vendor_term: product title
+      stated_unit: V
+      quote: Feetech STS3215-C044 7.4V TTL Bus Servo with 191:1 Gear Ratio
+      note: stated in the reseller's product title; Feetech's datasheet lists both 6 V and 7.4 V
 attributes:
   encoder:
     - value: 12-bit magnetic; ~0.088° per step

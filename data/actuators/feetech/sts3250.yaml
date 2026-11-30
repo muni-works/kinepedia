@@ -13,6 +13,10 @@ sources:
     url: https://web.archive.org/web/20250211055652/https://www.feetechrc.com/562636.html
     type: vendor
     retrieved: 2026-11-29
+  web_archive_org_2:
+    url: https://web.archive.org/web/20250211055652/https://www.feetechrc.com/Data/feetechrc/upload/file/20240120/6384135881578380868917773.pdf
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   voltage_min_v:
     - value: 6
@@ -129,6 +133,60 @@ specs:
       stated_unit: degC
       quote: "运行温度 Operating Temperature Range: -20℃～60℃"
       note: stated as "-20 to 60"
+  nominal_voltage_v:
+    - value: 12
+      kind: claimed
+      source: web_archive_org
+      vendor_term: product description
+      stated_unit: V
+      quote: STS3250 is 12V 50KG serial bus smart servo
+      note: stated in the product description, not a spec row
+    - value: 12
+      kind: claimed
+      source: web_archive_org_2
+      vendor_term: 典型工作电压 Operating Voltage
+      stated_unit: V
+      quote: 典型工作电压 Operating Voltage 12V
+  gear_ratio:
+    - value: 345
+      kind: claimed
+      source: web_archive_org_2
+      vendor_term: 减速比Gear Ratio
+      stated_unit: 1/N
+      quote: 减速比Gear Ratio 1/345
+  backlash_arcmin:
+    - value: 30
+      kind: claimed
+      source: web_archive_org_2
+      vendor_term: 齿轮虚位Back Lash
+      stated_unit: °
+      quote: 齿轮虚位Back Lash ≦0.5°
+      note: ≤0.5° is an upper bound; value is 0.5° × 60.
+  rated_current_a:
+    - value: 1.4
+      kind: claimed
+      source: web_archive_org_2
+      vendor_term: 额定电流 Rated Current
+      stated_unit: mA
+      quote: 额定电流 Rated Current 1400mA
+      conditions:
+        voltage_v: 12
+  torque_constant_nm_per_a:
+    - value: 1.0787
+      kind: claimed
+      source: web_archive_org_2
+      vendor_term: Kt常数
+      stated_unit: kg.cm/A
+      quote: Kt常数 ... 11kg.cm/A
+      note: Kt quoted in kg·cm/A; converted × 0.0980665.
+  encoder_counts_per_rev:
+    - value: 4096
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Running degree
+      stated_unit: counts per 360°
+      quote: "Running degree: 360° (when 0~4096)"
+      note: "Spec PDF also: 12Bits Magnetic Coding, 0.088°(360°/4096)."
 attributes:
   motor_type:
     - value: Coreless Motor

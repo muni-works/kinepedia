@@ -21,6 +21,10 @@ sources:
     url: https://www.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215
     type: reseller
     retrieved: 2026-11-29
+  web_archive_org_2:
+    url: https://web.archive.org/web/20260213193944/https://www.feetechrc.com/Data/feetechrc/upload/file/20240507/6385067068652648096680943.pdf
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   voltage_min_v:
     - value: 4
@@ -144,6 +148,53 @@ specs:
       vendor_term: Gear ratio
       quote: STS3215-C018	12 V	345:1	30 kg·cm	10 kg·cm	0.222 s/60°
       note: stated as "345:1"; reseller comparison table, C018 row
+  nominal_voltage_v:
+    - value: 12
+      kind: claimed
+      source: web_archive_org
+      vendor_term: product description
+      stated_unit: V
+      quote: ST-3215-C018 is 12V 30KG serial bus smart servo
+      note: stated in the product description, not a spec row
+    - value: 12
+      kind: claimed
+      source: web_archive_org_2
+      vendor_term: 额定工作电压 Operating Voltage
+      stated_unit: V
+      quote: 额定工作电压 Operating Voltage ... 12V
+  rated_current_a:
+    - value: 0.9
+      kind: claimed
+      source: web_archive_org_2
+      vendor_term: 额定电流 Rated Current
+      stated_unit: mA
+      quote: 额定电流 Rated Current 900mA
+      conditions:
+        voltage_v: 12
+  torque_constant_nm_per_a:
+    - value: 1.0787
+      kind: claimed
+      source: web_archive_org_2
+      vendor_term: Kt常数
+      stated_unit: kg.cm/A
+      quote: Kt常数 ... 11kg.cm/A
+      note: Kt quoted in kg·cm/A; converted × 0.0980665.
+  backlash_arcmin:
+    - value: 30
+      kind: claimed
+      source: web_archive_org_2
+      vendor_term: 齿轮虚位Back Lash
+      stated_unit: °
+      quote: 齿轮虚位Back Lash ... ≦0.5°
+      note: ≤0.5° is an upper bound; value is 0.5° × 60.
+  encoder_counts_per_rev:
+    - value: 4096
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Running degree
+      stated_unit: counts per 360°
+      quote: "Running degree: 360° (when 0~4096)"
+      note: Spec PDF says 360°/4095 and 12Bits Magnetic; web page says 0~4096 over 360° (12-bit).
 attributes:
   motor_type:
     - value: Core Motor

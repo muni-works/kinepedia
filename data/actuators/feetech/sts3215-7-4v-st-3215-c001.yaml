@@ -167,6 +167,21 @@ specs:
       vendor_term: Gear ratio
       quote: STS3215-C001	7.4 V	345:1	19.5 kg·cm	5 kg·cm	0.192 s/60°
       note: stated as "345:1"; reseller comparison table, C001 row
+  encoder_counts_per_rev:
+    - value: 4096
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Running degree
+      stated_unit: counts per 360°
+      quote: "Running degree: 360° (when 0~4096)"
+  nominal_voltage_v:
+    - value: 7.4
+      kind: claimed
+      source: web_archive_org
+      vendor_term: Product Name
+      stated_unit: V
+      quote: "Product Name: 7.4V 19KG.双轴TTL串型舵机/7.4V 19KG. Dual axis TTL string servo"
+      note: From the vendor's product name; the same page states performance figures @6V, so treat with care.
 attributes:
   motor_type:
     - value: Coreless motor

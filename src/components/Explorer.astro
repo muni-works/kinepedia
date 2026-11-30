@@ -1,128 +1,74 @@
 ---
-// Torque vs mass on log-log axes. Constant torque density is a straight diagonal, drawn as guide lines.
-import { actuators, vendorSlug, vendors } from "../lib/data";
-import { topTorque, headline, fmt } from "../lib/headline";
-import { shapePath } from "../lib/specs";
+// The explorer: any two specs against each other on log axes, or three as a 3D plot you can
+// turn. Marks are ink; pointing at a maker (key or table row) lights its marks in the focus
+// colour, and clicking a maker in the key keeps it lit (and narrows the table on the same page).
+// Mass against torque draws lines of constant torque density.
+import { actuators, vendorSlug, vendors, shortVendor } from "../lib/data";
+import { topTorque, headline, torqueDensity, nominalVoltages } from "../lib/headline";
 
-const W = 1000;
-const H = 560;
-const M = { l: 62, r: 20, t: 16, b: 46 };
-const X = [10, 3000];
-const Y = [0.1, 300];
-const sx = (g: number) => M.l + ((Math.log10(g) - Math.log10(X[0])) / (Math.log10(X[1]) - Math.log10(X[0]))) * (W - M.l - M.r);
-const sy = (t: number) => H - M.b - ((Math.log10(t) - Math.log10(Y[0])) / (Math.log10(Y[1]) - Math.log10(Y[0]))) * (H - M.t - M.b);
+const lowestUsd = (a: (typeof actuators)[number]) =>
+  (a.prices ?? []).filter((p) => p.currency === "USD").sort((x, y) => x.amount - y.amount)[0]?.amount;
 
-const ticks = (lo: number, hi: number) => {
-  const out: { v: number; major: boolean }[] = [];
-  for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++)
-    for (const m of [1, 2, 5]) {
-      const v = m * 10 ** e;
-      if (v >= lo * 0.999 && v <= hi * 1.001) out.push({ v: Number(v.toPrecision(2)), major: m === 1 });
-    }
-  return out;
-};
-const xt = ticks(X[0], X[1]);
-const yt = ticks(Y[0], Y[1]);
+// every axis the explorer can use; values are canonical units from the records
+const METRICS = {
+  mass: { label: "Mass", unit: "g", get: (a) => headline(a, "mass_g")?.value },
+  torque: { label: "Top torque", unit: "N·m", get: (a) => topTorque(a)?.value },
+  rated: { label: "Rated torque", unit: "N·m", get: (a) => headline(a, "rated_torque_nm")?.value },
+  speed: { label: "No-load speed", unit: "rpm", get: (a) => headline(a, "no_load_speed_rpm")?.value },
+  density: { label: "Torque density", unit: "N·m/kg", get: (a) => torqueDensity(a)?.value },
+  price: { label: "Price", unit: "USD", get: lowestUsd },
+  ratio: { label: "Gear ratio", unit: ": 1", get: (a) => headline(a, "gear_ratio")?.value },
+  voltage: { label: "Voltage", unit: "V", get: (a) => nominalVoltages(a).at(-1) },
+  current: { label: "Peak current", unit: "A", get: (a) => headline(a, "peak_current_a")?.value },
+} satisfies Record<string, { label: string; unit: string; get: (a: (typeof actuators)[number]) => number | undefined }>;
 
-// iso-density guides, N.m/kg: torque = d * mass_kg
-const guides = [3, 10, 30, 100].map((d) => {
-  const t = (g: number) => (d * g) / 1000;
-  const g0 = Math.max(X[0], (Y[0] * 1000) / d);
-  const g1 = Math.min(X[1], (Y[1] * 1000) / d);
-  return { d, x0: sx(g0), y0: sy(t(g0)), x1: sx(g1), y1: sy(t(g1)) };
-});
-
-const pxPerDecadeX = (W - M.l - M.r) / (Math.log10(X[1]) - Math.log10(X[0]));
-const pxPerDecadeY = (H - M.t - M.b) / (Math.log10(Y[1]) - Math.log10(Y[0]));
-const guideAngle = -(Math.atan2(pxPerDecadeY, pxPerDecadeX) * 180) / Math.PI;
-
-const points = actuators
-  .map((a) => {
-    const torque = topTorque(a);
-    const mass = headline(a, "mass_g");
-    if (!torque || !mass) return null;
-    const slug = vendorSlug(a);
-    return {
-      a,
-      slug,
-      x: sx(mass.value),
-      y: sy(torque.value),
-      torque,
-      mass,
-      density: torque.value / (mass.value / 1000),
-    };
-  })
-  .filter((p) => p !== null);
-const missing = actuators.length - points.length;
-
+const points = actuators.map((a) => ({
+  id: a.id,
+  vendor: vendorSlug(a),
+  name: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`,
+  v: Object.fromEntries(
+    Object.entries(METRICS)
+      .map(([k, m]) => [k, m.get(a)])
+      .filter(([, v]) => typeof v === "number" && (v as number) > 0),
+  ),
+}));
+const metrics = Object.fromEntries(Object.entries(METRICS).map(([k, m]) => [k, { label: m.label, unit: m.unit }]));
+const options = Object.entries(metrics);
 ---
 
 <figure class="explorer frame">
-  <div class="frame-bar">Torque vs mass</div>
+  <div class="frame-bar"><span class="title">Top torque vs mass</span></div>
+  <div class="controls" role="group" aria-label="Chart axes">
+    <label><span>x</span>
+      <select name="x">{options.map(([k, m]) => <option value={k} selected={k === "mass"}>{m.label}</option>)}</select>
+    </label>
+    <label><span>y</span>
+      <select name="y">{options.map(([k, m]) => <option value={k} selected={k === "torque"}>{m.label}</option>)}</select>
+    </label>
+    <label><span>z</span>
+      <select name="z">
+        <option value="" selected>none · 2D</option>
+        {options.map(([k, m]) => <option value={k}>{m.label} · 3D</option>)}
+      </select>
+    </label>
+    <p class="count meta"></p>
+  </div>
   <div class="plot">
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Scatter plot of top torque against mass for every actuator, log scales">
-      <defs>
-        <clipPath id="plot-area"><rect x={M.l} y={M.t} width={W - M.l - M.r} height={H - M.t - M.b}></rect></clipPath>
-      </defs>
-      <g class="grid">
-        {xt.map((t) => <line x1={sx(t.v)} x2={sx(t.v)} y1={M.t} y2={H - M.b} class={t.major ? "major" : "minor"} />)}
-        {yt.map((t) => <line y1={sy(t.v)} y2={sy(t.v)} x1={M.l} x2={W - M.r} class={t.major ? "major" : "minor"} />)}
-      </g>
-      <g class="guides" clip-path="url(#plot-area)">
-        {guides.map((g) => <line x1={g.x0} y1={g.y0} x2={g.x1} y2={g.y1} />)}
-      </g>
-      <g class="guide-labels">
-        {
-          guides.map((g) => (
-            <text x={g.x1 - 10} y={g.y1 - 2} text-anchor="end" transform={`rotate(${guideAngle.toFixed(1)} ${g.x1} ${g.y1})`}>
-              {g.d} N·m/kg
-            </text>
-          ))
-        }
-      </g>
-      <g class="axis">
-        {xt.filter((t) => t.major || t.v === 3000).map((t) => <text x={sx(t.v)} y={H - M.b + 18} text-anchor="middle">{t.v >= 1000 ? `${t.v / 1000} kg` : `${t.v} g`}</text>)}
-        {yt.filter((t) => t.major).map((t) => <text x={M.l - 8} y={sy(t.v) + 4} text-anchor="end">{t.v}</text>)}
-        <text class="title" x={W - M.r} y={H - 6} text-anchor="end">mass →</text>
-        <text class="title" x={M.l - 48} y={M.t} text-anchor="end" transform={`rotate(-90 ${M.l - 48} ${M.t})`}>torque, N·m →</text>
-      </g>
-      <g class="marks">
-        {
-          points.map((p) => (
-            <a
-              href={`/a/${p.a.id}/`}
-              data-card={p.a.id}
-              class="pt"
-              data-vendor={p.slug}
-              data-name={`${p.a.vendor} ${p.a.model}${p.a.variant ? ` ${p.a.variant}` : ""}`}
-              data-torque={`${fmt(p.torque.value)} N·m ${p.torque.basis}`}
-              data-mass={`${fmt(p.mass.value)} g`}
-              data-density={`${fmt(Number(p.density.toPrecision(3)))} N·m/kg`}
-              aria-label={`${p.a.vendor} ${p.a.model}${p.a.variant ? ` ${p.a.variant}` : ""}: ${fmt(p.torque.value)} N·m ${p.torque.basis} torque, ${fmt(p.mass.value)} g`}
-            >
-              <circle class="hit" cx={p.x} cy={p.y} r="15" />
-              <path
-                class="mark"
-                d={shapePath("circle", p.x, p.y, 6.5)}
-              />
-            </a>
-          ))
-        }
-      </g>
-    </svg>
-    <div class="key" role="group" aria-label="Show vendors; point at one to light its actuators">
+    <svg viewBox="0 0 1000 560" role="img" aria-label="Scatter plot of actuators, log scales"></svg>
+    <div class="stage3d" hidden></div>
+    <div class="key" role="group" aria-label="Makers: point to light one, click to focus">
       {
         vendors.map((v) => (
-          <button type="button" data-vendor-toggle={v.slug} aria-pressed="true">
+          <button type="button" data-vendor-toggle={v.slug} aria-pressed="false">
             <span class="dot" aria-hidden="true" />
-            {v.name}
+            {shortVendor(v.name)}
           </button>
         ))
       }
     </div>
   </div>
+  <script type="application/json" id="explorer-data" set:html={JSON.stringify({ points, metrics })} />
 </figure>
-
 
 <style>
   .frame {
@@ -149,6 +95,42 @@ const missing = actuators.length - points.length;
     height: 10px;
     border: 1px solid var(--bg);
   }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    padding: 10px 12px 0;
+  }
+  .controls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 12px/20px var(--mono);
+    color: var(--label);
+  }
+  /* Pilot Light bordered select */
+  .controls select {
+    appearance: none;
+    height: 26px;
+    padding: 0 26px 0 8px;
+    border: 1px solid var(--text);
+    border-radius: 0;
+    background:
+      linear-gradient(45deg, transparent 50%, var(--text) 50%) right 12px center / 5px 5px no-repeat,
+      linear-gradient(-45deg, transparent 50%, var(--text) 50%) right 8px center / 5px 5px no-repeat,
+      var(--surface);
+    color: var(--text);
+    font: 500 12px/24px var(--mono);
+    cursor: pointer;
+  }
+  .controls select:focus-visible {
+    outline: 2px solid var(--sel);
+    outline-offset: 1px;
+  }
+  .count {
+    margin: 0 0 0 auto;
+  }
   .plot {
     position: relative;
     padding: 8px 4px 4px;
@@ -159,38 +141,67 @@ const missing = actuators.length - points.length;
     height: auto;
     font-family: var(--mono);
   }
-  .grid line {
+  .plot > svg[hidden] {
+    display: none;
+  }
+  .stage3d {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 560;
+    cursor: grab;
+    touch-action: none;
+  }
+  .stage3d[hidden] {
+    display: none;
+  }
+  .stage3d :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .stage3d :global(.label) {
+    font: 400 11px/14px var(--mono);
+    color: var(--label);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .stage3d :global(.label.title) {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .plot :global(.grid line) {
     stroke: var(--line);
   }
-  .grid line.minor {
+  .plot :global(.grid line.minor) {
     stroke-dasharray: 1 5;
   }
-  .guides line {
+  .plot :global(.guides line) {
     stroke: var(--line-hi);
     stroke-width: 1;
     stroke-dasharray: 5 5;
   }
-  .guide-labels text,
-  .axis text {
+  .plot :global(.guide-labels text),
+  .plot :global(.axis text) {
     font-size: 12px;
     fill: var(--label);
   }
-  .pt .hit {
+  .plot :global(.axis text.title) {
+    fill: var(--text);
+  }
+  .plot :global(.pt .hit) {
     fill: transparent;
   }
-  .pt:focus-visible {
+  .plot :global(.pt:focus-visible) {
     outline: none;
   }
-  .pt:hover .hit,
-  .pt:focus-visible .hit {
+  .plot :global(.pt:hover .hit),
+  .plot :global(.pt:focus-visible .hit),
+  .plot :global(.pt.here .hit) {
     stroke: var(--sel);
     stroke-width: 2;
   }
-  .pt[hidden] {
-    display: none;
-  }
-  /* every vendor in ink; pointing at a vendor (key or table row) lights its marks in the focus colour */
-  .mark {
+  /* every maker in ink; a lit maker's marks take the focus colour and the rest step back */
+  .plot :global(.mark) {
     fill: var(--text);
     fill-opacity: 0.55;
     stroke: var(--surface);
@@ -199,19 +210,15 @@ const missing = actuators.length - points.length;
       fill 120ms var(--ease),
       opacity 120ms var(--ease);
   }
-  svg[data-lit] .pt .mark {
+  .plot :global(svg[data-lit] .pt .mark) {
     opacity: 0.18;
   }
-  svg[data-lit] .pt.lit .mark {
+  .plot :global(svg[data-lit] .pt.lit .mark) {
     opacity: 1;
     fill: var(--sel);
     fill-opacity: 1;
   }
-  .pt.here .hit {
-    stroke: var(--sel);
-    stroke-width: 2;
-  }
-  /* vendor key in the empty top-left of the plot; each entry toggles that vendor */
+  /* maker key in the empty top-left of the plot */
   .key {
     position: absolute;
     top: 26px;
@@ -240,21 +247,27 @@ const missing = actuators.length - points.length;
     height: 9px;
     border-radius: 50% !important;
     background: var(--text);
-    box-shadow: inset 0 0 0 1.5px var(--text);
-  }
-  .key button[aria-pressed="false"] {
-    color: var(--faint);
-    text-decoration: line-through;
-  }
-  .key button[aria-pressed="false"] .dot {
-    background: transparent;
   }
   .key button:hover {
     background: var(--raised);
   }
-  .key button.lit .dot {
+  .key button.lit .dot,
+  .key button[aria-pressed="true"] .dot {
     background: var(--sel);
-    box-shadow: inset 0 0 0 1.5px var(--sel);
+  }
+  .key button[aria-pressed="true"] {
+    font-weight: 600;
+  }
+  .key.focusing button[aria-pressed="false"]:not(.lit) {
+    color: var(--faint);
+  }
+  .key.focusing button[aria-pressed="false"]:not(.lit) .dot {
+    background: var(--faint);
+  }
+  /* in 3D the vertical axis rises at the left, so the key moves right */
+  .explorer.is-3d .key {
+    left: auto;
+    right: 12px;
   }
   @media (max-width: 640px) {
     .key {
@@ -268,32 +281,182 @@ const missing = actuators.length - points.length;
 </style>
 
 <script>
-  // light one vendor's marks: from the key, or from a row of the records table on the same page
-  const svg = document.querySelector<SVGSVGElement>(".explorer svg");
-  const pts = [...document.querySelectorAll<SVGAElement>(".explorer .pt")];
-  const keys = [...document.querySelectorAll<HTMLButtonElement>(".explorer [data-vendor-toggle]")];
-  const marks = svg?.querySelector(".marks");
-  const light = (slug: string | null, id?: string) => {
-    if (!svg) return;
-    svg.toggleAttribute("data-lit", !!slug);
-    pts.forEach((p) => {
-      const on = !!slug && p.dataset.vendor === slug;
-      p.classList.toggle("lit", on);
-      p.classList.toggle("here", !!id && p.dataset.card === id);
-      if (on) marks?.append(p); // draw lit marks on top
+  type Point = { id: string; vendor: string; name: string; v: Record<string, number> };
+  type Metric = { label: string; unit: string };
+  const root = document.querySelector<HTMLElement>(".explorer")!;
+  const { points, metrics } = JSON.parse(document.getElementById("explorer-data")!.textContent!) as {
+    points: Point[];
+    metrics: Record<string, Metric>;
+  };
+  const svg = root.querySelector<SVGSVGElement>("svg")!;
+  const stage3d = root.querySelector<HTMLElement>(".stage3d")!;
+  const keyBox = root.querySelector<HTMLElement>(".key")!;
+  const keys = [...root.querySelectorAll<HTMLButtonElement>("[data-vendor-toggle]")];
+  const select = (n: string) => root.querySelector<HTMLSelectElement>(`select[name="${n}"]`)!;
+  const NS = "http://www.w3.org/2000/svg";
+
+  const W = 1000;
+  const H = 560;
+  const M = { l: 62, r: 20, t: 16, b: 46 };
+
+  // log axis domain snapped out to 1-2-5 steps
+  const snap = (v: number, up: boolean) => {
+    const e = Math.floor(Math.log10(v));
+    const steps = [1, 2, 5, 10].map((m) => m * 10 ** e);
+    return up ? steps.find((s) => s >= v * 0.999)! : [...steps].reverse().find((s) => s <= v * 1.001)!;
+  };
+  const domain = (vals: number[]) => [snap(Math.min(...vals) / 1.15, false), snap(Math.max(...vals) * 1.15, true)];
+  const ticks = ([lo, hi]: number[]) => {
+    const out: { v: number; major: boolean }[] = [];
+    for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++)
+      for (const m of [1, 2, 5]) {
+        const v = Number((m * 10 ** e).toPrecision(2));
+        if (v >= lo * 0.999 && v <= hi * 1.001) out.push({ v, major: m === 1 });
+      }
+    return out;
+  };
+  const tickText = (v: number, unit: string) => (unit === "g" && v >= 1000 ? `${v / 1000} kg` : unit === "USD" ? `$${v.toLocaleString("en-US")}` : v.toLocaleString("en-US"));
+  const el = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, text?: string) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+
+  // --- lighting: hover (key or table row) lights one maker; clicks keep makers in focus ---
+  const focus = new Set<string>();
+  let hoverVendor: string | null = null;
+  let hereId: string | null = null;
+  const litSet = () => (hoverVendor ? new Set([hoverVendor]) : focus);
+  let onLight: (() => void) | null = null;
+  const light = () => {
+    const lit = litSet();
+    svg.toggleAttribute("data-lit", lit.size > 0);
+    svg.querySelectorAll<SVGAElement>(".pt").forEach((p) => {
+      p.classList.toggle("lit", lit.has(p.dataset.vendor!));
+      p.classList.toggle("here", p.dataset.card === hereId);
+      if (lit.has(p.dataset.vendor!)) p.parentNode!.append(p); // lit marks draw on top
     });
-    keys.forEach((k) => k.classList.toggle("lit", !!slug && k.dataset.vendorToggle === slug));
+    keys.forEach((k) => k.classList.toggle("lit", k.dataset.vendorToggle === hoverVendor));
+    keyBox.classList.toggle("focusing", focus.size > 0);
+    onLight?.();
   };
   keys.forEach((k) => {
-    k.addEventListener("pointerenter", () => k.getAttribute("aria-pressed") === "true" && light(k.dataset.vendorToggle!));
-    k.addEventListener("focus", () => k.getAttribute("aria-pressed") === "true" && light(k.dataset.vendorToggle!));
-    k.addEventListener("pointerleave", () => light(null));
-    k.addEventListener("blur", () => light(null));
-    k.addEventListener("click", () => light(k.getAttribute("aria-pressed") === "true" ? k.dataset.vendorToggle! : null));
+    const slug = k.dataset.vendorToggle!;
+    k.addEventListener("pointerenter", () => ((hoverVendor = slug), light()));
+    k.addEventListener("pointerleave", () => ((hoverVendor = null), light()));
+    k.addEventListener("click", () => {
+      focus.has(slug) ? focus.delete(slug) : focus.add(slug);
+      k.setAttribute("aria-pressed", String(focus.has(slug)));
+      document.dispatchEvent(new CustomEvent("makers:focus", { detail: [...focus] }));
+      light();
+    });
   });
   document.querySelectorAll<HTMLTableRowElement>("#records tbody tr").forEach((row) => {
-    row.addEventListener("pointerenter", () => light(row.dataset.vendor!, row.querySelector<HTMLElement>("[data-card]")?.dataset.card));
-    row.addEventListener("pointerleave", () => light(null));
+    row.addEventListener("pointerenter", () => {
+      hoverVendor = row.dataset.vendor!;
+      hereId = row.querySelector<HTMLElement>("[data-card]")?.dataset.card ?? null;
+      light();
+    });
+    row.addEventListener("pointerleave", () => ((hoverVendor = null), (hereId = null), light()));
   });
-</script>
 
+  // --- 2D: log-log scatter in SVG ---
+  const draw2d = (x: string, y: string) => {
+    const shown = points.filter((p) => p.v[x] && p.v[y]);
+    svg.replaceChildren();
+    if (shown.length < 2) {
+      svg.append(el("text", { x: W / 2, y: H / 2, "text-anchor": "middle", class: "axis" }, "Not enough records have both values"));
+      return shown.length;
+    }
+    const X = domain(shown.map((p) => p.v[x]));
+    const Y = domain(shown.map((p) => p.v[y]));
+    const sx = (v: number) => M.l + ((Math.log10(v) - Math.log10(X[0])) / (Math.log10(X[1]) - Math.log10(X[0]))) * (W - M.l - M.r);
+    const sy = (v: number) => H - M.b - ((Math.log10(v) - Math.log10(Y[0])) / (Math.log10(Y[1]) - Math.log10(Y[0]))) * (H - M.t - M.b);
+    const xt = ticks(X);
+    const yt = ticks(Y);
+
+    const defs = el("defs", {});
+    const clip = el("clipPath", { id: "plot-area" });
+    clip.append(el("rect", { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b }));
+    defs.append(clip);
+    const grid = el("g", { class: "grid" });
+    xt.forEach((t) => grid.append(el("line", { x1: sx(t.v), x2: sx(t.v), y1: M.t, y2: H - M.b, class: t.major ? "major" : "minor" })));
+    yt.forEach((t) => grid.append(el("line", { y1: sy(t.v), y2: sy(t.v), x1: M.l, x2: W - M.r, class: t.major ? "major" : "minor" })));
+    svg.append(defs, grid);
+
+    // mass against torque: lines of constant torque density, torque = d × mass in kg
+    if (x === "mass" && (y === "torque" || y === "rated")) {
+      const guides = el("g", { class: "guides", "clip-path": "url(#plot-area)" });
+      const labels = el("g", { class: "guide-labels" });
+      const angle = -(Math.atan2((H - M.t - M.b) / (Math.log10(Y[1]) - Math.log10(Y[0])), (W - M.l - M.r) / (Math.log10(X[1]) - Math.log10(X[0]))) * 180) / Math.PI;
+      for (const d of [3, 10, 30, 100]) {
+        const g0 = Math.max(X[0], (Y[0] * 1000) / d);
+        const g1 = Math.min(X[1], (Y[1] * 1000) / d);
+        if (g1 <= g0) continue;
+        const [x0, y0, x1, y1] = [sx(g0), sy((d * g0) / 1000), sx(g1), sy((d * g1) / 1000)];
+        guides.append(el("line", { x1: x0, y1: y0, x2: x1, y2: y1 }));
+        labels.append(el("text", { x: x1 - 10, y: y1 - 2, "text-anchor": "end", transform: `rotate(${angle.toFixed(1)} ${x1} ${y1})` }, `${d} N·m/kg`));
+      }
+      svg.append(guides, labels);
+    }
+
+    const axis = el("g", { class: "axis" });
+    xt.filter((t, i) => t.major || xt.length < 6 || i === xt.length - 1).forEach((t) =>
+      axis.append(el("text", { x: sx(t.v), y: H - M.b + 18, "text-anchor": "middle" }, tickText(t.v, metrics[x].unit))),
+    );
+    yt.filter((t) => t.major || yt.length < 6).forEach((t) => axis.append(el("text", { x: M.l - 8, y: sy(t.v) + 4, "text-anchor": "end" }, tickText(t.v, metrics[y].unit))));
+    axis.append(el("text", { class: "title", x: W - M.r, y: H - 6, "text-anchor": "end" }, `${metrics[x].label.toLowerCase()}, ${metrics[x].unit} →`));
+    axis.append(el("text", { class: "title", x: M.l - 48, y: M.t, "text-anchor": "end", transform: `rotate(-90 ${M.l - 48} ${M.t})` }, `${metrics[y].label.toLowerCase()}, ${metrics[y].unit} →`));
+    svg.append(axis);
+
+    const marks = el("g", { class: "marks" });
+    for (const p of shown) {
+      const a = el("a", { href: `/a/${p.id}/`, "data-card": p.id, "data-vendor": p.vendor, class: "pt", "aria-label": `${p.name}: ${metrics[x].label} ${p.v[x]} ${metrics[x].unit}, ${metrics[y].label} ${p.v[y]} ${metrics[y].unit}` });
+      const [cx, cy] = [sx(p.v[x]), sy(p.v[y])];
+      a.append(el("circle", { class: "hit", cx, cy, r: 15 }), el("circle", { class: "mark", cx, cy, r: 6.5 }));
+      marks.append(a);
+    }
+    svg.append(marks);
+    return shown.length;
+  };
+
+  // --- 3D: three log axes in a turnable cube; three.js loads only when asked ---
+  type View3d = { update: (x: string, y: string, z: string) => number; light: () => void; stop: () => void; start: () => void };
+  let view3d: View3d | null = null;
+  let loading3d: Promise<void> | null = null;
+  const draw3d = async (x: string, y: string, z: string) => {
+    if (!view3d) {
+      loading3d ??= import("../lib/explorer3d").then(({ mount3d }) => {
+        view3d = mount3d(stage3d, points, metrics, { domain, ticks, tickText }, () => ({ lit: litSet(), here: hereId }));
+      });
+      await loading3d;
+    }
+    view3d!.start();
+    onLight = view3d!.light;
+    return view3d!.update(x, y, z);
+  };
+
+  const count = root.querySelector<HTMLElement>(".count")!;
+  const title = root.querySelector<HTMLElement>(".title")!;
+  const render = async () => {
+    const [x, y, z] = ["x", "y", "z"].map((n) => select(n).value);
+    const is3d = !!z;
+    svg.toggleAttribute("hidden", is3d); // SVG elements have no hidden property
+    stage3d.hidden = !is3d;
+    root.classList.toggle("is-3d", is3d);
+    const names = [y, x, z].filter(Boolean).map((k) => metrics[k].label.toLowerCase());
+    title.textContent = (is3d ? `${names[0]} vs ${names[1]} and ${names[2]}` : `${names[0]} vs ${names[1]}`).replace(/^./, (c) => c.toUpperCase());
+    let n: number;
+    if (is3d) n = await draw3d(x, y, z);
+    else {
+      onLight = null;
+      view3d?.stop();
+      n = draw2d(x, y);
+    }
+    count.textContent = `${n} of ${points.length} actuators have ${is3d ? "all three" : "both"} values`;
+    light();
+  };
+  ["x", "y", "z"].forEach((n) => select(n).addEventListener("change", render));
+  render();
+</script>

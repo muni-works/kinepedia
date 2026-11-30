@@ -31,6 +31,10 @@ sources:
     url: https://ozrobotics.com/shop/cubemars-ak60-6-v3-0-kv80-bldc-motor-for-robot-with-v3-0-driver-board-support-48-volts/
     type: reseller
     retrieved: 2026-11-29
+  cubemars_com_3:
+    url: https://www.cubemars.com/data/cms/202602/ak-series-prodcut-manual-v3-2-0-for-ak-3-0-robotic-actuator.pdf
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   nominal_voltage_v:
     - value: 24
@@ -263,6 +267,22 @@ specs:
       stated_unit: mm
       quote: Motor Dimensions Ф79*43mm
       note: stated as "Ф79*43"; diameter*length
+  voltage_min_v:
+    - value: 18
+      kind: claimed
+      source: cubemars_com_3
+      vendor_term: Allowable working voltage range
+      stated_unit: V
+      quote: Compatible motor models ... AK60-6、AKE60-8 ... Allowable working voltage ... 18-52V
+      note: driver board allowable working voltage range (AK Series product manual V3.2.0, 1.1 Driver Specifications; merged cell shared by AK54-4810, AK60-4820, AK80-4830 boards)
+  voltage_max_v:
+    - value: 52
+      kind: claimed
+      source: cubemars_com_3
+      vendor_term: Allowable working voltage range
+      stated_unit: V
+      quote: Compatible motor models ... AK60-6、AKE60-8 ... Allowable working voltage ... 18-52V
+      note: driver board allowable working voltage range (AK Series product manual V3.2.0, 1.1 Driver Specifications; merged cell shared by AK54-4810, AK60-4820, AK80-4830 boards)
 attributes:
   encoder:
     - value: Magnetic

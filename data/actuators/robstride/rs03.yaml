@@ -36,6 +36,10 @@ sources:
     url: https://www.roboticscenter.ai/store/product/robstride-03/
     type: reseller
     retrieved: 2026-11-29
+  github_com:
+    url: https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS03/RS03User%20Manual261013.pdf
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   peak_torque_nm:
     - value: 60
@@ -259,6 +263,14 @@ specs:
       source: robstride_com
       vendor_term: Poles
       quote: Poles 42
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: github_com
+      vendor_term: encoder resolution
+      stated_unit: bit
+      quote: encoder resolution 14bit (absolute turn)
+      note: 14 bit = 2^14; listed in the driver product specifications table of the RS03 user manual (motor-side encoder presumably)
 attributes:
   connector:
     - value: XT30 + GH1.25

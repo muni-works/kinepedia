@@ -15,6 +15,10 @@ sources:
     type: vendor
     retrieved: 2026-11-29
     extraction: image
+  github_com:
+    url: https://github.com/dmBots/DM-J4340P-2EC/blob/master/manual/DM-J4340P-2EC%20V1.1%20Geared%20Motor%20User%20Manual%20V1.4%202026-09-14.pdf
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   rated_torque_nm:
     - value: 12
@@ -142,6 +146,45 @@ specs:
       stated_unit: V
       quote: 电源电压不低于 15V
       note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810938a10fd.png' embedded in the page (alt '官网参数表 PixPin_2026-09-14_18-03-48'); viewed in browser
+  voltage_max_v:
+    - value: 28
+      kind: claimed
+      source: github_com
+      vendor_term: maximum operating voltage
+      stated_unit: V
+      quote: DM-J4340P-2EC V1.1 User Manual V1.4 ... The operating voltage range for the 24V motor driver is 24V–28V, with a minimum operating voltage of 20V and a maximum of 28V.
+      conditions:
+        voltage_v: 24
+      note: 24V driver version
+    - value: 58
+      kind: claimed
+      source: github_com
+      vendor_term: maximum operating voltage
+      stated_unit: V
+      quote: DM-J4340P-2EC V1.1 User Manual V1.4 ... For the 48V motor driver, the operating voltage range is 24V–48V, with a minimum operating voltage of 20V and a maximum of 58V.
+      conditions:
+        voltage_v: 48
+      note: 48V driver version; manual recommends avoiding hot-plugging above 36V
+  rated_current_a:
+    - value: 4.11
+      kind: claimed
+      source: github_com
+      vendor_term: Rated Phase Current
+      stated_unit: A
+      quote: DM-J4340P-2EC V1.1（24V） ... Rated Phase Current / Rated Supply Current 4.11A/3.1A@24V
+      conditions:
+        voltage_v: 24
+      note: "phase current; rated supply current 3.1A@24V (48V version: 4.11A/1.8A@48V)"
+  peak_current_a:
+    - value: 19.85
+      kind: claimed
+      source: github_com
+      vendor_term: Peak Phase Current
+      stated_unit: A
+      quote: DM-J4340P-2EC V1.1（24V） ... Peak Phase Current/ ... 19.85A/16.00A@24V
+      conditions:
+        voltage_v: 24
+      note: "phase current; peak supply current 16.00A@24V (48V version: 19.85A/11.2A@48V)"
 attributes:
   encoder:
     - value: 磁编（单圈 输出轴一圈绝对位置） magnetic, single-turn, output-shaft absolute

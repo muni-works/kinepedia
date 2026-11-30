@@ -1,6 +1,7 @@
 // Shared quote checking for research scripts: fetch a page (cached), reduce it to
 // normalised text, and test whether a quote appears in it.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { createHash } from "node:crypto";
 
@@ -41,13 +42,25 @@ export const fetchable = (url) => {
   return url;
 };
 
+const pdfText = (bytes) => {
+  const file = join(cacheDir, `tmp-${process.pid}.pdf`);
+  writeFileSync(file, bytes);
+  try {
+    return execFileSync("pdftotext", ["-q", file, "-"], { maxBuffer: 64 * 1024 * 1024 }).toString();
+  } finally {
+    rmSync(file, { force: true });
+  }
+};
+
 export const pageText = async (url) => {
   const target = fetchable(url);
   const file = join(cacheDir, createHash("sha1").update(target).digest("hex"));
   if (existsSync(file)) return readFileSync(file, "utf8");
   const res = await fetch(target, { redirect: "follow", signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const text = norm(htmlText(await res.text()));
+  // datasheets are often PDFs: read their text with pdftotext (poppler)
+  const isPdf = (res.headers.get("content-type") ?? "").includes("pdf") || /\.pdf($|\?)/i.test(target);
+  const text = norm(isPdf ? pdfText(Buffer.from(await res.arrayBuffer())) : htmlText(await res.text()));
   writeFileSync(file, text);
   return text;
 };

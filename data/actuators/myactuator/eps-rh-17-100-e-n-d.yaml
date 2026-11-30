@@ -27,6 +27,10 @@ sources:
     url: https://www.switch-science.com/products/10518
     type: reseller
     retrieved: 2026-11-29
+  dings_motion_squarespace_com:
+    url: https://dings-motion.squarespace.com/s/MyActuator-2025-product-manual.pdf
+    type: reseller
+    retrieved: 2026-11-30
 specs:
   gear_ratio:
     - value: 100
@@ -221,6 +225,16 @@ specs:
         duration_s: 8
       quote: 87.5 35 8 11.9
       note: Stall Time 8 s; Temperature Rise 35 °C; Phase Current 11.9 Arms
+  encoder_counts_per_rev:
+    - value: 131072
+      kind: claimed
+      source: dings_motion_squarespace_com
+      vendor_term: Encoder Type
+      stated_unit: bit
+      quote: Parameters Unit RH-17 Gear ratio ... Dual Encoder ABS-17BIT (Input) ｜ABS-17BIT (Output)
+      conditions:
+        side: output
+      note: MyActuator 2025 product catalog, hosted by a distributor (Dings Motion); 17 bit = 2^17; input encoder also 17 bit absolute; RH-17 page (EPS-RH-17-100-E-N-D listed on same page)
 attributes:
   encoder:
     - value: Dual Encoder ABS-17BIT (Input) | ABS-17BIT (Output)

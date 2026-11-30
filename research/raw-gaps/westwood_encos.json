@@ -1,0 +1,466 @@
+{
+ "claims": [
+  {
+   "id": "westwood/gummy-bear-x",
+   "key": "peak_torque_nm",
+   "value": 14,
+   "stated_unit": "Nm",
+   "vendor_term": "peak torque for 1.5 seconds",
+   "url": "https://docs.westwoodrobotics.io/bear/product-manual.html",
+   "source_type": "vendor",
+   "quote": "Gummy BEAR V1 X (GB01X) weighs 248 g and delivers 3.8 Nm of rated torque and 14 Nm of peak torque for 1.5 seconds.",
+   "conditions": {
+    "duration_s": 1.5
+   },
+   "note": "Same 14 Nm figure is labelled 'Stall Torque 1.5sec' in the manual's Table 1 and on the store page; only this product-details sentence calls it peak torque."
+  },
+  {
+   "id": "encos/ec-a7220-p2-22h",
+   "key": "mass_g",
+   "value": 1173,
+   "stated_unit": "g",
+   "vendor_term": "电机重量(Weight)",
+   "url": "https://www.encos.cn/filedownload/3063897",
+   "source_type": "vendor",
+   "quote": "1173（A 款） ... 电机重量(Weight)",
+   "note": "EC-A7220-P2-22H datasheet (数据手册) PDF; A variant (A 款). B is 1145 g, C 1178 g (estimate). In pdftotext reading order, the row label comes after the values."
+  },
+  {
+   "id": "encos/ec-a7220-p2-22h",
+   "key": "mass_g",
+   "value": 1145,
+   "stated_unit": "g",
+   "vendor_term": "电机重量(Weight)",
+   "url": "https://www.encos.cn/filedownload/3063897",
+   "source_type": "vendor",
+   "quote": "1145（B 款） ... 电机重量(Weight)",
+   "note": "EC-A7220-P2-22H datasheet (数据手册) PDF; B variant (B 款)."
+  },
+  {
+   "id": "encos/ec-a7220-p2-22h",
+   "key": "length_mm",
+   "value": 76,
+   "stated_unit": "mm",
+   "vendor_term": "电机尺寸（外径×厚度）(Motor Dimensions)",
+   "url": "https://www.encos.cn/filedownload/3063897",
+   "source_type": "vendor",
+   "quote": "电机尺寸（外径×厚度）(Motor Dimensions) mm 88×76（带电源接口）/ 88×67.8（不带电源接口）（A 款）",
+   "note": "EC-A7220-P2-22H datasheet (数据手册) PDF; A variant, with power connector (带电源接口)."
+  },
+  {
+   "id": "encos/ec-a7220-p2-22h",
+   "key": "length_mm",
+   "value": 67.8,
+   "stated_unit": "mm",
+   "vendor_term": "电机尺寸（外径×厚度）(Motor Dimensions)",
+   "url": "https://www.encos.cn/filedownload/3063897",
+   "source_type": "vendor",
+   "quote": "88×76（带电源接口）/ 88×67.8（不带电源接口）（A 款）",
+   "note": "EC-A7220-P2-22H datasheet (数据手册) PDF; A variant, without power connector (不带电源接口)."
+  },
+  {
+   "id": "encos/ec-a7220-p2-22h",
+   "key": "length_mm",
+   "value": 74,
+   "stated_unit": "mm",
+   "vendor_term": "电机尺寸（外径×厚度）(Motor Dimensions)",
+   "url": "https://www.encos.cn/filedownload/3063897",
+   "source_type": "vendor",
+   "quote": "88×74（带电源接口）/ 88×64（不带电源接口）（B 款）",
+   "note": "EC-A7220-P2-22H datasheet (数据手册) PDF; B variant (C is the same), with power connector."
+  },
+  {
+   "id": "encos/ec-a7220-p2-22h",
+   "key": "length_mm",
+   "value": 64,
+   "stated_unit": "mm",
+   "vendor_term": "电机尺寸（外径×厚度）(Motor Dimensions)",
+   "url": "https://www.encos.cn/filedownload/3063897",
+   "source_type": "vendor",
+   "quote": "88×74（带电源接口）/ 88×64（不带电源接口）（B 款）",
+   "note": "EC-A7220-P2-22H datasheet (数据手册) PDF; B variant (C is the same), without power connector."
+  }
+ ],
+ "not_found": [
+  {
+   "id": "westwood/gummy-bear-x",
+   "key": "no_load_speed_rpm",
+   "why": "not stated (only Kv given) in manual, PDF manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/gummy-bear-x",
+   "key": "rated_speed_rpm",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/gummy-bear-x",
+   "key": "nominal_voltage_v",
+   "why": "only a supply voltage range is given, no nominal voltage"
+  },
+  {
+   "id": "westwood/gummy-bear-x",
+   "key": "rated_current_a",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/gummy-bear-x",
+   "key": "peak_current_a",
+   "why": "not stated (only Mountain BEAR's store page gives Max Phase Current)"
+  },
+  {
+   "id": "westwood/gummy-bear-x",
+   "key": "outer_diameter_mm",
+   "why": "square housing; only W x H x L dimensions are given, no diameter"
+  },
+  {
+   "id": "westwood/gummy-bear-x",
+   "key": "encoder_counts_per_rev",
+   "why": "encoder resolution not published (SDK manual mentions only battery-backed/dual encoders)"
+  },
+  {
+   "id": "westwood/gummy-bear-x",
+   "key": "backlash_arcmin",
+   "why": "backlash not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/gummy-bear",
+   "key": "peak_torque_nm",
+   "why": "manual/store give only 'Stall Torque 15sec/1.5sec' (stall only); bearseries page block for GB01/GB01X has swapped labels ('Peak Torque (15 sec): 14Nm', '(1.5 sec): 3.8Nm'), so it isn't reliable"
+  },
+  {
+   "id": "westwood/gummy-bear",
+   "key": "no_load_speed_rpm",
+   "why": "not stated (only Kv given) in manual, PDF manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/gummy-bear",
+   "key": "rated_speed_rpm",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/gummy-bear",
+   "key": "nominal_voltage_v",
+   "why": "only a supply voltage range is given, no nominal voltage"
+  },
+  {
+   "id": "westwood/gummy-bear",
+   "key": "rated_current_a",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/gummy-bear",
+   "key": "peak_current_a",
+   "why": "not stated (only Mountain BEAR's store page gives Max Phase Current)"
+  },
+  {
+   "id": "westwood/gummy-bear",
+   "key": "outer_diameter_mm",
+   "why": "square housing; only W x H x L dimensions are given, no diameter"
+  },
+  {
+   "id": "westwood/gummy-bear",
+   "key": "encoder_counts_per_rev",
+   "why": "encoder resolution not published (SDK manual mentions only battery-backed/dual encoders)"
+  },
+  {
+   "id": "westwood/gummy-bear",
+   "key": "backlash_arcmin",
+   "why": "backlash not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/koala-bear-muscle-build",
+   "key": "no_load_speed_rpm",
+   "why": "not stated (only Kv given) in manual, PDF manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/koala-bear-muscle-build",
+   "key": "rated_speed_rpm",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/koala-bear-muscle-build",
+   "key": "nominal_voltage_v",
+   "why": "only a supply voltage range is given, no nominal voltage"
+  },
+  {
+   "id": "westwood/koala-bear-muscle-build",
+   "key": "rated_current_a",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/koala-bear-muscle-build",
+   "key": "peak_current_a",
+   "why": "not stated (only Mountain BEAR's store page gives Max Phase Current)"
+  },
+  {
+   "id": "westwood/koala-bear-muscle-build",
+   "key": "outer_diameter_mm",
+   "why": "square housing; only W x H x L dimensions are given, no diameter"
+  },
+  {
+   "id": "westwood/koala-bear-muscle-build",
+   "key": "encoder_counts_per_rev",
+   "why": "encoder resolution not published (SDK manual mentions only battery-backed/dual encoders)"
+  },
+  {
+   "id": "westwood/koala-bear-muscle-build",
+   "key": "backlash_arcmin",
+   "why": "backlash not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/koala-bear",
+   "key": "no_load_speed_rpm",
+   "why": "not stated (only Kv given) in manual, PDF manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/koala-bear",
+   "key": "rated_speed_rpm",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/koala-bear",
+   "key": "nominal_voltage_v",
+   "why": "only a supply voltage range is given, no nominal voltage"
+  },
+  {
+   "id": "westwood/koala-bear",
+   "key": "rated_current_a",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/koala-bear",
+   "key": "peak_current_a",
+   "why": "not stated (only Mountain BEAR's store page gives Max Phase Current)"
+  },
+  {
+   "id": "westwood/koala-bear",
+   "key": "outer_diameter_mm",
+   "why": "square housing; only W x H x L dimensions are given, no diameter"
+  },
+  {
+   "id": "westwood/koala-bear",
+   "key": "encoder_counts_per_rev",
+   "why": "encoder resolution not published (SDK manual mentions only battery-backed/dual encoders)"
+  },
+  {
+   "id": "westwood/koala-bear",
+   "key": "backlash_arcmin",
+   "why": "backlash not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/kodiak-bear",
+   "key": "no_load_speed_rpm",
+   "why": "not stated (only Kv given) in manual, PDF manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/kodiak-bear",
+   "key": "rated_speed_rpm",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/kodiak-bear",
+   "key": "nominal_voltage_v",
+   "why": "only a supply voltage range is given, no nominal voltage"
+  },
+  {
+   "id": "westwood/kodiak-bear",
+   "key": "rated_current_a",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/kodiak-bear",
+   "key": "peak_current_a",
+   "why": "not stated (only Mountain BEAR's store page gives Max Phase Current)"
+  },
+  {
+   "id": "westwood/kodiak-bear",
+   "key": "outer_diameter_mm",
+   "why": "square housing; only W x H x L dimensions are given, no diameter"
+  },
+  {
+   "id": "westwood/kodiak-bear",
+   "key": "encoder_counts_per_rev",
+   "why": "encoder resolution not published (SDK manual mentions only battery-backed/dual encoders)"
+  },
+  {
+   "id": "westwood/kodiak-bear",
+   "key": "backlash_arcmin",
+   "why": "backlash not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/mountain-bear",
+   "key": "no_load_speed_rpm",
+   "why": "not stated (only Kv given) in manual, PDF manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/mountain-bear",
+   "key": "rated_speed_rpm",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/mountain-bear",
+   "key": "nominal_voltage_v",
+   "why": "only a supply voltage range is given, no nominal voltage"
+  },
+  {
+   "id": "westwood/mountain-bear",
+   "key": "rated_current_a",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/mountain-bear",
+   "key": "outer_diameter_mm",
+   "why": "square housing; only W x H x L dimensions are given, no diameter"
+  },
+  {
+   "id": "westwood/mountain-bear",
+   "key": "encoder_counts_per_rev",
+   "why": "encoder resolution not published (SDK manual mentions only battery-backed/dual encoders)"
+  },
+  {
+   "id": "westwood/mountain-bear",
+   "key": "backlash_arcmin",
+   "why": "backlash not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/panda-bear-plus",
+   "key": "no_load_speed_rpm",
+   "why": "not stated (only Kv given) in manual, PDF manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/panda-bear-plus",
+   "key": "rated_speed_rpm",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/panda-bear-plus",
+   "key": "nominal_voltage_v",
+   "why": "only a supply voltage range is given, no nominal voltage"
+  },
+  {
+   "id": "westwood/panda-bear-plus",
+   "key": "rated_current_a",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/panda-bear-plus",
+   "key": "peak_current_a",
+   "why": "not stated (only Mountain BEAR's store page gives Max Phase Current)"
+  },
+  {
+   "id": "westwood/panda-bear-plus",
+   "key": "outer_diameter_mm",
+   "why": "square housing; only W x H x L dimensions are given, no diameter"
+  },
+  {
+   "id": "westwood/panda-bear-plus",
+   "key": "encoder_counts_per_rev",
+   "why": "encoder resolution not published (SDK manual mentions only battery-backed/dual encoders)"
+  },
+  {
+   "id": "westwood/panda-bear-plus",
+   "key": "backlash_arcmin",
+   "why": "backlash not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/panda-bear",
+   "key": "no_load_speed_rpm",
+   "why": "not stated (only Kv given) in manual, PDF manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/panda-bear",
+   "key": "rated_speed_rpm",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/panda-bear",
+   "key": "nominal_voltage_v",
+   "why": "only a supply voltage range is given, no nominal voltage"
+  },
+  {
+   "id": "westwood/panda-bear",
+   "key": "rated_current_a",
+   "why": "not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "westwood/panda-bear",
+   "key": "peak_current_a",
+   "why": "not stated (only Mountain BEAR's store page gives Max Phase Current)"
+  },
+  {
+   "id": "westwood/panda-bear",
+   "key": "outer_diameter_mm",
+   "why": "square housing; only W x H x L dimensions are given, no diameter"
+  },
+  {
+   "id": "westwood/panda-bear",
+   "key": "encoder_counts_per_rev",
+   "why": "encoder resolution not published (SDK manual mentions only battery-backed/dual encoders)"
+  },
+  {
+   "id": "westwood/panda-bear",
+   "key": "backlash_arcmin",
+   "why": "backlash not stated in manual, store page, brochure, or bearseries page"
+  },
+  {
+   "id": "encos/ec-a4310-p2-36",
+   "key": "voltage_min_v",
+   "why": "vendor datasheet PDF (filedownload) gives only a rated voltage (48 V, or 72 V for the 7220), no operating range; vendor product pages are JS-rendered and link only the datasheet and 3D downloads; AIFITLAB 4310 listing says only '24 V (Supports 48V)', which isn't a range"
+  },
+  {
+   "id": "encos/ec-a4310-p2-36",
+   "key": "voltage_max_v",
+   "why": "vendor datasheet PDF (filedownload) gives only a rated voltage (48 V, or 72 V for the 7220), no operating range; vendor product pages are JS-rendered and link only the datasheet and 3D downloads; AIFITLAB 4310 listing says only '24 V (Supports 48V)', which isn't a range"
+  },
+  {
+   "id": "encos/ec-a4310-p2-36",
+   "key": "encoder_counts_per_rev",
+   "why": "vendor datasheet says only '是否具有双编码器(Double Encoder) 是' (dual encoder), no resolution ; AIFITLAB 4310 says only 'Double Encoder Yes'"
+  },
+  {
+   "id": "encos/ec-a6416-p2-25",
+   "key": "voltage_min_v",
+   "why": "vendor datasheet PDF (filedownload) gives only a rated voltage (48 V, or 72 V for the 7220), no operating range; vendor product pages are JS-rendered and link only the datasheet and 3D downloads; AIFITLAB page blocked by bot verification"
+  },
+  {
+   "id": "encos/ec-a6416-p2-25",
+   "key": "voltage_max_v",
+   "why": "vendor datasheet PDF (filedownload) gives only a rated voltage (48 V, or 72 V for the 7220), no operating range; vendor product pages are JS-rendered and link only the datasheet and 3D downloads; AIFITLAB page blocked by bot verification"
+  },
+  {
+   "id": "encos/ec-a6416-p2-25",
+   "key": "encoder_counts_per_rev",
+   "why": "vendor datasheet says only '是否具有双编码器(Double Encoder) 是' (dual encoder), no resolution; AIFITLAB page blocked by bot verification"
+  },
+  {
+   "id": "encos/ec-a7220-p2-22h",
+   "key": "voltage_min_v",
+   "why": "vendor datasheet PDF (filedownload) gives only a rated voltage (48 V, or 72 V for the 7220), no operating range; vendor product pages are JS-rendered and link only the datasheet and 3D downloads; no reseller listing checked"
+  },
+  {
+   "id": "encos/ec-a7220-p2-22h",
+   "key": "voltage_max_v",
+   "why": "vendor datasheet PDF (filedownload) gives only a rated voltage (48 V, or 72 V for the 7220), no operating range; vendor product pages are JS-rendered and link only the datasheet and 3D downloads; no reseller listing checked"
+  },
+  {
+   "id": "encos/ec-a7220-p2-22h",
+   "key": "encoder_counts_per_rev",
+   "why": "vendor datasheet says only '是否具有双编码器(Double Encoder) 是' (dual encoder), no resolution; no reseller listing checked"
+  },
+  {
+   "id": "encos/ec-a8112-p1-18",
+   "key": "voltage_min_v",
+   "why": "vendor datasheet PDF (filedownload) gives only a rated voltage (48 V, or 72 V for the 7220), no operating range; vendor product pages are JS-rendered and link only the datasheet and 3D downloads; AIFITLAB page blocked by bot verification"
+  },
+  {
+   "id": "encos/ec-a8112-p1-18",
+   "key": "voltage_max_v",
+   "why": "vendor datasheet PDF (filedownload) gives only a rated voltage (48 V, or 72 V for the 7220), no operating range; vendor product pages are JS-rendered and link only the datasheet and 3D downloads; AIFITLAB page blocked by bot verification"
+  },
+  {
+   "id": "encos/ec-a8112-p1-18",
+   "key": "encoder_counts_per_rev",
+   "why": "vendor datasheet says only '是否具有双编码器(Double Encoder) 是' (dual encoder), no resolution; AIFITLAB page blocked by bot verification"
+  }
+ ]
+}

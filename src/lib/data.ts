@@ -71,6 +71,8 @@ export const actuators: Actuator[] = Object.values(files)
   .sort((a, b) => a.id.localeCompare(b.id));
 
 export const vendorSlug = (a: Actuator) => a.id.split("/")[0];
+// the maker's name for tight places like tables: "Westwood Robotics" → "Westwood", "HEBI Robotics" → "HEBI"
+export const shortVendor = (name: string) => name.replace(/\s+Robotics$/i, "");
 export const vendors = [...new Map(actuators.map((a) => [vendorSlug(a), a.vendor])).entries()].map(([slug, name]) => ({ slug, name }));
 
 export type VendorClaim = { value: string; url: string; source_type: "vendor" | "third_party"; quote: string; retrieved: string; note?: string };

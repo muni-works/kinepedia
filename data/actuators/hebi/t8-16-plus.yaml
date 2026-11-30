@@ -20,6 +20,10 @@ sources:
     url: https://shophebi.com/products/t-series-actuators.js
     type: vendor
     retrieved: 2026-11-29
+  docs_hebi_us_2:
+    url: https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   gear_ratio:
     - value: 1462.222
@@ -98,6 +102,72 @@ specs:
       stated_unit: degC
       quote: "Operating temperature: -10° to 50° C"
       note: stated as "-10 to 50"
+  peak_torque_nm:
+    - value: 44
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Peak Torque
+      stated_unit: N-m
+      quote: T8-16+ ... Peak Torque ... 44 N-m
+  rated_torque_nm:
+    - value: 20
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Cont. Torque
+      stated_unit: N-m
+      quote: T8-16+ ... Cont. Torque ... 20 N-m
+  no_load_speed_rpm:
+    - value: 20
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Max Speed
+      stated_unit: RPM
+      quote: T8-16+ ... Max Speed ... 20 RPM
+      note: datasheet 'Max Speed' (output); load condition not stated
+  length_mm:
+    - value: 48
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: T8-16+ ... Dimensions ... 126mm x 74mm x 48mm
+      note: stated as '126mm x 74mm x 48mm' for the T8+ group (T8-3+/T8-9+/T8-16+); third dimension in stated order; which axis is along the output is not stated
+  rated_current_a:
+    - value: 1
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Cont. Current
+      stated_unit: A
+      quote: "T8-16+ ... Power ... Cont. Current: 1.0A @ 36V"
+      conditions:
+        voltage_v: 36
+      note: listed under 'Power' (supply/bus current, not motor phase current); applies to the T8+ group (T8-3+/T8-9+/T8-16+)
+  peak_current_a:
+    - value: 2.5
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Peak Current
+      stated_unit: A
+      quote: "T8-16+ ... Power ... Peak Current: 2.5A @ 36V"
+      conditions:
+        voltage_v: 36
+      note: listed under 'Power' (supply/bus current, not motor phase current); applies to the T8+ group (T8-3+/T8-9+/T8-16+)
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Backlash
+      stated_unit: deg
+      quote: Backlash ... +/- 0.25°
+      note: series-wide row in the T-Series datasheet; stated as +/- 0.25° (= ±15 arcmin, 0.5° total play)
+  mass_g:
+    - value: 575
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Mass
+      stated_unit: g
+      quote: Mass Dimensions Power Environment 450g 575g 1.5kg
+      note: "one cell per column group in the datasheet: T5 450g, T8 575g, T25 1.5kg"
 attributes:
   encoder:
     - value: multi-turn absolute, ±4 rotations (8 x 360°)

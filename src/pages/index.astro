@@ -35,35 +35,16 @@ import { actuators } from "../lib/data";
 </style>
 
 <script>
-  const off = new Set<string>();
+  // clicking makers in the chart's key focuses them; the table then shows only those makers
   const rows = [...document.querySelectorAll<HTMLTableRowElement>("#records tbody tr")];
-  const points = [...document.querySelectorAll<HTMLElement>(".pt")];
   const empty = document.querySelector<HTMLElement>(".empty");
-
-  const apply = () => {
+  document.addEventListener("makers:focus", (e) => {
+    const focus = new Set((e as CustomEvent<string[]>).detail);
     let shown = 0;
     for (const row of rows) {
-      const hide = off.has(row.dataset.vendor!);
-      row.hidden = hide;
-      if (!hide) shown++;
-    }
-    for (const pt of points) {
-      const hide = off.has(pt.dataset.vendor!);
-      pt.toggleAttribute("hidden", hide);
+      row.hidden = focus.size > 0 && !focus.has(row.dataset.vendor!);
+      if (!row.hidden) shown++;
     }
     if (empty) empty.hidden = shown > 0;
-  };
-
-  document.querySelectorAll<HTMLButtonElement>("[data-vendor-toggle]").forEach((chip) =>
-    chip.addEventListener("click", () => {
-      const slug = chip.dataset.vendorToggle!;
-      const on = chip.getAttribute("aria-pressed") === "true";
-      chip.setAttribute("aria-pressed", String(!on));
-      chip.classList.toggle("on", !on);
-      if (on) off.add(slug);
-      else off.delete(slug);
-      apply();
-    }),
-  );
-
+  });
 </script>

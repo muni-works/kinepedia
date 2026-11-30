@@ -333,6 +333,16 @@ specs:
         duration_s: 5
       quote: 129 30 5 43.8
       note: Stall Time 5 s; Temperature Rise 30 °C; Phase current 43.8 Arms
+  encoder_counts_per_rev:
+    - value: 131072
+      kind: claimed
+      source: myactuator_us
+      vendor_term: Encoder Type
+      stated_unit: bit
+      quote: Actuator Full Name RMD-X8-P20-120-E Encoder Type Dual Encoder ABS-17BIT (Input) / 17BIT (Output)
+      conditions:
+        side: output
+      note: 17 bit = 2^17; input (motor) encoder also 17 bit absolute
 attributes:
   encoder:
     - value: Dual Encoder ABS-17BIT (Input) / 17BIT (Output)

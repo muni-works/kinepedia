@@ -19,6 +19,10 @@ sources:
     type: vendor
     retrieved: 2026-11-29
     extraction: image
+  encos_cn_2:
+    url: https://www.encos.cn/filedownload/3063897
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   outer_diameter_mm:
     - value: 88
@@ -154,4 +158,48 @@ specs:
       stated_unit: kgmm²
       quote: 电机的转子惯量(The Rotor Inertia Of The Motor) | kgmm² | 62
       note: transcribed from bilingual '性能参数' (performance parameters) spec-table image https://img.wanwang.xin/contents/sitefiles6222/31110156/images/177622061.jpg embedded on vendor product page https://www.encos.cn/productinfo/308469.html?templateId=6217; quote is a row transcription (label | unit | value)
+  mass_g:
+    - value: 1173
+      kind: claimed
+      source: encos_cn_2
+      vendor_term: 电机重量(Weight)
+      stated_unit: g
+      quote: 1173（A 款） ... 电机重量(Weight)
+      note: EC-A7220-P2-22H datasheet (数据手册) PDF; A variant (A 款). B is 1145 g, C 1178 g (estimate). In pdftotext reading order, the row label comes after the values.
+    - value: 1145
+      kind: claimed
+      source: encos_cn_2
+      vendor_term: 电机重量(Weight)
+      stated_unit: g
+      quote: 1145（B 款） ... 电机重量(Weight)
+      note: EC-A7220-P2-22H datasheet (数据手册) PDF; B variant (B 款).
+  length_mm:
+    - value: 76
+      kind: claimed
+      source: encos_cn_2
+      vendor_term: 电机尺寸（外径×厚度）(Motor Dimensions)
+      stated_unit: mm
+      quote: 电机尺寸（外径×厚度）(Motor Dimensions) mm 88×76（带电源接口）/ 88×67.8（不带电源接口）（A 款）
+      note: EC-A7220-P2-22H datasheet (数据手册) PDF; A variant, with power connector (带电源接口).
+    - value: 67.8
+      kind: claimed
+      source: encos_cn_2
+      vendor_term: 电机尺寸（外径×厚度）(Motor Dimensions)
+      stated_unit: mm
+      quote: 88×76（带电源接口）/ 88×67.8（不带电源接口）（A 款）
+      note: EC-A7220-P2-22H datasheet (数据手册) PDF; A variant, without power connector (不带电源接口).
+    - value: 74
+      kind: claimed
+      source: encos_cn_2
+      vendor_term: 电机尺寸（外径×厚度）(Motor Dimensions)
+      stated_unit: mm
+      quote: 88×74（带电源接口）/ 88×64（不带电源接口）（B 款）
+      note: EC-A7220-P2-22H datasheet (数据手册) PDF; B variant (C is the same), with power connector.
+    - value: 64
+      kind: claimed
+      source: encos_cn_2
+      vendor_term: 电机尺寸（外径×厚度）(Motor Dimensions)
+      stated_unit: mm
+      quote: 88×74（带电源接口）/ 88×64（不带电源接口）（B 款）
+      note: EC-A7220-P2-22H datasheet (数据手册) PDF; B variant (C is the same), without power connector.
 notes: "Gen-2 model (breadcrumb '第二代行星系列' = 2nd-gen planetary series; '更新时间：2026/11/20'), hollow ('H'), 72 V rated. Added so the set includes a current gen-2 part. Spec-table image is 4167x5402, fully visible in one view. No reseller listing checked. Downloads (not opened): datasheet https://www.encos.cn/filedownload/3063897; 3D A/B/C /filedownload/3033120, 3033121, 3045962; '使用手册下载' link is empty (/filedownload/). Vendor page text says thickness for B and C is 74mm '带电源接口'; the image also lists 88×64 without power connector for B/C and 88×67.8 for A. Gen-2 table has no torque-density row."

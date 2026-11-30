@@ -14,6 +14,10 @@ sources:
     url: https://robstride.com/products/robStride02
     type: vendor
     retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/products/robstride03-qdd-60n-m-integrated-joint-motor-module?variant=44788214792390
+    type: reseller
+    retrieved: 2026-11-30
 specs:
   peak_torque_nm:
     - value: 17
@@ -205,6 +209,14 @@ specs:
       stated_unit: degC
       quote: Temperature Range -20~50℃
       note: stated as "-20~50"; page is JavaScript-rendered; text read via browser pane
+  outer_diameter_mm:
+    - value: 78.5
+      kind: claimed
+      source: openelab_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: ROBSTRIDE02 17 N.m 6 N.m at 100 rpm 48 V 24-60 V 78.5 mm diameter
+      note: comparison table on reseller product page; openelab sometimes serves a bot-verification page to scripted fetches (quote confirmed on a normal fetch 2026-11-30)
 attributes:
   ip_rating:
     - value: IP52

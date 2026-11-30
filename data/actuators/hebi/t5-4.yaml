@@ -20,6 +20,10 @@ sources:
     url: https://shophebi.com/products/t-series-actuators.js
     type: vendor
     retrieved: 2026-11-29
+  docs_hebi_us_2:
+    url: https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   gear_ratio:
     - value: 762.222
@@ -98,6 +102,72 @@ specs:
       stated_unit: degC
       quote: "Operating temperature: -10° to 50° C"
       note: stated as "-10 to 50"
+  peak_torque_nm:
+    - value: 7
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Peak Torque
+      stated_unit: N-m
+      quote: T5-4 ... Peak Torque ... 7 N-m
+  rated_torque_nm:
+    - value: 4
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Cont. Torque
+      stated_unit: N-m
+      quote: T5-4 ... Cont. Torque ... 4 N-m
+  no_load_speed_rpm:
+    - value: 32
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Max Speed
+      stated_unit: RPM
+      quote: T5-4 ... Max Speed ... 32 RPM
+      note: datasheet 'Max Speed' (output); load condition not stated
+  length_mm:
+    - value: 34
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: T5-4 ... Dimensions ... 126mm x 74mm x 34mm
+      note: stated as '126mm x 74mm x 34mm' for the T5 group (T5-1/T5-4/T5-9); third dimension in stated order; which axis is along the output is not stated
+  rated_current_a:
+    - value: 0.5
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Cont. Current
+      stated_unit: A
+      quote: "T5-4 ... Power ... Cont. Current: 0.5A @ 36V"
+      conditions:
+        voltage_v: 36
+      note: listed under 'Power' (supply/bus current, not motor phase current); applies to the T5 group (T5-1/T5-4/T5-9)
+  peak_current_a:
+    - value: 1.6
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Peak Current
+      stated_unit: A
+      quote: "T5-4 ... Power ... Peak Current: 1.6A @ 36V"
+      conditions:
+        voltage_v: 36
+      note: listed under 'Power' (supply/bus current, not motor phase current); applies to the T5 group (T5-1/T5-4/T5-9)
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Backlash
+      stated_unit: deg
+      quote: Backlash ... +/- 0.25°
+      note: series-wide row in the T-Series datasheet; stated as +/- 0.25° (= ±15 arcmin, 0.5° total play)
+  mass_g:
+    - value: 450
+      kind: claimed
+      source: docs_hebi_us_2
+      vendor_term: Mass
+      stated_unit: g
+      quote: Mass Dimensions Power Environment 450g 575g 1.5kg
+      note: "one cell per column group in the datasheet: T5 450g, T8 575g, T25 1.5kg"
 attributes:
   encoder:
     - value: multi-turn absolute, ±4 rotations (8 x 360°)

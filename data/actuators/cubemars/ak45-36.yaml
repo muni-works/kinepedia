@@ -13,6 +13,10 @@ sources:
     url: https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html
     type: vendor
     retrieved: 2026-11-29
+  cubemars_com_2:
+    url: https://www.cubemars.com/data/cms/202610/ak48-2405-2d-a2-drive-installation-instructions.pdf
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   outer_diameter_mm:
     - value: 55
@@ -182,6 +186,30 @@ specs:
       stated_unit: degC
       quote: Operating Ambient Temperature ℃ -20~50
       note: stated as "-20~50"; 'Specification' table on product page (label and value in separate cells; quote joins them)
+  voltage_min_v:
+    - value: 15
+      kind: claimed
+      source: cubemars_com_2
+      vendor_term: Allowable working voltage
+      stated_unit: V
+      quote: Compatible Actuator AK40-10、AK45-10、AK45-36 ... Allowable working 15-28V
+      note: driver board (AK48-2405-2D-A2) allowable working voltage; this driver is linked from the AK45-36 product page
+  voltage_max_v:
+    - value: 28
+      kind: claimed
+      source: cubemars_com_2
+      vendor_term: Allowable working voltage
+      stated_unit: V
+      quote: Compatible Actuator AK40-10、AK45-10、AK45-36 ... Allowable working 15-28V
+      note: driver board (AK48-2405-2D-A2) allowable working voltage; this driver is linked from the AK45-36 product page
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Voltage (V)
+      stated_unit: V
+      quote: AK45-36 V3.0 KV80 24 33.5 8 2 40 24 6.5 52 36:1 349
+      note: "'Product Comparison' table row; first column is Rated Voltage (V). The spec table row labelled 'Rated Power V 24' appears mislabelled."
 attributes:
   encoder:
     - value: Magnetic Encoder MT6835

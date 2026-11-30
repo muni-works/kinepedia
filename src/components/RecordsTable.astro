@@ -1,7 +1,7 @@
 ---
 // The sortable actuator table, shared by the home page and the vendor pages.
 import type { Actuator } from "../lib/data";
-import { vendorSlug } from "../lib/data";
+import { vendorSlug, shortVendor } from "../lib/data";
 import { headline, nominalVoltages, topTorque, torqueDensity, fmt, type Headline } from "../lib/headline";
 
 interface Props {
@@ -50,15 +50,32 @@ const rows = [...items].sort(byDensity).map((a) => {
   };
 });
 
+// A value the source states as a whole number or to one decimal is shown as stated; anything
+// finer is rounded to a whole number and marked "~" (below 1, to one decimal, so it never reads
+// "~0"), with the full value in the tooltip and on the actuator's page. Whole numbers carry an
+// invisible ".0" so decimal points line up.
+const show = (value: number, mark = true) => {
+  const tenths = Math.abs(value * 10 - Math.round(value * 10)) < 1e-9;
+  const small = Math.abs(value) < 1;
+  const whole = Number.isInteger(value) || (!tenths && !small);
+  const shown = whole ? Math.round(value) : Math.round(value * 10) / 10;
+  return { approx: mark && shown !== value, text: whole ? shown.toLocaleString("en-US") : shown.toFixed(1), pad: whole };
+};
 // a value comes from a record or is not shown: no dash, no zero
-const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } : { v: "", sort: "", h: null });
+const cell = (h: Headline | null, unit: string) => {
+  if (!h) return { n: null, sort: "", h: null, title: undefined };
+  const n = show(h.value);
+  const title = [n.approx && `${fmt(h.value)} ${unit}`.trim(), h.disputed && `${h.total} claims disagree`].filter(Boolean).join(" · ") || undefined;
+  return { n, sort: h.value, h, title };
+};
 ---
 
     <div class="table-wrap">
       <table id="records">
         <thead>
           <tr>
-            <th scope="col" data-sort="text" class="left"><button type="button"><span class="t">Actuator</span></button></th>
+            {showVendor && <th scope="col" data-sort="text" class="left maker-head"><button type="button"><span class="t">Maker</span></button></th>}
+            <th scope="col" data-sort="text" class="left name-head"><button type="button"><span class="t">Actuator</span></button></th>
             <th scope="col" data-sort="num" data-best="min"><button type="button"><span class="t">Price</span><small>from</small></button></th>
             <th scope="col" data-sort="num" data-best="max" aria-sort="descending"><button type="button"><span class="t">Density</span><small>N·m/kg</small></button></th>
             <th scope="col" data-sort="text" class="center"><button type="button"><span class="t">Drive</span><small>type</small></button></th>
@@ -73,12 +90,19 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
         <tbody>
           {
             rows.map((r) => {
-              const cells = [cell(r.top), cell(r.rated), cell(r.speed), cell(r.mass), cell(r.ratio)];
+              const cells = [cell(r.top, "N·m"), cell(r.rated, "N·m"), cell(r.speed, "rpm"), cell(r.mass, "g"), cell(r.ratio, ": 1")];
+              // density is worked out from two claims, so it is shown whole, without a "~"
+              const density = r.density ? show(Math.round(r.density.value), false) : null;
               return (
                 <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()}>
-                  <th scope="row" class="left name" data-v={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`}>
-                    <a href={`/a/${r.a.id}/`} data-card={r.a.id}>
-                      {showVendor && <span class="vendor">{r.a.vendor}</span>} {r.a.model}
+                  {showVendor && (
+                    <td class="left maker" data-v={shortVendor(r.a.vendor)}>
+                      <a href={`/a/${r.slug}/`}>{shortVendor(r.a.vendor)}</a>
+                    </td>
+                  )}
+                  <th scope="row" class="left name" data-v={`${r.a.model} ${r.a.variant ?? ""}`}>
+                    <a href={`/a/${r.a.id}/`} data-card={r.a.id} aria-label={`${r.a.vendor} ${r.a.model}${r.a.variant ? ` ${r.a.variant}` : ""}`}>
+                      <span class="model">{r.a.model}</span>
                       {r.a.variant && <span class="variant">{r.a.variant}</span>}
                     </a>
                   </th>
@@ -86,7 +110,7 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
                     {r.price && money(r.price.amount, r.price.currency)}
                   </td>
                   <td data-v={r.density ? r.density.value : ""} title={r.density ? `${fmt(r.density.torque.value)} N·m ${r.density.torque.basis} ÷ ${fmt(r.density.mass.value / 1000)} kg` : undefined}>
-                    {r.density ? fmt(Number(r.density.value.toPrecision(3))) : ""}
+                    {density && <>{density.approx && <span class="approx">~</span>}{density.text}{density.pad && <span class="pad" aria-hidden="true">.0</span>}</>}
                   </td>
                   <td class="center drive" data-v={drive(r.a) ?? ""}>
                     {drive(r.a) && (
@@ -98,13 +122,13 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
                     )}
                   </td>
                   {cells.map((c, i) => (
-                    <td data-v={c.sort} class:list={{ attention: c.h?.disputed }} title={c.h?.disputed ? `${c.h.total} claims on record; they do not agree` : undefined}>
+                    <td data-v={c.sort} class:list={{ attention: c.h?.disputed }} title={c.title}>
                       {i === 0 && r.top?.basis === "stall" && (
                         <span class="stall" title="Stall torque: no peak torque published" aria-label="stall torque, no peak published" role="img">
                           <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
                         </span>
                       )}
-                      {c.v}
+                      {c.n && <>{c.n.approx && <span class="approx">~</span>}{c.n.text}{c.n.pad && <span class="pad" aria-hidden="true">.0</span>}</>}
                     </td>
                   ))}
                   <td data-v={r.volts.length ? r.volts[r.volts.length - 1] : ""}>{r.volts.map(fmt).join(" / ")}</td>
@@ -171,11 +195,20 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
   thead th[aria-sort] button {
     color: var(--text);
   }
-  thead th[aria-sort="ascending"] .t::after {
-    content: " ↑";
+  /* the sort arrow hangs left of the title, so sorting never shifts the heading */
+  thead th .t {
+    position: relative;
   }
-  thead th[aria-sort="descending"] .t::after {
-    content: " ↓";
+  thead th[aria-sort] .t::before {
+    position: absolute;
+    right: 100%;
+    margin-right: 3px;
+  }
+  thead th[aria-sort="ascending"] .t::before {
+    content: "↑";
+  }
+  thead th[aria-sort="descending"] .t::before {
+    content: "↓";
   }
   tbody td,
   tbody th {
@@ -187,7 +220,8 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
   tbody .left {
     text-align: left;
   }
-  tbody tr:hover {
+  tbody tr:hover,
+  tbody tr:hover .name {
     background: var(--raised);
   }
   tbody tr[hidden] {
@@ -196,24 +230,71 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
   .attention {
     color: var(--warn);
   }
+  /* the name column has a fixed width and stays put when the table scrolls sideways;
+     a long name gives up its variant code first, then its model, to an ellipsis
+     (the full name is in the hover card and on the actuator's page) */
+  .name,
+  thead th.name-head {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg);
+  }
   .name {
     font: 400 14px/20px var(--sans);
+    width: 260px;
+    max-width: 260px;
   }
   .name a {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    max-width: 260px;
+    overflow: hidden;
     font-weight: 500;
     text-decoration: none;
   }
-  .name a:hover {
+  .name a > span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* the maker sits in its own narrow column, in its short name */
+  .maker {
+    font: 400 14px/20px var(--sans);
+    padding-right: 4px;
+  }
+  .maker a {
+    color: var(--label);
+    text-decoration: none;
+  }
+  .maker a:hover {
+    color: var(--text);
     text-decoration: underline;
   }
-  .vendor {
-    font-weight: 400;
-    color: var(--label);
+  .model {
+    flex: 0 1 auto;
+    min-width: 3ch;
+  }
+  .name a:hover .model {
+    text-decoration: underline;
   }
   .variant {
+    flex: 0 100 auto;
+    min-width: 0;
     font: 400 12px/20px var(--mono);
     color: var(--label);
-    margin-left: 6px;
+    margin-left: 1px;
+  }
+  /* "~" hangs outside the digits and ".0" pads a whole number, so decimals line up */
+  .approx {
+    display: inline-block;
+    width: 0;
+    direction: rtl;
+    color: var(--label);
+  }
+  .pad {
+    visibility: hidden;
   }
   .na {
     color: var(--faint);
@@ -242,9 +323,10 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
   tbody td.best {
     font-weight: 700;
   }
+  /* pinned to the cell's left edge so the marks line up down the column */
   .stall {
-    display: inline-block;
-    margin-right: 8px;
+    float: left;
+    margin-top: 1px;
     vertical-align: -2px;
     cursor: help;
   }

@@ -137,6 +137,16 @@ specs:
       stated_unit: mm
       quote: Dimensions 56 × 56 × 46.65 mm
       note: stated as "56x56x46.65"
+  peak_torque_nm:
+    - value: 14
+      kind: claimed
+      source: docs_westwoodrobotics_io
+      vendor_term: peak torque for 1.5 seconds
+      stated_unit: Nm
+      quote: Gummy BEAR V1 X (GB01X) weighs 248 g and delivers 3.8 Nm of rated torque and 14 Nm of peak torque for 1.5 seconds.
+      conditions:
+        duration_s: 1.5
+      note: Same 14 Nm figure is labelled 'Stall Torque 1.5sec' in the manual's Table 1 and on the store page; only this product-details sentence calls it peak torque.
 prices:
   - amount: 368
     currency: USD

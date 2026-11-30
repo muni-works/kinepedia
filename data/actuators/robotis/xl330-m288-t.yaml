@@ -257,6 +257,16 @@ specs:
       stated_unit: A
       quote: "Stall current: 1.47A"
       note: "voltage not stated on the row; page lists 'Input voltage: 5v'"
+  torque_constant_nm_per_a:
+    - value: 0.354
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque (Nm/A)
+      stated_unit: Nm/A
+      quote: 0.52 [N.m] (at 5.0 [V], 1.47 [A], 0.354 [Nm/A])
+      conditions:
+        voltage_v: 5
+      note: Ratio given alongside stall torque at recommended 5 V; 0.378 at 3.7 V, 0.345 at 6.0 V.
 attributes:
   encoder:
     - value: Contactless absolute encoder (12Bit, 360 [°])

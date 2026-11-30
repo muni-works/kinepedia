@@ -29,6 +29,10 @@ sources:
     url: https://ozrobotics.com/shop/bldc-motor-with-driver-cubemars-ak80-9-v3-0-kv100-upgraded-version/
     type: reseller
     retrieved: 2026-11-29
+  cubemars_com_2:
+    url: https://www.cubemars.com/data/cms/202602/ak-series-prodcut-manual-v3-2-0-for-ak-3-0-robotic-actuator.pdf
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   nominal_voltage_v:
     - value: 48
@@ -206,6 +210,22 @@ specs:
       stated_unit: mm
       quote: Motor Dimensions Ф98*38.5mm
       note: stated as "Ф98*38.5"; diameter*length
+  voltage_min_v:
+    - value: 18
+      kind: claimed
+      source: cubemars_com_2
+      vendor_term: Allowable working voltage range
+      stated_unit: V
+      quote: Compatible motor models ... AK70-9、AK80-9、 ... Allowable working voltage ... 18-52V
+      note: driver board allowable working voltage range (AK Series product manual V3.2.0, 1.1 Driver Specifications; merged cell shared by AK54-4810, AK60-4820, AK80-4830 boards)
+  voltage_max_v:
+    - value: 52
+      kind: claimed
+      source: cubemars_com_2
+      vendor_term: Allowable working voltage range
+      stated_unit: V
+      quote: Compatible motor models ... AK70-9、AK80-9、 ... Allowable working voltage ... 18-52V
+      note: driver board allowable working voltage range (AK Series product manual V3.2.0, 1.1 Driver Specifications; merged cell shared by AK54-4810, AK60-4820, AK80-4830 boards)
 attributes:
   connector:
     - value: XT30PW-M

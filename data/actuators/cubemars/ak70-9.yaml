@@ -13,6 +13,10 @@ sources:
     url: https://www.cubemars.com/product/ak70-9-v3-0-kv60-robotic-actuator.html
     type: vendor
     retrieved: 2026-11-29
+  cubemars_com_2:
+    url: https://www.cubemars.com/data/cms/202602/ak-series-prodcut-manual-v3-2-0-for-ak-3-0-robotic-actuator.pdf
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   outer_diameter_mm:
     - value: 89
@@ -182,4 +186,27 @@ specs:
       stated_unit: W
       quote: AK70-9 V3.0 KV60 48 231 8.5 6.25 260 29.2 23.8 320 9:1 540 Ф89*49 Yes Dual
       note: "from 'Product Comparison' table on same page (columns: Rated Voltage, Rated Power, Rated Torque, ...)"
+  voltage_min_v:
+    - value: 18
+      kind: claimed
+      source: cubemars_com_2
+      vendor_term: Allowable working voltage range
+      stated_unit: V
+      quote: Compatible motor models ... AK70-9、AK80-9、 ... Allowable working voltage ... 18-52V
+      note: driver board allowable working voltage range (AK Series product manual V3.2.0, 1.1 Driver Specifications; merged cell shared by AK54-4810, AK60-4820, AK80-4830 boards)
+  voltage_max_v:
+    - value: 52
+      kind: claimed
+      source: cubemars_com_2
+      vendor_term: Allowable working voltage range
+      stated_unit: V
+      quote: Compatible motor models ... AK70-9、AK80-9、 ... Allowable working voltage ... 18-52V
+      note: driver board allowable working voltage range (AK Series product manual V3.2.0, 1.1 Driver Specifications; merged cell shared by AK54-4810, AK60-4820, AK80-4830 boards)
+  gear_ratio:
+    - value: 9
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Reduction Ratio
+      stated_unit: ratio
+      quote: Reduction Ratio 9:1
 notes: "Description: '9:1 planetary gearbox'; cross-roller bearing; position/speed/torque/MIT modes. Spec table lists no 'Communication Method' row, only CAN/UART/Power connectors; protocols = CAN inferred from 'CAN Connector' row (UART connector also present). Price: after page scripts load the header shows '$398.90 ~ $498.90'; selecting Driver Board 'YES' shows $498.90; the 'NO' option could not be selected (unavailable), so $398.90 is presumably the no-driver-board price but unconfirmed. 21-bit encoder resolution is as published (unusually high vs AK45-36 16-bit)."

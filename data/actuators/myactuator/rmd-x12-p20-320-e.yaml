@@ -15,6 +15,10 @@ sources:
     type: vendor
     retrieved: 2026-11-29
     extraction: image
+  dings_motion_squarespace_com:
+    url: https://dings-motion.squarespace.com/s/MyActuator-2025-product-manual.pdf
+    type: reseller
+    retrieved: 2026-11-30
 specs:
   gear_ratio:
     - value: 20
@@ -254,6 +258,16 @@ specs:
         current_a: 61.5
       quote: 250 | 7 | 7 | 61.5
       note: "stall torque table: 250 N.m for 7 s, 7 °C rise, 61.5 Arms; transcribed from spec-sheet image 'X12-320-V4-260901-02.jpg' embedded in the page (Wix static media), viewed in browser"
+  encoder_counts_per_rev:
+    - value: 131072
+      kind: claimed
+      source: dings_motion_squarespace_com
+      vendor_term: Encoder Type & Interface
+      stated_unit: bit
+      quote: RMD-X12-P20-320-E ... Dual Encoder ABS-17BIT (Input) /17BIT (Output)
+      conditions:
+        side: output
+      note: MyActuator 2025 product catalog, hosted by a distributor (Dings Motion); 17 bit = 2^17; input encoder also 17 bit absolute
 attributes:
   encoder:
     - value: Dual Encoder ABS-17BIT (Input) /17BIT (Output)
