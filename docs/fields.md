@@ -80,6 +80,8 @@ Tables and plots need one number per spec, but a record holds a list of claims. 
 2. Among claims tied to a voltage, use the ones at the nominal voltage (the highest voltage the vendor calls nominal). If none sits at that voltage, use the highest voltage listed.
 3. Take the first remaining claim in file order. If the remaining claims do not all agree, the value is marked as disputed with the number of claims on record.
 
+Nominal voltage is the exception: a unit rated at two voltages lists both, and neither is treated as a dispute.
+
 "Top torque" is peak torque, or stall torque where no peak figure is published; it is labelled as stall when so. Torque density is top torque divided by mass, computed at build time and labelled as derived.
 
 ## Known gaps in v0

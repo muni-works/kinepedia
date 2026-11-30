@@ -57,7 +57,8 @@ const points = actuators
 const missing = actuators.length - points.length;
 ---
 
-<figure class="explorer">
+<figure class="explorer frame">
+  <div class="frame-bar">top torque against mass · log-log · vendor claims at nominal voltage</div>
   <div class="plot">
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Scatter plot of top torque against mass for every actuator, log scales">
       <defs>
@@ -79,7 +80,7 @@ const missing = actuators.length - points.length;
           ))
         }
       </g>
-      <rect class="frame" x={M.l} y={M.t} width={W - M.l - M.r} height={H - M.t - M.b}></rect>
+      <rect class="frame-rect" x={M.l} y={M.t} width={W - M.l - M.r} height={H - M.t - M.b}></rect>
       <g class="axis">
         {xt.filter((t) => t.major || t.v === 3000).map((t) => <text x={sx(t.v)} y={H - M.b + 18} text-anchor="middle">{t.v >= 1000 ? `${t.v / 1000} kg` : `${t.v} g`}</text>)}
         {yt.filter((t) => t.major).map((t) => <text x={M.l - 8} y={sy(t.v) + 4} text-anchor="end">{t.v}</text>)}
@@ -102,9 +103,9 @@ const missing = actuators.length - points.length;
               <circle class="hit" cx={p.x} cy={p.y} r="15" />
               <path
                 d={shapePath(p.mark.shape, p.x, p.y, 6.5)}
-                fill={p.torque.basis === "stall" ? "var(--paper)" : p.mark.color}
-                stroke={p.torque.basis === "stall" ? p.mark.color : "var(--paper)"}
-                stroke-width={p.torque.basis === "stall" ? 2.5 : 2}
+                fill={p.torque.basis === "stall" ? "var(--surface)" : "var(--text)"}
+                stroke={p.torque.basis === "stall" ? "var(--text)" : "var(--surface)"}
+                stroke-width="2"
               />
             </a>
           ))
@@ -113,19 +114,37 @@ const missing = actuators.length - points.length;
     </svg>
     <div class="tip mono" role="status" hidden></div>
   </div>
-  <figcaption>
-    Top torque is the vendor's peak torque, or stall torque (hollow marks) where no peak figure is published. All values are vendor claims at the nominal voltage; peak durations are mostly unstated, so points are
-    not strictly comparable. Diagonals are constant torque density.{missing > 0 && ` ${missing} records lack torque or mass and are not plotted.`}
-  </figcaption>
 </figure>
+<p class="meta caption">hollow: stall torque, no peak published · diagonals: constant torque density{missing > 0 && ` · ${missing} not plotted`}</p>
 
 <style>
-  .explorer {
+  .frame {
     margin: 0;
+    border: 1px solid var(--text);
+    background: var(--surface);
+  }
+  .frame-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 8px;
+    background: var(--text);
+    color: var(--bg);
+    font: 500 12px/24px var(--mono);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .frame-bar::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--bg);
   }
   .plot {
     position: relative;
-    background-image: linear-gradient(var(--paper), var(--paper));
+    padding: 8px 4px 4px;
   }
   svg {
     display: block;
@@ -133,54 +152,36 @@ const missing = actuators.length - points.length;
     height: auto;
     font-family: var(--mono);
   }
-  .grid line.major {
-    stroke: var(--rule);
+  .grid line {
+    stroke: var(--line);
   }
   .grid line.minor {
-    stroke: var(--rule);
-    stroke-opacity: 0.45;
-    stroke-dasharray: 2 4;
+    stroke-dasharray: 1 5;
   }
   .guides line {
-    stroke: var(--rule-strong);
+    stroke: var(--line-hi);
     stroke-width: 1;
     stroke-dasharray: 5 5;
   }
-  .guide-labels text {
-    font-size: 11px;
-    fill: var(--ink-3);
-  }
-  .frame {
-    fill: none;
-    stroke: var(--rule-strong);
-    stroke-width: 1;
-  }
+  .guide-labels text,
   .axis text {
     font-size: 12px;
-    fill: var(--ink-2);
+    fill: var(--label);
   }
-  .axis .title {
-    fill: var(--ink-2);
-    font-size: 12px;
+  .frame-rect {
+    fill: none;
+    stroke: var(--line-hi);
   }
   .pt .hit {
     fill: transparent;
   }
-  .pt path {
-    transition: transform 120ms ease;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .pt:hover path,
-  .pt:focus-visible path {
-    transform: scale(1.5);
-  }
   .pt:focus-visible {
     outline: none;
   }
+  .pt:hover .hit,
   .pt:focus-visible .hit {
-    stroke: var(--ink);
-    stroke-width: 1.5;
+    stroke: var(--sel);
+    stroke-width: 2;
   }
   .pt[hidden] {
     display: none;
@@ -188,27 +189,22 @@ const missing = actuators.length - points.length;
   .tip {
     position: absolute;
     pointer-events: none;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 12px;
-    line-height: 1.5;
-    padding: 8px 10px;
-    border-radius: 6px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 13px;
+    line-height: 20px;
+    padding: 6px 10px;
     min-width: 170px;
     z-index: 2;
     white-space: nowrap;
   }
   .tip :global(b) {
     display: block;
-    font-family: var(--body);
-    font-size: 13px;
-    margin-bottom: 2px;
+    font: 600 14px/20px var(--sans);
   }
-  figcaption {
-    font-size: 13px;
-    color: var(--ink-2);
+  .caption {
     max-width: 78ch;
-    margin-top: 10px;
+    margin: 12px 0 0;
   }
 </style>
 

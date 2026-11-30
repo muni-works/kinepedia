@@ -24,6 +24,13 @@ export const nominalVoltage = (a: Actuator): number | undefined => {
   return pool.length ? Math.max(...pool.map((c) => c.value)) : undefined;
 };
 
+/** Every voltage the vendor calls nominal, ascending. Two values mean the unit is rated at both, not a dispute. */
+export const nominalVoltages = (a: Actuator): number[] => {
+  const claims = a.specs.nominal_voltage_v ?? [];
+  const vendor = claims.filter((c) => a.sources[c.source].type === "vendor");
+  return [...new Set((vendor.length ? vendor : claims).map((c) => c.value))].sort((x, y) => x - y);
+};
+
 export const headline = (a: Actuator, key: string): Headline | null => {
   const claims = a.specs[key];
   if (!claims?.length) return null;

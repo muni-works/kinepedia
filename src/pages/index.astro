@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Explorer from "../components/Explorer.astro";
 import { actuators, vendors, vendorSlug } from "../lib/data";
-import { headline, topTorque, torqueDensity, fmt, type Headline } from "../lib/headline";
+import { headline, nominalVoltages, topTorque, torqueDensity, fmt, type Headline } from "../lib/headline";
 import { VENDOR_MARK, shapePath } from "../lib/specs";
 
 const rows = actuators.map((a) => {
@@ -15,184 +15,155 @@ const rows = actuators.map((a) => {
     speed: headline(a, "no_load_speed_rpm"),
     mass: headline(a, "mass_g"),
     ratio: headline(a, "gear_ratio"),
-    volt: headline(a, "nominal_voltage_v"),
+    volts: nominalVoltages(a),
     density: torqueDensity(a),
     price,
     priceCount: a.prices?.length ?? 0,
   };
 });
 
-const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } : { v: "—", sort: "", h: null });
+// a value comes from a record or is not shown: no dash, no zero
+const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } : { v: "", sort: "", h: null });
 ---
 
 <Base title="actuator.wiki — an open database of robotic actuators" description="Specs for robotic actuators, normalized and comparable, with a source for every value.">
-  <section class="hero">
-    <h1>An open database of robotic actuators</h1>
-    <p>
-      Actuator specs live in PDFs, images and marketplace listings, and every vendor defines "peak torque" its own way. This maps them onto one schema and keeps the source, the vendor's wording and a quote for
-      every number.
-    </p>
+  <section class="first">
+    <div class="filters" role="group" aria-label="Filter by vendor">
+      {
+        vendors.map((v) => (
+          <button type="button" class="chip on" data-vendor-toggle={v.slug} aria-pressed="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+              <path d={shapePath(VENDOR_MARK[v.slug].shape, 8, 8, 5.5)} fill="currentColor" />
+            </svg>
+            {v.name}
+          </button>
+        ))
+      }
+      <input type="search" id="q" class="search" placeholder="filter by model" aria-label="Filter by model name" />
+    </div>
+
+    <Explorer />
   </section>
 
-  <div class="section-head">
-    <h2>Explorer</h2>
-    <p>Torque against mass, log scales. Select a point for its record.</p>
-  </div>
-
-  <div class="filters" role="group" aria-label="Filter by vendor">
-    {
-      vendors.map((v) => (
-        <button type="button" class="chip" data-vendor-toggle={v.slug} aria-pressed="true">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <path d={shapePath(VENDOR_MARK[v.slug].shape, 8, 8, 5.5)} fill={VENDOR_MARK[v.slug].color} />
-          </svg>
-          {v.name}
-        </button>
-      ))
-    }
-    <input type="search" id="q" class="search mono" placeholder="filter by model…" aria-label="Filter by model name" />
-  </div>
-
-  <Explorer />
-
-  <div class="section-head">
-    <h2>Records</h2>
-    <p>Headline values at nominal voltage. <span class="badge flag">n</span> marks a spec where sources disagree.</p>
-  </div>
-
-  <div class="table-wrap">
-    <table id="records">
-      <thead>
-        <tr>
-          <th scope="col" data-sort="text" class="left"><button type="button">Actuator</button></th>
-          <th scope="col" data-sort="text" class="left"><button type="button">Drive</button></th>
-          <th scope="col" data-sort="num"><button type="button">Top torque<small>N·m</small></button></th>
-          <th scope="col" data-sort="num"><button type="button">Rated torque<small>N·m</small></button></th>
-          <th scope="col" data-sort="num"><button type="button">No-load speed<small>rpm</small></button></th>
-          <th scope="col" data-sort="num"><button type="button">Mass<small>g</small></button></th>
-          <th scope="col" data-sort="num"><button type="button">Ratio<small>: 1</small></button></th>
-          <th scope="col" data-sort="num"><button type="button">Voltage<small>V</small></button></th>
-          <th scope="col" data-sort="num"><button type="button">Density<small>N·m/kg, derived</small></button></th>
-          <th scope="col" class="left nosort">Price<small>as listed</small></th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          rows.map((r) => {
-            const cells = [cell(r.top), cell(r.rated), cell(r.speed), cell(r.mass), cell(r.ratio), cell(r.volt)];
-            return (
-              <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()}>
-                <th scope="row" class="left name" data-v={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`}>
-                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                    <path d={shapePath(VENDOR_MARK[r.slug].shape, 8, 8, 5.5)} fill={VENDOR_MARK[r.slug].color} />
-                  </svg>
-                  <a href={`/a/${r.a.id}/`}>
-                    <span class="vendor">{r.a.vendor}</span> {r.a.model}
-                    {r.a.variant && <span class="variant">{r.a.variant}</span>}
-                  </a>
-                </th>
-                <td class="left drive" data-v={r.a.transmission?.type ?? ""}>
-                  {r.a.transmission?.type && r.a.transmission.type !== "unknown" ? r.a.transmission.type : <span class="na">not stated</span>}
-                </td>
-                {cells.map((c, i) => (
-                  <td class="mono" data-v={c.sort}>
-                    {i === 0 && r.top?.basis === "stall" && <span class="badge soft">stall</span>}
-                    {c.h?.disputed && <span class="badge flag" title={`${c.h.total} claims on record; they do not agree`}>{c.h.total}</span>}
-                    {c.h?.reseller && <span class="badge soft" title="No vendor figure; from a reseller">rs</span>}
-                    {c.v}
+  <section class="records">
+    <div class="table-wrap">
+      <table id="records">
+        <thead>
+          <tr>
+            <th scope="col" data-sort="text" class="left"><button type="button">Actuator</button></th>
+            <th scope="col" data-sort="text" class="left"><button type="button">Drive</button></th>
+            <th scope="col" data-sort="num"><button type="button">Top torque <small>N·m</small></button></th>
+            <th scope="col" data-sort="num"><button type="button">Rated torque <small>N·m</small></button></th>
+            <th scope="col" data-sort="num"><button type="button">No-load speed <small>rpm</small></button></th>
+            <th scope="col" data-sort="num"><button type="button">Mass <small>g</small></button></th>
+            <th scope="col" data-sort="num"><button type="button">Ratio <small>: 1</small></button></th>
+            <th scope="col" data-sort="num"><button type="button">Voltage <small>V</small></button></th>
+            <th scope="col" data-sort="num"><button type="button">Density <small>N·m/kg, derived</small></button></th>
+            <th scope="col" class="left nosort">Price <small>as listed</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((r) => {
+              const cells = [cell(r.top), cell(r.rated), cell(r.speed), cell(r.mass), cell(r.ratio)];
+              return (
+                <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()}>
+                  <th scope="row" class="left name" data-v={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`}>
+                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                      <path d={shapePath(VENDOR_MARK[r.slug].shape, 8, 8, 5.5)} fill="currentColor" />
+                    </svg>
+                    <a href={`/a/${r.a.id}/`}>
+                      <span class="vendor">{r.a.vendor}</span> {r.a.model}
+                      {r.a.variant && <span class="variant">{r.a.variant}</span>}
+                    </a>
+                  </th>
+                  <td class="left" data-v={r.a.transmission?.type ?? ""}>
+                    {r.a.transmission?.type && r.a.transmission.type !== "unknown" ? r.a.transmission.type : <span class="na">not stated</span>}
                   </td>
-                ))}
-                <td class="mono" data-v={r.density ? r.density.value : ""}>{r.density ? fmt(Number(r.density.value.toPrecision(3))) : "—"}</td>
-                <td class="mono left price">
-                  {r.price ? (
-                    <>
-                      {r.price.amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {r.price.currency}
-                      {r.priceCount > 1 && <span class="badge soft" title={`lowest of ${r.priceCount} listings`}>{r.priceCount}</span>}
-                    </>
-                  ) : (
-                    "—"
-                  )}
-                </td>
-              </tr>
-            );
-          })
-        }
-      </tbody>
-    </table>
-  </div>
-  <p class="empty mono" hidden>No records match.</p>
+                  {cells.map((c, i) => (
+                    <td data-v={c.sort} class:list={{ attention: c.h?.disputed }}>
+                      {i === 0 && r.top?.basis === "stall" && <span class="chip">stall</span>}
+                      {c.h?.disputed && <span class="chip warn" title={`${c.h.total} claims on record; they do not agree`}>{c.h.total}</span>}
+                      {c.h?.reseller && <span class="chip" title="No vendor figure; from a reseller">reseller</span>}
+                      {c.v}
+                    </td>
+                  ))}
+                  <td data-v={r.volts.length ? r.volts[r.volts.length - 1] : ""}>{r.volts.map(fmt).join(" / ")}</td>
+                  <td data-v={r.density ? r.density.value : ""}>{r.density ? fmt(Number(r.density.value.toPrecision(3))) : ""}</td>
+                  <td class="left">
+                    {r.price && (
+                      <>
+                        {r.price.amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {r.price.currency}
+                        {r.priceCount > 1 && <span class="chip" title={`lowest of ${r.priceCount} listings`}>{r.priceCount}</span>}
+                      </>
+                    )}
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="empty meta" hidden>No records match.</p>
+  </section>
 </Base>
 
 <style>
-  .hero {
-    padding: 40px 0 4px;
-    max-width: 62ch;
+  .first {
+    margin-top: 40px;
   }
-  .hero h1 {
-    font-size: 26px;
-  }
-  .hero p {
-    margin: 10px 0 0;
-    color: var(--ink-2);
+  .records {
+    margin-top: 56px;
   }
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 16px;
     align-items: center;
   }
-  .chip {
+  button.chip {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font: 500 13px var(--body);
-    color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--rule-strong);
-    border-radius: 999px;
-    padding: 3px 11px 3px 9px;
+    gap: 7px;
+    line-height: 22px;
+    padding: 0 9px;
     cursor: pointer;
   }
-  .chip:hover {
-    background: var(--paper-2);
-  }
-  .chip[aria-pressed="false"] {
-    border-color: var(--rule);
-    color: var(--ink-3);
-  }
-  .chip[aria-pressed="false"] svg {
-    opacity: 0.25;
+  button.chip[aria-pressed="false"] {
+    color: var(--label);
+    border-color: var(--line);
   }
   .search {
     margin-left: auto;
-    font-size: 12.5px;
-    border: 1px solid var(--rule-strong);
-    border-radius: 6px;
-    background: transparent;
-    color: var(--ink);
-    padding: 5px 10px;
-    width: min(220px, 100%);
+    font: 400 14px/20px var(--mono);
+    border: 1px solid var(--line-hi);
+    background: var(--raised);
+    color: var(--text);
+    padding: 3px 9px;
+    width: min(240px, 100%);
+  }
+  .search::placeholder {
+    color: var(--label);
   }
   .table-wrap {
     overflow-x: auto;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
   }
   table {
     border-collapse: collapse;
     width: 100%;
-    font-size: 13px;
-    min-width: 960px;
+    min-width: 1000px;
+    font: 400 13px/20px var(--mono);
+    font-variant-numeric: tabular-nums;
   }
   thead th {
     text-align: right;
     vertical-align: bottom;
     padding: 0;
-    font: 500 12px var(--body);
-    color: var(--ink-2);
+    font: 600 11px/20px var(--mono);
+    color: var(--label);
     white-space: nowrap;
-    border-bottom: 1px solid var(--rule-strong);
   }
   thead th button,
   thead th.nosort {
@@ -200,7 +171,7 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
     display: block;
     box-sizing: border-box;
     width: 100%;
-    padding: 9px 12px 8px;
+    padding: 0 9px 6px;
     cursor: pointer;
     text-align: inherit;
     font: inherit;
@@ -210,28 +181,23 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
     display: table-cell;
     cursor: default;
     text-align: left;
-    font: 500 12px var(--body);
-    color: var(--ink-2);
+    font: 600 11px/20px var(--mono);
+    color: var(--label);
     vertical-align: bottom;
-    border-bottom: 1px solid var(--rule-strong);
-  }
-  thead th button:hover {
-    color: var(--ink);
   }
   thead th button:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: -3px;
+    outline: 2px solid var(--sel);
+    outline-offset: -2px;
   }
   thead th.left {
     text-align: left;
   }
   thead small {
-    display: block;
-    font: 400 11px var(--mono);
-    color: var(--ink-3);
+    font: 400 11px/20px var(--mono);
+    color: var(--faint);
   }
   thead th[aria-sort] button {
-    color: var(--ink);
+    color: var(--text);
   }
   thead th[aria-sort="ascending"] button::after {
     content: " ↑";
@@ -241,30 +207,28 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
   }
   tbody td,
   tbody th {
-    padding: 7px 12px;
-    border-top: 1px solid var(--rule);
+    padding: 2px 9px;
     text-align: right;
     white-space: nowrap;
     font-weight: 400;
-  }
-  tbody tr:first-child td,
-  tbody tr:first-child th {
-    border-top: 0;
   }
   tbody .left {
     text-align: left;
   }
   tbody tr:hover {
-    background: var(--paper-2);
+    background: var(--raised);
   }
   tbody tr[hidden] {
     display: none;
   }
+  .attention {
+    color: var(--warn);
+  }
   .name {
-    font-family: var(--body);
+    font: 400 14px/20px var(--sans);
   }
   .name svg {
-    margin-right: 6px;
+    margin-right: 7px;
     vertical-align: -1px;
   }
   .name a {
@@ -275,23 +239,22 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
     text-decoration: underline;
   }
   .vendor {
-    color: var(--ink-2);
+    font-weight: 400;
+    color: var(--label);
   }
   .variant {
-    font: 400 11px var(--mono);
-    color: var(--ink-3);
+    font: 400 12px/20px var(--mono);
+    color: var(--label);
     margin-left: 6px;
   }
   .na {
-    color: var(--ink-3);
+    color: var(--faint);
   }
-  td .badge {
-    margin: 0 6px;
+  td .chip {
+    margin: 0 7px;
   }
   .empty {
-    font-size: 13px;
-    color: var(--ink-2);
-    padding: 16px 0;
+    margin: 16px 0 0;
   }
   @media (max-width: 760px) {
     .search {
@@ -328,6 +291,7 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
       const slug = chip.dataset.vendorToggle!;
       const on = chip.getAttribute("aria-pressed") === "true";
       chip.setAttribute("aria-pressed", String(!on));
+      chip.classList.toggle("on", !on);
       if (on) off.add(slug);
       else off.delete(slug);
       apply();

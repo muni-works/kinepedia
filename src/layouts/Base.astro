@@ -1,7 +1,13 @@
 ---
-import "@fontsource-variable/hanken-grotesk";
-import "@fontsource-variable/jetbrains-mono";
-import { actuators, vendors } from "../lib/data";
+// Styled with Pilot Light (web register): paper ground, IBM Plex, no rounded corners,
+// one orange (--sel) used only for focus rings, sentence case, no needless rules.
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource/ibm-plex-mono/latin-600.css";
+import "@fontsource/ibm-plex-serif/latin-400.css";
 
 interface Props {
   title: string;
@@ -22,140 +28,140 @@ const { title, description } = Astro.props;
   <body>
     <header class="masthead">
       <a class="wordmark" href="/">actuator.wiki</a>
-      <p class="mono">{actuators.length} records · {vendors.length} vendors · schema v0</p>
     </header>
     <main>
       <slot />
     </main>
-    <footer class="foot">
-      <p>Every value is a claim with a source. Vendor claims are not measurements.</p>
-      <p>Seed data, schema v0. Expect gaps and changes.</p>
-    </footer>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --paper: #f7f6f2;
-    --paper-2: #efede7;
-    --ink: #1c1b17;
-    --ink-2: #5c5a52;
-    --ink-3: #8f8c81;
-    --rule: rgba(28, 27, 23, 0.13);
-    --rule-strong: rgba(28, 27, 23, 0.32);
-    --flag: #b3261e;
-    --body: "Hanken Grotesk Variable", system-ui, sans-serif;
-    --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    /* Pilot Light, light theme */
+    --bg: #f3eee4;
+    --surface: #fbf8f2;
+    --raised: #e9e2d5;
+    --line: #d9cfbf;
+    --line-hi: #8a7a64;
+    --text: #1a140e;
+    --label: #655644;
+    --faint: #8a7a64;
+    --sel: #d45500;
+    --sel-ink: #000000;
+    --warn: #7d5c00;
+    --fault: #c42020;
+    --info: #1d6a80;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --serif: "IBM Plex Serif", Georgia, serif;
+    --ease: cubic-bezier(0.2, 0, 0, 1);
     --gutter: clamp(16px, 4vw, 40px);
   }
   * {
     box-sizing: border-box;
+    border-radius: 0 !important;
   }
   html {
     -webkit-text-size-adjust: 100%;
   }
   body {
     margin: 0 auto;
-    max-width: 1180px;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 15px;
-    line-height: 1.55;
+    max-width: 1240px;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/20px var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--sel);
+    color: var(--sel-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--sel);
+    outline-offset: 2px;
   }
   a {
     color: inherit;
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;
-    text-decoration-color: var(--rule-strong);
-  }
-  a:hover {
-    text-decoration-color: currentColor;
-  }
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
   }
   h1,
   h2,
   h3 {
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
     margin: 0;
+    font-weight: 600;
   }
   .mono {
     font-family: var(--mono);
     font-variant-numeric: tabular-nums;
+  }
+  /* type styles from tokens.json, Web group */
+  .display {
+    font: 600 clamp(56px, 9vw, 104px) / 0.92 var(--sans);
+    letter-spacing: -0.05em;
+  }
+  .heading {
+    font: 600 clamp(32px, 4.6vw, 56px) / 0.98 var(--sans);
+    letter-spacing: -0.04em;
+  }
+  .meta {
+    font: 400 14px/20px var(--mono);
+    color: var(--label);
+  }
+  .reading {
+    font: 400 20px/33px var(--serif);
+    max-width: 660px;
   }
 
   .masthead {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 16px;
+    gap: 8px 16px;
     flex-wrap: wrap;
-    border-bottom: 1px solid var(--rule);
-    padding: 16px var(--gutter) 14px;
+    padding: 20px var(--gutter) 0;
   }
   .wordmark {
-    font-weight: 600;
-    font-size: 16px;
+    font: 600 16px/20px var(--sans);
+    letter-spacing: -0.01em;
     text-decoration: none;
   }
   .masthead p {
     margin: 0;
-    font-size: 12px;
-    color: var(--ink-3);
   }
   main {
-    padding: 0 var(--gutter);
+    padding: 0 var(--gutter) 96px;
   }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin: 44px 0 14px;
+  .section {
+    margin-top: clamp(72px, 10vw, 128px);
   }
-  .section-head h2 {
-    font-size: 17px;
+  .section > .meta {
+    margin: 10px 0 24px;
   }
-  .section-head p {
-    margin: 0;
-    font-size: 13px;
-    color: var(--ink-2);
-  }
-  .badge {
+  /* Chip: a small boxed word in mono 12 */
+  .chip {
     display: inline-block;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.02em;
-    border: 1px solid var(--rule-strong);
-    border-radius: 3px;
-    color: var(--ink-2);
-    padding: 0 5px;
+    border: 1px solid var(--line-hi);
+    padding: 0 7px;
+    font: 500 12px/16px var(--mono);
+    color: var(--text);
+    background: transparent;
     white-space: nowrap;
     vertical-align: middle;
   }
-  .badge.flag {
-    border-color: var(--flag);
-    color: var(--flag);
+  .chip.on {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
   }
-  .foot {
-    margin-top: 64px;
-    border-top: 1px solid var(--rule);
-    padding: 16px var(--gutter) 40px;
-    font-size: 12.5px;
-    color: var(--ink-3);
-    display: flex;
-    justify-content: space-between;
-    gap: 8px 24px;
-    flex-wrap: wrap;
+  .chip.warn {
+    color: var(--warn);
+    border-color: var(--warn);
   }
-  .foot p {
-    margin: 0;
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 </style>

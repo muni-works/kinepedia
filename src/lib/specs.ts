@@ -57,14 +57,13 @@ export const INTERFACES: Record<string, string> = {
   usb: "USB",
 };
 
-// Chart identity per vendor: validated color (dataviz validator, light surface #f4f2ec, all pairs) plus a shape,
-// so identity never rests on color alone.
-export const VENDOR_MARK: Record<string, { color: string; shape: "circle" | "square" | "triangle" | "diamond" | "triangle-down" }> = {
-  robstride: { color: "#2a78d6", shape: "circle" },
-  cubemars: { color: "#e0561f", shape: "square" },
-  robotis: { color: "#1baf7a", shape: "triangle" },
-  myactuator: { color: "#7a2fa0", shape: "diamond" },
-  damiao: { color: "#d4a900", shape: "triangle-down" },
+// Chart identity per vendor is shape alone, drawn in ink: Pilot Light keeps colour for exceptions.
+export const VENDOR_MARK: Record<string, { shape: "circle" | "square" | "triangle" | "diamond" | "triangle-down" }> = {
+  robstride: { shape: "circle" },
+  cubemars: { shape: "square" },
+  robotis: { shape: "triangle" },
+  myactuator: { shape: "diamond" },
+  damiao: { shape: "triangle-down" },
 };
 
 export const shapePath = (shape: string, x: number, y: number, r: number): string => {
