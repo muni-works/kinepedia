@@ -29,7 +29,7 @@ const glb = models as Record<string, { glb: string; source: string }>;
 const photos = images as Record<string, { src: string; page: string; shows?: string }>;
 const record = vendorRecords[slug];
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
-const dollars = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+const dollars = (n: number) => "$" + Math.round(n).toLocaleString("en-US", { useGrouping: false });
 
 // facts from the vendor record (sourced), then stats worked out from the actuator records
 const fact = (key: "headquarters" | "founded" | "parent" | "legal_name") => record?.facts?.[key]?.[0];
@@ -83,7 +83,7 @@ const summary = (a: Actuator) => {
   return [
     top && `${roundText(top.value)} N·m ${top.basis}`,
     mass && `${roundText(mass.value)} g`,
-    price && `from ${Math.round(price.amount).toLocaleString("en-US", { style: "currency", currency: price.currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 })}`,
+    price && `from ${Math.round(price.amount).toLocaleString("en-US", { useGrouping: false, style: "currency", currency: price.currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 })}`,
   ].filter(Boolean);
 };
 ---

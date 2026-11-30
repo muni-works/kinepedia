@@ -35,16 +35,9 @@ import { actuators } from "../lib/data";
 </style>
 
 <script>
-  // clicking makers in the chart's key focuses them; the table then shows only those makers
-  const rows = [...document.querySelectorAll<HTMLTableRowElement>("#records tbody tr")];
+  // the table filters itself (maker focus, chip filters) and says how many rows remain
   const empty = document.querySelector<HTMLElement>(".empty");
-  document.addEventListener("makers:focus", (e) => {
-    const focus = new Set((e as CustomEvent<string[]>).detail);
-    let shown = 0;
-    for (const row of rows) {
-      row.hidden = focus.size > 0 && !focus.has(row.dataset.vendor!);
-      if (!row.hidden) shown++;
-    }
-    if (empty) empty.hidden = shown > 0;
+  document.addEventListener("records:filtered", (e) => {
+    if (empty) empty.hidden = (e as CustomEvent<{ shown: number }>).detail.shown > 0;
   });
 </script>

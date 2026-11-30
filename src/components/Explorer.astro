@@ -53,7 +53,6 @@ const options = Object.entries(metrics);
         {options.map(([k, m]) => <option value={k}>{m.label} · 3D</option>)}
       </select>
     </label>
-    <p class="count meta"></p>
   </div>
   <div class="plot">
     <svg viewBox="0 0 1000 560" role="img" aria-label="Scatter plot of actuators, log scales"></svg>
@@ -129,9 +128,6 @@ const options = Object.entries(metrics);
   .controls select:focus-visible {
     outline: 2px solid var(--sel);
     outline-offset: 1px;
-  }
-  .count {
-    margin: 0 0 0 auto;
   }
   .plot {
     position: relative;
@@ -324,7 +320,7 @@ const options = Object.entries(metrics);
       }
     return out;
   };
-  const tickText = (v: number, unit: string) => (unit === "g" && v >= 1000 ? `${v / 1000} kg` : unit === "USD" ? `$${v.toLocaleString("en-US")}` : v.toLocaleString("en-US"));
+  const tickText = (v: number, unit: string) => (unit === "g" && v >= 1000 ? `${v / 1000} kg` : unit === "USD" ? `$${v.toLocaleString("en-US", { useGrouping: false })}` : v.toLocaleString("en-US", { useGrouping: false }));
   const el = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, text?: string) => {
     const n = document.createElementNS(NS, tag);
     for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
@@ -454,7 +450,6 @@ const options = Object.entries(metrics);
     return view3d!.update(x, y, z);
   };
 
-  const count = root.querySelector<HTMLElement>(".count")!;
   const title = root.querySelector<HTMLElement>(".title")!;
   const render = async () => {
     const [x, y, z] = ["x", "y", "z"].map((n) => select(n).value);
@@ -465,14 +460,12 @@ const options = Object.entries(metrics);
     // in 3D, z is the vertical axis, so it leads the title
     const name = (k: string) => metrics[k].label.toLowerCase();
     title.textContent = (is3d ? `${name(z)} vs ${name(x)} and ${name(y)}` : `${name(y)} vs ${name(x)}`).replace(/^./, (c) => c.toUpperCase());
-    let n: number;
-    if (is3d) n = await draw3d(x, y, z);
+    if (is3d) await draw3d(x, y, z);
     else {
       onLight = null;
       view3d?.stop();
-      n = draw2d(x, y);
+      draw2d(x, y);
     }
-    count.textContent = `${n} of ${points.length} actuators have ${is3d ? "all three" : "both"} values`;
     light();
   };
   ["x", "y", "z"].forEach((n) => select(n).addEventListener("change", render));

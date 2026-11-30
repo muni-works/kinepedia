@@ -21,7 +21,7 @@ const lowest = (a: Actuator) => {
   return pool.length ? [...pool].sort((x, y) => x.amount - y.amount)[0] : null;
 };
 const money = (amount: number, currency: string) =>
-  Math.round(amount).toLocaleString("en-US", { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
+  Math.round(amount).toLocaleString("en-US", { useGrouping: false, style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
 
 // drive type as a small line icon; the word is in the tooltip
 const drive = (a: Actuator) => (a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null);
@@ -65,7 +65,7 @@ const cell = (h: Headline | null, unit: string) =>
       <table id="records">
         <thead>
           <tr>
-            {showVendor && <th scope="col" data-sort="text" class="left maker-head"><button type="button"><span class="t">Maker</span></button></th>}
+            {showVendor && <th scope="col" data-sort="text" class="maker-head"><button type="button"><span class="t">Maker</span></button></th>}
             <th scope="col" data-sort="text" class="left name-head"><button type="button"><span class="t">Actuator</span></button></th>
             <th scope="col" data-sort="num" data-best="min" class="left"><button type="button"><span class="t">Price</span><small>from</small></button></th>
             <th scope="col" data-sort="num" data-best="max" aria-sort="descending"><button type="button"><span class="t">Density</span><small>N·m/kg</small></button></th>
@@ -88,9 +88,9 @@ const cell = (h: Headline | null, unit: string) =>
                 return { ...c, stall, tip: [stall && "Stall torque: no peak torque published", c.title].filter(Boolean).join("\n") || undefined };
               });
               return (
-                <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()}>
+                <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()} data-volt={r.volts.map(String).join(" ")} data-bus={buses(r.a).join(" ")}>
                   {showVendor && (
-                    <td class="left maker" data-v={shortVendor(r.a.vendor)}>
+                    <td class="maker" data-v={shortVendor(r.a.vendor)}>
                       <a href={`/a/${r.slug}/`}>{shortVendor(r.a.vendor)}</a>
                     </td>
                   )}
@@ -123,10 +123,10 @@ const cell = (h: Headline | null, unit: string) =>
                     </td>
                   ))}
                   <td class="left tags" data-v={r.volts.length ? r.volts[r.volts.length - 1] : ""}>
-                    {r.volts.map((v) => <span class="chip">{fmt(v)}</span>)}
+                    {r.volts.map((v) => <button type="button" class="chip" data-filter="volt" data-value={String(v)} title={`Show only ${fmt(v)} V`}>{fmt(v)}</button>)}
                   </td>
                   <td class="left tags" data-v={buses(r.a).join(" ")}>
-                    {buses(r.a).map((i) => <span class="chip">{INTERFACES[i] ?? i}</span>)}
+                    {buses(r.a).map((i) => <button type="button" class="chip" data-filter="bus" data-value={i} title={`Show only ${INTERFACES[i] ?? i}`}>{INTERFACES[i] ?? i}</button>)}
                   </td>
                 </tr>
               );
@@ -275,7 +275,7 @@ const cell = (h: Headline | null, unit: string) =>
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  /* the maker sits in its own narrow column, in its short name */
+  /* the maker sits in its own narrow column, in its short name, set right against the actuator */
   .maker {
     font: 400 14px/20px var(--sans);
     padding-right: 4px;
@@ -343,6 +343,20 @@ const cell = (h: Headline | null, unit: string) =>
   .tags .chip + .chip {
     margin-left: 4px;
   }
+  /* a chip filters its column to that value; the active one is filled */
+  .tags button.chip {
+    background: none;
+    cursor: pointer;
+  }
+  .tags button.chip:hover {
+    border-color: var(--text);
+    color: var(--text);
+  }
+  .tags button.chip.on {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
   .drive .qdd {
     font: 500 11px/20px var(--mono);
     letter-spacing: 0.02em;
@@ -383,6 +397,42 @@ const cell = (h: Headline | null, unit: string) =>
         .forEach((row) => body.append(row));
     });
   });
+
+  // which rows show: the makers focused in the chart's key (makers:focus) and any chip filters
+  // (one value per column, clicked again to clear). The page hears the result as records:filtered.
+  {
+    const body = table?.tBodies[0];
+    const rows = [...(body?.rows ?? [])];
+    let makers = new Set<string>();
+    const chips = new Map<string, string>();
+    const apply = () => {
+      let shown = 0;
+      for (const row of rows) {
+        const ok =
+          (makers.size === 0 || makers.has(row.dataset.vendor!)) &&
+          [...chips].every(([key, value]) => (row.dataset[key] ?? "").split(" ").includes(value));
+        row.hidden = !ok;
+        if (ok) shown++;
+      }
+      table!.querySelectorAll<HTMLButtonElement>("button.chip[data-filter]").forEach((c) => {
+        const on = chips.get(c.dataset.filter!) === c.dataset.value;
+        c.classList.toggle("on", on);
+        c.setAttribute("aria-pressed", String(on));
+      });
+      document.dispatchEvent(new CustomEvent("records:filtered", { detail: { shown } }));
+    };
+    body?.addEventListener("click", (e) => {
+      const chip = (e.target as Element).closest<HTMLButtonElement>("button.chip[data-filter]");
+      if (!chip) return;
+      const { filter, value } = chip.dataset as { filter: string; value: string };
+      chips.get(filter) === value ? chips.delete(filter) : chips.set(filter, value);
+      apply();
+    });
+    document.addEventListener("makers:focus", (e) => {
+      makers = new Set((e as CustomEvent<string[]>).detail);
+      apply();
+    });
+  }
 
   // bold the best value per column among visible rows; re-run when filters hide or show rows
   const best = () => {

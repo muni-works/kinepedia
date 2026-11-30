@@ -2,7 +2,8 @@
 // One floating card for the whole page: hover (or focus) anything with data-card="<id>"
 // and it shows that actuator's studio photo with its headline specs, and whether a 3D model exists.
 import { actuators } from "../lib/data";
-import { topTorque, headline, torqueDensity, isQdd } from "../lib/headline";
+import { topTorque, headline, torqueDensity } from "../lib/headline";
+import { tagsOf, TAG_ICON } from "../lib/tags";
 import { roundText } from "../lib/round";
 import models from "../data/models.json";
 import images from "../data/images.json";
@@ -10,7 +11,7 @@ import images from "../data/images.json";
 const glb = models as Record<string, { glb: string }>;
 const photos = images as Record<string, { src: string }>;
 const money = (amount: number, currency: string) =>
-  Math.round(amount).toLocaleString("en-US", { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
+  Math.round(amount).toLocaleString("en-US", { useGrouping: false, style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
 const lowest = (prices: { amount: number; currency: string }[]) => {
   const usd = prices.filter((p) => p.currency === "USD");
   const pool = usd.length ? usd : prices.filter((p) => p.currency === prices[0]?.currency);
@@ -23,8 +24,6 @@ const data = Object.fromEntries(
     const mass = headline(a, "mass_g");
     const density = torqueDensity(a);
     const price = lowest(a.prices ?? []);
-    const type = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null;
-    const drive = [type, isQdd(a) && "QDD"].filter(Boolean).join(" · ") || null;
     return [
       a.id,
       {
@@ -33,13 +32,14 @@ const data = Object.fromEntries(
         variant: a.variant,
         has3d: !!glb[a.id],
         photo: photos[a.id]?.src ?? null,
+        // always the same four boxes, left blank where a value is missing
         specs: [
-          top && { k: top.basis === "peak" ? "Peak torque" : "Stall torque", v: roundText(top.value), u: "N·m" },
-          mass && { k: "Mass", v: roundText(mass.value), u: "g" },
-          density && { k: "Density", v: roundText(density.value).replace("~", ""), u: "N·m/kg" },
-          price && { k: "Price, from", v: money(price.amount, price.currency), u: "" },
-        ].filter(Boolean),
-        drive,
+          { k: top?.basis === "stall" ? "Stall torque" : "Peak torque", v: top ? roundText(top.value) : "", u: top ? "N·m" : "" },
+          { k: "Mass", v: mass ? roundText(mass.value) : "", u: mass ? "g" : "" },
+          { k: "Density", v: density ? roundText(density.value).replace("~", "") : "", u: density ? "N·m/kg" : "" },
+          { k: "Price, from", v: price ? money(price.amount, price.currency) : "", u: "" },
+        ],
+        tags: tagsOf(a).map((t) => ({ kind: t.kind, label: t.label })),
       },
     ];
   }),
@@ -50,7 +50,8 @@ const data = Object.fromEntries(
   <div class="bar"><span class="name"></span></div>
   <div class="stage"><img class="photo" alt="" hidden /><p class="status"></p></div>
   <dl class="specs"></dl>
-  <p class="foot"><span class="drive"></span><span class="go">open →</span></p>
+  <div class="foot"><ul class="tags"></ul><span class="go">open →</span></div>
+<script type="application/json" id="tag-icons" set:html={JSON.stringify(TAG_ICON)} />
 </div>
 <script type="application/json" id="card-data" set:html={JSON.stringify(data)} />
 
@@ -139,11 +140,42 @@ const data = Object.fromEntries(
   .foot {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
     margin: 0;
-    padding: 6px 12px;
+    padding: 7px 10px;
     border-top: 1px solid var(--line);
     font: 400 12px/16px var(--mono);
     color: var(--label);
+  }
+  .go {
+    flex: none;
+    line-height: 18px;
+  }
+  /* the actuator page's tags, smaller */
+  .foot :global(.tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .foot :global(.chip) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 5px;
+    font: 500 11px/16px var(--mono);
+    color: var(--label);
+    border-color: var(--line-hi);
+  }
+  .foot :global(.chip svg) {
+    width: 10px;
+    height: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
   }
   @media (hover: none) {
     .hover-card {
@@ -153,7 +185,8 @@ const data = Object.fromEntries(
 </style>
 
 <script>
-  type Card = { vendor: string; model: string; variant: string | null; has3d: boolean; photo: string | null; specs: { k: string; v: string; u: string }[]; drive: string | null };
+  type Card = { vendor: string; model: string; variant: string | null; has3d: boolean; photo: string | null; specs: { k: string; v: string; u: string }[]; tags: { kind: string; label: string }[] };
+  const ICONS: Record<string, string> = JSON.parse(document.getElementById("tag-icons")?.textContent ?? "{}");
   const card = document.querySelector<HTMLElement>(".hover-card");
   const data: Record<string, Card> = JSON.parse(document.getElementById("card-data")?.textContent ?? "{}");
 
@@ -185,7 +218,16 @@ const data = Object.fromEntries(
           return div;
         }),
       );
-      card.querySelector<HTMLElement>(".drive")!.textContent = [d.drive, d.has3d && "3D model"].filter(Boolean).join(" · ");
+      // the actuator page's tags, from the same list (lib/tags.ts)
+      card.querySelector<HTMLElement>(".tags")!.replaceChildren(
+        ...d.tags.map((t) => {
+          const li = document.createElement("li");
+          li.className = "chip";
+          li.innerHTML = `<svg viewBox="0 0 12 12" aria-hidden="true">${ICONS[t.kind] ?? ""}</svg>`;
+          li.append(t.label);
+          return li;
+        }),
+      );
     };
 
     const place = (trigger: Element, e?: PointerEvent) => {

@@ -94,5 +94,5 @@ export const fmt = (n: number): string => {
   if (n === 0) return "0";
   const abs = Math.abs(n);
   if (abs < 0.001) return n.toExponential(2).replace("e-", "e−");
-  return Number(n.toPrecision(6)).toLocaleString("en-US", { maximumFractionDigits: 4 });
+  return Number(n.toPrecision(6)).toLocaleString("en-US", { useGrouping: false, maximumFractionDigits: 4 });
 };

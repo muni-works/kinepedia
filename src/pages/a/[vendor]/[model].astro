@@ -1,7 +1,8 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { actuators, vendorSlug, type Actuator, type Claim } from "../../../lib/data";
-import { headline, topTorque, torqueDensity, fmt, isQdd, QDD_NOTE } from "../../../lib/headline";
+import { headline, topTorque, torqueDensity, fmt } from "../../../lib/headline";
+import { tagsOf, TAG_ICON } from "../../../lib/tags";
 import { SPECS, ATTRIBUTES, INTERFACES, SPEC_GROUPS } from "../../../lib/specs";
 import { correctionUrl } from "../../../lib/wiki";
 import ProductMedia from "../../../components/ProductMedia.astro";
@@ -64,7 +65,7 @@ const usedIn = Object.values(
 );
 // where to buy: one row per listing, in-stock first, then by currency and price
 const money = (amount: number, currency: string, digits?: number) =>
-  amount.toLocaleString("en-US", {
+  amount.toLocaleString("en-US", { useGrouping: false,
     style: "currency",
     currency,
     currencyDisplay: "narrowSymbol",
@@ -118,30 +119,10 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
     <h1 class="display">{a.model}</h1>
     <ul class="tags">
       {
-        a.variant && (
-          <li class="chip" title="Variant">
-            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2h5l3 3v5H2z" /></svg>
-            {a.variant}
-          </li>
-        )
-      }
-      <li class="chip" title="Transmission">
-        <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2" /><circle cx="6" cy="6" r="4.5" stroke-dasharray="2 1.6" /></svg>
-        {transmission ?? "drive not stated"}
-      </li>
-      {
-        isQdd(a) && (
-          <li class="chip" title={QDD_NOTE}>
-            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 9l3-3 2 2 3-4" /></svg>
-            QDD
-          </li>
-        )
-      }
-      {
-        a.interfaces?.map((i) => (
-          <li class="chip" title="Interface">
-            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10M3 3v6M9 3v6" /></svg>
-            {INTERFACES[i] ?? i}
+        tagsOf(a).map((t) => (
+          <li class="chip" title={t.title}>
+            <svg viewBox="0 0 12 12" aria-hidden="true" set:html={TAG_ICON[t.kind]} />
+            {t.label}
           </li>
         ))
       }
