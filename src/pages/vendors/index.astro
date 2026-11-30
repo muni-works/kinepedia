@@ -1,4 +1,5 @@
 ---
+import { vendorHref } from "../../lib/routes";
 // Every vendor on the site: a tile with its strongest actuator's photo, then the facts the
 // vendor records hold (sourced) and figures worked out from its actuators. Each links to the
 // vendor's own page.
@@ -44,7 +45,7 @@ const cards = vendors
   .sort((x, y) => y.count + y.robots - (x.count + x.robots) || x.name.localeCompare(y.name));
 ---
 
-<Base edit="data/vendors" crumbs={["Vendors"]} title="Actuator and robot vendors — actuator.wiki" description={`${cards.length} makers of robotic actuators and robots, with where they are, when they started and what they make.`}>
+<Base section="vendors" edit="data/vendors" crumbs={["Vendors"]} title="Actuator and robot vendors" description={`${cards.length} makers of robotic actuators and robots, with where they are, when they started and what they make.`}>
   <header class="head">
     <h1 class="display">Vendors</h1>
   </header>
@@ -52,7 +53,7 @@ const cards = vendors
   <section class="grid">
     {
       cards.map((c) => (
-        <a class="card" href={`/a/${c.slug}/`}>
+        <a class="card" href={vendorHref(c.slug)}>
           <ProductMedia photo={c.flagship ? photos[c.flagship.id] : c.robotPhoto} alt={c.flagship ? `${c.name} ${c.flagship.model}` : c.name} />
           <span class="name">{c.name}</span>
           <span class="meta">

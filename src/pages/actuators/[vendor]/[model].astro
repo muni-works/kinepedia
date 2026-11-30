@@ -1,4 +1,5 @@
 ---
+import { actuatorHref, compareHref, robotHref, vendorHref } from "../../../lib/routes";
 import Base from "../../../layouts/Base.astro";
 import { actuators, vendorSlug, type Actuator, type Claim } from "../../../lib/data";
 import { headline, topTorque, torqueDensity, fmt } from "../../../lib/headline";
@@ -100,7 +101,7 @@ const productLd = {
   brand: { "@type": "Brand", name: a.vendor },
   ...(a.variant && { model: a.variant }),
   ...(photo && { image: new URL(photo.src, Astro.site).href }),
-  url: new URL(`/a/${a.id}/`, Astro.site).href,
+  url: new URL(actuatorHref(a.id), Astro.site).href,
   ...(usdListings.length && {
     offers: {
       "@type": "AggregateOffer",
@@ -147,7 +148,7 @@ const orderedGroups = (key: string) => {
 const fromImage = (group: Claim[]) => group.some((g) => a.sources[g.source].extraction === "image");
 ---
 
-<Base image={photo?.src} edit={`data/actuators/${a.id}.yaml`} crumbs={[{ label: a.vendor, href: `/a/${slug}/` }, `${a.model}${a.variant ? ` ${a.variant}` : ""}`]} title={`${name} — actuator.wiki`} description={`Sourced specs for the ${name} actuator: ${claimCount} claims with the vendor's wording and a quote for each.`}>
+<Base section="actuators" image={photo?.src} edit={`data/actuators/${a.id}.yaml`} crumbs={[{ label: a.vendor, href: vendorHref(slug) }, `${a.model}${a.variant ? ` ${a.variant}` : ""}`]} title={`${name}`} description={`Sourced specs for the ${name} actuator: ${claimCount} claims with the vendor's wording and a quote for each.`}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
 
   <header class="head">
@@ -162,7 +163,7 @@ const fromImage = (group: Claim[]) => group.some((g) => a.sources[g.source].extr
         </a>
       )
     }
-    <h2 class="vendor"><a href={`/a/${slug}/`}>{a.vendor}</a></h2>
+    <h2 class="vendor"><a href={vendorHref(slug)}>{a.vendor}</a></h2>
     <h1 class="display">{a.model}</h1>
     <ul class="tags">
       {
@@ -174,7 +175,7 @@ const fromImage = (group: Claim[]) => group.some((g) => a.sources[g.source].extr
         ))
       }
     </ul>
-    <a class="compare-link" href={`/compare/?ids=${a.id}`}>Compare <span aria-hidden="true">→</span></a>
+    <a class="compare-link" href={compareHref([a.id])}>Compare <span aria-hidden="true">→</span></a>
   </header>
 
   <section class="viewer">
@@ -349,7 +350,7 @@ const fromImage = (group: Claim[]) => group.some((g) => a.sources[g.source].extr
             <section class="spec">
               <h3>
                 {robotsUsing(a.id).find((r) => r.uses.some((u) => u.url && g.rows.some((x) => x.url === u.url))) ? (
-                  <a href={`/robots/${robotsUsing(a.id).find((r) => r.uses.some((u) => g.rows.some((x) => x.url === u.url)))!.slug}/`}>{g.robot}</a>
+                  <a href={robotHref(robotsUsing(a.id).find((r) => r.uses.some((u) => g.rows.some((x) => x.url === u.url)))!.slug)}>{g.robot}</a>
                 ) : (
                   g.robot
                 )}

@@ -1,0 +1,217 @@
+---
+// A robot's plate: its maker's own published model, drawn exploded in ink (lib/plate.ts). The
+// readouts and labels are read from that model's description, not from the robot's record, and
+// say so: a joint's "limit" is the model's torque limit, which need not be the advertised figure.
+import plates from "../data/plates.json";
+import type { PlateLink } from "../lib/plate";
+import { fmt } from "../lib/headline";
+
+interface Props {
+  /** the robot's slug */
+  slug: string;
+  name: string;
+}
+const { slug, name } = Astro.props;
+type Entry = { glb: string; joints: number; links: PlateLink[]; source: { repo: string; path: string; commit: string; license: string; holder: string } };
+const plate = (plates as unknown as Record<string, Entry>)[slug];
+const drawn = plate?.links.filter((l) => l.drawn) ?? [];
+const mass = plate?.links.reduce((s, l) => s + l.mass, 0) ?? 0;
+const strongest = Math.max(0, ...drawn.map((l) => l.effort ?? 0));
+const sourceUrl = plate && `https://github.com/${plate.source.repo}/blob/${plate.source.commit}/${plate.source.path}`;
+---
+
+{
+  plate && (
+    <figure class="plate frame">
+      <div class="frame-bar">
+        <span class="title">Exploded view</span>
+      </div>
+      <div class="sheet">
+        <div class="stage">
+          <p class="wait">drawing {name}…</p>
+        </div>
+        <svg class="leaders" aria-hidden="true" />
+        <div class="labels" />
+        <dl class="hud tr">
+          <div>
+            <dt>moving joints</dt>
+            <dd>{plate.joints}</dd>
+          </div>
+          <div>
+            <dt>parts drawn</dt>
+            <dd>{drawn.length}</dd>
+          </div>
+          {mass > 0 && (
+            <div>
+              <dt>mass in model</dt>
+              <dd>{fmt(Math.round(mass * 10) / 10)} kg</dd>
+            </div>
+          )}
+          {strongest > 0 && (
+            <div>
+              <dt>highest joint limit</dt>
+              <dd>{fmt(strongest)} N·m</dd>
+            </div>
+          )}
+        </dl>
+        <p class="hud bl part" aria-live="polite">
+          point at a part
+        </p>
+        <label class="hud br">
+          <span>apart</span>
+          <input type="range" min="0" max="100" value="50" aria-label="How far apart the parts are drawn" />
+        </label>
+      </div>
+      <figcaption class="meta">
+        Drawn from a model published by {plate.source.holder},{" "}
+        <a href={sourceUrl} rel="noopener">
+          {plate.source.path.split("/").at(-1)}
+        </a>{" "}
+        ({plate.source.license}). Joint limits are the model's, not advertised torque. Drag to turn.
+      </figcaption>
+      <script type="application/json" set:html={JSON.stringify({ glb: plate.glb, links: plate.links })} />
+    </figure>
+  )
+}
+
+<style>
+  .plate {
+    margin: 0;
+    border: 1px solid var(--text);
+    background: var(--surface);
+  }
+  .frame-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 8px;
+    background: var(--text);
+    color: var(--bg);
+    font: 500 12px/24px var(--mono);
+  }
+  .frame-bar::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--bg);
+  }
+  .sheet {
+    position: relative;
+    height: min(80vh, 820px);
+    min-height: 480px;
+    overflow: hidden;
+  }
+  .stage,
+  .leaders,
+  .labels {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .stage :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  .wait {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font: 400 12px/16px var(--mono);
+    color: var(--faint);
+  }
+  .leaders,
+  .labels {
+    pointer-events: none;
+  }
+  .leaders :global(path) {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1;
+  }
+  .leaders :global(circle) {
+    fill: var(--surface);
+    stroke: var(--text);
+  }
+  .labels :global(div) {
+    position: absolute;
+    font: 400 11px/14px var(--mono);
+    white-space: nowrap;
+  }
+  .labels :global(b) {
+    display: block;
+    font-weight: 600;
+  }
+  .labels :global(span) {
+    color: var(--label);
+  }
+  .hud {
+    position: absolute;
+    margin: 0;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+  .tr {
+    top: 16px;
+    right: 24px;
+    display: grid;
+    gap: 2px;
+    min-width: 190px;
+  }
+  .tr div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tr dd {
+    margin: 0;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .bl {
+    bottom: 16px;
+    left: 24px;
+    color: var(--text);
+  }
+  .br {
+    bottom: 16px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .br input {
+    width: 150px;
+    accent-color: var(--text);
+  }
+  figcaption {
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+  }
+</style>
+
+<script>
+  import type { PlateData } from "../lib/plate";
+  // three.js loads when a plate first comes near the screen
+  document.querySelectorAll<HTMLElement>("figure.plate").forEach((root) => {
+    const data = JSON.parse(root.querySelector('script[type="application/json"]')!.textContent!) as PlateData;
+    const seen = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        seen.disconnect();
+        import("../lib/plate")
+          .then(({ mountPlate }) => mountPlate(root, data))
+          .catch(() => (root.querySelector(".wait")!.textContent = "The drawing didn't load."));
+      },
+      { rootMargin: "400px" },
+    );
+    seen.observe(root);
+  });
+</script>

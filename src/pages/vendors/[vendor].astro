@@ -1,16 +1,18 @@
 ---
-import Base from "../../../layouts/Base.astro";
-import ProductMedia from "../../../components/ProductMedia.astro";
-import RecordsTable from "../../../components/RecordsTable.astro";
-import HoverCard from "../../../components/HoverCard.astro";
-import PageMeta from "../../../components/PageMeta.astro";
-import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "../../../lib/data";
-import { topTorque, headline, fmt } from "../../../lib/headline";
-import { roundText } from "../../../lib/round";
-import models from "../../../data/models.json";
-import images from "../../../data/images.json";
-import robotImages from "../../../data/robot-images.json";
-import { robotsOf, TYPE_LABEL, AVAILABILITY_LABEL } from "../../../lib/robots";
+import { actuatorHref, robotHref } from "../../lib/routes";
+import Base from "../../layouts/Base.astro";
+import ProductMedia from "../../components/ProductMedia.astro";
+import RecordsTable from "../../components/RecordsTable.astro";
+import HoverCard from "../../components/HoverCard.astro";
+import PageMeta from "../../components/PageMeta.astro";
+import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "../../lib/data";
+import { topTorque, headline, fmt } from "../../lib/headline";
+import { roundText } from "../../lib/round";
+import { lowestUsd } from "../../lib/price";
+import models from "../../data/models.json";
+import images from "../../data/images.json";
+import robotImages from "../../data/robot-images.json";
+import { robotsOf, TYPE_LABEL, AVAILABILITY_LABEL } from "../../lib/robots";
 
 export function getStaticPaths() {
   return vendors.map((v) => ({
@@ -41,7 +43,7 @@ const dollars = (n: number) => "$" + Math.round(n).toLocaleString("en-US", { use
 const fact = (key: "headquarters" | "founded" | "parent" | "legal_name") => record?.facts?.[key]?.[0];
 const tops = items.map((a) => topTorque(a)?.value).filter((v): v is number => v !== undefined);
 const usd = items
-  .map((a) => (a.prices ?? []).filter((p) => p.currency === "USD").sort((x, y) => x.amount - y.amount)[0]?.amount)
+  .map((a) => lowestUsd(a.prices))
   .filter((v): v is number => v !== undefined);
 const range = (xs: number[], f: (n: number) => string) =>
   xs.length ? (Math.min(...xs) === Math.max(...xs) ? f(Math.min(...xs)) : `${f(Math.min(...xs))}–${f(Math.max(...xs))}`) : null;
@@ -94,7 +96,7 @@ const summary = (a: Actuator) => {
 };
 ---
 
-<Base edit={`data/vendors/${slug}.yaml`} crumbs={[{ label: "Vendors", href: "/vendors/" }, name]} title={`${name}: ${makes} — actuator.wiki`} description={`${name}: ${makes} with sourced specs, prices and photos.`}>
+<Base section="vendors" edit={`data/vendors/${slug}.yaml`} crumbs={[{ label: "Vendors", href: "/vendors/" }, name]} title={`${name}: ${makes}`} description={`${name}: ${makes} with sourced specs, prices and photos.`}>
   <header class="head">
     <h1 class="display">{name}</h1>
     {record?.summary && <p class="reading">{record.summary}</p>}
@@ -132,7 +134,7 @@ const summary = (a: Actuator) => {
         {[...items].sort((x, y) => x.model.localeCompare(y.model, "en", { numeric: true })).map((a) => (
           <article class="card">
             <ProductMedia photo={photos[a.id]} glb={glb[a.id]?.glb} alt={`${name} ${photos[a.id]?.shows ?? a.model}`} />
-            <a class="link" href={`/a/${a.id}/`}>
+            <a class="link" href={actuatorHref(a.id)}>
               <span class="model">{a.model}</span>
               <span class="meta">{summary(a).join(" · ")}</span>
             </a>
@@ -156,7 +158,7 @@ const summary = (a: Actuator) => {
         <h2 class="label">Robots</h2>
         <div class="robot-grid">
           {robots.map((r) => (
-            <a class="robot" href={`/robots/${r.slug}/`}>
+            <a class="robot" href={robotHref(r.slug)}>
               <div class="frame">{robotPhotos[r.slug] ? <img src={robotPhotos[r.slug].src} alt={r.name} loading="lazy" /> : <span class="none">no photo yet</span>}</div>
               <span class="model">{r.name}</span>
               <span class="meta">{[r.record && TYPE_LABEL[r.record.type], r.record && AVAILABILITY_LABEL[r.record.availability.status]].filter(Boolean).join(" · ")}</span>

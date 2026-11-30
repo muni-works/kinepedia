@@ -1,4 +1,5 @@
 ---
+import { guideHref, topicHref } from "../../lib/routes";
 // The Learn section: guides in reading order, the glossary, and the generated lists.
 import Base from "../../layouts/Base.astro";
 import { GUIDES } from "../../lib/guides";
@@ -8,7 +9,7 @@ import { actuators } from "../../lib/data";
 const lists = published.map((t) => ({ t, n: actuators.filter(t.match).length }));
 ---
 
-<Base edit="src/lib/guides.ts" crumbs={["Learn"]} title="Learn about robotic actuators | actuator.wiki" description="Guides to choosing and comparing robotic actuators: sizing a joint, torque ratings, quasi-direct drive, gearboxes, buses and datasheets.">
+<Base section="learn" edit="src/lib/guides.ts" crumbs={["Learn"]} title="Learn about robotic actuators" description="Guides to choosing and comparing robotic actuators: sizing a joint, torque ratings, quasi-direct drive, gearboxes, buses and datasheets.">
   <header class="head">
     <h1 class="display">Learn</h1>
     <p class="reading">How to choose and compare actuators for a robot, from sizing a joint to reading a datasheet.</p>
@@ -18,7 +19,7 @@ const lists = published.map((t) => ({ t, n: actuators.filter(t.match).length }))
     {
       GUIDES.map((g, i) => (
         <li>
-          <a href={`/learn/${g.slug}/`}>
+          <a href={guideHref(g.slug)}>
             <span class="n meta">{String(i + 1).padStart(2, "0")}</span>
             <span class="title">{g.title}</span>
             <span class="desc">{g.description}</span>
@@ -41,7 +42,7 @@ const lists = published.map((t) => ({ t, n: actuators.filter(t.match).length }))
       {
         lists.map(({ t, n }) => (
           <li>
-            <a class="chip" href={`/actuators/${t.slug}/`}>
+            <a class="chip" href={topicHref(t.slug)}>
               {t.title} <span>{n}</span>
             </a>
           </li>

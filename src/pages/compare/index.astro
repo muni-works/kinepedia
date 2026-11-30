@@ -8,15 +8,11 @@ import { actuators, shortVendor } from "../../lib/data";
 import { headline, topTorque, torqueDensity, fmt } from "../../lib/headline";
 import { SPECS, SPEC_GROUPS } from "../../lib/specs";
 import { tagsOf } from "../../lib/tags";
+import { lowestPrice } from "../../lib/price";
 import images from "../../data/images.json";
 
 const photos = images as Record<string, { src: string }>;
-const lowest = (a: (typeof actuators)[number]) => {
-  const prices = a.prices ?? [];
-  const usd = prices.filter((p) => p.currency === "USD");
-  const pool = usd.length ? usd : prices.filter((p) => p.currency === prices[0]?.currency);
-  return pool.length ? [...pool].sort((x, y) => x.amount - y.amount)[0] : null;
-};
+const lowest = (a: (typeof actuators)[number]) => lowestPrice(a.prices);
 
 // rows in display order: the headline figures first, then every spec group
 const HEADLINE = ["peak", "density", "price"];
@@ -63,7 +59,7 @@ const rows = [
 const options = [...data].sort((x, y) => `${x.vendor} ${x.model}`.localeCompare(`${y.vendor} ${y.model}`));
 ---
 
-<Base crumbs={["Compare"]} title="Compare actuators — actuator.wiki" description="Put robotic actuators side by side: torque, speed, mass, price and every sourced spec.">
+<Base section="compare" crumbs={["Compare"]} title="Compare actuators" description="Put robotic actuators side by side: torque, speed, mass, price and every sourced spec.">
   <header class="head">
     <h1 class="display">Compare</h1>
   </header>
@@ -247,6 +243,7 @@ const options = [...data].sort((x, y) => `${x.vendor} ${x.model}`.localeCompare(
 </style>
 
 <script>
+  import { actuatorHref } from "../../lib/routes";
   type Cell = { text: string; raw: number; note?: string };
   type Item = { id: string; vendor: string; model: string; variant: string | null; photo: string | null; tags: string[]; v: Record<string, Cell> };
   type Row = { key: string; label: string; group: string };
@@ -289,7 +286,7 @@ const options = [...data].sort((x, y) => `${x.vendor} ${x.model}`.localeCompare(
           "th",
           { scope: "col" },
           d.photo ? h("img", { class: "photo", src: d.photo, alt: `${d.vendor} ${d.model}` }) : h("div", { class: "nophoto" }, "no photo published"),
-          h("a", { href: `/a/${d.id}/` }, h("span", { class: "vendor" }, d.vendor), `${d.model}${d.variant ? ` ${d.variant}` : ""}`),
+          h("a", { href: actuatorHref(d.id) }, h("span", { class: "vendor" }, d.vendor), `${d.model}${d.variant ? ` ${d.variant}` : ""}`),
           h("div", { class: "tags" }, ...d.tags.map((t) => h("span", { class: "chip" }, t))),
           remove,
         ),

@@ -1,11 +1,13 @@
-# actuator.wiki
+# Kinepedia
 
-An open database of robotic actuators. Every value says where it came from.
+An open database of robot parts and the robots built from them, run by Municipal Robotics.
+Every value says where it came from. Actuators are the first section; the site was
+actuator.wiki before it grew.
 
 It's a wiki kept in git: every page is a YAML file, every page has an "Edit this page"
 button, and every pull request is checked. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Status: schema v0, 22 actuators from 5 vendors. The schema will change.
+Status: schema v0, 67 actuators and 91 robots. The schema will change.
 
 ## Layout
 

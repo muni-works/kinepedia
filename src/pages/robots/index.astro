@@ -1,4 +1,5 @@
 ---
+import { robotHref, vendorHref } from "../../lib/routes";
 // Every robot in the database as a sortable table, like the actuators table: robots with their
 // own records (commercial humanoids and others, with sourced specs and prices) and robots known
 // from actuator records' used_in lists. Numbers follow lib/round.ts through Num.
@@ -7,18 +8,12 @@ import Num from "../../components/Num.astro";
 import Explorer from "../../components/Explorer.astro";
 import { robotExplore } from "../../lib/explore";
 import { robots, KIND_LABEL, TYPE_LABEL, AVAILABILITY_LABEL } from "../../lib/robots";
-import { shortVendor, type Actuator } from "../../lib/data";
+import { shortVendor } from "../../lib/data";
+import { lowestPrice, money } from "../../lib/price";
 import { headline } from "../../lib/headline";
-const lowest = (prices: { amount: number; currency: string }[] = []) => {
-  const usd = prices.filter((p) => p.currency === "USD");
-  const pool = usd.length ? usd : prices.filter((p) => p.currency === prices[0]?.currency);
-  return pool.length ? [...pool].sort((x, y) => x.amount - y.amount)[0] : null;
-};
-const money = (p: { amount: number; currency: string }) =>
-  Math.round(p.amount).toLocaleString("en-US", { useGrouping: false, style: "currency", currency: p.currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
 
 const rows = robots.map((r) => {
-  const rec = r.record as unknown as Actuator | undefined;
+  const rec = r.record;
   const spec = (k: string) => (rec?.specs ? headline(rec, k) : null);
   const height = spec("height_mm");
   const actuatorNames = [...new Set([...(r.record?.actuators ?? []).map((x) => x.label), ...r.uses.map((u) => u.actuator)])];
@@ -28,7 +23,7 @@ const rows = robots.map((r) => {
     vendor: r.record ? shortVendor(r.record.vendor) : (r.maker ?? ""),
     type: r.record?.type ?? "",
     status: r.record?.availability.status ?? "",
-    price: lowest(r.record?.prices),
+    price: lowestPrice(r.record?.prices),
     height: height ? { ...height, value: height.value / 10 } : null,
     mass: spec("mass_kg"),
     dof: spec("dof"),
@@ -40,7 +35,7 @@ const kinds = [...new Set(robots.map((r) => r.kind).filter((k): k is string => !
 const types = [...new Set(rows.map((x) => x.type).filter(Boolean))];
 ---
 
-<Base crumbs={["Robots"]} title="Robots: humanoids and more, with their actuators | actuator.wiki" description={`${robots.length} robots, from commercially available humanoids to research legs and arms: price, size, degrees of freedom and the actuators they use, each with a source.`}>
+<Base section="robots" crumbs={["Robots"]} title="Robots: humanoids and more, with their actuators" description={`${robots.length} robots, from commercially available humanoids to research legs and arms: price, size, degrees of freedom and the actuators they use, each with a source.`}>
   <header class="head">
     <h1 class="display">Robots</h1>
     <p class="reading">Commercially available humanoids and the robots built with actuators from this database, with what each costs, weighs and uses.</p>
@@ -77,10 +72,10 @@ const types = [...new Set(rows.map((x) => x.type).filter(Boolean))];
           rows.map((x) => (
             <tr data-type={x.type} data-kind={x.r.kind ?? ""} data-vendor={x.r.vendor} data-point={x.r.slug}>
               <td class="vendor" data-v={x.vendor} title={x.vendor}>
-                {x.r.vendor ? <a href={`/a/${x.r.vendor}/`}>{x.vendor}</a> : x.vendor}
+                {x.r.vendor ? <a href={vendorHref(x.r.vendor)}>{x.vendor}</a> : x.vendor}
               </td>
               <th scope="row" class="left name" data-v={x.r.name}>
-                <a href={`/robots/${x.r.slug}/`}>
+                <a href={robotHref(x.r.slug)}>
                   <span class="model">{x.r.name}</span>
                 </a>
               </th>
@@ -88,7 +83,7 @@ const types = [...new Set(rows.map((x) => x.type).filter(Boolean))];
               <td class="left" data-v={x.status || x.r.kind || ""}>
                 {x.status ? <span class:list={["chip", { live: x.status === "on_sale" }]}>{AVAILABILITY_LABEL[x.status]}</span> : x.r.kind ? <span class="kind">{KIND_LABEL[x.r.kind] ?? x.r.kind}</span> : ""}
               </td>
-              <td class="left price" data-v={x.price && x.price.currency === "USD" ? x.price.amount : ""}>{x.price && money(x.price)}</td>
+              <td class="left price" data-v={x.price && x.price.currency === "USD" ? x.price.amount : ""}>{x.price && money(x.price.amount, x.price.currency)}</td>
               <td data-v={x.height?.value ?? ""} class:list={{ attention: x.height?.disputed }}>{x.height && <Num value={x.height.value} unit="cm" />}</td>
               <td data-v={x.mass?.value ?? ""} class:list={{ attention: x.mass?.disputed }}>{x.mass && <Num value={x.mass.value} unit="kg" />}</td>
               <td data-v={x.dof?.value ?? ""} class:list={{ attention: x.dof?.disputed }}>{x.dof && <Num value={x.dof.value} />}</td>

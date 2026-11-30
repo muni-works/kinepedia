@@ -1,12 +1,13 @@
 ---
+import { actuatorHref, robotHref, vendorHref } from "../../lib/routes";
 // One robot: its photo (a hosted copy, credited), what the sources call it and who built it,
 // then each of our actuators it uses, where, and the source that says so.
 import Base from "../../layouts/Base.astro";
 import ProductMedia from "../../components/ProductMedia.astro";
+import Plate from "../../components/Plate.astro";
 import HoverCard from "../../components/HoverCard.astro";
 import { robots, KIND_LABEL, TYPE_LABEL, AVAILABILITY_LABEL, type Robot } from "../../lib/robots";
 import { headline, fmt } from "../../lib/headline";
-import type { Actuator } from "../../lib/data";
 import images from "../../data/images.json";
 import robotImages from "../../data/robot-images.json";
 
@@ -35,18 +36,18 @@ const SPEC_ROWS: { key: string; label: string; unit: string; scale?: number }[] 
   { key: "peak_joint_torque_nm", label: "Peak joint torque", unit: "N·m" },
 ];
 const specCells = rec?.specs
-  ? SPEC_ROWS.map((r) => ({ ...r, h: headline(rec as unknown as Actuator, r.key) })).filter((r) => r.h)
+  ? SPEC_ROWS.map((r) => ({ ...r, h: headline(rec, r.key) })).filter((r) => r.h)
   : [];
 const prices = (rec?.prices ?? []).map((p) => ({ ...p, url: rec!.sources[p.source].url }));
 const others = robots.filter((r) => r.slug !== robot.slug && r.uses.some((u) => actuatorIds.includes(u.id))).slice(0, 8);
 const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} uses ${actuatorIds.length} ${actuatorIds.length === 1 ? "actuator" : "actuators"} in this database: ${[...new Set(robot.uses.map((u) => u.actuator))].join(", ")}. Sourced.`;
 ---
 
-<Base crumbs={[{ label: "Robots", href: "/robots/" }, robot.name]} title={`${rec ? `${robot.maker} ${robot.name}: price, specs and actuators` : `${robot.name} actuators`} | actuator.wiki`} description={description} image={photo?.src}>
+<Base section="robots" crumbs={[{ label: "Robots", href: "/robots/" }, robot.name]} title={`${rec ? `${robot.maker} ${robot.name}: price, specs and actuators` : `${robot.name} actuators`}`} description={description} image={photo?.src}>
   <header class="head">
     <h1 class="heading">{robot.name}</h1>
     <p class="meta">
-      {robot.vendor ? <a href={`/a/${robot.vendor}/`}>{robot.maker}</a> : robot.maker}
+      {robot.vendor ? <a href={vendorHref(robot.vendor)}>{robot.maker}</a> : robot.maker}
       {[rec && TYPE_LABEL[rec.type], !rec && kind].filter(Boolean).map((t) => ` · ${t}`)}
     </p>
     {
@@ -72,6 +73,10 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
       </figure>
     )
   }
+
+  <section class="plate-wrap">
+    <Plate slug={robot.slug} name={robot.name} />
+  </section>
 
   {
     specCells.length > 0 && (
@@ -118,7 +123,7 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
         <ul>
           {rec.actuators.map((x) => (
             <li>
-              {x.actuator ? <a href={`/a/${x.actuator}/`}>{x.label}</a> : <span>{x.label}</span>}
+              {x.actuator ? <a href={actuatorHref(x.actuator)}>{x.label}</a> : <span>{x.label}</span>}
               {x.where && <span class="where-inline">{x.where}</span>}
               <a class="src" href={src(x.source)?.url} rel="noopener nofollow" title={`“${x.quote}”`}>
                 {host(src(x.source)!.url)}
@@ -138,7 +143,7 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
           const rows = robot.uses.filter((u) => u.id === id);
           return (
             <article class="card">
-              <a href={`/a/${id}/`} data-card={id} class="tile">
+              <a href={actuatorHref(id)} data-card={id} class="tile">
                 <ProductMedia photo={photos[id]} alt={rows[0].actuator} />
                 <span class="name">{rows[0].actuator}</span>
               </a>
@@ -164,7 +169,7 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
         <ul>
           {others.map((r) => (
             <li>
-              <a class="chip" href={`/robots/${r.slug}/`}>
+              <a class="chip" href={robotHref(r.slug)}>
                 {r.name}
               </a>
             </li>
@@ -177,6 +182,9 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
 </Base>
 
 <style>
+  .plate-wrap:not(:empty) {
+    margin-top: 28px;
+  }
   .head {
     padding-top: clamp(40px, 7vw, 88px);
     max-width: 900px;

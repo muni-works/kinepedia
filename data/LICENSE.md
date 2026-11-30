@@ -8,10 +8,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
 
 You may share and adapt the data, including commercially, if you give credit to
-actuator.wiki and its contributors, link to the licence, say what you changed, and
+Kinepedia and its contributors, link to the licence, say what you changed, and
 release your adaptation under the same licence.
 
-Credit line: "Data from actuator.wiki (CC BY-SA 4.0)" with a link to https://actuator.wiki.
+Credit line: "Data from Kinepedia (CC BY-SA 4.0)" with a link to https://kinepedia.com.
 
 ## Not covered
 

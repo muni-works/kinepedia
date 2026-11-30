@@ -1,4 +1,5 @@
 ---
+import { ACTUATORS, actuatorHref, topicHref } from "../../lib/routes";
 import Guide from "../../components/Guide.astro";
 import { actuators, shortVendor } from "../../lib/data";
 import { torqueDensity } from "../../lib/headline";
@@ -20,7 +21,7 @@ const values = ranked.map((x) => x.d!.value);
 
   <h2>How it is worked out here</h2>
   <p class="formula">torque density (N·m/kg) = top torque (N·m) ÷ mass (kg)</p>
-  <p>Top torque is the vendor's peak torque, or stall torque when no peak is published. On a log-log chart of torque against mass, every line of constant torque density is a straight diagonal, which is how the <a href="/">explorer</a> draws its guides.</p>
+  <p>Top torque is the vendor's peak torque, or stall torque when no peak is published. On a log-log chart of torque against mass, every line of constant torque density is a straight diagonal, which is how the <a href={ACTUATORS}>explorer</a> draws its guides.</p>
 
   <h2>Its limits</h2>
   <ul>
@@ -32,6 +33,6 @@ const values = ranked.map((x) => x.d!.value);
   <DensityStripFigure />
   <p class="data">Median torque density {Math.round(median(values))} N·m/kg across {values.length} actuators; highest {ranked.slice(0, 5).map((x, i) => (
     <>
-      {i > 0 && ", "}<a href={`/a/${x.a.id}/`} data-card={x.a.id}>{shortVendor(x.a.vendor)} {x.a.model}</a> ({Math.round(x.d!.value)})</>
-  ))}. <a href="/actuators/high-torque-density/">All at 50 N·m/kg or more →</a></p>
+      {i > 0 && ", "}<a href={actuatorHref(x.a.id)} data-card={x.a.id}>{shortVendor(x.a.vendor)} {x.a.model}</a> ({Math.round(x.d!.value)})</>
+  ))}. <a href={topicHref("high-torque-density")}>All at 50 N·m/kg or more →</a></p>
 </Guide>

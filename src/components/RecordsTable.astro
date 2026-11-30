@@ -1,9 +1,11 @@
 ---
+import { actuatorHref, vendorHref } from "../lib/routes";
 // The sortable actuator table, shared by the home page and the vendor pages.
 import type { Actuator } from "../lib/data";
 import { vendorSlug, shortVendor } from "../lib/data";
 import { headline, nominalVoltages, topTorque, torqueDensity, fmt, isQdd, QDD_NOTE, type Headline } from "../lib/headline";
 import Num from "./Num.astro";
+import { lowestPrice, money } from "../lib/price";
 import { INTERFACES } from "../lib/specs";
 
 interface Props {
@@ -13,15 +15,7 @@ interface Props {
 }
 const { items, showVendor = true } = Astro.props;
 
-// lowest price in dollars when there is one, else the lowest in the first currency listed
-const lowest = (a: Actuator) => {
-  const prices = a.prices ?? [];
-  const usd = prices.filter((p) => p.currency === "USD");
-  const pool = usd.length ? usd : prices.filter((p) => p.currency === prices[0]?.currency);
-  return pool.length ? [...pool].sort((x, y) => x.amount - y.amount)[0] : null;
-};
-const money = (amount: number, currency: string) =>
-  Math.round(amount).toLocaleString("en-US", { useGrouping: false, style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
+const lowest = (a: Actuator) => lowestPrice(a.prices);
 
 // drive type as a small line icon; the word is in the tooltip
 const drive = (a: Actuator) => (a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null);
@@ -91,11 +85,11 @@ const cell = (h: Headline | null, unit: string) =>
                 <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()} data-volt={r.volts.map(String).join(" ")} data-bus={buses(r.a).join(" ")}>
                   {showVendor && (
                     <td class="vendor" data-v={shortVendor(r.a.vendor)}>
-                      <a href={`/a/${r.slug}/`}>{shortVendor(r.a.vendor)}</a>
+                      <a href={vendorHref(r.slug)}>{shortVendor(r.a.vendor)}</a>
                     </td>
                   )}
                   <th scope="row" class="left name" data-v={`${r.a.model} ${r.a.variant ?? ""}`}>
-                    <a href={`/a/${r.a.id}/`} data-card={r.a.id} aria-label={`${r.a.vendor} ${r.a.model}${r.a.variant ? ` ${r.a.variant}` : ""}`}>
+                    <a href={actuatorHref(r.a.id)} data-card={r.a.id} aria-label={`${r.a.vendor} ${r.a.model}${r.a.variant ? ` ${r.a.variant}` : ""}`}>
                       <span class="model">{r.a.model}</span>
                       {r.a.variant && <span class="variant">{r.a.variant}</span>}
                     </a>

@@ -1,44 +1,236 @@
 ---
+// The front page goes straight into the data: one block per section, each with that section's
+// chart and a short ranked list from its records, and a link to the whole table. A new section
+// adds a block. Every number is read from the records at build time.
 import Base from "../layouts/Base.astro";
 import Explorer from "../components/Explorer.astro";
-import { actuatorExplore } from "../lib/explore";
-import RecordsTable from "../components/RecordsTable.astro";
 import HoverCard from "../components/HoverCard.astro";
-import { actuators } from "../lib/data";
+import { actuators, shortVendor, vendorRecords } from "../lib/data";
+import { robots } from "../lib/robots";
+import { actuatorExplore, robotExplore } from "../lib/explore";
+import { torqueDensity } from "../lib/headline";
+import { lowestUsd, money } from "../lib/price";
+import { roundText } from "../lib/round";
+import { GUIDES } from "../lib/guides";
+import { SITE } from "../lib/site";
+import { ACTUATORS, ROBOTS, VENDORS, LEARN, actuatorHref, robotHref, vendorHref, guideHref } from "../lib/routes";
 
+const TOP = 6;
+// humanoids you can buy today, cheapest first
+const onSale = robots
+  .filter((r) => r.record?.type === "humanoid" && r.record.availability.status === "on_sale")
+  .map((r) => ({ r, usd: lowestUsd(r.record!.prices) }))
+  .filter((x): x is { r: (typeof robots)[number]; usd: number } => x.usd !== undefined)
+  .sort((a, b) => a.usd - b.usd);
+// actuators by torque per kilogram, highest first
+const dense = actuators
+  .map((a) => ({ a, d: torqueDensity(a)?.value }))
+  .filter((x): x is { a: (typeof actuators)[number]; d: number } => x.d !== undefined)
+  .sort((a, b) => b.d - a.d);
+const vendorList = Object.values(vendorRecords).sort((a, b) => a.name.localeCompare(b.name));
 ---
 
-<Base title="actuator.wiki — an open database of robotic actuators" description="Specs for robotic actuators, normalized and comparable, with a source for every value.">
-  <section class="first">
+<Base home title={SITE.name} description={`${SITE.name}: ${robots.length} robots and ${actuators.length} actuators, compared, with a source for every value.`}>
+  <header class="head">
+    <h1>{SITE.name}</h1>
+    <p>Robot parts and the robots built from them. Every value says where it came from.</p>
+  </header>
 
+  <section class="block">
+    <div class="side">
+      <h2><a href={ROBOTS}>Robots</a> <span class="count">{robots.length}</span></h2>
+      <h3>Humanoids on sale, by price</h3>
+      <ol class="rank">
+        {
+          onSale.slice(0, TOP).map(({ r, usd }) => (
+            <li>
+              <a href={robotHref(r.slug)}>
+                <span class="who">{shortVendor(r.record!.vendor)}</span> {r.name}
+              </a>
+              <span class="dots" />
+              <span class="val">{money(usd, "USD")}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <a class="all" href={ROBOTS}>All {robots.length} robots <span aria-hidden="true">→</span></a>
+    </div>
+    <Explorer data={robotExplore()} showKey={false} />
+  </section>
+
+  <section class="block">
+    <div class="side">
+      <h2><a href={ACTUATORS}>Actuators</a> <span class="count">{actuators.length}</span></h2>
+      <h3>Most torque per kilogram</h3>
+      <ol class="rank">
+        {
+          dense.slice(0, TOP).map(({ a, d }) => (
+            <li>
+              <a href={actuatorHref(a.id)} data-card={a.id}>
+                <span class="who">{shortVendor(a.vendor)}</span> {a.model}
+              </a>
+              <span class="dots" />
+              <span class="val">
+                {roundText(d)} <small>N·m/kg</small>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <a class="all" href={ACTUATORS}>All {actuators.length} actuators <span aria-hidden="true">→</span></a>
+    </div>
     <Explorer data={actuatorExplore()} />
   </section>
 
-  <section class="records">
-    <RecordsTable items={actuators} />
-    <p class="empty meta" hidden>No records match.</p>
+  <section class="pair">
+    <div>
+      <h2><a href={VENDORS}>Vendors</a> <span class="count">{vendorList.length}</span></h2>
+      <p class="chips">{vendorList.map((v) => <a class="chip" href={vendorHref(v.slug)}>{shortVendor(v.name)}</a>)}</p>
+    </div>
+    <div>
+      <h2><a href={LEARN}>Guides</a> <span class="count">{GUIDES.length}</span></h2>
+      <ul class="guides">{GUIDES.map((g) => <li><a href={guideHref(g.slug)}>{g.title}</a></li>)}</ul>
+    </div>
   </section>
   <HoverCard />
 </Base>
 
 <style>
-  .first {
+  .head {
+    padding-top: clamp(28px, 5vw, 56px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 20px;
+  }
+  .head h1 {
+    margin: 0;
+    font: 600 clamp(32px, 4.6vw, 56px) / 0.98 var(--sans);
+    letter-spacing: -0.02em;
+  }
+  .head p {
+    margin: 0;
+    color: var(--label);
+    font: 400 15px/22px var(--sans);
+  }
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
     margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--text);
   }
-  .records {
-    margin-top: 56px;
-  }
-  .empty {
-    margin: 16px 0 0;
-  }
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
+    .block {
+      grid-template-columns: minmax(0, 1fr);
     }
+  }
+  h2 {
+    margin: 0;
+    font: 600 28px/32px var(--sans);
+    letter-spacing: -0.01em;
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+  }
+  .count {
+    font: 400 14px/20px var(--mono);
+    color: var(--label);
+  }
+  h3 {
+    margin: 18px 0 6px;
+    font: 500 12px/18px var(--mono);
+    color: var(--label);
+  }
+  .rank {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: rank;
+  }
+  .rank li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 3px 0;
+    font: 400 14px/20px var(--sans);
+  }
+  .rank li::before {
+    counter-increment: rank;
+    content: counter(rank);
+    width: 14px;
+    font: 400 11px/20px var(--mono);
+    color: var(--faint);
+  }
+  .rank a {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .rank a:hover {
+    text-decoration: underline;
+  }
+  .who {
+    font-weight: 400;
+    color: var(--label);
+  }
+  .dots {
+    flex: 1;
+    min-width: 12px;
+    border-bottom: 1px dotted var(--line-hi);
+    transform: translateY(-4px);
+  }
+  .val {
+    font: 500 13px/20px var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .val small {
+    font: 400 11px/20px var(--mono);
+    color: var(--label);
+  }
+  .all {
+    display: inline-block;
+    margin-top: 14px;
+    font: 500 13px/20px var(--mono);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--text);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 14px 0 0;
+  }
+  .chips .chip {
+    padding: 2px 9px;
+    font: 500 12px/18px var(--mono);
+    text-decoration: none;
+  }
+  .chips .chip:hover {
+    border-color: var(--text);
+  }
+  .guides {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .guides li {
+    padding: 3px 0;
+    font: 400 14px/20px var(--sans);
+  }
 </style>
-
-<script>
-  // the table filters itself (vendor focus, chip filters) and says how many rows remain
-  const empty = document.querySelector<HTMLElement>(".empty");
-  document.addEventListener("records:filtered", (e) => {
-    if (empty) empty.hidden = (e as CustomEvent<{ shown: number }>).detail.shown > 0;
-  });
-</script>

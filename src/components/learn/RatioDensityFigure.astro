@@ -1,4 +1,5 @@
 ---
+import { actuatorHref } from "../../lib/routes";
 // Gear ratio against torque density for every actuator that states both,
 // with the QDD zone (planetary or direct at 10:1 or less) shaded and QDD actuators solid.
 import { actuators, shortVendor } from "../../lib/data";
@@ -30,7 +31,7 @@ const qdd = pts.filter((p) => isQdd(p.a)).length;
     <text x={M.l - 44} y={M.t} text-anchor="end" transform={`rotate(-90 ${M.l - 44} ${M.t})`}>N·m/kg →</text>
     {
       pts.map((p) => (
-        <a href={`/a/${p.a.id}/`} data-card={p.a.id} aria-label={`${shortVendor(p.a.vendor)} ${p.a.model}`}>
+        <a href={actuatorHref(p.a.id)} data-card={p.a.id} aria-label={`${shortVendor(p.a.vendor)} ${p.a.model}`}>
           <circle class:list={["dot", { hi: isQdd(p.a) }]} cx={sx(Math.min(Math.max(p.r, R[0]), R[1]))} cy={sy(Math.min(Math.max(p.d, D[0]), D[1]))} r="6" />
         </a>
       ))

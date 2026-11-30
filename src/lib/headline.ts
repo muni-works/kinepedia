@@ -1,6 +1,9 @@
 // The one place that reduces a list of claims to a single number for tables and plots.
 // The rule is documented in docs/fields.md ("Headline values"). Keep the two in sync.
-import type { Actuator, Claim } from "./data";
+import type { Actuator, Claim, Source } from "./data";
+
+/** anything whose values are sourced claims: an actuator, a robot, any category's record */
+export type Sourced = { sources: Record<string, Source>; specs?: Record<string, Claim[]> };
 
 export type Headline = {
   value: number;
@@ -17,22 +20,22 @@ export type Headline = {
 const distinct = (claims: Claim[]) => new Set(claims.map((c) => c.value)).size;
 
 /** Highest voltage the vendor calls nominal. */
-export const nominalVoltage = (a: Actuator): number | undefined => {
-  const claims = a.specs.nominal_voltage_v ?? [];
+export const nominalVoltage = (a: Sourced): number | undefined => {
+  const claims = a.specs?.nominal_voltage_v ?? [];
   const vendor = claims.filter((c) => a.sources[c.source].type === "vendor");
   const pool = vendor.length ? vendor : claims;
   return pool.length ? Math.max(...pool.map((c) => c.value)) : undefined;
 };
 
 /** Every voltage the vendor calls nominal, ascending. Two values mean the unit is rated at both, not a dispute. */
-export const nominalVoltages = (a: Actuator): number[] => {
-  const claims = a.specs.nominal_voltage_v ?? [];
+export const nominalVoltages = (a: Sourced): number[] => {
+  const claims = a.specs?.nominal_voltage_v ?? [];
   const vendor = claims.filter((c) => a.sources[c.source].type === "vendor");
   return [...new Set((vendor.length ? vendor : claims).map((c) => c.value))].sort((x, y) => x - y);
 };
 
-export const headline = (a: Actuator, key: string): Headline | null => {
-  const claims = a.specs[key];
+export const headline = (a: Sourced, key: string): Headline | null => {
+  const claims = a.specs?.[key];
   if (!claims?.length) return null;
 
   // 1. vendor claims beat reseller claims

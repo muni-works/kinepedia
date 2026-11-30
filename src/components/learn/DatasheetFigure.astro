@@ -1,4 +1,6 @@
 ---
+import { SITE } from "../../lib/site";
+import { actuatorHref } from "../../lib/routes";
 // One actuator's datasheet as its vendor wrote it, next to how this site
 // stores each figure. Picks the record whose claims carry the most distinct vendor labels.
 import { actuators } from "../../lib/data";
@@ -34,7 +36,7 @@ const name = `${pick.vendor} ${pick.model}${pick.variant ? ` ${pick.variant}` : 
     </div>
     <div class="arrows" aria-hidden="true">{rows.map(() => <span>→</span>)}</div>
     <div class="col">
-      <p class="hd">On actuator.wiki</p>
+      <p class="hd">On {SITE.name}</p>
       {
         rows.map((r) => (
           <p class="row">
@@ -50,7 +52,7 @@ const name = `${pick.vendor} ${pick.model}${pick.variant ? ` ${pick.variant}` : 
     </div>
   </div>
   <figcaption>
-    The <a href={`/a/${pick.id}/`}>{name}</a>, with each label and unit as its vendor wrote them, and the field and value (converted to one unit) it is stored as here.
+    The <a href={actuatorHref(pick.id)}>{name}</a>, with each label and unit as its vendor wrote them, and the field and value (converted to one unit) it is stored as here.
   </figcaption>
 </figure>
 

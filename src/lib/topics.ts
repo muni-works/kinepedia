@@ -1,3 +1,4 @@
+import { topicHref } from "./routes";
 // Pages generated from the records, one per question people ask ("which actuators are QDD?",
 // "48 V actuators", "EtherCAT actuators"). Each is a filter over the actuators plus a sentence
 // worked out from the matches, so every word on the page is either fixed wording or data.
@@ -5,6 +6,7 @@
 import { actuators, type Actuator } from "./data";
 import { isQdd, nominalVoltages, headline, topTorque, torqueDensity } from "./headline";
 import { INTERFACES } from "./specs";
+import { lowestUsd } from "./price";
 
 export type Topic = {
   slug: string;
@@ -17,8 +19,7 @@ export type Topic = {
   guide?: string;
 };
 
-const usd = (a: Actuator) =>
-  (a.prices ?? []).filter((p) => p.currency === "USD").sort((x, y) => x.amount - y.amount)[0]?.amount;
+const usd = (a: Actuator) => lowestUsd(a.prices);
 const drive = (type: string) => (a: Actuator) => a.transmission?.type === type;
 const bus = (key: string) => (a: Actuator) => (a.interfaces ?? []).includes(key);
 const volts = (v: number) => (a: Actuator) => nominalVoltages(a).includes(v);
@@ -65,4 +66,4 @@ export const intro = (t: Topic, items: Actuator[]) => {
 export const MIN_MATCHES = 3;
 export const published = TOPICS.filter((t) => actuators.filter(t.match).length >= MIN_MATCHES);
 /** the list page's address for a topic slug, or null when that list isn't published */
-export const listHref = (slug: string) => (published.some((t) => t.slug === slug) ? `/actuators/${slug}/` : null);
+export const listHref = (slug: string) => (published.some((t) => t.slug === slug) ? topicHref(slug) : null);

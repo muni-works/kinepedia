@@ -70,22 +70,3 @@ export const INTERFACES: Record<string, string> = {
   pwm: "PWM",
   usb: "USB",
 };
-
-// Vendors have no colour of their own: marks are ink, and the vendor you point at is lit in the
-// focus colour (Pilot Light keeps colour for focus). This holds however many vendors there are.
-
-export const shapePath = (shape: string, x: number, y: number, r: number): string => {
-  const p = (dx: number, dy: number) => `${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}`;
-  switch (shape) {
-    case "square":
-      return `M${p(-r * 0.85, -r * 0.85)}H${(x + r * 0.85).toFixed(1)}V${(y + r * 0.85).toFixed(1)}H${(x - r * 0.85).toFixed(1)}Z`;
-    case "triangle":
-      return `M${p(0, -r * 1.1)}L${p(r, r * 0.8)}L${p(-r, r * 0.8)}Z`;
-    case "triangle-down":
-      return `M${p(0, r * 1.1)}L${p(r, -r * 0.8)}L${p(-r, -r * 0.8)}Z`;
-    case "diamond":
-      return `M${p(0, -r * 1.15)}L${p(r * 1.15, 0)}L${p(0, r * 1.15)}L${p(-r * 1.15, 0)}Z`;
-    default:
-      return `M${p(-r, 0)}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
-  }
-};

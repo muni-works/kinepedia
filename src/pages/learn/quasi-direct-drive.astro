@@ -1,4 +1,5 @@
 ---
+import { actuatorHref, topicHref } from "../../lib/routes";
 import Guide from "../../components/Guide.astro";
 import ReflectedInertiaFigure from "../../components/learn/ReflectedInertiaFigure.astro";
 import RatioDensityFigure from "../../components/learn/RatioDensityFigure.astro";
@@ -31,8 +32,8 @@ const top = [...qdd].sort((x, y) => (torqueDensity(y)?.value ?? 0) - (torqueDens
   <h2>How this site marks QDD</h2>
   <p>Vendors use "QDD" loosely, sometimes as a marketing word. Here the label is worked out, not taken on trust: an actuator is marked QDD when its recorded drive is planetary or direct and its recorded gear ratio is {QDD_MAX_RATIO}:1 or less. Actuators whose drive type the vendor doesn't state can't qualify, even if they probably would.</p>
   <RatioDensityFigure />
-  <p class="data"><a href="/actuators/qdd/">{qdd.length} actuators qualify</a>, with gear ratios from {r1(Math.min(...ratios))}:1 to {r1(Math.max(...ratios))}:1 and a median torque density of {Math.round(median(dens))} N·m/kg. Highest torque density: {top.map((a, i) => (
+  <p class="data"><a href={topicHref("qdd")}>{qdd.length} actuators qualify</a>, with gear ratios from {r1(Math.min(...ratios))}:1 to {r1(Math.max(...ratios))}:1 and a median torque density of {Math.round(median(dens))} N·m/kg. Highest torque density: {top.map((a, i) => (
     <>
-      {i > 0 && ", "}<a href={`/a/${a.id}/`} data-card={a.id}>{shortVendor(a.vendor)} {a.model}</a> ({Math.round(torqueDensity(a)!.value)})</>
+      {i > 0 && ", "}<a href={actuatorHref(a.id)} data-card={a.id}>{shortVendor(a.vendor)} {a.model}</a> ({Math.round(torqueDensity(a)!.value)})</>
   ))}.</p>
 </Guide>

@@ -1,9 +1,11 @@
+import { actuatorHref, robotHref } from "./routes";
 // What the explorer chart plots: points with values per metric, the metrics themselves, and
 // the vendors in its key. One builder for actuators, one for robots; the chart doesn't care
 // which it is given.
 import { actuators, actuatorVendors, vendors, vendorSlug, shortVendor, type Actuator } from "./data";
 import { topTorque, headline, torqueDensity, nominalVoltages } from "./headline";
 import { robots } from "./robots";
+import { lowestUsd } from "./price";
 
 export type Metric = { label: string; unit: string };
 export type Point = {
@@ -28,7 +30,6 @@ export type ExploreData = {
   densityGuides?: { x: string; y: string[] };
 };
 
-const usd = (prices: { amount: number; currency: string }[] = []) => prices.filter((p) => p.currency === "USD").sort((a, b) => a.amount - b.amount)[0]?.amount;
 const values = (defs: Record<string, { get: () => number | undefined }>) =>
   Object.fromEntries(
     Object.entries(defs)
@@ -43,7 +44,7 @@ const ACTUATOR_METRICS: Record<string, Metric & { get: (a: Actuator) => number |
   rated: { label: "Rated", unit: "N·m", get: (a) => headline(a, "rated_torque_nm")?.value },
   speed: { label: "Speed", unit: "rpm", get: (a) => headline(a, "no_load_speed_rpm")?.value },
   density: { label: "Density", unit: "N·m/kg", get: (a) => torqueDensity(a)?.value },
-  price: { label: "Price", unit: "USD", get: (a) => usd(a.prices) },
+  price: { label: "Price", unit: "USD", get: (a) => lowestUsd(a.prices) },
   ratio: { label: "Ratio", unit: ": 1", get: (a) => headline(a, "gear_ratio")?.value },
   voltage: { label: "Voltage", unit: "V", get: (a) => nominalVoltages(a).at(-1) },
   current: { label: "Current", unit: "A", get: (a) => headline(a, "peak_current_a")?.value },
@@ -52,7 +53,7 @@ const ACTUATOR_METRICS: Record<string, Metric & { get: (a: Actuator) => number |
 export const actuatorExplore = (): ExploreData => ({
   points: actuators.map((a) => ({
     id: a.id,
-    href: `/a/${a.id}/`,
+    href: actuatorHref(a.id),
     card: true,
     vendor: vendorSlug(a),
     name: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`,
@@ -85,16 +86,15 @@ export const robotExplore = (): ExploreData => {
   return {
     points: withRecord.map((r) => {
       const rec = r.record!;
-      const asA = rec as unknown as Actuator;
       return {
         id: r.slug,
-        href: `/robots/${r.slug}/`,
+        href: robotHref(r.slug),
         card: false,
         vendor: r.vendor!,
         name: `${shortVendor(rec.vendor)} ${r.name}`,
         v: values(
           Object.fromEntries(
-            Object.entries(ROBOT_METRICS).map(([k, m]) => [k, { get: () => (m.price ? usd(rec.prices) : rec.specs && m.key ? (headline(asA, m.key)?.value ?? NaN) * (m.scale ?? 1) : undefined) }]),
+            Object.entries(ROBOT_METRICS).map(([k, m]) => [k, { get: () => (m.price ? lowestUsd(rec.prices) : rec.specs && m.key ? (headline(rec, m.key)?.value ?? NaN) * (m.scale ?? 1) : undefined) }]),
           ),
         ),
       };

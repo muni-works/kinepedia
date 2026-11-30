@@ -1,4 +1,5 @@
 ---
+import { ACTUATORS } from "../../lib/routes";
 // How many actuators state each torque figure.
 import { torqueCoverage } from "../../lib/stats";
 const c = torqueCoverage();
@@ -29,5 +30,5 @@ const x = (n: number) => x0 + (n / c.total) * (W - x0 - 60);
       ))
     }
   </svg>
-  <figcaption>How many of the <a href="/">{c.total} actuators</a> state each figure. {c.stallOnly} give only stall torque.</figcaption>
+  <figcaption>How many of the <a href={ACTUATORS}>{c.total} actuators</a> state each figure. {c.stallOnly} give only stall torque.</figcaption>
 </figure>

@@ -1,7 +1,8 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://actuator.wiki",
+  // the same address as SITE.url in src/lib/site.ts
+  site: "https://kinepedia.com",
   trailingSlash: "always",
   vite: {
     // three.js and the add-ons the 3D views import on demand, bundled when the dev server

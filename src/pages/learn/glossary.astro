@@ -1,4 +1,5 @@
 ---
+import { guideHref } from "../../lib/routes";
 // Every term the site uses, one short entry each, linkable by #id. Spec entries come from
 // lib/specs.ts (the same words as the actuator pages); concept entries are written here.
 import Base from "../../layouts/Base.astro";
@@ -24,7 +25,7 @@ const attrs = Object.entries(ATTRIBUTES).map(([k, s]) => ({ id: slug(s.label), t
 const buses = Object.values(INTERFACES).map((label) => ({ id: slug(label), term: label, unit: "", text: "A communication interface.", guide: "communication-buses" }));
 ---
 
-<Base edit="src/pages/learn/glossary.astro" crumbs={[{ label: "Learn", href: "/learn/" }, "Glossary"]} title="Robotic actuator glossary | actuator.wiki" description="Every term used for robotic actuators, from back-drivability to torque density, in a sentence each.">
+<Base section="learn" edit="src/pages/learn/glossary.astro" crumbs={[{ label: "Learn", href: "/learn/" }, "Glossary"]} title="Robotic actuator glossary" description="Every term used for robotic actuators, from back-drivability to torque density, in a sentence each.">
   <article class="glossary">
     <h1 class="heading">Glossary</h1>
     <h2 class="meta">Concepts</h2>
@@ -38,7 +39,7 @@ const buses = Object.values(INTERFACES).map((label) => ({ id: slug(label), term:
               {c.guide && (
                 <>
                   {" "}
-                  <a href={`/learn/${c.guide}/`}>More →</a>
+                  <a href={guideHref(c.guide)}>More →</a>
                 </>
               )}
             </dd>
@@ -62,7 +63,7 @@ const buses = Object.values(INTERFACES).map((label) => ({ id: slug(label), term:
     </dl>
     <h2 class="meta">Interfaces</h2>
     <p class="buses">
-      {buses.map((b) => <a class="chip" id={b.id} href={`/learn/${b.guide}/`}>{b.term}</a>)}
+      {buses.map((b) => <a class="chip" id={b.id} href={guideHref(b.guide)}>{b.term}</a>)}
     </p>
   </article>
 </Base>

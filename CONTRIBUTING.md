@@ -1,6 +1,6 @@
-# Contributing to actuator.wiki
+# Contributing to Kinepedia
 
-actuator.wiki is a wiki kept in git. Every page is a file:
+Kinepedia is a wiki kept in git. Every page is a file:
 
 - an actuator: `data/actuators/<vendor>/<model>.yaml`
 - a vendor: `data/vendors/<vendor>.yaml`
@@ -14,7 +14,7 @@ Edit a file, open a pull request, and CI checks it. Once merged, the site rebuil
 2. **Suggest a fix.** Hover a value and choose "suggest a fix", or use "report a problem" at
    the foot of the page. It opens a short form: what's wrong, what it should be, and where
    that's published.
-3. **Suggest an actuator.** Open a [New actuator](https://github.com/muni-works/actuator.wiki/issues/new?template=new-actuator.yml) issue with its product page.
+3. **Suggest an actuator.** Open a [New actuator](https://github.com/muni-works/kinepedia/issues/new?template=new-actuator.yml) issue with its product page.
 
 ## The one rule: every value has a source
 

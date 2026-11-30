@@ -1,4 +1,6 @@
 ---
+import { SITE } from "../lib/site";
+import { ACTUATORS, VENDORS, ROBOTS, COMPARE, LEARN, HOME } from "../lib/routes";
 // Styled with Pilot Light (web register): paper ground, IBM Plex, no rounded corners,
 // one orange (--sel) used only for focus rings, sentence case, no needless rules.
 import "@fontsource/ibm-plex-sans/latin-400.css";
@@ -19,22 +21,26 @@ interface Props {
   edit?: string;
   /** a picture for link previews, site-relative */
   image?: string;
+  /** the section of the site this page belongs to, lit in the navigation */
+  /** the site's front page: its title leads with the site's name */
+  home?: boolean;
+  section?: "actuators" | "vendors" | "robots" | "compare" | "learn";
 }
-const { title, description, crumbs = [], edit = "data/actuators", image } = Astro.props;
+const { title, description, crumbs = [], edit = "data/actuators", image, section, home = false } = Astro.props;
+// every title ends with the site's name; the home page leads with it
+const pageTitle = home ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
 // search and link previews: one canonical address per page
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 
-// the site's sections; a vendor's page (/a/<vendor>/) belongs to Vendors, an actuator's to Actuators
-const path = Astro.url.pathname;
-const depth = path.split("/").filter(Boolean).length;
+// the site's sections; each page says which one it belongs to
 const SECTIONS = [
-  { label: "Actuators", href: "/", on: path === "/" || path.startsWith("/actuators/") || (path.startsWith("/a/") && depth === 3) },
-  { label: "Vendors", href: "/vendors/", on: path.startsWith("/vendors/") || (path.startsWith("/a/") && depth === 2) },
-  { label: "Robots", href: "/robots/", on: path.startsWith("/robots/") },
-  { label: "Compare", href: "/compare/", on: path.startsWith("/compare/") },
-  { label: "Learn", href: "/learn/", on: path.startsWith("/learn/") },
-];
+  { key: "actuators", label: "Actuators", href: ACTUATORS },
+  { key: "vendors", label: "Vendors", href: VENDORS },
+  { key: "robots", label: "Robots", href: ROBOTS },
+  { key: "compare", label: "Compare", href: COMPARE },
+  { key: "learn", label: "Learn", href: LEARN },
+].map((s) => ({ ...s, on: s.key === section }));
 ---
 
 <!doctype html>
@@ -42,12 +48,12 @@ const SECTIONS = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta property="og:site_name" content="actuator.wiki" />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
@@ -60,7 +66,7 @@ const SECTIONS = [
     <header class="masthead">
       <div class="top">
         <nav class="trail" aria-label="Breadcrumb">
-          <a class="wordmark" href="/">actuator.wiki</a>
+          <a class="wordmark" href={HOME}>{SITE.name}</a>
           {crumbs.map((c) => (typeof c === "string" ? <span class="crumb">{c}</span> : <a class="crumb" href={c.href}>{c.label}</a>))}
         </nav>
         <a class="edit" href={editHref(edit)} rel="noopener">Edit this page <span aria-hidden="true">↗</span></a>

@@ -2,8 +2,10 @@
 // editing a page means editing that file through a pull request.
 import { execFileSync } from "node:child_process";
 
-export const REPO = "muni-works/actuator.wiki";
-export const BRANCH = "main";
+import { SITE } from "./site";
+
+export const REPO = SITE.repo;
+export const BRANCH = SITE.branch;
 export const LICENSE_URL = "https://creativecommons.org/licenses/by-sa/4.0/";
 
 const gh = `https://github.com/${REPO}`;

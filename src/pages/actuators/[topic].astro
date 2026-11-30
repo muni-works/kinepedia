@@ -1,4 +1,5 @@
 ---
+import { ACTUATORS, guideHref, topicHref } from "../../lib/routes";
 // One generated page per topic in lib/topics.ts: a heading, a sentence worked out from the
 // matches, the filtered table, and links to the guide and the other topics.
 import Base from "../../layouts/Base.astro";
@@ -19,14 +20,14 @@ const guide = GUIDES.find((g) => g.slug === topic.guide);
 const others = published.filter((t) => t.slug !== topic.slug);
 ---
 
-<Base crumbs={[{ label: "Actuators", href: "/" }, topic.title]} title={`${topic.title} — compared with sources | actuator.wiki`} description={`${sentence} Specs, prices and photos, with a source for every value.`}>
+<Base section="actuators" crumbs={[{ label: "Actuators", href: ACTUATORS }, topic.title]} title={`${topic.title} — compared with sources`} description={`${sentence} Specs, prices and photos, with a source for every value.`}>
   <header class="head">
     <h1 class="display">{topic.title}</h1>
     <p class="reading">{sentence}</p>
     {
       guide && (
         <p class="guide meta">
-          Learn: <a href={`/learn/${guide.slug}/`}>{guide.title}</a>
+          Learn: <a href={guideHref(guide.slug)}>{guide.title}</a>
         </p>
       )
     }
@@ -42,7 +43,7 @@ const others = published.filter((t) => t.slug !== topic.slug);
       {
         others.map((t) => (
           <li>
-            <a class="chip" href={`/actuators/${t.slug}/`}>
+            <a class="chip" href={topicHref(t.slug)}>
               {t.title}
             </a>
           </li>

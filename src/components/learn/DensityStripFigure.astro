@@ -1,4 +1,5 @@
 ---
+import { actuatorHref } from "../../lib/routes";
 // Every actuator's torque density as a dot on one axis, stacked where they
 // would overlap, with the median marked and the top five named.
 import { actuators, shortVendor } from "../../lib/data";
@@ -46,7 +47,7 @@ const stepY = (i: number) => base - 30 - top * 12 - i * 16;
     <text x={sx(med) + 6} y="28">median {Math.round(med)}</text>
     {
       dots.map((d) => (
-        <a href={`/a/${d.a.id}/`} data-card={d.a.id} aria-label={`${shortVendor(d.a.vendor)} ${d.a.model}: ${Math.round(d.d)} N·m/kg`}>
+        <a href={actuatorHref(d.a.id)} data-card={d.a.id} aria-label={`${shortVendor(d.a.vendor)} ${d.a.model}: ${Math.round(d.d)} N·m/kg`}>
           <circle class:list={["dot", { hi: leaders.includes(d) }]} cx={d.x} cy={base - 8 - d.level * 12} r="5.5" />
         </a>
       ))

@@ -117,6 +117,7 @@ const pool = actuators
 </style>
 
 <script>
+  import { actuatorHref } from "../../lib/routes";
   type D = { id: string; name: string; rated: number | null; peak: number | null; mass: number | null; price: number | null };
   const pool: D[] = JSON.parse(document.getElementById("calc-data")!.textContent!);
   const form = document.querySelector<HTMLFormElement>(".calc")!;
@@ -124,7 +125,7 @@ const pool = actuators
   const out = document.querySelector<HTMLElement>(".results")!;
   const num = (n: string) => Number((form.elements.namedItem(n) as HTMLInputElement).value) || 0;
   const line = (d: D, v: number, what: string) =>
-    `<li><a href="/a/${d.id}/" data-card="${d.id}">${d.name}</a><span>${Math.round(v * 10) / 10} N·m ${what}${d.mass ? ` · ${Math.round(d.mass)} g` : ""}${d.price ? ` · $${Math.round(d.price)}` : ""}</span></li>`;
+    `<li><a href="${actuatorHref(d.id)}" data-card="${d.id}">${d.name}</a><span>${Math.round(v * 10) / 10} N·m ${what}${d.mass ? ` · ${Math.round(d.mass)} g` : ""}${d.price ? ` · $${Math.round(d.price)}` : ""}</span></li>`;
   const run = () => {
     const t = num("mass") * 9.81 * num("dist") * num("sf");
     need.textContent = `${Math.round(t * 10) / 10} N·m (${num("mass")} kg × 9.81 × ${num("dist")} m × ${num("sf")})`;

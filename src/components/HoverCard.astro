@@ -5,25 +5,19 @@ import { actuators } from "../lib/data";
 import { topTorque, headline, torqueDensity } from "../lib/headline";
 import { tagsOf, TAG_ICON } from "../lib/tags";
 import { roundText } from "../lib/round";
+import { lowestPrice, money } from "../lib/price";
 import models from "../data/models.json";
 import images from "../data/images.json";
 
 const glb = models as Record<string, { glb: string }>;
 const photos = images as Record<string, { src: string }>;
-const money = (amount: number, currency: string) =>
-  Math.round(amount).toLocaleString("en-US", { useGrouping: false, style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
-const lowest = (prices: { amount: number; currency: string }[]) => {
-  const usd = prices.filter((p) => p.currency === "USD");
-  const pool = usd.length ? usd : prices.filter((p) => p.currency === prices[0]?.currency);
-  return pool.length ? [...pool].sort((x, y) => x.amount - y.amount)[0] : null;
-};
 
 const data = Object.fromEntries(
   actuators.map((a) => {
     const top = topTorque(a);
     const mass = headline(a, "mass_g");
     const density = torqueDensity(a);
-    const price = lowest(a.prices ?? []);
+    const price = lowestPrice(a.prices);
     return [
       a.id,
       {

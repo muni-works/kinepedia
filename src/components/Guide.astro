@@ -1,4 +1,6 @@
 ---
+import { SITE } from "../lib/site";
+import { guideHref, topicHref } from "../lib/routes";
 // The frame for a Learn guide: title and summary, the article, then the lists that go with it
 // and the next guide. Prose is editorial; figures from the database link to what they are drawn from.
 import Base from "../layouts/Base.astro";
@@ -19,11 +21,11 @@ const jsonLd = {
   "@type": "Article",
   headline: guide.title,
   description: guide.description,
-  publisher: { "@type": "Organization", name: "actuator.wiki" },
+  publisher: { "@type": "Organization", name: SITE.name },
 };
 ---
 
-<Base edit={`src/pages/learn/${slug}.astro`} crumbs={[{ label: "Learn", href: "/learn/" }, guide.title]} title={`${guide.title} | actuator.wiki`} description={guide.description}>
+<Base section="learn" edit={`src/pages/learn/${slug}.astro`} crumbs={[{ label: "Learn", href: "/learn/" }, guide.title]} title={`${guide.title}`} description={guide.description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <article class="guide">
     <header>
@@ -41,7 +43,7 @@ const jsonLd = {
           <ul>
             {lists.map((t) => (
               <li>
-                <a class="chip" href={`/actuators/${t!.slug}/`}>
+                <a class="chip" href={topicHref(t!.slug)}>
                   {t!.title}
                 </a>
               </li>
@@ -51,7 +53,7 @@ const jsonLd = {
       )
     }
     <p class="note meta">Explanations here are general guidance written for this site; figures link to the actuators they are drawn from.</p>
-    <a class="next" href={`/learn/${next.slug}/`}>
+    <a class="next" href={guideHref(next.slug)}>
       <span class="meta">Next guide</span>
       <span class="title">{next.title} →</span>
     </a>

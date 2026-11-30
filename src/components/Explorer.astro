@@ -8,8 +8,10 @@ import type { ExploreData } from "../lib/explore";
 
 interface Props {
   data: ExploreData;
+  /** the vendor key; off where the chart is a preview and the key would be longer than the plot */
+  showKey?: boolean;
 }
-const { data } = Astro.props;
+const { data, showKey = true } = Astro.props;
 const { points, metrics, vendors, x: defaultX, y: defaultY, densityGuides } = data;
 const options = Object.entries(metrics);
 const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCase()}`;
@@ -34,7 +36,7 @@ const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCa
   <div class="plot">
     <svg viewBox="0 0 1000 560" role="img" aria-label={`Scatter plot of ${data.noun}, log scales`}></svg>
     <div class="stage3d" hidden></div>
-    <div class:list={["key", { long: vendors.length > 14 }]} role="group" aria-label="Vendors: point to light one, click to focus">
+    <div class:list={["key", { long: vendors.length > 14 }]} hidden={!showKey} role="group" aria-label="Vendors: point to light one, click to focus">
       {
         vendors.map((v) => (
           <button type="button" data-vendor-toggle={v.slug} aria-pressed="false">
@@ -45,7 +47,7 @@ const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCa
       }
     </div>
   </div>
-  <script type="application/json" id="explorer-data" set:html={JSON.stringify({ points, metrics, densityGuides })} />
+  <script type="application/json" set:html={JSON.stringify({ points, metrics, densityGuides })} />
 </figure>
 
 <style>
@@ -221,6 +223,9 @@ const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCa
     border-width: 1px 0 0;
     padding: 8px 12px;
   }
+  .key[hidden] {
+    display: none;
+  }
   .key button {
     display: inline-flex;
     align-items: center;
@@ -273,8 +278,9 @@ const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCa
 <script>
   type Point = { id: string; href: string; card: boolean; vendor: string; name: string; v: Record<string, number> };
   type Metric = { label: string; unit: string };
-  const root = document.querySelector<HTMLElement>(".explorer")!;
-  const { points, metrics, densityGuides } = JSON.parse(document.getElementById("explorer-data")!.textContent!) as {
+  // a page may hold more than one chart: each is set up from the data inside its own figure
+  const init = (root: HTMLElement) => {
+  const { points, metrics, densityGuides } = JSON.parse(root.querySelector('script[type="application/json"]')!.textContent!) as {
     points: Point[];
     metrics: Record<string, Metric>;
     densityGuides?: { x: string; y: string[] };
@@ -457,4 +463,6 @@ const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCa
   };
   ["x", "y", "z"].forEach((n) => select(n).addEventListener("change", render));
   render();
+  };
+  document.querySelectorAll<HTMLElement>(".explorer").forEach(init);
 </script>
