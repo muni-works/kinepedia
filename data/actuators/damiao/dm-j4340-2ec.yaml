@@ -19,6 +19,22 @@ sources:
     url: https://openelab.io/de/products/damiao-brushless-servo-dm-j4340
     type: reseller
     retrieved: 2026-11-29
+  openelab_io_2:
+    url: https://openelab.io/products/damiao-brushless-servo-dm-j4340?variant=45377492910278
+    type: reseller
+    retrieved: 2026-11-29
+  store_foxtech_com:
+    url: https://store.foxtech.com/dm-j4340-2ec-mit-driven-brushless-servo-joint-motor-with-dual-encoders-gear-reduction-for-robotic-arms-actuator-for-robot/
+    type: reseller
+    retrieved: 2026-11-29
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-j4340-2ec-servo-motor
+    type: reseller
+    retrieved: 2026-11-29
+  switch_science_com:
+    url: https://www.switch-science.com/products/10837
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   rated_torque_nm:
     - value: 9
@@ -199,14 +215,70 @@ attributes:
       source: damiaokeji_com
       quote: 编码器类型 磁编（单圈）
 prices:
-  - amount: 179.95
+  - seller: OpenELAB
+    amount: 197.09
     currency: EUR
-    source: openelab_io
-    quote: V3 / 24V - 179,95 €
-    note: openelab.io (DE storefront), variant V3 / 24V (V3 = Motorrevision 'Original'); listed 2026-11-29
-  - amount: 190.95
-    currency: EUR
-    source: openelab_io
-    quote: V3 / 48V - 190,95 €
-    note: openelab.io, variant V3 / 48V (Original)
+    availability: preorder
+    quote: 197,09 €
+    note: "Variant 'V3 / 24V'. Page spec table: V3 = motor revision 'original' (9 Nm rated / 27 Nm peak). 'Pre-order, restock in 10-20 days'. Incl. VAT (regular 243,74 €). Listing does not say which hardware revision."
+    source: openelab_io_2
+  - seller: Foxtech
+    amount: 161
+    currency: USD
+    availability: in_stock
+    includes: Motor with integrated driver, XT30(2+2)-F power/CAN cable (100mm), GH1.25 3-pin tuning cable (300mm)
+    quote: $161.00
+    note: 24V option selected (range '$161.00 - $172.00'; 48V is higher). The page text gives no revision or torque figures. Add to Cart present. Listing does not say which hardware revision.
+    source: store_foxtech_com
+  - seller: AIFITLAB
+    amount: 155
+    currency: USD
+    availability: in_stock
+    quote: $155.00
+    note: Default variant 'V3 Drive (24V) / NOT Include / NOT Include'. The page doesn't name a revision. Its spec table says 'Peak Torque 40NM' and it links a V1.1 manual, which points to V1.1, but OpenELAB maps the V3 driver to the original J4340 (27 Nm), so it's unclear. V4 Drive (24V) is also $155. Add to cart shown. Listing does not say which hardware revision.
+    source: aifitlab_com
+  - seller: Switch Science (Japan)
+    amount: 26400
+    currency: JPY
+    availability: out_of_stock
+    quote: ¥26,400
+    note: "（税込）. Specs on page: rated 9Nm / peak 27Nm, i.e. the original revision. '在庫数: 0', sold out, restock undetermined. Consignment item (ENACTIC-002). Listing does not say which hardware revision."
+    source: switch_science_com
+used_in:
+  - robot: OpenArm 2.0
+    maker: Enactic
+    kind: open_source
+    where: J4 (elbow flex); 2 units per bimanual set
+    url: https://github.com/enactic/openarm/blob/main/website/src/components/ActuatorsTable.tsx
+    source_type: maker
+    quote: "component: 'J4 motor', quantity: 2, model: 'DM-J4340-2EC'"
+    retrieved: 2026-11-29
+    note: "J3 (shoulder rotation) uses the P variant: \"component: 'J3 motor', quantity: 2, model: 'DM-J4340P-2EC'\". Joint names from LeRobot docs: joint_3 Shoulder rotation, joint_4 Elbow flex = DM4340. Source does not say which hardware revision."
+  - robot: YAM / YAM Pro / YAM Ultra / Big YAM
+    maker: I2RT Robotics
+    kind: commercial
+    where: joints 1-3 (shoulder/upper arm) on YAM, YAM Pro, YAM Ultra v1; joints 1-4 on YAM Ultra v2; joints 3-4 on Big YAM and YAM 7-DOF
+    url: https://github.com/i2rt-robotics/i2rt/blob/main/i2rt/robots/config/yam_v1.yml
+    source_type: maker
+    quote: 'motor_list: - [0x01, "DM4340"] - [0x02, "DM4340"] - [0x03, "DM4340"]'
+    retrieved: 2026-11-29
+    note: "Given as 'DM4340'. The source doesn't say whether this is the plain DM-J4340-2EC or the P variant. YAM Ultra v2 README: \"`joint4` is driven by a DM4340 in v2 (a DM4310 in v1)\". Big YAM uses DM6248 on joints 1-2. STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+  - robot: TRLC DK1 (follower arm)
+    maker: The Robot Learning Company
+    kind: commercial
+    where: joints 1-3 (base/shoulder/elbow)
+    url: https://github.com/robot-learning-co/trlc-dk1/blob/main/lerobot_robot_trlc_dk1/follower.py
+    source_type: maker
+    quote: '"joint_1": Motor(DM_Motor_Type.DM4340, 0x01, 0x11),'
+    retrieved: 2026-11-29
+    note: "Same for joint_2, joint_3. Given as DM4340; P vs non-P not stated. STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+  - robot: Ragtime Panthera (6-axis arm)
+    maker: Ragtime LAB
+    kind: open_source
+    where: 3 units (joints not specified)
+    url: https://github.com/Ragtime-LAB/Ragtime_Panthera/blob/master/2_DM_Actuator/Readme.md
+    source_type: maker
+    quote: "This project uses the following motors: - DM4310 - DM4340 - DM3510"
+    retrieved: 2026-11-29
+    note: P vs non-P not stated. Espressif port recommends replacing the base DM4310 with a DM4340. The maker repo directory 2_DM_Actuator also ships manuals named "DM-J4310-2EC V1.1减速电机说明书V1.0.pdf" and "DM-J4340-2EC减速电机说明书V1.0.pdf" (filenames seen in the GitHub listing; not downloaded). That suggests the plain (non-P) models, V1.1 for the 4310. Source does not say which hardware revision.
 notes: "Original (pre-V1.1) revision, still listed. Parameter table image-only (alt text 官网参数表). 48V over-voltage recommendation is 52V here vs 60V on V1.1 (verified at enlarged scale). Reseller openelab.io V3 columns agree with vendor table (3 A/2,5 A, 8 A/9 A, 52,5/100 U/min, 0,88 Ohm, 360 uH, 14 Bit / 2). || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"

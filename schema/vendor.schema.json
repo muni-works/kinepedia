@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://actuator.wiki/schema/vendor.schema.json",
+  "title": "Vendor",
+  "description": "A company that makes actuators. Every fact carries the page it came from and a quote.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "slug", "name"],
+  "properties": {
+    "schema_version": { "const": 0 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "summary": { "description": "One plain sentence written from the sources, not quoted.", "type": "string" },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "legal_name": { "$ref": "#/definitions/claims" },
+        "parent": { "$ref": "#/definitions/claims" },
+        "headquarters": { "$ref": "#/definitions/claims" },
+        "founded": { "$ref": "#/definitions/claims" },
+        "product_lines": { "$ref": "#/definitions/claims" }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "url"],
+        "properties": {
+          "kind": { "enum": ["website", "docs", "github", "gitee", "store"] },
+          "label": { "type": "string" },
+          "url": { "type": "string", "format": "uri", "pattern": "^https?://" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "url", "source_type", "quote", "retrieved"],
+        "properties": {
+          "value": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+          "source_type": { "enum": ["vendor", "third_party"] },
+          "quote": { "type": "string", "minLength": 1 },
+          "retrieved": { "type": "string", "format": "date" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

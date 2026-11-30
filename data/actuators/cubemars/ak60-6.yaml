@@ -19,6 +19,18 @@ sources:
     url: https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html
     type: vendor
     retrieved: 2026-11-29
+  store_cubemars_com:
+    url: https://store.cubemars.com/products/ak60-6-v3-0-kv80
+    type: vendor
+    retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/products/cubemars-ak60-v3-actuator-motor
+    type: reseller
+    retrieved: 2026-11-29
+  ozrobotics_com:
+    url: https://ozrobotics.com/shop/cubemars-ak60-6-v3-0-kv80-bldc-motor-for-robot-with-v3-0-driver-board-support-48-volts/
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   nominal_voltage_v:
     - value: 24
@@ -263,9 +275,118 @@ attributes:
       quote: AK Series Robotic Actuator | AK60-6 V3.0 KV80 | 24/48 | 74 | 3 | 3.8 | 233/490 | 9 | 10.3/11.2 | 320/640 | 6:1 | 380 | Ф79*43 | Yes | Single |
       note: "Product Comparison table row; columns: category | Model | Rated Voltage (V) | Rated Power (W) | Rated Torque (Nm) | Rated Current (A) | Rated Speed (RPM) | Peak Torque (Nm) | Peak Current (A) | No-load Speed (RPM) | Reduction Ratio | Weight (G) | Size (diameter *length) MM | Driver Board | Encoder. Row read on the AK80-9 V3.0 page."
 prices:
-  - amount: 229.9
+  - seller: CubeMars
+    amount: 229.9
     currency: USD
+    availability: out_of_stock
+    includes: "Driver Board: NO"
+    quote: $229.90
+    note: Selecting Driver Board NO shows 'This product is out of stock. Your purchase quantity has been adjusted to 0.'
     source: cubemars_com
-    quote: AK60-6 V3.0 KV80 $229.90
-    note: USD, cubemars.com official store product page, default displayed price; page offers Driver Board YES/NO option and static HTML does not show which option this price is for
+  - seller: CubeMars Store (store.cubemars.com)
+    amount: 298.9
+    currency: USD
+    availability: in_stock
+    includes: Single variant; driver board inclusion not stated (price matches cubemars.com Driver Board YES)
+    quote: $298.90 USD
+    note: Sale price; regular price $318.90 USD. available=true in store product data.
+    source: store_cubemars_com
+  - seller: OpenELAB
+    amount: 341.49
+    currency: EUR
+    availability: unknown
+    includes: With Driver
+    quote: 341,49 €
+    note: Button showed 'Checking inventory…'; variant available=true in product data. W/O Driver variant listed at 251,85 €.
+    source: openelab_io
+  - seller: OpenELAB
+    amount: 251.85
+    currency: EUR
+    availability: unknown
+    includes: W/O Driver
+    quote: 251,85 €
+    note: Variant option 'W/O Driver - 251,85 €' on same page.
+    source: openelab_io
+  - seller: OzRobotics
+    amount: 298.9
+    currency: USD
+    availability: unknown
+    includes: With V3.0 driver board (per title)
+    quote: $298.90
+    note: Ships from China; no stock text on page
+    source: ozrobotics_com
+cad:
+  - url: https://www.cubemars.com/data/cms/202602/ak60-6-v3-0-robotic-actuator-3d-drawing.zip
+    format: step
+    container: zip
+    publisher: vendor
+    page: https://www.cubemars.com/technical-support-and-software-download.html
+    login_required: false
+    license: 'none stated for CAD; site terms: "You agree not to reproduce, duplicate, copy, sell, resell, or exploit any portion of the Service ... without express wrote permission by us."'
+    license_url: https://www.cubemars.com/terms-and-conditons.html
+    retrieved: 2026-11-30
+used_in:
+  - robot: OpenExo
+    maker: Northern Arizona University
+    kind: open_source
+    where: hip x2 (direct drive); elbow x2 (via Bowden cable)
+    url: https://www.cubemars.com/openexo-modular-exoskeleton-with-ak-robotic-actuators.html
+    source_type: vendor
+    quote: "Hip: CubeMars AK60-6 V1.1 KV80 robotic acutator × 2 (direct drive)"
+    retrieved: 2026-11-29
+    note: "Same page: 'Elbow: CubeMars AK60-6 V1.1 KV80 robotic acutator × 2 via Bowden cable'. The hip assignment conflicts with the other CubeMars OpenExo page."
+  - robot: StaccaToe (single-leg robot)
+    maker: University of Massachusetts Amherst
+    kind: research
+    where: ankle and toe (per paper); foot (per vendor)
+    url: https://arxiv.org/html/2404.05039v1
+    source_type: maker
+    quote: This effect was particularly prominent in the ankle and toe AK60-6 actuators
+    retrieved: 2026-11-29
+    note: The vendor page says the 'foot' uses the AK60-6 V1.1 and the ankle the AK10-9 V2.0. The paper's wording is preferred.
+  - robot: Pat (point-foot biped)
+    maker: University of Massachusetts Amherst
+    kind: research
+    where: hip abduction
+    url: https://arxiv.org/html/2210.03713
+    source_type: maker
+    quote: The hip abduction and flexion axes on each leg are driven directly by the AK60-6 and AK80-9 actuators, respectively
+    retrieved: 2026-11-29
+    note: "Paper: 'Integration of Riemannian Motion Policy with Whole-Body Control for Collision-Free Legged Locomotion'."
+  - robot: Upper body exoskeleton with active gravity compensation
+    maker: Ruhr West University of Applied Sciences
+    kind: research
+    where: upper-limb joints (AK80-9 for higher-load joints)
+    url: https://cubemars.com/exoskeleton-motors-power-upper-limb.html
+    source_type: vendor
+    quote: The system uses CubeMars high-performance exoskeleton motors including the AK60-6 V1.1 (9 N·m peak torque, 315g weight) and AK80-9 (18 N·m peak torque) models.
+    retrieved: 2026-11-29
+    note: "The fetcher returned this sentence in two parts, now joined. Paper as cited by the vendor: 'Advancements in Upper Body Exoskeleton: Implementing Active Gravity Compensation with a Feedforward Controller'. Covers both AK80-9 and AK60-6; split into two rows if the DB needs one actuator per row. Source does not say which hardware revision."
+  - robot: Low-cost ankle-foot prosthesis prototype
+    maker: Nepali student team (institution not named)
+    kind: research
+    where: ankle-foot prosthesis (joint not stated)
+    url: https://www.cubemars.com/nepali-student-team-develops-low-cost-ankle-foot-prosthesis.html
+    source_type: vendor
+    quote: The CubeMars AK60-6 V1.1 robotic actuator motor played a crucial role in the project
+    retrieved: 2026-11-29
+    note: Prosthesis, not a robot. Include it only if the DB counts prostheses.
+  - robot: Compliant QDD end-effector for robotic ultrasound imaging
+    maker: Duke University (with University of Wisconsin-Madison)
+    kind: research
+    where: drives the probe carriage via a timing belt (end-effector for robot arms)
+    url: https://arxiv.org/html/2410.03086
+    source_type: maker
+    quote: we chose the AK60-6 (Cubemars, Shenzhen, China) QDD actuator
+    retrieved: 2026-11-29
+    note: An end-effector tool, not a whole robot.
+  - robot: Bipedal search-and-rescue robot with extensible five-bar leg linkages (unnamed)
+    maker: University of California, San Diego
+    kind: research
+    where: drives the AA and DD links of each leg linkage
+    url: https://arxiv.org/html/2511.10816
+    source_type: maker
+    quote: Rotation of the AA and DD links was achieved with Cubemars AK60-6 V3.0 BLDC motors
+    retrieved: 2026-11-29
+    note: "Paper: 'Dynamically Extensible and Retractable Robotic Leg Linkages for Multi-task Execution in Search and Rescue Scenarios'."
 notes: 'Current version is V3.0 KV80 (only KV option on the page). An older AK60-6 V1.1 (KV80/KV140, $298.90) is still listed at https://www.cubemars.com/product/ak60-6-v1-1-kv140-robotic-actuator.html and was not recorded. CONFLICT: rated power is "60/125" W in the spec table but 74 W in the Product Comparison table (read on the AK80-9 page). Price: product page shows $229.90, category page shows "$229.9 ~ $298.9". No backlash figure (only "low backlash"), no outer encoder / encoder-count rows and no connector rows in this spec table; encoder "Single" comes from the comparison table. CAN is evidenced only by the packing list ("Power CAN cable"); Serial cable also included (UART for tuning, not listed as a protocol). Spec-bearing PDFs not read: https://www.cubemars.com/data/cms/202602/ak60-6-v3-0-robotic-actuator-2d-drawing.pdf , https://www.cubemars.com/data/cms/202610/ak-series-motor-module-v3-driver-software-user-manual-en.pdf , https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf ; an AK 3.0 product manual PDF appeared only in search results: https://www.cubemars.com/data/cms/202602/ak-series-prodcut-manual-v3-2-0-for-ak-3-0-robotic-actuator.pdf . Quote convention: quotes are verbatim page text with whitespace collapsed; " | " marks an HTML table-cell boundary (not a character on the page). Values like "24/48" were split into two facts; the 24V/48V pairing is inferred from cell order only. Vendor does not say whether KT / inertia / back-drive torque are motor-side or output-side. Not published on the page: IP rating, stall torque, operating voltage range (only "rated voltage"), peak-torque duration. PDFs/ZIPs were not opened.'

@@ -15,6 +15,18 @@ sources:
     type: vendor
     retrieved: 2026-11-29
     extraction: image
+  myactuator_us:
+    url: https://myactuator.us/products/rmd-x-series/rmd-x10-p20-200-e
+    type: vendor
+    retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/products/myactuator-rmdx10-p20-200e-actuator
+    type: reseller
+    retrieved: 2026-11-29
+  aifitlab_com:
+    url: https://aifitlab.com/products/myactuator-rmd-x10-200-motor
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   gear_ratio:
     - value: 20
@@ -237,4 +249,40 @@ attributes:
       kind: claimed
       source: myactuator_com
       quote: Encoder Type — Dual Encoder ABS-17BIT/ABS-19BIT
+prices:
+  - seller: MyActuator USA (myactuator.us)
+    amount: 899
+    currency: USD
+    availability: in_stock
+    includes: No brake; CAN + EtherCAT; dual encoder (X10-200, V4.1)
+    quote: USD 899.00
+    note: "'IN STOCK'."
+    source: myactuator_us
+  - seller: OpenELAB
+    amount: 1214.34
+    currency: EUR
+    availability: in_stock
+    includes: Variant 'Motor (w/o USB-CAN RJ45 Debug Board)'
+    quote: 1.214,34 €
+    note: Button 'Add to cart'.
+    source: openelab_io
+  - seller: AIFITLAB
+    amount: 899
+    currency: USD
+    availability: unknown
+    includes: Option 'RMD-X10-200 (EtherCAT & CAN Compatible) / NOT Include'; +USB-to-CAN or +RJ45 $929, both $959
+    quote: $899.00
+    note: Page names it 'RMD-X10-200' (EtherCAT & CAN) rather than the full part number. No stock text; button 'Add to cart'. Search snippet showed $800 backordered - not used.
+    source: aifitlab_com
+cad:
+  - url: https://www.myactuator.com/_files/archives/cab28a_42e41abf73914f2dac51dcf8decf200b.zip?dn=RMD-X10-P20-200-E%20V4.1%20260920.zip
+    format: other
+    container: zip
+    publisher: vendor
+    page: https://www.myactuator.com/downloads-xseries
+    login_required: false
+    license: 'none stated; site footer: "Copyright © 2021 MYACTUATOR. ALL RIGHTS RESERVED."'
+    license_url: https://www.myactuator.com/downloads-xseries
+    note: Bundle listed as holding 3D files; the 3D format inside is not stated.
+    retrieved: 2026-11-30
 notes: "Vendor lists this as 'X10-200' in the 'Special Series For Robot (V4.1)' group. Numeric specs are published only as a JPG spec sheet embedded in the product page (alt 'X10-200详情 260818-02.jpg'); values transcribed by eye from that image, quotes are row transcriptions. Transmission type from page HTML text 'P20 ：Planetary reduction ratio'. Naming-key says '200: Peak torque' but the table gives Peak Torque 170 N.m and Stall Torque 200 N.m. An 'Insulation Class' row exists but fell on a screenshot boundary and was not recorded. Characteristic-curve test table on the page was too small to transcribe; omitted. No IP rating and no price on the vendor page. Parameter zip (not downloaded): https://www.myactuator.com/_files/archives/cab28a_42e41abf73914f2dac51dcf8decf200b.zip?dn=RMD-X10-P20-200-E%20V4.1%20260920.zip ; accessories PDF (not read): https://www.myactuator.com/_files/ugd/cab28a_7ccd12b1a8c64525937bfd09b3166f9f.pdf"

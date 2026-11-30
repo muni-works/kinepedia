@@ -268,6 +268,163 @@
           },
           "note": {
             "type": "string"
+          },
+          "seller": {
+            "description": "Store name as the seller presents itself.",
+            "type": "string"
+          },
+          "availability": {
+            "enum": [
+              "in_stock",
+              "out_of_stock",
+              "backorder",
+              "preorder",
+              "discontinued",
+              "unknown"
+            ]
+          },
+          "includes": {
+            "description": "What the listing includes when it is more than the bare actuator.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cad": {
+      "description": "3D models of this actuator. Links only: the file stays where its publisher put it unless its terms allow hosting a copy.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "format",
+          "publisher",
+          "retrieved"
+        ],
+        "properties": {
+          "url": {
+            "description": "Direct link to the file, or to the archive or page that holds it.",
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "format": {
+            "enum": [
+              "step",
+              "iges",
+              "stl",
+              "glb",
+              "gltf",
+              "obj",
+              "parasolid",
+              "sldprt",
+              "other"
+            ]
+          },
+          "publisher": {
+            "enum": [
+              "vendor",
+              "third_party"
+            ]
+          },
+          "page": {
+            "description": "Page the link was found on.",
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "container": {
+            "description": "Set when url is an archive or page rather than the model file itself.",
+            "enum": [
+              "zip",
+              "rar",
+              "page"
+            ]
+          },
+          "size": {
+            "description": "File size as stated by the publisher.",
+            "type": "string"
+          },
+          "login_required": {
+            "type": "boolean"
+          },
+          "license": {
+            "description": "Terms that apply to the file, quoted, or \"none stated\".",
+            "type": "string"
+          },
+          "license_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "used_in": {
+      "description": "Robots that use this actuator, each backed by a page that names it.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "robot",
+          "url",
+          "source_type",
+          "quote",
+          "retrieved"
+        ],
+        "properties": {
+          "robot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "maker": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "commercial",
+              "open_source",
+              "research"
+            ]
+          },
+          "where": {
+            "description": "Joints or positions the actuator is used in, as the source states.",
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "source_type": {
+            "description": "maker: the robot maker. vendor: the actuator vendor. third_party: press, teardown or paper. community: forum, video or social post.",
+            "enum": [
+              "maker",
+              "vendor",
+              "third_party",
+              "community"
+            ]
+          },
+          "quote": {
+            "description": "Verbatim text from the source naming the actuator.",
+            "type": "string",
+            "minLength": 1
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
           }
         }
       }

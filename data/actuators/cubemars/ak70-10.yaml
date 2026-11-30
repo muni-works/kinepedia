@@ -16,6 +16,18 @@ sources:
     url: https://www.cubemars.com/product/ak70-10-kv100-robotic-actuator.html
     type: vendor
     retrieved: 2026-11-29
+  store_cubemars_com:
+    url: https://store.cubemars.com/products/ak70-10
+    type: vendor
+    retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/products/cubemars-ak70-10-actuator-motor
+    type: reseller
+    retrieved: 2026-11-29
+  ozrobotics_com:
+    url: https://ozrobotics.com/shop/cubemars-ak70-10-kv100-bldc-motor-without-driver-board-version/
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   nominal_voltage_v:
     - value: 24
@@ -251,9 +263,91 @@ attributes:
       source: cubemars_com
       quote: Inner loop encoder type | Magnetic encoder |
 prices:
-  - amount: 398.9
+  - seller: CubeMars
+    amount: 398.9
     currency: USD
+    availability: unknown
+    includes: "Driver Board: NO"
+    quote: $398.90
+    note: Listing states no version. Price after selecting Driver Board NO.
     source: cubemars_com
-    quote: AK70-10 KV100 $398.90
-    note: USD, cubemars.com official store product page, default displayed price; page offers Driver Board YES/NO option and static HTML does not show which option this price is for
+  - seller: CubeMars Store (store.cubemars.com)
+    amount: 398.9
+    currency: USD
+    availability: in_stock
+    includes: "Driver Board: NO (default); YES variant is $498.90"
+    quote: $398.90 USD
+    note: No version stated. Both variants available=true in store product data.
+    source: store_cubemars_com
+  - seller: OpenELAB
+    amount: 595.64
+    currency: EUR
+    availability: in_stock
+    includes: With Driver
+    quote: 595,64 €
+    note: Button reads 'Add to cart'. No version stated.
+    source: openelab_io
+  - seller: OzRobotics
+    amount: 398.9
+    currency: USD
+    availability: unknown
+    includes: Without driver board (SKU 'AK70-10 KV100 without PCB')
+    quote: $398.90
+    note: Ships from China; listing states no version
+    source: ozrobotics_com
+cad:
+  - url: https://www.cubemars.com/data/cms/202607/ak70-10-robotic-actuator-3d-drawing.zip
+    format: step
+    container: zip
+    publisher: vendor
+    page: https://www.cubemars.com/technical-support-and-software-download.html
+    login_required: false
+    license: 'none stated for CAD; site terms: "You agree not to reproduce, duplicate, copy, sell, resell, or exploit any portion of the Service ... without express wrote permission by us."'
+    license_url: https://www.cubemars.com/terms-and-conditons.html
+    retrieved: 2026-11-30
+used_in:
+  - robot: Kemba
+    maker: University of Cape Town
+    kind: research
+    where: hip (the knee uses pneumatic cylinders)
+    url: https://www.cubemars.com/kemba-quadrupedal-robot-power-precision-control.html
+    source_type: vendor
+    quote: Equipped with CubeMars' high-torque robotic actuator AK70-10 KV100, featuring a single-stage 10:1 planetary gear reduction.
+    retrieved: 2026-11-29
+    note: The page ties this sentence to the hip joint.
+  - robot: Series articulated bipedal robot (Nathan Weiss thesis)
+    maker: Stellenbosch University
+    kind: research
+    url: https://www.cubemars.com/ak70-10-powering-the-future-of-agile-robotics.html
+    source_type: vendor
+    quote: our AK70-10 KV100 robotic actuator were integral to the success of Nathan Weiss's groundbreaking bipedal robot project
+    retrieved: 2026-11-29
+    note: "Thesis title as given by the vendor (from search snippet): 'Design of a Series Articulated Bipedal Robot Capable of Agile and Transient Maneuvers'. The thesis was not read."
+  - robot: Robot dog (unnamed, built by Arsenii, age 15)
+    maker: Arsenii (individual)
+    kind: open_source
+    where: all 12 joints
+    url: https://www.cubemars.com/robot-dog-balance-with-ak70-10-kv100-robotic-actuator.html
+    source_type: vendor
+    quote: To power his robot dog's 12 joints, Arsenii selected the CubeMars AK70-10 KV100 Robotic Actuator
+    retrieved: 2026-11-29
+    note: "Hobby build featured by the vendor. 'kind' is a guess: the page does not say whether the design is open source."
+  - robot: Agricultural quadruped robot dog (unnamed)
+    maker: University of Minnesota (AG Lab team)
+    kind: research
+    where: core joints such as the hips
+    url: https://www.cubemars.com/the-university-of-minnesota-is-agricultural-quadruped-robot.html
+    source_type: vendor
+    quote: the AK70-10 motors are fully integrated into the robot dog's core joints like hips
+    retrieved: 2026-11-29
+    note: Excerpt from a longer sentence.
+  - robot: Acrobot (acrobatic robot)
+    maker: Daniel Simu
+    kind: research
+    where: primary joint actuator
+    url: https://www.cubemars.com/unboxing-cubemars-ak70-10-bldc-motor-for-acrobt.html
+    source_type: vendor
+    quote: Daniel selected the AK70-10 as the primary joint actuator for his acrobatic robot
+    retrieved: 2026-11-29
+    note: Unboxing video article on the vendor site, so a weaker source. Daniel Simu is an independent robotics maker/performer; 'kind' is approximate.
 notes: 'Page carries no V-number; a newer sibling AK70-9 V3.0 KV60 exists but AK70-10 KV100 is still sold. Spec table prints reduction ratio as "10:01" (spreadsheet artefact; prose and comparison table say 10:1). No-load speed is not in the spec table: Core Data says 480rpm, comparison table says 240/480. Rated power (230 W) only in the comparison table, voltage not stated. Backlash given in degrees (0.2°) here vs arcmin on the AK80-9 V3.0 page. Protocols from the "CAN connector" and "UART connector" rows; CAN FD not mentioned. Price: product page $398.90, category page "$398.9 ~ $498.9". PDFs not read: https://www.cubemars.com/data/cms/202602/ak70-10-robotic-actuator-2d-drawing.pdf , https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf , https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf . Quote convention: quotes are verbatim page text with whitespace collapsed; " | " marks an HTML table-cell boundary (not a character on the page). Values like "24/48" were split into two facts; the 24V/48V pairing is inferred from cell order only. Vendor does not say whether KT / inertia / back-drive torque are motor-side or output-side. Not published on the page: IP rating, stall torque, operating voltage range (only "rated voltage"), peak-torque duration. PDFs/ZIPs were not opened.'

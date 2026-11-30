@@ -17,6 +17,18 @@ sources:
     url: https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html
     type: vendor
     retrieved: 2026-11-29
+  store_cubemars_com:
+    url: https://store.cubemars.com/products/ak80-9
+    type: vendor
+    retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/products/cubemars-ak80-9-v3-0
+    type: reseller
+    retrieved: 2026-11-29
+  ozrobotics_com:
+    url: https://ozrobotics.com/shop/bldc-motor-with-driver-cubemars-ak80-9-v3-0-kv100-upgraded-version/
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   nominal_voltage_v:
     - value: 48
@@ -207,9 +219,154 @@ attributes:
       source: cubemars_com
       quote: Inner loop encoder type | Magnetic |
 prices:
-  - amount: 479.9
+  - seller: CubeMars
+    amount: 479.9
     currency: USD
+    availability: unknown
+    includes: "Driver Board: NO"
+    quote: $479.90
+    note: Price shown after selecting Driver Board NO. No stock text on page.
     source: cubemars_com
-    quote: AK80-9 V3.0 KV100 $479.90
-    note: USD, cubemars.com official store product page, default displayed price; page offers Driver Board YES/NO option and static HTML does not show which option this price is for
+  - seller: CubeMars Store (store.cubemars.com)
+    amount: 479.9
+    currency: USD
+    availability: in_stock
+    includes: "Driver Board: NO (default variant); YES variant is $579.90"
+    quote: $479.90 USD
+    note: Listing title is 'AK80-9 KV100' with no version stated. Both variants available=true per the store's product data; a WebFetch read reported 'Sold out' but the rendered page/product data in browser showed available.
+    source: store_cubemars_com
+  - seller: OpenELAB
+    amount: 612.24
+    currency: EUR
+    availability: in_stock
+    includes: With Driver
+    quote: 612,24 €
+    note: Sale price; regular price 699,14 €. Button reads 'Add to cart'. EUR storefront (openelab.io default).
+    source: openelab_io
+  - seller: OzRobotics
+    amount: 579.9
+    currency: USD
+    availability: unknown
+    includes: "With driver board (title: 'BLDC Motor with Driver CubeMars AK80-9 V3.0 KV100 (Upgraded Version)')"
+    quote: $579.90
+    note: Ships from China; no stock text on page
+    source: ozrobotics_com
+cad:
+  - url: https://www.cubemars.com/data/cms/202602/ak80-9-v3-0-robotic-actuator-3d-drawing.zip
+    format: step
+    container: zip
+    publisher: vendor
+    page: https://www.cubemars.com/technical-support-and-software-download.html
+    login_required: false
+    license: 'none stated for CAD; site terms: "You agree not to reproduce, duplicate, copy, sell, resell, or exploit any portion of the Service ... without express wrote permission by us."'
+    license_url: https://www.cubemars.com/terms-and-conditons.html
+    retrieved: 2026-11-30
+used_in:
+  - robot: OpenExo
+    maker: Northern Arizona University
+    kind: open_source
+    where: hip joint module (page also lists hip, ankle, elbow for the AK series overall)
+    url: https://www.cubemars.com/openexo-open-source-exoskeleton-powered-by-cubemars-ak-motor.html
+    source_type: vendor
+    quote: selected the CubeMars AK Series (especially the AK80-9 V3.0 KV100) as the joint actuator for the exoskeleton.
+    retrieved: 2026-11-29
+    note: "Second quote on the same page: 'Hip joint module:Demonstrates the strong flexion and extension assistance provided by the AK80-9 during the walking cycle.' This conflicts with the other CubeMars OpenExo page, which puts the AK60-6 at the hip and the AK80-9 at the ankle. The NAU site and GitHub README name only the 'Cubemars AK series', not models."
+  - robot: OpenExo
+    maker: Northern Arizona University
+    kind: open_source
+    where: ankle, x2, via Bowden cable
+    url: https://www.cubemars.com/openexo-modular-exoskeleton-with-ak-robotic-actuators.html
+    source_type: vendor
+    quote: "Ankle: CubeMars AK80-9 KV100 robotic acutator × 2 via Bowden cable"
+    retrieved: 2026-11-29
+    note: Conflicts with the other CubeMars OpenExo page, which puts the AK80-9 at the hip. The typo 'acutator' is on the source page.
+  - robot: AI-driven universal lower-limb exoskeleton (unnamed)
+    maker: Georgia Tech with Stanford University and University of Pennsylvania
+    kind: research
+    url: https://www.cubemars.com/robotic-actuator-powering-georgia-tech-is-ai-exoskeletons.html
+    source_type: vendor
+    quote: is fully powered by CubeMars AK80-9 KV100 Robotic Actuator - 9Nm Rated Torque, 48V, 485g
+    retrieved: 2026-11-29
+    note: "Paper title as given by the vendor: 'AI-driven universal lower-limb exoskeleton system for community ambulation'. The paper itself was not read."
+  - robot: StaccaToe (single-leg robot)
+    maker: University of Massachusetts Amherst
+    kind: research
+    where: knee
+    url: https://www.cubemars.com/stacca-toe-robot-dynamic-motion-precision-control.html
+    source_type: vendor
+    quote: Specifically, the AK80-9 KV100 actuator is used in the knee joint
+    retrieved: 2026-11-29
+    note: Confirmed by the paper (arXiv 2404.05039).
+  - robot: StaccaToe (single-leg robot)
+    maker: University of Massachusetts Amherst
+    kind: research
+    where: knee
+    url: https://arxiv.org/html/2404.05039v1
+    source_type: maker
+    quote: To measure the backlash of the AK80-9 knee actuator
+    retrieved: 2026-11-29
+    note: Paper by the robot's builders.
+  - robot: Pat (point-foot biped)
+    maker: University of Massachusetts Amherst
+    kind: research
+    where: hip flexion; knee flexion (via timing belt)
+    url: https://arxiv.org/html/2210.03713
+    source_type: maker
+    quote: each knee flexion joint is driven by an AK80-9 actuator connected to a timing belt
+    retrieved: 2026-11-29
+    note: "Also: 'The hip abduction and flexion axes on each leg are driven directly by the AK60-6 and AK80-9 actuators, respectively'."
+  - robot: Modular backdrivable powered hip and knee orthoses
+    maker: University of Michigan (Gregg lab)
+    kind: research
+    where: hip and knee
+    url: https://arxiv.org/html/2110.01562
+    source_type: maker
+    quote: We selected the AK80-9 actuator (T-motor, China) for its high torque density
+    retrieved: 2026-11-29
+    note: "Paper: 'Enhancing Voluntary Motion with Modular, Backdrivable, Powered Hip and Knee Orthoses' (Nesler et al.). The page uses the actuator at both joints but names the joints in separate sentences."
+  - robot: M-BLUE hip exoskeleton (modified)
+    maker: University of Michigan Robotics
+    kind: research
+    where: hip (bilateral)
+    url: https://arxiv.org/html/2603.22580
+    source_type: maker
+    quote: two highly backdrivable actuators (T-motor AK80-9 with Dephy FASTER driver)
+    retrieved: 2026-11-29
+    note: "Paper: 'Versatile Exoskeleton Control Supports Elderly Joint Energetics During Hip-Intensive Tasks'."
+  - robot: XoNav (hip exoskeleton)
+    maker: CSIR-Central Mechanical Engineering Research Institute (Durgapur, India)
+    kind: research
+    where: hip flexion-extension and abduction-adduction, 4 actuators
+    url: https://arxiv.org/html/2610.27271
+    source_type: maker
+    quote: All four are quasi-direct-drive AK80-9 actuators
+    retrieved: 2026-11-29
+    note: "The joints are named in neighbouring text: a coaxial flexion–extension actuator and a posteriorly mounted abduction–adduction actuator on each side."
+  - robot: Robotic hip exoskeleton (unnamed)
+    maker: Carnegie Mellon University
+    kind: research
+    where: hip joints
+    url: https://arxiv.org/html/2606.17455
+    source_type: maker
+    quote: Two quasi-direct-drive brushless DC motors (AK80-9, CubeMars) actuated the hip joints
+    retrieved: 2026-11-29
+    note: "Paper: 'Continual Online Personalization of Exoskeleton Control via Manifold-Aware Experience Replay'."
+  - robot: Upper body exoskeleton with active gravity compensation
+    maker: Ruhr West University of Applied Sciences
+    kind: research
+    where: upper-limb joints (AK80-9 for higher-load joints)
+    url: https://cubemars.com/exoskeleton-motors-power-upper-limb.html
+    source_type: vendor
+    quote: The system uses CubeMars high-performance exoskeleton motors including the AK60-6 V1.1 (9 N·m peak torque, 315g weight) and AK80-9 (18 N·m peak torque) models.
+    retrieved: 2026-11-29
+    note: "The fetcher returned this sentence in two parts, now joined. Paper as cited by the vendor: 'Advancements in Upper Body Exoskeleton: Implementing Active Gravity Compensation with a Feedforward Controller'. Covers both AK80-9 and AK60-6; split into two rows if the DB needs one actuator per row. Source does not say which hardware revision."
+  - robot: Two-actuator prosthetic-leg test bench
+    maker: WeRoCon Lab
+    kind: research
+    where: knee and ankle (inferred from script filenames)
+    url: https://github.com/WeRoCon-Lab/WeRoCon-Group/pull/2
+    source_type: community
+    quote: configure and drive AK80-9 motors, including a two-actuator prosthetic-leg bench
+    retrieved: 2026-11-29
+    note: "Weak source: a GitHub pull request description. A test bench, not a finished robot."
 notes: 'Only 48V rated (earlier generations were 24/48V; not recorded). Rated power (368 W) only in the comparison table. "CAN connector" row is "/" because CAN shares the XT30 2+2 power connector; the spec table still calls the power connector "XT30PW-M". No electrical time constant row. Backlash in arcmin (15). Price: product page $479.90, category page "$479.9 ~ $579.9". PDFs not read: https://www.cubemars.com/data/cms/202602/ak80-9-v3-0-robotic-actuator-2d-drawing.pdf , https://www.cubemars.com/data/cms/202610/ak-series-motor-module-v3-driver-software-user-manual-en.pdf . Quote convention: quotes are verbatim page text with whitespace collapsed; " | " marks an HTML table-cell boundary (not a character on the page). Values like "24/48" were split into two facts; the 24V/48V pairing is inferred from cell order only. Vendor does not say whether KT / inertia / back-drive torque are motor-side or output-side. Not published on the page: IP rating, stall torque, operating voltage range (only "rated voltage"), peak-torque duration. PDFs/ZIPs were not opened.'

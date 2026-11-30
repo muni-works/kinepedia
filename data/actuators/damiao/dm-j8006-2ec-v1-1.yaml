@@ -15,6 +15,18 @@ sources:
     type: vendor
     retrieved: 2026-11-29
     extraction: image
+  store_foxtech_com:
+    url: https://store.foxtech.com/dm-j8006-2ec-mit-driven-brushless-servo-joint-motor-with-dual-encoders-amp-gear-reduction-for-robotic-arms/
+    type: reseller
+    retrieved: 2026-11-29
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-j8006-2ec-v1-1-servo-motor
+    type: reseller
+    retrieved: 2026-11-29
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/damiao-dm-j8006-2ec
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   rated_torque_nm:
     - value: 8
@@ -158,4 +170,57 @@ attributes:
       kind: claimed
       source: damiaokeji_com
       quote: 编码器类型 磁编（单圈）
+prices:
+  - seller: Foxtech
+    amount: 222
+    currency: USD
+    availability: in_stock
+    includes: Motor with integrated driver, XT30 M-F power cable, GH1.25 2-pin CAN cable, GH1.25 3-pin tuning cable
+    quote: $222.00
+    note: Links a 'DM-J8006-2EC V1.1 User Manual'. Add to Cart present.
+    source: store_foxtech_com
+  - seller: AIFITLAB
+    amount: 210
+    currency: USD
+    availability: in_stock
+    quote: $210.00
+    note: Listed as 'DM-J8006-2EC V1.1'. 'Include Driver / NOT Include' (no USB-CAN module). Add to cart shown.
+    source: aifitlab_com
+  - seller: Robotics Center (roboticscenter.ai)
+    amount: 435
+    currency: USD
+    availability: in_stock
+    quote: $435.00
+    note: Listed as 'Damiao DM-J8006-2EC V1.1'. About 2x other sellers. Read via WebFetch.
+    source: roboticscenter_ai
+cad:
+  - url: https://github.com/dmBots/DM-J8006-2EC/blob/master/models/3d/%EF%BC%88%E4%BB%A52D%E4%B8%BA%E5%87%86%EF%BC%89dm_j8006-2ec_V1.1-3d_20241127.stp
+    format: step
+    publisher: vendor
+    page: https://github.com/dmBots/DM-J8006-2EC
+    size: 2.35 MiB
+    login_required: false
+    license: none stated (repository specifies no licence)
+    license_url: https://gitee.com/kit-miao/DM-J8006-2EC
+    note: File name says the 2D drawing takes precedence over this model.
+    retrieved: 2026-11-30
+used_in:
+  - robot: 10-DOF bipedal robot built on the RDK X5 (Shockley's design)
+    maker: Shockley (community)
+    kind: open_source
+    where: hip roll, hip pitch, knee
+    url: https://forum-en.d-robotics.cc/t/zero-to-one-the-guide-to-building-a-bipedal-robot-with-the-rdk-x5/484
+    source_type: community
+    quote: The Hip Roll, Hip Pitch, and Knee joints bear the heaviest loads, so we equipped them with Damiao DM-J8006-2EC
+    retrieved: 2026-11-29
+    note: "Forum post (weaker source). Quote is the sentence up to the model name; it continues with a few more words. Hip yaw and ankle pitch use DM-J6006-2EC. RL code: github.com/shockley6668/legged-robot-RL."
+  - robot: ROBOCON 2026 quadruped (Team 2, '8006DOG')
+    maker: Suzhou University of Technology ROBOCON team
+    kind: research
+    where: leg joints (8 joints); exact joints not stated
+    url: https://github.com/Childhood-zml/ROBOCON2026-8006DOG/blob/main/README_EN.md
+    source_type: community
+    quote: "Recommended environment: Keil uVision5, target chip STM32F427, compatible with DM 8006 motor drivers"
+    retrieved: 2026-11-29
+    note: "Weak: student competition firmware repo. The model is inferred from the repo name and a driver line, plus dm_j8006*.c files; there's no explicit BOM. The previous season's robot (repo ROBOCON2025-8009DOG) apparently used DM-J8009, but this wasn't verified."
 notes: "Vendor site lists only the V1.1 page for 8006 (no plain DM-J8006-2EC page found in the 21-item joint-motor category). Parameter table image-only (alt 参数), single column. No-load speed row prints '@24V' on both lines. No price fetched (aifitlab.com 8006 page returned HTTP 429). The 2D drawing image on this page was not opened. || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"

@@ -1,6 +1,12 @@
-// Maps raw research facts (research/raw/*.json) onto the actuator schema and rewrites data/actuators/.
-// Run: node research/convert.mjs
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+// ONE-OFF SEED IMPORT. Maps raw research facts (research/raw/*.json) onto the actuator
+// schema and REWRITES data/actuators/ from scratch.
+//
+// The YAML records are now the source of truth and are edited by hand, so this script
+// refuses to run over existing records. To add importer output to the records, use
+// research/apply.mjs, which merges in place. Kept for the record of how the seed was made.
+//
+// Run (only into an empty data/actuators/): node research/convert.mjs --seed
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
 
@@ -261,10 +267,65 @@ const build = (vendorName, a) => {
   return { id, doc, counts: { raw: a.facts.length, claims: Object.values(specs).flat().length + Object.values(attributes).flat().length + prices.length } };
 };
 
+// refuse to overwrite hand-edited records
+const existing = existsSync(join(repo, "data", "actuators")) && readdirSync(join(repo, "data", "actuators")).length > 0;
+if (existing || !process.argv.includes("--seed")) {
+  console.error("convert.mjs is the one-off seed import and would overwrite data/actuators/.");
+  console.error("Use `node research/apply.mjs` to merge importer output into the existing records.");
+  process.exit(1);
+}
+
+const cad = JSON.parse(readFileSync(join(rawDir, "..", "cad.json"), "utf8"));
+const usedInFile = join(rawDir, "..", "used-in.json");
+const usedIn = existsSync(usedInFile) ? JSON.parse(readFileSync(usedInFile, "utf8")) : {};
+const pricesFile = join(rawDir, "..", "prices.json");
+const retail = existsSync(pricesFile) ? JSON.parse(readFileSync(pricesFile, "utf8")) : {};
+
+// verified retailer listings replace the prices captured with the specs
+const applyRetail = (doc, listings) => {
+  const keyFor = (url) => {
+    const existing = Object.entries(doc.sources).find(([, s]) => s.url === url);
+    if (existing) return existing[0];
+    const base = new URL(url).hostname.replace(/^www\./, "").replace(/[^a-z0-9]+/g, "_");
+    let k = base;
+    for (let i = 2; doc.sources[k]; i++) k = `${base}_${i}`;
+    return k;
+  };
+  const prices = listings.map((l) => {
+    const k = keyFor(l.url);
+    doc.sources[k] ??= { url: l.url, type: l.type, retrieved: RETRIEVED };
+    const { url, type, ...rest } = l;
+    return { ...rest, source: k };
+  });
+  // keep a spec-time price only when no verified listing comes from the same site
+  // (e.g. robstride.com, which renders its prices client-side and can't be re-checked by script)
+  const siteOf = (url) => new URL(url).hostname.replace(/^www\./, "");
+  const retailSites = new Set(listings.map((l) => siteOf(l.url)));
+  const kept = (doc.prices ?? []).filter((p) => !retailSites.has(siteOf(doc.sources[p.source].url)));
+  const old = new Set((doc.prices ?? []).filter((p) => !kept.includes(p)).map((p) => p.source));
+  doc.prices = [...kept, ...prices];
+  const used = new Set(
+    [...Object.values(doc.specs).flat(), ...Object.values(doc.attributes ?? {}).flat(), ...prices, doc.transmission].map((c) => c?.source),
+  );
+  for (const k of old) if (!used.has(k)) delete doc.sources[k];
+};
+
 for (const file of readdirSync(rawDir).filter((f) => f.endsWith(".json"))) {
   const raw = JSON.parse(readFileSync(join(rawDir, file), "utf8"));
   for (const a of raw.actuators) {
     const { id, doc, counts } = build(raw.vendor, a);
+    if (retail[id]) applyRetail(doc, retail[id]);
+    if (cad[id] || usedIn[id]) {
+      const { notes, ...rest } = doc;
+      Object.keys(doc).forEach((k) => delete doc[k]);
+      Object.assign(
+        doc,
+        rest,
+        cad[id] ? { cad: cad[id].map((c) => ({ ...c, retrieved: RETRIEVED })) } : {},
+        usedIn[id] ? { used_in: usedIn[id] } : {},
+        notes ? { notes } : {},
+      );
+    }
     const out = join(repo, "data", "actuators", `${id}.yaml`);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, stringify(doc, { lineWidth: 0 }));

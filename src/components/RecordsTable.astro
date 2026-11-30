@@ -1,0 +1,298 @@
+---
+// The sortable actuator table, shared by the home page and the vendor pages.
+import type { Actuator } from "../lib/data";
+import { vendorSlug } from "../lib/data";
+import { headline, nominalVoltages, topTorque, torqueDensity, fmt, type Headline } from "../lib/headline";
+import { VENDOR_MARK } from "../lib/specs";
+
+interface Props {
+  items: Actuator[];
+  /** show the vendor name before each model (off on a vendor's own page) */
+  showVendor?: boolean;
+}
+const { items, showVendor = true } = Astro.props;
+
+// lowest price in dollars when there is one, else the lowest in the first currency listed
+const lowest = (a: Actuator) => {
+  const prices = a.prices ?? [];
+  const usd = prices.filter((p) => p.currency === "USD");
+  const pool = usd.length ? usd : prices.filter((p) => p.currency === prices[0]?.currency);
+  return pool.length ? [...pool].sort((x, y) => x.amount - y.amount)[0] : null;
+};
+const money = (amount: number, currency: string) =>
+  Math.round(amount).toLocaleString("en-US", { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
+
+// drive type as a small line icon; the word is in the tooltip
+const drive = (a: Actuator) => (a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null);
+const DRIVE_ICON: Record<string, string> = {
+  planetary: "M8 3.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9M8 6.5a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3M8 1v2.5M8 12.5V15M1 8h2.5M12.5 8H15",
+  harmonic: "M1.5 8c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0s2.4-2.4 3.4-1.2",
+  cycloidal: "M8 2.5c2 0 2.5 1.5 4 1.5c0 1.5 1.5 2 1.5 4s-1.5 2.5-1.5 4c-1.5 0-2 1.5-4 1.5s-2.5-1.5-4-1.5c0-1.5-1.5-2-1.5-4s1.5-2.5 1.5-4c1.5 0 2-1.5 4-1.5z",
+  direct: "M2 8h12M10 4l4 4-4 4",
+  other: "M3 3h10v10H3z",
+};
+
+// default order: torque density, highest first; records without one go last
+const byDensity = (x: Actuator, y: Actuator) => (torqueDensity(y)?.value ?? -Infinity) - (torqueDensity(x)?.value ?? -Infinity);
+
+const rows = [...items].sort(byDensity).map((a) => {
+  const price = lowest(a);
+  return {
+    a,
+    slug: vendorSlug(a),
+    top: topTorque(a),
+    rated: headline(a, "rated_torque_nm"),
+    speed: headline(a, "no_load_speed_rpm"),
+    mass: headline(a, "mass_g"),
+    ratio: headline(a, "gear_ratio"),
+    volts: nominalVoltages(a),
+    density: torqueDensity(a),
+    price,
+    priceCount: a.prices?.length ?? 0,
+  };
+});
+
+// a value comes from a record or is not shown: no dash, no zero
+const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } : { v: "", sort: "", h: null });
+---
+
+    <div class="table-wrap">
+      <table id="records">
+        <thead>
+          <tr>
+            <th scope="col" data-sort="text" class="left"><button type="button"><span class="t">Actuator</span></button></th>
+            <th scope="col" data-sort="num"><button type="button"><span class="t">Price</span><small>from</small></button></th>
+            <th scope="col" data-sort="num" aria-sort="descending"><button type="button"><span class="t">Density</span><small>N·m/kg</small></button></th>
+            <th scope="col" data-sort="text" class="center"><button type="button"><span class="t">Drive</span><small>type</small></button></th>
+            <th scope="col" data-sort="num"><button type="button"><span class="t">Top torque</span><small>N·m</small></button></th>
+            <th scope="col" data-sort="num"><button type="button"><span class="t">Rated torque</span><small>N·m</small></button></th>
+            <th scope="col" data-sort="num"><button type="button"><span class="t">No-load speed</span><small>rpm</small></button></th>
+            <th scope="col" data-sort="num"><button type="button"><span class="t">Mass</span><small>g</small></button></th>
+            <th scope="col" data-sort="num"><button type="button"><span class="t">Ratio</span><small>: 1</small></button></th>
+            <th scope="col" data-sort="num"><button type="button"><span class="t">Voltage</span><small>V</small></button></th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((r) => {
+              const cells = [cell(r.top), cell(r.rated), cell(r.speed), cell(r.mass), cell(r.ratio)];
+              return (
+                <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()}>
+                  <th scope="row" class="left name" data-v={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`}>
+                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                      <circle cx="8" cy="8" r="5" fill={VENDOR_MARK[r.slug].color} />
+                    </svg>
+                    <a href={`/a/${r.a.id}/`} data-card={r.a.id}>
+                      {showVendor && <span class="vendor">{r.a.vendor}</span>} {r.a.model}
+                      {r.a.variant && <span class="variant">{r.a.variant}</span>}
+                    </a>
+                  </th>
+                  <td data-v={r.price && r.price.currency === "USD" ? r.price.amount : ""} class="price">
+                    {r.price && (
+                      <>
+                        {money(r.price.amount, r.price.currency)}
+                        {/* always takes the same room, so prices stay aligned */}
+                        <span class:list={["chip", "count", { blank: r.priceCount < 2 }]} title={r.priceCount > 1 ? `${r.priceCount} listings` : undefined}>
+                          {r.priceCount > 1 ? r.priceCount : 0}
+                        </span>
+                      </>
+                    )}
+                  </td>
+                  <td data-v={r.density ? r.density.value : ""} title={r.density ? `${fmt(r.density.torque.value)} N·m ${r.density.torque.basis} ÷ ${fmt(r.density.mass.value / 1000)} kg` : undefined}>
+                    {r.density ? fmt(Number(r.density.value.toPrecision(3))) : ""}
+                  </td>
+                  <td class="center drive" data-v={drive(r.a) ?? ""}>
+                    {drive(r.a) && (
+                      <span class="drive-icon" title={drive(r.a)} aria-label={drive(r.a)} role="img">
+                        <svg viewBox="0 0 16 16" aria-hidden="true">
+                          <path d={DRIVE_ICON[drive(r.a)!] ?? DRIVE_ICON.other} />
+                        </svg>
+                      </span>
+                    )}
+                  </td>
+                  {cells.map((c, i) => (
+                    <td data-v={c.sort} class:list={{ attention: c.h?.disputed }} title={c.h?.disputed ? `${c.h.total} claims on record; they do not agree` : undefined}>
+                      {i === 0 && r.top?.basis === "stall" && (
+                        <span class="stall" title="Stall torque: no peak torque published" aria-label="stall torque, no peak published" role="img">
+                          <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+                        </span>
+                      )}
+                      {c.h?.reseller && <span class="chip" title="No vendor figure; from a reseller">reseller</span>}
+                      {c.v}
+                    </td>
+                  ))}
+                  <td data-v={r.volts.length ? r.volts[r.volts.length - 1] : ""}>{r.volts.map(fmt).join(" / ")}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 1000px;
+    font: 400 13px/20px var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  thead th {
+    text-align: right;
+    vertical-align: top;
+    padding: 0;
+    font: 600 11px/20px var(--mono);
+    color: var(--label);
+    white-space: nowrap;
+  }
+  thead th button,
+  thead th.nosort {
+    all: unset;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 9px 6px;
+    cursor: pointer;
+    text-align: inherit;
+    font: inherit;
+    color: inherit;
+  }
+  thead th.nosort {
+    display: table-cell;
+    cursor: default;
+    text-align: left;
+    font: 600 11px/20px var(--mono);
+    color: var(--label);
+    vertical-align: top;
+  }
+  thead th button:focus-visible {
+    outline: 2px solid var(--sel);
+    outline-offset: -2px;
+  }
+  thead th.left {
+    text-align: left;
+  }
+  /* units sit on their own line under the title, so they don't widen the column */
+  thead small {
+    display: block;
+    font: 400 11px/16px var(--mono);
+    color: var(--faint);
+  }
+  thead th[aria-sort] button {
+    color: var(--text);
+  }
+  thead th[aria-sort="ascending"] .t::after {
+    content: " ↑";
+  }
+  thead th[aria-sort="descending"] .t::after {
+    content: " ↓";
+  }
+  tbody td,
+  tbody th {
+    padding: 2px 9px;
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 400;
+  }
+  tbody .left {
+    text-align: left;
+  }
+  tbody tr:hover {
+    background: var(--raised);
+  }
+  tbody tr[hidden] {
+    display: none;
+  }
+  .attention {
+    color: var(--warn);
+  }
+  .name {
+    font: 400 14px/20px var(--sans);
+  }
+  .name svg {
+    margin-right: 7px;
+    vertical-align: -1px;
+  }
+  .name a {
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .name a:hover {
+    text-decoration: underline;
+  }
+  .vendor {
+    font-weight: 400;
+    color: var(--label);
+  }
+  .variant {
+    font: 400 12px/20px var(--mono);
+    color: var(--label);
+    margin-left: 6px;
+  }
+  .na {
+    color: var(--faint);
+  }
+  td .chip {
+    margin: 0 7px;
+  }
+  thead th.center,
+  tbody td.center {
+    text-align: center;
+  }
+  .drive-icon {
+    display: inline-block;
+    cursor: help;
+    vertical-align: -3px;
+  }
+  .drive-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+  }
+  .price {
+    font-weight: 500;
+  }
+  .price .count {
+    margin: 0 0 0 7px;
+  }
+  .price .count.blank {
+    visibility: hidden;
+  }
+  .stall {
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: -2px;
+    cursor: help;
+  }
+</style>
+
+<script>
+  // column sort; empty cells always sort last
+  const table = document.querySelector<HTMLTableElement>("#records");
+  const heads = [...(table?.querySelectorAll<HTMLTableCellElement>("thead th[data-sort]") ?? [])];
+  heads.forEach((th) => {
+    th.querySelector("button")?.addEventListener("click", () => {
+      const index = [...th.parentElement!.children].indexOf(th);
+      const numeric = th.dataset.sort === "num";
+      const dir = th.getAttribute("aria-sort") === (numeric ? "descending" : "ascending") ? (numeric ? 1 : -1) : numeric ? -1 : 1;
+      heads.forEach((h) => h.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
+      const key = (row: HTMLTableRowElement) => (row.children[index] as HTMLElement).dataset.v ?? "";
+      const body = table!.tBodies[0];
+      [...body.rows]
+        .sort((a, b) => {
+          const [x, y] = [key(a), key(b)];
+          if (x === "" || y === "") return x === y ? 0 : x === "" ? 1 : -1;
+          return dir * (numeric ? Number(x) - Number(y) : x.localeCompare(y));
+        })
+        .forEach((row) => body.append(row));
+    });
+  });
+</script>

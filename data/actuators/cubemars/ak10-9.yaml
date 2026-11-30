@@ -19,6 +19,22 @@ sources:
     url: https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html
     type: vendor
     retrieved: 2026-11-29
+  store_cubemars_com:
+    url: https://store.cubemars.com/products/ak10-9-v3-0-kv60
+    type: vendor
+    retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/products/cubemars-ak10-9-v3-0-actuator
+    type: reseller
+    retrieved: 2026-11-29
+  ozrobotics_com:
+    url: https://ozrobotics.com/shop/bldc-motor-for-robot-with-v3-0-driver-board-upgraded-version-cubemars-ak10-9-v3-0-kv60/
+    type: reseller
+    retrieved: 2026-11-29
+  store_foxtech_com:
+    url: https://store.foxtech.com/ak10-9-v3-0-kv60-robotic-actuator
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   nominal_voltage_v:
     - value: 48
@@ -205,9 +221,83 @@ attributes:
       source: cubemars_com
       quote: Black XT30 2+2 connector integrates power and CAN signals; white CJT-3pin connector for upper computer
 prices:
-  - amount: 698.9
+  - seller: CubeMars
+    amount: 698.9
     currency: USD
+    availability: unknown
+    includes: "Driver Board: NO"
+    quote: $698.90
+    note: Price after selecting Driver Board NO.
     source: cubemars_com
-    quote: AK10-9 V3.0 KV60 $698.90
-    note: USD, cubemars.com official store product page, default displayed price; page offers Driver Board YES/NO option and static HTML does not show which option this price is for
+  - seller: CubeMars Store (store.cubemars.com)
+    amount: 798.9
+    currency: USD
+    availability: in_stock
+    includes: Single variant; driver board inclusion not stated (price matches cubemars.com Driver Board YES)
+    quote: $798.90 USD
+    note: Sale price; regular price $818.90 USD. available=true in store product data.
+    source: store_cubemars_com
+  - seller: OpenELAB
+    amount: 886.05
+    currency: EUR
+    availability: preorder
+    includes: With Driver
+    quote: 886,05 €
+    note: "Sale price; regular 938,34 €. Page: 'Pre-order, restock in 10-20 days'."
+    source: openelab_io
+  - seller: OzRobotics
+    amount: 798.9
+    currency: USD
+    availability: unknown
+    includes: With V3.0 driver board (per title)
+    quote: $798.90
+    note: Ships from China; no stock text on page
+    source: ozrobotics_com
+  - seller: Foxtech
+    amount: 698.9
+    currency: USD
+    availability: unknown
+    includes: Driver Board YES/NO selector; per-option price not shown
+    quote: $698.90 - $798.90
+    note: "Page shows a range only ('Now: $698.90 - $798.90'); amount is the low end, presumably Driver Board NO (unconfirmed). Structured data says InStock; visible 'Current Stock:' is blank."
+    source: store_foxtech_com
+cad:
+  - url: https://www.cubemars.com/data/cms/202608/ak10-9-v3-0-robotic-actuator-3d-drawing.zip
+    format: step
+    container: zip
+    publisher: vendor
+    page: https://www.cubemars.com/technical-support-and-software-download.html
+    login_required: false
+    license: 'none stated for CAD; site terms: "You agree not to reproduce, duplicate, copy, sell, resell, or exploit any portion of the Service ... without express wrote permission by us."'
+    license_url: https://www.cubemars.com/terms-and-conditons.html
+    note: Listed as STEP and Parasolid (X_T).
+    retrieved: 2026-11-30
+used_in:
+  - robot: StaccaToe (single-leg robot)
+    maker: University of Massachusetts Amherst
+    kind: research
+    where: ankle (per vendor)
+    url: https://www.cubemars.com/stacca-toe-robot-dynamic-motion-precision-control.html
+    source_type: vendor
+    quote: The ankle and foot joints are powered by AK10-9 V2.0 and AK60-6 V1.1 actuators, respectively
+    retrieved: 2026-11-29
+    note: The paper (arXiv 2404.05039) lists the AK10-9 among the actuators tested ('measuring these parameters of the AK10-9, AK80-9, and AK60-6 actuators') but gives it no joint, and calls the ankle and toe actuators AK60-6. So the joint is unresolved; the hip is possible.
+  - robot: ARAE (Assistive Robotic Arm Extender)
+    maker: Nanyang Technological University / Rehabilitation Research Institute of Singapore
+    kind: research
+    where: three actuated DOF of the arm-support end-effector robot
+    url: https://arxiv.org/html/2404.03149v1
+    source_type: maker
+    quote: We selected three QDD motors (T-Motor AK10-9 V2.0) used to provide 3-DOF movement.
+    retrieved: 2026-11-29
+    note: "Paper: 'Design and Evaluation of a Compact 3D End-effector Assistive Robot for Adaptive Arm Support'."
+  - robot: Humanoid leg with nonlinear parallel-mechanism coupling (unnamed)
+    maker: DFKI Robotics Innovation Center / University of Bremen
+    kind: research
+    where: hip pitch and knee
+    url: https://arxiv.org/html/2610.16604
+    source_type: maker
+    quote: The hip yaw, roll and ankle joints are actuated by Cubemars AK80-8 actuators, whereas the hip pitch and knee joints are actuated by Cubemars AK10-9 actuators.
+    retrieved: 2026-11-29
+    note: The fetcher returned this sentence in two parts, now joined. The hip yaw/roll and ankle use the AK80-8, which is not in scope.
 notes: 'AK10-9 V2.0 KV60 (24/48V, 48Nm peak, 960g) is also still listed and was not recorded. Rated power (442 W) only in the comparison table (read on the AK80-9 page). No backlash, back-drive torque, noise, bearing load or connector rows in this spec table. Dual encoder (inner 21bit, outer 15bit). Price: product page $698.90, category page "$698.9 ~ $798.9". PDFs not read: https://www.cubemars.com/data/cms/202602/ak10-9-v3-0-robotic-actuator-2d-drawing.pdf , https://www.cubemars.com/data/cms/202610/ak-series-motor-module-v3-driver-software-user-manual-en.pdf , https://www.cubemars.com/data/cms/202610/ak60-4820-1c-a2-driver-installation-instructions.pdf . Quote convention: quotes are verbatim page text with whitespace collapsed; " | " marks an HTML table-cell boundary (not a character on the page). Values like "24/48" were split into two facts; the 24V/48V pairing is inferred from cell order only. Vendor does not say whether KT / inertia / back-drive torque are motor-side or output-side. Not published on the page: IP rating, stall torque, operating voltage range (only "rated voltage"), peak-torque duration. PDFs/ZIPs were not opened.'

@@ -80,4 +80,28 @@ for (const { file, errors } of failures) {
 }
 
 console.log(`${files.length - failures.length}/${files.length} files valid`);
-if (failures.length > 0 || files.length === 0) process.exit(1);
+
+// vendor records: schema check, and the file name must match the slug
+const vendorDir = join(root, "data", "vendors");
+const validateVendor = ajv.compile(JSON.parse(readFileSync(join(root, "schema", "vendor.schema.json"), "utf8")));
+const vendorFiles = process.argv[2] ? [] : (() => {
+  try {
+    return yamlFiles(vendorDir);
+  } catch {
+    return [];
+  }
+})();
+let vendorFailures = 0;
+for (const file of vendorFiles) {
+  const doc = parse(readFileSync(file, "utf8")) as { slug?: string };
+  const errors = validateVendor(doc) ? [] : (validateVendor.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}`);
+  if (doc?.slug && relative(vendorDir, file) !== `${doc.slug}.yaml`) errors.push(`slug "${doc.slug}" does not match file name`);
+  if (errors.length) {
+    vendorFailures++;
+    console.error(`✗ ${relative(root, file)}`);
+    for (const error of errors) console.error(`    ${error}`);
+  }
+}
+if (vendorFiles.length) console.log(`${vendorFiles.length - vendorFailures}/${vendorFiles.length} vendor files valid`);
+
+if (failures.length > 0 || files.length === 0 || vendorFailures > 0) process.exit(1);

@@ -17,6 +17,22 @@ sources:
     url: https://robotis.us/products/dynamixel-mx-106t
     type: vendor
     retrieved: 2026-11-29
+  en_robotis_com:
+    url: https://en.robotis.com/shop_en/item.php?it_id=902-0061-000
+    type: vendor
+    retrieved: 2026-11-29
+  e_shop_robotis_co_jp:
+    url: https://e-shop.robotis.co.jp/product.php?id=258
+    type: vendor
+    retrieved: 2026-11-29
+  generationrobots_com:
+    url: https://www.generationrobots.com/en/401079-dynamixel-mx-106t-actuator-robotis.html
+    type: reseller
+    retrieved: 2026-11-29
+  robosavvy_co_uk:
+    url: https://robosavvy.co.uk/robotis-dynamixel-mx-106t-servo-ttl.html
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   encoder_counts_per_rev:
     - value: 4096
@@ -307,9 +323,93 @@ attributes:
       source: emanual_robotis_com
       quote: Gear Material Full Metal Gear
 prices:
-  - amount: 678.39
+  - seller: ROBOTIS America
+    amount: 678.39
     currency: USD
+    availability: in_stock
+    quote: $678.39
+    note: SKU 902-0061-000. Add to cart enabled, JSON-LD InStock. Page promotes XH540-W270-T as 'RECOMMENDED X-SERIES UPGRADE'. Same SKU sold as MX-106T; 2.0 firmware is not a separate SKU.
     source: robotis_us
-    quote: Regular price $678.39
-    note: ROBOTIS America online store (robotis.us), page viewed 2026-11-29; shipping not included
+  - seller: ROBOTIS (global shop, en.robotis.com)
+    amount: 589.9
+    currency: USD
+    availability: unknown
+    quote: $ 589.90
+    note: Category page https://en.robotis.com/shop_en/list.php?ca_id=201020 shows no lead-time or out-of-stock label (others do), so probably in stock. Specs list 'Protocol 1.0(Default) Protocol 2.0'.
+    source: en_robotis_com
+  - seller: ROBOTIS Japan e-Shop
+    amount: 73600
+    currency: JPY
+    availability: out_of_stock
+    quote: 73,600円(税込80,960円)
+    note: -T row (品番 902-0061-000). Excl. tax. Stock '在庫切れ'. 6-pack bulk (902-0071-000) at https://e-shop.robotis.co.jp/product.php?id=249 is 367,900円(税込404,690円), out of stock, marked '一時生産休止・次回入荷未定' (production temporarily suspended, no restock date).
+    source: e_shop_robotis_co_jp
+  - seller: Generation Robots
+    amount: 695.4
+    currency: EUR
+    availability: in_stock
+    quote: €695.40 VAT incl.
+    note: €579.51 VAT excl. '1 Available'. Page doesn't say 2.0 firmware.
+    source: generationrobots_com
+  - seller: RoboSavvy
+    amount: 546.9
+    currency: GBP
+    availability: unknown
+    quote: £546.90
+    note: Page shows '£546.90 £455.75' unlabeled; ratio 1.2 so read as inc/ex UK VAT (inferred). Specs list Protocol 1.0 (default) / 2.0. No stock text.
+    source: robosavvy_co_uk
+cad:
+  - url: http://en.robotis.com/service/download.php?no=143
+    format: step
+    publisher: vendor
+    page: https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/
+    login_required: false
+    license: 'none stated for CAD; site conditions: "Except for personal and non-commercial internal use, users are prohibited from copying, publishing, selling, distributing, or modifying any part or whole of its contents." The footer also cites a Creative Commons licence, inconsistently.'
+    license_url: https://en.robotis.com/model/page.php?co_id=policy
+    retrieved: 2026-11-30
+  - url: http://en.robotis.com/service/download.php?no=144
+    format: iges
+    publisher: vendor
+    page: https://emanual.robotis.com/docs/en/dxl/mx/mx-106-2/
+    login_required: false
+    license: same as the STEP file
+    license_url: https://en.robotis.com/model/page.php?co_id=policy
+    retrieved: 2026-11-30
+used_in:
+  - robot: NimbRo-OP (TeenSize)
+    maker: University of Bonn AIS (NimbRo)
+    kind: open_source
+    where: legs, 6 per leg
+    url: https://ais.uni-bonn.de/nimbro/OP/NimbRo-OP.html
+    source_type: maker
+    quote: 6 per leg (MX-106)
+    retrieved: 2026-11-29
+    note: "Variant: suffix not stated on the page."
+  - robot: NimbRo-OP2
+    maker: University of Bonn AIS (NimbRo)
+    kind: open_source
+    where: neck 2, each arm 3, each leg 13 (34 total)
+    url: https://ar5iv.arxiv.org/html/1809.11144
+    source_type: maker
+    quote: Each leg 13× MX-106R
+    retrieved: 2026-11-29
+    note: "Variant: MX-106R (RS-485). Also: 'A single knee is composed out of eight actuators and three plastic parts.'"
+  - robot: Reachy (2019/2021 arm)
+    maker: Pollen Robotics
+    kind: commercial
+    where: arm; 1 in standard version, 3 in performance version (joint not specified)
+    url: https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/arm-specs
+    source_type: maker
+    quote: 1 Dynamixel MX-106T
+    retrieved: 2026-11-29
+    note: "Performance version: '3 Dynamixel MX-106T'. The page doesn't map motors to joints. On the Pollen forum (community; https://forum.pollen-robotics.com/t/choice-of-motors/75), Pollen staff wrote: 'Yes for the arm with the gripper we have 1x MX-106, 3x MX64, 3x AX18 and 1 MX28'."
+  - robot: MX-Phoenix hexapod
+    maker: Kåre Halvorsen (Zenta)
+    kind: research
+    where: femur and tibia joints, 12 units (MX-64T in the coxa joints)
+    url: https://laughingsquid.com/?p=656197
+    source_type: third_party
+    quote: I'll use 6 MX-64T as coxa servos and 12 MX-106T for the femur and tibia sections.
+    retrieved: 2026-11-29
+    note: "Weak source: a blog article quoting the builder. One-off hobby build. 'kind' isn't really either option: it is a personal project, and no open-source release was seen."
 notes: "e-Manual page 'MX-106T/R(2.0)' is shared by T and R variants (Physical Connection lists RS-485 and TTL; T is TTL per store). The store listing is titled 'DYNAMIXEL MX-106T' with no '(2.0)' label; price recorded against that listing - whether the unit ships with 2.0 firmware was not stated in the text read. No value conflicts between e-Manual and store. Case Material cell reads 'Engineering Plastic(Front, Middle, Back)' plus footnoted 'Metal(Front)' for aluminium-housing products (MX-106R/T); recorded as two facts. Radial/Axial Load rows carry the same footnote. No Load Speed quotes omit the closing bracket because the page uses a full-width ')' character there. Store page shows a banner recommending XH540-W270-T as an X-series upgrade. Performance graph is an image only. transmission_type: vendor does not name a gear train type, only Gear Material."

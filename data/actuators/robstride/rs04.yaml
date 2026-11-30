@@ -16,6 +16,22 @@ sources:
     url: https://www.robstride.com/products/robStride04
     type: vendor
     retrieved: 2026-11-29
+  seeedstudio_com:
+    url: https://www.seeedstudio.com/Robostride-04-Actuator-p-6775.html
+    type: reseller
+    retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/products/robstride04-qdd-120n-m-integrated-joint-motor-module?variant=44642617360582
+    type: reseller
+    retrieved: 2026-11-29
+  pakronics_com_au:
+    url: https://www.pakronics.com.au/products/robstride-04-qdd-120n-m-integrated-actuator-module-ss100049824
+    type: reseller
+    retrieved: 2026-11-29
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/robstride-04/
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   peak_torque_nm:
     - value: 120
@@ -237,4 +253,62 @@ prices:
     source: robstride_com
     quote: RobStride 04 QDD 120N.m integrated actuator $255
     note: list price shown in page header ('$'); vendor site; page links to Amazon and Seeed for ordering
+  - seller: Seeed Studio
+    amount: 255
+    currency: USD
+    availability: in_stock
+    includes: XT30(2+2) cable x1
+    quote: $255.00
+    note: Displayed '$255.00' with Add To Cart (CN warehouse). The US warehouse price is $283.99 (JSON-LD). Two warehouses show 'Notify Me'.
+    source: seeedstudio_com
+  - seller: OpenELAB
+    amount: 292.96
+    currency: EUR
+    availability: in_stock
+    quote: 292,96 €
+    note: "'Motor (w/o Debug）'. Incl. VAT (regular 325,52 €). EU Munich 14 available, US NJ 0."
+    source: openelab_io
+  - seller: Pakronics (Australia)
+    amount: 577.04
+    currency: AUD
+    availability: in_stock
+    quote: A$577.04
+    note: Inc. GST. '44 units ships in 7 to 10 days'.
+    source: pakronics_com_au
+  - seller: Robotics Center (roboticscenter.ai)
+    amount: 330
+    currency: USD
+    availability: in_stock
+    quote: $330.00
+    note: Read via WebFetch.
+    source: roboticscenter_ai
+cad:
+  - url: https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS04/RS04-20261030.stp
+    format: step
+    publisher: vendor
+    page: https://github.com/RobStride/Product_Information
+    size: 29.3 MiB
+    login_required: false
+    license: none stated (no LICENSE file in the repository)
+    license_url: https://github.com/RobStride/Product_Information
+    retrieved: 2026-11-30
+used_in:
+  - robot: K-Bot
+    maker: K-Scale Labs
+    kind: open_source
+    where: hip pitch, knee (4 units)
+    url: https://github.com/kscalelabs/robstride/blob/master/python/robstride_driver/cli.py
+    source_type: maker
+    quote: '31: "RS04", # dof_left_hip_pitch_04 ... 34: "RS04", # dof_left_knee_04 ... 41: "RS04", # dof_right_hip_pitch_04 ... 44: "RS04", # dof_right_knee_04'
+    retrieved: 2026-11-29
+    note: "Maker's own driver repo, ACTUATOR_ID_TO_SERVO_TYPE map. Count corroborated by K-Bot docs table: \"| Robstride RS04 | 4 | 40 Nm | 120 Nm | 1.42 kg | 9:1 |\" (https://github.com/kscalelabs/docs/blob/master/docs/robots/k-bot/mechanical.md). docs.kscale.dev no longer resolves."
+  - robot: Primo
+    maker: Alessio Pagliai (community)
+    kind: open_source
+    where: hips and knees (6 units)
+    url: https://github.com/AlessioPagliai/primo
+    source_type: maker
+    quote: "actuators, all RobStride QDD: RS04 ×6 hips and knees, RS03 ×3 waist roll and hip yaw¹, RS06 ×11 ankles, waist yaw, shoulders, elbows, RS00 ×8 shoulder yaw and wrists, RS05 ×2 neck"
+    retrieved: 2026-11-29
+    note: 'Design stage only: README says "Still in design, not built yet". Small hobby project.'
 notes: "Vendor names it 'RobStride 04'. Back-EMF unit is printed as 'Vrms/rpm' (other models use Vrms/krpm) - likely a vendor typo; recorded verbatim. Quotes: the spec table renders label and value as adjacent cells; quotes join them with a single space ('Label Value'). Page is a JS-rendered SPA (read via rendered browser text on 2026-11-29); plain HTTP fetch returns an empty shell. Not in the page's text: backlash, rotor/output inertia, stall torque, peak-torque duration. The page's 'Product Performance Characteristics' section is canvas-rendered charts with no extractable numbers (not recorded as facts). Official manuals are offered through https://www.robstride.com/download (JS-triggered downloads; direct PDF URLs not exposed as links; not downloaded or read). Derived observation (my arithmetic, not vendor): rated torque x rated load speed gives much less than the stated Rated Output Power, so the vendor's rated operating point is not self-consistent/explained."

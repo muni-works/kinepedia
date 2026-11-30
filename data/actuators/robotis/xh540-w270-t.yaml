@@ -17,6 +17,18 @@ sources:
     url: https://robotis.us/products/dynamixel-xh540-w270-t
     type: vendor
     retrieved: 2026-11-29
+  en_robotis_com:
+    url: https://en.robotis.com/shop_en/item.php?it_id=902-0141-000
+    type: vendor
+    retrieved: 2026-11-29
+  e_shop_robotis_co_jp:
+    url: https://e-shop.robotis.co.jp/product.php?id=292
+    type: vendor
+    retrieved: 2026-11-29
+  generationrobots_com:
+    url: https://www.generationrobots.com/en/403377-dynamixel-xh540-w270-t-servo-motor.html
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   encoder_counts_per_rev:
     - value: 4096
@@ -306,9 +318,52 @@ attributes:
       source: emanual_robotis_com
       quote: Gear Material Full Metal Gear
 prices:
-  - amount: 620.89
+  - seller: ROBOTIS America
+    amount: 620.89
     currency: USD
+    availability: in_stock
+    quote: $620.89
+    note: SKU 902-0141-000. Add to cart enabled, JSON-LD InStock, no lead-time banner. Box includes 3P-Sync cable for dual joint mode.
     source: robotis_us
-    quote: Regular price $620.89
-    note: ROBOTIS America online store (robotis.us), page viewed 2026-11-29; shipping not included
+  - seller: ROBOTIS (global shop, en.robotis.com)
+    amount: 539.9
+    currency: USD
+    availability: backorder
+    quote: $ 539.90
+    note: "'Lead Time: 40 days' on category page https://en.robotis.com/shop_en/list.php?ca_id=202010."
+    source: en_robotis_com
+  - seller: ROBOTIS Japan e-Shop
+    amount: 59300
+    currency: JPY
+    availability: in_stock
+    quote: 59,300円(税込65,230円)
+    note: -T row (品番 902-0141-000). Excl. tax. Stock '在庫 33'.
+    source: e_shop_robotis_co_jp
+  - seller: Generation Robots
+    amount: 533.77
+    currency: EUR
+    availability: in_stock
+    quote: €533.77 VAT incl.
+    note: 15% sale price; regular €627.96. €444.82 VAT excl. '3 Available', 'Get it in 24/48h!'.
+    source: generationrobots_com
+cad:
+  - url: https://www.robotis.com/service/download.php?no=2084
+    format: step
+    publisher: vendor
+    page: https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/
+    login_required: false
+    license: 'none stated for CAD; site conditions: "Except for personal and non-commercial internal use, users are prohibited from copying, publishing, selling, distributing, or modifying any part or whole of its contents." The footer also cites a Creative Commons licence, inconsistently.'
+    license_url: https://en.robotis.com/model/page.php?co_id=policy
+    note: Shared 540 body (XM540, XH540, XD540).
+    retrieved: 2026-11-30
+used_in:
+  - robot: NimbRo-OP2X
+    maker: University of Bonn AIS (NimbRo)
+    kind: open_source
+    where: 18 joints, 34 actuators in total
+    url: https://ar5iv.labs.arxiv.org/html/2010.09308
+    source_type: maker
+    quote: 34×Robotis XH540-W270-R
+    retrieved: 2026-11-29
+    note: "Variant: -R (RS-485). CONFLICT: the 2020 journal paper (this URL) says XH540-W270-R, but the Humanoids 2018 arXiv version (https://ar5iv.labs.arxiv.org/html/1810.08395) says '34 × Robotis XM-540-W270-R'. Same 2020 paper: 'A single XH540 would not be enough to sufficiently power the significantly loaded joints, such as the ankle or knee.'"
 notes: "CONFLICT (dimensions): e-Manual says '33.5 x 58.5 x 44 [mm]', robotis.us store says '33.5x58.5x45mm' (depth 44 vs 45). Both recorded. e-Manual page is shared by -T and -R variants, so Physical Connection lists both RS-485 and TTL; -T is TTL per store. Performance graph is an image only, not transcribed. transmission_type: vendor does not name a gear train type, only Gear Material."

@@ -1,0 +1,49 @@
+name: Correction
+description: A value on actuator.wiki is wrong, missing or out of date.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every value on actuator.wiki needs a source. Tell us what's wrong and where the right figure is published; a maintainer (or you, via "Edit this page") will update the record.
+  - type: input
+    id: record
+    attributes:
+      label: Record
+      description: The actuator or vendor, as in the page address, e.g. robstride/rs03
+      placeholder: robstride/rs03
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field
+      description: Which value, e.g. peak_torque_nm (leave empty if it's the whole page)
+      placeholder: peak_torque_nm
+  - type: input
+    id: current
+    attributes:
+      label: What the page says now
+  - type: input
+    id: proposed
+    attributes:
+      label: What it should say
+      description: Include units and conditions, e.g. "60 N·m at 48 V"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Source
+      description: The page or datasheet that states it. Vendor pages are best.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Quote
+      description: Copy the exact text from the source that contains the figure.
+    validations:
+      required: true

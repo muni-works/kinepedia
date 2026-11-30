@@ -1,0 +1,857 @@
+{
+  "cubemars/ak80-9": [
+    {
+      "robot": "OpenExo",
+      "maker": "Northern Arizona University",
+      "kind": "open_source",
+      "where": "hip joint module (page also lists hip, ankle, elbow for the AK series overall)",
+      "url": "https://www.cubemars.com/openexo-open-source-exoskeleton-powered-by-cubemars-ak-motor.html",
+      "source_type": "vendor",
+      "quote": "selected the CubeMars AK Series (especially the AK80-9 V3.0 KV100) as the joint actuator for the exoskeleton.",
+      "retrieved": "2026-11-29",
+      "note": "Second quote on the same page: 'Hip joint module:Demonstrates the strong flexion and extension assistance provided by the AK80-9 during the walking cycle.' This conflicts with the other CubeMars OpenExo page, which puts the AK60-6 at the hip and the AK80-9 at the ankle. The NAU site and GitHub README name only the 'Cubemars AK series', not models."
+    },
+    {
+      "robot": "OpenExo",
+      "maker": "Northern Arizona University",
+      "kind": "open_source",
+      "where": "ankle, x2, via Bowden cable",
+      "url": "https://www.cubemars.com/openexo-modular-exoskeleton-with-ak-robotic-actuators.html",
+      "source_type": "vendor",
+      "quote": "Ankle: CubeMars AK80-9 KV100 robotic acutator × 2 via Bowden cable",
+      "retrieved": "2026-11-29",
+      "note": "Conflicts with the other CubeMars OpenExo page, which puts the AK80-9 at the hip. The typo 'acutator' is on the source page."
+    },
+    {
+      "robot": "AI-driven universal lower-limb exoskeleton (unnamed)",
+      "maker": "Georgia Tech with Stanford University and University of Pennsylvania",
+      "kind": "research",
+      "url": "https://www.cubemars.com/robotic-actuator-powering-georgia-tech-is-ai-exoskeletons.html",
+      "source_type": "vendor",
+      "quote": "is fully powered by CubeMars AK80-9 KV100 Robotic Actuator - 9Nm Rated Torque, 48V, 485g",
+      "retrieved": "2026-11-29",
+      "note": "Paper title as given by the vendor: 'AI-driven universal lower-limb exoskeleton system for community ambulation'. The paper itself was not read."
+    },
+    {
+      "robot": "StaccaToe (single-leg robot)",
+      "maker": "University of Massachusetts Amherst",
+      "kind": "research",
+      "where": "knee",
+      "url": "https://www.cubemars.com/stacca-toe-robot-dynamic-motion-precision-control.html",
+      "source_type": "vendor",
+      "quote": "Specifically, the AK80-9 KV100 actuator is used in the knee joint",
+      "retrieved": "2026-11-29",
+      "note": "Confirmed by the paper (arXiv 2404.05039)."
+    },
+    {
+      "robot": "StaccaToe (single-leg robot)",
+      "maker": "University of Massachusetts Amherst",
+      "kind": "research",
+      "where": "knee",
+      "url": "https://arxiv.org/html/2404.05039v1",
+      "source_type": "maker",
+      "quote": "To measure the backlash of the AK80-9 knee actuator",
+      "retrieved": "2026-11-29",
+      "note": "Paper by the robot's builders."
+    },
+    {
+      "robot": "Pat (point-foot biped)",
+      "maker": "University of Massachusetts Amherst",
+      "kind": "research",
+      "where": "hip flexion; knee flexion (via timing belt)",
+      "url": "https://arxiv.org/html/2210.03713",
+      "source_type": "maker",
+      "quote": "each knee flexion joint is driven by an AK80-9 actuator connected to a timing belt",
+      "retrieved": "2026-11-29",
+      "note": "Also: 'The hip abduction and flexion axes on each leg are driven directly by the AK60-6 and AK80-9 actuators, respectively'."
+    },
+    {
+      "robot": "Modular backdrivable powered hip and knee orthoses",
+      "maker": "University of Michigan (Gregg lab)",
+      "kind": "research",
+      "where": "hip and knee",
+      "url": "https://arxiv.org/html/2110.01562",
+      "source_type": "maker",
+      "quote": "We selected the AK80-9 actuator (T-motor, China) for its high torque density",
+      "retrieved": "2026-11-29",
+      "note": "Paper: 'Enhancing Voluntary Motion with Modular, Backdrivable, Powered Hip and Knee Orthoses' (Nesler et al.). The page uses the actuator at both joints but names the joints in separate sentences."
+    },
+    {
+      "robot": "M-BLUE hip exoskeleton (modified)",
+      "maker": "University of Michigan Robotics",
+      "kind": "research",
+      "where": "hip (bilateral)",
+      "url": "https://arxiv.org/html/2603.22580",
+      "source_type": "maker",
+      "quote": "two highly backdrivable actuators (T-motor AK80-9 with Dephy FASTER driver)",
+      "retrieved": "2026-11-29",
+      "note": "Paper: 'Versatile Exoskeleton Control Supports Elderly Joint Energetics During Hip-Intensive Tasks'."
+    },
+    {
+      "robot": "XoNav (hip exoskeleton)",
+      "maker": "CSIR-Central Mechanical Engineering Research Institute (Durgapur, India)",
+      "kind": "research",
+      "where": "hip flexion-extension and abduction-adduction, 4 actuators",
+      "url": "https://arxiv.org/html/2610.27271",
+      "source_type": "maker",
+      "quote": "All four are quasi-direct-drive AK80-9 actuators",
+      "retrieved": "2026-11-29",
+      "note": "The joints are named in neighbouring text: a coaxial flexion–extension actuator and a posteriorly mounted abduction–adduction actuator on each side."
+    },
+    {
+      "robot": "Robotic hip exoskeleton (unnamed)",
+      "maker": "Carnegie Mellon University",
+      "kind": "research",
+      "where": "hip joints",
+      "url": "https://arxiv.org/html/2606.17455",
+      "source_type": "maker",
+      "quote": "Two quasi-direct-drive brushless DC motors (AK80-9, CubeMars) actuated the hip joints",
+      "retrieved": "2026-11-29",
+      "note": "Paper: 'Continual Online Personalization of Exoskeleton Control via Manifold-Aware Experience Replay'."
+    },
+    {
+      "robot": "Upper body exoskeleton with active gravity compensation",
+      "maker": "Ruhr West University of Applied Sciences",
+      "kind": "research",
+      "where": "upper-limb joints (AK80-9 for higher-load joints)",
+      "url": "https://cubemars.com/exoskeleton-motors-power-upper-limb.html",
+      "source_type": "vendor",
+      "quote": "The system uses CubeMars high-performance exoskeleton motors including the AK60-6 V1.1 (9 N·m peak torque, 315g weight) and AK80-9 (18 N·m peak torque) models.",
+      "retrieved": "2026-11-29",
+      "note": "The fetcher returned this sentence in two parts, now joined. Paper as cited by the vendor: 'Advancements in Upper Body Exoskeleton: Implementing Active Gravity Compensation with a Feedforward Controller'. Covers both AK80-9 and AK60-6; split into two rows if the DB needs one actuator per row. Source does not say which hardware revision."
+    },
+    {
+      "robot": "Two-actuator prosthetic-leg test bench",
+      "maker": "WeRoCon Lab",
+      "kind": "research",
+      "where": "knee and ankle (inferred from script filenames)",
+      "url": "https://github.com/WeRoCon-Lab/WeRoCon-Group/pull/2",
+      "source_type": "community",
+      "quote": "configure and drive AK80-9 motors, including a two-actuator prosthetic-leg bench",
+      "retrieved": "2026-11-29",
+      "note": "Weak source: a GitHub pull request description. A test bench, not a finished robot."
+    }
+  ],
+  "cubemars/ak60-6": [
+    {
+      "robot": "OpenExo",
+      "maker": "Northern Arizona University",
+      "kind": "open_source",
+      "where": "hip x2 (direct drive); elbow x2 (via Bowden cable)",
+      "url": "https://www.cubemars.com/openexo-modular-exoskeleton-with-ak-robotic-actuators.html",
+      "source_type": "vendor",
+      "quote": "Hip: CubeMars AK60-6 V1.1 KV80 robotic acutator × 2 (direct drive)",
+      "retrieved": "2026-11-29",
+      "note": "Same page: 'Elbow: CubeMars AK60-6 V1.1 KV80 robotic acutator × 2 via Bowden cable'. The hip assignment conflicts with the other CubeMars OpenExo page."
+    },
+    {
+      "robot": "StaccaToe (single-leg robot)",
+      "maker": "University of Massachusetts Amherst",
+      "kind": "research",
+      "where": "ankle and toe (per paper); foot (per vendor)",
+      "url": "https://arxiv.org/html/2404.05039v1",
+      "source_type": "maker",
+      "quote": "This effect was particularly prominent in the ankle and toe AK60-6 actuators",
+      "retrieved": "2026-11-29",
+      "note": "The vendor page says the 'foot' uses the AK60-6 V1.1 and the ankle the AK10-9 V2.0. The paper's wording is preferred."
+    },
+    {
+      "robot": "Pat (point-foot biped)",
+      "maker": "University of Massachusetts Amherst",
+      "kind": "research",
+      "where": "hip abduction",
+      "url": "https://arxiv.org/html/2210.03713",
+      "source_type": "maker",
+      "quote": "The hip abduction and flexion axes on each leg are driven directly by the AK60-6 and AK80-9 actuators, respectively",
+      "retrieved": "2026-11-29",
+      "note": "Paper: 'Integration of Riemannian Motion Policy with Whole-Body Control for Collision-Free Legged Locomotion'."
+    },
+    {
+      "robot": "Upper body exoskeleton with active gravity compensation",
+      "maker": "Ruhr West University of Applied Sciences",
+      "kind": "research",
+      "where": "upper-limb joints (AK80-9 for higher-load joints)",
+      "url": "https://cubemars.com/exoskeleton-motors-power-upper-limb.html",
+      "source_type": "vendor",
+      "quote": "The system uses CubeMars high-performance exoskeleton motors including the AK60-6 V1.1 (9 N·m peak torque, 315g weight) and AK80-9 (18 N·m peak torque) models.",
+      "retrieved": "2026-11-29",
+      "note": "The fetcher returned this sentence in two parts, now joined. Paper as cited by the vendor: 'Advancements in Upper Body Exoskeleton: Implementing Active Gravity Compensation with a Feedforward Controller'. Covers both AK80-9 and AK60-6; split into two rows if the DB needs one actuator per row. Source does not say which hardware revision."
+    },
+    {
+      "robot": "Low-cost ankle-foot prosthesis prototype",
+      "maker": "Nepali student team (institution not named)",
+      "kind": "research",
+      "where": "ankle-foot prosthesis (joint not stated)",
+      "url": "https://www.cubemars.com/nepali-student-team-develops-low-cost-ankle-foot-prosthesis.html",
+      "source_type": "vendor",
+      "quote": "The CubeMars AK60-6 V1.1 robotic actuator motor played a crucial role in the project",
+      "retrieved": "2026-11-29",
+      "note": "Prosthesis, not a robot. Include it only if the DB counts prostheses."
+    },
+    {
+      "robot": "Compliant QDD end-effector for robotic ultrasound imaging",
+      "maker": "Duke University (with University of Wisconsin-Madison)",
+      "kind": "research",
+      "where": "drives the probe carriage via a timing belt (end-effector for robot arms)",
+      "url": "https://arxiv.org/html/2410.03086",
+      "source_type": "maker",
+      "quote": "we chose the AK60-6 (Cubemars, Shenzhen, China) QDD actuator",
+      "retrieved": "2026-11-29",
+      "note": "An end-effector tool, not a whole robot."
+    },
+    {
+      "robot": "Bipedal search-and-rescue robot with extensible five-bar leg linkages (unnamed)",
+      "maker": "University of California, San Diego",
+      "kind": "research",
+      "where": "drives the AA and DD links of each leg linkage",
+      "url": "https://arxiv.org/html/2511.10816",
+      "source_type": "maker",
+      "quote": "Rotation of the AA and DD links was achieved with Cubemars AK60-6 V3.0 BLDC motors",
+      "retrieved": "2026-11-29",
+      "note": "Paper: 'Dynamically Extensible and Retractable Robotic Leg Linkages for Multi-task Execution in Search and Rescue Scenarios'."
+    }
+  ],
+  "cubemars/ak70-10": [
+    {
+      "robot": "Kemba",
+      "maker": "University of Cape Town",
+      "kind": "research",
+      "where": "hip (the knee uses pneumatic cylinders)",
+      "url": "https://www.cubemars.com/kemba-quadrupedal-robot-power-precision-control.html",
+      "source_type": "vendor",
+      "quote": "Equipped with CubeMars' high-torque robotic actuator AK70-10 KV100, featuring a single-stage 10:1 planetary gear reduction.",
+      "retrieved": "2026-11-29",
+      "note": "The page ties this sentence to the hip joint."
+    },
+    {
+      "robot": "Series articulated bipedal robot (Nathan Weiss thesis)",
+      "maker": "Stellenbosch University",
+      "kind": "research",
+      "url": "https://www.cubemars.com/ak70-10-powering-the-future-of-agile-robotics.html",
+      "source_type": "vendor",
+      "quote": "our AK70-10 KV100 robotic actuator were integral to the success of Nathan Weiss's groundbreaking bipedal robot project",
+      "retrieved": "2026-11-29",
+      "note": "Thesis title as given by the vendor (from search snippet): 'Design of a Series Articulated Bipedal Robot Capable of Agile and Transient Maneuvers'. The thesis was not read."
+    },
+    {
+      "robot": "Robot dog (unnamed, built by Arsenii, age 15)",
+      "maker": "Arsenii (individual)",
+      "kind": "open_source",
+      "where": "all 12 joints",
+      "url": "https://www.cubemars.com/robot-dog-balance-with-ak70-10-kv100-robotic-actuator.html",
+      "source_type": "vendor",
+      "quote": "To power his robot dog's 12 joints, Arsenii selected the CubeMars AK70-10 KV100 Robotic Actuator",
+      "retrieved": "2026-11-29",
+      "note": "Hobby build featured by the vendor. 'kind' is a guess: the page does not say whether the design is open source."
+    },
+    {
+      "robot": "Agricultural quadruped robot dog (unnamed)",
+      "maker": "University of Minnesota (AG Lab team)",
+      "kind": "research",
+      "where": "core joints such as the hips",
+      "url": "https://www.cubemars.com/the-university-of-minnesota-is-agricultural-quadruped-robot.html",
+      "source_type": "vendor",
+      "quote": "the AK70-10 motors are fully integrated into the robot dog's core joints like hips",
+      "retrieved": "2026-11-29",
+      "note": "Excerpt from a longer sentence."
+    },
+    {
+      "robot": "Acrobot (acrobatic robot)",
+      "maker": "Daniel Simu",
+      "kind": "research",
+      "where": "primary joint actuator",
+      "url": "https://www.cubemars.com/unboxing-cubemars-ak70-10-bldc-motor-for-acrobt.html",
+      "source_type": "vendor",
+      "quote": "Daniel selected the AK70-10 as the primary joint actuator for his acrobatic robot",
+      "retrieved": "2026-11-29",
+      "note": "Unboxing video article on the vendor site, so a weaker source. Daniel Simu is an independent robotics maker/performer; 'kind' is approximate."
+    }
+  ],
+  "cubemars/ak10-9": [
+    {
+      "robot": "StaccaToe (single-leg robot)",
+      "maker": "University of Massachusetts Amherst",
+      "kind": "research",
+      "where": "ankle (per vendor)",
+      "url": "https://www.cubemars.com/stacca-toe-robot-dynamic-motion-precision-control.html",
+      "source_type": "vendor",
+      "quote": "The ankle and foot joints are powered by AK10-9 V2.0 and AK60-6 V1.1 actuators, respectively",
+      "retrieved": "2026-11-29",
+      "note": "The paper (arXiv 2404.05039) lists the AK10-9 among the actuators tested ('measuring these parameters of the AK10-9, AK80-9, and AK60-6 actuators') but gives it no joint, and calls the ankle and toe actuators AK60-6. So the joint is unresolved; the hip is possible."
+    },
+    {
+      "robot": "ARAE (Assistive Robotic Arm Extender)",
+      "maker": "Nanyang Technological University / Rehabilitation Research Institute of Singapore",
+      "kind": "research",
+      "where": "three actuated DOF of the arm-support end-effector robot",
+      "url": "https://arxiv.org/html/2404.03149v1",
+      "source_type": "maker",
+      "quote": "We selected three QDD motors (T-Motor AK10-9 V2.0) used to provide 3-DOF movement.",
+      "retrieved": "2026-11-29",
+      "note": "Paper: 'Design and Evaluation of a Compact 3D End-effector Assistive Robot for Adaptive Arm Support'."
+    },
+    {
+      "robot": "Humanoid leg with nonlinear parallel-mechanism coupling (unnamed)",
+      "maker": "DFKI Robotics Innovation Center / University of Bremen",
+      "kind": "research",
+      "where": "hip pitch and knee",
+      "url": "https://arxiv.org/html/2610.16604",
+      "source_type": "maker",
+      "quote": "The hip yaw, roll and ankle joints are actuated by Cubemars AK80-8 actuators, whereas the hip pitch and knee joints are actuated by Cubemars AK10-9 actuators.",
+      "retrieved": "2026-11-29",
+      "note": "The fetcher returned this sentence in two parts, now joined. The hip yaw/roll and ankle use the AK80-8, which is not in scope."
+    }
+  ],
+  "robotis/xl330-m288-t": [
+    {
+      "robot": "Koch v1.1 (follower arm)",
+      "maker": "Jess Moss / community (Koch design)",
+      "kind": "open_source",
+      "where": "follower arm, 4 of 6 joints (the 2 XL430-W250-T take the other 2)",
+      "url": "https://github.com/jess-moss/koch-v1-1",
+      "source_type": "maker",
+      "quote": "Dynamixel XL330-M288-T 4 $24 Robotis",
+      "retrieved": "2026-11-29",
+      "note": "The leader arm on the same BOM uses 6x XL330-M077-T."
+    },
+    {
+      "robot": "Low-Cost Robot Arm (Koch v1.0, follower)",
+      "maker": "Alexander Koch",
+      "kind": "open_source",
+      "where": "follower arm (the 2 XL430-W250 drive the first two joints)",
+      "url": "https://github.com/AlexanderKoch-Koch/low_cost_robot",
+      "source_type": "maker",
+      "quote": "4x Dynamixel XL330-M288 $96",
+      "retrieved": "2026-11-29",
+      "note": "BOM text leaves off the -T suffix; the purchase link on the page points to the -t part. Page: 'The XL430 motors are used for the first two joints.'"
+    },
+    {
+      "robot": "GELLO teleoperation controller",
+      "maker": "Philipp Wu et al. (UC Berkeley)",
+      "kind": "research",
+      "url": "https://arxiv.org/html/2309.13037",
+      "source_type": "maker",
+      "quote": "we use the XL-330-288T, which provides the highest gear ratio offering the most resistance",
+      "retrieved": "2026-11-29",
+      "note": "The paper writes the part as 'XL-330-288T', not the exact catalog string. Read as XL330-M288-T. The paper also says 'Specifically, we used the DYNAMIXEL XL330 series.' The GELLO repo READMEs don't name the model."
+    },
+    {
+      "robot": "EN02-OP end-effector / gripper",
+      "maker": "Westwood Robotics",
+      "kind": "open_source",
+      "where": "end-effector (7 DoF); XL330 is the low-cost option, XC330-M288-T is the default",
+      "url": "https://github.com/Westwood-Robotics/EN02-OP",
+      "source_type": "maker",
+      "quote": "The XL/XC-330-M288-T actuators take 5V as input and their communication protocal is TTL.",
+      "retrieved": "2026-11-29",
+      "note": "Maker says the standard actuator is the XC-330-M288-T and the XL-330 is the lower-cost option: 'if the anticipated payload is realtively small, XL-330($26.29/ea) can be adopted for lower cost.' Typos are in the source."
+    },
+    {
+      "robot": "ROBOTIS OMX-AI (leader and follower)",
+      "maker": "ROBOTIS",
+      "kind": "commercial",
+      "where": "leader IDs 1-5; follower IDs 14-16 (follower IDs 11-13 use XL430-W250-T; leader ID 6 uses XL330-M077-T)",
+      "url": "https://www.generationrobots.com/en/404372-robotis-omx-ai-robotic-arm.html",
+      "source_type": "vendor",
+      "quote": "ID 1–5: XL330-M288-T",
+      "retrieved": "2026-11-29",
+      "note": "From the reseller spec table. Follower row: 'ID 14–16: XL330-M288-T'. The ROBOTIS pages returned HTTP 429 and were not read."
+    }
+  ],
+  "robotis/xm430-w350-t": [
+    {
+      "robot": "OpenMANIPULATOR-X",
+      "maker": "ROBOTIS",
+      "kind": "commercial",
+      "url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+      "source_type": "maker",
+      "quote": "Actuator DYNAMIXEL XM430-W350-T",
+      "retrieved": "2026-11-29",
+      "note": "The spec table names one actuator model. The ROBOTIS AI Manipulator e-Manual page also states that OpenMANIPULATOR-X uses XM430-W350-T."
+    },
+    {
+      "robot": "ROBOTIS OP3",
+      "maker": "ROBOTIS",
+      "kind": "commercial",
+      "url": "https://emanual.robotis.com/docs/en/platform/op3/introduction/",
+      "source_type": "maker",
+      "quote": "Actuator XM430-W350-R",
+      "retrieved": "2026-11-29",
+      "note": "Variant: -R (RS-485). The spec table also lists '| DOF | 20 |' but gives no actuator count."
+    },
+    {
+      "robot": "Interbotix WidowX 250 6DOF",
+      "maker": "Trossen Robotics",
+      "kind": "commercial",
+      "where": "waist, shoulder (x2), elbow (x2), forearm_roll, wrist_angle; wrist_rotate and gripper use XL430-W250",
+      "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html",
+      "source_type": "maker",
+      "quote": "2 shoulder XM430-W350 1Mbps",
+      "retrieved": "2026-11-29",
+      "note": "The Trossen table leaves off the suffix. A spec page on wevolver.com (third_party) gives the full model: 'Seven DYNAMIXEL XM430-W350-T servos combined with two DYNAMIXEL XL430-W250-T servos comprise the WidowX 250 6DOF.' (https://www.wevolver.com/specs/interbotix-widowx-250-6dof)"
+    },
+    {
+      "robot": "Interbotix ViperX 300 6DOF",
+      "maker": "Trossen Robotics",
+      "kind": "commercial",
+      "where": "wrist_rotate (ID 8), gripper (ID 9); the other joints use XM540-W270",
+      "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300s.html",
+      "source_type": "maker",
+      "quote": "9 gripper XM430-W350 1Mbps",
+      "retrieved": "2026-11-29",
+      "note": "Variant: suffix not stated on the page. Also '| 8 | wrist\\_rotate | XM430-W350 | 1Mbps |'."
+    },
+    {
+      "robot": "ALOHA",
+      "maker": "Tony Zhao et al. (Stanford)",
+      "kind": "research",
+      "where": "wrist motor for puppet arms (ID 009)",
+      "url": "https://github.com/tonyzhaozh/aloha",
+      "source_type": "maker",
+      "quote": "Open Dynamixel Wizard, and select the wrist motor for puppet arms. The name of it should be [ID:009] XM430-W350",
+      "retrieved": "2026-11-29",
+      "note": "Variant: suffix not stated. The quote is in the step for setting max current on the gripper motors. The README doesn't name the arm models."
+    }
+  ],
+  "robotis/xh540-w270-t": [
+    {
+      "robot": "NimbRo-OP2X",
+      "maker": "University of Bonn AIS (NimbRo)",
+      "kind": "open_source",
+      "where": "18 joints, 34 actuators in total",
+      "url": "https://ar5iv.labs.arxiv.org/html/2010.09308",
+      "source_type": "maker",
+      "quote": "34×Robotis XH540-W270-R",
+      "retrieved": "2026-11-29",
+      "note": "Variant: -R (RS-485). CONFLICT: the 2020 journal paper (this URL) says XH540-W270-R, but the Humanoids 2018 arXiv version (https://ar5iv.labs.arxiv.org/html/1810.08395) says '34 × Robotis XM-540-W270-R'. Same 2020 paper: 'A single XH540 would not be enough to sufficiently power the significantly loaded joints, such as the ankle or knee.'"
+    }
+  ],
+  "robotis/mx-106t-2-0": [
+    {
+      "robot": "NimbRo-OP (TeenSize)",
+      "maker": "University of Bonn AIS (NimbRo)",
+      "kind": "open_source",
+      "where": "legs, 6 per leg",
+      "url": "https://ais.uni-bonn.de/nimbro/OP/NimbRo-OP.html",
+      "source_type": "maker",
+      "quote": "6 per leg (MX-106)",
+      "retrieved": "2026-11-29",
+      "note": "Variant: suffix not stated on the page."
+    },
+    {
+      "robot": "NimbRo-OP2",
+      "maker": "University of Bonn AIS (NimbRo)",
+      "kind": "open_source",
+      "where": "neck 2, each arm 3, each leg 13 (34 total)",
+      "url": "https://ar5iv.arxiv.org/html/1809.11144",
+      "source_type": "maker",
+      "quote": "Each leg 13× MX-106R",
+      "retrieved": "2026-11-29",
+      "note": "Variant: MX-106R (RS-485). Also: 'A single knee is composed out of eight actuators and three plastic parts.'"
+    },
+    {
+      "robot": "Reachy (2019/2021 arm)",
+      "maker": "Pollen Robotics",
+      "kind": "commercial",
+      "where": "arm; 1 in standard version, 3 in performance version (joint not specified)",
+      "url": "https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/arm-specs",
+      "source_type": "maker",
+      "quote": "1 Dynamixel MX-106T",
+      "retrieved": "2026-11-29",
+      "note": "Performance version: '3 Dynamixel MX-106T'. The page doesn't map motors to joints. On the Pollen forum (community; https://forum.pollen-robotics.com/t/choice-of-motors/75), Pollen staff wrote: 'Yes for the arm with the gripper we have 1x MX-106, 3x MX64, 3x AX18 and 1 MX28'."
+    },
+    {
+      "robot": "MX-Phoenix hexapod",
+      "maker": "Kåre Halvorsen (Zenta)",
+      "kind": "research",
+      "where": "femur and tibia joints, 12 units (MX-64T in the coxa joints)",
+      "url": "https://laughingsquid.com/?p=656197",
+      "source_type": "third_party",
+      "quote": "I'll use 6 MX-64T as coxa servos and 12 MX-106T for the femur and tibia sections.",
+      "retrieved": "2026-11-29",
+      "note": "Weak source: a blog article quoting the builder. One-off hobby build. 'kind' isn't really either option: it is a personal project, and no open-source release was seen."
+    }
+  ],
+  "robstride/rs04": [
+    {
+      "robot": "K-Bot",
+      "maker": "K-Scale Labs",
+      "kind": "open_source",
+      "where": "hip pitch, knee (4 units)",
+      "url": "https://github.com/kscalelabs/robstride/blob/master/python/robstride_driver/cli.py",
+      "source_type": "maker",
+      "quote": "31: \"RS04\", # dof_left_hip_pitch_04 ... 34: \"RS04\", # dof_left_knee_04 ... 41: \"RS04\", # dof_right_hip_pitch_04 ... 44: \"RS04\", # dof_right_knee_04",
+      "retrieved": "2026-11-29",
+      "note": "Maker's own driver repo, ACTUATOR_ID_TO_SERVO_TYPE map. Count corroborated by K-Bot docs table: \"| Robstride RS04 | 4 | 40 Nm | 120 Nm | 1.42 kg | 9:1 |\" (https://github.com/kscalelabs/docs/blob/master/docs/robots/k-bot/mechanical.md). docs.kscale.dev no longer resolves."
+    },
+    {
+      "robot": "Primo",
+      "maker": "Alessio Pagliai (community)",
+      "kind": "open_source",
+      "where": "hips and knees (6 units)",
+      "url": "https://github.com/AlessioPagliai/primo",
+      "source_type": "maker",
+      "quote": "actuators, all RobStride QDD: RS04 ×6 hips and knees, RS03 ×3 waist roll and hip yaw¹, RS06 ×11 ankles, waist yaw, shoulders, elbows, RS00 ×8 shoulder yaw and wrists, RS05 ×2 neck",
+      "retrieved": "2026-11-29",
+      "note": "Design stage only: README says \"Still in design, not built yet\". Small hobby project."
+    }
+  ],
+  "robstride/rs00": [
+    {
+      "robot": "K-Bot",
+      "maker": "K-Scale Labs",
+      "kind": "open_source",
+      "where": "wrist (2 units)",
+      "url": "https://github.com/kscalelabs/robstride/blob/master/python/robstride_driver/cli.py",
+      "source_type": "maker",
+      "quote": "15: \"RS00\", # dof_left_wrist_00 ... 25: \"RS00\", # dof_right_wrist_00",
+      "retrieved": "2026-11-29",
+      "note": "Docs table: \"| Robstride RS00 | 2 | 5 Nm | 14 Nm | 0.31 kg | 10:1 |\" (https://github.com/kscalelabs/docs/blob/master/docs/robots/k-bot/mechanical.md)."
+    },
+    {
+      "robot": "LeRobot Humanoid",
+      "maker": "Virgile Batto / Hugging Face LeRobot",
+      "kind": "open_source",
+      "where": "torso (2 units)",
+      "url": "https://github.com/Virgileboat/lerobot-humanoid-hardware",
+      "source_type": "maker",
+      "quote": "torso motor RobStride O0 actuator 2 125.00 250.00",
+      "retrieved": "2026-11-29",
+      "note": "BOM writes 'RobStride O0' (letter O), read as RS00."
+    },
+    {
+      "robot": "reBot Arm B601-RS",
+      "maker": "Seeed Studio",
+      "kind": "commercial",
+      "where": "wrist joints",
+      "url": "https://huggingface.co/docs/lerobot/rebot_b601",
+      "source_type": "third_party",
+      "quote": "B601-RS rs RobStride (rs-06 base, rs-00 wrists) Native CAN",
+      "retrieved": "2026-11-29",
+      "note": "LeRobot (Hugging Face) integration docs, not Seeed's own page. A reseller blog (openelab.io) also says the B601-RS BOM lists four RS00 and three RS06; not read in full."
+    },
+    {
+      "robot": "Primo",
+      "maker": "Alessio Pagliai (community)",
+      "kind": "open_source",
+      "where": "shoulder yaw and wrists (8 units)",
+      "url": "https://github.com/AlessioPagliai/primo",
+      "source_type": "maker",
+      "quote": "RS00 ×8 shoulder yaw and wrists",
+      "retrieved": "2026-11-29",
+      "note": "Design stage, not built."
+    },
+    {
+      "robot": "Berkeley Humanoid Lite V2 (lite_biped legs)",
+      "maker": "Berkeley Humanoids (UC Berkeley)",
+      "kind": "open_source",
+      "where": "ankle yaw and ankle pitch (4 units on the biped)",
+      "url": "https://github.com/berkeley-humanoids/lite_description/blob/main/lite_description/robots/lite_biped/cad/ros2_control.json",
+      "source_type": "maker",
+      "quote": "{\"name\": \"left_ankle_yaw\", \"group\": \"left_leg\", \"can_id\": 35, \"model\": \"rs-00\", \"direction\": 1, \"torque_limit\": 14.0, \"current_limit\": 16},",
+      "retrieved": "2026-11-29",
+      "note": "Maker's ros2_control config. The same file has left_ankle_pitch rs-00, with right side mirrored. The other leg joints use rs-06 (hip pitch/roll, knee), rs-02 (hip yaw) and rs-05 (ankle roll). Upper body (lite_dummy/lite_bimanual) not checked."
+    }
+  ],
+  "robstride/rs03": [
+    {
+      "robot": "MEVIUS2",
+      "maker": "haraduka et al. (arXiv authors; github.com/haraduka)",
+      "kind": "research",
+      "where": "all 12 leg joints (collar, hip, knee) of quadruped",
+      "url": "https://arxiv.org/html/2603.22031",
+      "source_type": "maker",
+      "quote": "MEVIUS2 uses 12 Robstride03 motors, each with a continuous torque of 20 Nm and a peak torque of 60 Nm.",
+      "retrieved": "2026-11-29",
+      "note": "Open-source quadruped paper. Repo README (https://github.com/haraduka/mevius2) also lists \"[RobStride03](https://robstride.com/products/robStride03)\" under Hardware with joints FR_collar --> FR_hip --> FR_knee. Per-joint assignment inferred from 12 motors / 12 joints; paper does not state it per joint."
+    },
+    {
+      "robot": "MEVION (dual-arm data collection system)",
+      "maker": "haraduka et al. (arXiv authors; github.com/haraduka)",
+      "kind": "research",
+      "where": "shoulder yaw, shoulder pitch, elbow pitch",
+      "url": "https://arxiv.org/html/2607.17970",
+      "source_type": "maker",
+      "quote": "The motors used are: RobStride03 for Shoulder-Yaw, Shoulder-Pitch, and Elbow-Pitch;",
+      "retrieved": "2026-11-29"
+    },
+    {
+      "robot": "LeRobot Humanoid",
+      "maker": "Virgile Batto / Hugging Face LeRobot",
+      "kind": "open_source",
+      "where": "thigh (4 units)",
+      "url": "https://github.com/Virgileboat/lerobot-humanoid-hardware",
+      "source_type": "maker",
+      "quote": "thigh motor RobStride O3 actuator 4 225.00 900.00",
+      "retrieved": "2026-11-29",
+      "note": "BOM writes the model as 'RobStride O3' (letter O), read as RS03. Joint-level mapping not given, only subassembly."
+    },
+    {
+      "robot": "Primo",
+      "maker": "Alessio Pagliai (community)",
+      "kind": "open_source",
+      "where": "waist roll and hip yaw (3 units; hip yaw not final)",
+      "url": "https://github.com/AlessioPagliai/primo",
+      "source_type": "maker",
+      "quote": "RS03 ×3 waist roll and hip yaw¹",
+      "retrieved": "2026-11-29",
+      "note": "Footnote: \"hip yaw: the CAD currently mounts RS06, the BOM RS03.\" Design stage, not built."
+    }
+  ],
+  "robstride/rs01": [
+    {
+      "robot": "MEVION (dual-arm data collection system)",
+      "maker": "haraduka et al. (arXiv authors; github.com/haraduka)",
+      "kind": "research",
+      "where": "hand / gripper (one motor drives two fingers)",
+      "url": "https://arxiv.org/html/2607.17970",
+      "source_type": "maker",
+      "quote": "RobStride02 for Elbow-Yaw, Wrist-Pitch, and Wrist-Yaw; and RobStride01 for the hand.",
+      "retrieved": "2026-11-29",
+      "note": "Supplementary: \"hand refers to a gripper driven by CyberGear, while hand2 refers to a gripper driven by RobStride01.\" So RS01 is one of two gripper options."
+    }
+  ],
+  "damiao/dm-j4310-2ec-v1-1": [
+    {
+      "robot": "OpenArm 2.0",
+      "maker": "Enactic",
+      "kind": "open_source",
+      "where": "J5, J6, J7 (wrist) and J8 (gripper); 8 units per bimanual set",
+      "url": "https://github.com/enactic/openarm/blob/main/website/src/components/ActuatorsTable.tsx",
+      "source_type": "maker",
+      "quote": "component: 'J5, J6, J7, J8 motors', quantity: 8, model: 'DM-J4310-2EC V1.1'",
+      "retrieved": "2026-11-29",
+      "note": "Hardware revision V1.1. Source for the BOM table rendered on docs.openarm.dev. Motor page (https://docs.openarm.dev/hardware/openarm-2.0/motor) table header: \"| Parameter | **DM-J4310-2EC V1.1** | **DM4340 series** | **DM-J8009P-2EC** |\". LeRobot docs (https://huggingface.co/docs/lerobot/openarm): joint_5 Wrist roll, joint_6 Wrist pitch, joint_7 Wrist rotation, gripper = DM4310. Source does not say which hardware revision."
+    },
+    {
+      "robot": "reBot Arm B601-DM",
+      "maker": "Seeed Studio",
+      "kind": "commercial",
+      "where": "joints 4-7 (forearm/wrist and gripper)",
+      "url": "https://wiki.seeedstudio.com/rebot_b601_dm_getting_started/",
+      "source_type": "maker",
+      "quote": "Motor 4 J4310 0x04 0x14",
+      "retrieved": "2026-11-29",
+      "note": "Row verified in Seeed wiki source (github.com/Seeed-Studio/wiki-documents, reBot_Arm_B601_DM_Getting_Started.md). Rows for Motors 5-7 are identical except for the IDs; table header: \"| Motor Number | Motor Model | CAN ID | Master ID |\". LeRobot docs (https://huggingface.co/docs/lerobot/rebot_b601): \"Damiao (`4340P` base, `4310` wrists)\". Revision given only as \"J4310\". Source does not say which hardware revision."
+    },
+    {
+      "robot": "YAM / YAM Pro / YAM Ultra (v1)",
+      "maker": "I2RT Robotics",
+      "kind": "commercial",
+      "where": "joints 4-6 (wrist) on YAM, YAM Pro, YAM Ultra v1; joints 5-6 on YAM Ultra v2 and Big YAM; also crank_4310/linear_4310/flexible_4310 grippers",
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/main/i2rt/robots/config/yam_v1.yml",
+      "source_type": "maker",
+      "quote": "- [0x04, \"DM4310\"] - [0x05, \"DM4310\"] - [0x06, \"DM4310\"]",
+      "retrieved": "2026-11-29",
+      "note": "Maker's SDK config. Model is given as 'DM4310' (Damiao's short name for DM-J4310-2EC); hardware revision not stated. Same motor_list in yam_pro_v1.yml and yam_ultra_v1.yml. README gripper table: \"`crank_4310` | DM4310 | Zero-linkage crank — minimises gripper width\". STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+    },
+    {
+      "robot": "TRLC DK1 (follower arm)",
+      "maker": "The Robot Learning Company",
+      "kind": "commercial",
+      "where": "joints 4-6 (wrist) and gripper",
+      "url": "https://github.com/robot-learning-co/trlc-dk1/blob/main/lerobot_robot_trlc_dk1/follower.py",
+      "source_type": "maker",
+      "quote": "\"joint_4\": Motor(DM_Motor_Type.DM4310, 0x04, 0x14),",
+      "retrieved": "2026-11-29",
+      "note": "Same for joint_5, joint_6, gripper. Open-source dev kit also sold as a kit. Given as DM4310; hardware revision not stated. STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+    },
+    {
+      "robot": "Ragtime Panthera (6-axis arm)",
+      "maker": "Ragtime LAB",
+      "kind": "open_source",
+      "where": "3 units (joints not specified in maker README; Espressif port says base joint is a DM4310)",
+      "url": "https://github.com/Ragtime-LAB/Ragtime_Panthera/blob/master/2_DM_Actuator/Readme.md",
+      "source_type": "maker",
+      "quote": "This project uses the following motors: - DM4310 - DM4340 - DM3510",
+      "retrieved": "2026-11-29",
+      "note": "Count and base-joint detail come from Espressif's ESP32-P4 port (https://github.com/espressif/esp-iot-solution/tree/master/examples/robot/ragtime_panthera): \"a combination of 3 DM4310, 3 DM4340, and 1 DMH3510 actuators is used. However, since the DM4310 at the base has relatively low torque...\" The maker repo directory 2_DM_Actuator also ships manuals named \"DM-J4310-2EC V1.1减速电机说明书V1.0.pdf\" and \"DM-J4340-2EC减速电机说明书V1.0.pdf\" (filenames seen in the GitHub listing; not downloaded). That suggests the plain (non-P) models, V1.1 for the 4310. Source does not say which hardware revision."
+    }
+  ],
+  "damiao/dm-j4310-2ec-v1-2": [
+    {
+      "robot": "OpenArm 2.0",
+      "maker": "Enactic",
+      "kind": "open_source",
+      "where": "J5, J6, J7 (wrist) and J8 (gripper); 8 units per bimanual set",
+      "url": "https://github.com/enactic/openarm/blob/main/website/src/components/ActuatorsTable.tsx",
+      "source_type": "maker",
+      "quote": "component: 'J5, J6, J7, J8 motors', quantity: 8, model: 'DM-J4310-2EC V1.1'",
+      "retrieved": "2026-11-29",
+      "note": "Hardware revision V1.1. Source for the BOM table rendered on docs.openarm.dev. Motor page (https://docs.openarm.dev/hardware/openarm-2.0/motor) table header: \"| Parameter | **DM-J4310-2EC V1.1** | **DM4340 series** | **DM-J8009P-2EC** |\". LeRobot docs (https://huggingface.co/docs/lerobot/openarm): joint_5 Wrist roll, joint_6 Wrist pitch, joint_7 Wrist rotation, gripper = DM4310. Source does not say which hardware revision."
+    },
+    {
+      "robot": "reBot Arm B601-DM",
+      "maker": "Seeed Studio",
+      "kind": "commercial",
+      "where": "joints 4-7 (forearm/wrist and gripper)",
+      "url": "https://wiki.seeedstudio.com/rebot_b601_dm_getting_started/",
+      "source_type": "maker",
+      "quote": "Motor 4 J4310 0x04 0x14",
+      "retrieved": "2026-11-29",
+      "note": "Row verified in Seeed wiki source (github.com/Seeed-Studio/wiki-documents, reBot_Arm_B601_DM_Getting_Started.md). Rows for Motors 5-7 are identical except for the IDs; table header: \"| Motor Number | Motor Model | CAN ID | Master ID |\". LeRobot docs (https://huggingface.co/docs/lerobot/rebot_b601): \"Damiao (`4340P` base, `4310` wrists)\". Revision given only as \"J4310\". Source does not say which hardware revision."
+    },
+    {
+      "robot": "YAM / YAM Pro / YAM Ultra (v1)",
+      "maker": "I2RT Robotics",
+      "kind": "commercial",
+      "where": "joints 4-6 (wrist) on YAM, YAM Pro, YAM Ultra v1; joints 5-6 on YAM Ultra v2 and Big YAM; also crank_4310/linear_4310/flexible_4310 grippers",
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/main/i2rt/robots/config/yam_v1.yml",
+      "source_type": "maker",
+      "quote": "- [0x04, \"DM4310\"] - [0x05, \"DM4310\"] - [0x06, \"DM4310\"]",
+      "retrieved": "2026-11-29",
+      "note": "Maker's SDK config. Model is given as 'DM4310' (Damiao's short name for DM-J4310-2EC); hardware revision not stated. Same motor_list in yam_pro_v1.yml and yam_ultra_v1.yml. README gripper table: \"`crank_4310` | DM4310 | Zero-linkage crank — minimises gripper width\". STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+    },
+    {
+      "robot": "TRLC DK1 (follower arm)",
+      "maker": "The Robot Learning Company",
+      "kind": "commercial",
+      "where": "joints 4-6 (wrist) and gripper",
+      "url": "https://github.com/robot-learning-co/trlc-dk1/blob/main/lerobot_robot_trlc_dk1/follower.py",
+      "source_type": "maker",
+      "quote": "\"joint_4\": Motor(DM_Motor_Type.DM4310, 0x04, 0x14),",
+      "retrieved": "2026-11-29",
+      "note": "Same for joint_5, joint_6, gripper. Open-source dev kit also sold as a kit. Given as DM4310; hardware revision not stated. STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+    },
+    {
+      "robot": "Ragtime Panthera (6-axis arm)",
+      "maker": "Ragtime LAB",
+      "kind": "open_source",
+      "where": "3 units (joints not specified in maker README; Espressif port says base joint is a DM4310)",
+      "url": "https://github.com/Ragtime-LAB/Ragtime_Panthera/blob/master/2_DM_Actuator/Readme.md",
+      "source_type": "maker",
+      "quote": "This project uses the following motors: - DM4310 - DM4340 - DM3510",
+      "retrieved": "2026-11-29",
+      "note": "Count and base-joint detail come from Espressif's ESP32-P4 port (https://github.com/espressif/esp-iot-solution/tree/master/examples/robot/ragtime_panthera): \"a combination of 3 DM4310, 3 DM4340, and 1 DMH3510 actuators is used. However, since the DM4310 at the base has relatively low torque...\" The maker repo directory 2_DM_Actuator also ships manuals named \"DM-J4310-2EC V1.1减速电机说明书V1.0.pdf\" and \"DM-J4340-2EC减速电机说明书V1.0.pdf\" (filenames seen in the GitHub listing; not downloaded). That suggests the plain (non-P) models, V1.1 for the 4310. Source does not say which hardware revision."
+    }
+  ],
+  "damiao/dm-j4340-2ec-v1-1": [
+    {
+      "robot": "OpenArm 2.0",
+      "maker": "Enactic",
+      "kind": "open_source",
+      "where": "J4 (elbow flex); 2 units per bimanual set",
+      "url": "https://github.com/enactic/openarm/blob/main/website/src/components/ActuatorsTable.tsx",
+      "source_type": "maker",
+      "quote": "component: 'J4 motor', quantity: 2, model: 'DM-J4340-2EC'",
+      "retrieved": "2026-11-29",
+      "note": "J3 (shoulder rotation) uses the P variant: \"component: 'J3 motor', quantity: 2, model: 'DM-J4340P-2EC'\". Joint names from LeRobot docs: joint_3 Shoulder rotation, joint_4 Elbow flex = DM4340. Source does not say which hardware revision."
+    },
+    {
+      "robot": "YAM / YAM Pro / YAM Ultra / Big YAM",
+      "maker": "I2RT Robotics",
+      "kind": "commercial",
+      "where": "joints 1-3 (shoulder/upper arm) on YAM, YAM Pro, YAM Ultra v1; joints 1-4 on YAM Ultra v2; joints 3-4 on Big YAM and YAM 7-DOF",
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/main/i2rt/robots/config/yam_v1.yml",
+      "source_type": "maker",
+      "quote": "motor_list: - [0x01, \"DM4340\"] - [0x02, \"DM4340\"] - [0x03, \"DM4340\"]",
+      "retrieved": "2026-11-29",
+      "note": "Given as 'DM4340'. The source doesn't say whether this is the plain DM-J4340-2EC or the P variant. YAM Ultra v2 README: \"`joint4` is driven by a DM4340 in v2 (a DM4310 in v1)\". Big YAM uses DM6248 on joints 1-2. STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+    },
+    {
+      "robot": "TRLC DK1 (follower arm)",
+      "maker": "The Robot Learning Company",
+      "kind": "commercial",
+      "where": "joints 1-3 (base/shoulder/elbow)",
+      "url": "https://github.com/robot-learning-co/trlc-dk1/blob/main/lerobot_robot_trlc_dk1/follower.py",
+      "source_type": "maker",
+      "quote": "\"joint_1\": Motor(DM_Motor_Type.DM4340, 0x01, 0x11),",
+      "retrieved": "2026-11-29",
+      "note": "Same for joint_2, joint_3. Given as DM4340; P vs non-P not stated. STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+    },
+    {
+      "robot": "Ragtime Panthera (6-axis arm)",
+      "maker": "Ragtime LAB",
+      "kind": "open_source",
+      "where": "3 units (joints not specified)",
+      "url": "https://github.com/Ragtime-LAB/Ragtime_Panthera/blob/master/2_DM_Actuator/Readme.md",
+      "source_type": "maker",
+      "quote": "This project uses the following motors: - DM4310 - DM4340 - DM3510",
+      "retrieved": "2026-11-29",
+      "note": "P vs non-P not stated. Espressif port recommends replacing the base DM4310 with a DM4340. The maker repo directory 2_DM_Actuator also ships manuals named \"DM-J4310-2EC V1.1减速电机说明书V1.0.pdf\" and \"DM-J4340-2EC减速电机说明书V1.0.pdf\" (filenames seen in the GitHub listing; not downloaded). That suggests the plain (non-P) models, V1.1 for the 4310. Source does not say which hardware revision."
+    }
+  ],
+  "damiao/dm-j4340-2ec": [
+    {
+      "robot": "OpenArm 2.0",
+      "maker": "Enactic",
+      "kind": "open_source",
+      "where": "J4 (elbow flex); 2 units per bimanual set",
+      "url": "https://github.com/enactic/openarm/blob/main/website/src/components/ActuatorsTable.tsx",
+      "source_type": "maker",
+      "quote": "component: 'J4 motor', quantity: 2, model: 'DM-J4340-2EC'",
+      "retrieved": "2026-11-29",
+      "note": "J3 (shoulder rotation) uses the P variant: \"component: 'J3 motor', quantity: 2, model: 'DM-J4340P-2EC'\". Joint names from LeRobot docs: joint_3 Shoulder rotation, joint_4 Elbow flex = DM4340. Source does not say which hardware revision."
+    },
+    {
+      "robot": "YAM / YAM Pro / YAM Ultra / Big YAM",
+      "maker": "I2RT Robotics",
+      "kind": "commercial",
+      "where": "joints 1-3 (shoulder/upper arm) on YAM, YAM Pro, YAM Ultra v1; joints 1-4 on YAM Ultra v2; joints 3-4 on Big YAM and YAM 7-DOF",
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/main/i2rt/robots/config/yam_v1.yml",
+      "source_type": "maker",
+      "quote": "motor_list: - [0x01, \"DM4340\"] - [0x02, \"DM4340\"] - [0x03, \"DM4340\"]",
+      "retrieved": "2026-11-29",
+      "note": "Given as 'DM4340'. The source doesn't say whether this is the plain DM-J4340-2EC or the P variant. YAM Ultra v2 README: \"`joint4` is driven by a DM4340 in v2 (a DM4310 in v1)\". Big YAM uses DM6248 on joints 1-2. STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+    },
+    {
+      "robot": "TRLC DK1 (follower arm)",
+      "maker": "The Robot Learning Company",
+      "kind": "commercial",
+      "where": "joints 1-3 (base/shoulder/elbow)",
+      "url": "https://github.com/robot-learning-co/trlc-dk1/blob/main/lerobot_robot_trlc_dk1/follower.py",
+      "source_type": "maker",
+      "quote": "\"joint_1\": Motor(DM_Motor_Type.DM4340, 0x01, 0x11),",
+      "retrieved": "2026-11-29",
+      "note": "Same for joint_2, joint_3. Given as DM4340; P vs non-P not stated. STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+    },
+    {
+      "robot": "Ragtime Panthera (6-axis arm)",
+      "maker": "Ragtime LAB",
+      "kind": "open_source",
+      "where": "3 units (joints not specified)",
+      "url": "https://github.com/Ragtime-LAB/Ragtime_Panthera/blob/master/2_DM_Actuator/Readme.md",
+      "source_type": "maker",
+      "quote": "This project uses the following motors: - DM4310 - DM4340 - DM3510",
+      "retrieved": "2026-11-29",
+      "note": "P vs non-P not stated. Espressif port recommends replacing the base DM4310 with a DM4340. The maker repo directory 2_DM_Actuator also ships manuals named \"DM-J4310-2EC V1.1减速电机说明书V1.0.pdf\" and \"DM-J4340-2EC减速电机说明书V1.0.pdf\" (filenames seen in the GitHub listing; not downloaded). That suggests the plain (non-P) models, V1.1 for the 4310. Source does not say which hardware revision."
+    }
+  ],
+  "damiao/dm-j8006-2ec-v1-1": [
+    {
+      "robot": "10-DOF bipedal robot built on the RDK X5 (Shockley's design)",
+      "maker": "Shockley (community)",
+      "kind": "open_source",
+      "where": "hip roll, hip pitch, knee",
+      "url": "https://forum-en.d-robotics.cc/t/zero-to-one-the-guide-to-building-a-bipedal-robot-with-the-rdk-x5/484",
+      "source_type": "community",
+      "quote": "The Hip Roll, Hip Pitch, and Knee joints bear the heaviest loads, so we equipped them with Damiao DM-J8006-2EC",
+      "retrieved": "2026-11-29",
+      "note": "Forum post (weaker source). Quote is the sentence up to the model name; it continues with a few more words. Hip yaw and ankle pitch use DM-J6006-2EC. RL code: github.com/shockley6668/legged-robot-RL."
+    },
+    {
+      "robot": "ROBOCON 2026 quadruped (Team 2, '8006DOG')",
+      "maker": "Suzhou University of Technology ROBOCON team",
+      "kind": "research",
+      "where": "leg joints (8 joints); exact joints not stated",
+      "url": "https://github.com/Childhood-zml/ROBOCON2026-8006DOG/blob/main/README_EN.md",
+      "source_type": "community",
+      "quote": "Recommended environment: Keil uVision5, target chip STM32F427, compatible with DM 8006 motor drivers",
+      "retrieved": "2026-11-29",
+      "note": "Weak: student competition firmware repo. The model is inferred from the repo name and a driver line, plus dm_j8006*.c files; there's no explicit BOM. The previous season's robot (repo ROBOCON2025-8009DOG) apparently used DM-J8009, but this wasn't verified."
+    }
+  ],
+  "damiao/dm-j8009-2ec": [
+    {
+      "robot": "ROBOCON 2025 quadruped (Team 2, '8009DOG')",
+      "maker": "Suzhou University of Technology ROBOCON team",
+      "kind": "research",
+      "where": "leg joints; exact joints not stated",
+      "url": "https://github.com/Childhood-zml/ROBOCON2025-8009DOG/blob/main/README_EN.md",
+      "source_type": "community",
+      "quote": "Recommended Environment: Keil uVision5, compatible with STM32F427, matched with DM 8009 motor driver",
+      "retrieved": "2026-11-29",
+      "note": "WEAK: student competition firmware repo. 'DM 8009' is given without a suffix, so P vs non-P is unknown. The code dir is 1.Software/DM8009DOG and the 2026 repo uses dm_j8009_* control functions."
+    }
+  ]
+}

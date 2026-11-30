@@ -15,6 +15,18 @@ sources:
     type: vendor
     retrieved: 2026-11-29
     extraction: image
+  myactuator_us:
+    url: https://myactuator.us/products/rh-series/rh-17-100-e-n-d
+    type: vendor
+    retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/products/myactuator-rh17-100e-harmonic-actuator
+    type: reseller
+    retrieved: 2026-11-29
+  switch_science_com:
+    url: https://www.switch-science.com/products/10518
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   gear_ratio:
     - value: 100
@@ -221,4 +233,39 @@ attributes:
       source: myactuator_com
       quote: "* 3. The standard model does not have waterproof function for IP54, please contact sales before ordering."
       note: vendor footnote 3
+prices:
+  - seller: MyActuator USA (myactuator.us)
+    amount: 899
+    currency: USD
+    availability: in_stock
+    includes: No brake; CAN BUS + EtherCAT; dual encoder
+    quote: USD 899.00
+    note: Page names it RH-17-100-E-N-D (no 'EPS-' prefix). Peak 54 N.m, rated 35 N.m. Brake version RH-17-100-E-B-D is USD 999.00.
+    source: myactuator_us
+  - seller: OpenELAB
+    amount: 1352.34
+    currency: EUR
+    availability: in_stock
+    includes: Variant 'without brake Motor (w/o USB-CAN RJ45 Debug Board)'
+    quote: 1.352,34 €
+    note: With-brake variant 1.490,34 €. Button 'Add to cart'.
+    source: openelab_io
+  - seller: Switch Science
+    amount: 170500
+    currency: JPY
+    availability: out_of_stock
+    quote: ¥170,500 （税込）
+    note: "Listing: MyActuator RH-17-100-E-N-D. Tax-included JPY. 売り切れ, 在庫数: 0."
+    source: switch_science_com
+cad:
+  - url: https://www.myactuator.com/_files/archives/cab28a_e83c5096831240dbb0f680b9f6b2cfeb.zip?dn=RH-17-100-E-B-D%20260805.zip
+    format: other
+    container: zip
+    publisher: vendor
+    page: https://www.myactuator.com/downloads-rhseries
+    login_required: false
+    license: 'none stated; site footer: "Copyright © 2021 MYACTUATOR. ALL RIGHTS RESERVED."'
+    license_url: https://www.myactuator.com/downloads-rhseries
+    note: Only bundle published is for the brake version (E-B-D), which is longer than this no-brake unit.
+    retrieved: 2026-11-30
 notes: "Harmonic (strain-wave) pick; not an RMD-X model - vendor prefixes it 'EPS', series '(Dual encoder) RH Hollow Harmonic Series'. Two variants share one parameter column: -N- (without brake) and -B- (with brake); weight, inertia, length and through-hole differ and are split in conditions. Numeric specs are published only as a JPG spec sheet embedded in the product page (alt 'RH-17 260805-02.jpg'); values transcribed by eye from that image, quotes are row transcriptions. Transmission type from page HTML text '17 : Harmonic model' / 'RH: Reduce* Harmonic'. Oddities: Peak Torque is 54 N.m and Peak Current 7.4 A(rms), yet the stall-torque table lists 70 N.m (9.8 Arms) and 87.5 N.m (11.9 Arms) - 'peak' is below the published short-time stall points. Stall table temperature-rise column reads 15 / 7 / 35 °C (non-monotonic, as printed). Backlash is in arcsec here vs arcmin for X series. No price on the vendor page; IP: only the statement that the standard model is not IP54. Downloads page (zips, not downloaded): https://www.myactuator.com/downloads-rhseries ; accessories PDF (not read): https://www.myactuator.com/_files/ugd/cab28a_cce09dbd85294c49be922a0508f464db.pdf"

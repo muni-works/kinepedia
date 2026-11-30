@@ -1,0 +1,170 @@
+{
+ "used_in": [
+  {
+   "actuator": "ROBOTIS XL330-M288-T",
+   "robot": "Koch v1.1 (follower arm)",
+   "maker": "Jess Moss / community (Koch design)",
+   "kind": "open_source",
+   "where": "follower arm, 4 of 6 joints (the 2 XL430-W250-T take the other 2)",
+   "url": "https://github.com/jess-moss/koch-v1-1",
+   "source_type": "maker",
+   "quote": "Dynamixel XL330-M288-T | 4 | $24 | [Robotis](https://www.robotis.us/dynamixel-xl330-m288-t)",
+   "note": "The leader arm on the same BOM uses 6x XL330-M077-T."
+  },
+  {
+   "actuator": "ROBOTIS XL330-M288-T",
+   "robot": "Low-Cost Robot Arm (Koch v1.0, follower)",
+   "maker": "Alexander Koch",
+   "kind": "open_source",
+   "where": "follower arm (the 2 XL430-W250 drive the first two joints)",
+   "url": "https://github.com/AlexanderKoch-Koch/low_cost_robot",
+   "source_type": "maker",
+   "quote": "4x Dynamixel XL330-M288 | $96",
+   "note": "BOM text leaves off the -T suffix; the purchase link on the page points to the -t part. Page: 'The XL430 motors are used for the first two joints.'"
+  },
+  {
+   "actuator": "ROBOTIS XL330-M288-T",
+   "robot": "GELLO teleoperation controller",
+   "maker": "Philipp Wu et al. (UC Berkeley)",
+   "kind": "research",
+   "where": "",
+   "url": "https://arxiv.org/html/2309.13037",
+   "source_type": "maker",
+   "quote": "we use the XL-330-288T, which provides the highest gear ratio offering the most resistance",
+   "note": "The paper writes the part as 'XL-330-288T', not the exact catalog string. Read as XL330-M288-T. The paper also says 'Specifically, we used the DYNAMIXEL XL330 series.' The GELLO repo READMEs don't name the model."
+  },
+  {
+   "actuator": "ROBOTIS XL330-M288-T",
+   "robot": "EN02-OP end-effector / gripper",
+   "maker": "Westwood Robotics",
+   "kind": "open_source",
+   "where": "end-effector (7 DoF); XL330 is the low-cost option, XC330-M288-T is the default",
+   "url": "https://github.com/Westwood-Robotics/EN02-OP",
+   "source_type": "maker",
+   "quote": "The XL/XC-330-M288-T actuators take 5V as input and their communication protocal is TTL.",
+   "note": "Maker says the standard actuator is the XC-330-M288-T and the XL-330 is the lower-cost option: 'if the anticipated payload is realtively small, XL-330($26.29/ea) can be adopted for lower cost.' Typos are in the source."
+  },
+  {
+   "actuator": "ROBOTIS XL330-M288-T",
+   "robot": "ROBOTIS OMX-AI (leader and follower)",
+   "maker": "ROBOTIS",
+   "kind": "commercial",
+   "where": "leader IDs 1-5; follower IDs 14-16 (follower IDs 11-13 use XL430-W250-T; leader ID 6 uses XL330-M077-T)",
+   "url": "https://www.generationrobots.com/en/404372-robotis-omx-ai-robotic-arm.html",
+   "source_type": "vendor",
+   "quote": "ID 1–5: XL330-M288-T",
+   "note": "From the reseller spec table. Follower row: 'ID 14–16: XL330-M288-T'. The ROBOTIS pages returned HTTP 429 and were not read."
+  },
+  {
+   "actuator": "ROBOTIS XM430-W350-T",
+   "robot": "OpenMANIPULATOR-X",
+   "maker": "ROBOTIS",
+   "kind": "commercial",
+   "where": "",
+   "url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+   "source_type": "maker",
+   "quote": "| **Actuator** |  | DYNAMIXEL [XM430-W350-T](/docs/en/dxl/x/xm430-w350/) |",
+   "note": "The spec table names one actuator model. The ROBOTIS AI Manipulator e-Manual page also states that OpenMANIPULATOR-X uses XM430-W350-T."
+  },
+  {
+   "actuator": "ROBOTIS XM430-W350-T",
+   "robot": "ROBOTIS OP3",
+   "maker": "ROBOTIS",
+   "kind": "commercial",
+   "where": "",
+   "url": "https://emanual.robotis.com/docs/en/platform/op3/introduction/",
+   "source_type": "maker",
+   "quote": "| Actuator | XM430-W350-R |",
+   "note": "Variant: -R (RS-485). The spec table also lists '| DOF | 20 |' but gives no actuator count."
+  },
+  {
+   "actuator": "ROBOTIS XM430-W350-T",
+   "robot": "Interbotix WidowX 250 6DOF",
+   "maker": "Trossen Robotics",
+   "kind": "commercial",
+   "where": "waist, shoulder (x2), elbow (x2), forearm_roll, wrist_angle; wrist_rotate and gripper use XL430-W250",
+   "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html",
+   "source_type": "maker",
+   "quote": "| 2 | shoulder | XM430-W350 | 1Mbps |",
+   "note": "The Trossen table leaves off the suffix. A spec page on wevolver.com (third_party) gives the full model: 'Seven DYNAMIXEL XM430-W350-T servos combined with two DYNAMIXEL XL430-W250-T servos comprise the WidowX 250 6DOF.' (https://www.wevolver.com/specs/interbotix-widowx-250-6dof)"
+  },
+  {
+   "actuator": "ROBOTIS XM430-W350-T",
+   "robot": "Interbotix ViperX 300 6DOF",
+   "maker": "Trossen Robotics",
+   "kind": "commercial",
+   "where": "wrist_rotate (ID 8), gripper (ID 9); the other joints use XM540-W270",
+   "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300s.html",
+   "source_type": "maker",
+   "quote": "| 9 | gripper | XM430-W350 | 1Mbps |",
+   "note": "Variant: suffix not stated on the page. Also '| 8 | wrist\\_rotate | XM430-W350 | 1Mbps |'."
+  },
+  {
+   "actuator": "ROBOTIS XM430-W350-T",
+   "robot": "ALOHA",
+   "maker": "Tony Zhao et al. (Stanford)",
+   "kind": "research",
+   "where": "wrist motor for puppet arms (ID 009)",
+   "url": "https://github.com/tonyzhaozh/aloha",
+   "source_type": "maker",
+   "quote": "Open Dynamixel Wizard, and select the wrist motor for puppet arms. The name of it should be `[ID:009] XM430-W350`",
+   "note": "Variant: suffix not stated. The quote is in the step for setting max current on the gripper motors. The README doesn't name the arm models."
+  },
+  {
+   "actuator": "ROBOTIS XH540-W270-T",
+   "robot": "NimbRo-OP2X",
+   "maker": "University of Bonn AIS (NimbRo)",
+   "kind": "open_source",
+   "where": "18 joints, 34 actuators in total",
+   "url": "https://ar5iv.labs.arxiv.org/html/2010.09308",
+   "source_type": "maker",
+   "quote": "34×Robotis XH540-W270-R",
+   "note": "Variant: -R (RS-485). CONFLICT: the 2020 journal paper (this URL) says XH540-W270-R, but the Humanoids 2018 arXiv version (https://ar5iv.labs.arxiv.org/html/1810.08395) says '34 × Robotis XM-540-W270-R'. Same 2020 paper: 'A single XH540 would not be enough to sufficiently power the significantly loaded joints, such as the ankle or knee.'"
+  },
+  {
+   "actuator": "ROBOTIS MX-106T",
+   "robot": "NimbRo-OP (TeenSize)",
+   "maker": "University of Bonn AIS (NimbRo)",
+   "kind": "open_source",
+   "where": "legs, 6 per leg",
+   "url": "https://ais.uni-bonn.de/nimbro/OP/NimbRo-OP.html",
+   "source_type": "maker",
+   "quote": "6 per leg (MX-106)",
+   "note": "Variant: suffix not stated on the page."
+  },
+  {
+   "actuator": "ROBOTIS MX-106T",
+   "robot": "NimbRo-OP2",
+   "maker": "University of Bonn AIS (NimbRo)",
+   "kind": "open_source",
+   "where": "neck 2, each arm 3, each leg 13 (34 total)",
+   "url": "https://ar5iv.arxiv.org/html/1809.11144",
+   "source_type": "maker",
+   "quote": "Each leg | 13× MX-106R",
+   "note": "Variant: MX-106R (RS-485). Also: 'A single knee is composed out of eight actuators and three plastic parts.'"
+  },
+  {
+   "actuator": "ROBOTIS MX-106T",
+   "robot": "Reachy (2019/2021 arm)",
+   "maker": "Pollen Robotics",
+   "kind": "commercial",
+   "where": "arm; 1 in standard version, 3 in performance version (joint not specified)",
+   "url": "https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/arm-specs",
+   "source_type": "maker",
+   "quote": "1 Dynamixel MX-106T",
+   "note": "Performance version: '3 Dynamixel MX-106T'. The page doesn't map motors to joints. On the Pollen forum (community; https://forum.pollen-robotics.com/t/choice-of-motors/75), Pollen staff wrote: 'Yes for the arm with the gripper we have 1x MX-106, 3x MX64, 3x AX18 and 1 MX28'."
+  },
+  {
+   "actuator": "ROBOTIS MX-106T",
+   "robot": "MX-Phoenix hexapod",
+   "maker": "Kåre Halvorsen (Zenta)",
+   "kind": "research",
+   "where": "femur and tibia joints, 12 units (MX-64T in the coxa joints)",
+   "url": "https://laughingsquid.com/?p=656197",
+   "source_type": "third_party",
+   "quote": "I'll use 6 MX-64T as coxa servos and 12 MX-106T for the femur and tibia sections.",
+   "note": "Weak source: a blog article quoting the builder. One-off hobby build. 'kind' isn't really either option: it is a personal project, and no open-source release was seen."
+  }
+ ],
+ "vendor_only": []
+}

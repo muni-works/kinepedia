@@ -14,7 +14,40 @@ export type Claim = {
   note?: string;
 };
 export type TextClaim = { value: string; kind: string; source: string; quote?: string; note?: string };
-export type Price = { amount: number; currency: string; source: string; quote?: string; note?: string };
+export type Price = {
+  amount: number;
+  currency: string;
+  source: string;
+  seller?: string;
+  availability?: "in_stock" | "out_of_stock" | "backorder" | "preorder" | "discontinued" | "unknown";
+  includes?: string;
+  quote?: string;
+  note?: string;
+};
+export type Cad = {
+  url: string;
+  format: string;
+  publisher: "vendor" | "third_party";
+  page?: string;
+  container?: "zip" | "rar" | "page";
+  size?: string;
+  login_required?: boolean;
+  license?: string;
+  license_url?: string;
+  retrieved: string;
+  note?: string;
+};
+export type UsedIn = {
+  robot: string;
+  maker?: string;
+  kind?: "commercial" | "open_source" | "research";
+  where?: string;
+  url: string;
+  source_type: "maker" | "vendor" | "third_party" | "community";
+  quote: string;
+  retrieved: string;
+  note?: string;
+};
 export type Actuator = {
   id: string;
   vendor: string;
@@ -27,6 +60,8 @@ export type Actuator = {
   specs: Record<string, Claim[]>;
   attributes?: Record<string, TextClaim[]>;
   prices?: Price[];
+  cad?: Cad[];
+  used_in?: UsedIn[];
 };
 
 const files = import.meta.glob("../../data/actuators/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
@@ -37,3 +72,21 @@ export const actuators: Actuator[] = Object.values(files)
 
 export const vendorSlug = (a: Actuator) => a.id.split("/")[0];
 export const vendors = [...new Map(actuators.map((a) => [vendorSlug(a), a.vendor])).entries()].map(([slug, name]) => ({ slug, name }));
+
+export type VendorClaim = { value: string; url: string; source_type: "vendor" | "third_party"; quote: string; retrieved: string; note?: string };
+export type Vendor = {
+  slug: string;
+  name: string;
+  summary?: string;
+  facts?: Partial<Record<"legal_name" | "parent" | "headquarters" | "founded" | "product_lines", VendorClaim[]>>;
+  links?: { kind: "website" | "docs" | "github" | "gitee" | "store"; label?: string; url: string }[];
+};
+
+const vendorFiles = import.meta.glob("../../data/vendors/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+export const vendorRecords: Record<string, Vendor> = Object.fromEntries(
+  Object.values(vendorFiles).map((raw) => {
+    const v = parse(raw) as Vendor;
+    return [v.slug, v];
+  }),
+);
+

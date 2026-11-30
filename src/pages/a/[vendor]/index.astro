@@ -1,0 +1,276 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ModelViewer from "../../../components/ModelViewer.astro";
+import RecordsTable from "../../../components/RecordsTable.astro";
+import HoverCard from "../../../components/HoverCard.astro";
+import PageMeta from "../../../components/PageMeta.astro";
+import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "../../../lib/data";
+import { topTorque, headline, fmt } from "../../../lib/headline";
+import models from "../../../data/models.json";
+
+export function getStaticPaths() {
+  return vendors.map((v) => ({
+    params: { vendor: v.slug },
+    props: { name: v.name, items: actuators.filter((a) => vendorSlug(a) === v.slug) },
+  }));
+}
+
+interface Props {
+  name: string;
+  items: Actuator[];
+}
+const { name, items } = Astro.props;
+const slug = vendorSlug(items[0]);
+const glb = models as Record<string, { glb: string; source: string }>;
+
+const record = vendorRecords[slug];
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+const dollars = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+
+// facts from the vendor record (sourced), then stats worked out from the actuator records
+const fact = (key: "headquarters" | "founded" | "parent" | "legal_name") => record?.facts?.[key]?.[0];
+const tops = items.map((a) => topTorque(a)?.value).filter((v): v is number => v !== undefined);
+const usd = items
+  .map((a) => (a.prices ?? []).filter((p) => p.currency === "USD").sort((x, y) => x.amount - y.amount)[0]?.amount)
+  .filter((v): v is number => v !== undefined);
+const range = (xs: number[], f: (n: number) => string) =>
+  xs.length ? (Math.min(...xs) === Math.max(...xs) ? f(Math.min(...xs)) : `${f(Math.min(...xs))}–${f(Math.max(...xs))}`) : null;
+const cells = [
+  fact("headquarters") && { k: "Headquarters", v: fact("headquarters")!.value, src: fact("headquarters") },
+  fact("founded") && { k: "Founded", v: fact("founded")!.value, src: fact("founded") },
+  fact("parent") && { k: "Parent", v: fact("parent")!.value, src: fact("parent") },
+  range(tops, fmt) && { k: "Top torque", v: range(tops, fmt)!, unit: "N·m" },
+  range(usd, dollars) && { k: "Price, from", v: range(usd, dollars)! },
+].filter((c) => !!c) as { k: string; v: string; unit?: string; src?: { url: string; quote: string } }[];
+// links as uniform named buttons: one word per kind, and a short qualifier only when a vendor has several of a kind
+const LINK_LABEL: Record<string, string> = { website: "Website", docs: "Docs", github: "GitHub", gitee: "Gitee", store: "Store" };
+const KIND_ORDER = ["website", "docs", "github", "gitee", "store"];
+const qualifier = (url: string, kind: string, first: string) => {
+  const u = new URL(url);
+  const h = u.hostname.replace(/^www\./, "");
+  if (kind === "store") {
+    if (h.includes("aliexpress")) return "AliExpress";
+    if (h.includes("taobao")) return "Taobao";
+    if (h.includes("amazon")) return "Amazon";
+    if (h.endsWith(".us")) return "US";
+    if (h.endsWith(".jp")) return "Japan";
+    if (h.endsWith(".cn")) return "China";
+  }
+  const seg = (u.pathname.split("/").filter(Boolean).pop() ?? "").replace(/\.\w+$/, "");
+  const NAMED: Record<string, string> = { "downloads-sdk": "SDK", "downloads-xseries": "X series", "downloads-rhseries": "RH series", "open-source": "Open source" };
+  if (NAMED[seg]) return NAMED[seg];
+  if (/download/.test(seg)) return "Downloads";
+  if (h !== new URL(first).hostname.replace(/^www\./, "")) return h;
+  const words = seg.replace(/[-_]/g, " ");
+  return words ? words[0].toUpperCase() + words.slice(1) : h;
+};
+const links = KIND_ORDER.flatMap((kind) => {
+  const ofKind = (record?.links ?? []).filter((l) => l.kind === kind);
+  return ofKind.map((l, i) => ({
+    url: l.url,
+    text: i === 0 && kind !== "store" ? LINK_LABEL[kind] : i === 0 ? (ofKind.length > 1 ? "Store" : qualifier(l.url, kind, l.url) === new URL(l.url).hostname.replace(/^www\./, "") ? "Store" : `Store · ${qualifier(l.url, kind, l.url)}`) : `${LINK_LABEL[kind]} · ${qualifier(l.url, kind, ofKind[0].url)}`,
+  }));
+});
+
+const summary = (a: Actuator) => {
+  const top = topTorque(a);
+  const mass = headline(a, "mass_g");
+  const price = a.prices?.length ? [...a.prices].sort((x, y) => x.amount - y.amount)[0] : null;
+  return [
+    top && `${fmt(top.value)} N·m ${top.basis}`,
+    mass && `${fmt(mass.value)} g`,
+    price && `from ${Math.round(price.amount).toLocaleString("en-US", { style: "currency", currency: price.currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 })}`,
+  ].filter(Boolean);
+};
+---
+
+<Base crumbs={[slug]} title={`${name} actuators — actuator.wiki`} description={`${items.length} ${name} actuators with sourced specs, prices and 3D models.`}>
+  <header class="head">
+    <h1 class="display">{name}</h1>
+    {record?.summary && <p class="reading">{record.summary}</p>}
+  </header>
+
+  <section class="facts">
+    {
+      cells.map((c) => (
+        <div class="cell">
+          <p class="k">{c.k}</p>
+          <p class="v" title={c.src ? `“${c.src.quote}” — ${host(c.src.url)}` : undefined}>
+            {c.v}
+            {c.unit && <small>{c.unit}</small>}
+          </p>
+        </div>
+      ))
+    }
+  </section>
+  {
+    record?.links?.length && (
+      <nav class="links" aria-label={`${name} links`}>
+        {links.map((l) => (
+          <a class="btn" href={l.url} rel="noopener" title={l.url}>
+            {l.text}
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </nav>
+    )
+  }
+
+  <section class="models">
+    {
+      items.map((a) => (
+        <article class="card">
+          {glb[a.id] ? (
+            <ModelViewer src={glb[a.id].glb} label={`${a.model}${a.variant ? ` ${a.variant}` : ""}`} alt={`3D model of the ${name} ${a.model}`} />
+          ) : (
+            <figure class="frame empty">
+              <div class="frame-bar">{`${a.model}${a.variant ? ` ${a.variant}` : ""}`}</div>
+              <p class="meta">no 3D model published</p>
+            </figure>
+          )}
+          <a class="link" href={`/a/${a.id}/`}>
+            <span class="model">{a.model}</span>
+            <span class="meta">{summary(a).join(" · ")}</span>
+          </a>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="table">
+    <RecordsTable items={items} showVendor={false} />
+  </section>
+  <PageMeta path={`data/vendors/${slug}.yaml`} record={slug} />
+  <HoverCard />
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(40px, 7vw, 88px);
+  }
+  .head .display {
+    font-size: clamp(40px, 7.5vw, 88px);
+  }
+  .head .reading {
+    margin: 16px 0 0;
+    color: var(--label);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    margin-top: 32px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .cell {
+    background: var(--bg);
+    padding: 12px 16px 10px;
+    min-width: 0;
+  }
+  .cell p {
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cell .k {
+    font: 500 12px/18px var(--sans);
+    color: var(--label);
+  }
+  .cell .v {
+    margin-top: 4px;
+    font: 500 18px/24px var(--mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .cell .v[title] {
+    cursor: help;
+  }
+  .cell .v small {
+    font-size: 13px;
+    color: var(--label);
+    margin-left: 4px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 0;
+  }
+  /* Pilot Light bordered (secondary) button */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--text);
+    font: 500 13px/30px var(--sans);
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn span {
+    font-family: var(--mono);
+    color: var(--label);
+  }
+  .btn:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .btn:hover span {
+    color: var(--bg);
+  }
+  .models {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 32px 24px;
+    margin-top: 40px;
+  }
+  .card :global(.stage) {
+    aspect-ratio: 4 / 3;
+  }
+  .frame.empty {
+    margin: 0;
+    border: 1px solid var(--line-hi);
+    background: var(--surface);
+  }
+  .frame.empty .frame-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 8px;
+    background: var(--line-hi);
+    color: var(--bg);
+    font: 500 12px/24px var(--mono);
+  }
+  .frame.empty .meta {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+  }
+  .link {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    text-decoration: none;
+  }
+  .link .model {
+    font: 600 18px/24px var(--sans);
+    letter-spacing: -0.01em;
+  }
+  .link:hover .model {
+    text-decoration: underline;
+  }
+  .link .meta {
+    font-size: 13px;
+  }
+  .table {
+    margin-top: 72px;
+  }
+</style>

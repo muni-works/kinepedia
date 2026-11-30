@@ -3,6 +3,10 @@ import Base from "../../../layouts/Base.astro";
 import { actuators, vendorSlug, type Actuator, type Claim } from "../../../lib/data";
 import { headline, topTorque, torqueDensity, fmt } from "../../../lib/headline";
 import { SPECS, ATTRIBUTES, INTERFACES } from "../../../lib/specs";
+import { correctionUrl } from "../../../lib/wiki";
+import ModelViewer from "../../../components/ModelViewer.astro";
+import PageMeta from "../../../components/PageMeta.astro";
+import models from "../../../data/models.json";
 
 export function getStaticPaths() {
   return actuators.map((a) => {
@@ -38,21 +42,103 @@ const conditions = (c: Claim) =>
     c.conditions?.temperature_c !== undefined && `${c.conditions.temperature_c} °C`,
     c.conditions?.side && `${c.conditions.side} side`,
   ].filter(Boolean) as string[];
+// the source's own words, shown on hover over its link
+const tip = (quote?: string, note?: string) => [quote && `“${quote}”`, note].filter(Boolean).join("\n") || undefined;
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 const claimCount = Object.values(a.specs).flat().length;
-const specLine = [a.vendor, a.variant].filter(Boolean);
+const model = (models as Record<string, { glb: string; source: string }>)[a.id];
+// one entry per robot, however many sources back it
+const usedIn = Object.values(
+  (a.used_in ?? []).reduce<Record<string, { robot: string; rows: NonNullable<typeof a.used_in> }>>((acc, u) => {
+    (acc[u.robot] ??= { robot: u.robot, rows: [] }).rows.push(u);
+    return acc;
+  }, {}),
+);
+// where to buy: one row per listing, in-stock first, then by currency and price
+const money = (amount: number, currency: string, digits?: number) =>
+  amount.toLocaleString("en-US", {
+    style: "currency",
+    currency,
+    currencyDisplay: "narrowSymbol",
+    ...(digits !== undefined ? { minimumFractionDigits: digits, maximumFractionDigits: digits } : {}),
+  });
+const STOCK: Record<string, string> = {
+  in_stock: "in stock",
+  out_of_stock: "out of stock",
+  backorder: "backorder",
+  preorder: "preorder",
+  discontinued: "discontinued",
+  unknown: "",
+};
+const listings = (a.prices ?? [])
+  .map((p) => ({ ...p, src: a.sources[p.source], seller: p.seller ?? host(a.sources[p.source].url) }))
+  .sort(
+    (x, y) =>
+      Number(x.availability !== undefined && x.availability !== "in_stock") - Number(y.availability !== undefined && y.availability !== "in_stock") ||
+      Number(x.currency !== "USD") - Number(y.currency !== "USD") ||
+      x.currency.localeCompare(y.currency) ||
+      x.amount - y.amount,
+  );
+const cheapest = listings.find((l) => l.availability === undefined || l.availability === "in_stock") ?? listings[0];
+const sellerCount = new Set(listings.map((l) => l.seller)).size;
+// claims that agree (same value, same conditions) share one row, with every source listed
+const sameValue = (claims: Claim[]) =>
+  Object.values(
+    claims.reduce<Record<string, Claim[]>>((acc, c) => {
+      (acc[JSON.stringify([c.value, c.conditions ?? {}])] ??= []).push(c);
+      return acc;
+    }, {}),
+  );
 const transmission = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null;
 ---
 
-<Base title={`${name} — actuator.wiki`} description={`Sourced specs for the ${name} actuator: ${claimCount} claims with the vendor's wording and a quote for each.`}>
-  <nav class="crumb meta"><a href="/">records</a> ▸ {slug} ▸ {a.id.split("/")[1]}</nav>
+<Base crumbs={[{ label: slug, href: `/a/${slug}/` }, a.id.split("/")[1]]} title={`${name} — actuator.wiki`} description={`Sourced specs for the ${name} actuator: ${claimCount} claims with the vendor's wording and a quote for each.`}>
 
   <header class="head">
+    {
+      cheapest && (
+        <a class="price-tag" href="#buy">
+          <span class="k">{listings.length > 1 ? "from" : "price"}</span>
+          <span class="amount">{money(Math.round(cheapest.amount), cheapest.currency, 0)}</span>
+          <span class="k">
+            {sellerCount} {sellerCount === 1 ? "seller" : "sellers"} ↓
+          </span>
+        </a>
+      )
+    }
+    <h2 class="maker"><a href={`/a/${slug}/`}>{a.vendor}</a></h2>
     <h1 class="display">{a.model}</h1>
-    <p class="meta">
-      {[...specLine, transmission ?? "drive not stated", a.interfaces?.length ? a.interfaces.map((i) => INTERFACES[i] ?? i).join(", ") : null, `${claimCount} claims`].filter(Boolean).join(" · ")}
-    </p>
+    <ul class="tags">
+      {
+        a.variant && (
+          <li class="chip" title="Variant">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2h5l3 3v5H2z" /></svg>
+            {a.variant}
+          </li>
+        )
+      }
+      <li class="chip" title="Transmission">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2" /><circle cx="6" cy="6" r="4.5" stroke-dasharray="2 1.6" /></svg>
+        {transmission ?? "drive not stated"}
+      </li>
+      {
+        a.interfaces?.map((i) => (
+          <li class="chip" title="Interface">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10M3 3v6M9 3v6" /></svg>
+            {INTERFACES[i] ?? i}
+          </li>
+        ))
+      }
+    </ul>
   </header>
+
+  {
+    model && (
+      <section class="viewer">
+        <ModelViewer src={model.glb} label={model.source} alt={`3D model of the ${name}`} />
+      </section>
+    )
+  }
 
   <section class="readouts">
     {
@@ -63,71 +149,98 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
             {fmt(t.h.value)}
             <small>{t.unit}</small>
           </p>
-          {(t.h.reseller || t.h.voltage !== undefined || t.h.disputed) && (
-            <p class="k">{[t.h.reseller && "reseller figure", t.h.voltage !== undefined && `at ${t.h.voltage} V`, t.h.disputed && `${t.h.total} claims disagree`].filter(Boolean).join(" · ")}</p>
-          )}
+          <p class="sub">
+            {[t.h.voltage !== undefined && `at ${t.h.voltage} V`, t.h.reseller && "reseller figure", t.h.disputed && `${t.h.total} claims disagree`].filter(Boolean).join(" · ")}
+          </p>
         </div>
       ))
     }
     {
       density && (
         <div class="ro-card">
-          <p class="k">Torque density, derived</p>
+          <p class="k">Torque density</p>
           <p class="val">
             {fmt(Number(density.value.toPrecision(3)))}
             <small>N·m/kg</small>
           </p>
-          <p class="k">
-            {fmt(density.torque.value)} N·m {density.torque.basis} ÷ {fmt(density.mass.value / 1000)} kg
+          <p class="sub" title={`Derived: ${density.torque.basis} torque ÷ mass`}>
+            {fmt(density.torque.value)} N·m ÷ {fmt(density.mass.value / 1000)} kg
           </p>
         </div>
       )
     }
   </section>
 
+  {
+    listings.length > 0 && (
+      <section class="buy" id="buy">
+        <ul>
+          {listings.map((l) => (
+            <li>
+              <a class="seller" href={l.src.url} rel="noopener nofollow" title={l.quote ? `“${l.quote}”` : undefined}>
+                {l.seller}
+              </a>
+              <span class="what">{[l.includes, l.src.type === "vendor" ? "vendor store" : null].filter(Boolean).join(" · ")}</span>
+              {l.availability && STOCK[l.availability] && <span class:list={["chip", { warn: l.availability !== "in_stock" }]}>{STOCK[l.availability]}</span>}
+              <span class="amount">
+                {money(l.amount, l.currency)}
+                <small>{l.currency}</small>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="meta">as listed {listings[0].src.retrieved} · not converted between currencies</p>
+      </section>
+    )
+  }
+
+
   <section class="block">
     <div class="claims">
       {
         specKeys.map((key) => {
-          const spec = SPECS[key] ?? { label: key, unit: "" };
-          const pick = headline(a, key);
+          const spec = SPECS[key] ?? { label: key, unit: "", desc: "" };
           return (
             <section class="spec" id={key}>
               <h3>
                 {spec.label}
-                <span>{key}</span>
+                <span>{spec.desc}</span>
+                <a class="fix" href={correctionUrl({ record: a.id, field: key, current: [...new Set(a.specs[key].map((c) => `${fmt(c.value)} ${spec.unit}`.trim()))].join(", ") })} rel="noopener">
+                  suggest a fix
+                </a>
               </h3>
               <ul>
-                {a.specs[key].map((c) => {
-                  const src = a.sources[c.source];
+                {sameValue(a.specs[key]).map((group) => {
+                  const c = group[0];
                   return (
                     <li>
                       <div class="num">
-                        <span class="mk" aria-hidden="true" title={pick?.claim === c ? "Used in tables" : undefined}>{pick?.claim === c ? "■" : ""}</span>
-                        {pick?.claim === c && <span class="sr">Used in tables:</span>}
-                        {fmt(c.value)}
-                        <small>{spec.unit}</small>
-                      </div>
-                      <div class="body">
-                        {conditions(c).length > 0 && (
-                          <p class="stated">
-                            {conditions(c).map((x) => (
-                              <span class="chip">{x}</span>
-                            ))}
-                          </p>
-                        )}
-                        {c.quote && <p class="quote">“{c.quote}”</p>}
-                        {c.note && <p class="note">{c.note}</p>}
+                        <span class="v">
+                          {fmt(c.value)}
+                          <small>{spec.unit}</small>
+                        </span>
+                        {conditions(c).map((x) => (
+                          <span class="chip">{x}</span>
+                        ))}
                       </div>
                       <div class="src">
-                        <a href={src.url} rel="noopener nofollow">{host(src.url)}</a>
-                        {src.type !== "vendor" && <span class="chip">{src.type}</span>}
-                        {src.extraction === "image" && (
-                          <span class="chip" title="Read from an image on the page; the quote is a transcription">
-                            from image
-                          </span>
-                        )}
-                        {c.kind !== "claimed" && <span class="chip">{c.kind}</span>}
+                        {group.map((g) => {
+                          const src = a.sources[g.source];
+                          return (
+                            <span class="one">
+                              <a href={src.url} rel="noopener nofollow" title={tip(g.quote, g.note)}>
+                                {host(src.url)}
+                              </a>
+                              {src.type !== "vendor" && <span class="chip">{src.type}</span>}
+                              {src.extraction === "image" && (
+                                <span class="chip" title="Read from an image on the page; the quote is a transcription">
+                                  from image
+                                </span>
+                              )}
+                              {g.kind !== "claimed" && <span class="chip">{g.kind}</span>}
+                            </span>
+                          );
+                        })}
                       </div>
                     </li>
                   );
@@ -147,19 +260,15 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
           {Object.entries(a.attributes).map(([key, list]) => (
             <section class="spec">
               <h3>
-                {ATTRIBUTES[key] ?? key}
-                <span>{key}</span>
+                {ATTRIBUTES[key]?.label ?? key}
+                <span>{ATTRIBUTES[key]?.desc}</span>
               </h3>
               <ul>
                 {list.map((c) => (
                   <li>
                     <div class="num text">{c.value}</div>
-                    <div class="body">
-                      {c.quote && <p class="quote">“{c.quote}”</p>}
-                      {c.note && <p class="note">{c.note}</p>}
-                    </div>
                     <div class="src">
-                      <a href={a.sources[c.source].url} rel="noopener nofollow">
+                      <a href={a.sources[c.source].url} rel="noopener nofollow" title={tip(c.quote, c.note)}>
                         {host(a.sources[c.source].url)}
                       </a>
                       {a.sources[c.source].type !== "vendor" && <span class="chip">{a.sources[c.source].type}</span>}
@@ -175,115 +284,356 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
     )
   }
 
+
+
   {
-    a.prices?.length && (
+    a.cad?.length && (
       <section class="block">
-        <div class="claims">
-          <section class="spec">
-            <h3>
-              Listed price
-              <span>prices</span>
-            </h3>
-            <ul>
-              {a.prices.map((p) => (
-                <li>
-                  <div class="num">
-                    <span class="mk" aria-hidden="true" />
-                    {p.amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                    <small>{p.currency}</small>
-                  </div>
-                  <div class="body">
-                    {p.quote && <p class="quote">“{p.quote}”</p>}
-                    {p.note && <p class="note">{p.note}</p>}
-                  </div>
-                  <div class="src">
-                    <a href={a.sources[p.source].url} rel="noopener nofollow">
-                      {host(a.sources[p.source].url)}
-                    </a>
-                    {a.sources[p.source].type !== "vendor" && <span class="chip">{a.sources[p.source].type}</span>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
+        <section class="spec">
+          <h3>
+            3D model
+            <span>The vendor's CAD file</span>
+          </h3>
+          <ul>
+            {a.cad.map((m) => (
+              <li>
+                <div class="num">
+                  <span class="v">
+                    {m.format === "other" ? "3D" : m.format.toUpperCase()}
+                    {m.container && <small>in {m.container}</small>}
+                  </span>
+                  {m.note && <span class="aside">{m.note}</span>}
+                </div>
+                <div class="src">
+                  <a href={m.url} rel="noopener nofollow" title={m.license ? `Licence: ${m.license}` : undefined}>
+                    {host(m.url)}
+                  </a>
+                  {m.publisher !== "vendor" && <span class="chip">third party</span>}
+                  {m.size && <span class="when">{m.size}</span>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       </section>
     )
   }
 
-  <section class="block">
-    <section class="spec">
-      <h3>
-        Sources
-        <span>sources</span>
-      </h3>
-      <ul class="sources">
+  {
+    usedIn.length > 0 && (
+      <section class="robots">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Robot</th>
+              <th scope="col">Maker</th>
+              <th scope="col">Where</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {usedIn.map((g) => (
+              <tr>
+                <th scope="row">{g.robot}</th>
+                <td>{g.rows[0].maker}</td>
+                <td>{g.rows.find((u) => u.where)?.where}</td>
+                <td class="links">
+                  {g.rows.map((u) => (
+                    <span>
+                      <a href={u.url} rel="noopener nofollow" title={tip(u.quote)}>
+                        {host(u.url)}
+                      </a>
+                      {u.source_type !== "maker" && <span class="chip">{u.source_type.replace("_", " ")}</span>}
+                    </span>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    )
+  }
+  <section class="sources-list">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Source</th>
+          <th scope="col">Read</th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
         {
           Object.values(a.sources).map((s) => (
-            <li>
-              <a href={s.url} rel="noopener nofollow">
-                {s.url}
-              </a>
-              {s.type !== "vendor" && <span class="chip">{s.type}</span>}
-              {s.extraction === "image" && <span class="chip">from image</span>}
-              <span class="when">read {s.retrieved}</span>
-            </li>
+            <tr>
+              <td class="url">
+                <a href={s.url} rel="noopener nofollow">
+                  {s.url.replace(/^https?:\/\/(www\.)?/, "")}
+                </a>
+              </td>
+              <td class="when">{s.retrieved}</td>
+              <td class="tags">
+                {s.type !== "vendor" && <span class="chip">{s.type}</span>}
+                {s.extraction === "image" && <span class="chip">from image</span>}
+              </td>
+            </tr>
           ))
         }
-      </ul>
-    </section>
+      </tbody>
+    </table>
   </section>
+  <PageMeta path={`data/actuators/${a.id}.yaml`} record={a.id} />
 </Base>
 
 <style>
-  .crumb {
+  .head {
+    position: relative;
     padding-top: clamp(40px, 7vw, 88px);
-    margin: 0;
   }
-  .crumb a {
-    color: inherit;
+  .maker a {
+    text-decoration: none;
+  }
+  .maker a:hover {
+    color: var(--text);
+  }
+  .maker {
+    font: 500 clamp(18px, 2.2vw, 24px) / 1.2 var(--sans);
+    letter-spacing: -0.01em;
+    color: var(--label);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+  .tags .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    font: 500 12px/18px var(--mono);
+  }
+  .tags svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+  }
+  .price-tag {
+    float: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-top: 10px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .price-tag .k {
+    font: 400 13px/18px var(--mono);
+    color: var(--label);
+  }
+  .price-tag .amount {
+    font: 500 40px/46px var(--mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .price-tag:hover .amount {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .buy {
+    margin-top: 40px;
+  }
+  .sources-list {
+    margin-top: 56px;
+    overflow-x: auto;
+  }
+  .sources-list table {
+    border-collapse: collapse;
+    width: 100%;
+    font: 400 13px/20px var(--mono);
+  }
+  .sources-list th {
+    text-align: left;
+    font: 600 11px/20px var(--mono);
+    color: var(--label);
+    padding: 0 16px 6px 0;
+  }
+  .sources-list td {
+    padding: 3px 16px 3px 0;
+    vertical-align: top;
+  }
+  .sources-list .url {
+    overflow-wrap: anywhere;
+  }
+  .sources-list .when {
+    color: var(--label);
+    white-space: nowrap;
+    width: 1%;
+  }
+  .sources-list .tags {
+    white-space: nowrap;
+    width: 1%;
+  }
+  .sources-list .tags .chip {
+    vertical-align: top;
+    margin-top: 1px;
+  }
+  .sources-list .tags .chip + .chip {
+    margin-left: 6px;
+  }
+  .robots {
+    margin-top: 72px;
+    overflow-x: auto;
+  }
+  .robots table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 640px;
+    font: 400 13px/20px var(--mono);
+  }
+  .robots thead th {
+    text-align: left;
+    font: 600 11px/20px var(--mono);
+    color: var(--label);
+    padding: 0 16px 6px 0;
+  }
+  .robots tbody th,
+  .robots td {
+    text-align: left;
+    vertical-align: top;
+    padding: 5px 16px 5px 0;
+  }
+  .robots tbody th {
+    font: 500 14px/20px var(--sans);
+    width: 30%;
+  }
+  .robots td {
+    color: var(--label);
+  }
+  .robots .links {
+    white-space: nowrap;
+    color: var(--text);
+  }
+  .robots .links > span {
+    display: block;
+  }
+  .robots .links .chip {
+    margin-left: 6px;
+  }
+  .robots tbody tr:hover {
+    background: var(--raised);
+  }
+  .buy ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .buy li {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 6px 0;
+  }
+  .buy .seller {
+    font: 500 16px/24px var(--sans);
+  }
+  .buy .what {
+    font: 400 13px/20px var(--mono);
+    color: var(--label);
+  }
+  .buy .amount {
+    font: 500 20px/24px var(--mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .buy .amount small {
+    font-size: 12px;
+    color: var(--label);
+    margin-left: 6px;
+  }
+  .buy > .meta {
+    margin: 8px 0 0;
+    font-size: 12px;
+  }
+  .buy {
+    margin-bottom: 72px;
+  }
+  .spec .num .aside {
+    flex-basis: 100%;
+    font: 400 12.5px/18px var(--sans);
+    color: var(--label);
+  }
+  .spec .num .url {
+    font: 400 13px/20px var(--mono);
+    overflow-wrap: anywhere;
   }
   .head .display {
     font-size: clamp(40px, 7.5vw, 88px);
-    margin-top: 14px;
+    margin-top: 6px;
     overflow-wrap: anywhere;
   }
   .head .meta {
     margin: 18px 0 0;
   }
   /* Readout: machine card, line box, mono readout value */
+  /* one strip of readouts: hairline dividers, every card the same three lines */
   .readouts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 10px;
-    margin-top: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    margin-top: 24px;
+    background: var(--line);
+    border: 1px solid var(--line);
   }
   .ro-card {
-    border: 1px solid var(--line);
-    padding: 10px 18px;
+    background: var(--bg);
+    padding: 12px 16px 10px;
+    min-width: 0;
   }
   .ro-card p {
     margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .ro-card .k {
-    font: 600 11px/20px var(--mono);
+    font: 500 12px/18px var(--sans);
     color: var(--label);
   }
   .ro-card .val {
-    font: 500 32px/40px var(--mono);
+    margin-top: 4px;
+    font: 500 28px/34px var(--mono);
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+    letter-spacing: -0.02em;
   }
   .ro-card .val small {
-    font-size: 14px;
+    font-size: 13px;
+    letter-spacing: 0;
     color: var(--label);
-    margin-left: 6px;
+    margin-left: 4px;
   }
   .ro-card .val.attention {
     color: var(--warn);
   }
+  .ro-card .sub {
+    min-height: 16px;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
   .block {
     margin-top: 28px;
+  }
+  .viewer {
+    margin-top: 40px;
   }
   .readouts + .block {
     margin-top: 56px;
@@ -299,9 +649,29 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
   .spec h3 {
     font: 500 14px/20px var(--sans);
   }
+  /* per-value correction link: quiet until the row is hovered or the link is focused */
+  .spec h3 .fix {
+    display: inline-block;
+    margin-top: 4px;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+    opacity: 0;
+    transition: opacity 80ms var(--ease);
+  }
+  .spec:hover h3 .fix,
+  .spec h3 .fix:focus-visible {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .spec h3 .fix {
+      opacity: 1;
+    }
+  }
   .spec h3 span {
     display: block;
-    font: 400 11px/20px var(--mono);
+    font: 400 12px/17px var(--sans);
+    margin-top: 2px;
+    max-width: 22ch;
     color: var(--label);
     overflow-wrap: anywhere;
   }
@@ -312,17 +682,38 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
   }
   .spec li {
     display: grid;
-    grid-template-columns: 150px minmax(0, 1fr) 200px;
+    grid-template-columns: minmax(0, 1fr) 200px;
     gap: 18px;
     margin-top: 14px;
   }
   .spec li:first-child {
     margin-top: 0;
   }
+  .spec li.wide {
+    grid-template-columns: 150px minmax(0, 1fr) 200px;
+  }
   .spec .num {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+    align-self: start;
+    gap: 2px 8px;
     font: 500 15px/20px var(--mono);
     font-variant-numeric: tabular-nums;
+  }
+  .spec .num .v {
     white-space: nowrap;
+  }
+  .src .one {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    align-items: center;
+    width: 100%;
+  }
+  .src a[title] {
+    cursor: help;
   }
   .spec .num.text {
     font: 400 14px/20px var(--sans);
@@ -333,17 +724,6 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
     font-weight: 400;
     color: var(--label);
     margin-left: 5px;
-  }
-  .mk {
-    display: inline-block;
-    width: 18px;
-  }
-  .sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
   .body p {
     margin: 0;
@@ -360,6 +740,7 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
     color: var(--text);
   }
   .quote {
+    font: 400 13px/20px var(--mono);
     color: var(--label);
     overflow-wrap: anywhere;
   }
@@ -397,6 +778,27 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
   }
   .sources .when {
     color: var(--label);
+  }
+  @media (max-width: 640px) {
+    .price-tag {
+      float: none;
+      align-items: flex-start;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 8px;
+      margin: 0 0 6px;
+    }
+    .price-tag .amount {
+      font-size: 28px;
+      line-height: 34px;
+    }
+    .buy li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .buy .what {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
   }
   @media (max-width: 860px) {
     .spec {

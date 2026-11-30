@@ -14,6 +14,22 @@ sources:
     url: https://www.robstride.com/products/robStride00
     type: vendor
     retrieved: 2026-11-29
+  seeedstudio_com:
+    url: https://www.seeedstudio.com/Robostride-00-Actuator-p-6664.html
+    type: reseller
+    retrieved: 2026-11-29
+  openelab_io:
+    url: https://openelab.io/products/robstride00-qdd-14n-m-integrated-joint-motor-module?variant=45204060668102
+    type: reseller
+    retrieved: 2026-11-29
+  pakronics_com_au:
+    url: https://www.pakronics.com.au/products/robstride-00-qdd-14n-m-integrated-actuator-module-ss100083284
+    type: reseller
+    retrieved: 2026-11-29
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/robstride-00
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   peak_torque_nm:
     - value: 14
@@ -216,4 +232,89 @@ prices:
     source: robstride_com
     quote: RobStride 00 QDD 14N.m integrated actuator $125
     note: list price shown in page header ('$'); currency symbol only, vendor site; page links to Amazon and Seeed for ordering
+  - seller: Seeed Studio
+    amount: 125
+    currency: USD
+    availability: in_stock
+    includes: XT30(2+2) cable x1
+    quote: USD$125.00
+    note: "Server-rendered page shows 'USD$125.00' (CN/DE price, JSON-LD). Warehouse grid: CN and DE selectable in stock. The US warehouse shows '$139.99' and is on backorder: 'Estimated Warehouse Arrival: Dec 15, 2026'. robstride.com links here."
+    source: seeedstudio_com
+  - seller: OpenELAB
+    amount: 149.44
+    currency: EUR
+    availability: in_stock
+    quote: 149,44 €
+    note: "'Motor (w/o Debug Board)' variant. Sale price incl. VAT (regular price 166,05 €). Stock: [EU] Munich 14 available, [US] New Jersey 0 available."
+    source: openelab_io
+  - seller: Pakronics (Australia)
+    amount: 282.85
+    currency: AUD
+    availability: in_stock
+    quote: A$282.85
+    note: Inc. GST. The page says '37 units ships in 7 to 10 days'. SKU SS100083284 matches Seeed's SKU, so this looks like Seeed distribution.
+    source: pakronics_com_au
+  - seller: Robotics Center (roboticscenter.ai)
+    amount: 198
+    currency: USD
+    availability: in_stock
+    quote: $198.00
+    note: Big markup over the $125 list price. A search snippet seen earlier showed $125 for this page, so prices here seem to change; only the value read on the page is recorded.
+    source: roboticscenter_ai
+cad:
+  - url: https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS00/RS00-20261117.stp
+    format: step
+    publisher: vendor
+    page: https://github.com/RobStride/Product_Information
+    size: 9.4 MiB
+    login_required: false
+    license: none stated (no LICENSE file in the repository)
+    license_url: https://github.com/RobStride/Product_Information
+    retrieved: 2026-11-30
+used_in:
+  - robot: K-Bot
+    maker: K-Scale Labs
+    kind: open_source
+    where: wrist (2 units)
+    url: https://github.com/kscalelabs/robstride/blob/master/python/robstride_driver/cli.py
+    source_type: maker
+    quote: '15: "RS00", # dof_left_wrist_00 ... 25: "RS00", # dof_right_wrist_00'
+    retrieved: 2026-11-29
+    note: 'Docs table: "| Robstride RS00 | 2 | 5 Nm | 14 Nm | 0.31 kg | 10:1 |" (https://github.com/kscalelabs/docs/blob/master/docs/robots/k-bot/mechanical.md).'
+  - robot: LeRobot Humanoid
+    maker: Virgile Batto / Hugging Face LeRobot
+    kind: open_source
+    where: torso (2 units)
+    url: https://github.com/Virgileboat/lerobot-humanoid-hardware
+    source_type: maker
+    quote: torso motor RobStride O0 actuator 2 125.00 250.00
+    retrieved: 2026-11-29
+    note: BOM writes 'RobStride O0' (letter O), read as RS00.
+  - robot: reBot Arm B601-RS
+    maker: Seeed Studio
+    kind: commercial
+    where: wrist joints
+    url: https://huggingface.co/docs/lerobot/rebot_b601
+    source_type: third_party
+    quote: B601-RS rs RobStride (rs-06 base, rs-00 wrists) Native CAN
+    retrieved: 2026-11-29
+    note: LeRobot (Hugging Face) integration docs, not Seeed's own page. A reseller blog (openelab.io) also says the B601-RS BOM lists four RS00 and three RS06; not read in full.
+  - robot: Primo
+    maker: Alessio Pagliai (community)
+    kind: open_source
+    where: shoulder yaw and wrists (8 units)
+    url: https://github.com/AlessioPagliai/primo
+    source_type: maker
+    quote: RS00 ×8 shoulder yaw and wrists
+    retrieved: 2026-11-29
+    note: Design stage, not built.
+  - robot: Berkeley Humanoid Lite V2 (lite_biped legs)
+    maker: Berkeley Humanoids (UC Berkeley)
+    kind: open_source
+    where: ankle yaw and ankle pitch (4 units on the biped)
+    url: https://github.com/berkeley-humanoids/lite_description/blob/main/lite_description/robots/lite_biped/cad/ros2_control.json
+    source_type: maker
+    quote: '{"name": "left_ankle_yaw", "group": "left_leg", "can_id": 35, "model": "rs-00", "direction": 1, "torque_limit": 14.0, "current_limit": 16},'
+    retrieved: 2026-11-29
+    note: Maker's ros2_control config. The same file has left_ankle_pitch rs-00, with right side mirrored. The other leg joints use rs-06 (hip pitch/roll, knee), rs-02 (hip yaw) and rs-05 (ankle roll). Upper body (lite_dummy/lite_bimanual) not checked.
 notes: "Vendor names it 'RobStride 00'. Transmission type is not named on this page (only 'reducer', 10:1, machined steel gears), so transmission_type left null. Vendor uses 'Peak Load'/'Rated Load' in tables and 'peak torque' in prose. Page lists Encoder Number 2 but Encoder Resolution '14bit(Single Absolute)' - unclear how the two encoders are arranged. No IP rating and no rated power on this page. Quotes: the spec table renders label and value as adjacent cells; quotes join them with a single space ('Label Value'). Page is a JS-rendered SPA (read via rendered browser text on 2026-11-29); plain HTTP fetch returns an empty shell. Not in the page's text: backlash, rotor/output inertia, stall torque, peak-torque duration. The page's 'Product Performance Characteristics' section is canvas-rendered charts with no extractable numbers (not recorded as facts). Official manuals are offered through https://www.robstride.com/download (JS-triggered downloads; direct PDF URLs not exposed as links; not downloaded or read)."

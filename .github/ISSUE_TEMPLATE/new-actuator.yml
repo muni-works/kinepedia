@@ -1,0 +1,32 @@
+name: New actuator
+description: Suggest an actuator that isn't on actuator.wiki yet.
+title: "New actuator: "
+labels: ["new actuator"]
+body:
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor
+      placeholder: RobStride
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model, as the vendor writes it
+      placeholder: RS05
+    validations:
+      required: true
+  - type: input
+    id: product_url
+    attributes:
+      label: Product or datasheet page
+      description: Where the specs are published.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Variants, where it's sold, robots that use it.

@@ -2,18 +2,33 @@
 
 An open database of robotic actuators. Every value says where it came from.
 
-Status: schema v0 and a seed of 22 records from 5 vendors. The schema will change.
+It's a wiki kept in git: every page is a YAML file, every page has an "Edit this page"
+button, and every pull request is checked. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Status: schema v0, 22 actuators from 5 vendors. The schema will change.
 
 ## Layout
 
 ```
-data/actuators/<vendor>/<model>.yaml   one file per actuator SKU
-schema/actuator.schema.json            JSON Schema for a record
-scripts/validate.ts                    schema + reference checks
+data/actuators/<vendor>/<model>.yaml   one file per actuator SKU (the source of truth)
+data/vendors/<vendor>.yaml             one file per vendor
+schema/                                JSON Schemas for both
 docs/fields.md                         what each field means
+scripts/validate.ts                    schema and reference checks
+scripts/check-claims.mjs               checks new or changed quotes against their pages
 src/                                   the site (Astro, static)
-research/raw/*.json                    facts as collected, before mapping to the schema
-research/convert.mjs                   maps research/raw onto the schema and rewrites data/
+public/models/<vendor>/<model>.glb     hosted 3D models (meshopt-compressed)
+
+research/raw/*.json                    facts as collected for the seed
+research/convert.mjs                   the one-off seed import (refuses to run over existing records)
+research/apply.mjs                     merges importer output into the records in place
+research/verify.mjs                    shared page-fetch and quote matching
+research/prices.mjs                    checks retailer prices against product pages → research/prices.json
+research/used-in.mjs                   checks "used in" quotes → research/used-in.json
+research/vendors.mjs                   checks vendor facts → fills gaps in data/vendors/
+research/cad.json                      the vendor 3D model behind each record
+research/models.mjs                    converts vendor STEP with vcad into public/models/
+research/rendered-checks.json          quotes confirmed in a browser for sites built with JavaScript
 ```
 
 ## Rules
@@ -23,19 +38,13 @@ research/convert.mjs                   maps research/raw onto the schema and rew
 3. **Specs hold a list of claims.** One per voltage, per source, or per test. Conflicting numbers are all kept; nothing is averaged or picked.
 4. **Canonical units are in the field name.** The unit the source used is kept in `stated_unit`.
 5. **Unknown stays absent.** Never fill a field from memory or by estimate.
-6. **Derived metrics are not stored.** Torque density, price per N.m and the like are computed when the site is built.
+6. **Derived metrics are not stored.** Torque density, price per N·m and the like are computed when the site is built.
 
-## Validate
-
-```bash
-npm install
-```
+## Run it
 
 ```bash
-npm run validate
+npm ci
 ```
-
-## Site
 
 ```bash
 npm run dev
@@ -47,6 +56,16 @@ npm run build
 
 `build` runs the validator first, then writes the static site to `dist/`.
 
-## Contributing a record
+## 3D models
 
-Copy an existing file, change the values, and make sure every claim points at a page you actually read. CI runs the validator on every pull request.
+Detail pages show the vendor's own 3D model. `research/cad.json` names each source file. To rebuild the hosted copies, put the vendor STEP files in `cad-src/step/` as `<vendor>__<model>.step` (that folder is git-ignored), then run:
+
+```bash
+VCAD=/path/to/vcad node research/models.mjs
+```
+
+It imports each STEP into a `.vcad` document with the [vcad](https://github.com/muni-works/vcad) CLI, exports a GLB, compresses it with meshopt, and writes `src/data/models.json`. The models remain the vendors' work; each page links the original.
+
+## Licence
+
+Data (`data/`, `schema/`, `research/`): CC BY-SA 4.0, see [data/LICENSE.md](data/LICENSE.md). Code: MIT, see [LICENSE](LICENSE).

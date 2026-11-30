@@ -20,6 +20,22 @@ sources:
     url: https://openelab.io/blogs/learn/what-is-robstride03-qdd-60n-m-actuator
     type: reseller
     retrieved: 2026-11-29
+  seeedstudio_com:
+    url: https://www.seeedstudio.com/Robostride-03-Actuator-p-6774.html
+    type: reseller
+    retrieved: 2026-11-29
+  openelab_io_2:
+    url: https://openelab.io/products/robstride03-qdd-60n-m-integrated-joint-motor-module?variant=44788214792390
+    type: reseller
+    retrieved: 2026-11-29
+  pakronics_com_au:
+    url: https://www.pakronics.com.au/products/robstride-03-qdd-60n-m-integrated-actuator-module-ss100081690
+    type: reseller
+    retrieved: 2026-11-29
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/robstride-03/
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   peak_torque_nm:
     - value: 60
@@ -271,4 +287,79 @@ prices:
     source: robstride_com
     quote: RobStride 03 QDD 60N.m integrated actuator $225
     note: list price shown in page header ('$'); vendor site; page links to Amazon and Seeed for ordering
+  - seller: Seeed Studio
+    amount: 225
+    currency: USD
+    availability: in_stock
+    includes: XT30 + GH1.25 cable x1
+    quote: USD$225.00
+    note: "Server-rendered page shows 'USD$225.00' (CN/DE price). Warehouse grid: CN In Stock, US Back Order (shows '$250.99'), DE 'Notify Me' (out of stock)."
+    source: seeedstudio_com
+  - seller: OpenELAB
+    amount: 248.34
+    currency: EUR
+    availability: preorder
+    quote: 248,34 €
+    note: "'Motor (w/o Debug Board)'. Incl. VAT (regular 275,93 €). 'Pre-order, restock in 10-20 days'."
+    source: openelab_io_2
+  - seller: Pakronics (Australia)
+    amount: 509.15
+    currency: AUD
+    availability: in_stock
+    quote: A$509.15
+    note: Inc. GST. '27 units ships in 7 to 10 days'. A search snippet said out of stock, but the live page shows Add to cart.
+    source: pakronics_com_au
+  - seller: Robotics Center (roboticscenter.ai)
+    amount: 306
+    currency: USD
+    availability: in_stock
+    quote: $306.00
+    note: Read via WebFetch. Search snippets showed $245–$260 for this page earlier, so the price seems to move.
+    source: roboticscenter_ai
+cad:
+  - url: https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS03/RS03-20261030.stp
+    format: step
+    publisher: vendor
+    page: https://github.com/RobStride/Product_Information
+    size: 5.0 MiB
+    login_required: false
+    license: none stated (no LICENSE file in the repository)
+    license_url: https://github.com/RobStride/Product_Information
+    retrieved: 2026-11-30
+used_in:
+  - robot: MEVIUS2
+    maker: haraduka et al. (arXiv authors; github.com/haraduka)
+    kind: research
+    where: all 12 leg joints (collar, hip, knee) of quadruped
+    url: https://arxiv.org/html/2603.22031
+    source_type: maker
+    quote: MEVIUS2 uses 12 Robstride03 motors, each with a continuous torque of 20 Nm and a peak torque of 60 Nm.
+    retrieved: 2026-11-29
+    note: Open-source quadruped paper. Repo README (https://github.com/haraduka/mevius2) also lists "[RobStride03](https://robstride.com/products/robStride03)" under Hardware with joints FR_collar --> FR_hip --> FR_knee. Per-joint assignment inferred from 12 motors / 12 joints; paper does not state it per joint.
+  - robot: MEVION (dual-arm data collection system)
+    maker: haraduka et al. (arXiv authors; github.com/haraduka)
+    kind: research
+    where: shoulder yaw, shoulder pitch, elbow pitch
+    url: https://arxiv.org/html/2607.17970
+    source_type: maker
+    quote: "The motors used are: RobStride03 for Shoulder-Yaw, Shoulder-Pitch, and Elbow-Pitch;"
+    retrieved: 2026-11-29
+  - robot: LeRobot Humanoid
+    maker: Virgile Batto / Hugging Face LeRobot
+    kind: open_source
+    where: thigh (4 units)
+    url: https://github.com/Virgileboat/lerobot-humanoid-hardware
+    source_type: maker
+    quote: thigh motor RobStride O3 actuator 4 225.00 900.00
+    retrieved: 2026-11-29
+    note: BOM writes the model as 'RobStride O3' (letter O), read as RS03. Joint-level mapping not given, only subassembly.
+  - robot: Primo
+    maker: Alessio Pagliai (community)
+    kind: open_source
+    where: waist roll and hip yaw (3 units; hip yaw not final)
+    url: https://github.com/AlessioPagliai/primo
+    source_type: maker
+    quote: RS03 ×3 waist roll and hip yaw¹
+    retrieved: 2026-11-29
+    note: 'Footnote: "hip yaw: the CAD currently mounts RS06, the BOM RS03." Design stage, not built.'
 notes: "Vendor names it 'RobStride 03'. Page gives no encoder resolution/type row and no baud rate row (table ends at Communication Method). CONFLICTS (vendor page vs reseller blog openelab.io, both recorded): rated torque 20 N.m vs 21 N.m at 100 rpm; weight 880g ± 20g vs 900 g ±20 g; vendor states IP52 while the reseller says no IP rating is stated for the standard RS03. On the 'T-N under 48V' and 'Max Overload' (operation time in s vs load in N.m) charts on the vendor page: values are graphical only. Manual PDF URL surfaced by web search but not fetched/verified: https://robstride.com/assets/product_manual_robStride03-9c54db7a.pdf . Quotes: the spec table renders label and value as adjacent cells; quotes join them with a single space ('Label Value'). Page is a JS-rendered SPA (read via rendered browser text on 2026-11-29); plain HTTP fetch returns an empty shell. Not in the page's text: backlash, rotor/output inertia, stall torque, peak-torque duration. The page's 'Product Performance Characteristics' section is canvas-rendered charts with no extractable numbers (not recorded as facts). Official manuals are offered through https://www.robstride.com/download (JS-triggered downloads; direct PDF URLs not exposed as links; not downloaded or read). Derived observation (my arithmetic, not vendor): rated torque x rated load speed gives much less than the stated Rated Output Power, so the vendor's rated operating point is not self-consistent/explained."

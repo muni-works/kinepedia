@@ -1,6 +1,6 @@
 ---
 // Torque vs mass on log-log axes. Constant torque density is a straight diagonal, drawn as guide lines.
-import { actuators, vendorSlug } from "../lib/data";
+import { actuators, vendorSlug, vendors } from "../lib/data";
 import { topTorque, headline, fmt } from "../lib/headline";
 import { VENDOR_MARK, shapePath } from "../lib/specs";
 
@@ -55,10 +55,11 @@ const points = actuators
   })
   .filter((p) => p !== null);
 const missing = actuators.length - points.length;
+
 ---
 
 <figure class="explorer frame">
-  <div class="frame-bar">top torque against mass · log-log · vendor claims at nominal voltage</div>
+  <div class="frame-bar">Torque vs mass</div>
   <div class="plot">
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Scatter plot of top torque against mass for every actuator, log scales">
       <defs>
@@ -80,18 +81,18 @@ const missing = actuators.length - points.length;
           ))
         }
       </g>
-      <rect class="frame-rect" x={M.l} y={M.t} width={W - M.l - M.r} height={H - M.t - M.b}></rect>
       <g class="axis">
         {xt.filter((t) => t.major || t.v === 3000).map((t) => <text x={sx(t.v)} y={H - M.b + 18} text-anchor="middle">{t.v >= 1000 ? `${t.v / 1000} kg` : `${t.v} g`}</text>)}
         {yt.filter((t) => t.major).map((t) => <text x={M.l - 8} y={sy(t.v) + 4} text-anchor="end">{t.v}</text>)}
         <text class="title" x={W - M.r} y={H - 6} text-anchor="end">mass →</text>
-        <text class="title" x={M.l - 8} y={M.t + 4} text-anchor="end" transform={`rotate(-90 ${M.l - 46} ${M.t + 4})`}>top torque, N·m →</text>
+        <text class="title" x={M.l - 48} y={M.t} text-anchor="end" transform={`rotate(-90 ${M.l - 48} ${M.t})`}>torque, N·m →</text>
       </g>
       <g class="marks">
         {
           points.map((p) => (
             <a
               href={`/a/${p.a.id}/`}
+              data-card={p.a.id}
               class="pt"
               data-vendor={p.slug}
               data-name={`${p.a.vendor} ${p.a.model}${p.a.variant ? ` ${p.a.variant}` : ""}`}
@@ -103,8 +104,8 @@ const missing = actuators.length - points.length;
               <circle class="hit" cx={p.x} cy={p.y} r="15" />
               <path
                 d={shapePath(p.mark.shape, p.x, p.y, 6.5)}
-                fill={p.torque.basis === "stall" ? "var(--surface)" : "var(--text)"}
-                stroke={p.torque.basis === "stall" ? "var(--text)" : "var(--surface)"}
+                fill={p.mark.color}
+                stroke="var(--surface)"
                 stroke-width="2"
               />
             </a>
@@ -112,10 +113,19 @@ const missing = actuators.length - points.length;
         }
       </g>
     </svg>
-    <div class="tip mono" role="status" hidden></div>
+    <div class="key" role="group" aria-label="Show vendors">
+      {
+        vendors.map((v) => (
+          <button type="button" data-vendor-toggle={v.slug} aria-pressed="true" style={`--c: ${VENDOR_MARK[v.slug].color}`}>
+            <span class="dot" aria-hidden="true" />
+            {v.name}
+          </button>
+        ))
+      }
+    </div>
   </div>
 </figure>
-<p class="meta caption">hollow: stall torque, no peak published · diagonals: constant torque density{missing > 0 && ` · ${missing} not plotted`}</p>
+
 
 <style>
   .frame {
@@ -146,7 +156,7 @@ const missing = actuators.length - points.length;
     position: relative;
     padding: 8px 4px 4px;
   }
-  svg {
+  .plot > svg {
     display: block;
     width: 100%;
     height: auto;
@@ -168,10 +178,6 @@ const missing = actuators.length - points.length;
     font-size: 12px;
     fill: var(--label);
   }
-  .frame-rect {
-    fill: none;
-    stroke: var(--line-hi);
-  }
   .pt .hit {
     fill: transparent;
   }
@@ -186,53 +192,57 @@ const missing = actuators.length - points.length;
   .pt[hidden] {
     display: none;
   }
-  .tip {
+  /* vendor key in the empty top-left of the plot; each entry toggles that vendor */
+  .key {
     position: absolute;
-    pointer-events: none;
-    background: var(--text);
-    color: var(--bg);
-    font-size: 13px;
-    line-height: 20px;
-    padding: 6px 10px;
-    min-width: 170px;
-    z-index: 2;
-    white-space: nowrap;
+    top: 26px;
+    left: 9%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 6px 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
   }
-  .tip :global(b) {
-    display: block;
-    font: 600 14px/20px var(--sans);
+  .key button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 1px 4px;
+    border: 0;
+    background: none;
+    font: 400 12px/18px var(--mono);
+    color: var(--text);
+    cursor: pointer;
   }
-  .caption {
-    max-width: 78ch;
-    margin: 12px 0 0;
+  .key .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50% !important;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1.5px var(--c);
   }
+  .key button[aria-pressed="false"] {
+    color: var(--faint);
+    text-decoration: line-through;
+  }
+  .key button[aria-pressed="false"] .dot {
+    background: transparent;
+  }
+  .key button:hover {
+    background: var(--raised);
+  }
+  @media (max-width: 640px) {
+    .key {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      border: 0;
+      padding: 4px 8px 8px;
+    }
+  }
+  @media (max-width: 640px) {
+    }
 </style>
 
-<script>
-  const plot = document.querySelector<HTMLElement>(".explorer .plot");
-  const tip = plot?.querySelector<HTMLElement>(".tip");
-  if (plot && tip) {
-    const show = (el: Element) => {
-      const d = (el as HTMLElement).dataset;
-      tip.replaceChildren();
-      const name = document.createElement("b");
-      name.textContent = d.name ?? "";
-      tip.append(name, `${d.torque}`, document.createElement("br"), `${d.mass}`, document.createElement("br"), `${d.density}`);
-      tip.hidden = false;
-      const box = plot.getBoundingClientRect();
-      const pt = el.querySelector(".hit")!.getBoundingClientRect();
-      const x = pt.left + pt.width / 2 - box.left;
-      const y = pt.top - box.top;
-      const flip = x > box.width - tip.offsetWidth - 24;
-      tip.style.left = `${flip ? x - tip.offsetWidth - 14 : x + 14}px`;
-      tip.style.top = `${Math.max(0, y - tip.offsetHeight / 2 + 12)}px`;
-    };
-    const hide = () => (tip.hidden = true);
-    plot.querySelectorAll(".pt").forEach((el) => {
-      el.addEventListener("pointerenter", () => show(el));
-      el.addEventListener("pointerleave", hide);
-      el.addEventListener("focus", () => show(el));
-      el.addEventListener("blur", hide);
-    });
-  }
-</script>

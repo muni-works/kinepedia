@@ -1,0 +1,165 @@
+---
+// A Pilot Light frame around a 3D model: the bar names the source file, the
+// model loads only when it scrolls into view, and renders only on interaction.
+interface Props {
+  src: string;
+  label: string;
+  alt: string;
+}
+const { src, label, alt } = Astro.props;
+---
+
+<figure class="model frame">
+  <div class="frame-bar">{label}</div>
+  <div class="stage" data-src={src} role="img" aria-label={alt}>
+    <p class="status meta">loading model</p>
+  </div>
+</figure>
+
+<style>
+  .frame {
+    margin: 0;
+    border: 1px solid var(--text);
+    background: var(--surface);
+  }
+  .frame-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 8px;
+    background: var(--text);
+    color: var(--bg);
+    font: 500 12px/24px var(--mono);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .frame-bar::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--bg);
+  }
+  .stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-height: 520px;
+    width: 100%;
+    cursor: grab;
+    touch-action: none;
+  }
+  .stage :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+  }
+  .status {
+    position: absolute;
+    left: 12px;
+    bottom: 8px;
+    margin: 0;
+  }
+  @media (max-width: 640px) {
+    .stage {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>
+
+<script>
+  import {
+    WebGLRenderer,
+    Scene,
+    PerspectiveCamera,
+    HemisphereLight,
+    DirectionalLight,
+    Box3,
+    Vector3,
+    Mesh,
+    MeshStandardMaterial,
+    EdgesGeometry,
+    LineSegments,
+    LineBasicMaterial,
+    SRGBColorSpace,
+    DoubleSide,
+  } from "three";
+  import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+  import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+  import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+
+  const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  const mount = async (stage: HTMLElement) => {
+    const status = stage.querySelector<HTMLElement>(".status");
+    const renderer = new WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = SRGBColorSpace;
+    stage.prepend(renderer.domElement);
+
+    const scene = new Scene();
+    const camera = new PerspectiveCamera(30, 1, 0.1, 100000);
+    scene.add(new HemisphereLight(0xffffff, 0x8a7a64, 2.6));
+    const key = new DirectionalLight(0xffffff, 2.4);
+    key.position.set(1, 1.6, 1.2);
+    scene.add(key);
+    const fill = new DirectionalLight(0xffffff, 1.2);
+    fill.position.set(-1.2, 0.4, -0.8);
+    scene.add(fill);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = false;
+    controls.enablePan = false;
+
+    const render = () => renderer.render(scene, camera);
+    const resize = () => {
+      const { clientWidth: w, clientHeight: h } = stage;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      render();
+    };
+    new ResizeObserver(resize).observe(stage);
+    controls.addEventListener("change", render);
+
+    try {
+      const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(stage.dataset.src!);
+      // Pilot Light: actuators are drawn black, with their edges in paper.
+      // double-sided: some vendor models are open surface shells, not closed solids
+      const body = new MeshStandardMaterial({ color: "#3d3731", metalness: 0.2, roughness: 0.6, side: DoubleSide });
+      const edge = new LineBasicMaterial({ color: css("--line-hi") || "#8a7a64" });
+      gltf.scene.traverse((o) => {
+        if (!(o instanceof Mesh)) return;
+        o.material = body;
+        o.add(new LineSegments(new EdgesGeometry(o.geometry, 35), edge));
+      });
+      scene.add(gltf.scene);
+
+      const box = new Box3().setFromObject(gltf.scene);
+      const size = box.getSize(new Vector3()).length();
+      const center = box.getCenter(new Vector3());
+      controls.target.copy(center);
+      camera.position.copy(center).add(new Vector3(0.9, 0.7, 1.1).normalize().multiplyScalar(size * 1.6));
+      camera.near = size / 100;
+      camera.far = size * 20;
+      camera.updateProjectionMatrix();
+      controls.update();
+      status?.remove();
+      resize();
+    } catch {
+      if (status) status.textContent = "model failed to load";
+    }
+  };
+
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        mount(e.target as HTMLElement);
+      }),
+    { rootMargin: "200px" },
+  );
+  document.querySelectorAll<HTMLElement>(".model .stage").forEach((s) => io.observe(s));
+</script>

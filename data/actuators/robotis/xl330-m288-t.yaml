@@ -18,6 +18,18 @@ sources:
     url: https://robotis.us/products/dynamixel-xl330-m288-t
     type: vendor
     retrieved: 2026-11-29
+  en_robotis_com:
+    url: https://en.robotis.com/shop_en/item.php?it_id=902-0163-000
+    type: vendor
+    retrieved: 2026-11-29
+  e_shop_robotis_co_jp:
+    url: https://e-shop.robotis.co.jp/product.php?id=417
+    type: vendor
+    retrieved: 2026-11-29
+  generationrobots_com:
+    url: https://www.generationrobots.com/en/403817-.html
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   encoder_counts_per_rev:
     - value: 4096
@@ -267,9 +279,86 @@ attributes:
       source: emanual_robotis_com
       quote: Gear Material Engineering Plastic
 prices:
-  - amount: 27.49
+  - seller: ROBOTIS America
+    amount: 27.49
     currency: USD
+    availability: backorder
+    quote: $27.49
+    note: "SKU 902-0163-000. Page banner 'LEAD TIME REQUIRED End of November'; Add to cart enabled, JSON-LD says InStock. Box: servo, X3P 180mm cable, 6x M2x6 + 10x M2x8 tap bolts."
     source: robotis_us
-    quote: Regular price $27.49
-    note: ROBOTIS America online store (robotis.us), page viewed 2026-11-29; shipping not included
+  - seller: ROBOTIS (global shop, en.robotis.com)
+    amount: 23.9
+    currency: USD
+    availability: backorder
+    quote: $ 23.90
+    note: "'Lead Time: 40 days' shown on category page https://en.robotis.com/shop_en/list.php?ca_id=202030 (not on item page)."
+    source: en_robotis_com
+  - seller: ROBOTIS Japan e-Shop
+    amount: 3700
+    currency: JPY
+    availability: out_of_stock
+    quote: 3,700円(税込4,070円)
+    note: Headline price excludes 10% consumption tax (tax-incl 4,070円). Stock '在庫切れ' (out of stock).
+    source: e_shop_robotis_co_jp
+  - seller: Generation Robots
+    amount: 34.17
+    currency: EUR
+    availability: backorder
+    quote: €34.17 VAT incl.
+    note: 15% sale price; regular €40.20. €28.48 VAT excl. Availability text 'Available in mid-December'.
+    source: generationrobots_com
+cad:
+  - url: https://www.robotis.com/service/download.php?no=1987
+    format: step
+    publisher: vendor
+    page: https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/
+    login_required: false
+    license: 'none stated for CAD; site conditions: "Except for personal and non-commercial internal use, users are prohibited from copying, publishing, selling, distributing, or modifying any part or whole of its contents." The footer also cites a Creative Commons licence, inconsistently.'
+    license_url: https://en.robotis.com/model/page.php?co_id=policy
+    retrieved: 2026-11-30
+used_in:
+  - robot: Koch v1.1 (follower arm)
+    maker: Jess Moss / community (Koch design)
+    kind: open_source
+    where: follower arm, 4 of 6 joints (the 2 XL430-W250-T take the other 2)
+    url: https://github.com/jess-moss/koch-v1-1
+    source_type: maker
+    quote: Dynamixel XL330-M288-T 4 $24 Robotis
+    retrieved: 2026-11-29
+    note: The leader arm on the same BOM uses 6x XL330-M077-T.
+  - robot: Low-Cost Robot Arm (Koch v1.0, follower)
+    maker: Alexander Koch
+    kind: open_source
+    where: follower arm (the 2 XL430-W250 drive the first two joints)
+    url: https://github.com/AlexanderKoch-Koch/low_cost_robot
+    source_type: maker
+    quote: 4x Dynamixel XL330-M288 $96
+    retrieved: 2026-11-29
+    note: "BOM text leaves off the -T suffix; the purchase link on the page points to the -t part. Page: 'The XL430 motors are used for the first two joints.'"
+  - robot: GELLO teleoperation controller
+    maker: Philipp Wu et al. (UC Berkeley)
+    kind: research
+    url: https://arxiv.org/html/2309.13037
+    source_type: maker
+    quote: we use the XL-330-288T, which provides the highest gear ratio offering the most resistance
+    retrieved: 2026-11-29
+    note: The paper writes the part as 'XL-330-288T', not the exact catalog string. Read as XL330-M288-T. The paper also says 'Specifically, we used the DYNAMIXEL XL330 series.' The GELLO repo READMEs don't name the model.
+  - robot: EN02-OP end-effector / gripper
+    maker: Westwood Robotics
+    kind: open_source
+    where: end-effector (7 DoF); XL330 is the low-cost option, XC330-M288-T is the default
+    url: https://github.com/Westwood-Robotics/EN02-OP
+    source_type: maker
+    quote: The XL/XC-330-M288-T actuators take 5V as input and their communication protocal is TTL.
+    retrieved: 2026-11-29
+    note: "Maker says the standard actuator is the XC-330-M288-T and the XL-330 is the lower-cost option: 'if the anticipated payload is realtively small, XL-330($26.29/ea) can be adopted for lower cost.' Typos are in the source."
+  - robot: ROBOTIS OMX-AI (leader and follower)
+    maker: ROBOTIS
+    kind: commercial
+    where: leader IDs 1-5; follower IDs 14-16 (follower IDs 11-13 use XL430-W250-T; leader ID 6 uses XL330-M077-T)
+    url: https://www.generationrobots.com/en/404372-robotis-omx-ai-robotic-arm.html
+    source_type: vendor
+    quote: "ID 1–5: XL330-M288-T"
+    retrieved: 2026-11-29
+    note: "From the reseller spec table. Follower row: 'ID 14–16: XL330-M288-T'. The ROBOTIS pages returned HTTP 429 and were not read."
 notes: "e-Manual page covers XL330-M288 generally (title has no -T suffix). No Backlash, Radial Load or Axial Load rows in e-Manual table; store lists 'Backlash: NA', 'Axial load limit: NA', 'Radial load limit: NA'. Protocols: e-Manual spec table lists only TTL under Physical Connection (physical layer); the control-table section Protocol Type(13) lists DYNAMIXEL Protocol 2.0 (default), 'Experimental S.BUS', 'Experimental iBUS' and RC-PWM; store lists 'TTL, SBUS, iBUS, RC PWM' (consistent, minus the 'Experimental' label). No Protocol 1.0 option listed for XL330. Store page showed 'LEAD TIME REQUIRED End of November'. transmission_type: vendor does not name a gear train type, only Gear Material."

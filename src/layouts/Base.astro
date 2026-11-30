@@ -8,12 +8,16 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "@fontsource/ibm-plex-mono/latin-600.css";
 import "@fontsource/ibm-plex-serif/latin-400.css";
+import { vendors } from "../lib/data";
+import { VENDOR_MARK } from "../lib/specs";
 
 interface Props {
   title: string;
   description: string;
+  /** trail after the wordmark; an object entry is a link */
+  crumbs?: (string | { label: string; href: string })[];
 }
-const { title, description } = Astro.props;
+const { title, description, crumbs = [] } = Astro.props;
 ---
 
 <!doctype html>
@@ -27,11 +31,26 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <header class="masthead">
-      <a class="wordmark" href="/">actuator.wiki</a>
+      <nav class="trail" aria-label="Breadcrumb">
+        <a class="wordmark" href="/">actuator.wiki</a>
+        {crumbs.map((c) => (typeof c === "string" ? <span class="crumb">{c}</span> : <a class="crumb" href={c.href}>{c.label}</a>))}
+      </nav>
+      <nav class="vendors" aria-label="Vendors">
+        {
+          vendors.map((v) => (
+            <a href={`/a/${v.slug}/`} style={`--c: ${VENDOR_MARK[v.slug].color}`} aria-current={Astro.url.pathname.startsWith(`/a/${v.slug}/`) ? "page" : undefined}>
+              {v.name}
+            </a>
+          ))
+        }
+      </nav>
     </header>
     <main>
       <slot />
     </main>
+    <footer class="foot">
+      <a class="mark" href="https://muni.works" aria-label="Municipal Robotics"><img src="/muni-squiggle-on-light.svg" alt="" width="64" height="27" /></a>
+    </footer>
   </body>
 </html>
 
@@ -129,8 +148,62 @@ const { title, description } = Astro.props;
   .masthead p {
     margin: 0;
   }
+  .vendors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+  }
+  .vendors a {
+    position: relative;
+    font: 500 13px/20px var(--sans);
+    color: var(--label);
+    text-decoration: none;
+  }
+  /* the vendor's chart colour, as a hairline under the name on hover and on its own page */
+  .vendors a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 2px;
+    background: var(--c);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 140ms var(--ease);
+  }
+  .vendors a:hover,
+  .vendors a[aria-current="page"] {
+    color: var(--text);
+  }
+  .vendors a:hover::after,
+  .vendors a[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+  .trail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
+    min-width: 0;
+  }
+  .crumb {
+    font: 400 14px/20px var(--mono);
+    color: var(--label);
+    overflow-wrap: anywhere;
+  }
+  a.crumb {
+    text-decoration: none;
+  }
+  a.crumb:hover {
+    color: var(--text);
+  }
+  .crumb::before {
+    content: "▸";
+    margin-right: 10px;
+  }
   main {
-    padding: 0 var(--gutter) 96px;
+    padding: 0 var(--gutter) clamp(96px, 12vw, 160px);
   }
   .section {
     margin-top: clamp(72px, 10vw, 128px);
@@ -157,6 +230,33 @@ const { title, description } = Astro.props;
   .chip.warn {
     color: var(--warn);
     border-color: var(--warn);
+  }
+  .foot {
+    padding: 0 var(--gutter) 64px;
+    text-align: center;
+    font: 400 15px/24px var(--sans);
+    color: var(--label);
+  }
+  .foot p {
+    margin: 0;
+  }
+  .foot .mark {
+    display: inline-block;
+    padding: 6px;
+    margin-bottom: 0;
+  }
+  .foot img {
+    display: block;
+  }
+  .foot a:not(.mark) {
+    color: var(--info);
+    text-decoration: none;
+  }
+  .foot a:not(.mark):hover {
+    text-decoration: underline;
+  }
+  .foot .links {
+    margin-top: 12px;
   }
   @media (prefers-reduced-motion: reduce) {
     * {

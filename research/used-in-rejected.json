@@ -1,0 +1,26 @@
+[
+  {
+    "actuator": "CubeMars AK70-10",
+    "robot": "MEVIUS (quadruped)",
+    "maker": "K. Kawaharazuka et al. (Humanoids 2024; institution not stated on page)",
+    "kind": "open_source",
+    "where": "leg joints (12 motors, FR/FL/BR/BL, proximal to distal)",
+    "url": "https://github.com/haraduka/mevius",
+    "source_type": "maker",
+    "quote": "Hardware: AK70-10",
+    "note": "The README lists AK70-10 as the motor and numbers 12 motors: 'Motor Order: FR(1-3) --> FL(4-6) --> BR(7-9) --> BL(10-12) / Proximal --> Distal'. It does not say outright that every joint is an AK70-10. The institution is not on the page (the authors are known to be at U. Tokyo JSK, but that was not verified here).",
+    "why": "quote not found on page"
+  },
+  {
+    "actuator": "RobStride RS03",
+    "robot": "K-Bot",
+    "maker": "K-Scale Labs",
+    "kind": "open_source",
+    "where": "shoulder pitch, shoulder roll, hip roll, hip yaw (8 units)",
+    "url": "https://github.com/kscalelabs/robstride/blob/master/python/robstride_driver/cli.py",
+    "source_type": "maker",
+    "quote": "11: \"RS03\",  # dof_left_shoulder_pitch_03 / 12: \"RS03\",  # dof_left_shoulder_roll_03 / 32: \"RS03\",  # dof_left_hip_roll_03 / 33: \"RS03\",  # dof_left_hip_yaw_03",
+    "note": "Right side mirrors (IDs 21, 22, 42, 43). Docs table: \"| Robstride RS03 | 8 | 20 Nm | 60 Nm | 0.88 kg | 9:1 |\" (https://github.com/kscalelabs/docs/blob/master/docs/robots/k-bot/mechanical.md).",
+    "why": "quote not found on page"
+  }
+]

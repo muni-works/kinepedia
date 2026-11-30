@@ -1,0 +1,318 @@
+---
+// One floating card for the whole page: hover (or focus) anything with data-card="<id>"
+// and it shows that actuator's 3D model, turning slowly, with its headline specs.
+// A single WebGL renderer is reused; each model loads once and is cached.
+import { actuators, vendorSlug } from "../lib/data";
+import { topTorque, headline, torqueDensity, fmt } from "../lib/headline";
+import { VENDOR_MARK } from "../lib/specs";
+import models from "../data/models.json";
+
+const glb = models as Record<string, { glb: string }>;
+const money = (amount: number, currency: string) =>
+  Math.round(amount).toLocaleString("en-US", { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
+const lowest = (prices: { amount: number; currency: string }[]) => {
+  const usd = prices.filter((p) => p.currency === "USD");
+  const pool = usd.length ? usd : prices.filter((p) => p.currency === prices[0]?.currency);
+  return pool.length ? [...pool].sort((x, y) => x.amount - y.amount)[0] : null;
+};
+
+const data = Object.fromEntries(
+  actuators.map((a) => {
+    const top = topTorque(a);
+    const mass = headline(a, "mass_g");
+    const density = torqueDensity(a);
+    const price = lowest(a.prices ?? []);
+    const drive = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null;
+    return [
+      a.id,
+      {
+        vendor: a.vendor,
+        model: a.model,
+        variant: a.variant,
+        color: VENDOR_MARK[vendorSlug(a)].color,
+        glb: glb[a.id]?.glb ?? null,
+        specs: [
+          top && { k: top.basis === "peak" ? "Peak torque" : "Stall torque", v: fmt(top.value), u: "N·m" },
+          mass && { k: "Mass", v: fmt(mass.value), u: "g" },
+          density && { k: "Density", v: fmt(Number(density.value.toPrecision(3))), u: "N·m/kg" },
+          price && { k: "Price, from", v: money(price.amount, price.currency), u: "" },
+        ].filter(Boolean),
+        drive,
+      },
+    ];
+  }),
+);
+---
+
+<div class="hover-card" role="tooltip" aria-hidden="true" hidden>
+  <div class="bar"><span class="dot"></span><span class="name"></span></div>
+  <div class="stage"><p class="status"></p></div>
+  <dl class="specs"></dl>
+  <p class="foot"><span class="drive"></span><span class="go">open →</span></p>
+</div>
+<script type="application/json" id="card-data" set:html={JSON.stringify(data)} />
+
+<style>
+  .hover-card {
+    position: fixed;
+    z-index: 50;
+    width: 300px;
+    pointer-events: none;
+    background: var(--surface);
+    border: 1px solid var(--text);
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 140ms var(--ease),
+      transform 140ms var(--ease);
+  }
+  .hover-card.show {
+    opacity: 1;
+    transform: none;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 8px;
+    background: var(--text);
+    color: var(--bg);
+    font: 500 12px/24px var(--mono);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50% !important;
+  }
+  .stage {
+    position: relative;
+    height: 190px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stage :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font: 400 12px/16px var(--mono);
+    color: var(--label);
+  }
+  .specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin: 0;
+    background: var(--line);
+  }
+  .specs :global(div) {
+    background: var(--surface);
+    padding: 8px 12px 6px;
+  }
+  .specs :global(dt) {
+    font: 500 11px/16px var(--sans);
+    color: var(--label);
+  }
+  .specs :global(dd) {
+    margin: 0;
+    font: 500 17px/22px var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .specs :global(dd small) {
+    font-size: 11px;
+    color: var(--label);
+    margin-left: 4px;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 6px 12px;
+    border-top: 1px solid var(--line);
+    font: 400 12px/16px var(--mono);
+    color: var(--label);
+  }
+  @media (hover: none) {
+    .hover-card {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { WebGLRenderer, Scene, PerspectiveCamera, HemisphereLight, DirectionalLight, Box3, Vector3, Mesh, MeshStandardMaterial, EdgesGeometry, LineSegments, LineBasicMaterial, SRGBColorSpace, DoubleSide, Group, type Object3D } from "three";
+  import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+  import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+
+  type Card = { vendor: string; model: string; variant: string | null; color: string; glb: string | null; specs: { k: string; v: string; u: string }[]; drive: string | null };
+  const card = document.querySelector<HTMLElement>(".hover-card");
+  const data: Record<string, Card> = JSON.parse(document.getElementById("card-data")?.textContent ?? "{}");
+
+  if (card && matchMedia("(hover: hover)").matches) {
+    const stage = card.querySelector<HTMLElement>(".stage")!;
+    const status = card.querySelector<HTMLElement>(".status")!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // one renderer for every card
+    const renderer = new WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputColorSpace = SRGBColorSpace;
+    stage.prepend(renderer.domElement);
+    const scene = new Scene();
+    const camera = new PerspectiveCamera(30, 300 / 190, 0.1, 100000);
+    scene.add(new HemisphereLight(0xffffff, 0x8a7a64, 2.6));
+    const key = new DirectionalLight(0xffffff, 2.4);
+    key.position.set(1, 1.6, 1.2);
+    scene.add(key);
+    const fill = new DirectionalLight(0xffffff, 1.2);
+    fill.position.set(-1.2, 0.4, -0.8);
+    scene.add(fill);
+    const turntable = new Group();
+    scene.add(turntable);
+    const body = new MeshStandardMaterial({ color: "#3d3731", metalness: 0.2, roughness: 0.6, side: DoubleSide });
+    const edge = new LineBasicMaterial({ color: "#8a7a64" });
+
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    const cache = new Map<string, Promise<Object3D>>();
+    const load = (url: string) => {
+      if (!cache.has(url))
+        cache.set(
+          url,
+          loader.loadAsync(url).then((g) => {
+            g.scene.traverse((o) => {
+              if (!(o instanceof Mesh)) return;
+              o.material = body;
+              o.add(new LineSegments(new EdgesGeometry(o.geometry, 35), edge));
+            });
+            // centre the model on the turntable's axis
+            const box = new Box3().setFromObject(g.scene);
+            g.scene.position.sub(box.getCenter(new Vector3()));
+            const holder = new Group();
+            holder.add(g.scene);
+            holder.userData.size = box.getSize(new Vector3()).length();
+            return holder;
+          }),
+        );
+      return cache.get(url)!;
+    };
+
+    let current: string | null = null;
+    let frame = 0;
+    const size = () => {
+      const { clientWidth: w, clientHeight: h } = stage;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    const spin = () => {
+      if (!reduced) turntable.rotation.y += 0.006;
+      renderer.render(scene, camera);
+      frame = requestAnimationFrame(spin);
+    };
+
+    const fill_ = (id: string) => {
+      const d = data[id];
+      card.querySelector<HTMLElement>(".dot")!.style.background = d.color;
+      card.querySelector<HTMLElement>(".name")!.textContent = `${d.vendor} ${d.model}${d.variant ? ` ${d.variant}` : ""}`;
+      const dl = card.querySelector<HTMLElement>(".specs")!;
+      dl.replaceChildren(
+        ...d.specs.map((s) => {
+          const div = document.createElement("div");
+          const dt = document.createElement("dt");
+          dt.textContent = s.k;
+          const dd = document.createElement("dd");
+          dd.textContent = s.v;
+          if (s.u) {
+            const small = document.createElement("small");
+            small.textContent = s.u;
+            dd.append(small);
+          }
+          div.append(dt, dd);
+          return div;
+        }),
+      );
+      card.querySelector<HTMLElement>(".drive")!.textContent = d.drive ?? "";
+    };
+
+    const place = (trigger: Element, e?: PointerEvent) => {
+      const r = trigger.getBoundingClientRect();
+      const cw = card.offsetWidth;
+      const ch = card.offsetHeight;
+      const ax = e ? e.clientX : r.right;
+      const ay = e ? e.clientY : r.top;
+      let x = ax + 20;
+      let y = ay - ch / 2;
+      if (x + cw + 16 > innerWidth) x = (e ? e.clientX : r.left) - cw - 28;
+      y = Math.max(12, Math.min(y, innerHeight - ch - 20));
+      card.style.left = `${Math.max(12, x)}px`;
+      card.style.top = `${y}px`;
+    };
+
+    const show = async (id: string, trigger: Element, e?: PointerEvent) => {
+      if (!data[id]) return;
+      current = id;
+      fill_(id);
+      card.hidden = false;
+      size();
+      place(trigger, e);
+      requestAnimationFrame(() => card.classList.add("show"));
+      turntable.clear();
+      const url = data[id].glb;
+      if (!url) {
+        status.textContent = "no 3D model published";
+        renderer.clear();
+        return;
+      }
+      status.textContent = "loading model";
+      const model = await load(url);
+      if (current !== id) return;
+      status.textContent = "";
+      turntable.clear();
+      turntable.rotation.y = -0.6;
+      turntable.add(model);
+      const s = model.userData.size as number;
+      camera.position.set(0, s * 0.5, s * 1.65);
+      camera.lookAt(0, 0, 0);
+      camera.near = s / 100;
+      camera.far = s * 20;
+      camera.updateProjectionMatrix();
+      cancelAnimationFrame(frame);
+      spin();
+    };
+    const hide = () => {
+      current = null;
+      card.classList.remove("show");
+      cancelAnimationFrame(frame);
+      setTimeout(() => {
+        if (!current) card.hidden = true;
+      }, 140);
+    };
+
+    let timer = 0;
+    document.querySelectorAll<HTMLElement>("[data-card]").forEach((el) => {
+      el.addEventListener("pointerenter", (e) => {
+        clearTimeout(timer);
+        timer = window.setTimeout(() => show(el.dataset.card!, el, el.closest("svg") ? e : undefined), 90);
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (current === el.dataset.card && el.closest("svg")) place(el, e);
+      });
+      el.addEventListener("pointerleave", () => {
+        clearTimeout(timer);
+        hide();
+      });
+      el.addEventListener("focus", () => show(el.dataset.card!, el));
+      el.addEventListener("blur", hide);
+    });
+  }
+</script>

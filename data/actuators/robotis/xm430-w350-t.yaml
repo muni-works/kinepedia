@@ -17,6 +17,22 @@ sources:
     url: https://robotis.us/products/dynamixel-xm430-w350-t
     type: vendor
     retrieved: 2026-11-29
+  en_robotis_com:
+    url: https://en.robotis.com/shop_en/item.php?it_id=902-0124-000
+    type: vendor
+    retrieved: 2026-11-29
+  e_shop_robotis_co_jp:
+    url: https://e-shop.robotis.co.jp/product.php?id=44
+    type: vendor
+    retrieved: 2026-11-29
+  generationrobots_com:
+    url: https://www.generationrobots.com/en/402710-dynamixel-xm430-w350-t-servo.html
+    type: reseller
+    retrieved: 2026-11-29
+  robosavvy_co_uk:
+    url: https://robosavvy.co.uk/robotis-xm430-w350-t.html
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   encoder_counts_per_rev:
     - value: 4096
@@ -306,9 +322,93 @@ attributes:
       source: emanual_robotis_com
       quote: Gear Material Full Metal Gear
 prices:
-  - amount: 310.39
+  - seller: ROBOTIS America
+    amount: 310.39
     currency: USD
+    availability: in_stock
+    quote: $310.39
+    note: SKU 902-0124-000. Add to cart enabled, JSON-LD InStock, no lead-time banner. Package Contents table mislabels the servo as 'XM430-W350-R' (page typo). Search snippets claimed 'Sold out' but rendered page does not show it.
     source: robotis_us
-    quote: Regular price $310.39
-    note: ROBOTIS America online store (robotis.us), page viewed 2026-11-29; shipping not included
+  - seller: ROBOTIS (global shop, en.robotis.com)
+    amount: 269.9
+    currency: USD
+    availability: backorder
+    quote: $ 269.90
+    note: "'Lead Time: 50 days' on category page https://en.robotis.com/shop_en/list.php?ca_id=202020."
+    source: en_robotis_com
+  - seller: ROBOTIS Japan e-Shop
+    amount: 27370
+    currency: JPY
+    availability: out_of_stock
+    quote: 27,370円(税込30,107円)
+    note: Page lists -R and -T variants; this is the -T row (品番 902-0124-000). Excl. tax. Stock '在庫切れ'.
+    source: e_shop_robotis_co_jp
+  - seller: Generation Robots
+    amount: 269.79
+    currency: EUR
+    availability: backorder
+    quote: €269.79 VAT incl.
+    note: 15% sale price; regular €317.40. €224.83 VAT excl. 'Available at the end of January 2027'.
+    source: generationrobots_com
+  - seller: RoboSavvy
+    amount: 250.55
+    currency: GBP
+    availability: unknown
+    quote: £250.55
+    note: Page shows '£250.55 £208.79' without labels; ratio is exactly 1.2, so read as inc/ex 20% UK VAT (inferred). No stock text on page.
+    source: robosavvy_co_uk
+cad:
+  - url: http://www.robotis.com/service/download.php?no=158
+    format: step
+    publisher: vendor
+    page: https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/
+    login_required: false
+    license: 'none stated for CAD; site conditions: "Except for personal and non-commercial internal use, users are prohibited from copying, publishing, selling, distributing, or modifying any part or whole of its contents." The footer also cites a Creative Commons licence, inconsistently.'
+    license_url: https://en.robotis.com/model/page.php?co_id=policy
+    note: Generic X430 body shared by XM430 and XH430 variants.
+    retrieved: 2026-11-30
+used_in:
+  - robot: OpenMANIPULATOR-X
+    maker: ROBOTIS
+    kind: commercial
+    url: https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/
+    source_type: maker
+    quote: Actuator DYNAMIXEL XM430-W350-T
+    retrieved: 2026-11-29
+    note: The spec table names one actuator model. The ROBOTIS AI Manipulator e-Manual page also states that OpenMANIPULATOR-X uses XM430-W350-T.
+  - robot: ROBOTIS OP3
+    maker: ROBOTIS
+    kind: commercial
+    url: https://emanual.robotis.com/docs/en/platform/op3/introduction/
+    source_type: maker
+    quote: Actuator XM430-W350-R
+    retrieved: 2026-11-29
+    note: "Variant: -R (RS-485). The spec table also lists '| DOF | 20 |' but gives no actuator count."
+  - robot: Interbotix WidowX 250 6DOF
+    maker: Trossen Robotics
+    kind: commercial
+    where: waist, shoulder (x2), elbow (x2), forearm_roll, wrist_angle; wrist_rotate and gripper use XL430-W250
+    url: https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html
+    source_type: maker
+    quote: 2 shoulder XM430-W350 1Mbps
+    retrieved: 2026-11-29
+    note: "The Trossen table leaves off the suffix. A spec page on wevolver.com (third_party) gives the full model: 'Seven DYNAMIXEL XM430-W350-T servos combined with two DYNAMIXEL XL430-W250-T servos comprise the WidowX 250 6DOF.' (https://www.wevolver.com/specs/interbotix-widowx-250-6dof)"
+  - robot: Interbotix ViperX 300 6DOF
+    maker: Trossen Robotics
+    kind: commercial
+    where: wrist_rotate (ID 8), gripper (ID 9); the other joints use XM540-W270
+    url: https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300s.html
+    source_type: maker
+    quote: 9 gripper XM430-W350 1Mbps
+    retrieved: 2026-11-29
+    note: "Variant: suffix not stated on the page. Also '| 8 | wrist\\_rotate | XM430-W350 | 1Mbps |'."
+  - robot: ALOHA
+    maker: Tony Zhao et al. (Stanford)
+    kind: research
+    where: wrist motor for puppet arms (ID 009)
+    url: https://github.com/tonyzhaozh/aloha
+    source_type: maker
+    quote: Open Dynamixel Wizard, and select the wrist motor for puppet arms. The name of it should be [ID:009] XM430-W350
+    retrieved: 2026-11-29
+    note: "Variant: suffix not stated. The quote is in the step for setting max current on the gripper motors. The README doesn't name the arm models."
 notes: "e-Manual page is shared by XM430-W350-T and -R, so Physical Connection lists both RS-485 and TTL; the -T variant is TTL per the store page ('Communications protocol: TTL'). No value conflicts between e-Manual and store. Store 'Package Contents' table on the -T page lists 'XM430-W350-R' as the servo (apparent typo on vendor page). e-Manual NOTE: stall torque is maximum momentary torque, differs from continuous rating; performance graph (N-T curve) is an image only, not transcribed. transmission_type: vendor does not name a gear train type, only Gear Material."

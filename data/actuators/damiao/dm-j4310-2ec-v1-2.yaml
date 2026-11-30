@@ -19,6 +19,14 @@ sources:
     url: https://openelab.io/de/products/damiao-brushless-servo-dm-j4310
     type: reseller
     retrieved: 2026-11-29
+  seeedstudio_com:
+    url: https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html
+    type: reseller
+    retrieved: 2026-11-29
+  openelab_io_2:
+    url: https://openelab.io/products/damiao-brushless-servo-dm-j4310?variant=45445089558726
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   rated_torque_nm:
     - value: 3.5
@@ -260,14 +268,65 @@ attributes:
       source: damiaokeji_com
       quote: 编码器类型 磁编（单圈）
 prices:
-  - amount: 130.95
+  - seller: Seeed Studio
+    amount: 120
+    currency: USD
+    availability: in_stock
+    includes: XT30(2+2) cable x1
+    quote: USD$120.00
+    note: The page doesn't say V1.1 or V1.2. Specs (3 Nm rated / 7 Nm peak, 24V, 10:1) match V1.1. The server-rendered page shows 'USD$120.00' (CN/DE price, JSON-LD 120). In the browser the US warehouse shows '$133.99'. The warehouse grid shows In Stock for CN, US and DE. The Part List says '6010 Motor', which is likely a copy error. Listing does not say which hardware revision.
+    source: seeedstudio_com
+  - seller: OpenELAB
+    amount: 143.42
     currency: EUR
-    source: openelab_io
-    quote: V4 / 24V - 130,95 €
-    note: openelab.io (DE storefront), variant V4 / 24V (V4 = motor revision V1.2); listed 2026-11-29
-  - amount: 140.95
-    currency: EUR
-    source: openelab_io
-    quote: V4 / 48V - 140,95 €
-    note: openelab.io, variant V4 / 48V (V1.2)
+    availability: preorder
+    quote: 143,42 €
+    note: "Variant 'V4 / 24V' (page spec table: V4 = motor revision V1.2). 'Pre-order, restock in 10-20 days'. Incl. VAT (regular 182,79 €). V4 / 48V is 154,38 €."
+    source: openelab_io_2
+used_in:
+  - robot: OpenArm 2.0
+    maker: Enactic
+    kind: open_source
+    where: J5, J6, J7 (wrist) and J8 (gripper); 8 units per bimanual set
+    url: https://github.com/enactic/openarm/blob/main/website/src/components/ActuatorsTable.tsx
+    source_type: maker
+    quote: "component: 'J5, J6, J7, J8 motors', quantity: 8, model: 'DM-J4310-2EC V1.1'"
+    retrieved: 2026-11-29
+    note: 'Hardware revision V1.1. Source for the BOM table rendered on docs.openarm.dev. Motor page (https://docs.openarm.dev/hardware/openarm-2.0/motor) table header: "| Parameter | **DM-J4310-2EC V1.1** | **DM4340 series** | **DM-J8009P-2EC** |". LeRobot docs (https://huggingface.co/docs/lerobot/openarm): joint_5 Wrist roll, joint_6 Wrist pitch, joint_7 Wrist rotation, gripper = DM4310. Source does not say which hardware revision.'
+  - robot: reBot Arm B601-DM
+    maker: Seeed Studio
+    kind: commercial
+    where: joints 4-7 (forearm/wrist and gripper)
+    url: https://wiki.seeedstudio.com/rebot_b601_dm_getting_started/
+    source_type: maker
+    quote: Motor 4 J4310 0x04 0x14
+    retrieved: 2026-11-29
+    note: 'Row verified in Seeed wiki source (github.com/Seeed-Studio/wiki-documents, reBot_Arm_B601_DM_Getting_Started.md). Rows for Motors 5-7 are identical except for the IDs; table header: "| Motor Number | Motor Model | CAN ID | Master ID |". LeRobot docs (https://huggingface.co/docs/lerobot/rebot_b601): "Damiao (`4340P` base, `4310` wrists)". Revision given only as "J4310". Source does not say which hardware revision.'
+  - robot: YAM / YAM Pro / YAM Ultra (v1)
+    maker: I2RT Robotics
+    kind: commercial
+    where: joints 4-6 (wrist) on YAM, YAM Pro, YAM Ultra v1; joints 5-6 on YAM Ultra v2 and Big YAM; also crank_4310/linear_4310/flexible_4310 grippers
+    url: https://github.com/i2rt-robotics/i2rt/blob/main/i2rt/robots/config/yam_v1.yml
+    source_type: maker
+    quote: '- [0x04, "DM4310"] - [0x05, "DM4310"] - [0x06, "DM4310"]'
+    retrieved: 2026-11-29
+    note: "Maker's SDK config. Model is given as 'DM4310' (Damiao's short name for DM-J4310-2EC); hardware revision not stated. Same motor_list in yam_pro_v1.yml and yam_ultra_v1.yml. README gripper table: \"`crank_4310` | DM4310 | Zero-linkage crank — minimises gripper width\". STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+  - robot: TRLC DK1 (follower arm)
+    maker: The Robot Learning Company
+    kind: commercial
+    where: joints 4-6 (wrist) and gripper
+    url: https://github.com/robot-learning-co/trlc-dk1/blob/main/lerobot_robot_trlc_dk1/follower.py
+    source_type: maker
+    quote: '"joint_4": Motor(DM_Motor_Type.DM4310, 0x04, 0x14),'
+    retrieved: 2026-11-29
+    note: "Same for joint_5, joint_6, gripper. Open-source dev kit also sold as a kit. Given as DM4310; hardware revision not stated. STRENGTH: family-level only. Software config names \"DM4310\"/\"DM4340\"; whether these are the P variants is unresolved (LeRobot also labels OpenArm's DM-J4340P-2EC joint as \"DM4340\"). i2rt.com returned HTTP 429, so it could not be checked. Source does not say which hardware revision."
+  - robot: Ragtime Panthera (6-axis arm)
+    maker: Ragtime LAB
+    kind: open_source
+    where: 3 units (joints not specified in maker README; Espressif port says base joint is a DM4310)
+    url: https://github.com/Ragtime-LAB/Ragtime_Panthera/blob/master/2_DM_Actuator/Readme.md
+    source_type: maker
+    quote: "This project uses the following motors: - DM4310 - DM4340 - DM3510"
+    retrieved: 2026-11-29
+    note: "Count and base-joint detail come from Espressif's ESP32-P4 port (https://github.com/espressif/esp-iot-solution/tree/master/examples/robot/ragtime_panthera): \"a combination of 3 DM4310, 3 DM4340, and 1 DMH3510 actuators is used. However, since the DM4310 at the base has relatively low torque...\" The maker repo directory 2_DM_Actuator also ships manuals named \"DM-J4310-2EC V1.1减速电机说明书V1.0.pdf\" and \"DM-J4340-2EC减速电机说明书V1.0.pdf\" (filenames seen in the GitHub listing; not downloaded). That suggests the plain (non-P) models, V1.1 for the 4310. Source does not say which hardware revision."
 notes: "Current revision of DM-J4310-2EC on vendor site (separate page from V1.1, different torque/current/encoder numbers - revisions, not conflicts). Parameter table exists ONLY as an image on the vendor page; table facts are my transcription of that image viewed in a browser. Table has 24V and 48V columns. Vendor does not state transmission type, backlash, torque constant, inertia, power or IP rating. Reseller openelab.io agrees with vendor table on all V1.2 values (resistance given there as 0,58 Ohm, inductance 320 uH, 306 g, 57 x 46 mm, 16 Bit / 2). The other content image (2D drawing) was opened: dimensions only, no gear type/backlash. || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"

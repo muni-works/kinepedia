@@ -23,6 +23,14 @@ sources:
     url: https://www.roboticscenter.ai/store/product/damiaoj8009
     type: reseller
     retrieved: 2026-11-29
+  store_foxtech_com:
+    url: https://store.foxtech.com/dm-j8009-2ec-mit-driven-brushless-servo-joint-motor-with-dual-encoders-gear-reduction-for-robotic-arms/
+    type: reseller
+    retrieved: 2026-11-29
+  roboticscenter_ai_2:
+    url: https://www.roboticscenter.ai/store/product/damiao-dm-j8009-2ec
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   rated_torque_nm:
     - value: 20
@@ -284,14 +292,46 @@ attributes:
       source: damiaokeji_com
       quote: 编码器类型 磁编（单圈 输出轴一圈绝对位置）
 prices:
-  - amount: 380
+  - seller: Foxtech
+    amount: 400
     currency: USD
+    availability: in_stock
+    includes: Motor with integrated driver, XT30 M-F power cable, GH1.25 2-pin CAN cable, GH1.25 3-pin tuning cable
+    quote: $400.00
+    note: Add to Cart present.
+    source: store_foxtech_com
+  - seller: AIFITLAB
+    amount: 380
+    currency: USD
+    availability: in_stock
+    quote: $380.00
+    note: "'Include Driver / NOT Include'. A search snippet showed $470 and backorder, but the live page shows $380.00 with Add to cart."
     source: aifitlab_com
-    quote: Regular price $380.00
-    note: aifitlab.com, 'Include Driver' version, no communication module; shown as backordered on 2026-11-29
-  - amount: 780
+  - seller: Robotics Center (roboticscenter.ai)
+    amount: 780
     currency: USD
-    source: roboticscenter_ai
+    availability: in_stock
     quote: $780.00
-    note: roboticscenter.ai store listing 'Damiao DM-J8009-2EC', 2026-11-29
+    note: Checked in the browser. A search snippet showed $470 earlier. About 2x other sellers.
+    source: roboticscenter_ai_2
+cad:
+  - url: https://github.com/dmBots/DM-J8009-2EC/blob/master/models/3d/dm8009-20240822.stp
+    format: step
+    publisher: vendor
+    page: https://github.com/dmBots/DM-J8009-2EC
+    size: 2.9 MiB
+    login_required: false
+    license: none stated (repository specifies no licence)
+    license_url: https://gitee.com/kit-miao/DM-J8009-2EC
+    retrieved: 2026-11-30
+used_in:
+  - robot: ROBOCON 2025 quadruped (Team 2, '8009DOG')
+    maker: Suzhou University of Technology ROBOCON team
+    kind: research
+    where: leg joints; exact joints not stated
+    url: https://github.com/Childhood-zml/ROBOCON2025-8009DOG/blob/main/README_EN.md
+    source_type: community
+    quote: "Recommended Environment: Keil uVision5, compatible with STM32F427, matched with DM 8009 motor driver"
+    retrieved: 2026-11-29
+    note: "WEAK: student competition firmware repo. 'DM 8009' is given without a suffix, so P vs non-P is unknown. The code dir is 1.Software/DM8009DOG and the 2026 repo uses dm_j8009_* control functions."
 notes: "Vendor has separate pages for DM-J8009P-2EC (id=105) and DM-J8009P-2EC V1.1 (id=137) - different models, not recorded. Parameter table image-only (title 参数). Resellers aifitlab.com and roboticscenter.ai agree with the vendor table on every spec value. PRICE CONFLICT between resellers: $380.00 (aifitlab.com, backordered) vs $780.00 (roboticscenter.ai). The vendor's recommended over-current setting (39A) is below the 50A peak current in the same table and is identical to the 8006 table - possibly copied text. The 2D drawing image on this page was not opened. || METHOD: only the 额定扭矩/峰值扭矩 sentence and feature bullets are HTML text on the vendor page; everything else is in an image and was transcribed by eye from the image rendered in a browser (no files saved), so table quotes are 'row-label value' transcriptions (' | ' separates 24V/48V columns), not copy-pasted text. HTML-text and reseller quotes came through a model-mediated fetch tool and may not be byte-exact; reseller 'label: value' quotes are one column lifted from a multi-column variant table. Vendor states no transmission type, backlash, torque constant, inertia, power or IP rating anywhere read. || PDF-ONLY SOURCES NOT OPENED: https://www.worldrobotconference.com/profile/robot/download/2025/06/30/达妙科技DAMIAO - 2025年产品选型手册_20250630192546A441.pdf (Damiao 2025 selection handbook, hosted by WRC; not opened); https://doc.switch-science.com/media/files/5e033168-99f1-4d2d-b758-e03192a1f071.pdf (reseller-hosted PDF, not opened)"

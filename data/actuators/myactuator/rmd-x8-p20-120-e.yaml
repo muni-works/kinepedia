@@ -19,6 +19,18 @@ sources:
     url: https://openelab.io/products/myactuator-rmd-x8-p20-actuator
     type: reseller
     retrieved: 2026-11-29
+  myactuator_us:
+    url: https://myactuator.us/products/rmd-x-series/rmd-x8-p20-120
+    type: vendor
+    retrieved: 2026-11-29
+  switch_science_com:
+    url: https://www.switch-science.com/products/10517
+    type: reseller
+    retrieved: 2026-11-29
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/myactuator-rmd-x8-120-motor/
+    type: reseller
+    retrieved: 2026-11-29
 specs:
   gear_ratio:
     - value: 19.61
@@ -328,14 +340,45 @@ attributes:
       source: myactuator_com
       quote: Encoder Type — Dual Encoder ABS-17BIT (Input) / 17BIT (Output)
 prices:
-  - amount: 613.28
+  - seller: MyActuator USA (myactuator.us)
+    amount: 714
+    currency: USD
+    availability: in_stock
+    includes: No brake; CAN BUS / EtherCAT; dual 17-bit encoder
+    quote: USD 714.00
+    note: "Product Number on page: RMD-X8-P20-120-E. 'IN STOCK'. Max 50 units per order."
+    source: myactuator_us
+  - seller: OpenELAB
+    amount: 613.28
     currency: EUR
+    availability: in_stock
+    includes: Variant 'Motor (w/o USB-CAN RJ45 Debug Board)'
+    quote: 613,28 €
+    note: Sale price; regular 681,42 €. Button 'Add to cart'.
     source: openelab_io
-    quote: Motor (w/o USB-CAN RJ45 Debug Board) - 613,28 €
-    note: OpenELAB (openelab.io), incl. VAT, variant 'Motor (w/o USB-CAN RJ45 Debug Board)', read 2026-11-29
-  - amount: 681.42
-    currency: EUR
-    source: openelab_io
-    quote: Regular price 681,42 €
-    note: OpenELAB (openelab.io), incl. VAT, list price before 10% discount, read 2026-11-29
+  - seller: Switch Science
+    amount: 116380
+    currency: JPY
+    availability: out_of_stock
+    quote: ¥116,380 （税込）
+    note: Price includes Japanese consumption tax; page shows 売り切れ (sold out), stock 0
+    source: switch_science_com
+  - seller: Robotics Center
+    amount: 645
+    currency: USD
+    availability: backorder
+    quote: $645.00
+    note: "Low confidence: spec table lists reduction ratio 100 (wrong for P20) and says price is confirmed after order; 4-6 week delivery."
+    source: roboticscenter_ai
+cad:
+  - url: https://www.myactuator.com/_files/archives/cab28a_2f52d96407934978a1b0e6c98b33a928.zip?dn=X8-120%20Motor%20Parameter%20260920.zip
+    format: other
+    container: zip
+    publisher: vendor
+    page: https://www.myactuator.com/x8-120details
+    login_required: false
+    license: 'none stated; site footer: "Copyright © 2021 MYACTUATOR. ALL RIGHTS RESERVED."'
+    license_url: https://www.myactuator.com/downloads-xseries
+    note: Linked as "X8-120 2D/3D"; covers the -C and -E versions. The 3D format inside is not stated.
+    retrieved: 2026-11-30
 notes: "Vendor lists this as 'X8-120' in the 'V4 Series' group; sibling variant RMD-X8-P20-120-C (CAN BUS only) shares the same parameter column. Numeric specs are published only as a JPG spec sheet embedded in the product page (alt 'X8-120-V4-260901-01.jpg'); vendor facts were transcribed by eye from that image, quotes are row transcriptions. Transmission type and protocols from page HTML text: 'P20 ：Planetary reduction ratio', 'E：Support EtherCAT & CAN BUS'. Protocol ambiguity: the HTML naming key says E supports EtherCAT & CAN BUS, while the image's Product Information table lists -C = CAN BUS and -E = EtherCAT. 'P20' in the name is nominal; the table gives 19.61 (reseller OpenELAB: 19.612). Peak Torque is 120 N.m but the stall-torque table goes to 129 N.m for 5 s. Vendor notes on image: '1.The maximum operating voltage of the motor is 55V...' and '2. If voltage exceeds the rated value, the operating speed must not exceed the motor's rated speed.' No IP rating and no price on the vendor page; price is from reseller OpenELAB (page fetched in browser). Reseller spec table otherwise matches the vendor image. Parameter zip (not downloaded): https://www.myactuator.com/_files/archives/cab28a_2f52d96407934978a1b0e6c98b33a928.zip?dn=X8-120%20Motor%20Parameter%20260920.zip ; accessories PDF (not read): https://www.myactuator.com/_files/ugd/cab28a_51094052338f4d07a7ce9b2356b68856.pdf"
