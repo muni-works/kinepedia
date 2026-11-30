@@ -2,7 +2,7 @@
 // Torque vs mass on log-log axes. Constant torque density is a straight diagonal, drawn as guide lines.
 import { actuators, vendorSlug, vendors } from "../lib/data";
 import { topTorque, headline, fmt } from "../lib/headline";
-import { markOf, shapePath } from "../lib/specs";
+import { shapePath } from "../lib/specs";
 
 const W = 1000;
 const H = 560;
@@ -45,7 +45,6 @@ const points = actuators
     return {
       a,
       slug,
-      mark: markOf(slug),
       x: sx(mass.value),
       y: sy(torque.value),
       torque,
@@ -103,20 +102,18 @@ const missing = actuators.length - points.length;
             >
               <circle class="hit" cx={p.x} cy={p.y} r="15" />
               <path
-                d={shapePath(p.mark.shape, p.x, p.y, 6.5)}
-                fill={p.mark.color}
-                stroke="var(--surface)"
-                stroke-width="2"
+                class="mark"
+                d={shapePath("circle", p.x, p.y, 6.5)}
               />
             </a>
           ))
         }
       </g>
     </svg>
-    <div class="key" role="group" aria-label="Show vendors">
+    <div class="key" role="group" aria-label="Show vendors; point at one to light its actuators">
       {
         vendors.map((v) => (
-          <button type="button" data-vendor-toggle={v.slug} aria-pressed="true" style={`--c: ${markOf(v.slug).color}`}>
+          <button type="button" data-vendor-toggle={v.slug} aria-pressed="true">
             <span class="dot" aria-hidden="true" />
             {v.name}
           </button>
@@ -192,6 +189,28 @@ const missing = actuators.length - points.length;
   .pt[hidden] {
     display: none;
   }
+  /* every vendor in ink; pointing at a vendor (key or table row) lights its marks in the focus colour */
+  .mark {
+    fill: var(--text);
+    fill-opacity: 0.55;
+    stroke: var(--surface);
+    stroke-width: 2;
+    transition:
+      fill 120ms var(--ease),
+      opacity 120ms var(--ease);
+  }
+  svg[data-lit] .pt .mark {
+    opacity: 0.18;
+  }
+  svg[data-lit] .pt.lit .mark {
+    opacity: 1;
+    fill: var(--sel);
+    fill-opacity: 1;
+  }
+  .pt.here .hit {
+    stroke: var(--sel);
+    stroke-width: 2;
+  }
   /* vendor key in the empty top-left of the plot; each entry toggles that vendor */
   .key {
     position: absolute;
@@ -220,8 +239,8 @@ const missing = actuators.length - points.length;
     width: 9px;
     height: 9px;
     border-radius: 50% !important;
-    background: var(--c);
-    box-shadow: inset 0 0 0 1.5px var(--c);
+    background: var(--text);
+    box-shadow: inset 0 0 0 1.5px var(--text);
   }
   .key button[aria-pressed="false"] {
     color: var(--faint);
@@ -233,6 +252,10 @@ const missing = actuators.length - points.length;
   .key button:hover {
     background: var(--raised);
   }
+  .key button.lit .dot {
+    background: var(--sel);
+    box-shadow: inset 0 0 0 1.5px var(--sel);
+  }
   @media (max-width: 640px) {
     .key {
       position: static;
@@ -242,7 +265,35 @@ const missing = actuators.length - points.length;
       padding: 4px 8px 8px;
     }
   }
-  @media (max-width: 640px) {
-    }
 </style>
+
+<script>
+  // light one vendor's marks: from the key, or from a row of the records table on the same page
+  const svg = document.querySelector<SVGSVGElement>(".explorer svg");
+  const pts = [...document.querySelectorAll<SVGAElement>(".explorer .pt")];
+  const keys = [...document.querySelectorAll<HTMLButtonElement>(".explorer [data-vendor-toggle]")];
+  const marks = svg?.querySelector(".marks");
+  const light = (slug: string | null, id?: string) => {
+    if (!svg) return;
+    svg.toggleAttribute("data-lit", !!slug);
+    pts.forEach((p) => {
+      const on = !!slug && p.dataset.vendor === slug;
+      p.classList.toggle("lit", on);
+      p.classList.toggle("here", !!id && p.dataset.card === id);
+      if (on) marks?.append(p); // draw lit marks on top
+    });
+    keys.forEach((k) => k.classList.toggle("lit", !!slug && k.dataset.vendorToggle === slug));
+  };
+  keys.forEach((k) => {
+    k.addEventListener("pointerenter", () => k.getAttribute("aria-pressed") === "true" && light(k.dataset.vendorToggle!));
+    k.addEventListener("focus", () => k.getAttribute("aria-pressed") === "true" && light(k.dataset.vendorToggle!));
+    k.addEventListener("pointerleave", () => light(null));
+    k.addEventListener("blur", () => light(null));
+    k.addEventListener("click", () => light(k.getAttribute("aria-pressed") === "true" ? k.dataset.vendorToggle! : null));
+  });
+  document.querySelectorAll<HTMLTableRowElement>("#records tbody tr").forEach((row) => {
+    row.addEventListener("pointerenter", () => light(row.dataset.vendor!, row.querySelector<HTMLElement>("[data-card]")?.dataset.card));
+    row.addEventListener("pointerleave", () => light(null));
+  });
+</script>
 

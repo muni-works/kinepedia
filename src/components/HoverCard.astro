@@ -1,13 +1,13 @@
 ---
 // One floating card for the whole page: hover (or focus) anything with data-card="<id>"
-// and it shows that actuator's 3D model, turning slowly, with its headline specs.
-// A single WebGL renderer is reused; each model loads once and is cached.
-import { actuators, vendorSlug } from "../lib/data";
+// and it shows that actuator's studio photo with its headline specs, and whether a 3D model exists.
+import { actuators } from "../lib/data";
 import { topTorque, headline, torqueDensity, fmt } from "../lib/headline";
-import { markOf } from "../lib/specs";
 import models from "../data/models.json";
+import images from "../data/images.json";
 
 const glb = models as Record<string, { glb: string }>;
+const photos = images as Record<string, { src: string }>;
 const money = (amount: number, currency: string) =>
   Math.round(amount).toLocaleString("en-US", { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
 const lowest = (prices: { amount: number; currency: string }[]) => {
@@ -29,8 +29,8 @@ const data = Object.fromEntries(
         vendor: a.vendor,
         model: a.model,
         variant: a.variant,
-        color: markOf(vendorSlug(a)).color,
-        glb: glb[a.id]?.glb ?? null,
+        has3d: !!glb[a.id],
+        photo: photos[a.id]?.src ?? null,
         specs: [
           top && { k: top.basis === "peak" ? "Peak torque" : "Stall torque", v: fmt(top.value), u: "N·m" },
           mass && { k: "Mass", v: fmt(mass.value), u: "g" },
@@ -45,8 +45,8 @@ const data = Object.fromEntries(
 ---
 
 <div class="hover-card" role="tooltip" aria-hidden="true" hidden>
-  <div class="bar"><span class="dot"></span><span class="name"></span></div>
-  <div class="stage"><p class="status"></p></div>
+  <div class="bar"><span class="name"></span></div>
+  <div class="stage"><img class="photo" alt="" hidden /><p class="status"></p></div>
   <dl class="specs"></dl>
   <p class="foot"><span class="drive"></span><span class="go">open →</span></p>
 </div>
@@ -82,21 +82,22 @@ const data = Object.fromEntries(
     white-space: nowrap;
     overflow: hidden;
   }
-  .dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50% !important;
-  }
   .stage {
     position: relative;
     height: 190px;
     border-bottom: 1px solid var(--line);
   }
-  .stage :global(canvas) {
-    display: block;
-    width: 100%;
-    height: 100%;
+  .photo[hidden] {
+    display: none;
+  }
+  /* studio photo; multiply drops its white into the card */
+  .photo {
+    position: absolute;
+    inset: 12px;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    object-fit: contain;
+    mix-blend-mode: multiply;
   }
   .status {
     position: absolute;
@@ -150,80 +151,21 @@ const data = Object.fromEntries(
 </style>
 
 <script>
-  import { WebGLRenderer, Scene, PerspectiveCamera, HemisphereLight, DirectionalLight, Box3, Vector3, Mesh, MeshStandardMaterial, EdgesGeometry, LineSegments, LineBasicMaterial, SRGBColorSpace, DoubleSide, Group, type Object3D } from "three";
-  import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-  import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-
-  type Card = { vendor: string; model: string; variant: string | null; color: string; glb: string | null; specs: { k: string; v: string; u: string }[]; drive: string | null };
+  type Card = { vendor: string; model: string; variant: string | null; has3d: boolean; photo: string | null; specs: { k: string; v: string; u: string }[]; drive: string | null };
   const card = document.querySelector<HTMLElement>(".hover-card");
   const data: Record<string, Card> = JSON.parse(document.getElementById("card-data")?.textContent ?? "{}");
 
   if (card && matchMedia("(hover: hover)").matches) {
-    const stage = card.querySelector<HTMLElement>(".stage")!;
     const status = card.querySelector<HTMLElement>(".status")!;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // one renderer for every card
-    const renderer = new WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.outputColorSpace = SRGBColorSpace;
-    stage.prepend(renderer.domElement);
-    const scene = new Scene();
-    const camera = new PerspectiveCamera(30, 300 / 190, 0.1, 100000);
-    scene.add(new HemisphereLight(0xffffff, 0x8a7a64, 2.6));
-    const key = new DirectionalLight(0xffffff, 2.4);
-    key.position.set(1, 1.6, 1.2);
-    scene.add(key);
-    const fill = new DirectionalLight(0xffffff, 1.2);
-    fill.position.set(-1.2, 0.4, -0.8);
-    scene.add(fill);
-    const turntable = new Group();
-    scene.add(turntable);
-    const body = new MeshStandardMaterial({ color: "#3d3731", metalness: 0.2, roughness: 0.6, side: DoubleSide });
-    const edge = new LineBasicMaterial({ color: "#8a7a64" });
-
-    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    const cache = new Map<string, Promise<Object3D>>();
-    const load = (url: string) => {
-      if (!cache.has(url))
-        cache.set(
-          url,
-          loader.loadAsync(url).then((g) => {
-            g.scene.traverse((o) => {
-              if (!(o instanceof Mesh)) return;
-              o.material = body;
-              o.add(new LineSegments(new EdgesGeometry(o.geometry, 35), edge));
-            });
-            // centre the model on the turntable's axis
-            const box = new Box3().setFromObject(g.scene);
-            g.scene.position.sub(box.getCenter(new Vector3()));
-            const holder = new Group();
-            holder.add(g.scene);
-            holder.userData.size = box.getSize(new Vector3()).length();
-            return holder;
-          }),
-        );
-      return cache.get(url)!;
-    };
-
+    const photo = card.querySelector<HTMLImageElement>(".photo")!;
     let current: string | null = null;
-    let frame = 0;
-    const size = () => {
-      const { clientWidth: w, clientHeight: h } = stage;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    };
-    const spin = () => {
-      if (!reduced) turntable.rotation.y += 0.006;
-      renderer.render(scene, camera);
-      frame = requestAnimationFrame(spin);
-    };
 
-    const fill_ = (id: string) => {
+    const fill = (id: string) => {
       const d = data[id];
-      card.querySelector<HTMLElement>(".dot")!.style.background = d.color;
       card.querySelector<HTMLElement>(".name")!.textContent = `${d.vendor} ${d.model}${d.variant ? ` ${d.variant}` : ""}`;
+      photo.hidden = !d.photo;
+      if (d.photo) photo.src = d.photo;
+      status.textContent = d.photo ? "" : "no photo published";
       const dl = card.querySelector<HTMLElement>(".specs")!;
       dl.replaceChildren(
         ...d.specs.map((s) => {
@@ -241,7 +183,7 @@ const data = Object.fromEntries(
           return div;
         }),
       );
-      card.querySelector<HTMLElement>(".drive")!.textContent = d.drive ?? "";
+      card.querySelector<HTMLElement>(".drive")!.textContent = [d.drive, d.has3d && "3D model"].filter(Boolean).join(" · ");
     };
 
     const place = (trigger: Element, e?: PointerEvent) => {
@@ -258,41 +200,17 @@ const data = Object.fromEntries(
       card.style.top = `${y}px`;
     };
 
-    const show = async (id: string, trigger: Element, e?: PointerEvent) => {
+    const show = (id: string, trigger: Element, e?: PointerEvent) => {
       if (!data[id]) return;
       current = id;
-      fill_(id);
+      fill(id);
       card.hidden = false;
-      size();
       place(trigger, e);
       requestAnimationFrame(() => card.classList.add("show"));
-      turntable.clear();
-      const url = data[id].glb;
-      if (!url) {
-        status.textContent = "no 3D model published";
-        renderer.clear();
-        return;
-      }
-      status.textContent = "loading model";
-      const model = await load(url);
-      if (current !== id) return;
-      status.textContent = "";
-      turntable.clear();
-      turntable.rotation.y = -0.6;
-      turntable.add(model);
-      const s = model.userData.size as number;
-      camera.position.set(0, s * 0.5, s * 1.65);
-      camera.lookAt(0, 0, 0);
-      camera.near = s / 100;
-      camera.far = s * 20;
-      camera.updateProjectionMatrix();
-      cancelAnimationFrame(frame);
-      spin();
     };
     const hide = () => {
       current = null;
       card.classList.remove("show");
-      cancelAnimationFrame(frame);
       setTimeout(() => {
         if (!current) card.hidden = true;
       }, 140);

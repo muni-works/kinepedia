@@ -3,7 +3,6 @@
 import type { Actuator } from "../lib/data";
 import { vendorSlug } from "../lib/data";
 import { headline, nominalVoltages, topTorque, torqueDensity, fmt, type Headline } from "../lib/headline";
-import { markOf } from "../lib/specs";
 
 interface Props {
   items: Actuator[];
@@ -48,7 +47,6 @@ const rows = [...items].sort(byDensity).map((a) => {
     volts: nominalVoltages(a),
     density: torqueDensity(a),
     price,
-    priceCount: a.prices?.length ?? 0,
   };
 });
 
@@ -61,13 +59,13 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
         <thead>
           <tr>
             <th scope="col" data-sort="text" class="left"><button type="button"><span class="t">Actuator</span></button></th>
-            <th scope="col" data-sort="num"><button type="button"><span class="t">Price</span><small>from</small></button></th>
-            <th scope="col" data-sort="num" aria-sort="descending"><button type="button"><span class="t">Density</span><small>N·m/kg</small></button></th>
+            <th scope="col" data-sort="num" data-best="min"><button type="button"><span class="t">Price</span><small>from</small></button></th>
+            <th scope="col" data-sort="num" data-best="max" aria-sort="descending"><button type="button"><span class="t">Density</span><small>N·m/kg</small></button></th>
             <th scope="col" data-sort="text" class="center"><button type="button"><span class="t">Drive</span><small>type</small></button></th>
-            <th scope="col" data-sort="num"><button type="button"><span class="t">Top torque</span><small>N·m</small></button></th>
-            <th scope="col" data-sort="num"><button type="button"><span class="t">Rated torque</span><small>N·m</small></button></th>
-            <th scope="col" data-sort="num"><button type="button"><span class="t">No-load speed</span><small>rpm</small></button></th>
-            <th scope="col" data-sort="num"><button type="button"><span class="t">Mass</span><small>g</small></button></th>
+            <th scope="col" data-sort="num" data-best="max"><button type="button"><span class="t">Top torque</span><small>N·m</small></button></th>
+            <th scope="col" data-sort="num" data-best="max"><button type="button"><span class="t">Rated torque</span><small>N·m</small></button></th>
+            <th scope="col" data-sort="num" data-best="max"><button type="button"><span class="t">No-load speed</span><small>rpm</small></button></th>
+            <th scope="col" data-sort="num" data-best="min"><button type="button"><span class="t">Mass</span><small>g</small></button></th>
             <th scope="col" data-sort="num"><button type="button"><span class="t">Ratio</span><small>: 1</small></button></th>
             <th scope="col" data-sort="num"><button type="button"><span class="t">Voltage</span><small>V</small></button></th>
           </tr>
@@ -79,24 +77,13 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
               return (
                 <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()}>
                   <th scope="row" class="left name" data-v={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`}>
-                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                      <circle cx="8" cy="8" r="5" fill={markOf(r.slug).color} />
-                    </svg>
                     <a href={`/a/${r.a.id}/`} data-card={r.a.id}>
                       {showVendor && <span class="vendor">{r.a.vendor}</span>} {r.a.model}
                       {r.a.variant && <span class="variant">{r.a.variant}</span>}
                     </a>
                   </th>
                   <td data-v={r.price && r.price.currency === "USD" ? r.price.amount : ""} class="price">
-                    {r.price && (
-                      <>
-                        {money(r.price.amount, r.price.currency)}
-                        {/* always takes the same room, so prices stay aligned */}
-                        <span class:list={["chip", "count", { blank: r.priceCount < 2 }]} title={r.priceCount > 1 ? `${r.priceCount} listings` : undefined}>
-                          {r.priceCount > 1 ? r.priceCount : 0}
-                        </span>
-                      </>
-                    )}
+                    {r.price && money(r.price.amount, r.price.currency)}
                   </td>
                   <td data-v={r.density ? r.density.value : ""} title={r.density ? `${fmt(r.density.torque.value)} N·m ${r.density.torque.basis} ÷ ${fmt(r.density.mass.value / 1000)} kg` : undefined}>
                     {r.density ? fmt(Number(r.density.value.toPrecision(3))) : ""}
@@ -117,7 +104,6 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
                           <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
                         </span>
                       )}
-                      {c.h?.reseller && <span class="chip" title="No vendor figure; from a reseller">reseller</span>}
                       {c.v}
                     </td>
                   ))}
@@ -213,10 +199,6 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
   .name {
     font: 400 14px/20px var(--sans);
   }
-  .name svg {
-    margin-right: 7px;
-    vertical-align: -1px;
-  }
   .name a {
     font-weight: 500;
     text-decoration: none;
@@ -235,9 +217,6 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
   }
   .na {
     color: var(--faint);
-  }
-  td .chip {
-    margin: 0 7px;
   }
   thead th.center,
   tbody td.center {
@@ -259,11 +238,9 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
   .price {
     font-weight: 500;
   }
-  .price .count {
-    margin: 0 0 0 7px;
-  }
-  .price .count.blank {
-    visibility: hidden;
+  /* the best value in each column among the rows shown: highest, or lowest for price and mass */
+  tbody td.best {
+    font-weight: 700;
   }
   .stall {
     display: inline-block;
@@ -295,4 +272,25 @@ const cell = (h: Headline | null) => (h ? { v: fmt(h.value), sort: h.value, h } 
         .forEach((row) => body.append(row));
     });
   });
+
+  // bold the best value per column among visible rows; re-run when filters hide or show rows
+  const best = () => {
+    const body = table?.tBodies[0];
+    if (!body) return;
+    const rows = [...body.rows].filter((r) => !r.hidden);
+    heads.forEach((th) => {
+      const mode = th.dataset.best;
+      if (!mode) return;
+      const index = [...th.parentElement!.children].indexOf(th);
+      const cells = [...body.rows].map((r) => r.children[index] as HTMLElement);
+      cells.forEach((c) => c.classList.remove("best"));
+      const shown = rows.map((r) => r.children[index] as HTMLElement).filter((c) => c.dataset.v);
+      if (shown.length < 2) return;
+      const vals = shown.map((c) => Number(c.dataset.v));
+      const top = mode === "min" ? Math.min(...vals) : Math.max(...vals);
+      shown.forEach((c, i) => vals[i] === top && c.classList.add("best"));
+    });
+  };
+  best();
+  if (table) new MutationObserver(best).observe(table.tBodies[0], { subtree: true, attributeFilter: ["hidden"] });
 </script>

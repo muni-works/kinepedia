@@ -71,23 +71,8 @@ export const INTERFACES: Record<string, string> = {
   usb: "USB",
 };
 
-// Chart identity per vendor is shape alone, drawn in ink: Pilot Light keeps colour for exceptions.
-// Vendor identity on charts is colour, named everywhere it appears (chips, tooltips, table).
-// Validated with the dataviz palette checker on the chart surface (#fbf8f2); no orange,
-// which Pilot Light reserves for focus.
-export const VENDOR_MARK: Record<string, { color: string; shape: "circle" }> = {
-  robstride: { color: "#2a78d6", shape: "circle" },
-  cubemars: { color: "#1baf7a", shape: "circle" },
-  robotis: { color: "#7a2fa0", shape: "circle" },
-  myactuator: { color: "#d4a900", shape: "circle" },
-  damiao: { color: "#e87ba4", shape: "circle" },
-  // the only further hue that passes the checker against every other slot (--pairs all, as on a scatter);
-  // the remaining vendors share the neutral "other" tone below
-  unitree: { color: "#008300", shape: "circle" },
-};
-
-// any vendor without an assigned colour is drawn in a neutral "other" tone
-export const markOf = (slug: string) => VENDOR_MARK[slug] ?? { color: "#9a8f80", shape: "circle" as const };
+// Vendors have no colour of their own: marks are ink, and the vendor you point at is lit in the
+// focus colour (Pilot Light keeps colour for focus). This holds however many vendors there are.
 
 export const shapePath = (shape: string, x: number, y: number, r: number): string => {
   const p = (dx: number, dy: number) => `${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}`;

@@ -4,9 +4,10 @@ import { actuators, vendorSlug, type Actuator, type Claim } from "../../../lib/d
 import { headline, topTorque, torqueDensity, fmt } from "../../../lib/headline";
 import { SPECS, ATTRIBUTES, INTERFACES, SPEC_GROUPS } from "../../../lib/specs";
 import { correctionUrl } from "../../../lib/wiki";
-import ModelViewer from "../../../components/ModelViewer.astro";
+import ProductMedia from "../../../components/ProductMedia.astro";
 import PageMeta from "../../../components/PageMeta.astro";
 import models from "../../../data/models.json";
+import images from "../../../data/images.json";
 
 export function getStaticPaths() {
   return actuators.map((a) => {
@@ -53,6 +54,7 @@ const tip = (quote?: string, note?: string) => [quote && `“${quote}”`, note]
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 const claimCount = Object.values(a.specs).flat().length;
 const model = (models as Record<string, { glb: string; source: string }>)[a.id];
+const photo = (images as Record<string, { src: string; page: string; shows?: string }>)[a.id];
 // one entry per robot, however many sources back it
 const usedIn = Object.values(
   (a.used_in ?? []).reduce<Record<string, { robot: string; rows: NonNullable<typeof a.used_in> }>>((acc, u) => {
@@ -138,13 +140,9 @@ const transmission = a.transmission?.type && a.transmission.type !== "unknown" ?
     </ul>
   </header>
 
-  {
-    model && (
-      <section class="viewer">
-        <ModelViewer src={model.glb} label={model.source} alt={`3D model of the ${name}`} />
-      </section>
-    )
-  }
+  <section class="viewer">
+    <ProductMedia size="hero" photo={photo} glb={model?.glb} alt={photo?.shows ? `${a.vendor} ${photo.shows}` : name} />
+  </section>
 
   <section class="readouts">
     {

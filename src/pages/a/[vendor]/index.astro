@@ -1,12 +1,13 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import ModelViewer from "../../../components/ModelViewer.astro";
+import ProductMedia from "../../../components/ProductMedia.astro";
 import RecordsTable from "../../../components/RecordsTable.astro";
 import HoverCard from "../../../components/HoverCard.astro";
 import PageMeta from "../../../components/PageMeta.astro";
 import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "../../../lib/data";
 import { topTorque, headline, fmt } from "../../../lib/headline";
 import models from "../../../data/models.json";
+import images from "../../../data/images.json";
 
 export function getStaticPaths() {
   return vendors.map((v) => ({
@@ -23,6 +24,8 @@ const { name, items } = Astro.props;
 const slug = vendorSlug(items[0]);
 const glb = models as Record<string, { glb: string; source: string }>;
 
+// every actuator gets a tile: its studio photo, with its 3D model a click away where there is one
+const photos = images as Record<string, { src: string; page: string; shows?: string }>;
 const record = vendorRecords[slug];
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 const dollars = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
@@ -84,7 +87,7 @@ const summary = (a: Actuator) => {
 };
 ---
 
-<Base crumbs={[name]} title={`${name} actuators — actuator.wiki`} description={`${items.length} ${name} actuators with sourced specs, prices and 3D models.`}>
+<Base crumbs={[name]} title={`${name} actuators — actuator.wiki`} description={`${items.length} ${name} actuators with sourced specs, prices, 3D models and photos.`}>
   <header class="head">
     <h1 class="display">{name}</h1>
     {record?.summary && <p class="reading">{record.summary}</p>}
@@ -104,7 +107,7 @@ const summary = (a: Actuator) => {
     }
   </section>
   {
-    record?.links?.length && (
+    links.length > 0 && (
       <nav class="links" aria-label={`${name} links`}>
         {links.map((l) => (
           <a class="btn" href={l.url} rel="noopener" title={l.url}>
@@ -116,26 +119,21 @@ const summary = (a: Actuator) => {
     )
   }
 
-  <section class="models">
-    {
-      items.map((a) => (
-        <article class="card">
-          {glb[a.id] ? (
-            <ModelViewer src={glb[a.id].glb} label={`${a.model}${a.variant ? ` ${a.variant}` : ""}`} alt={`3D model of the ${name} ${a.model}`} />
-          ) : (
-            <figure class="frame empty">
-              <div class="frame-bar">{`${a.model}${a.variant ? ` ${a.variant}` : ""}`}</div>
-              <p class="meta">no 3D model published</p>
-            </figure>
-          )}
-          <a class="link" href={`/a/${a.id}/`}>
-            <span class="model">{a.model}</span>
-            <span class="meta">{summary(a).join(" · ")}</span>
-          </a>
-        </article>
-      ))
-    }
-  </section>
+  {
+    items.length > 0 && (
+      <section class="models">
+        {[...items].sort((x, y) => x.model.localeCompare(y.model, "en", { numeric: true })).map((a) => (
+          <article class="card">
+            <ProductMedia photo={photos[a.id]} glb={glb[a.id]?.glb} alt={`${name} ${photos[a.id]?.shows ?? a.model}`} />
+            <a class="link" href={`/a/${a.id}/`}>
+              <span class="model">{a.model}</span>
+              <span class="meta">{summary(a).join(" · ")}</span>
+            </a>
+          </article>
+        ))}
+      </section>
+    )
+  }
 
   <section class="table">
     <RecordsTable items={items} showVendor={false} />
@@ -226,33 +224,9 @@ const summary = (a: Actuator) => {
   }
   .models {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 32px 24px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 32px 20px;
     margin-top: 40px;
-  }
-  .card :global(.stage) {
-    aspect-ratio: 4 / 3;
-  }
-  .frame.empty {
-    margin: 0;
-    border: 1px solid var(--line-hi);
-    background: var(--surface);
-  }
-  .frame.empty .frame-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    height: 24px;
-    padding: 0 8px;
-    background: var(--line-hi);
-    color: var(--bg);
-    font: 500 12px/24px var(--mono);
-  }
-  .frame.empty .meta {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    margin: 0;
   }
   .link {
     display: flex;

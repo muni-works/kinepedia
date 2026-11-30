@@ -19,6 +19,8 @@ Credit line: "Data from actuator.wiki (CC BY-SA 4.0)" with a link to https://act
   property of their authors and are included only to show where a value came from.
 - **3D models** in `public/models/` are converted from the vendors' own CAD files. They
   remain the vendors' work and are not licensed by this project.
+- **Product photos** in `public/images/` are copies of photos from the pages listed in
+  `research/images.json`. They remain their owners' work and are not licensed by this project.
 - **Code** (everything outside `data/`, `schema/` and `research/`) is MIT licensed; see
   `LICENSE` at the repository root.
 
