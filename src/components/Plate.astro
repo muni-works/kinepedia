@@ -10,8 +10,10 @@ import ActuatorCard from "./ActuatorCard.astro";
 
 interface Props {
   robot: Robot;
+  /** inside another panel: no frame or title bar of its own */
+  bare?: boolean;
 }
-const { robot } = Astro.props;
+const { robot, bare = false } = Astro.props;
 type Entry = { glb: string; joints: number; links: PlateLink[]; source: { repo: string; path: string; commit: string; license: string; holder: string } };
 const plate = (plates as unknown as Record<string, Entry>)[robot.slug];
 const sourceUrl = plate && `https://github.com/${plate.source.repo}/blob/${plate.source.commit}/${plate.source.path}`;
@@ -54,13 +56,15 @@ const callouts = named.flatMap((n) => {
 
 {
   plate && (
-    <figure class="plate frame">
-      <div class="frame-bar">
-        <span class="title">{callouts.length ? "Where its actuators are" : "Drawing"}</span>
-      </div>
+    <figure class:list={["plate", { bare }]}>
+      {!bare && (
+        <div class="frame-bar">
+          <span class="title">{callouts.length ? "Actuators by joint" : "Drawing"}</span>
+        </div>
+      )}
       <div class="sheet">
         <div class="stage">
-          <p class="wait">drawing {robot.name}…</p>
+          <p class="wait">loading…</p>
         </div>
         <svg class="leaders" aria-hidden="true" />
         <div class="labels">
@@ -68,17 +72,10 @@ const callouts = named.flatMap((n) => {
             <ActuatorCard id={c.id} label={c.label} where={c.where} data-link={c.link} />
           ))}
         </div>
-        <p class="part" aria-live="polite">
-          point at a part
-        </p>
+        <p class="part" aria-live="polite" />
       </div>
       <figcaption class="meta">
-        Drawn from a model published by {plate.source.holder},{" "}
-        <a href={sourceUrl} rel="noopener">
-          {plate.source.path.split("/").at(-1)}
-        </a>{" "}
-        ({plate.source.license}).{" "}
-        {callouts.length ? "Each card is an actuator its source places at that joint." : "No source we have names the actuator at each joint yet."} Drag to turn.
+        Model: <a href={sourceUrl} rel="noopener">{plate.source.path.split("/").at(-1)}</a>, {plate.source.holder} ({plate.source.license})
       </figcaption>
       <script type="application/json" set:html={JSON.stringify({ glb: plate.glb, links: plate.links })} />
     </figure>
@@ -90,6 +87,10 @@ const callouts = named.flatMap((n) => {
     margin: 0;
     border: 1px solid var(--text);
     background: var(--surface);
+  }
+  .plate.bare {
+    border: 0;
+    background: none;
   }
   .frame-bar {
     display: flex;
@@ -130,8 +131,11 @@ const callouts = named.flatMap((n) => {
     pointer-events: auto;
   }
   /* cards have no place until the drawing is up */
-  .plate:not(:global(.ready)) .labels {
+  .labels {
     visibility: hidden;
+  }
+  .plate:global(.ready) .labels {
+    visibility: visible;
   }
   .labels > :global(.lit) {
     border-color: var(--sel);
@@ -211,7 +215,7 @@ const callouts = named.flatMap((n) => {
         seen.disconnect();
         import("../lib/plate")
           .then(({ mountPlate }) => mountPlate(root, data, { sides: cards ? 0.22 : 0 }))
-          .catch(() => (root.querySelector(".wait")!.textContent = "The drawing didn't load."));
+          .catch(() => (root.querySelector(".wait")!.textContent = "Couldn't load the drawing."));
       },
       { rootMargin: "400px" },
     );

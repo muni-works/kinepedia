@@ -36,7 +36,7 @@ const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCa
   <div class="plot">
     <svg viewBox="0 0 1000 560" role="img" aria-label={`Scatter plot of ${data.noun}, log scales`}></svg>
     <div class="stage3d" hidden></div>
-    <div class:list={["key", { long: vendors.length > 14 }]} hidden={!showKey} role="group" aria-label="Vendors: point to light one, click to focus">
+    <div class:list={["key", { two: vendors.length > 16 }]} style={vendors.length > 16 ? `grid-template-rows:repeat(${Math.ceil(vendors.length / 2)},auto)` : undefined} hidden={!showKey} role="group" aria-label="Vendors: point to light one, click to focus">
       {
         vendors.map((v) => (
           <button type="button" data-vendor-toggle={v.slug} aria-pressed="false">
@@ -215,13 +215,12 @@ const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCa
     background: var(--surface);
     border: 1px solid var(--line);
   }
-  /* a long key would cover the marks: it wraps in a row under the plot instead */
-  .key.long {
-    position: static;
-    flex-flow: row wrap;
-    gap: 2px 6px;
-    border-width: 1px 0 0;
-    padding: 8px 12px;
+  /* a long key runs in two columns, read down then across, so it stays the same box in the same place */
+  .key.two {
+    display: grid;
+    grid-auto-flow: column;
+    column-gap: 10px;
+    justify-items: start;
   }
   .key[hidden] {
     display: none;

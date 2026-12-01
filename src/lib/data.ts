@@ -72,7 +72,32 @@ export const actuators: Actuator[] = Object.values(files)
 
 export const vendorSlug = (a: Actuator) => a.id.split("/")[0];
 // the vendor's name for tight places like tables: "Westwood Robotics" → "Westwood", "HEBI Robotics" → "HEBI"
-export const shortVendor = (name: string) => name.replace(/\s+Robotics$/i, "");
+// Long names (universities, institutes) have the short form they go by; it is only for display,
+// and the full name is on the vendor's page and in tooltips.
+const SHORT: Record<string, string> = {
+  "CSIR-Central Mechanical Engineering Research Institute": "CSIR-CMERI",
+  "Carnegie Mellon University": "CMU",
+  "DFKI GmbH": "DFKI",
+  "Duke University": "Duke",
+  "Kåre Halvorsen (Zenta)": "Zenta",
+  "Nanyang Technological University": "NTU",
+  "Nepali student team": "Nepali team",
+  "Northern Arizona University": "NAU",
+  "Ruhr West University of Applied Sciences": "Ruhr West",
+  "Stanford University": "Stanford",
+  "Stellenbosch University": "Stellenbosch",
+  "Suzhou University of Technology": "Suzhou UT",
+  "The Robot Learning Company": "TRLC",
+  "The University of Tokyo": "UTokyo",
+  "University of Bonn": "Bonn",
+  "University of California, Berkeley": "UC Berkeley",
+  "University of California, San Diego": "UC San Diego",
+  "University of Cape Town": "UCT",
+  "University of Massachusetts Amherst": "UMass Amherst",
+  "University of Michigan": "Michigan",
+  "University of Minnesota": "Minnesota",
+};
+export const shortVendor = (name: string) => SHORT[name] ?? name.replace(/\s+Robotics$/i, "");
 /** vendors that make actuators in the database */
 export const actuatorVendors = [...new Map(actuators.map((a) => [vendorSlug(a), a.vendor])).entries()].map(([slug, name]) => ({ slug, name }));
 

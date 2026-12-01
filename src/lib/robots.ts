@@ -21,6 +21,17 @@ export type Robot = {
 
 export const KIND_LABEL: Record<string, string> = { commercial: "commercial", open_source: "open source", research: "research" };
 export const TYPE_LABEL: Record<string, string> = { humanoid: "humanoid", quadruped: "quadruped", arm: "arm", exoskeleton: "exoskeleton", mobile_manipulator: "mobile manipulator", other: "other" };
+/** one word for a table cell; AVAILABILITY_LABEL has the full wording */
+export const AVAILABILITY_WORD: Record<string, string> = { on_sale: "sale", preorder: "preorder", announced: "announced", discontinued: "ended", open_source: "open", research: "research" };
+// a 16×16 line icon per type, drawn with currentColor
+export const TYPE_ICON: Record<string, string> = {
+  humanoid: '<circle cx="8" cy="3" r="1.8" /><path d="M8 5v5M4 7.5h8M8 10l-2.5 5M8 10l2.5 5" />',
+  quadruped: '<path d="M2.5 7h10.5l1.5-2.5M3.5 7v6.5M6.5 7v6.5M10 7v6.5M13 7v6.5" />',
+  arm: '<path d="M3 14.5h5M5.5 14.5V9.5l5-4 3 2.5v2" /><circle cx="5.5" cy="9.5" r="1" /><circle cx="10.5" cy="5.5" r="1" />',
+  exoskeleton: '<path d="M6 2v5.5l-1 3.5v4M10 2v5.5l1 3.5v4M6 7.5h4M5 11h6" />',
+  mobile_manipulator: '<path d="M2 10.5h9v2.5H2zM8 10.5V6.5l4.5-3" /><circle cx="4" cy="14" r="1" /><circle cx="9" cy="14" r="1" />',
+  other: '<path d="M4.5 4.5h7v7h-7z" />',
+};
 export const AVAILABILITY_LABEL: Record<string, string> = { on_sale: "on sale", preorder: "preorder", announced: "announced", discontinued: "discontinued", open_source: "open source", research: "research" };
 
 const slugify = (s: string) =>

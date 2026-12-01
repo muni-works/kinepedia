@@ -16,6 +16,8 @@ export type PlateOptions = {
   margin?: number;
   /** leave this much of the view's width free on each side, for callouts */
   sides?: number;
+  /** called with the part the pointer moves onto, or null when it leaves the robot */
+  onPart?: (link: PlateLink | null) => void;
 };
 
 type Part = { link: PlateLink; group: THREE.Group; centre: THREE.Vector3; lines: THREE.LineSegments };
@@ -175,7 +177,8 @@ export const mountPlate = async (root: HTMLElement, data: PlateData, options: Pl
     lit = next;
     if (lit) (lit.lines.material as THREE.LineBasicMaterial).color.copy(FOCUS);
     marks.forEach((m) => m.el.classList.toggle("lit", m.p === lit));
-    if (partOut) partOut.textContent = lit ? `${human(lit.link.name)}${lit.link.joint ? ` · ${human(lit.link.joint)} joint` : ""}` : "point at a part";
+    if (partOut) partOut.textContent = lit ? `${human(lit.link.name)}${lit.link.joint ? ` · ${human(lit.link.joint)} joint` : ""}` : "";
+    options.onPart?.(lit?.link ?? null);
     frame();
   });
   // pointing at a callout lights its part

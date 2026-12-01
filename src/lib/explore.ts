@@ -82,7 +82,13 @@ const ROBOT_METRICS: Record<string, Metric & { key?: string; scale?: number; pri
 
 export const robotExplore = (): ExploreData => {
   const withRecord = robots.filter((r) => r.record);
-  const robotVendors = vendors.filter((v) => withRecord.some((r) => r.vendor === v.slug));
+  // the key lists vendors worth picking out: those with more than one robot, or one you can buy
+  // or order. A lab with a single research build still has its mark, just not a key entry.
+  const buyable = (r: (typeof withRecord)[number]) => ["on_sale", "preorder"].includes(r.record!.availability.status);
+  const robotVendors = vendors.filter((v) => {
+    const theirs = withRecord.filter((r) => r.vendor === v.slug);
+    return theirs.length > 1 || theirs.some(buyable);
+  });
   return {
     points: withRecord.map((r) => {
       const rec = r.record!;

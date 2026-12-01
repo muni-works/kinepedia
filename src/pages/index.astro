@@ -1,92 +1,74 @@
 ---
-// The front page goes straight into the data: one block per section, each with that section's
-// chart and a short ranked list from its records, and a link to the whole table. A new section
-// adds a block. Every number is read from the records at build time.
+// The front page goes straight into the data. Every section has the same shape: a head (name,
+// count, what the rows show, a link to all of them), then its chart, which holds in view, beside
+// the first rows of its real table. A new section adds one more. Every number is read from the
+// records at build time.
 import Base from "../layouts/Base.astro";
+import RobotsTable from "../components/RobotsTable.astro";
+import RecordsTable from "../components/RecordsTable.astro";
 import Explorer from "../components/Explorer.astro";
 import Hero from "../components/Hero.astro";
 import HoverCard from "../components/HoverCard.astro";
 import { actuators, shortVendor, vendorRecords } from "../lib/data";
 import { robots } from "../lib/robots";
 import { actuatorExplore, robotExplore } from "../lib/explore";
-import { torqueDensity } from "../lib/headline";
-import { lowestUsd, money } from "../lib/price";
-import { roundText } from "../lib/round";
 import { GUIDES } from "../lib/guides";
 import { SITE } from "../lib/site";
-import { ACTUATORS, ROBOTS, VENDORS, LEARN, actuatorHref, robotHref, vendorHref, guideHref } from "../lib/routes";
+import { ACTUATORS, ROBOTS, VENDORS, LEARN, vendorHref, guideHref } from "../lib/routes";
 
-const TOP = 6;
-// humanoids you can buy today, cheapest first
-const onSale = robots
-  .filter((r) => r.record?.type === "humanoid" && r.record.availability.status === "on_sale")
-  .map((r) => ({ r, usd: lowestUsd(r.record!.prices) }))
-  .filter((x): x is { r: (typeof robots)[number]; usd: number } => x.usd !== undefined)
-  .sort((a, b) => a.usd - b.usd);
-// actuators by torque per kilogram, highest first
-const dense = actuators
-  .map((a) => ({ a, d: torqueDensity(a)?.value }))
-  .filter((x): x is { a: (typeof actuators)[number]; d: number } => x.d !== undefined)
-  .sort((a, b) => b.d - a.d);
+// enough rows to run past the chart beside them
+const ROWS = 20;
 const vendorList = Object.values(vendorRecords).sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <Base home title={SITE.name} description={`${SITE.name}: ${robots.length} robots and ${actuators.length} actuators, compared, with a source for every value.`}>
   <Hero />
 
-  <section class="block">
-    <div class="side">
-      <h2><a href={ROBOTS}>Robots</a> <span class="count">{robots.length}</span></h2>
-      <h3>Humanoids on sale, by price</h3>
-      <ol class="rank">
-        {
-          onSale.slice(0, TOP).map(({ r, usd }) => (
-            <li>
-              <a href={robotHref(r.slug)}>
-                <span class="who">{shortVendor(r.record!.vendor)}</span> {r.name}
-              </a>
-              <span class="dots" />
-              <span class="val">{money(usd, "USD")}</span>
-            </li>
-          ))
-        }
-      </ol>
+  <section class="section" aria-labelledby="robots-h">
+    <header class="head">
+      <h2 id="robots-h"><a href={ROBOTS}>Robots</a> <span class="count">{robots.length}</span></h2>
+      <p class="desc">Price, size and joints, cheapest first.</p>
       <a class="all" href={ROBOTS}>All {robots.length} robots <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="body">
+      <div class="chart">
+        <Explorer data={robotExplore()} showKey={false} />
+      </div>
+      <div class="rows">
+        <RobotsTable limit={ROWS} compact byPrice />
+        <a class="more" href={ROBOTS}>{robots.length - ROWS} more robots <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-    <Explorer data={robotExplore()} showKey={false} />
   </section>
 
-  <section class="block">
-    <div class="side">
-      <h2><a href={ACTUATORS}>Actuators</a> <span class="count">{actuators.length}</span></h2>
-      <h3>Most torque per kilogram</h3>
-      <ol class="rank">
-        {
-          dense.slice(0, TOP).map(({ a, d }) => (
-            <li>
-              <a href={actuatorHref(a.id)} data-card={a.id}>
-                <span class="who">{shortVendor(a.vendor)}</span> {a.model}
-              </a>
-              <span class="dots" />
-              <span class="val">
-                {roundText(d)} <small>N·m/kg</small>
-              </span>
-            </li>
-          ))
-        }
-      </ol>
+  <section class="section" aria-labelledby="actuators-h">
+    <header class="head">
+      <h2 id="actuators-h"><a href={ACTUATORS}>Actuators</a> <span class="count">{actuators.length}</span></h2>
+      <p class="desc">Torque, mass and price, most torque per kilogram first.</p>
       <a class="all" href={ACTUATORS}>All {actuators.length} actuators <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="body">
+      <div class="chart">
+        <Explorer data={actuatorExplore()} />
+      </div>
+      <div class="rows">
+        <RecordsTable items={actuators} limit={ROWS} compact />
+        <a class="more" href={ACTUATORS}>{actuators.length - ROWS} more actuators <span aria-hidden="true">→</span></a>
+      </div>
     </div>
-    <Explorer data={actuatorExplore()} />
   </section>
 
-  <section class="pair">
+  <section class="section index">
     <div>
-      <h2><a href={VENDORS}>Vendors</a> <span class="count">{vendorList.length}</span></h2>
+      <header class="head">
+        <h2><a href={VENDORS}>Vendors</a> <span class="count">{vendorList.length}</span></h2>
+      </header>
       <p class="chips">{vendorList.map((v) => <a class="chip" href={vendorHref(v.slug)}>{shortVendor(v.name)}</a>)}</p>
     </div>
     <div>
-      <h2><a href={LEARN}>Guides</a> <span class="count">{GUIDES.length}</span></h2>
+      <header class="head">
+        <h2><a href={LEARN}>Guides</a> <span class="count">{GUIDES.length}</span></h2>
+      </header>
       <ul class="guides">{GUIDES.map((g) => <li><a href={guideHref(g.slug)}>{g.title}</a></li>)}</ul>
     </div>
   </section>
@@ -94,104 +76,87 @@ const vendorList = Object.values(vendorRecords).sort((a, b) => a.name.localeComp
 </Base>
 
 <style>
-  .block {
-    display: grid;
-    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-    gap: 28px;
-    align-items: start;
-    margin-top: 40px;
+  .section {
+    margin-top: clamp(88px, 10vw, 160px);
   }
-  @media (max-width: 900px) {
-    .block {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  /* a section's head: its name in the hero's serif, what the rows show, and a way to all of them */
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 20px;
+    row-gap: 4px;
+    margin-bottom: 24px;
   }
   h2 {
     margin: 0;
-    font: 600 28px/32px var(--sans);
-    letter-spacing: -0.01em;
+    font: 400 clamp(32px, 3.4vw, 44px) / 1 var(--serif);
+    letter-spacing: -0.02em;
   }
   h2 a {
     text-decoration: none;
   }
   h2 a:hover {
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.12em;
   }
   .count {
+    margin-left: 4px;
     font: 400 14px/20px var(--mono);
+    letter-spacing: 0;
     color: var(--label);
   }
-  h3 {
-    margin: 18px 0 6px;
-    font: 500 12px/18px var(--mono);
-    color: var(--label);
-  }
-  .rank {
+  .desc {
     margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: rank;
-  }
-  .rank li {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 3px 0;
-    font: 400 14px/20px var(--sans);
-  }
-  .rank li::before {
-    counter-increment: rank;
-    content: counter(rank);
-    width: 14px;
-    font: 400 11px/20px var(--mono);
-    color: var(--faint);
-  }
-  .rank a {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .rank a:hover {
-    text-decoration: underline;
-  }
-  .who {
-    font-weight: 400;
-    color: var(--label);
-  }
-  .dots {
-    flex: 1;
-    min-width: 12px;
-    border-bottom: 1px dotted var(--line-hi);
-    transform: translateY(-4px);
-  }
-  .val {
-    font: 500 13px/20px var(--mono);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .val small {
-    font: 400 11px/20px var(--mono);
+    font: 400 15px/22px var(--sans);
     color: var(--label);
   }
   .all {
-    display: inline-block;
-    margin-top: 14px;
+    margin-left: auto;
     font: 500 13px/20px var(--mono);
   }
-  .pair {
+  /* where the rows stop, the rest are one click on */
+  .more {
+    display: block;
+    padding: 8px 9px;
+    border-top: 1px solid var(--line);
+    font: 500 13px/20px var(--mono);
+    text-align: right;
+  }
+  /* the chart holds in view on the left while the rows scroll past on the right */
+  .body {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 28px;
-    margin-top: 40px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .chart {
+    position: sticky;
+    top: 32px;
+  }
+  @media (max-width: 960px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .chart {
+      position: static;
+    }
+  }
+  /* vendors and guides: two short indexes side by side */
+  .index {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+  }
+  .index .head {
+    margin-bottom: 16px;
   }
   .chips {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin: 14px 0 0;
+    margin: 0;
   }
   .chips .chip {
     padding: 2px 9px;
@@ -202,7 +167,7 @@ const vendorList = Object.values(vendorRecords).sort((a, b) => a.name.localeComp
     border-color: var(--text);
   }
   .guides {
-    margin: 12px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }

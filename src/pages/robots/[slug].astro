@@ -5,12 +5,14 @@ import { actuatorHref, robotHref, vendorHref } from "../../lib/routes";
 import Base from "../../layouts/Base.astro";
 import ProductMedia from "../../components/ProductMedia.astro";
 import Plate from "../../components/Plate.astro";
+import RobotPhoto from "../../components/RobotPhoto.astro";
 import HoverCard from "../../components/HoverCard.astro";
 import { robots, KIND_LABEL, TYPE_LABEL, AVAILABILITY_LABEL, type Robot } from "../../lib/robots";
 import { headline, fmt } from "../../lib/headline";
 import { lowestPrice, money } from "../../lib/price";
 import images from "../../data/images.json";
 import robotImages from "../../data/robot-images.json";
+import plates from "../../data/plates.json";
 
 export function getStaticPaths() {
   return robots.map((r) => ({ params: { slug: r.slug }, props: { robot: r } }));
@@ -41,6 +43,7 @@ const specCells = rec?.specs
   : [];
 const DOC_KIND = { datasheet: "datasheet", manual: "manual", paper: "paper", repository: "repository", model: "model" } as const;
 const prices = (rec?.prices ?? []).map((p) => ({ ...p, url: rec!.sources[p.source].url }));
+const hasPlate = robot.slug in plates;
 const cheapest = lowestPrice(prices);
 const sellers = new Set(prices.map((p) => p.seller ?? host(p.url))).size;
 // in stock first, then by price
@@ -85,7 +88,7 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
     {
       photo && (
         <figure class="photo">
-          <img src={photo.src} alt={robot.name} />
+          <RobotPhoto slug={robot.slug} alt={robot.name} shape="lead" />
           <figcaption>
             <a href={photo.page} rel="noopener">
               photo · {host(photo.page)}
@@ -117,10 +120,6 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
         </section>
       )
     }
-  </section>
-
-  <section class="plate-wrap">
-    <Plate robot={robot} />
   </section>
 
   <section class="pair">
@@ -157,7 +156,7 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
                     {d.title}
                   </a>
                   <p class="note">
-                    {[d.format === "repository" || d.format === "html" ? null : d.format.toUpperCase(), host(d.url), d.login_required && "sign-in needed", d.publisher === "third_party" && "not from the maker"].filter(Boolean).join(" · ")}
+                    {[d.format === "repository" || d.format === "html" ? null : d.format.toUpperCase(), host(d.url), d.login_required && "sign-in", d.publisher === "third_party" && "third party"].filter(Boolean).join(" · ")}
                   </p>
                 </div>
                 <span class="chip kind">{DOC_KIND[d.kind]}</span>
@@ -170,28 +169,31 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
   </section>
 
   {
-    rec?.actuators?.length ? (
+    hasPlate || rec?.actuators?.length ? (
       <section class="panel stated">
-        <h2 class="panel-title">Actuators, as its sources name them</h2>
-        <ul class="rows">
-          {rec.actuators.map((x) => (
-            <li class="row">
-              <div class="main">
-                {x.actuator ? <a href={actuatorHref(x.actuator)} data-card={x.actuator}>{x.label}</a> : <span class="plain">{x.label}</span>}
-                {x.where && <p class="note">{x.where}</p>}
-              </div>
-              <a class="from" href={src(x.source)?.url} rel="noopener nofollow" title={`“${x.quote}”`}>
-                {host(src(x.source)!.url)}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <h2 class="panel-title">{rec?.actuators?.length ? "Actuators" : "Drawing"}</h2>
+        <Plate robot={robot} bare />
+        {rec?.actuators?.length ? (
+          <ul class="rows">
+            {rec.actuators.map((x) => (
+              <li class="row">
+                <div class="main">
+                  {x.actuator ? <a href={actuatorHref(x.actuator)} data-card={x.actuator}>{x.label}</a> : <span class="plain">{x.label}</span>}
+                  {x.where && <p class="note">{x.where}</p>}
+                </div>
+                <a class="from" href={src(x.source)?.url} rel="noopener nofollow" title={`“${x.quote}”`}>
+                  {host(src(x.source)!.url)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </section>
     ) : null
   }
 
   <section class="uses" hidden={actuatorIds.length === 0}>
-    <h2 class="label">Actuators it uses</h2>
+    <h2 class="label">Actuator pages</h2>
     <div class="grid">
       {
         actuatorIds.map((id) => {
@@ -220,7 +222,7 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
   {
     others.length > 0 && (
       <section class="others">
-        <h2 class="label">Robots using the same actuators</h2>
+        <h2 class="label">Robots with the same actuators</h2>
         <ul>
           {others.map((r) => (
             <li>
@@ -304,7 +306,7 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: 24px;
-    align-items: stretch;
+    align-items: start;
     margin-top: 32px;
   }
   .lead.solo {
@@ -320,16 +322,9 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
     border: 1px solid var(--text);
     background: var(--surface);
   }
-  .photo img {
-    flex: 1;
-    display: block;
-    width: 100%;
-    min-height: 0;
-    height: clamp(320px, 42vw, 560px);
-    object-fit: contain;
-  }
-  .lead.solo .photo img {
-    height: clamp(320px, 46vw, 600px);
+  /* alone on the row, a photo doesn't need the full width */
+  .lead.solo .photo {
+    max-width: 760px;
   }
   .photo figcaption {
     padding: 6px 10px;
@@ -405,6 +400,7 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
   .specs {
     display: flex;
     flex-direction: column;
+    align-self: stretch;
   }
   .specs dl {
     flex: 1;
@@ -449,10 +445,13 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
     border-color: var(--line-hi);
   }
 
-  .plate-wrap:not(:empty),
   .pair:not(:empty),
   .stated {
     margin-top: 24px;
+  }
+  /* the list under the drawing starts with a rule, since the drawing has no row of its own */
+  .stated :global(.plate) + .rows {
+    border-top: 1px solid var(--text);
   }
   .pair {
     display: grid;

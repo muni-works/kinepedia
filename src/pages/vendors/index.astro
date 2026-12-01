@@ -10,6 +10,7 @@ import { topTorque } from "../../lib/headline";
 import { roundText } from "../../lib/round";
 import images from "../../data/images.json";
 import robotImages from "../../data/robot-images.json";
+import RobotPhoto from "../../components/RobotPhoto.astro";
 import { robotsOf } from "../../lib/robots";
 
 const photos = images as Record<string, { src: string; page: string; shows?: string }>;
@@ -28,10 +29,10 @@ const cards = vendors
     const flagship = [...items].filter((a) => photos[a.id]).sort((x, y) => (topTorque(y)?.value ?? 0) - (topTorque(x)?.value ?? 0))[0];
     const robots = robotsOf(v.slug);
     // a vendor with no actuator photo shows one of its robots instead
-    const robotPhoto = robots.map((r) => (robotImages as Record<string, { src: string; page: string }>)[r.slug]).find(Boolean);
+    const robotSlug = robots.find((r) => r.slug in robotImages)?.slug;
     return {
       robots: robots.length,
-      robotPhoto,
+      robotSlug,
       slug: v.slug,
       name: v.name,
       count: items.length,
@@ -46,15 +47,13 @@ const cards = vendors
 ---
 
 <Base section="vendors" edit="data/vendors" crumbs={["Vendors"]} title="Actuator and robot vendors" description={`${cards.length} makers of robotic actuators and robots, with where they are, when they started and what they make.`}>
-  <header class="head">
-    <h1 class="display">Vendors</h1>
-  </header>
+  <h1 class="sr-only">Vendors</h1>
 
   <section class="grid">
     {
       cards.map((c) => (
         <a class="card" href={vendorHref(c.slug)}>
-          <ProductMedia photo={c.flagship ? photos[c.flagship.id] : c.robotPhoto} alt={c.flagship ? `${c.name} ${c.flagship.model}` : c.name} />
+          {c.flagship || !c.robotSlug ? <ProductMedia photo={c.flagship ? photos[c.flagship.id] : undefined} alt={c.flagship ? `${c.name} ${c.flagship.model}` : c.name} /> : <div class="robot-tile"><RobotPhoto slug={c.robotSlug} alt={c.name} shape="square" /></div>}
           <span class="name">{c.name}</span>
           <span class="meta">
             {[c.headquarters, c.founded && `since ${c.founded}`].filter(Boolean).join(" · ")}
@@ -80,17 +79,23 @@ const cards = vendors
 </Base>
 
 <style>
-  .head {
-    padding-top: clamp(40px, 7vw, 88px);
+  .robot-tile {
+    border: 1px solid var(--line);
   }
-  .head .display {
-    font-size: clamp(40px, 7.5vw, 88px);
+  /* the page's name is in the navigation; the heading is kept for screen readers and search */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 40px 20px;
-    margin-top: 40px;
+    margin-top: clamp(24px, 4vw, 48px);
   }
   .card {
     display: flex;

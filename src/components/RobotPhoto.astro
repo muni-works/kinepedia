@@ -1,0 +1,48 @@
+---
+// A robot's photo, framed cleanly wherever it appears. Robot photos are not studio shots cut to
+// one shape: some are wide scenes, some tall renders on a graded backdrop. So the frame takes the
+// photo's own proportions where it can, and where it can't (a tall photo in a wide frame) the
+// photo sits whole on a backdrop made of its own edge colours, so the space beside it reads as
+// more of the same backdrop. Nothing is cropped and nothing is letterboxed in a
+// different colour. Sizes and edge colours are measured at import (research/photo-facts.mjs).
+import robotImages from "../data/robot-images.json";
+
+interface Props {
+  /** the robot's slug */
+  slug: string;
+  alt: string;
+  /** "lead": a robot's own page, the frame follows the photo within limits; "tile": a fixed 4:3;
+   * "square": beside square product tiles */
+  shape?: "lead" | "tile" | "square";
+}
+const { slug, alt, shape = "tile" } = Astro.props;
+type Photo = { src: string; page: string; w: number; h: number; top: string; bottom: string; side: [string, string, string] };
+const photo = (robotImages as unknown as Record<string, Photo>)[slug];
+// the lead frame is never taller than it is wide, nor wider than about two to one
+const ratio = !photo || shape === "tile" ? 4 / 3 : shape === "square" ? 1 : Math.min(1.9, Math.max(1, photo.w / photo.h));
+// a photo narrower than its frame leaves space at its sides, which takes the colours of the
+// photo's side edges from top to bottom; a wider one leaves space above and below, which takes
+// the colour of its top edge above and its bottom edge below
+const backdrop = !photo ? "none" : photo.w / photo.h < ratio ? `linear-gradient(${photo.side.join(",")})` : `linear-gradient(${photo.top} 50%,${photo.bottom} 50%)`;
+---
+
+{
+  photo && (
+    <div class:list={["robot-photo", shape]} style={`aspect-ratio:${ratio.toFixed(4)};background:${backdrop}`}>
+      <img src={photo.src} alt={alt} width={photo.w} height={photo.h} loading={shape === "lead" ? "eager" : "lazy"} decoding="async" />
+    </div>
+  )
+}
+
+<style>
+  .robot-photo {
+    width: 100%;
+    overflow: hidden;
+  }
+  .robot-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+</style>

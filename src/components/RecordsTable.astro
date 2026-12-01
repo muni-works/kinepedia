@@ -12,8 +12,12 @@ interface Props {
   items: Actuator[];
   /** show the vendor name before each model (off on a vendor's own page) */
   showVendor?: boolean;
+  /** show this many rows; sorting and filters still work on all of them */
+  limit?: number;
+  /** fewer columns, for a narrow column of the page */
+  compact?: boolean;
 }
-const { items, showVendor = true } = Astro.props;
+const { items, showVendor = true, limit, compact = false } = Astro.props;
 
 const lowest = (a: Actuator) => lowestPrice(a.prices);
 
@@ -55,8 +59,8 @@ const cell = (h: Headline | null, unit: string) =>
   h ? { value: h.value, unit, sort: h.value, h, title: h.disputed ? `${h.total} claims disagree` : undefined } : { value: null, unit, sort: "", h: null, title: undefined };
 ---
 
-    <div class="table-wrap">
-      <table id="records">
+    <div class:list={["table-wrap", { compact }]}>
+      <table id="records" data-limit={limit}>
         <thead>
           <tr>
             {showVendor && <th scope="col" data-sort="text" class="vendor-head"><button type="button"><span class="t">Vendor</span></button></th>}
@@ -75,14 +79,14 @@ const cell = (h: Headline | null, unit: string) =>
         </thead>
         <tbody>
           {
-            rows.map((r) => {
+            rows.map((r, i) => {
               // a stall figure standing in for peak torque is marked by colour and explained in the tooltip
               const cells = [cell(r.top, "N·m"), cell(r.rated, "N·m"), cell(r.speed, "rpm"), cell(r.mass, "g"), cell(r.ratio, ": 1")].map((c, i) => {
                 const stall = i === 0 && r.top?.basis === "stall";
                 return { ...c, stall, tip: [stall && "Stall torque: no peak torque published", c.title].filter(Boolean).join("\n") || undefined };
               });
               return (
-                <tr data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()} data-volt={r.volts.map(String).join(" ")} data-bus={buses(r.a).join(" ")}>
+                <tr class:list={{ over: limit !== undefined && i >= limit }} data-vendor={r.slug} data-name={`${r.a.vendor} ${r.a.model} ${r.a.variant ?? ""}`.toLowerCase()} data-volt={r.volts.map(String).join(" ")} data-bus={buses(r.a).join(" ")}>
                   {showVendor && (
                     <td class="vendor" data-v={shortVendor(r.a.vendor)}>
                       <a href={vendorHref(r.slug)}>{shortVendor(r.a.vendor)}</a>
@@ -229,7 +233,16 @@ const cell = (h: Headline | null, unit: string) =>
   tbody tr:hover .name {
     background: var(--raised);
   }
-  tbody tr[hidden] {
+  tbody tr[hidden],
+  tbody tr.over {
+    display: none;
+  }
+  /* compact: the columns that matter at a glance (vendor, name, price, density, drive, peak,
+     mass), in a narrow column of the page */
+  .compact table {
+    min-width: 0;
+  }
+  .compact :is(th, td):is(:nth-child(7), :nth-child(8), :nth-child(10), :nth-child(11), :nth-child(12)) {
     display: none;
   }
   .attention {
@@ -389,8 +402,18 @@ const cell = (h: Headline | null, unit: string) =>
           return dir * (numeric ? Number(x) - Number(y) : x.localeCompare(y));
         })
         .forEach((row) => body.append(row));
+      trim();
     });
   });
+
+  // with a limit, only the first rows still in view after filtering show
+  const limit = Number(table?.dataset.limit) || Infinity;
+  function trim() {
+    if (limit === Infinity || !table) return;
+    let shown = 0;
+    [...table.tBodies[0].rows].forEach((r) => r.classList.toggle("over", !r.hidden && ++shown > limit));
+    best();
+  }
 
   // which rows show: the vendors focused in the chart's key (vendors:focus) and any chip filters
   // (one value per column, clicked again to clear). The page hears the result as records:filtered.
@@ -413,6 +436,7 @@ const cell = (h: Headline | null, unit: string) =>
         c.classList.toggle("on", on);
         c.setAttribute("aria-pressed", String(on));
       });
+      trim();
       document.dispatchEvent(new CustomEvent("records:filtered", { detail: { shown } }));
     };
     body?.addEventListener("click", (e) => {
@@ -432,7 +456,7 @@ const cell = (h: Headline | null, unit: string) =>
   const best = () => {
     const body = table?.tBodies[0];
     if (!body) return;
-    const rows = [...body.rows].filter((r) => !r.hidden);
+    const rows = [...body.rows].filter((r) => !r.hidden && !r.classList.contains("over"));
     heads.forEach((th) => {
       const mode = th.dataset.best;
       if (!mode) return;

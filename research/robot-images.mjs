@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
 import { fetchable } from "./verify.mjs";
+import { photoFacts } from "./photo-facts.mjs";
 
 const repo = join(dirname(new URL(import.meta.url).pathname), "..");
 const sharp = createRequire(join(repo, "package.json"))("sharp");
@@ -61,7 +62,7 @@ for (const e of entries) {
     .webp({ quality: 82 })
     .toFile(join(repo, "public", file));
   // research notes stay in research/raw-robot-images; the site only needs the photo and its credit
-  out[e.slug] = { src: `/${file}`, page: e.page };
+  out[e.slug] = { src: `/${file}`, page: e.page, ...(await photoFacts(join(repo, "public", file))) };
 }
 writeFileSync(join(repo, "src/data/robot-images.json"), JSON.stringify(out, null, 2) + "\n");
 console.log(`${Object.keys(out).length} robot photos kept, ${dropped} dropped`);

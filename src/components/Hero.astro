@@ -6,11 +6,39 @@ import { robots } from "../lib/robots";
 import { ACTUATORS, ROBOTS, robotHref } from "../lib/routes";
 import plates from "../data/plates.json";
 import type { PlateLink } from "../lib/plate";
+import { headline, fmt } from "../lib/headline";
+import { lowestUsd, money } from "../lib/price";
+import ActuatorCard from "./ActuatorCard.astro";
 
 // the robot drawn: the first of these that has a plate
-const FIRST = ["unitree-h2", ...Object.keys(plates)];
+const FIRST = ["unitree-g1", ...Object.keys(plates)];
 const robot = FIRST.map((slug) => robots.find((r) => r.slug === slug && slug in plates)).find(Boolean);
-const plate = robot && (plates as unknown as Record<string, { glb: string; links: PlateLink[] }>)[robot.slug];
+const plate = robot && (plates as unknown as Record<string, { glb: string; links: PlateLink[]; source: { path: string; license: string } }>)[robot.slug];
+
+// the drawing's title block: the drawn robot's headline values, each with its source's words
+const rec = robot?.record;
+const ROWS: { key: string; label: string; unit: string; scale?: number }[] = [
+  { key: "height_mm", label: "Height", unit: "cm", scale: 0.1 },
+  { key: "mass_kg", label: "Mass", unit: "kg" },
+  { key: "dof", label: "Joints", unit: "" },
+  { key: "peak_joint_torque_nm", label: "Peak torque", unit: "N·m" },
+];
+const cells = rec ? ROWS.flatMap((r) => {
+  const h = headline(rec, r.key);
+  return h ? [{ ...r, value: fmt(h.value * (r.scale ?? 1)), quote: h.claim.quote }] : [];
+}) : [];
+const usd = rec && lowestUsd(rec.prices);
+
+// the actuators its sources place at named joints: "hip pitch, hip yaw and waist yaw, in Unitree's
+// simulation config" gives the joints "hip pitch", "hip yaw" and "waist yaw"; pointing at a part
+// whose joint name contains one shows that actuator's card
+const jointsIn = (where?: string) =>
+  (where ?? "").replace(/,\s*in\b.*$/i, "").split(/,\s*|\s+and\s+/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+const placed = [
+  ...(rec?.actuators ?? []).map((a) => ({ id: a.actuator, label: a.label, where: a.where })),
+  ...(robot?.uses ?? []).map((u) => ({ id: u.id, label: u.actuator, where: u.where })),
+].flatMap((a) => (jointsIn(a.where).length ? [{ ...a, joints: jointsIn(a.where) }] : []));
+const modelFile = plate?.source.path.split("/").at(-1);
 ---
 
 <header class="hero">
@@ -19,10 +47,58 @@ const plate = robot && (plates as unknown as Record<string, { glb: string; links
     <p class="lede">
       <a href={ACTUATORS}>{actuators.length} actuators</a> and <a href={ROBOTS}>{robots.length} robots</a>, measured and compared.
     </p>
+    {
+      robot && plate && (
+        <dl class="block">
+          <div class="name">
+            <dt>Drawing</dt>
+            <dd><a href={robotHref(robot.slug)}>{shortVendor(rec!.vendor)} {robot.name}</a></dd>
+          </div>
+          {usd !== undefined && (
+            <div>
+              <dt>Price</dt>
+              <dd>{money(usd, "USD")}</dd>
+            </div>
+          )}
+          {cells.map((c) => (
+            <div title={c.quote}>
+              <dt>{c.label}</dt>
+              <dd>{c.value}{c.unit && <small> {c.unit}</small>}</dd>
+            </div>
+          ))}
+          <div class="model">
+            <dt>Model</dt>
+            <dd>{modelFile} · {plate.source.license}</dd>
+          </div>
+          <div class="part-cell">
+            <dt>Part <span class="part-name" aria-live="polite" /></dt>
+            <dd class="part-slot">
+              <p class="hint">point at the drawing</p>
+              {placed.map((a) => (
+                <div class="slot" data-joints={a.joints.join("|")} hidden>
+                  <ActuatorCard id={a.id} label={a.label} where={a.where} />
+                </div>
+              ))}
+              {/* a joint no source names an actuator for: what the maker's model says about it */}
+              <div class="slot joint" hidden>
+                <div class="jbar" />
+                <dl>
+                  <div>
+                    <dt>Effort limit</dt>
+                    <dd class="jeffort" />
+                  </div>
+                </dl>
+                <p class="jfoot">from {modelFile}; no source names its actuator</p>
+              </div>
+            </dd>
+          </div>
+        </dl>
+      )
+    }
   </div>
   {
     robot && plate && (
-      <figure class="figure" data-href={robotHref(robot.slug)} aria-label={`${shortVendor(robot.record!.vendor)} ${robot.name}, drawn from its maker's model`}>
+      <figure class="figure" data-href={robotHref(robot.slug)} aria-label={`${shortVendor(robot.record!.vendor)} ${robot.name}`}>
         <div class="stage" />
         <script type="application/json" set:html={JSON.stringify({ glb: plate.glb, links: plate.links })} />
       </figure>
@@ -33,11 +109,17 @@ const plate = robot && (plates as unknown as Record<string, { glb: string; links
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
     gap: 24px;
     align-items: end;
     padding-top: clamp(24px, 4vw, 56px);
-    margin-bottom: clamp(40px, 6vw, 88px);
+    margin-bottom: clamp(72px, 10vw, 160px);
+  }
+  /* the words open the page at the top and stay put while the robot scrolls past */
+  .words {
+    align-self: start;
+    position: sticky;
+    top: 32px;
   }
   /* the name is in the masthead; the page opens on what the site is about, set in the serif */
   h1 {
@@ -55,11 +137,116 @@ const plate = robot && (plates as unknown as Record<string, { glb: string; links
   .lede a {
     color: var(--text);
   }
+  /* the drawing's title block, ruled like the corner of an engineering sheet */
+  .block {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    max-width: 32em;
+    margin: clamp(28px, 3.6vw, 48px) 0 0;
+    border: 1px solid var(--text);
+    background: var(--text);
+  }
+  .block > div {
+    padding: 6px 10px 8px;
+    background: var(--bg);
+  }
+  .block .name {
+    grid-column: span 3;
+  }
+  .block .model,
+  .block .part-cell {
+    grid-column: 1 / -1;
+  }
+  dt {
+    font: 500 10px/14px var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--label);
+  }
+  dd {
+    margin: 2px 0 0;
+    font: 500 15px/20px var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  dd small {
+    font-size: 11px;
+    color: var(--label);
+  }
+  .name dd {
+    font: 500 17px/22px var(--sans);
+  }
+  .name a {
+    text-decoration: none;
+  }
+  .name a:hover {
+    text-decoration: underline;
+  }
+  .model dd {
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+  /* the card for whatever part of the drawing the pointer was last on */
+  .part-name {
+    margin-left: 6px;
+    color: var(--text);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .part-slot {
+    margin-top: 6px;
+    overflow: visible;
+    white-space: normal;
+  }
+  .hint {
+    margin: 0;
+    font: 400 12px/18px var(--mono);
+    color: var(--faint);
+  }
+  .joint {
+    width: 220px;
+    border: 1px solid var(--text);
+    background: var(--surface);
+  }
+  .jbar {
+    height: 22px;
+    padding: 0 8px;
+    background: var(--text);
+    color: var(--bg);
+    font: 500 11px/22px var(--mono);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .joint dl {
+    margin: 0;
+    padding: 5px 8px 4px;
+  }
+  .joint dt {
+    font: 500 10px/14px var(--sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .joint dd {
+    margin: 0;
+    font: 500 13px/18px var(--mono);
+  }
+  .jfoot {
+    margin: 0;
+    padding: 5px 8px 6px;
+    border-top: 1px solid var(--line);
+    font: 400 11px/15px var(--mono);
+    color: var(--label);
+  }
   /* the robot stands beside the words, a little taller than them */
   .figure {
     position: relative;
     margin: 0;
-    height: clamp(380px, 48vw, 660px);
+    /* as tall as the screen allows below the masthead, so the headline stays in view */
+    height: clamp(380px, 64vw, min(920px, 100svh - 110px));
   }
   .stage {
     position: absolute;
@@ -75,6 +262,9 @@ const plate = robot && (plates as unknown as Record<string, { glb: string; links
     .hero {
       grid-template-columns: minmax(0, 1fr);
     }
+    .words {
+      position: static;
+    }
     .figure {
       height: 340px;
     }
@@ -82,12 +272,37 @@ const plate = robot && (plates as unknown as Record<string, { glb: string; links
 </style>
 
 <script>
-  import type { PlateData } from "../lib/plate";
+  import type { PlateData, PlateLink } from "../lib/plate";
   // drawn once the page is idle: three.js and the model are the heaviest things on the page
   const figure = document.querySelector<HTMLElement>(".hero .figure");
   if (figure) {
     const data = JSON.parse(figure.querySelector('script[type="application/json"]')!.textContent!) as PlateData;
-    const draw = () => import("../lib/plate").then(({ mountPlate }) => mountPlate(figure, data, { margin: 0.02 }));
+    // drawn over the whole hero, so pointing at a part names it in the title block
+    const hero = figure.closest<HTMLElement>(".hero")!;
+    // the title block shows the card for the part last pointed at: the actuator a source places at
+    // that joint, else what the maker's model says about the joint
+    const human = (s: string) => s.replace(/_(joint|link)$/i, "").replace(/_/g, " ");
+    const slots = [...hero.querySelectorAll<HTMLElement>(".part-slot .slot[data-joints]")];
+    const joint = hero.querySelector<HTMLElement>(".part-slot .joint");
+    const name = hero.querySelector<HTMLElement>(".part-name");
+    const hint = hero.querySelector<HTMLElement>(".part-slot .hint");
+    const onPart = (link: PlateLink | null) => {
+      if (!link || !joint || !name) return;
+      const said = human(link.joint ?? link.name).toLowerCase();
+      // the longest joint phrase the part's name contains
+      let best: HTMLElement | undefined;
+      let len = 0;
+      for (const s of slots) for (const j of s.dataset.joints!.split("|")) if (j.length > len && said.includes(j)) [best, len] = [s, j.length];
+      name.textContent = human(link.joint ?? link.name);
+      hint?.remove();
+      slots.forEach((s) => (s.hidden = s !== best));
+      joint.hidden = !!best;
+      if (!best) {
+        joint.querySelector(".jbar")!.textContent = `${human(link.joint ?? link.name)} joint`;
+        joint.querySelector(".jeffort")!.innerHTML = link.effort ? `${Math.round(link.effort)} <small>N·m</small>` : "not given";
+      }
+    };
+    const draw = () => import("../lib/plate").then(({ mountPlate }) => mountPlate(hero, data, { margin: 0.02, onPart }));
     // a click opens the robot's page; a drag turns it
     let down: { x: number; y: number } | null = null;
     figure.addEventListener("pointerdown", (e) => (down = { x: e.clientX, y: e.clientY }));
