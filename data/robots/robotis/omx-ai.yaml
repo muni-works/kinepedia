@@ -48,5 +48,42 @@ prices:
     seller: Generation Robots
     availability: unknown
     note: VAT incl. (€370.00 excl.); delivery within 3 to 4 weeks; listing does not say whether leader and follower are both included
+documents:
+  - kind: manual
+    title: About OMX
+    url: https://ai.robotis.com/omx/introduction_omx.html
+    format: html
+    publisher: vendor
+    page: https://www.generationrobots.com/en/404372-robotis-omx-ai-robotic-arm.html
+    retrieved: 2026-12-01
+    note: Entry page of the ROBOTIS OMX documentation site; OMX-AI is the leader (OMX-L) plus follower (OMX-F) set.
+  - kind: datasheet
+    title: OMX
+    url: https://ai.robotis.com/omx/hardware_omx.html
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Hardware specification page for OMX-F, OMX-L and the OMX-AI bundle.
+  - kind: repository
+    title: ROBOTIS OpenMANIPULATOR ROS 2 Packages
+    url: https://github.com/ROBOTIS-GIT/open_manipulator
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Apache-2.0. Shared with other ROBOTIS arms.
+  - kind: model
+    title: omx_f
+    url: https://github.com/ROBOTIS-GIT/open_manipulator/tree/main/open_manipulator_description/urdf/omx_f
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: URDF/xacro for the OMX-F follower arm of the OMX-AI set.
+  - kind: model
+    title: omx_l
+    url: https://github.com/ROBOTIS-GIT/open_manipulator/tree/main/open_manipulator_description/urdf/omx_l
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: URDF/xacro for the OMX-L leader arm of the OMX-AI set.
 aliases:
   - ROBOTIS OMX-AI (leader and follower)

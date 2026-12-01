@@ -4,6 +4,7 @@
 // adds a block. Every number is read from the records at build time.
 import Base from "../layouts/Base.astro";
 import Explorer from "../components/Explorer.astro";
+import Hero from "../components/Hero.astro";
 import HoverCard from "../components/HoverCard.astro";
 import { actuators, shortVendor, vendorRecords } from "../lib/data";
 import { robots } from "../lib/robots";
@@ -31,10 +32,7 @@ const vendorList = Object.values(vendorRecords).sort((a, b) => a.name.localeComp
 ---
 
 <Base home title={SITE.name} description={`${SITE.name}: ${robots.length} robots and ${actuators.length} actuators, compared, with a source for every value.`}>
-  <header class="head">
-    <h1>{SITE.name}</h1>
-    <p>Robot parts and the robots built from them. Every value says where it came from.</p>
-  </header>
+  <Hero />
 
   <section class="block">
     <div class="side">
@@ -96,31 +94,12 @@ const vendorList = Object.values(vendorRecords).sort((a, b) => a.name.localeComp
 </Base>
 
 <style>
-  .head {
-    padding-top: clamp(28px, 5vw, 56px);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 20px;
-  }
-  .head h1 {
-    margin: 0;
-    font: 600 clamp(32px, 4.6vw, 56px) / 0.98 var(--sans);
-    letter-spacing: -0.02em;
-  }
-  .head p {
-    margin: 0;
-    color: var(--label);
-    font: 400 15px/22px var(--sans);
-  }
   .block {
     display: grid;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
     gap: 28px;
     align-items: start;
     margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--text);
   }
   @media (max-width: 900px) {
     .block {
@@ -207,8 +186,6 @@ const vendorList = Object.values(vendorRecords).sort((a, b) => a.name.localeComp
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 28px;
     margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--text);
   }
   .chips {
     display: flex;

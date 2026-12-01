@@ -46,4 +46,28 @@ specs:
       vendor_term: Runtime
       stated_unit: hrs
       quote: Runtime 20 hrs of operation
+documents:
+  - kind: datasheet
+    title: Vega 1 Pro Full Spec Sheet
+    url: https://cdn.sanity.io/files/b8xzly2c/production/56e18905248095f153b2aac9b1dee64c733db286.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.dexmate.ai/product/vega-1-pro
+    retrieved: 2026-12-01
+    note: 1 page, dated 2026-11-17.
+  - kind: manual
+    title: User Manuals
+    url: https://platform.dexmate.ai/manual/
+    format: html
+    publisher: vendor
+    page: https://www.dexmate.ai/product/vega-1-pro
+    retrieved: 2026-12-01
+    note: Dexmate Vega manual (setup, software install, control, teleop). JS-rendered app, readable without login in a browser; covers the Vega 1 family, not only Vega 1 Pro.
+  - kind: model
+    title: Dexmate URDF Collection
+    url: https://github.com/dexmate-ai/dexmate-urdf/tree/main/robots/humanoid/vega_1p
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: vega_1p folder (Vega 1 Pro variants with/without wrist FT sensor, gripper or F5D6 hands). Product page links the repo root. Found via https://www.dexmate.ai/product/vega-1-pro, which shows the link only with JavaScript or as a relative path.
 notes: Wheeled (omnidirectional) humanoid, US vendor. Price not on static page (shop blocks automated fetch).

@@ -28,6 +28,42 @@ specs:
       vendor_term: Payload
       stated_unit: g
       quote: WidowX 250 S Features 650mm Reach 1300mm Span 6 Degrees of Freedom 250g Payload
+documents:
+  - kind: manual
+    title: WidowX-250 6DOF
+    url: https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Specification page in the Interbotix X-Series Arms documentation (the 6DOF arm is the 250 S, model code wx250s).
+  - kind: datasheet
+    title: WidowX250-6DOF Desktop Robot Arm (X Series Quick Specs)
+    url: https://docs.trossenrobotics.com/interbotix_xsarms_docs/_downloads/76b165c8ac050bca42a834760e6b1480/WidowX-250s.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Linked (as a relative link) from the specification page docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html. 1-page dimensioned drawing, dated 2020-07.
+  - kind: model
+    title: 10_WXA-250-6DOF.zip
+    url: https://docs.trossenrobotics.com/interbotix_xsarms_docs/_downloads/9a76e5616848ad80466e34ca488bb9f9/10_WXA-250-6DOF.zip
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Linked (as a relative link) from the specification page docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html. Zip containing WXA-250-6DOF.step.
+  - kind: model
+    title: wx250s.urdf.xacro
+    url: https://github.com/Interbotix/interbotix_ros_manipulators/blob/main/interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/wx250s.urdf.xacro
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: BSD-3-Clause.
+  - kind: model
+    title: WidowX 250 6DOF Description (MJCF)
+    url: https://github.com/google-deepmind/mujoco_menagerie/tree/main/trossen_wx250s
+    format: mjcf
+    publisher: third_party
+    retrieved: 2026-12-01
+    note: Google DeepMind MuJoCo Menagerie.
 aliases:
   - Interbotix WidowX 250 6DOF
 notes: Interbotix X-Series arm, documented as "WidowX-250 6DOF" (docs.trossenrobotics.com).

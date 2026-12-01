@@ -79,4 +79,20 @@ actuators:
     where: joints (Joint Motor)
     source: en_engineai_com_cn
     quote: Joint Motor Ultra-High-Speed Internal Rotor Permanent Magnet Synchronous Motor (Superior Heat Dissipation)
+documents:
+  - kind: manual
+    title: PM01
+    url: https://en.engineai.com.cn/product-support-pm01.html
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: PM01 support page (Product Documentation section) listing the "PM01 User Manual" PDF and firmware. The PDF itself sits on a Tencent COS bucket that rejects requests without an engineai.com.cn Referer (HTTP 403), so it cannot be deep-linked; link the support page. Found via https://en.engineai.com.cn/product-pm01.html, which shows the link only with JavaScript or as a relative path.
+  - kind: repository
+    title: "EngineAI ROS: Development Guide with ROS2 Interface for EngineAI Robot"
+    url: https://github.com/engineai-robotics/engineai_ros2_workspace
+    format: repository
+    publisher: vendor
+    page: https://en.engineai.com.cn/product-pm01.html
+    retrieved: 2026-12-01
+    note: ROS2 workspace with PM01 examples and MuJoCo simulation.
 notes: Legged (bipedal). Vendor 'Buy now' button links to a JD.com store page. Vendor highlights also cite 'peak torque of 130 N·m' for the joint module; table value 164 N·m used.

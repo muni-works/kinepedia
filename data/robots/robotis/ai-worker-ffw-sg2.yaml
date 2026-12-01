@@ -79,4 +79,26 @@ actuators:
     where: head
     source: ai_robotis_com
     quote: "Arm Joint 1~6: DYNAMIXEL-Y Arm Joint 7: DYNAMIXEL-P Head: DYNAMIXEL-X Lift: DYNAMIXEL-Y"
+documents:
+  - kind: manual
+    title: About AI Worker
+    url: https://ai.robotis.com/ai_worker/introduction_ai_worker.html
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Entry page of the ROBOTIS AI Worker documentation site (hardware, setup, operation); covers the whole FFW line including FFW-SG2.
+  - kind: repository
+    title: ROBOTIS AI Worker ROS 2 Packages
+    url: https://github.com/ROBOTIS-GIT/ai_worker
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Apache-2.0.
+  - kind: model
+    title: ffw_sg2_rev1_follower
+    url: https://github.com/ROBOTIS-GIT/ai_worker/tree/main/ffw_description/urdf/ffw_sg2_rev1_follower
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: URDF/xacro folder for the FFW-SG2 (rev1) follower in ffw_description.
 notes: Wheeled (swerve-drive) semi-humanoid, dual 7-DOF arms. Listed in ROBOTIS US store with price on request. Stationary FFW-BG2 is Korea-only.

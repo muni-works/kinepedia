@@ -1,0 +1,177 @@
+---
+// An actuator's preview card, drawn in place rather than floating: the same name, photo, four
+// specs and tags as the hover card (lib/card.ts), as a link to its page. Used for the callouts on
+// a robot's plate. Without an id (an actuator a source names that isn't in the database yet) it
+// shows the source's name for it and nothing else.
+import { actuators } from "../lib/data";
+import { cardData } from "../lib/card";
+import { TAG_ICON } from "../lib/tags";
+import { actuatorHref } from "../lib/routes";
+
+interface Props {
+  /** the actuator's id, when it is in the database */
+  id?: string;
+  /** the name its source gives it */
+  label: string;
+  /** where it is, as the source says */
+  where?: string;
+}
+const { id, label, where, ...rest } = Astro.props;
+const a = id ? actuators.find((x) => x.id === id) : undefined;
+const d = a && cardData(a);
+const Tag = a ? "a" : "div";
+---
+
+<Tag class:list={["card", { bare: !d }]} href={a ? actuatorHref(a.id) : undefined} {...rest}>
+  <div class="bar">
+    <span class="name">{d ? `${d.vendor} ${d.model}${d.variant ? ` ${d.variant}` : ""}` : label}</span>
+  </div>
+  {
+    d ? (
+      <>
+        {d.photo && (
+          <div class="stage">
+            <img src={d.photo} alt="" loading="lazy" />
+          </div>
+        )}
+        <dl class="specs">
+          {d.specs.map((s) => (
+            <div>
+              <dt>{s.k}</dt>
+              <dd>
+                {s.v}
+                {s.u && <small>{s.u}</small>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div class="foot">
+          <ul class="tags">
+            {d.tags.map((t) => (
+              <li class="chip">
+                <svg viewBox="0 0 12 12" aria-hidden="true" set:html={TAG_ICON[t.kind as keyof typeof TAG_ICON] ?? ""} />
+                {t.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {where && <p class="where">{where}</p>}
+      </>
+    ) : (
+      <p class="missing">{where && <span class="where">{where} · </span>}not in the database yet</p>
+    )
+  }
+</Tag>
+
+<style>
+  .card {
+    display: block;
+    width: 220px;
+    background: var(--surface);
+    border: 1px solid var(--text);
+    color: var(--text);
+    text-decoration: none;
+  }
+  a.card:hover,
+  a.card:focus-visible {
+    border-color: var(--sel);
+  }
+  .bar {
+    height: 22px;
+    padding: 0 8px;
+    background: var(--text);
+    color: var(--bg);
+    font: 500 11px/22px var(--mono);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stage {
+    position: relative;
+    height: 110px;
+    border-bottom: 1px solid var(--line);
+  }
+  /* studio photo; multiply drops its white into the card */
+  .stage img {
+    position: absolute;
+    inset: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin: 0;
+    background: var(--line);
+  }
+  .specs div {
+    background: var(--surface);
+    padding: 5px 8px 4px;
+  }
+  .specs dt {
+    font: 500 10px/14px var(--sans);
+    color: var(--label);
+  }
+  .specs dd {
+    margin: 0;
+    font: 500 13px/18px var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .specs small {
+    font-size: 10px;
+    color: var(--label);
+    margin-left: 3px;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 5px 8px;
+    border-top: 1px solid var(--line);
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 0 4px;
+    font: 500 10px/14px var(--mono);
+    color: var(--label);
+    border-color: var(--line-hi);
+  }
+  .chip svg {
+    width: 9px;
+    height: 9px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+  }
+  /* where the source puts it */
+  p.where {
+    margin: 0;
+    padding: 5px 8px 6px;
+    border-top: 1px solid var(--line);
+    font: 400 11px/15px var(--mono);
+    color: var(--label);
+  }
+  .missing {
+    margin: 0;
+    padding: 6px 8px;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+</style>

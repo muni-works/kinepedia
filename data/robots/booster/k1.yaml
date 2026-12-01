@@ -70,4 +70,36 @@ prices:
     seller: Generation Robots
     availability: in_stock
     note: "'From' price (Geek version), VAT incl.; €7,500.00 VAT excl."
+documents:
+  - kind: manual
+    title: K1 Product Manual
+    url: https://docs.booster.tech/docs/product-manual/k1/getting-started/overview/
+    format: html
+    publisher: vendor
+    page: https://docs.booster.tech
+    retrieved: 2026-12-01
+    note: Booster Studio Docs; K1 section (overview, quick start, specifications, safety).
+  - kind: manual
+    title: Developer Guide
+    url: https://docs.booster.tech/developer-guide/
+    format: html
+    publisher: vendor
+    page: https://www.booster.tech/booster-k1?target=en
+    retrieved: 2026-12-01
+    note: SDK docs shared across Booster robots (K1, T1, T2).
+  - kind: datasheet
+    title: Datasheet
+    url: https://static.generation-robots.com/media/datasheet-booster-k1.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.generationrobots.com/en/404324-booster-k1-humanoid-robot.html
+    retrieved: 2026-12-01
+    note: 3-page Booster K1 datasheet authored by Booster, hosted by reseller Generation Robots (no copy found on booster.tech).
+  - kind: model
+    title: Booster Assets
+    url: https://github.com/BoosterRobotics/booster_assets/tree/main/robots/K1
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: K1_22dof.urdf, K1_22dof.xml (MJCF), K1_locomotion.urdf. Docs page links the repo root. Found via https://docs.booster.tech/docs/developer-guide/open-source/booster-assets/, which shows the link only with JavaScript or as a relative path.
 notes: Legged (bipedal). Vendor sells Geek/Education/Professional editions via 'Buy now' inquiry form without public price; price and availability from reseller.

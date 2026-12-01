@@ -57,4 +57,26 @@ actuators:
   - label: Orbita 2D/3D
     source: pollen_robotics_com
     quote: Orbita 2D/3D Parallel actuators
+documents:
+  - kind: manual
+    title: Reachy 2 Documentation
+    url: https://docs.pollen-robotics.com/
+    format: html
+    publisher: vendor
+    page: https://www.pollen-robotics.com/reachy-2/
+    retrieved: 2026-12-01
+  - kind: repository
+    title: Python SDK for Reachy 2
+    url: https://github.com/pollen-robotics/reachy2-sdk
+    format: repository
+    publisher: vendor
+    page: https://www.pollen-robotics.com/reachy-2/
+    retrieved: 2026-12-01
+  - kind: model
+    title: reachy2_mujoco
+    url: https://github.com/pollen-robotics/reachy2_mujoco/tree/main/reachy2_mujoco/description
+    format: mjcf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: MJCF (mjcf/objects/reachy2_body.xml, mjcf/assets/reachy2_asset.xml) and URDF (original_urdf/reachy2.urdf) of Reachy 2. The datasheet PDF linked from the Hugging Face acquisition post (Reachy2-Dual-arms-with-mobile-base-Datasheet-1.pdf) now returns 404.
 notes: Wheeled-base (omnidirectional) humanoid upper body, 7-DOF arms; part of Hugging Face.

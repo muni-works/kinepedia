@@ -14,6 +14,27 @@ sources:
     type: vendor
     retrieved: 2026-11-30
 specs: {}
+documents:
+  - kind: repository
+    title: low_cost_robot
+    url: https://github.com/AlexanderKoch-Koch/low_cost_robot
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-01
+  - kind: model
+    title: hardware/follower/step
+    url: https://github.com/AlexanderKoch-Koch/low_cost_robot/tree/main/hardware/follower/step
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: STEP files for the follower arm (arm.step is the full assembly).
+  - kind: model
+    title: low-cost-arm.urdf
+    url: https://github.com/AlexanderKoch-Koch/low_cost_robot/blob/main/simulation/low_cost_robot/low-cost-arm.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: MuJoCo MJCF (low_cost_robot.xml) is in the same folder.
 aliases:
   - Low-Cost Robot Arm (Koch v1.0, follower)
 notes: Koch v1.0; repo also covers a leader arm. The ~$250 figure is a build cost, not a sale price.

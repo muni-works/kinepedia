@@ -21,6 +21,43 @@ specs:
       vendor_term: DOF
       stated_unit: count
       quote: OpenArm is an open-source 7DOF humanoid arm
+documents:
+  - kind: manual
+    title: Project Overview | OpenArm
+    url: https://docs.openarm.dev
+    format: html
+    publisher: vendor
+    page: https://github.com/enactic/openarm
+    retrieved: 2026-12-01
+    note: Docs site with 2.0 and 1.0 version switcher; hardware, setup, API, purchase.
+  - kind: repository
+    title: openarm
+    url: https://github.com/enactic/openarm
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Project hub; links the per-topic repos.
+  - kind: model
+    title: Robot Description files for OpenArm
+    url: https://github.com/enactic/openarm_description/tree/main/assets/robot/openarm_v2.0
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: openarm_v2.0 URDF/xacro folder in enactic/openarm_description.
+  - kind: model
+    title: MuJoCo Description Files (MJCF) for OpenArm
+    url: https://github.com/enactic/openarm_mujoco/tree/master/v2
+    format: mjcf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: v2 folder.
+  - kind: repository
+    title: OpenArm Hardware
+    url: https://github.com/enactic/openarm_hardware
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: CAD data and manufacturing information; the CAD files themselves are distributed via GitHub Releases and Google Drive folders linked in the README.
 aliases:
   - OpenArm 2.0
 notes: Also sold assembled or as a DIY kit through listed manufacturers ($6,500 for a bimanual system per README).

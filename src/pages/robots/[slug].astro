@@ -8,6 +8,7 @@ import Plate from "../../components/Plate.astro";
 import HoverCard from "../../components/HoverCard.astro";
 import { robots, KIND_LABEL, TYPE_LABEL, AVAILABILITY_LABEL, type Robot } from "../../lib/robots";
 import { headline, fmt } from "../../lib/headline";
+import { lowestPrice, money } from "../../lib/price";
 import images from "../../data/images.json";
 import robotImages from "../../data/robot-images.json";
 
@@ -38,94 +39,148 @@ const SPEC_ROWS: { key: string; label: string; unit: string; scale?: number }[] 
 const specCells = rec?.specs
   ? SPEC_ROWS.map((r) => ({ ...r, h: headline(rec, r.key) })).filter((r) => r.h)
   : [];
+const DOC_KIND = { datasheet: "datasheet", manual: "manual", paper: "paper", repository: "repository", model: "model" } as const;
 const prices = (rec?.prices ?? []).map((p) => ({ ...p, url: rec!.sources[p.source].url }));
+const cheapest = lowestPrice(prices);
+const sellers = new Set(prices.map((p) => p.seller ?? host(p.url))).size;
+// in stock first, then by price
+const RANK: Record<string, number> = { in_stock: 0, preorder: 1, backorder: 2, unknown: 3, out_of_stock: 4, discontinued: 5 };
+const listed = [...prices].sort((a, b) => (RANK[a.availability ?? "unknown"] ?? 3) - (RANK[b.availability ?? "unknown"] ?? 3) || a.currency.localeCompare(b.currency) || a.amount - b.amount);
 const others = robots.filter((r) => r.slug !== robot.slug && r.uses.some((u) => actuatorIds.includes(u.id))).slice(0, 8);
 const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} uses ${actuatorIds.length} ${actuatorIds.length === 1 ? "actuator" : "actuators"} in this database: ${[...new Set(robot.uses.map((u) => u.actuator))].join(", ")}. Sourced.`;
 ---
 
 <Base section="robots" crumbs={[{ label: "Robots", href: "/robots/" }, robot.name]} title={`${rec ? `${robot.maker} ${robot.name}: price, specs and actuators` : `${robot.name} actuators`}`} description={description} image={photo?.src}>
   <header class="head">
-    <h1 class="heading">{robot.name}</h1>
-    <p class="meta">
-      {robot.vendor ? <a href={vendorHref(robot.vendor)}>{robot.maker}</a> : robot.maker}
-      {[rec && TYPE_LABEL[rec.type], !rec && kind].filter(Boolean).map((t) => ` · ${t}`)}
-    </p>
     {
-      rec && (
-        <p class="availability">
-          <a class:list={["chip", { live: rec.availability.status === "on_sale" }]} href={src(rec.availability.source)?.url} rel="noopener" title={`“${rec.availability.quote}”`}>
-            {AVAILABILITY_LABEL[rec.availability.status]}
-          </a>
-        </p>
+      cheapest && (
+        <a class="price-tag" href="#price">
+          <span class="k">{prices.length > 1 ? "from" : "price"}</span>
+          <span class="amount">{money(cheapest.amount, cheapest.currency)}</span>
+          <span class="k">
+            {sellers} {sellers === 1 ? "seller" : "sellers"} ↓
+          </span>
+        </a>
       )
     }
+    <p class="maker">{robot.vendor ? <a href={vendorHref(robot.vendor)}>{robot.maker}</a> : robot.maker}</p>
+    <h1 class="heading">{robot.name}</h1>
+    <ul class="tags">
+      {rec && <li class="chip">{TYPE_LABEL[rec.type]}</li>}
+      {!rec && kind && <li class="chip">{kind}</li>}
+      {
+        rec && (
+          <li>
+            <a class:list={["chip", { live: rec.availability.status === "on_sale" }]} href={src(rec.availability.source)?.url} rel="noopener" title={`“${rec.availability.quote}”`}>
+              {AVAILABILITY_LABEL[rec.availability.status]}
+            </a>
+          </li>
+        )
+      }
+    </ul>
   </header>
 
-  {
-    photo && (
-      <figure class="photo">
-        <img src={photo.src} alt={robot.name} />
-        <figcaption class="meta">
-          <a href={photo.page} rel="noopener">
-            photo · {host(photo.page)}
-          </a>
-        </figcaption>
-      </figure>
-    )
-  }
+  <!-- the lead: what it looks like, beside what it measures -->
+  <section class:list={["lead", { solo: !photo || specCells.length === 0 }]}>
+    {
+      photo && (
+        <figure class="photo">
+          <img src={photo.src} alt={robot.name} />
+          <figcaption>
+            <a href={photo.page} rel="noopener">
+              photo · {host(photo.page)}
+            </a>
+          </figcaption>
+        </figure>
+      )
+    }
+    {
+      specCells.length > 0 && (
+        <section class:list={["panel", "specs", { few: specCells.length < 4 }]}>
+          <h2 class="panel-title">Specifications</h2>
+          <dl>
+            {specCells.map((c) => (
+              <div class="row">
+                <dt>{c.label}</dt>
+                <dd>
+                  <span class:list={["v", { attention: c.h!.disputed }]} title={c.h!.disputed ? `${c.h!.total} claims disagree` : undefined}>
+                    {fmt(c.h!.value * (c.scale ?? 1))}
+                    {c.unit && <small>{c.unit}</small>}
+                  </span>
+                  <a class="from" href={src(c.h!.claim.source)!.url} rel="noopener nofollow" title={c.h!.claim.quote ? `“${c.h!.claim.quote}”` : undefined}>
+                    {host(src(c.h!.claim.source)!.url)}
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+  </section>
 
   <section class="plate-wrap">
-    <Plate slug={robot.slug} name={robot.name} />
+    <Plate robot={robot} />
+  </section>
+
+  <section class="pair">
+    {
+      listed.length > 0 && (
+        <section class="panel" id="price">
+          <h2 class="panel-title">Price</h2>
+          <ul class="rows">
+            {listed.map((p) => (
+              <li class="row">
+                <div class="main">
+                  <a href={p.url} rel="noopener nofollow" title={p.quote ? `“${p.quote}”` : undefined}>
+                    {p.seller ?? host(p.url)}
+                  </a>
+                  {p.availability && <span class="chip">{p.availability.replace(/_/g, " ")}</span>}
+                  {p.note && <p class="note">{p.note}</p>}
+                </div>
+                <span class="v">{money(p.amount, p.currency)}{p.currency !== "USD" && <small>{p.currency}</small>}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      rec?.documents?.length ? (
+        <section class="panel">
+          <h2 class="panel-title">Documents</h2>
+          <ul class="rows">
+            {rec.documents.map((d) => (
+              <li class="row">
+                <div class="main">
+                  <a href={d.url} rel="noopener nofollow">
+                    {d.title}
+                  </a>
+                  <p class="note">
+                    {[d.format === "repository" || d.format === "html" ? null : d.format.toUpperCase(), host(d.url), d.login_required && "sign-in needed", d.publisher === "third_party" && "not from the maker"].filter(Boolean).join(" · ")}
+                  </p>
+                </div>
+                <span class="chip kind">{DOC_KIND[d.kind]}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null
+    }
   </section>
 
   {
-    specCells.length > 0 && (
-      <section class="specs">
-        {specCells.map((c) => (
-          <div class="cell">
-            <p class="k">{c.label}</p>
-            <p class:list={["v", { attention: c.h!.disputed }]} title={`“${c.h!.claim.quote ?? ""}” — ${host(src(c.h!.claim.source)!.url)}${c.h!.disputed ? `\n${c.h!.total} claims disagree` : ""}`}>
-              {fmt(c.h!.value * (c.scale ?? 1))}
-              {c.unit && <small>{c.unit}</small>}
-            </p>
-          </div>
-        ))}
-      </section>
-    )
-  }
-
-  {
-    prices.length > 0 && (
-      <section class="prices">
-        <h2 class="label">Price</h2>
-        <ul>
-          {prices.map((p) => (
-            <li>
-              <a href={p.url} rel="noopener nofollow" title={p.quote ? `“${p.quote}”` : undefined}>
-                {p.seller ?? host(p.url)}
-              </a>
-              {p.note && <span class="pnote">{p.note}</span>}
-              {p.availability && <span class="chip">{p.availability.replace("_", " ")}</span>}
-              <span class="amount">
-                {Math.round(p.amount)} {p.currency}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
-  {
     rec?.actuators?.length ? (
-      <section class="stated">
-        <h2 class="label">Actuators, as its sources name them</h2>
-        <ul>
+      <section class="panel stated">
+        <h2 class="panel-title">Actuators, as its sources name them</h2>
+        <ul class="rows">
           {rec.actuators.map((x) => (
-            <li>
-              {x.actuator ? <a href={actuatorHref(x.actuator)}>{x.label}</a> : <span>{x.label}</span>}
-              {x.where && <span class="where-inline">{x.where}</span>}
-              <a class="src" href={src(x.source)?.url} rel="noopener nofollow" title={`“${x.quote}”`}>
+            <li class="row">
+              <div class="main">
+                {x.actuator ? <a href={actuatorHref(x.actuator)} data-card={x.actuator}>{x.label}</a> : <span class="plain">{x.label}</span>}
+                {x.where && <p class="note">{x.where}</p>}
+              </div>
+              <a class="from" href={src(x.source)?.url} rel="noopener nofollow" title={`“${x.quote}”`}>
                 {host(src(x.source)!.url)}
               </a>
             </li>
@@ -182,124 +237,235 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
 </Base>
 
 <style>
-  .plate-wrap:not(:empty) {
-    margin-top: 28px;
-  }
+  /* One grid for the whole page: every section is full width, and the two-up rows split it in
+     the same proportions. Panels are the datasheet's: an ink frame with a dark title bar. */
   .head {
-    padding-top: clamp(40px, 7vw, 88px);
-    max-width: 900px;
+    padding-top: clamp(32px, 6vw, 72px);
   }
-  .head .meta {
-    margin: 12px 0 0;
-  }
-  .head .meta a {
-    color: inherit;
-  }
-  .availability {
-    margin: 14px 0 0;
-  }
-  .availability .chip,
-  .prices .chip {
-    padding: 1px 8px;
-    font: 500 12px/18px var(--mono);
-    text-decoration: none;
+  .maker {
+    margin: 0 0 6px;
+    font: 500 15px/22px var(--sans);
     color: var(--label);
   }
-  .availability .chip.live {
+  .maker a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .maker a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+  .head h1 {
+    margin: 0;
+    max-width: 16em;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tags .chip {
+    display: block;
+    padding: 1px 8px;
+    font: 500 12px/18px var(--mono);
+    color: var(--label);
+    text-decoration: none;
+  }
+  .tags .chip.live {
     color: var(--text);
     border-color: var(--text);
   }
-  /* cells draw their own hairlines, so a short last row leaves no filled gap */
-  .specs {
+  .tags a.chip:hover {
+    border-color: var(--text);
+  }
+  .price-tag {
+    float: right;
+    margin: 4px 0 16px 24px;
+    text-align: right;
+    text-decoration: none;
+  }
+  .price-tag .k {
+    display: block;
+    font: 400 12px/16px var(--mono);
+    color: var(--label);
+  }
+  .price-tag .amount {
+    display: block;
+    font: 500 clamp(26px, 3.4vw, 40px) / 1.1 var(--mono);
+  }
+  .price-tag:hover .amount {
+    text-decoration: underline;
+  }
+
+  .lead {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    max-width: 900px;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px;
+    align-items: stretch;
     margin-top: 32px;
-    padding: 1px 0 0 1px;
   }
-  .specs .cell {
-    margin: -1px 0 0 -1px;
-    border: 1px solid var(--line);
-    padding: 12px 16px 10px;
+  .lead.solo {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .specs p {
+  .lead:empty {
+    display: none;
+  }
+  .photo {
+    display: flex;
+    flex-direction: column;
     margin: 0;
+    border: 1px solid var(--text);
+    background: var(--surface);
   }
-  .specs .k {
-    font: 500 12px/18px var(--sans);
+  .photo img {
+    flex: 1;
+    display: block;
+    width: 100%;
+    min-height: 0;
+    height: clamp(320px, 42vw, 560px);
+    object-fit: contain;
+  }
+  .lead.solo .photo img {
+    height: clamp(320px, 46vw, 600px);
+  }
+  .photo figcaption {
+    padding: 6px 10px;
+    border-top: 1px solid var(--line);
+    font: 400 12px/16px var(--mono);
+  }
+  .photo figcaption a {
     color: var(--label);
   }
-  .specs .v {
-    margin-top: 4px;
-    font: 500 20px/26px var(--mono);
-    font-variant-numeric: tabular-nums;
-    cursor: help;
+
+  .panel {
+    border: 1px solid var(--text);
+    background: var(--surface);
   }
-  .specs .v small {
-    margin-left: 4px;
-    font-size: 13px;
-    color: var(--label);
+  .panel-title {
+    margin: 0;
+    padding: 0 10px;
+    background: var(--text);
+    color: var(--bg);
+    font: 500 12px/24px var(--mono);
   }
-  .attention {
-    color: var(--warn);
-  }
-  .prices ul,
-  .stated ul {
-    max-width: 900px;
+  .panel dl,
+  .rows {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .prices li,
-  .stated li {
+  .row {
     display: flex;
+    justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
-    padding: 8px 0;
+    gap: 16px;
+    padding: 9px 12px;
+    border-top: 1px solid var(--line);
+  }
+  .row:first-child {
+    border-top: 0;
+  }
+  .row dt {
+    font: 500 14px/20px var(--sans);
+    color: var(--label);
+  }
+  .row dd {
+    margin: 0;
+    text-align: right;
+  }
+  .row .v {
+    display: block;
+    font: 500 18px/24px var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .row .v small {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--label);
+  }
+  .row .from {
+    font: 400 11px/16px var(--mono);
+    color: var(--faint);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .row .from:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+  .attention {
+    color: var(--warn);
+  }
+  /* the specs panel is as tall as the photo beside it; its rows share the height */
+  .specs {
+    display: flex;
+    flex-direction: column;
+  }
+  .specs dl {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .specs .row {
+    flex: 1;
+    align-items: center;
+  }
+  /* a few rows sit at the top at their own height; stretched, they would look empty */
+  .specs.few dl {
+    flex: none;
+  }
+  .specs.few .row:last-child {
     border-bottom: 1px solid var(--line);
-    font: 400 14px/20px var(--sans);
   }
-  .prices .pnote {
-    font: 400 13px/20px var(--serif);
+  .row .main {
+    min-width: 0;
+    font: 500 14px/20px var(--sans);
+  }
+  .row .main .plain {
+    color: var(--text);
+  }
+  .row .main .chip {
+    margin-left: 8px;
+    padding: 0 5px;
+    font: 500 11px/16px var(--mono);
+    color: var(--label);
+    border-color: var(--line-hi);
+  }
+  .row .note {
+    margin: 2px 0 0;
+    font: 400 12px/18px var(--sans);
     color: var(--label);
   }
-  .prices .amount {
-    margin-left: auto;
-    font: 500 15px/20px var(--mono);
-  }
-  .stated .where-inline {
+  .row .kind {
+    flex: none;
+    padding: 0 5px;
+    font: 500 11px/16px var(--mono);
     color: var(--label);
-    font-family: var(--serif);
+    border-color: var(--line-hi);
   }
-  .stated .src {
-    margin-left: auto;
-    font: 400 12px/18px var(--mono);
-    color: var(--label);
+
+  .plate-wrap:not(:empty),
+  .pair:not(:empty),
+  .stated {
+    margin-top: 24px;
   }
-  .uses[hidden] {
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .pair:empty {
     display: none;
   }
-  .photo {
-    margin: 32px 0 0;
-    max-width: 900px;
-  }
-  .photo img {
-    display: block;
-    width: 100%;
-    max-height: 560px;
-    object-fit: contain;
-    background: var(--surface);
-    border: 1px solid var(--line);
-  }
-  .photo figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    margin-top: 8px;
-    font-size: 13px;
-  }
-  .photo figcaption a {
-    color: inherit;
+
+  .uses[hidden] {
+    display: none;
   }
   .label {
     margin: 56px 0 16px;
@@ -353,5 +519,16 @@ const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} use
   }
   .others .chip:hover {
     border-color: var(--text);
+  }
+  @media (max-width: 860px) {
+    .lead {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .price-tag {
+      float: none;
+      display: inline-block;
+      margin: 0 0 12px;
+      text-align: left;
+    }
   }
 </style>

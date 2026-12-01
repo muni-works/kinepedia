@@ -88,8 +88,20 @@ export type RobotRecord = {
   specs?: Record<string, Claim[]>;
   prices?: Price[];
   actuators?: { actuator?: string; label: string; where?: string; source: string; quote: string }[];
+  documents?: RobotDocument[];
   aliases?: string[];
   notes?: string;
+};
+export type RobotDocument = {
+  kind: "datasheet" | "manual" | "paper" | "repository" | "model";
+  title: string;
+  url: string;
+  format: "pdf" | "html" | "repository" | "urdf" | "mjcf" | "step" | "other";
+  publisher: "vendor" | "third_party";
+  page?: string;
+  login_required?: boolean;
+  retrieved: string;
+  note?: string;
 };
 const robotFiles = import.meta.glob("../../data/robots/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 export const robotRecords: RobotRecord[] = Object.values(robotFiles)

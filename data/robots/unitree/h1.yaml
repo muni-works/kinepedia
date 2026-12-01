@@ -21,6 +21,10 @@ sources:
     url: https://stemfinity.com/products/unitree-h1-robotic-humanoid.json
     type: reseller
     retrieved: 2026-11-30
+  github_com_unitree_rl_lab:
+    url: https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   height_mm:
     - value: 1800
@@ -76,4 +80,34 @@ actuators:
   - label: Unitree M107 Joint Motor
     source: unitree_com
     quote: Unitree M107 Joint Motor Super powerful power performance
+  - label: M107-24-1
+    where: knee, in Unitree's simulation config
+    source: github_com_unitree_rl_lab
+    quote: 'UNITREE_H1_CFG = UnitreeArticulationCfg( ... "M107-24-1": IdealPDActuatorCfg( ... joint_names_expr=[".*_knee_.*"],'
+  - label: M107-24-2
+    where: hip and torso, in Unitree's simulation config
+    source: github_com_unitree_rl_lab
+    quote: 'UNITREE_H1_CFG = UnitreeArticulationCfg( ... "M107-24-2": IdealPDActuatorCfg( ... joint_names_expr=[".*_hip_.*", "torso_joint"],'
+documents:
+  - kind: manual
+    title: H1 User Manual V1.1
+    url: https://marketing.unitree.com/article/en/H1/User_Manual.html
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Official user manual published as a web page of 52 page images (no text layer, no PDF). Not linked from the product page; unknown model slugs on this host return 404.
+  - kind: model
+    title: Unitree H1 Description (URDF & MJCF)
+    url: https://github.com/unitreerobotics/unitree_ros/tree/master/robots/h1_description
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: BSD-3-Clause. H1 (not H1-2, which has its own folder).
+  - kind: model
+    title: Unitree H1 Description (MJCF)
+    url: https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1
+    format: mjcf
+    publisher: third_party
+    retrieved: 2026-12-01
+    note: Google DeepMind MuJoCo Menagerie.
 notes: Legged (bipedal). Availability and prices from resellers (source_type reseller for prices); Unitree's own store lists it as 'Contact us for the real price'. H1-2 (178CM, 70kg, 27 DOF) is a separate version on the same page, not separately priced, so not included.

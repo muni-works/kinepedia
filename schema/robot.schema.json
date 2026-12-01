@@ -207,6 +207,76 @@
         }
       }
     },
+    "documents": {
+      "description": "Published documents about this robot: its datasheet, manual, paper, repository, or model. Links only: each stays where its publisher put it.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "title",
+          "url",
+          "format",
+          "publisher",
+          "retrieved"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "datasheet",
+              "manual",
+              "paper",
+              "repository",
+              "model"
+            ]
+          },
+          "title": {
+            "description": "The document's own title, as written on it or on its link.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Direct link to the document.",
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "format": {
+            "enum": [
+              "pdf",
+              "html",
+              "repository",
+              "urdf",
+              "mjcf",
+              "step",
+              "other"
+            ]
+          },
+          "publisher": {
+            "enum": [
+              "vendor",
+              "third_party"
+            ]
+          },
+          "page": {
+            "description": "Page the link was found on.",
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "login_required": {
+            "type": "boolean"
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "notes": {
       "type": "string"
     },

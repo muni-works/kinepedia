@@ -101,4 +101,34 @@ prices:
     seller: Rainbow Robotics
     availability: preorder
     note: commercial platform, 2024 pre-order price
+documents:
+  - kind: manual
+    title: RB-Y1 Developer & Expert Manual
+    url: https://rainbowrobotics.github.io/rby1-dev/
+    format: html
+    publisher: vendor
+    page: https://rainbow-robotics.com/products/rb-y1/
+    retrieved: 2026-12-01
+  - kind: repository
+    title: rby1-sdk
+    url: https://github.com/RainbowRobotics/rby1-sdk
+    format: repository
+    publisher: vendor
+    page: https://rainbow-robotics.com/products/rb-y1/
+    retrieved: 2026-12-01
+    note: Official Python and C++ SDK. Apache-2.0.
+  - kind: model
+    title: rby1a
+    url: https://github.com/RainbowRobotics/rby1-sdk/tree/main/models/rby1a
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: URDF and MuJoCo models for the RB-Y1 model A (v1.0 to v1.2); sibling folders hold the M (mecanum) and UB variants.
+  - kind: model
+    title: Rainbow Robotics RBY1 Description (MJCF)
+    url: https://github.com/google-deepmind/mujoco_menagerie/tree/main/rainbow_robotics_rby1
+    format: mjcf
+    publisher: third_party
+    retrieved: 2026-12-01
+    note: Google DeepMind MuJoCo Menagerie; covers RBY1-A and RBY1-M bases.
 notes: Wheeled bimanual humanoid (Type A two-wheel, Type M four-wheel). Specs from Korean product page. Pricing/availability evidence is a May 2024 pre-order release; current status not stated on vendor site.

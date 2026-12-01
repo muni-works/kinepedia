@@ -87,4 +87,19 @@ actuators:
     where: all joints (Joint motor)
     source: unitree_com
     quote: Joint motor Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)
+documents:
+  - kind: manual
+    title: H2 User Manual V1.1
+    url: https://marketing.unitree.com/article/en/H2/User_Manual.html
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Official user manual published as a web page of 78 page images (no text layer, no PDF). Not linked from the product page; unknown model slugs on this host return 404.
+  - kind: model
+    title: h2_description
+    url: https://github.com/unitreerobotics/unitree_ros/tree/master/robots/h2_description
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: BSD-3-Clause. H2.urdf plus H2-A and closed-loop variants; separate folders exist for H2-X, H2 Plus and H2-D.
 notes: "Legged (bipedal). Doubtful: Shopify listing shows the H2 variant as not available, though the vendor page states the $29,900 price."

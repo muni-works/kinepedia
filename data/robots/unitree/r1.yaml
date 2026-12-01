@@ -81,4 +81,27 @@ actuators:
     where: all joints (Joint motor)
     source: unitree_com
     quote: Joint motor Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)
+documents:
+  - kind: manual
+    title: R1 User Manual V1.4
+    url: https://marketing.unitree.com/article/en/R1/User_Manual.html
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Official user manual published as a web page of 80 page images (no text layer, no PDF). Not linked from the product page; unknown model slugs on this host return 404.
+  - kind: model
+    title: r1_description
+    url: https://github.com/unitreerobotics/unitree_ros/tree/master/robots/r1_description
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: BSD-3-Clause. R1.urdf; R1 Air has its own folder.
+  - kind: datasheet
+    title: Unitree R1 Base - Technical Datasheet
+    url: https://a.storyblok.com/f/298593/x/344bce2eee/rbtx_unitree_robotics_unitree_r1_base_technical_datasheet_en-1.pdf
+    format: pdf
+    publisher: third_party
+    page: https://rbtx.de/en-GB/components/humanoid/unitree-r1-base-humanoid-robot-r1-basic
+    retrieved: 2026-12-01
+    note: 2-page datasheet written by the reseller RBTX (2026-09) for the R1 base version, not by Unitree.
 notes: Legged (bipedal). Vendor table row 'Maximum Torque of Arm Joint' gives 'About 3~5kg' (a payload in kg, mislabelled) so neither torque nor payload recorded.

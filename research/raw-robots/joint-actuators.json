@@ -1,0 +1,106 @@
+{
+  "robots": [
+    {
+      "robot": "unitree/h1",
+      "actuators": [
+        {
+          "label": "M107",
+          "where": "knee (the two knee joints)",
+          "url": "https://www.wevolver.com/article/meet-the-unitree-h1-a-humanoid-general-purpose-robot-starts-a-new-industrial-revolution",
+          "source_type": "independent",
+          "quote": "Unitree specially designed M107 joint motors with higher torque-to-weight ratio for the H1 humanoid robot, which are applied to the two knee joints of H1"
+        },
+        {
+          "label": "M107-24-1",
+          "where": "knee",
+          "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py",
+          "source_type": "vendor",
+          "quote": "UNITREE_H1_CFG = UnitreeArticulationCfg( ... \"M107-24-1\": IdealPDActuatorCfg( joint_names_expr=[\".*_knee_.*\"],"
+        },
+        {
+          "label": "M107-24-2",
+          "where": "hip (pitch/roll/yaw) and torso (waist)",
+          "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py",
+          "source_type": "vendor",
+          "quote": "UNITREE_H1_CFG = UnitreeArticulationCfg( ... \"M107-24-2\": IdealPDActuatorCfg( joint_names_expr=[\".*_hip_.*\", \"torso_joint\"],"
+        }
+      ]
+    },
+    {
+      "robot": "unitree/g1",
+      "actuators": [
+        {
+          "label": "N7520-14.3",
+          "where": "hip pitch, hip yaw and waist yaw",
+          "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py",
+          "source_type": "vendor",
+          "quote": "UNITREE_G1_29DOF_CFG = UnitreeArticulationCfg( ... \"N7520-14.3\": ImplicitActuatorCfg( joint_names_expr=[\".*_hip_pitch_.*\", \".*_hip_yaw_.*\", \"waist_yaw_joint\"],"
+        },
+        {
+          "label": "N7520-22.5",
+          "where": "hip roll and knee",
+          "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py",
+          "source_type": "vendor",
+          "quote": "UNITREE_G1_29DOF_CFG = UnitreeArticulationCfg( ... \"N7520-22.5\": ImplicitActuatorCfg( joint_names_expr=[\".*_hip_roll_.*\", \".*_knee_.*\"],"
+        },
+        {
+          "label": "N5020-16",
+          "where": "shoulder, elbow, wrist roll, ankle, waist roll and waist pitch (29-DOF config)",
+          "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py",
+          "source_type": "vendor",
+          "quote": "UNITREE_G1_29DOF_CFG = UnitreeArticulationCfg( ... \"N5020-16\": ImplicitActuatorCfg( joint_names_expr=[ \".*_shoulder_.*\", \".*_elbow_.*\", \".*_wrist_roll.*\", \".*_ankle_.*\", \"waist_roll_joint\", \"waist_pitch_joint\", ],"
+        },
+        {
+          "label": "N5020-16-parallel",
+          "where": "ankle (23-DOF config)",
+          "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py",
+          "source_type": "vendor",
+          "quote": "UNITREE_G1_23DOF_CFG = UnitreeArticulationCfg( ... \"N5020-16-parallel\": ImplicitActuatorCfg( joint_names_expr=[\".*ankle.*\"],"
+        },
+        {
+          "label": "W4010-25",
+          "where": "wrist pitch and wrist yaw",
+          "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py",
+          "source_type": "vendor",
+          "quote": "UNITREE_G1_29DOF_CFG = UnitreeArticulationCfg( ... \"W4010-25\": ImplicitActuatorCfg( joint_names_expr=[\".*_wrist_pitch.*\", \".*_wrist_yaw.*\"],"
+        }
+      ]
+    }
+  ],
+  "not_found": [
+    {
+      "robot": "unitree/h2",
+      "searched": "unitree.com/H2 (joint motor described only as low-inertia inner-rotor PMSM); Unitree GitHub unitree_rl_mjlab src/assets/robots/unitree_h2/h2_constants.py and h2.xml (actuator groups H2_ACTUATOR_LEG/ANKLE_ROLL/... with torque limits but no motor model names); gh code search of unitreerobotics org for M107/N7520/M8010; web searches (humanoidsdaily H2 specs, robostore, robotshop blog returned 403). support.unitree.com is JS-rendered and returned no text. Also checked unfiltered comments in h2_constants.py, unitree_ros robots/h2_description/H2.urdf, unitree_mujoco unitree_robots/h2/h2_mujoco.xml, and gh code search for H2 motor in unitree_sdk2/unitree_ros2 examples: no motor model names."
+    },
+    {
+      "robot": "unitree/h2-x",
+      "searched": "unitree.com/H2-X (generic PMSM wording only); Unitree GitHub unitree_rl_mjlab src/assets/robots/unitree_h2x/h2x_constants.py and h2x.xml (actuator groups by joint with torque limits, no model names); gh code search of unitreerobotics org; web searches. Unfiltered comments in h2x_constants.py only say effort limits follow the official H2X URDF."
+    },
+    {
+      "robot": "unitree/r1",
+      "searched": "unitree.com/R1 (generic PMSM wording only); Unitree GitHub unitree_rl_mjlab src/assets/robots/unitree_r1/r1_constants.py and r1.xml (no model names); web searches (cnx-software timed out, robostore listings generic). Also checked unfiltered comments in r1_constants.py and unitree_mujoco unitree_robots/r1/R1_C++.xml: no motor model names."
+    }
+  ],
+  "missing_actuators": [
+    {
+      "label": "M107",
+      "url": "https://www.unitree.com/h1",
+      "note": "No standalone M107 product page found. The H1 page names it ('Unitree M107 Joint Motor', 'M107 PK International mainstream joint motor'). Unitree's rl_lab code defines actuator classes UnitreeActuatorCfg_M107_15 and UnitreeActuatorCfg_M107_24 in https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree_actuators.py"
+    },
+    {
+      "label": "N7520-14.3 / N7520-22.5",
+      "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree_actuators.py",
+      "note": "G1 leg/waist motors. No public product page found; only T-N curve parameters in Unitree's sim actuator config."
+    },
+    {
+      "label": "N5020-16",
+      "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree_actuators.py",
+      "note": "G1 arm/ankle/waist motor. No public product page found."
+    },
+    {
+      "label": "W4010-25",
+      "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree_actuators.py",
+      "note": "G1 wrist pitch/yaw motor. No public product page found."
+    }
+  ]
+}

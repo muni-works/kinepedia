@@ -2,42 +2,10 @@
 // One floating card for the whole page: hover (or focus) anything with data-card="<id>"
 // and it shows that actuator's studio photo with its headline specs, and whether a 3D model exists.
 import { actuators } from "../lib/data";
-import { topTorque, headline, torqueDensity } from "../lib/headline";
-import { tagsOf, TAG_ICON } from "../lib/tags";
-import { roundText } from "../lib/round";
-import { lowestPrice, money } from "../lib/price";
-import models from "../data/models.json";
-import images from "../data/images.json";
+import { TAG_ICON } from "../lib/tags";
+import { cardData } from "../lib/card";
 
-const glb = models as Record<string, { glb: string }>;
-const photos = images as Record<string, { src: string }>;
-
-const data = Object.fromEntries(
-  actuators.map((a) => {
-    const top = topTorque(a);
-    const mass = headline(a, "mass_g");
-    const density = torqueDensity(a);
-    const price = lowestPrice(a.prices);
-    return [
-      a.id,
-      {
-        vendor: a.vendor,
-        model: a.model,
-        variant: a.variant,
-        has3d: !!glb[a.id],
-        photo: photos[a.id]?.src ?? null,
-        // always the same four boxes, left blank where a value is missing
-        specs: [
-          { k: top?.basis === "stall" ? "Stall torque" : "Peak torque", v: top ? roundText(top.value) : "", u: top ? "N·m" : "" },
-          { k: "Mass", v: mass ? roundText(mass.value) : "", u: mass ? "g" : "" },
-          { k: "Density", v: density ? roundText(density.value).replace("~", "") : "", u: density ? "N·m/kg" : "" },
-          { k: "Price, from", v: price ? money(price.amount, price.currency) : "", u: "" },
-        ],
-        tags: tagsOf(a).map((t) => ({ kind: t.kind, label: t.label })),
-      },
-    ];
-  }),
-);
+const data = Object.fromEntries(actuators.map((a) => [a.id, cardData(a)]));
 ---
 
 <div class="hover-card" role="tooltip" aria-hidden="true" hidden>

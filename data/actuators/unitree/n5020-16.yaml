@@ -1,0 +1,44 @@
+schema_version: 0
+id: unitree/n5020-16
+vendor: Unitree
+model: N5020-16
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+sources:
+  unitree_rl_lab:
+    url: https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree_actuators.py
+    type: vendor
+    retrieved: 2026-11-30
+    title: "unitree_rl_lab: unitree_actuators.py (Unitree simulation actuator models)"
+specs:
+  peak_torque_nm:
+    - value: 24.8
+      kind: claimed
+      source: unitree_rl_lab
+      vendor_term: "Y1: Peak Torque Test (Torque and Speed in the Same Direction)"
+      stated_unit: N*m
+      quote: 'class UnitreeActuatorCfg_N5020_16(UnitreeActuatorCfg): X1 = 30.86 X2 = 40.13 Y1 = 24.8 ... Y1: float = MISSING """Peak Torque Test(Torque and Speed in the Same Direction) Unit: N*m"""'
+      conditions:
+        note: torque and speed in the same direction; flat part of the model's torque-speed curve, below speed X1
+      note: from Unitree's simulation actuator model, not a datasheet. Y1 parameter of the torque-speed curve.
+  no_load_speed_rpm:
+    - value: 383.213272
+      kind: claimed
+      source: unitree_rl_lab
+      vendor_term: "X2: No-Load Speed Test"
+      stated_unit: rad/s
+      quote: 'class UnitreeActuatorCfg_N5020_16(UnitreeActuatorCfg): X1 = 30.86 X2 = 40.13 ... X2: float = 1e9 """No-Load Speed Test Unit: rad/s"""'
+      note: from Unitree's simulation actuator model, not a datasheet. X2 parameter of the torque-speed curve, stated as 40.13 rad/s; the speed at which the model's torque limit reaches zero.
+  inertia_kg_m2:
+    - value: 0.0000139
+      kind: claimed
+      source: unitree_rl_lab
+      vendor_term: rotor
+      stated_unit: kg·m²
+      quote: 'class UnitreeActuatorCfg_N5020_16(UnitreeActuatorCfg): X1 = 30.86 X2 = 40.13 Y1 = 24.8 Y2 = 31.9 Fs = 0.6 Fd = 0.06 """ | rotor  | 0.139e-4 kg·m²'
+      conditions:
+        side: motor
+      note: from Unitree's simulation actuator model, not a datasheet. Rotor row of the inertia table in the comment above the class's armature value, stated as 0.139e-4 kg·m².
+notes: "All values come from the UnitreeActuatorCfg_N5020_16 class in Unitree's unitree_rl_lab simulation code, not from a datasheet. Also in the class but not recorded here, because no spec key fits or the meaning or unit is not stated: Y2 (peak torque with torque and speed in opposite directions); X1 (maximum speed at full torque, the knee of the curve); armature (reflected joint inertia, no unit stated); Fs and Fd (friction coefficients, no unit stated); the per-stage gear inertias and ratios (no overall ratio is stated). Quotes are contiguous spans of the file with line breaks replaced by spaces; ' ... ' separates the class from the parameter's definition in UnitreeActuatorCfg."

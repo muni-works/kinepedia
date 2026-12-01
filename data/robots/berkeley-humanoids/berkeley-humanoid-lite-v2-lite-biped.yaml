@@ -23,6 +23,26 @@ specs:
       quote: "`lite_biped` | V2 legs: 3-DoF hip, knee, 3-DoF ankle, and the battery chest | 14"
       conditions:
         note: lite_biped variant (legs-only floating base); full-body lite is 72 incl. hands
+documents:
+  - kind: repository
+    title: Lite Description
+    url: https://github.com/berkeley-humanoids/lite_description
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: URDF/MJCF/xacro descriptions for Berkeley Humanoid Lite V2 variants.
+  - kind: model
+    title: lite_biped.urdf
+    url: https://github.com/berkeley-humanoids/lite_description/blob/main/lite_description/robots/lite_biped/urdf/lite_biped.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+  - kind: model
+    title: lite_biped.xml
+    url: https://github.com/berkeley-humanoids/lite_description/blob/main/lite_description/robots/lite_biped/mjcf/lite_biped.xml
+    format: mjcf
+    publisher: vendor
+    retrieved: 2026-12-01
 aliases:
   - Berkeley Humanoid Lite V2 (lite_biped legs)
 notes: lite_biped is the legs-only V2 configuration with RobStride actuators. Specs of the earlier V1 (3D-printed gearboxes) are not used.

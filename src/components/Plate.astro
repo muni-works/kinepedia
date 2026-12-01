@@ -1,73 +1,84 @@
 ---
-// A robot's plate: its maker's own published model, drawn exploded in ink (lib/plate.ts). The
-// readouts and labels are read from that model's description, not from the robot's record, and
-// say so: a joint's "limit" is the model's torque limit, which need not be the advertised figure.
+// A robot's plate: its maker's own published model, drawn in ink (lib/plate.ts), with a card for
+// each actuator its sources place at a joint, led to that joint. Where a source names an actuator
+// but no joint ("all joints"), there is nothing to point at, so it has no card here; the page lists
+// it with the robot's other actuators.
 import plates from "../data/plates.json";
 import type { PlateLink } from "../lib/plate";
-import { fmt } from "../lib/headline";
+import type { Robot } from "../lib/robots";
+import ActuatorCard from "./ActuatorCard.astro";
 
 interface Props {
-  /** the robot's slug */
-  slug: string;
-  name: string;
+  robot: Robot;
 }
-const { slug, name } = Astro.props;
+const { robot } = Astro.props;
 type Entry = { glb: string; joints: number; links: PlateLink[]; source: { repo: string; path: string; commit: string; license: string; holder: string } };
-const plate = (plates as unknown as Record<string, Entry>)[slug];
-const drawn = plate?.links.filter((l) => l.drawn) ?? [];
-const mass = plate?.links.reduce((s, l) => s + l.mass, 0) ?? 0;
-const strongest = Math.max(0, ...drawn.map((l) => l.effort ?? 0));
+const plate = (plates as unknown as Record<string, Entry>)[robot.slug];
 const sourceUrl = plate && `https://github.com/${plate.source.repo}/blob/${plate.source.commit}/${plate.source.path}`;
+
+// a joint, as sources name it, to the part of the model it points at: the left side, and the
+// pitch link where a joint has several
+const REGIONS: [RegExp, RegExp[]][] = [
+  [/\bknee/i, [/^left_knee/i]],
+  [/\bankle/i, [/^left_ankle_pitch/i, /^left_ankle/i]],
+  [/\bhip/i, [/^left_hip_pitch/i, /^left_hip/i]],
+  [/\bwaist|\btorso/i, [/^waist_pitch/i, /^waist_yaw/i, /^torso/i]],
+  [/\bshoulder/i, [/^left_shoulder_pitch/i, /^left_shoulder/i]],
+  [/\belbow/i, [/^left_elbow/i]],
+  [/\bwrist/i, [/^left_wrist/i]],
+  [/\bhead|\bneck/i, [/^head/i]],
+];
+const drawn = plate?.links.filter((l) => l.drawn).map((l) => l.name) ?? [];
+const linkFor = (where?: string) => {
+  if (!where) return undefined;
+  for (const [said, parts] of REGIONS) if (said.test(where)) for (const p of parts) {
+    const hit = drawn.find((n) => p.test(n));
+    if (hit) return hit;
+  }
+  return undefined;
+};
+// from the robot's own record, then from actuator records that name this robot
+const named = [
+  ...(robot.record?.actuators ?? []).map((a) => ({ id: a.actuator, label: a.label, where: a.where })),
+  ...robot.uses.map((u) => ({ id: u.id, label: u.actuator, where: u.where })),
+];
+const seen = new Set<string>();
+const callouts = named.flatMap((n) => {
+  const link = linkFor(n.where);
+  const key = `${n.id ?? n.label}|${link}`;
+  if (!link || seen.has(key)) return [];
+  seen.add(key);
+  return [{ ...n, link }];
+});
 ---
 
 {
   plate && (
     <figure class="plate frame">
       <div class="frame-bar">
-        <span class="title">Exploded view</span>
+        <span class="title">{callouts.length ? "Where its actuators are" : "Drawing"}</span>
       </div>
       <div class="sheet">
         <div class="stage">
-          <p class="wait">drawing {name}…</p>
+          <p class="wait">drawing {robot.name}…</p>
         </div>
         <svg class="leaders" aria-hidden="true" />
-        <div class="labels" />
-        <dl class="hud tr">
-          <div>
-            <dt>moving joints</dt>
-            <dd>{plate.joints}</dd>
-          </div>
-          <div>
-            <dt>parts drawn</dt>
-            <dd>{drawn.length}</dd>
-          </div>
-          {mass > 0 && (
-            <div>
-              <dt>mass in model</dt>
-              <dd>{fmt(Math.round(mass * 10) / 10)} kg</dd>
-            </div>
-          )}
-          {strongest > 0 && (
-            <div>
-              <dt>highest joint limit</dt>
-              <dd>{fmt(strongest)} N·m</dd>
-            </div>
-          )}
-        </dl>
-        <p class="hud bl part" aria-live="polite">
+        <div class="labels">
+          {callouts.map((c) => (
+            <ActuatorCard id={c.id} label={c.label} where={c.where} data-link={c.link} />
+          ))}
+        </div>
+        <p class="part" aria-live="polite">
           point at a part
         </p>
-        <label class="hud br">
-          <span>apart</span>
-          <input type="range" min="0" max="100" value="50" aria-label="How far apart the parts are drawn" />
-        </label>
       </div>
       <figcaption class="meta">
         Drawn from a model published by {plate.source.holder},{" "}
         <a href={sourceUrl} rel="noopener">
           {plate.source.path.split("/").at(-1)}
         </a>{" "}
-        ({plate.source.license}). Joint limits are the model's, not advertised torque. Drag to turn.
+        ({plate.source.license}).{" "}
+        {callouts.length ? "Each card is an actuator its source places at that joint." : "No source we have names the actuator at each joint yet."} Drag to turn.
       </figcaption>
       <script type="application/json" set:html={JSON.stringify({ glb: plate.glb, links: plate.links })} />
     </figure>
@@ -99,17 +110,31 @@ const sourceUrl = plate && `https://github.com/${plate.source.repo}/blob/${plate
   }
   .sheet {
     position: relative;
-    height: min(80vh, 820px);
+    height: min(80vh, 760px);
     min-height: 480px;
     overflow: hidden;
   }
   .stage,
-  .leaders,
-  .labels {
+  .leaders {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+  }
+  .labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .labels > :global(*) {
+    pointer-events: auto;
+  }
+  /* cards have no place until the drawing is up */
+  .plate:not(:global(.ready)) .labels {
+    visibility: hidden;
+  }
+  .labels > :global(.lit) {
+    border-color: var(--sel);
   }
   .stage :global(canvas) {
     display: block;
@@ -126,8 +151,7 @@ const sourceUrl = plate && `https://github.com/${plate.source.repo}/blob/${plate
     font: 400 12px/16px var(--mono);
     color: var(--faint);
   }
-  .leaders,
-  .labels {
+  .leaders {
     pointer-events: none;
   }
   .leaders :global(path) {
@@ -139,57 +163,35 @@ const sourceUrl = plate && `https://github.com/${plate.source.repo}/blob/${plate
     fill: var(--surface);
     stroke: var(--text);
   }
-  .labels :global(div) {
+  .part {
     position: absolute;
-    font: 400 11px/14px var(--mono);
-    white-space: nowrap;
-  }
-  .labels :global(b) {
-    display: block;
-    font-weight: 600;
-  }
-  .labels :global(span) {
-    color: var(--label);
-  }
-  .hud {
-    position: absolute;
+    left: 24px;
+    bottom: 16px;
     margin: 0;
     font: 400 11px/16px var(--mono);
-    color: var(--label);
-  }
-  .tr {
-    top: 16px;
-    right: 24px;
-    display: grid;
-    gap: 2px;
-    min-width: 190px;
-  }
-  .tr div {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    border-bottom: 1px solid var(--line);
-  }
-  .tr dd {
-    margin: 0;
     color: var(--text);
-    font-weight: 500;
+    pointer-events: none;
   }
-  .bl {
-    bottom: 16px;
-    left: 24px;
-    color: var(--text);
+  /* narrow screens: the drawing, then its cards in a row beneath, without leaders */
+  .plate:global(.stacked) .sheet {
+    height: auto;
+    min-height: 0;
   }
-  .br {
-    bottom: 16px;
-    right: 24px;
+  .plate:global(.stacked) .stage {
+    position: relative;
+    height: 420px;
+  }
+  .plate:global(.stacked) .leaders,
+  .plate:global(.stacked) .part {
+    display: none;
+  }
+  .plate:global(.stacked) .labels {
+    position: static;
     display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .br input {
-    width: 150px;
-    accent-color: var(--text);
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px;
+    border-top: 1px solid var(--line);
   }
   figcaption {
     padding: 8px 12px;
@@ -202,12 +204,13 @@ const sourceUrl = plate && `https://github.com/${plate.source.repo}/blob/${plate
   // three.js loads when a plate first comes near the screen
   document.querySelectorAll<HTMLElement>("figure.plate").forEach((root) => {
     const data = JSON.parse(root.querySelector('script[type="application/json"]')!.textContent!) as PlateData;
+    const cards = root.querySelectorAll(".labels [data-link]").length;
     const seen = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         seen.disconnect();
         import("../lib/plate")
-          .then(({ mountPlate }) => mountPlate(root, data))
+          .then(({ mountPlate }) => mountPlate(root, data, { sides: cards ? 0.22 : 0 }))
           .catch(() => (root.querySelector(".wait")!.textContent = "The drawing didn't load."));
       },
       { rootMargin: "400px" },

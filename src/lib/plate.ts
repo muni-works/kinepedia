@@ -1,6 +1,9 @@
 // Draws a robot's plate: the maker's own model, one part per link, as ink outlines on paper with
-// no perspective, pulled apart along its limbs. Loaded only when a plate scrolls into view
-// (three.js is large). Every label comes from the model's own description (see research/plates.mjs).
+// no perspective. Loaded only when a plate scrolls into view (three.js is large).
+//
+// Callouts are whatever the page put in root's .labels with a data-link attribute (on robot pages,
+// actuator cards): each is placed in a column on the side its part is on, with a leader to that
+// part. Labels and the part readout are optional, so the same drawing serves the front page.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -8,26 +11,28 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 export type PlateLink = { name: string; parent?: string; mass: number; drawn: boolean; joint?: string; effort?: number };
 export type PlateData = { glb: string; links: PlateLink[] };
+export type PlateOptions = {
+  /** margin around the robot, as a share of the view */
+  margin?: number;
+  /** leave this much of the view's width free on each side, for callouts */
+  sides?: number;
+};
 
-type Part = { link: PlateLink; group: THREE.Group; away: THREE.Vector3; centre: THREE.Vector3; lines: THREE.LineSegments };
+type Part = { link: PlateLink; group: THREE.Group; centre: THREE.Vector3; lines: THREE.LineSegments };
 
 const human = (s: string) => s.replace(/_(joint|link)$/i, "").replace(/_/g, " ");
 /** the outline's width, in metres */
 const RIM = 0.0016;
-/** how far a part moves from its parent when fully apart, as a share of the distance between them */
-const SPREAD = 0.7;
-const CALLOUTS = 10;
 
-export const mountPlate = async (root: HTMLElement, data: PlateData) => {
+export const mountPlate = async (root: HTMLElement, data: PlateData, options: PlateOptions = {}) => {
   const stage = root.querySelector<HTMLElement>(".stage")!;
-  const leaders = root.querySelector<SVGSVGElement>(".leaders")!;
-  const labels = root.querySelector<HTMLElement>(".labels")!;
-  const partOut = root.querySelector<HTMLElement>(".part")!;
-  const slider = root.querySelector<HTMLInputElement>("input")!;
+  const leaders = root.querySelector<SVGSVGElement>(".leaders");
+  const partOut = root.querySelector<HTMLElement>(".part");
+  const callouts = [...root.querySelectorAll<HTMLElement>(".labels [data-link]")];
   const css = getComputedStyle(document.documentElement);
   const INK = new THREE.Color(css.getPropertyValue("--text").trim());
   const PAPER = new THREE.Color(css.getPropertyValue("--surface").trim());
-  const FOCUS = new THREE.Color(css.getPropertyValue("--sel").trim() || "#e8590c");
+  const FOCUS = new THREE.Color(css.getPropertyValue("--sel").trim() || "#d45500");
 
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(data.glb);
   gltf.scene.updateMatrixWorld(true);
@@ -45,8 +50,8 @@ export const mountPlate = async (root: HTMLElement, data: PlateData) => {
     const link = byNode.get(node.name) ?? byNode.get(node.parent?.name ?? "");
     if (!mesh.isMesh || !link) return;
     const geometry = mesh.geometry;
-    const holder = new THREE.Group();
-    holder.applyMatrix4(mesh.matrixWorld);
+    const group = new THREE.Group();
+    group.applyMatrix4(mesh.matrixWorld);
     const body = new THREE.Mesh(geometry, fill);
     body.userData.part = link.name;
     const lines = new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 24), new THREE.LineBasicMaterial({ color: INK }));
@@ -62,24 +67,11 @@ export const mountPlate = async (root: HTMLElement, data: PlateData) => {
     const nor = grown.getAttribute("normal");
     const by = RIM / new THREE.Vector3().setFromMatrixScale(mesh.matrixWorld).x;
     for (let i = 0; i < pos.count; i++) pos.setXYZ(i, pos.getX(i) + nor.getX(i) * by, pos.getY(i) + nor.getY(i) * by, pos.getZ(i) + nor.getZ(i) * by);
-    holder.add(body, lines, new THREE.Mesh(grown, rim));
-    const group = new THREE.Group();
-    group.add(holder);
+    group.add(body, lines, new THREE.Mesh(grown, rim));
     robot.add(group);
-    parts.push({ link, group, away: new THREE.Vector3(), centre: new THREE.Box3().setFromObject(group).getCenter(new THREE.Vector3()), lines });
+    parts.push({ link, group, centre: new THREE.Box3().setFromObject(group).getCenter(new THREE.Vector3()), lines });
   });
-
-  // apart: each part moves away from its parent along the line between their centres, on top of
-  // however far the parent has moved
   const byName = new Map(parts.map((p) => [p.link.name, p]));
-  const done = new Set<Part>();
-  const away = (p: Part): THREE.Vector3 => {
-    if (done.has(p)) return p.away;
-    done.add(p);
-    const parent = p.link.parent ? byName.get(p.link.parent) : undefined;
-    return parent ? p.away.copy(away(parent)).add(p.centre.clone().sub(parent.centre).multiplyScalar(SPREAD)) : p.away;
-  };
-  parts.forEach(away);
 
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -50, 50);
   camera.up.set(0, 0, 1);
@@ -91,28 +83,20 @@ export const mountPlate = async (root: HTMLElement, data: PlateData) => {
   controls.enableZoom = false;
   controls.enablePan = false;
 
-  // callouts: the joints with the highest torque limits, one of each left/right pair
-  const called = parts
-    .filter((p) => p.link.joint && p.link.effort && !/^right_/i.test(p.link.name))
-    .sort((a, b) => b.link.effort! - a.link.effort! || a.link.name.localeCompare(b.link.name))
-    .slice(0, CALLOUTS);
   const ns = "http://www.w3.org/2000/svg";
-  const marks = called.map((p) => {
-    const el = document.createElement("div");
-    el.innerHTML = `<b>${human(p.link.joint!)}</b><span>${p.link.effort} N·m limit</span>`;
-    labels.append(el);
+  const marks = callouts.flatMap((el) => {
+    const p = byName.get(el.dataset.link!);
+    if (!p || !leaders) return [];
     const path = document.createElementNS(ns, "path");
     const dot = document.createElementNS(ns, "circle");
-    dot.setAttribute("r", "2.5");
+    dot.setAttribute("r", "3");
     leaders.append(path, dot);
-    return { p, el, path, dot };
+    return [{ p, el, path, dot }];
   });
 
-  const box = new THREE.Box3();
-  const size = new THREE.Vector3();
-  const mid = new THREE.Vector3();
+  const box = new THREE.Box3().setFromObject(robot);
+  const mid = box.getCenter(new THREE.Vector3());
   const v = new THREE.Vector3();
-  let t = Number(slider.value) / 100;
   let lit: Part | null = null;
 
   const frame = () => {
@@ -120,47 +104,64 @@ export const mountPlate = async (root: HTMLElement, data: PlateData) => {
     const h = stage.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    parts.forEach((p) => p.group.position.copy(p.away).multiplyScalar(t));
-    box.setFromObject(robot).getSize(size);
-    box.getCenter(mid);
-    const span = Math.max(size.z, size.x, size.y) * 0.56;
-    camera.top = span;
-    camera.bottom = -span;
-    camera.left = (-span * w) / h;
-    camera.right = (span * w) / h;
-    camera.updateProjectionMatrix();
     controls.target.copy(mid);
     controls.update();
+    // fit the view to the robot's box as the camera sees it, so nothing is cut off from any angle
+    camera.updateMatrixWorld();
+    let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+    for (let i = 0; i < 8; i++) {
+      v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).applyMatrix4(camera.matrixWorldInverse);
+      [x0, x1, y0, y1] = [Math.min(x0, v.x), Math.max(x1, v.x), Math.min(y0, v.y), Math.max(y1, v.y)];
+    }
+    const narrow = w < 720;
+    const free = narrow ? 0 : (options.sides ?? 0);
+    const aspect = (w * (1 - 2 * free)) / h;
+    const half = Math.max((x1 - x0) / 2 / aspect, (y1 - y0) / 2) * (1 + (options.margin ?? 0.06));
+    const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
+    camera.left = cx - (half * w) / h;
+    camera.right = cx + (half * w) / h;
+    camera.top = cy + half;
+    camera.bottom = cy - half;
+    camera.updateProjectionMatrix();
     renderer.render(scene, camera);
 
-    // labels sit in a column on whichever side their part is on, in the order the parts run down
-    // the page, so leaders don't cross the figure
+    // callouts sit in a column on whichever side their part is on, in the order the parts run
+    // down the page, so leaders don't cross the figure; on a narrow screen they sit below it
+    root.classList.toggle("stacked", narrow);
     const pts = marks.map((m) => {
-      v.copy(m.p.centre).add(m.p.group.position).project(camera);
+      v.copy(m.p.centre).project(camera);
       return { m, x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h };
     });
-    const narrow = w < 640;
-    const column = (side: "left" | "right") => {
-      const col = pts.filter((p) => narrow || (side === "left") === p.x < w / 2).sort((a, b) => a.y - b.y);
-      if (narrow && side === "right") return;
-      const top = 96;
-      const step = Math.min(42, (h - top - 64) / Math.max(1, col.length));
+    for (const side of ["left", "right"] as const) {
+      const col = pts.filter((p) => (side === "left") === p.x < w / 2).sort((a, b) => a.y - b.y);
+      const heights = col.map(({ m }) => m.el.offsetHeight);
+      const gap = 16;
+      const total = heights.reduce((s, x) => s + x, 0) + gap * Math.max(0, col.length - 1);
+      // a column taller than the sheet makes the sheet taller (which redraws), never cuts a card off
+      if (!narrow && total + 32 > h) stage.parentElement!.style.minHeight = `${Math.ceil(total + 32)}px`;
+      let top = Math.max(16, (h - total) / 2);
       col.forEach(({ m, x, y }, i) => {
-        const ly = top + i * step + Math.max(0, (h - top - 64 - col.length * step) / 2);
-        m.el.style.top = `${ly - 14}px`;
+        if (narrow) {
+          m.el.removeAttribute("style");
+          m.path.removeAttribute("d");
+          m.dot.removeAttribute("cx");
+          return;
+        }
+        m.el.style.position = "absolute";
+        m.el.style.top = `${top}px`;
         m.el.style.left = side === "left" ? "24px" : "";
         m.el.style.right = side === "right" ? "24px" : "";
-        m.el.style.textAlign = side;
-        const edge = side === "left" ? 24 + m.el.offsetWidth + 8 : w - 24 - m.el.offsetWidth - 8;
-        m.path.setAttribute("d", `M${edge} ${ly}H${edge + (side === "left" ? 20 : -20)}L${x} ${y}`);
+        const ly = top + Math.min(heights[i] / 2, 11);
+        const edge = side === "left" ? 24 + m.el.offsetWidth : w - 24 - m.el.offsetWidth;
+        m.path.setAttribute("d", `M${edge} ${ly}H${edge + (side === "left" ? 16 : -16)}L${x} ${y}`);
         m.dot.setAttribute("cx", String(x));
         m.dot.setAttribute("cy", String(y));
+        top += heights[i] + gap;
       });
-    };
-    column("left");
-    column("right");
+    }
   };
 
+  // pointing at a part names it, and lights the callout for it if there is one
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   renderer.domElement.addEventListener("pointermove", (e) => {
@@ -173,15 +174,30 @@ export const mountPlate = async (root: HTMLElement, data: PlateData) => {
     if (lit) (lit.lines.material as THREE.LineBasicMaterial).color.copy(INK);
     lit = next;
     if (lit) (lit.lines.material as THREE.LineBasicMaterial).color.copy(FOCUS);
-    partOut.textContent = lit ? `${human(lit.link.name)}${lit.link.joint ? ` · ${human(lit.link.joint)} joint${lit.link.effort ? `, ${lit.link.effort} N·m limit` : ""}` : ""}` : "point at a part";
+    marks.forEach((m) => m.el.classList.toggle("lit", m.p === lit));
+    if (partOut) partOut.textContent = lit ? `${human(lit.link.name)}${lit.link.joint ? ` · ${human(lit.link.joint)} joint` : ""}` : "point at a part";
     frame();
   });
-  slider.addEventListener("input", () => {
-    t = Number(slider.value) / 100;
-    frame();
+  // pointing at a callout lights its part
+  marks.forEach((m) => {
+    const on = (yes: boolean) => () => {
+      (m.p.lines.material as THREE.LineBasicMaterial).color.copy(yes ? FOCUS : INK);
+      renderer.render(scene, camera);
+    };
+    m.el.addEventListener("pointerenter", on(true));
+    m.el.addEventListener("pointerleave", on(false));
   });
   controls.addEventListener("change", () => requestAnimationFrame(frame));
-  new ResizeObserver(frame).observe(stage);
+  const resized = new ResizeObserver(frame);
+  resized.observe(stage);
   frame();
   root.classList.add("ready");
+  return {
+    dispose: () => {
+      resized.disconnect();
+      controls.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+    },
+  };
 };

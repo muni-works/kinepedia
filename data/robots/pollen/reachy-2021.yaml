@@ -40,6 +40,28 @@ specs:
       quote: "Maximum payload: 500g (this may vary depending on the holding and duration configuration)"
       conditions:
         note: per arm
+documents:
+  - kind: manual
+    title: Reachy 2021 Full Documentation
+    url: https://pollen-robotics.github.io/reachy-2021-docs/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Official documentation site for the 2021 generation (a separate site exists for Reachy 2019).
+  - kind: model
+    title: reachy_description
+    url: https://github.com/pollen-robotics/reachy_description
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: ROS 2 Foxy package with Reachy 2021's URDF (urdf/reachy.URDF.xacro). Apache-2.0.
+  - kind: repository
+    title: Reachy 2021 Python SDK
+    url: https://github.com/pollen-robotics/reachy-sdk
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Repo description says it covers Reachy 2021 and 2023.
 aliases:
   - Reachy (2019/2021 arm)
 notes: Upper-body humanoid (torso, arms, head). Specs from the Reachy 2021 docs; open-source status from Hackaday coverage. No current sale or discontinuation statement found; superseded by Reachy 2.

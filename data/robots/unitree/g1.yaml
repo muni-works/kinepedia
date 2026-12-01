@@ -21,6 +21,10 @@ sources:
     url: https://shop.unitree.com/products/unitree-g1.json
     type: vendor
     retrieved: 2026-11-30
+  github_com_unitree_rl_lab:
+    url: https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py
+    type: vendor
+    retrieved: 2026-11-30
 specs:
   height_mm:
     - value: 1320
@@ -92,4 +96,45 @@ actuators:
     where: all joints (Joint motor)
     source: unitree_com
     quote: Joint motor Low inertia high-speed internal rotor PMSM(permanent magnet synchronous motor,better response speed and heat dissipation)
+  - actuator: unitree/n7520-14-3
+    label: N7520-14.3
+    where: hip pitch, hip yaw and waist yaw, in Unitree's simulation config
+    source: github_com_unitree_rl_lab
+    quote: 'UNITREE_G1_23DOF_CFG = UnitreeArticulationCfg( ... "N7520-14.3": ImplicitActuatorCfg( ... joint_names_expr=[".*_hip_pitch_.*", ".*_hip_yaw_.*", "waist_yaw_joint"],'
+  - actuator: unitree/n7520-22-5
+    label: N7520-22.5
+    where: hip roll and knee, in Unitree's simulation config
+    source: github_com_unitree_rl_lab
+    quote: 'UNITREE_G1_23DOF_CFG = UnitreeArticulationCfg( ... "N7520-22.5": ImplicitActuatorCfg( ... joint_names_expr=[".*_hip_roll_.*", ".*_knee_.*"],'
+  - actuator: unitree/n5020-16
+    label: N5020-16
+    where: shoulder, elbow and wrist roll, in Unitree's simulation config
+    source: github_com_unitree_rl_lab
+    quote: 'UNITREE_G1_23DOF_CFG = UnitreeArticulationCfg( ... "N5020-16": ImplicitActuatorCfg( ... joint_names_expr=[".*_shoulder_.*", ".*_elbow_.*", ".*_wrist_roll_.*"],'
+  - label: N5020-16-parallel
+    where: ankle, in Unitree's simulation config
+    source: github_com_unitree_rl_lab
+    quote: 'UNITREE_G1_23DOF_CFG = UnitreeArticulationCfg( ... "N5020-16-parallel": ImplicitActuatorCfg( ... joint_names_expr=[".*ankle.*"],'
+documents:
+  - kind: manual
+    title: G1 User Manual V1.6
+    url: https://marketing.unitree.com/article/en/G1/User_Manual.html
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: Official user manual published as a web page of 62 page images (no text layer, no PDF). Not linked from the product page; unknown model slugs on this host return 404.
+  - kind: model
+    title: Unitree G1 Description (URDF & MJCF)
+    url: https://github.com/unitreerobotics/unitree_ros/tree/master/robots/g1_description
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-01
+    note: BSD-3-Clause. 23-DoF and 29-DoF variants, URDF and MJCF.
+  - kind: model
+    title: Unitree G1 Description (MJCF)
+    url: https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1
+    format: mjcf
+    publisher: third_party
+    retrieved: 2026-12-01
+    note: Google DeepMind MuJoCo Menagerie.
 notes: Legged (bipedal). Vendor page lists G1 and G1 EDU columns; EDU price is 'Contact sales'.
