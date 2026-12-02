@@ -97,7 +97,10 @@ const SHORT: Record<string, string> = {
   "University of Michigan": "Michigan",
   "University of Minnesota": "Minnesota",
 };
-export const shortVendor = (name: string) => SHORT[name] ?? name.replace(/\s+Robotics$/i, "");
+// a name in the vendor's own script, given after the English one in brackets, is left to the
+// vendor's page: "Damiao (达妙科技)" is "Damiao"
+export const shortVendor = (name: string) =>
+  SHORT[name] ?? name.replace(/\s*[(（][^)）]*[)）]$/, "").replace(/\s+Robotics$/i, "");
 /** vendors that make actuators in the database */
 export const actuatorVendors = [...new Map(actuators.map((a) => [vendorSlug(a), a.vendor])).entries()].map(([slug, name]) => ({ slug, name }));
 
