@@ -17,7 +17,8 @@ import { headline, topTorque, torqueDensity, fmt } from "../../lib/headline";
 import { SPECS, SPEC_GROUPS } from "../../lib/specs";
 import { tagsOf } from "../../lib/tags";
 import { lowestPrice, lowestUsd, money } from "../../lib/price";
-import { compareHref, COMPARE } from "../../lib/routes";
+import { compareHref, termHref, slugify, COMPARE } from "../../lib/routes";
+import { TERMS } from "../../lib/glossary";
 import images from "../../data/images.json";
 
 const photos = images as Record<string, { src: string }>;
@@ -70,7 +71,10 @@ const rows = [
   { key: "density", label: "Torque density", group: "Headline" },
   { key: "price", label: "Price, from", group: "Headline" },
   ...specRows.filter((r) => r.key !== "peak_torque_nm").map((r) => ({ key: r.key, label: SPECS[r.key]?.label ?? r.key, group: r.group })),
-].filter((r) => HEADLINE.includes(r.key) || data.some((d) => d.v[r.key]));
+]
+  .filter((r) => HEADLINE.includes(r.key) || data.some((d) => d.v[r.key]))
+  // a row label links to its glossary page, where there is one
+  .map((r) => ({ ...r, term: TERMS.some((t) => t.slug === slugify(r.label)) ? termHref(slugify(r.label)) : undefined }));
 
 // comparisons to start from, each worked out from the records
 const name = (a: (typeof actuators)[number]) => `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`;
@@ -467,7 +471,7 @@ const MATCHUPS = [
   import { actuatorHref } from "../../lib/routes";
   type Cell = { text: string; raw: number; note?: string };
   type Item = { id: string; vendor: string; model: string; variant: string | null; photo: string | null; tags: string[]; v: Record<string, Cell> };
-  type Row = { key: string; label: string; group: string };
+  type Row = { key: string; label: string; group: string; term?: string };
   type Show = "all" | "different" | "same";
   const { data, rows, better, max: MAX } = JSON.parse(document.getElementById("compare-data")!.textContent!) as {
     data: Item[];
@@ -658,7 +662,7 @@ const MATCHUPS = [
         group = r.group;
         body.push(h("tr", { class: "c-group" }, h("th", { colspan: String(columns + 1), scope: "colgroup" }, group)));
       }
-      const tr = h("tr", {}, h("th", { scope: "row" }, r.label));
+      const tr = h("tr", {}, h("th", { scope: "row" }, r.term ? h("a", { class: "k-term", href: r.term }, r.label) : r.label));
       cells.forEach((c, i) => {
         const n = nums[i];
         if (!c) return tr.append(h("td", {}, dot()));
