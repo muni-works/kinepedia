@@ -1,19 +1,24 @@
 ---
-import { actuatorHref, robotHref } from "../../lib/routes";
+// A vendor: what the record says about the company (summary, links, headquarters, founding
+// year), then its robots as tiles and its actuators in the actuators table's look. A vendor may
+// make actuators, robots or both (Unitree sells both); many robot makers have no vendor record
+// yet, so every part of the page is optional and a fact not on record is the muted dot.
 import Base from "../../layouts/Base.astro";
-import ProductMedia from "../../components/ProductMedia.astro";
-import RecordsTable from "../../components/RecordsTable.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import Section from "../../components/kit/Section.astro";
+import KeySpecs from "../../components/kit/KeySpecs.astro";
+import Cards from "../../components/kit/Cards.astro";
+import DataTable from "../../components/kit/DataTable.astro";
 import HoverCard from "../../components/HoverCard.astro";
 import PageMeta from "../../components/PageMeta.astro";
 import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "../../lib/data";
-import { topTorque, headline, fmt } from "../../lib/headline";
+import { topTorque, torqueDensity, headline, nominalVoltages, fmt } from "../../lib/headline";
 import { roundText } from "../../lib/round";
-import { lowestUsd } from "../../lib/price";
-import models from "../../data/models.json";
-import images from "../../data/images.json";
-import robotImages from "../../data/robot-images.json";
-import RobotPhoto from "../../components/RobotPhoto.astro";
-import { robotsOf, TYPE_LABEL, AVAILABILITY_LABEL } from "../../lib/robots";
+import { lowestPrice, lowestUsd, money } from "../../lib/price";
+import { INTERFACES } from "../../lib/specs";
+import { actuatorHref, compareHref, VENDORS } from "../../lib/routes";
+import { robotsOf } from "../../lib/robots";
+import { robotTile, type Column, type Row, type KeySpec } from "../../lib/kit";
 
 export function getStaticPaths() {
   return vendors.map((v) => ({
@@ -27,40 +32,26 @@ interface Props {
   name: string;
   items: Actuator[];
 }
-// a vendor may make actuators, robots or both (Unitree sells both)
 const { slug, name, items } = Astro.props;
-const robots = robotsOf(slug);
-const robotPhotos = robotImages as Record<string, { src: string }>;
-const makes = [items.length && `${items.length} ${items.length === 1 ? "actuator" : "actuators"}`, robots.length && `${robots.length} ${robots.length === 1 ? "robot" : "robots"}`].filter(Boolean).join(" and ");
-const glb = models as Record<string, { glb: string; source: string }>;
-
-// every actuator gets a tile: its studio photo, with its 3D model a click away where there is one
-const photos = images as Record<string, { src: string; page: string; shows?: string }>;
 const record = vendorRecords[slug];
-const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
-const dollars = (n: number) => "$" + Math.round(n).toLocaleString("en-US", { useGrouping: false });
+const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
+const makes = [items.length && plural(items.length, "actuator"), robotsOf(slug).length && plural(robotsOf(slug).length, "robot")].filter(Boolean).join(" and ");
 
-// facts from the vendor record (sourced), then stats worked out from the actuator records
-const fact = (key: "headquarters" | "founded" | "parent" | "legal_name") => record?.facts?.[key]?.[0];
-const tops = items.map((a) => topTorque(a)?.value).filter((v): v is number => v !== undefined);
-const usd = items
-  .map((a) => lowestUsd(a.prices))
-  .filter((v): v is number => v !== undefined);
-const range = (xs: number[], f: (n: number) => string) =>
-  xs.length ? (Math.min(...xs) === Math.max(...xs) ? f(Math.min(...xs)) : `${f(Math.min(...xs))}–${f(Math.max(...xs))}`) : null;
-const cells = [
-  fact("headquarters") && { k: "Headquarters", v: fact("headquarters")!.value, src: fact("headquarters") },
-  fact("founded") && { k: "Founded", v: fact("founded")!.value, src: fact("founded") },
-  fact("parent") && { k: "Parent", v: fact("parent")!.value, src: fact("parent") },
-  range(tops, roundText) && { k: "Top torque", v: range(tops, roundText)!, unit: "N·m" },
-  range(usd, dollars) && { k: "Price, from", v: range(usd, dollars)! },
-].filter((c) => !!c) as { k: string; v: string; unit?: string; src?: { url: string; quote: string } }[];
-// links as uniform named buttons: one word per kind, and a short qualifier only when a vendor has several of a kind
+// robots, cheapest first; those with no dollar price after, by name
+const robots = [...robotsOf(slug)].sort((x, y) => {
+  const [a, b] = [lowestUsd(x.record?.prices), lowestUsd(y.record?.prices)];
+  if (a === undefined || b === undefined) return a === b ? x.name.localeCompare(y.name, "en", { numeric: true }) : a === undefined ? 1 : -1;
+  return a - b;
+});
+const robotUsd = robots.map((r) => lowestUsd(r.record?.prices)).filter((v): v is number => v !== undefined);
+
+// links as named buttons: one word per kind, and a short qualifier only when a vendor has several of a kind
 const LINK_LABEL: Record<string, string> = { website: "Website", docs: "Docs", github: "GitHub", gitee: "Gitee", store: "Store" };
 const KIND_ORDER = ["website", "docs", "github", "gitee", "store"];
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 const qualifier = (url: string, kind: string, first: string) => {
   const u = new URL(url);
-  const h = u.hostname.replace(/^www\./, "");
+  const h = host(url);
   if (kind === "store") {
     if (h.includes("aliexpress")) return "AliExpress";
     if (h.includes("taobao")) return "Taobao";
@@ -73,246 +64,164 @@ const qualifier = (url: string, kind: string, first: string) => {
   const NAMED: Record<string, string> = { "downloads-sdk": "SDK", "downloads-xseries": "X series", "downloads-rhseries": "RH series", "open-source": "Open source" };
   if (NAMED[seg]) return NAMED[seg];
   if (/download/.test(seg)) return "Downloads";
-  if (h !== new URL(first).hostname.replace(/^www\./, "")) return h;
+  if (h !== host(first)) return h;
   const words = seg.replace(/[-_]/g, " ");
   return words ? words[0].toUpperCase() + words.slice(1) : h;
 };
 const links = KIND_ORDER.flatMap((kind) => {
   const ofKind = (record?.links ?? []).filter((l) => l.kind === kind);
-  return ofKind.map((l, i) => ({
-    url: l.url,
-    text: i === 0 && kind !== "store" ? LINK_LABEL[kind] : i === 0 ? (ofKind.length > 1 ? "Store" : qualifier(l.url, kind, l.url) === new URL(l.url).hostname.replace(/^www\./, "") ? "Store" : `Store · ${qualifier(l.url, kind, l.url)}`) : `${LINK_LABEL[kind]} · ${qualifier(l.url, kind, ofKind[0].url)}`,
-  }));
+  return ofKind.map((l, i) => {
+    if (i > 0) return { url: l.url, text: `${LINK_LABEL[kind]} · ${qualifier(l.url, kind, ofKind[0].url)}` };
+    if (kind !== "store" || ofKind.length > 1) return { url: l.url, text: LINK_LABEL[kind] };
+    // a lone store is named only by its marketplace or region
+    const q = qualifier(l.url, kind, l.url);
+    return { url: l.url, text: ["AliExpress", "Taobao", "Amazon", "US", "Japan", "China"].includes(q) ? `Store · ${q}` : "Store" };
+  });
 });
 
-const summary = (a: Actuator) => {
-  const top = topTorque(a);
-  const mass = headline(a, "mass_g");
-  const price = a.prices?.length ? [...a.prices].sort((x, y) => x.amount - y.amount)[0] : null;
-  return [
-    top && `${roundText(top.value)} N·m ${top.basis}`,
-    mass && `${roundText(mass.value)} g`,
-    price && `from ${Math.round(price.amount).toLocaleString("en-US", { useGrouping: false, style: "currency", currency: price.currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 })}`,
-  ].filter(Boolean);
+// the facts block: two facts from the vendor record, four worked out from the product records
+const fact = (key: "headquarters" | "founded") => record?.facts?.[key]?.[0]?.value ?? null;
+const range = (xs: number[], f: (n: number) => string) => {
+  if (!xs.length) return null;
+  const [lo, hi] = [Math.min(...xs), Math.max(...xs)];
+  return lo === hi ? f(lo) : `${f(lo)}–${f(hi)}`;
 };
+const tops = items.map((a) => topTorque(a)?.value).filter((v): v is number => v !== undefined);
+const usd = items.map((a) => lowestUsd(a.prices)).filter((v): v is number => v !== undefined);
+const dollars = (n: number) => money(n, "USD");
+const facts: KeySpec[] = [
+  { label: "Headquarters", value: fact("headquarters") },
+  { label: "Founded", value: fact("founded") },
+  { label: "Robots", value: robots.length ? String(robots.length) : null, note: range(robotUsd, dollars)?.replace("–", " to ") ?? undefined, href: robots.length ? "#robots" : undefined },
+  { label: "Actuators", value: items.length ? String(items.length) : null, note: items.length ? `${usd.length} with a price` : undefined, href: items.length ? "#actuators" : undefined },
+  { label: "Top torque", value: range(tops, roundText), unit: "N·m" },
+  { label: "Actuator price, from", value: range(usd, dollars) },
+];
+
+// the actuators, in the actuators table's columns less the vendor; the density bar is scaled to
+// the densest actuator on record, as in the index, so bars read the same on every page
+const topDensity = Math.max(...actuators.map((a) => torqueDensity(a)?.value ?? 0));
+const n = (v: number | undefined | null) => (v === undefined || v === null ? null : roundText(v));
+const columns: Column[] = [
+  { key: "name", label: "Actuator", align: "text", role: "name" },
+  { key: "price", label: "Price", unit: "from", align: "text" },
+  { key: "density", label: "Density", unit: "N·m/kg", align: "text" },
+  { key: "drive", label: "Drive", unit: "type", align: "text" },
+  { key: "peak", label: "Peak", unit: "N·m" },
+  { key: "rated", label: "Rated", unit: "N·m" },
+  { key: "speed", label: "Speed", unit: "rpm" },
+  { key: "mass", label: "Mass", unit: "g" },
+  { key: "ratio", label: "Ratio", unit: ": 1" },
+  { key: "volt", label: "Voltage", unit: "V", align: "text" },
+  { key: "bus", label: "Bus", unit: "interface", align: "text" },
+];
+const rows: Row[] = items.map((a) => {
+  const top = topTorque(a);
+  const d = torqueDensity(a);
+  const price = lowestPrice(a.prices);
+  const volts = nominalVoltages(a);
+  const buses = (a.interfaces ?? []).map((i) => INTERFACES[i] ?? i);
+  const model = `${a.model}${a.variant ? ` ${a.variant}` : ""}`;
+  return {
+    id: a.id,
+    name: model,
+    cells: {
+      name: { text: model, href: actuatorHref(a.id), card: a.id },
+      price: price ? money(price.amount, price.currency) : null,
+      density: d ? { bar: d.value / topDensity, text: roundText(d.value).replace("~", "") } : null,
+      drive: a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null,
+      peak: n(top?.value),
+      rated: n(headline(a, "rated_torque_nm")?.value),
+      speed: n(headline(a, "no_load_speed_rpm")?.value),
+      mass: n(headline(a, "mass_g")?.value),
+      ratio: n(headline(a, "gear_ratio")?.value),
+      volt: volts.length ? volts.map(fmt).join(" ") : null,
+      bus: buses.length ? { chips: buses } : null,
+    },
+    data: { name: model.toLowerCase(), density: d?.value },
+  };
+});
+// the compare button takes the four densest (the table's first four)
+const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (torqueDensity(x)?.value ?? -1)).slice(0, 4);
 ---
 
-<Base section="vendors" edit={`data/vendors/${slug}.yaml`} crumbs={[{ label: "Vendors", href: "/vendors/" }, name]} title={`${name}: ${makes}`} description={`${name}: ${makes} with sourced specs, prices and photos.`}>
-  <header class="head">
-    <h1 class="display">{name}</h1>
-    {record?.summary && <p class="reading">{record.summary}</p>}
-  </header>
-
-  <section class="facts">
+<Base section="vendors" edit={`data/vendors/${slug}.yaml`} crumbs={[{ label: "Vendors", href: VENDORS }, name]} title={`${name}: ${makes}`} description={`${name}: ${makes} with sourced specs, prices and photos.`}>
+  <PageTitle title={name} lede={record?.summary}>
     {
-      cells.map((c) => (
-        <div class="cell">
-          <p class="k">{c.k}</p>
-          <p class="v" title={c.src ? `“${c.src.quote}” — ${host(c.src.url)}` : undefined}>
-            {c.v}
-            {c.unit && <small>{c.unit}</small>}
-          </p>
-        </div>
+      links.map((l) => (
+        <a slot="actions" class="k-btn" href={l.url} rel="noopener" title={l.url}>
+          {l.text} ↗
+        </a>
       ))
     }
-  </section>
-  {
-    links.length > 0 && (
-      <nav class="links" aria-label={`${name} links`}>
-        {links.map((l) => (
-          <a class="btn" href={l.url} rel="noopener" title={l.url}>
-            {l.text}
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </nav>
-    )
-  }
+  </PageTitle>
 
-  {
-    items.length > 0 && (
-      <section class="models">
-        {[...items].sort((x, y) => x.model.localeCompare(y.model, "en", { numeric: true })).map((a) => (
-          <article class="card">
-            <ProductMedia photo={photos[a.id]} glb={glb[a.id]?.glb} alt={`${name} ${photos[a.id]?.shows ?? a.model}`} />
-            <a class="link" href={actuatorHref(a.id)}>
-              <span class="model">{a.model}</span>
-              <span class="meta">{summary(a).join(" · ")}</span>
-            </a>
-          </article>
-        ))}
-      </section>
-    )
-  }
-
-  {
-    items.length > 0 && (
-      <section class="table">
-        <RecordsTable items={items} showVendor={false} />
-      </section>
-    )
-  }
+  <div class="facts">
+    <KeySpecs items={facts} />
+  </div>
 
   {
     robots.length > 0 && (
-      <section class="robots">
-        <h2 class="label">Robots</h2>
-        <div class="robot-grid">
-          {robots.map((r) => (
-            <a class="robot" href={robotHref(r.slug)}>
-              <div class="frame">{robotPhotos[r.slug] ? <RobotPhoto slug={r.slug} alt={r.name} /> : <span class="none">no photo</span>}</div>
-              <span class="model">{r.name}</span>
-              <span class="meta">{[r.record && TYPE_LABEL[r.record.type], r.record && AVAILABILITY_LABEL[r.record.availability.status]].filter(Boolean).join(" · ")}</span>
-            </a>
-          ))}
+      <>
+        <Section title="Robots" id="robots" note={robotUsd.length ? "cheapest first" : undefined} />
+        <div class="tiles">
+          <Cards kind="robot" layout="grid" items={robots.map(robotTile)} />
         </div>
-      </section>
+      </>
     )
   }
-  <PageMeta path={`data/vendors/${slug}.yaml`} record={slug} />
+
+  {
+    items.length > 0 && (
+      <>
+        <Section title="Actuators" id="actuators" note="most torque per kilogram first" link={densest.length > 1 ? { label: "Compare →", href: compareHref(densest.map((a) => a.id)) } : undefined} />
+        <div class="table">
+          <DataTable id="vendor-actuators" label={`${name} actuators`} sort={{ key: "density", dir: "desc" }} columns={columns} rows={rows} />
+        </div>
+      </>
+    )
+  }
+
+  <div class="meta">
+    <PageMeta path={`data/vendors/${slug}.yaml`} record={slug} />
+  </div>
   <HoverCard />
 </Base>
 
 <style>
-  .head {
-    padding-top: clamp(40px, 7vw, 88px);
-  }
-  .head .display {
-    font-size: clamp(40px, 7.5vw, 88px);
-  }
-  .head .reading {
-    margin: 16px 0 0;
-    color: var(--label);
-  }
   .facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1px;
     margin-top: 32px;
-    background: var(--line);
-    border: 1px solid var(--line);
   }
-  .cell {
-    background: var(--bg);
-    padding: 12px 16px 10px;
-    min-width: 0;
+  /* one row of six where there is room, as on the board; three, then two, on narrower screens */
+  .facts :global(.k-specs) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .cell p {
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  @media (max-width: 960px) {
+    .facts :global(.k-specs) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
-  .cell .k {
-    font: 500 12px/18px var(--sans);
-    color: var(--label);
+  @media (max-width: 520px) {
+    .facts :global(.k-specs) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
-  .cell .v {
-    margin-top: 4px;
-    font: 500 18px/24px var(--mono);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
-    white-space: normal;
-    overflow-wrap: anywhere;
+  /* a headquarters is words, not a figure: keep it from towering over the numbers */
+  .facts :global(.k-specs > :first-child .k-specs-x) {
+    font-size: 15px;
   }
-  .cell .v[title] {
-    cursor: help;
+  .tiles {
+    margin-top: 16px;
   }
-  .cell .v small {
-    font-size: 13px;
-    color: var(--label);
-    margin-left: 4px;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 16px 0 0;
-  }
-  /* Pilot Light bordered (secondary) button */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    height: 32px;
-    padding: 0 12px;
-    border: 1px solid var(--text);
-    font: 500 13px/30px var(--sans);
-    color: var(--text);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .btn span {
-    font-family: var(--mono);
-    color: var(--label);
-  }
-  .btn:hover {
-    background: var(--text);
-    color: var(--bg);
-  }
-  .btn:hover span {
-    color: var(--bg);
-  }
-  .models {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 32px 20px;
-    margin-top: 40px;
-  }
-  .link {
-    display: flex;
-    flex-direction: column;
-    margin-top: 10px;
-    text-decoration: none;
-  }
-  .link .model {
-    font: 600 18px/24px var(--sans);
-    letter-spacing: -0.01em;
-  }
-  .link:hover .model {
-    text-decoration: underline;
-  }
-  .link .meta {
-    font-size: 13px;
+  .tiles :global(.k-cards.grid) {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
   }
   .table {
-    margin-top: 72px;
+    margin-top: 20px;
+    overflow-x: auto;
   }
-  .robots .label {
-    margin: 72px 0 16px;
-    font: 600 13px/18px var(--mono);
-    color: var(--label);
-  }
-  .robot-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 32px 20px;
-  }
-  .robot {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-  }
-  .robot .frame {
-    aspect-ratio: 4 / 3;
-    display: grid;
-    place-items: center;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    overflow: hidden;
-  }
-  .robot .none {
-    font: 400 12px/16px var(--mono);
-    color: var(--faint);
-  }
-  .robot .model {
-    margin-top: 10px;
-    font: 600 18px/24px var(--sans);
-  }
-  .robot:hover .model {
-    text-decoration: underline;
-  }
-  .robot .meta {
-    font-size: 13px;
+  .meta {
+    margin-top: 28px;
   }
 </style>
