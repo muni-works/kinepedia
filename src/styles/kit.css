@@ -673,9 +673,11 @@ table.k-table tr[hidden] {
   break-inside: avoid;
   margin-bottom: 20px;
 }
+/* label left, value right. When the two do not fit on a line both give way, the value
+   first, so a long value (a sentence, a part list) wraps without crushing the label. */
 .k-dr {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  justify-content: space-between;
   gap: 16px;
   padding: 6px 12px;
   border-top: 1px solid var(--line);
@@ -683,6 +685,15 @@ table.k-table tr[hidden] {
 }
 .k-bar + .k-dr {
   border-top: 0;
+}
+.k-dr > * {
+  flex: 0 1 auto;
+  min-width: min-content;
+}
+.k-dr > .k-dv {
+  flex-shrink: 4;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .k-dv {
   font: 500 14px/20px var(--mono);

@@ -116,10 +116,16 @@ export type RobotRecord = {
   specs?: Record<string, Claim[]>;
   prices?: Price[];
   actuators?: { actuator?: string; label: string; where?: string; source: string; quote: string }[];
+  chips?: RobotPart[];
+  sensors?: RobotPart[];
+  models?: RobotPart[];
+  software?: RobotPart[];
   documents?: RobotDocument[];
   aliases?: string[];
   notes?: string;
 };
+/** a chip, sensor, AI model or piece of software a robot carries, as its source names it */
+export type RobotPart = { part?: string; label: string; maker?: string; where?: string; source: string; quote: string };
 export type RobotDocument = {
   kind: "datasheet" | "manual" | "paper" | "repository" | "model";
   title: string;

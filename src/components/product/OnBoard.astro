@@ -1,0 +1,69 @@
+---
+// What a robot carries besides its actuators: chips, sensors, AI models and software, one
+// framed panel each, in the Datasheet's look. Each row is the part as its source names it, where
+// on the robot (or which edition) it applies, and the number of the source that states it; the
+// quoted words are the row's tooltip. Panels with nothing on record are left out.
+//   <OnBoard record={rec} />
+import type { RobotRecord, RobotPart } from "../../lib/data";
+
+interface Props {
+  record: RobotRecord;
+}
+const { record } = Astro.props;
+const keys = Object.keys(record.sources);
+const groups = (
+  [
+    ["Chips", record.chips],
+    ["Sensors", record.sensors],
+    ["Models", record.models],
+    ["Software", record.software],
+  ] as [string, RobotPart[] | undefined][]
+).filter(([, rows]) => rows?.length);
+---
+
+{
+  groups.length > 0 && (
+    <div class="k-sheet">
+      {groups.map(([title, rows]) => (
+        <div class="k-panel">
+          <div class="k-bar">{title}</div>
+          {rows!.map((x) => {
+            const n = keys.indexOf(x.source) + 1;
+            return (
+              <div class="k-dr" title={`“${x.quote}”`}>
+                <span>
+                  {x.label}
+                  {x.maker && <small class="mk"> {x.maker}</small>}
+                  {x.where && <small class="wh">{x.where}</small>}
+                </span>
+                <span class="k-dv">
+                  {n > 0 && (
+                    <sup>
+                      <a href={`#source-${n}`} aria-label={`source ${n}`}>
+                        {n}
+                      </a>
+                    </sup>
+                  )}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  small {
+    font-size: 12px;
+    color: var(--label);
+  }
+  .mk {
+    margin-left: 6px;
+  }
+  .wh {
+    display: block;
+    line-height: 16px;
+  }
+</style>
