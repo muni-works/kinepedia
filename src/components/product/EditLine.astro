@@ -1,0 +1,33 @@
+---
+// The line under a product page's sources: when its record was last edited, its history, and a
+// pre-filled report of a problem.
+import { historyUrl, correctionUrl, fileHistory } from "../../lib/wiki";
+
+interface Props {
+  /** repo-relative path of the record file */
+  path: string;
+  /** record id for the correction form */
+  record: string;
+}
+const { path, record } = Astro.props;
+const { lastEdited } = fileHistory(path);
+---
+
+<p class="k-lbl edit-line">
+  {lastEdited && <span>edited {lastEdited}</span>}
+  <a class="k-a" href={historyUrl(path)} rel="noopener">history</a>
+  <a class="k-a" href={correctionUrl({ record })} rel="noopener">report a problem</a>
+</p>
+
+<style>
+  .edit-line {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 28px 0 0;
+  }
+  .edit-line > * + *::before {
+    content: "·";
+    margin: 0 6px;
+    color: var(--label);
+  }
+</style>

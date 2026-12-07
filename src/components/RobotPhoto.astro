@@ -12,14 +12,14 @@ interface Props {
   slug: string;
   alt: string;
   /** "lead": a robot's own page, the frame follows the photo within limits; "tile": a fixed 4:3;
-   * "square": beside square product tiles */
-  shape?: "lead" | "tile" | "square";
+   * "square": beside square product tiles; "gallery": a product page's gallery, 4:3 and loaded first */
+  shape?: "lead" | "tile" | "square" | "gallery";
 }
 const { slug, alt, shape = "tile" } = Astro.props;
 type Photo = { src: string; page: string; w: number; h: number; top: string; bottom: string; side: [string, string, string] };
 const photo = (robotImages as unknown as Record<string, Photo>)[slug];
 // the lead frame is never taller than it is wide, nor wider than about two to one
-const ratio = !photo || shape === "tile" ? 4 / 3 : shape === "square" ? 1 : Math.min(1.9, Math.max(1, photo.w / photo.h));
+const ratio = !photo || shape === "tile" || shape === "gallery" ? 4 / 3 : shape === "square" ? 1 : Math.min(1.9, Math.max(1, photo.w / photo.h));
 // a photo narrower than its frame leaves space at its sides, which takes the colours of the
 // photo's side edges from top to bottom; a wider one leaves space above and below, which takes
 // the colour of its top edge above and its bottom edge below
@@ -29,7 +29,7 @@ const backdrop = !photo ? "none" : photo.w / photo.h < ratio ? `linear-gradient(
 {
   photo && (
     <div class:list={["robot-photo", shape]} style={`aspect-ratio:${ratio.toFixed(4)};background:${backdrop}`}>
-      <img src={photo.src} alt={alt} width={photo.w} height={photo.h} loading={shape === "lead" ? "eager" : "lazy"} decoding="async" />
+      <img src={photo.src} alt={alt} width={photo.w} height={photo.h} loading={shape === "lead" || shape === "gallery" ? "eager" : "lazy"} decoding="async" />
     </div>
   )
 }

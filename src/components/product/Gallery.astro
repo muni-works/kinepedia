@@ -1,0 +1,270 @@
+---
+// A product page's gallery (boards Robot-v2, Actuator-v2): one 4:3 frame and, where there is more
+// than one view, a row of thumbnails under it. Views: the photo (an actuator's studio shot, or a
+// robot's photo framed by RobotPhoto), the vendor's 3D model (turnable; three.js loads only when
+// it is shown, or at once when there is no photo), and a robot's drawing, which lives in the
+// "Inside" section further down, so its thumbnail links there.
+import RobotPhoto from "../RobotPhoto.astro";
+import { host } from "../../lib/product";
+
+interface Props {
+  alt: string;
+  /** an actuator's studio photo (data/images.json) */
+  photo?: { src: string; page: string; shows?: string };
+  /** a robot's slug, for its photo in data/robot-images.json */
+  robot?: { slug: string; photo?: { src: string; page: string } };
+  /** the vendor's 3D model */
+  glb?: string;
+  /** where the robot's drawing is on the page, e.g. "#inside" */
+  drawing?: string;
+}
+const { alt, photo, robot, glb, drawing } = Astro.props;
+const shot = photo ?? robot?.photo;
+const credit = shot ? host(shot.page) : null;
+const start3d = !shot && !!glb;
+const views = [shot && "photo", glb && "3d"].filter(Boolean) as string[];
+const thumbs = views.length + (drawing ? 1 : 0) > 1;
+---
+
+<figure class="gallery" data-glb={glb} data-start3d={start3d ? "" : undefined}>
+  <div class="frame" data-view={start3d ? "3d" : "photo"}>
+    {robot?.photo && <div class="view photo"><RobotPhoto slug={robot.slug} alt={alt} shape="gallery" /></div>}
+    {photo && <img class="view photo studio" src={photo.src} alt={alt} decoding="async" width="1200" height="1200" />}
+    {!shot && !glb && <p class="none">no photo published</p>}
+    {glb && <div class="view stage" role="img" aria-label={`3D model: ${alt}`} />}
+  </div>
+  {
+    thumbs && (
+      <div class="thumbs" role="group" aria-label="Views">
+        {shot && (
+          <button type="button" class="thumb" data-show="photo" aria-pressed={String(!start3d)} aria-label="Photo">
+            <img src={shot.src} alt="" loading="lazy" class:list={{ studio: !!photo }} />
+          </button>
+        )}
+        {glb && (
+          <button type="button" class="thumb word" data-show="3d" aria-pressed={String(start3d)}>
+            3D
+          </button>
+        )}
+        {drawing && (
+          <a class="thumb word" href={drawing}>
+            Drawing ↓
+          </a>
+        )}
+      </div>
+    )
+  }
+  {
+    (shot || glb) && (
+      <figcaption class="k-lbl">
+        {shot && (
+          <a class="k-a" href={shot.page} rel="noopener">
+            photo · {credit}
+          </a>
+        )}
+        {photo?.shows && <span>shows {photo.shows}</span>}
+        {glb && <span>3D from vendor CAD</span>}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .gallery {
+    margin: 0;
+    min-width: 0;
+  }
+  .frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .view {
+    position: absolute;
+    inset: 0;
+  }
+  .view.photo :global(.robot-photo) {
+    height: 100%;
+  }
+  .frame[data-view="3d"] .photo,
+  .frame[data-view="photo"] .stage {
+    visibility: hidden;
+  }
+  /* studio photos are white squares; multiply sinks the white into the paper */
+  .studio {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .frame > img.studio {
+    inset: 4% 0;
+    height: 92%;
+  }
+  .none {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font: 400 12px/16px var(--mono);
+    color: var(--hi);
+  }
+  .stage {
+    cursor: grab;
+    touch-action: none;
+  }
+  .stage:active {
+    cursor: grabbing;
+  }
+  .stage :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+  }
+  .stage :global(.loader) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 96px;
+    height: 1px;
+    transform: translateX(-50%);
+    background: var(--line);
+    overflow: hidden;
+    transition: opacity 240ms var(--ease);
+  }
+  .stage :global(.loader span) {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--text);
+    transition: width 160ms linear;
+  }
+  .stage :global(.loader.sweep span) {
+    width: 32%;
+    animation: sweep 1.1s var(--ease) infinite;
+  }
+  .stage :global(.loader.done) {
+    opacity: 0;
+  }
+  .stage :global(.status) {
+    position: absolute;
+    left: 12px;
+    bottom: 8px;
+    margin: 0;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+  @keyframes sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(320%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage :global(.loader.sweep span) {
+      animation: none;
+      width: 100%;
+      opacity: 0.4;
+    }
+  }
+  .thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .thumb {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 64px;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--label);
+    font: 400 12px/16px var(--mono);
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .thumb img.studio {
+    object-fit: contain;
+  }
+  .thumb[aria-pressed="true"] {
+    border-color: var(--text);
+    color: var(--text);
+  }
+  .thumb:hover {
+    border-color: var(--sel);
+    color: var(--sel);
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin-top: 6px;
+  }
+</style>
+
+<script>
+  import type { Viewer } from "../../lib/viewer";
+
+  document.querySelectorAll<HTMLElement>(".gallery").forEach((g) => {
+    const frame = g.querySelector<HTMLElement>(".frame")!;
+    const stage = g.querySelector<HTMLElement>(".stage");
+    let viewer: Promise<Viewer | null> | null = null;
+
+    const mount3d = () => {
+      if (!stage || !g.dataset.glb) return;
+      if (viewer) {
+        viewer.then((v) => v?.start());
+        return;
+      }
+      const loader = document.createElement("div");
+      loader.className = "loader sweep";
+      loader.setAttribute("role", "progressbar");
+      loader.setAttribute("aria-label", "Loading 3D model");
+      const bar = document.createElement("span");
+      loader.append(bar);
+      stage.append(loader);
+      viewer = import("../../lib/viewer")
+        .then(({ mountViewer }) =>
+          mountViewer(stage, g.dataset.glb!, (f) => {
+            loader.classList.toggle("sweep", f === null);
+            if (f !== null) bar.style.width = `${f * 100}%`;
+          }),
+        )
+        .then((v) => {
+          bar.style.width = "100%";
+          loader.classList.add("done");
+          loader.addEventListener("transitionend", () => loader.remove(), { once: true });
+          return v;
+        })
+        .catch(() => {
+          loader.replaceWith(Object.assign(document.createElement("p"), { className: "status", textContent: "model failed to load" }));
+          return null;
+        });
+    };
+
+    const show = (view: string) => {
+      frame.dataset.view = view;
+      g.querySelectorAll<HTMLButtonElement>("[data-show]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.show === view)));
+      if (view === "3d") mount3d();
+      else viewer?.then((v) => v?.stop());
+    };
+
+    g.querySelectorAll<HTMLButtonElement>("[data-show]").forEach((b) => b.addEventListener("click", () => show(b.dataset.show!)));
+    if (g.hasAttribute("data-start3d")) show("3d");
+  });
+</script>

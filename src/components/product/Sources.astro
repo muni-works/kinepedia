@@ -1,0 +1,77 @@
+---
+// The source list the datasheet's small numbers point to (#source-<n>), numbered in file order
+// as lib/kit sourceNumbers() numbers them.
+import Section from "../kit/Section.astro";
+import type { SourceItem } from "../../lib/product";
+
+interface Props {
+  items: SourceItem[];
+}
+const { items } = Astro.props;
+---
+
+<Section title="Sources" id="sources" />
+<ol class="sources">
+  {
+    items.map((s) => (
+      <li id={`source-${s.n}`}>
+        <sup>{s.n}</sup>
+        <a class="k-a" href={s.href} rel="noopener nofollow">
+          {s.label}
+        </a>
+        <span class="meta">
+          {s.meta}
+          {s.image && (
+            <>
+              {" · "}
+              <a class="k-a" href={s.image} rel="noopener nofollow">
+                image
+              </a>
+            </>
+          )}
+        </span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .sources {
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--text);
+    font: 400 13px/22px var(--mono);
+  }
+  li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 80px;
+  }
+  li:target {
+    background: var(--raised);
+  }
+  sup {
+    font: 500 11px/1 var(--mono);
+    padding-top: 6px;
+  }
+  a {
+    overflow-wrap: anywhere;
+  }
+  .meta {
+    color: var(--label);
+    text-align: right;
+  }
+  @media (max-width: 640px) {
+    li {
+      grid-template-columns: 24px minmax(0, 1fr);
+    }
+    .meta {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+</style>

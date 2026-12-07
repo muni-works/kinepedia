@@ -1,0 +1,252 @@
+// What the two product pages (robots/[slug], actuators/[vendor]/[model]) share, worked out from
+// records: the price block and store link, the version picker, the source list, downloads, the
+// joint actuators of a robot and the neighbour tables. The pages only lay these out.
+import type { Actuator, Price, RobotRecord, Source } from "./data";
+import { actuators, shortVendor } from "./data";
+import { robots, type Robot } from "./robots";
+import { headline, torqueDensity, fmt } from "./headline";
+import { lowestPrice, lowestUsd, money } from "./price";
+import { ATTRIBUTES, INTERFACES, SPEC_GROUPS, SPECS } from "./specs";
+import { sourceNumbers, type SheetGroup, type SheetRow } from "./kit";
+import { actuatorHref, robotHref } from "./routes";
+import plates from "../data/plates.json";
+import type { PlateLink } from "./plate";
+
+export const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
+type Priced = { sources: Record<string, Source>; prices?: Price[] };
+
+// ---------- price ----------
+
+export const STOCK: Record<string, string> = { in_stock: "in stock", out_of_stock: "out of stock", backorder: "backorder", preorder: "preorder", discontinued: "discontinued", unknown: "" };
+
+/** the big price: the lowest listing (lib/price), who lists it and when it was read */
+export const priceBlock = (rec: Priced) => {
+  const p = lowestPrice(rec.prices);
+  if (!p) return null;
+  const s = rec.sources[p.source];
+  return { amount: money(p.amount, p.currency), note: [p.seller ?? host(s.url), `listed ${s.retrieved}`].join(" · ") };
+};
+
+/** the vendor's own store listing, when one is on record: the lowest-priced listing whose source is the vendor */
+export const storeLink = (rec: Priced, vendor: string) => {
+  const own = lowestPrice((rec.prices ?? []).filter((p) => rec.sources[p.source]?.type === "vendor"));
+  return own ? { label: `Buy at the ${shortVendor(vendor)} store ↗`, href: rec.sources[own.source].url } : null;
+};
+
+/** every listing, in stock first, then dollars, then by price; each with its source number */
+export const listings = (rec: Priced) => {
+  const numbers = sourceNumbers(rec.sources);
+  return (rec.prices ?? [])
+    .map((p) => ({ ...p, url: rec.sources[p.source].url, seller: p.seller ?? host(rec.sources[p.source].url), n: numbers.get(p.source) }))
+    .sort(
+      (x, y) =>
+        Number(x.availability !== undefined && x.availability !== "in_stock") - Number(y.availability !== undefined && y.availability !== "in_stock") ||
+        Number(x.currency !== "USD") - Number(y.currency !== "USD") ||
+        x.currency.localeCompare(y.currency) ||
+        x.amount - y.amount,
+    );
+};
+
+// ---------- versions ----------
+
+export type Version = { label: string; href: string; price: string | null; stock: string; current: boolean };
+
+const versionsOf = <R extends { model: string; vendor: string; variant?: string | null; prices?: Price[] }>(me: R, all: R[], href: (r: R) => string): Version[] => {
+  const sib = all.filter((r) => r.vendor === me.vendor && r.model === me.model);
+  // a picker only where the records hold variants with prices of their own
+  if (sib.filter((r) => lowestPrice(r.prices)).length < 2) return [];
+  return sib.map((r) => {
+    const p = lowestPrice(r.prices);
+    return { label: `${r.model}${r.variant ? ` ${r.variant}` : ""}`, href: href(r), price: p ? money(p.amount, p.currency) : null, stock: p?.availability ? STOCK[p.availability] : "", current: r === me };
+  });
+};
+export const actuatorVersions = (a: Actuator) => versionsOf(a, actuators, (r) => actuatorHref(r.id));
+export const robotVersions = (rec: RobotRecord) =>
+  versionsOf(
+    rec,
+    robots.map((r) => r.record!),
+    (r) => robotHref(robots.find((x) => x.record === r)!.slug),
+  );
+
+// ---------- sources ----------
+
+export type SourceItem = { n: number; href: string; label: string; meta: string; image?: string };
+
+/** the record's sources, numbered as the datasheet numbers them (file order) */
+export const sourceList = (sources: Record<string, Source>): SourceItem[] =>
+  Object.values(sources).map((s, i) => {
+    const page = (s as Source & { page?: string }).page;
+    const href = page ?? s.url;
+    const label = href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+    return { n: i + 1, href, label, meta: [s.type, s.extraction === "image" && "read from an image", `read ${s.retrieved}`].filter(Boolean).join(" · "), image: page ? s.url : undefined };
+  });
+
+// ---------- datasheet extras ----------
+
+/** an actuator's datasheet groups past lib/kit datasheet(): spec keys no group names, build attributes, interface */
+export const actuatorExtras = (a: Actuator): SheetGroup[] => {
+  const numbers = sourceNumbers(a.sources);
+  const num = (key?: string) => {
+    const n = key ? numbers.get(key) : undefined;
+    return n ? { source: n, sourceHref: `#source-${n}` } : {};
+  };
+  const known = new Set(SPEC_GROUPS.flatMap((g) => g.keys));
+  const other = Object.keys(a.specs).filter((k) => !known.has(k));
+  const otherRows = other.flatMap((k): SheetRow[] => {
+    const h = headline(a, k);
+    return h ? [{ label: SPECS[k]?.label ?? k, value: fmt(h.value), unit: SPECS[k]?.unit || undefined, ...num(h.claim.source) }] : [];
+  });
+  const build = Object.entries(a.attributes ?? {}).flatMap(([k, list]): SheetRow[] => (list[0] ? [{ label: ATTRIBUTES[k]?.label ?? k, value: list[0].value, ...num(list[0].source) }] : []));
+  const transmission = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission : null;
+  const iface: SheetRow[] = [
+    ...(a.interfaces?.length ? [{ label: "Bus", value: a.interfaces.map((i) => INTERFACES[i] ?? i).join(", ") }] : []),
+    ...(transmission ? [{ label: "Transmission", value: transmission.type.replace(/_/g, " "), ...num(transmission.source) }] : []),
+  ];
+  return [
+    { title: "Other", rows: otherRows },
+    { title: "Build", rows: build },
+    { title: "Interface", rows: iface },
+  ].filter((g) => g.rows.length);
+};
+
+// ---------- downloads ----------
+
+export type Download = { title: string; href: string; meta: string };
+const FORMAT: Record<string, string> = { pdf: "PDF", urdf: "URDF", mjcf: "MJCF", step: "STEP" };
+
+export const robotDownloads = (rec: RobotRecord): Download[] =>
+  (rec.documents ?? []).map((d) => ({
+    title: d.title,
+    href: d.url,
+    meta: [d.kind, FORMAT[d.format], d.publisher === "third_party" && "third party", d.login_required && "sign-in", host(d.url)].filter(Boolean).join(" · "),
+  }));
+
+export const actuatorDownloads = (a: Actuator): Download[] =>
+  (a.cad ?? []).map((m) => ({
+    title: `${m.format === "other" ? "3D" : m.format.toUpperCase()} model`,
+    href: m.url,
+    meta: [m.container && m.container !== "page" && `in ${m.container}`, m.size, m.publisher !== "vendor" && "third party", m.login_required && "sign-in", host(m.url)].filter(Boolean).join(" · "),
+  }));
+
+// ---------- a robot's joint actuators ----------
+
+type PlateEntry = { glb: string; links: PlateLink[]; source: { repo: string; path: string; commit: string; license: string; holder: string } };
+export const plateOf = (slug: string) => (plates as unknown as Record<string, PlateEntry>)[slug];
+
+// a joint, as sources name it, to the part of the model it points at: the left side, and the
+// pitch link where a joint has several
+const REGIONS: [RegExp, RegExp[]][] = [
+  [/\bknee/i, [/^left_knee/i]],
+  [/\bankle/i, [/^left_ankle_pitch/i, /^left_ankle/i]],
+  [/\bhip/i, [/^left_hip_pitch/i, /^left_hip/i]],
+  [/\bwaist|\btorso/i, [/^waist_pitch/i, /^waist_yaw/i, /^torso/i]],
+  [/\bshoulder/i, [/^left_shoulder_pitch/i, /^left_shoulder/i]],
+  [/\belbow/i, [/^left_elbow/i]],
+  [/\bwrist/i, [/^left_wrist/i]],
+  [/\bhead|\bneck/i, [/^head/i]],
+];
+
+export type JointActuator = { id?: string; label: string; where?: string; source?: number; actuator?: Actuator };
+
+/** the actuators a robot's sources name, from its own record and from actuator records that name it; one per actuator */
+export const jointActuators = (robot: Robot): JointActuator[] => {
+  const numbers = robot.record ? sourceNumbers(robot.record.sources) : new Map<string, number>();
+  const named = [
+    ...(robot.record?.actuators ?? []).map((x) => ({ id: x.actuator, label: x.label, where: x.where, source: numbers.get(x.source) })),
+    ...robot.uses.map((u) => ({ id: u.id, label: u.actuator, where: u.where, source: undefined })),
+  ];
+  const seen = new Map<string, JointActuator>();
+  for (const n of named) {
+    const key = n.id ?? n.label;
+    const had = seen.get(key);
+    if (had) {
+      had.where ??= n.where;
+      continue;
+    }
+    seen.set(key, { ...n, actuator: n.id ? actuators.find((a) => a.id === n.id) : undefined });
+  }
+  return [...seen.values()];
+};
+
+/** the named actuators the plate can point at a joint of: one card per actuator and joint part */
+export const plateCallouts = (robot: Robot) => {
+  const plate = plateOf(robot.slug);
+  const drawn = plate?.links.filter((l) => l.drawn).map((l) => l.name) ?? [];
+  const linkFor = (where?: string) => {
+    if (!where) return undefined;
+    for (const [said, parts] of REGIONS)
+      if (said.test(where))
+        for (const p of parts) {
+          const hit = drawn.find((n) => p.test(n));
+          if (hit) return hit;
+        }
+    return undefined;
+  };
+  const named = [
+    ...(robot.record?.actuators ?? []).map((a) => ({ id: a.actuator, label: a.label, where: a.where })),
+    ...robot.uses.map((u) => ({ id: u.id, label: u.actuator, where: u.where })),
+  ];
+  const seen = new Set<string>();
+  return named.flatMap((n) => {
+    const link = linkFor(n.where);
+    const key = `${n.id ?? n.label}|${link}`;
+    if (!link || seen.has(key)) return [];
+    seen.add(key);
+    return [{ ...n, link }];
+  });
+};
+
+// ---------- neighbours ----------
+
+/** robots of the same type nearest this one in dollar price, itself included, cheapest first */
+export const nearestInPrice = (robot: Robot, n = 5) => {
+  const me = lowestUsd(robot.record?.prices);
+  if (me === undefined) return [];
+  return robots
+    .filter((r) => r.record?.type === robot.record?.type && lowestUsd(r.record?.prices) !== undefined)
+    .map((r) => ({ r, usd: lowestUsd(r.record!.prices)! }))
+    .sort((x, y) => Math.abs(Math.log(x.usd / me)) - Math.abs(Math.log(y.usd / me)) || Number(y.r === robot) - Number(x.r === robot))
+    .slice(0, n)
+    .sort((x, y) => x.usd - y.usd)
+    .map((x) => x.r);
+};
+
+/** actuators nearest this one in torque density, itself included, densest first */
+export const closestInDensity = (a: Actuator, n = 5) => {
+  const me = torqueDensity(a)?.value;
+  if (me === undefined) return [];
+  return actuators
+    .map((x) => ({ x, d: torqueDensity(x)?.value }))
+    .filter((e): e is { x: Actuator; d: number } => e.d !== undefined)
+    .sort((p, q) => Math.abs(Math.log(p.d / me)) - Math.abs(Math.log(q.d / me)) || Number(q.x === a) - Number(p.x === a))
+    .slice(0, n)
+    .sort((p, q) => q.d - p.d)
+    .map((e) => e.x);
+};
+
+/** where an actuator's torque density ranks among every actuator with one: "highest on record", "3rd highest on record" */
+export const densityRank = (a: Actuator) => {
+  const me = torqueDensity(a)?.value;
+  if (me === undefined) return undefined;
+  const rank = actuators.filter((x) => (torqueDensity(x)?.value ?? -1) > me).length + 1;
+  if (rank === 1) return "highest on record";
+  const suffix = rank % 100 >= 11 && rank % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[rank % 10] ?? "th";
+  return `${rank}${suffix} highest on record`;
+};
+
+
+/** the robots an actuator's record says it is used in, one per robot, linked where the robot has a page */
+export const usedIn = (a: Actuator) => {
+  const byRobot = new Map<string, { robot: string; href?: string; where?: string }>();
+  for (const u of a.used_in ?? []) {
+    const had = byRobot.get(u.robot);
+    if (had) {
+      had.where ??= u.where;
+      continue;
+    }
+    const r = robots.find((x) => x.uses.some((y) => y.id === a.id && y.url === u.url));
+    byRobot.set(u.robot, { robot: u.robot, href: r ? robotHref(r.slug) : undefined, where: u.where });
+  }
+  return [...byRobot.values()];
+};
