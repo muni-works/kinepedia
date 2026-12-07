@@ -11,7 +11,7 @@ import { tagsOf } from "../../../lib/tags";
 import { lowestPrice, money } from "../../../lib/price";
 import { roundText } from "../../../lib/round";
 import { datasheet, type Row } from "../../../lib/kit";
-import { actuatorDownloads, actuatorExtras, actuatorVersions, closestInDensity, densityRank, usedIn, listings, priceBlock, sourceList, storeLink, STOCK } from "../../../lib/product";
+import { actuatorDownloads, actuatorExtras, actuatorVersions, closestInDensity, densityRank, termFor, usedIn, listings, priceBlock, sourceList, storeLink, STOCK } from "../../../lib/product";
 import ProductTop from "../../../components/product/ProductTop.astro";
 import Gallery from "../../../components/product/Gallery.astro";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
@@ -53,7 +53,7 @@ const specs = [
   { label: "Mass", value: val("mass_g"), unit: "g" },
   { label: "Gear ratio", value: val("gear_ratio"), unit: ": 1" },
   { label: "Torque density", value: density ? fmt(Number(density.value.toPrecision(3))) : null, unit: "N·m/kg", span: 2 as const, note: densityRank(a) },
-];
+].map((k) => ({ ...k, href: termFor(k.label) }));
 
 const sheet = [...datasheet(a, { terms: true }), ...actuatorExtras(a)];
 const uses = usedIn(a);

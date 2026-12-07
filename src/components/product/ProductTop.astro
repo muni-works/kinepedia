@@ -190,6 +190,10 @@ const { vendor, title, variant, chips, price, versions, store, compare, specs } 
   .specs {
     margin-top: 20px;
   }
+  /* a key spec that links to its glossary term */
+  .specs :global(.k-specs > a:hover .k-specs-k) {
+    color: var(--sel);
+  }
   @media (max-width: 860px) {
     .top {
       grid-template-columns: minmax(0, 1fr);

@@ -8,13 +8,20 @@ import { headline, torqueDensity, fmt } from "./headline";
 import { lowestPrice, lowestUsd, money } from "./price";
 import { ATTRIBUTES, INTERFACES, SPEC_GROUPS, SPECS } from "./specs";
 import { sourceNumbers, type SheetGroup, type SheetRow } from "./kit";
-import { actuatorHref, robotHref } from "./routes";
+import { actuatorHref, robotHref, slugify, termHref } from "./routes";
+import { TERMS } from "./glossary";
 import plates from "../data/plates.json";
 import type { PlateLink } from "./plate";
 
 export const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
 type Priced = { sources: Record<string, Source>; prices?: Price[] };
+
+/** the glossary page for a label, when one exists (lib/glossary TERMS) */
+export const termFor = (label: string) => {
+  const slug = slugify(label);
+  return TERMS.some((t) => t.slug === slug) ? termHref(slug) : undefined;
+};
 
 // ---------- price ----------
 
@@ -95,9 +102,10 @@ export const actuatorExtras = (a: Actuator): SheetGroup[] => {
   const other = Object.keys(a.specs).filter((k) => !known.has(k));
   const otherRows = other.flatMap((k): SheetRow[] => {
     const h = headline(a, k);
-    return h ? [{ label: SPECS[k]?.label ?? k, value: fmt(h.value), unit: SPECS[k]?.unit || undefined, ...num(h.claim.source) }] : [];
+    const label = SPECS[k]?.label ?? k;
+    return h ? [{ label, value: fmt(h.value), unit: SPECS[k]?.unit || undefined, term: termFor(label), ...num(h.claim.source) }] : [];
   });
-  const build = Object.entries(a.attributes ?? {}).flatMap(([k, list]): SheetRow[] => (list[0] ? [{ label: ATTRIBUTES[k]?.label ?? k, value: list[0].value, ...num(list[0].source) }] : []));
+  const build = Object.entries(a.attributes ?? {}).flatMap(([k, list]): SheetRow[] => (list[0] ? [{ label: ATTRIBUTES[k]?.label ?? k, value: list[0].value, term: termFor(ATTRIBUTES[k]?.label ?? k), ...num(list[0].source) }] : []));
   const transmission = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission : null;
   const iface: SheetRow[] = [
     ...(a.interfaces?.length ? [{ label: "Bus", value: a.interfaces.map((i) => INTERFACES[i] ?? i).join(", ") }] : []),
@@ -112,7 +120,7 @@ export const actuatorExtras = (a: Actuator): SheetGroup[] => {
 
 // ---------- downloads ----------
 
-export type Download = { title: string; href: string; meta: string };
+type Download = { title: string; href: string; meta: string };
 const FORMAT: Record<string, string> = { pdf: "PDF", urdf: "URDF", mjcf: "MJCF", step: "STEP" };
 
 export const robotDownloads = (rec: RobotRecord): Download[] =>
@@ -147,7 +155,7 @@ const REGIONS: [RegExp, RegExp[]][] = [
   [/\bhead|\bneck/i, [/^head/i]],
 ];
 
-export type JointActuator = { id?: string; label: string; where?: string; source?: number; actuator?: Actuator };
+type JointActuator = { id?: string; label: string; where?: string; source?: number; actuator?: Actuator };
 
 /** the actuators a robot's sources name, from its own record and from actuator records that name it; one per actuator */
 export const jointActuators = (robot: Robot): JointActuator[] => {
@@ -237,7 +245,7 @@ export const densityRank = (a: Actuator) => {
 };
 
 
-/** the robots an actuator's record says it is used in, one per robot, linked where the robot has a page */
+/** the robots an actuator is used in, one per robot: from its own used_in list and from robot records that name it; linked where the robot has a page */
 export const usedIn = (a: Actuator) => {
   const byRobot = new Map<string, { robot: string; href?: string; where?: string }>();
   for (const u of a.used_in ?? []) {
@@ -249,5 +257,17 @@ export const usedIn = (a: Actuator) => {
     const r = robots.find((x) => x.uses.some((y) => y.id === a.id && y.url === u.url));
     byRobot.set(u.robot, { robot: u.robot, href: r ? robotHref(r.slug) : undefined, where: u.where });
   }
+  for (const r of robots)
+    for (const x of r.record?.actuators ?? []) {
+      if (x.actuator !== a.id) continue;
+      const href = robotHref(r.slug);
+      const had = [...byRobot.values()].find((e) => e.href === href) ?? byRobot.get(r.name);
+      if (had) {
+        had.href ??= href;
+        had.where ??= x.where;
+        continue;
+      }
+      byRobot.set(r.name, { robot: `${shortVendor(r.record!.vendor)} ${r.name}`, href, where: x.where });
+    }
   return [...byRobot.values()];
 };

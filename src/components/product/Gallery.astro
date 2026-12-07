@@ -27,8 +27,8 @@ const thumbs = views.length + (drawing ? 1 : 0) > 1;
 ---
 
 <figure class="gallery" data-glb={glb} data-start3d={start3d ? "" : undefined}>
-  <div class="frame" data-view={start3d ? "3d" : "photo"}>
-    {robot?.photo && <div class="view photo"><RobotPhoto slug={robot.slug} alt={alt} shape="gallery" /></div>}
+  <div class:list={["frame", { empty: !shot && !glb }]} data-view={start3d ? "3d" : "photo"}>
+    {robot?.photo && <div class="view photo"><RobotPhoto slug={robot.slug} alt={alt} /></div>}
     {photo && <img class="view photo studio" src={photo.src} alt={alt} decoding="async" width="1200" height="1200" />}
     {!shot && !glb && <p class="none">no photo published</p>}
     {glb && <div class="view stage" role="img" aria-label={`3D model: ${alt}`} />}
@@ -80,6 +80,10 @@ const thumbs = views.length + (drawing ? 1 : 0) > 1;
     background: var(--surface);
     border: 1px solid var(--line);
     overflow: hidden;
+  }
+  /* nothing to show: a lower frame, so an empty box doesn't lead the page */
+  .frame.empty {
+    aspect-ratio: 2 / 1;
   }
   .view {
     position: absolute;
