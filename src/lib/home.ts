@@ -2,17 +2,16 @@
 // comparisons, the actuator lists worth starting from, the robots and actuators tables' first
 // rows, and the actuator makers. Nothing here is picked by hand; each list says its rule.
 import { actuators, shortVendor, vendorSlug, actuatorVendors, type Actuator } from "./data";
-import { robots, AVAILABILITY_WORD } from "./robots";
+import { robots } from "./robots";
 import { headline, topTorque, torqueDensity } from "./headline";
-import { lowestPrice, lowestUsd, money } from "./price";
-import { roundText } from "./round";
+import { lowestUsd, money } from "./price";
 import { TOPICS, published } from "./topics";
-import { actuatorHref, robotHref, compareHref, topicHref, vendorHref } from "./routes";
+import { compareHref, topicHref, vendorHref } from "./routes";
+import { ACTUATOR_COLUMNS, ROBOT_COLUMNS, actuatorRows as allActuatorRows, robotRows as allRobotRows } from "./tables";
 import type { Column, Row } from "./kit";
 
 /** the compare page's limit */
 const MAX = 4;
-const n = (v: number | undefined | null) => (v === undefined || v === null ? null : roundText(v));
 const peakOf = (a: Actuator) => topTorque(a)?.value;
 const massOf = (a: Actuator) => headline(a, "mass_g")?.value;
 const usdOf = (a: Actuator) => lowestUsd(a.prices);
@@ -51,84 +50,33 @@ export const lists: Link[] = [...sized(DRIVES).slice(0, 3), ...sized(VOLTS).slic
 // TOPICS is imported so a renamed slug fails loudly here rather than silently dropping a list
 if (![...DRIVES, ...VOLTS].every((s) => TOPICS.some((t) => t.slug === s))) throw new Error("home: unknown topic slug");
 
-/** sort by a number, empties last */
-const by = <T>(xs: T[], v: (x: T) => number | undefined, dir: 1 | -1) =>
-  [...xs].sort((x, y) => {
-    const [a, b] = [v(x), v(y)];
-    if (a === undefined || b === undefined) return a === b ? 0 : a === undefined ? 1 : -1;
-    return dir * (a - b);
-  });
+// The robots and actuators sections show the first rows of the full tables: the same columns
+// (a subset) and the same cells, from lib/tables, so the two never disagree.
+const pick = (all: Column[], keys: string[]): Column[] =>
+  keys.map((k) => all.find((c) => c.key === k)!).map(({ sort: _sort, ...c }) => c); // no FilterBar here to sort by
+/** the first rows by a data key, empties last */
+const first = (rows: Row[], key: string, dir: 1 | -1, limit: number) =>
+  [...rows]
+    .sort((x, y) => {
+      const [a, b] = [x.data?.[key], y.data?.[key]];
+      const ea = typeof a !== "number", eb = typeof b !== "number";
+      if (ea || eb) return ea === eb ? 0 : ea ? 1 : -1;
+      return dir * ((a as number) - (b as number));
+    })
+    .slice(0, limit);
 
 // Robots, cheapest first (lowest USD price on record)
-export const robotColumns: Column[] = [
-  { key: "vendor", label: "Vendor", role: "vendor" },
-  { key: "name", label: "Robot", align: "text", role: "name" },
-  { key: "price", label: "Price", unit: "from", align: "text" },
-  { key: "status", label: "Status", align: "text" },
-  { key: "height", label: "Height", unit: "cm" },
-  { key: "mass", label: "Mass", unit: "kg" },
-  { key: "dof", label: "DOF", unit: "joints", title: "Degrees of freedom" },
-];
-const withRecord = robots.filter((r) => r.record);
-export const robotCount = withRecord.length;
+export const robotColumns = pick(ROBOT_COLUMNS, ["vendor", "name", "price", "status", "height", "mass", "dof"]);
+export const robotCount = robots.length;
+const robotVendor = new Map(robots.map((r) => [r.slug, r.vendor ?? ""]));
 export const robotRows = (limit: number): Row[] =>
-  by(withRecord, (r) => lowestUsd(r.record!.prices), 1)
-    .slice(0, limit)
-    .map((r) => {
-      const rec = r.record!;
-      const spec = (k: string) => (rec.specs ? headline(rec, k)?.value : undefined);
-      const height = spec("height_mm");
-      const price = lowestPrice(rec.prices);
-      const status = rec.availability.status;
-      const word = AVAILABILITY_WORD[status] ?? status;
-      return {
-        id: r.slug,
-        name: r.name,
-        cells: {
-          vendor: shortVendor(rec.vendor),
-          name: { text: r.name, href: robotHref(r.slug) },
-          price: price ? money(price.amount, price.currency) : null,
-          status: word ? { chips: [word], live: status === "on_sale" ? [word] : [] } : null,
-          height: n(height === undefined ? undefined : height / 10),
-          mass: n(spec("mass_kg")),
-          dof: n(spec("dof")),
-        },
-        // the explorer lights a row's vendor and point (vendor slug, robot slug)
-        data: { vendor: r.vendor ?? "", point: r.slug },
-      };
-    });
+  // the explorer lights a row's vendor and point by vendor slug and robot slug
+  first(allRobotRows(), "price", 1, limit).map((r) => ({ ...r, data: { ...r.data, vendor: robotVendor.get(r.id) ?? "", point: r.id } }));
 
 // Actuators, most torque per kilogram first
-export const actuatorColumns: Column[] = [
-  { key: "vendor", label: "Vendor", role: "vendor" },
-  { key: "name", label: "Actuator", align: "text", role: "name" },
-  { key: "price", label: "Price", unit: "from", align: "text" },
-  { key: "density", label: "Density", unit: "N·m/kg", align: "text" },
-  { key: "peak", label: "Peak", unit: "N·m" },
-  { key: "mass", label: "Mass", unit: "g" },
-];
-const topDensity = Math.max(...actuators.map((a) => torqueDensity(a)?.value ?? 0));
+export const actuatorColumns = pick(ACTUATOR_COLUMNS, ["vendor", "name", "price", "density", "peak", "mass"]);
 export const actuatorRows = (limit: number): Row[] =>
-  by(actuators, (a) => torqueDensity(a)?.value, -1)
-    .slice(0, limit)
-    .map((a) => {
-      const d = torqueDensity(a);
-      const price = lowestPrice(a.prices);
-      const model = `${a.model}${a.variant ? ` ${a.variant}` : ""}`;
-      return {
-        id: a.id,
-        name: model,
-        cells: {
-          vendor: shortVendor(a.vendor),
-          name: { text: model, href: actuatorHref(a.id), card: a.id },
-          price: price ? money(price.amount, price.currency) : null,
-          density: d ? { bar: d.value / topDensity, text: roundText(d.value).replace("~", "") } : null,
-          peak: n(peakOf(a)),
-          mass: n(massOf(a)),
-        },
-        data: { vendor: vendorSlug(a) },
-      };
-    });
+  first(allActuatorRows(actuators), "density", -1, limit).map((r) => ({ ...r, data: { ...r.data, vendor: r.id.split("/")[0] } }));
 
 // Actuator makers: every vendor with an actuator on record, by name, with how many and the
 // lowest USD price among them
