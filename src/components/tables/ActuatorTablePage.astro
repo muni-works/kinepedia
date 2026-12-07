@@ -8,6 +8,7 @@ import DataTable from "../kit/DataTable.astro";
 import CompareTray from "../kit/CompareTray.astro";
 import HoverCard from "../HoverCard.astro";
 import TableChart from "./TableChart.astro";
+import UrlFilters from "./UrlFilters.astro";
 import type { Actuator } from "../../lib/data";
 import { ACTUATOR_COLUMNS, ACTUATOR_FACETS, ACTUATOR_METRICS, ACTUATOR_SORT, ACTUATOR_SORTS, actuatorPoints, actuatorRows, actuatorTiles } from "../../lib/tables";
 
@@ -21,6 +22,7 @@ const ranges = ACTUATOR_FACETS.filter((f) => f.kind === "range").map((f) => f.ke
 
 <div class="tp-filters">
   <FilterBar for="actuators" noun="actuators" placeholder="model or vendor" facets={ACTUATOR_FACETS} sorts={ACTUATOR_SORTS} sort={ACTUATOR_SORT} />
+  <UrlFilters for="actuators" facets={ACTUATOR_FACETS} sort={ACTUATOR_SORT} />
 </div>
 
 <div class="tp-band">
