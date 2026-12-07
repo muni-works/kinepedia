@@ -35,9 +35,13 @@ const inGuides = GUIDES.filter((g) => {
   const src = sources[`../${g.slug}.astro`] ?? "";
   return [...src.matchAll(/<T t="([^"]+)"/g)].some((m) => slugify(m[1]) === t.slug);
 });
+// where it appears: the pages that label something with this term and link here
+const kind = t.stat?.kind;
 const appears = [
-  ...(t.stat && t.stat.kind !== "robot" && t.stat.kind !== "interface" ? [{ label: "Every actuator's datasheet", href: ACTUATORS }] : []),
-  ...(t.stat?.kind === "robot" ? [{ label: "Every robot's datasheet", href: ROBOTS }] : []),
+  ...(kind === "density" ? [{ label: "Every actuator page, headline figures", href: ACTUATORS }, { label: "Actuators table, density column", href: ACTUATORS }] : []),
+  ...(kind === "spec" ? [{ label: "Actuator datasheets", href: ACTUATORS }] : []),
+  ...(kind === "attribute" ? [{ label: "Actuator pages, where on record", href: ACTUATORS }] : []),
+  ...(kind === "robot" || t.robot ? [{ label: "Robot datasheets", href: ROBOTS }] : []),
   ...(list && listTitle ? [{ label: listTitle, href: list }] : []),
   ...inGuides.map((g) => ({ label: g.title, href: guideHref(g.slug) })),
 ];
@@ -96,7 +100,13 @@ const values =
     : [];
 
 const title = `${t.term}: what it means${dist ? " and the values on record" : ""}`;
-const description = `${t.text}${dist ? ` ${dist.points.length} ${dist.noun} on record state it, from ${short(dist.min)} to ${short(dist.max)}${t.unit ? ` ${t.unit}` : ""}.` : ""}`;
+const description = `${t.text}${
+  dist
+    ? ` ${dist.points.length} ${dist.noun} on record state it, from ${short(dist.min)} to ${short(dist.max)}${t.unit ? ` ${t.unit}` : ""}.`
+    : cov
+      ? ` ${cov.n} of ${cov.total} ${cov.noun} on record state it.`
+      : ""
+}`;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "DefinedTerm",
@@ -131,7 +141,9 @@ const jsonLd = {
               <Strip dist={dist} unit={t.unit} links={dist.noun === "actuators"} hot={dist.points[0]?.id} />
             </div>
             <div class="k-lbl tl">{t.low ? "lowest five" : "highest five"}</div>
-            <DataTable id="top" columns={columns} rows={rows} label={`${t.term}: ${t.low ? "lowest" : "highest"} five`} />
+            <div class:list={["top", { vend: dist.noun === "actuators" }]}>
+              <DataTable id="top" columns={columns} rows={rows} label={`${t.term}: ${t.low ? "lowest" : "highest"} five`} />
+            </div>
             <a class="all k-a" href={dist.noun === "robots" ? ROBOTS : ACTUATORS}>
               All {dist.noun} →
             </a>
@@ -287,6 +299,13 @@ const jsonLd = {
     .def {
       font-size: 20px;
       line-height: 30px;
+    }
+  }
+  /* on a phone the top five keeps name and figures; the vendor is on the hover card and the page */
+  @media (max-width: 480px) {
+    .vend :global(th:first-child),
+    .vend :global(td:first-child) {
+      display: none;
     }
   }
 </style>
