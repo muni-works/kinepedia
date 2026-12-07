@@ -47,6 +47,8 @@ export type Term = {
   stat?: Stat;
   /** the cheapest/smallest end is the interesting one: the top five are the lowest */
   low?: boolean;
+  /** robot datasheets also label a spec with this term (Mass, Height) */
+  robot?: boolean;
 };
 
 const sentence = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`);
@@ -123,6 +125,7 @@ const specTerms: Omit<Term, "slug">[] = Object.entries(SPECS).map(([key, s]) => 
   group: groupOf(key),
   stat: { kind: "spec", key },
   low: LOW.has(key),
+  robot: Object.values(ROBOT_SPECS).some((r) => slugify(r.label) === slugify(s.label)),
 }));
 const attributeTerms: Omit<Term, "slug">[] = Object.entries(ATTRIBUTES).map(([key, s]) => ({
   term: s.label,
@@ -174,8 +177,19 @@ export const term = (name: string): Term => {
 };
 
 /** terms that go with this one: same spec group, or same guide, in glossary order */
-export const related = (t: Term, n = 6) =>
-  TERMS.filter((o) => o !== t && ((t.group && o.group === t.group) || (t.guide && o.guide === t.guide && o.topic !== "specs" && t.topic !== "specs"))).slice(0, n);
+const groups = (t: Term) => [t.group, ...(t.robot ? ["Robots"] : [])].filter(Boolean);
+/** terms that go with this one: those its formula names, then its nearest neighbours in the same
+ * spec group (or concepts under the same guide), in glossary order */
+export const related = (t: Term, n = 6) => {
+  const named = TERMS.filter((o) => o !== t && t.formula && new RegExp(`\\b${o.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(`${t.formula} ${t.formulaNote ?? ""}`));
+  const at = TERMS.indexOf(t);
+  const near = TERMS.filter(
+    (o) =>
+      o !== t &&
+      (groups(t).some((g) => groups(o).includes(g)) || (t.guide && o.guide === t.guide && o.topic !== "specs" && t.topic !== "specs")),
+  ).sort((x, y) => Math.abs(TERMS.indexOf(x) - at) - Math.abs(TERMS.indexOf(y) - at));
+  return [...new Set([...named, ...near])].slice(0, n).sort((x, y) => TERMS.indexOf(x) - TERMS.indexOf(y));
+};
 
 // ---------- what the database holds ----------
 
