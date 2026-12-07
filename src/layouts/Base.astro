@@ -1,6 +1,6 @@
 ---
 import { SITE } from "../lib/site";
-import { ACTUATORS, VENDORS, ROBOTS, COMPARE, LEARN, HOME } from "../lib/routes";
+import { ACTUATORS, VENDORS, ROBOTS, COMPARE, LEARN, GLOSSARY, HOME, FIND_INDEX } from "../lib/routes";
 // Styled with Pilot Light (web register): paper ground, IBM Plex, no rounded corners,
 // one orange (--sel) used only for focus rings, sentence case, no needless rules.
 import "@fontsource/ibm-plex-sans/latin-400.css";
@@ -10,23 +10,28 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "@fontsource/ibm-plex-mono/latin-600.css";
 import "@fontsource/ibm-plex-serif/latin-400.css";
-import { editHref } from "../lib/wiki";
+import "../styles/kit.css";
+import { editHref, fileUrl, LICENSE_URL } from "../lib/wiki";
 
 interface Props {
   title: string;
   description: string;
-  /** trail after the wordmark; an object entry is a link */
+  /** trail after the wordmark; an object entry is a link. Shown beside the logo only with two or
+   *  more entries (detail pages); a one-entry trail just repeats the lit section, so it is dropped. */
   crumbs?: (string | { label: string; href: string })[];
   /** repo path behind this page, for "Edit this page": a record file, or a folder */
   edit?: string;
   /** a picture for link previews, site-relative */
   image?: string;
-  /** the section of the site this page belongs to, lit in the navigation */
   /** the site's front page: its title leads with the site's name */
   home?: boolean;
+  /** keep this page out of search engines (samples, drafts) */
+  noindex?: boolean;
+  /** the section of the site this page belongs to, lit in the navigation */
   section?: "actuators" | "vendors" | "robots" | "compare" | "learn";
 }
-const { title, description, crumbs = [], edit = "data/actuators", image, section, home = false } = Astro.props;
+const { title, description, crumbs = [], edit = "data/actuators", image, section, home = false, noindex = false } = Astro.props;
+const trail = crumbs.length >= 2 ? crumbs : [];
 // every title ends with the site's name; the home page leads with it
 const pageTitle = home ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
 // search and link previews: one canonical address per page
@@ -36,11 +41,12 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
 // the site's sections; each page says which one it belongs to
 const SECTIONS = [
   { key: "actuators", label: "Actuators", href: ACTUATORS },
-  { key: "vendors", label: "Vendors", href: VENDORS },
   { key: "robots", label: "Robots", href: ROBOTS },
+  { key: "vendors", label: "Vendors", href: VENDORS },
   { key: "compare", label: "Compare", href: COMPARE },
   { key: "learn", label: "Learn", href: LEARN },
 ].map((s) => ({ ...s, on: s.key === section }));
+const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
 ---
 
 <!doctype html>
@@ -60,26 +66,68 @@ const SECTIONS = [
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex && <meta name="robots" content="noindex" />}
     <slot name="head" />
   </head>
   <body>
-    <header class="masthead">
-      <div class="top">
-        <nav class="trail" aria-label="Breadcrumb">
-          <a class="wordmark" href={HOME}>{SITE.name}</a>
-          {crumbs.map((c) => (typeof c === "string" ? <span class="crumb">{c}</span> : <a class="crumb" href={c.href}>{c.label}</a>))}
+    <header class="k-mast">
+      <a class="k-logo" href={HOME}>{SITE.name}</a>
+      {trail.length > 0 && (
+        <nav class="k-crumbs" aria-label="Breadcrumb">
+          {trail.map((c) => (typeof c === "string" ? <span title={c}>{c}</span> : <a href={c.href} title={c.label}>{c.label}</a>))}
         </nav>
-        <a class="edit" href={editHref(edit)} rel="noopener">Edit this page <span aria-hidden="true">↗</span></a>
-      </div>
-      <nav class="sections" aria-label="Sections">
+      )}
+      <nav class="k-nav" aria-label="Sections">
         {SECTIONS.map((s) => <a href={s.href} aria-current={s.on ? "page" : undefined}>{s.label}</a>)}
       </nav>
+      <div class="k-find" role="search" data-index={FIND_INDEX}>
+        <label>
+          <span>Find</span>
+          <input
+            type="search"
+            placeholder="a part, robot or vendor"
+            aria-label="Find a part, robot or vendor"
+            autocomplete="off"
+            spellcheck="false"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="k-find-list"
+            aria-autocomplete="list"
+          />
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <ul id="k-find-list" role="listbox" aria-label="Matches" hidden></ul>
+      </div>
+      <a class="k-edit" href={editHref(edit)} rel="noopener">Edit this page ↗</a>
     </header>
     <main>
       <slot />
     </main>
-    <footer class="foot">
-      <a class="mark" href="https://muni.works" aria-label="Municipal Robotics"><img src="/muni-squiggle-on-light.svg" alt="" width="64" height="27" /></a>
+    <footer class="k-foot">
+      <div>
+        <div class="k-foot-k">{SITE.name}</div>
+        <p>{SITE.tagline[0].toUpperCase() + SITE.tagline.slice(1)}, with a source for every value.</p>
+        <p><a href="https://muni.works" style="display: inline">{SITE.steward}</a></p>
+      </div>
+      <div>
+        <div class="k-foot-k">Data</div>
+        <a href={ACTUATORS}>Actuators</a>
+        <a href={ROBOTS}>Robots</a>
+        <a href={VENDORS}>Vendors</a>
+        <a href={COMPARE}>Compare</a>
+      </div>
+      <div>
+        <div class="k-foot-k">Learn</div>
+        <a href={LEARN}>Guides</a>
+        <a href={GLOSSARY}>Glossary</a>
+      </div>
+      <div>
+        <div class="k-foot-k">Contribute</div>
+        <a href={editHref(edit)} rel="noopener">Edit this page ↗</a>
+        <a href={ISSUES} rel="noopener">Report a problem ↗</a>
+        <a href={fileUrl("CONTRIBUTING.md")} rel="noopener">How to contribute ↗</a>
+        <a href={LICENSE_URL} rel="license noopener">Data CC BY-SA 4.0 · code MIT</a>
+      </div>
     </footer>
     <div class="tip" role="tooltip" hidden></div>
     <script>
@@ -129,6 +177,105 @@ const SECTIONS = [
         document.addEventListener("pointerdown", hide);
       }
     </script>
+    <script>
+      // The masthead's find box. "/" focuses it from anywhere but a text field. The index
+      // (find.json, built from the records) is fetched on first focus; every word typed must
+      // appear in an entry's name or maker. Arrows move, Enter opens, Escape clears.
+      type Entry = { k: string; t: string; s: string; h: string };
+      const box = document.querySelector<HTMLElement>(".k-find")!;
+      const input = box.querySelector("input")!;
+      const list = box.querySelector("ul")!;
+      let index: Entry[] | null = null;
+      let loading: Promise<void> | null = null;
+      let active = -1;
+      const load = () =>
+        (loading ??= fetch(box.dataset.index!)
+          .then((r) => r.json())
+          .then((d: Entry[]) => {
+            index = d.map((e) => ({ ...e, q: `${e.t} ${e.s}`.toLowerCase() }));
+            render();
+          }));
+      const KIND: Record<string, number> = { actuator: 0, robot: 1, vendor: 2 };
+      const matches = (q: string) => {
+        const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+        if (!words.length || !index) return [];
+        return (index as (Entry & { q: string })[])
+          .filter((e) => words.every((w) => e.q.includes(w)))
+          .map((e) => ({ e, rank: (e.t.toLowerCase().startsWith(words[0]) ? 0 : 2) + (e.q.split(/[^a-z0-9]+/).some((p) => p.startsWith(words[0])) ? 0 : 1) }))
+          .sort((x, y) => x.rank - y.rank || KIND[x.e.k] - KIND[y.e.k] || x.e.t.localeCompare(y.e.t))
+          .slice(0, 8)
+          .map((x) => x.e);
+      };
+      const select = (i: number) => {
+        const items = [...list.querySelectorAll<HTMLAnchorElement>("a")];
+        active = items.length ? (i + items.length) % items.length : -1;
+        items.forEach((a, j) => a.setAttribute("aria-selected", String(j === active)));
+        if (active >= 0) input.setAttribute("aria-activedescendant", items[active].id);
+        else input.removeAttribute("aria-activedescendant");
+      };
+      const render = () => {
+        const q = input.value.trim();
+        list.replaceChildren();
+        if (!q || !index) {
+          list.hidden = true;
+          input.setAttribute("aria-expanded", "false");
+          return;
+        }
+        const found = matches(q);
+        found.forEach((e, i) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = e.h;
+          a.id = `k-find-${i}`;
+          a.setAttribute("role", "option");
+          const name = document.createElement("span");
+          name.textContent = e.k === "vendor" ? e.t : `${e.t}`;
+          const what = document.createElement("small");
+          what.textContent = e.k === "vendor" ? "vendor" : `${e.k} · ${e.s}`;
+          a.append(name, what);
+          li.append(a);
+          list.append(li);
+        });
+        if (!found.length) {
+          const li = document.createElement("li");
+          li.className = "k-find-none";
+          li.textContent = "nothing by that name";
+          list.append(li);
+        }
+        list.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+        select(found.length ? 0 : -1);
+      };
+      input.addEventListener("focus", load);
+      input.addEventListener("input", () => (index ? render() : load()));
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          select(active + (e.key === "ArrowDown" ? 1 : -1));
+        } else if (e.key === "Enter") {
+          const a = list.querySelectorAll<HTMLAnchorElement>("a")[active];
+          if (a) {
+            e.preventDefault();
+            location.href = a.href;
+          }
+        } else if (e.key === "Escape") {
+          input.value ? (input.value = "") : input.blur();
+          render();
+        }
+      });
+      document.addEventListener("pointerdown", (e) => {
+        if (!box.contains(e.target as Node)) list.hidden = true;
+      });
+      input.addEventListener("focus", () => input.value && render());
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+        const t = e.target as HTMLElement;
+        if (t.closest("input, textarea, select, [contenteditable]")) return;
+        e.preventDefault();
+        input.focus();
+        input.select();
+      });
+    </script>
   </body>
 </html>
 
@@ -140,11 +287,14 @@ const SECTIONS = [
     --raised: #e9e2d5;
     --line: #d9cfbf;
     --line-hi: #8a7a64;
+    /* the boards' name for line-hi: box outlines, the muted dot in empty cells */
+    --hi: #8a7a64;
     --text: #1a140e;
     --label: #655644;
     --faint: #8a7a64;
     --sel: #d45500;
     --sel-ink: #000000;
+    --caret: #9a3e00;
     --warn: #7d5c00;
     --fault: #c42020;
     --info: #1d6a80;
@@ -210,107 +360,17 @@ const SECTIONS = [
     max-width: 660px;
   }
 
-  /* the same header on every page: the trail with "Edit this page" on the right, sections below */
-  .masthead {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 20px var(--gutter) 0;
+  /* masthead, page and footer share the gutter; the footer sets its own top margin */
+  .k-mast,
+  .k-foot {
+    margin-left: var(--gutter);
+    margin-right: var(--gutter);
   }
-  .masthead .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px 16px;
-  }
-  /* Pilot Light bordered button, small */
-  .edit {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 28px;
-    padding: 0 10px;
-    border: 1px solid var(--text);
-    font: 500 12px/26px var(--sans);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .edit span {
-    font-family: var(--mono);
-    color: var(--label);
-  }
-  .edit:hover {
-    background: var(--text);
-    color: var(--bg);
-  }
-  .edit:hover span {
-    color: var(--bg);
-  }
-  .wordmark {
-    font: 600 16px/20px var(--sans);
-    letter-spacing: -0.01em;
-    text-decoration: none;
-  }
-  .masthead p {
-    margin: 0;
-  }
-  .sections {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 18px;
-  }
-  .sections a {
-    position: relative;
-    font: 500 13px/20px var(--sans);
-    color: var(--label);
-    text-decoration: none;
-  }
-  /* a hairline under the name on hover and on its own page */
-  .sections a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -3px;
-    height: 2px;
-    background: var(--text);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 140ms var(--ease);
-  }
-  .sections a:hover,
-  .sections a[aria-current="page"] {
-    color: var(--text);
-  }
-  .sections a:hover::after,
-  .sections a[aria-current="page"]::after {
-    transform: scaleX(1);
-  }
-  .trail {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 10px;
-    min-width: 0;
-  }
-  .crumb {
-    font: 400 14px/20px var(--mono);
-    color: var(--label);
-    overflow-wrap: anywhere;
-  }
-  a.crumb {
-    text-decoration: none;
-  }
-  a.crumb:hover {
-    color: var(--text);
-  }
-  .crumb::before {
-    content: "▸";
-    margin-right: 10px;
+  .k-foot {
+    padding-bottom: 64px;
   }
   main {
-    padding: 0 var(--gutter) clamp(96px, 12vw, 160px);
+    padding: 0 var(--gutter);
   }
   .section {
     margin-top: clamp(72px, 10vw, 128px);
@@ -353,33 +413,6 @@ const SECTIONS = [
   }
   .tip[hidden] {
     display: none;
-  }
-  .foot {
-    padding: 0 var(--gutter) 64px;
-    text-align: center;
-    font: 400 15px/24px var(--sans);
-    color: var(--label);
-  }
-  .foot p {
-    margin: 0;
-  }
-  .foot .mark {
-    display: inline-block;
-    padding: 6px;
-    margin-bottom: 0;
-  }
-  .foot img {
-    display: block;
-  }
-  .foot a:not(.mark) {
-    color: var(--info);
-    text-decoration: none;
-  }
-  .foot a:not(.mark):hover {
-    text-decoration: underline;
-  }
-  .foot .links {
-    margin-top: 12px;
   }
   @media (prefers-reduced-motion: reduce) {
     * {

@@ -1,0 +1,23 @@
+---
+// PageTitle (board Kit-Title-v2): the page's serif title and a one-line lede, with optional
+// buttons on the right. No eyebrow above it, no count in it.
+//   <PageTitle title="Actuators" lede="Torque, speed, mass and price for integrated robot actuators.">
+//     <a slot="actions" class="k-btn" href={COMPARE}>Compare</a>
+//   </PageTitle>
+interface Props {
+  title: string;
+  /** one line, sentence case */
+  lede?: string;
+  /** the heading level; h1 unless the page already has one */
+  as?: "h1" | "h2";
+}
+const { title, lede, as: Tag = "h1" } = Astro.props;
+---
+
+<header class="k-title">
+  <div>
+    <Tag class="k-tt">{title}</Tag>
+    {lede && <p class="k-lede">{lede}</p>}
+  </div>
+  {Astro.slots.has("actions") && <div class="k-title-actions"><slot name="actions" /></div>}
+</header>

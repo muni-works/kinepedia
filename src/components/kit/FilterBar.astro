@@ -1,0 +1,299 @@
+---
+// FilterBar (board Kit-Filters-v2): a name box, one button per facet (showing its value when
+// active), clear, the count, and sort. It filters and sorts the rows of the table with id `for`
+// (a DataTable, or any table whose <tr data-row data-id> carry data-<key> attributes) and tells
+// the page what is showing with a "kit:filter" event on that table. Behaviour is generic: it
+// reads only data-* attributes, so it serves actuators, robots and vendors alike.
+//   <FilterBar for="actuators" noun="actuators" placeholder="model or vendor"
+//     facets={[{ key: "drive", label: "Drive", kind: "set" },
+//              { key: "peak", label: "Peak", kind: "range", unit: "N·m" }]}
+//     sorts={[{ key: "density", label: "Density", first: "desc" }, { key: "price", label: "Price", first: "asc" }]}
+//     sort={{ key: "density", dir: "desc" }} />
+//
+// Contract (docs/design/KIT.md):
+//   rows      <tr data-row data-id="…"> inside table#<for>; data-name is what the name box searches
+//   set       data-<key>="a|b": the row matches when any of its values is chosen
+//   range     data-<key>="123.4": a number; an empty value never matches an active range
+//   sort      by data-<key>, numbers when both parse, else text; empty values always last
+//   out       table dispatches "kit:filter" (bubbles) on load and on every change, with detail
+//             { ids: string[] (shown, in order), shown: number, total: number,
+//               sort: { key, dir } | null, filters: Record<key, string[] | { min?: number; max?: number }>, q: string }
+//   in        dispatch "kit:set" on the table: { key, values?: string[] } | { key, min?, max? } | { q } | { clear: true }
+//             (a chart sets a range this way); the latest detail is also on table.kitFilter; "kit:sort" { key } sorts by that key (DataTable headers send it)
+import type { Facet, SortOption } from "../../lib/kit";
+
+interface Props {
+  /** the id of the table to filter */
+  for: string;
+  /** what the rows are, plural, for the count: "12 of 73 actuators" */
+  noun: string;
+  /** the name box's placeholder; leave out to hide the name box */
+  placeholder?: string;
+  facets?: Facet[];
+  /** sort choices; each shows in both directions */
+  sorts?: SortOption[];
+  /** the sort the rows start in (match DataTable's sort) */
+  sort?: { key: string; dir: "asc" | "desc" };
+}
+const { for: target, noun, placeholder, facets = [], sorts = [], sort } = Astro.props;
+const config = { target, noun, facets, sorts, sort: sort ?? null };
+---
+
+<div class="k-fb" data-kit-filter={JSON.stringify(config)}>
+  {placeholder !== undefined && <input class="k-in" type="search" aria-label="Filter by name" placeholder={placeholder} data-q />}
+  {
+    facets.map((f) => (
+      <span class="k-fb-facet" data-facet={f.key}>
+        <button type="button" class="k-fc" aria-expanded="false" aria-haspopup="true">
+          <span data-facet-label>{f.label}</span> <span aria-hidden="true">▾</span>
+        </button>
+        <div class="k-fb-menu" role="group" aria-label={f.label} hidden>
+          {f.kind === "range" && (
+            <div class="k-fb-range">
+              <input class="k-in" type="number" inputmode="decimal" step={f.step ?? "any"} placeholder="min" aria-label={`${f.label}, at least`} data-min />
+              <span>to</span>
+              <input class="k-in" type="number" inputmode="decimal" step={f.step ?? "any"} placeholder="max" aria-label={`${f.label}, at most`} data-max />
+              {f.unit && <span>{f.unit}</span>}
+            </div>
+          )}
+        </div>
+      </span>
+    ))
+  }
+  <button type="button" class="k-fb-clear" data-clear hidden>clear</button>
+  <span class="k-fb-count" data-count aria-live="polite"></span>
+  {
+    sorts.length > 0 && (
+      <label>
+        sort{" "}
+        <select class="k-sel" data-sort aria-label="Sort by">
+          {sorts.flatMap((s) => {
+            const dirs = s.first === "asc" ? ["asc", "desc"] : ["desc", "asc"];
+            return dirs.map((d) => (
+              <option value={`${s.key}:${d}`} selected={sort?.key === s.key && sort.dir === d}>
+                {s.label} {d === "asc" ? "↑" : "↓"}
+              </option>
+            ));
+          })}
+        </select>
+      </label>
+    )
+  }
+</div>
+
+<script>
+  type Facet = { key: string; label: string; kind: "set" | "range"; unit?: string; options?: { value: string; label: string }[] };
+  type Config = { target: string; noun: string; facets: Facet[]; sorts: { key: string; first?: string }[]; sort: { key: string; dir: "asc" | "desc" } | null };
+  type Range = { min?: number; max?: number };
+
+  document.querySelectorAll<HTMLElement>("[data-kit-filter]").forEach((bar) => {
+    const cfg = JSON.parse(bar.dataset.kitFilter!) as Config;
+    const table = document.getElementById(cfg.target) as HTMLTableElement | null;
+    if (!table) return;
+    const body = table.tBodies[0];
+    const rows = [...body.querySelectorAll<HTMLTableRowElement>("tr[data-row]")];
+    const q = bar.querySelector<HTMLInputElement>("[data-q]");
+    const count = bar.querySelector<HTMLElement>("[data-count]")!;
+    const clear = bar.querySelector<HTMLButtonElement>("[data-clear]")!;
+    const sortSel = bar.querySelector<HTMLSelectElement>("[data-sort]");
+    const sets = new Map<string, Set<string>>();
+    const ranges = new Map<string, Range>();
+    let sort = cfg.sort;
+
+    const vals = (row: HTMLElement, key: string) => (row.dataset[key] ?? "").split("|").filter(Boolean);
+    const num = (s: string | undefined) => (s === undefined || s === "" ? NaN : Number(s));
+    const fmt = (n: number) => String(Number.isInteger(n) ? n : Number(n.toFixed(2)));
+
+    // set facets: their choices are the values on the rows, with a count beside each
+    cfg.facets.forEach((f) => {
+      const wrap = bar.querySelector<HTMLElement>(`[data-facet="${CSS.escape(f.key)}"]`)!;
+      const menu = wrap.querySelector<HTMLElement>(".k-fb-menu")!;
+      const btn = wrap.querySelector<HTMLButtonElement>("button")!;
+      if (f.kind === "set") {
+        const counts = new Map<string, number>();
+        rows.forEach((r) => vals(r, f.key).forEach((v) => counts.set(v, (counts.get(v) ?? 0) + 1)));
+        const options = f.options ?? [...counts.keys()].sort((a, b) => (counts.get(b)! - counts.get(a)!) || a.localeCompare(b)).map((v) => ({ value: v, label: v }));
+        options.forEach((o) => {
+          const label = document.createElement("label");
+          const box = document.createElement("input");
+          box.type = "checkbox";
+          box.value = o.value;
+          const name = document.createElement("span");
+          name.textContent = o.label;
+          const n = document.createElement("small");
+          n.textContent = String(counts.get(o.value) ?? 0);
+          label.append(box, name, n);
+          menu.append(label);
+        });
+        menu.addEventListener("change", () => {
+          const chosen = new Set([...menu.querySelectorAll<HTMLInputElement>("input:checked")].map((b) => b.value));
+          chosen.size ? sets.set(f.key, chosen) : sets.delete(f.key);
+          apply();
+        });
+      } else {
+        const min = menu.querySelector<HTMLInputElement>("[data-min]")!;
+        const max = menu.querySelector<HTMLInputElement>("[data-max]")!;
+        menu.addEventListener("input", () => {
+          const r: Range = {};
+          if (min.value !== "") r.min = Number(min.value);
+          if (max.value !== "") r.max = Number(max.value);
+          r.min === undefined && r.max === undefined ? ranges.delete(f.key) : ranges.set(f.key, r);
+          apply();
+        });
+      }
+      btn.addEventListener("click", () => {
+        const open = menu.hidden;
+        bar.querySelectorAll<HTMLElement>(".k-fb-menu").forEach((m) => {
+          m.hidden = true;
+          m.parentElement!.querySelector("button")!.setAttribute("aria-expanded", "false");
+        });
+        menu.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+        if (open) menu.querySelector<HTMLInputElement>("input")?.focus();
+      });
+    });
+    const closeMenus = () =>
+      bar.querySelectorAll<HTMLElement>(".k-fb-menu").forEach((m) => {
+        m.hidden = true;
+        m.parentElement!.querySelector("button")!.setAttribute("aria-expanded", "false");
+      });
+    document.addEventListener("pointerdown", (e) => !(e.target as Element).closest?.(".k-fb-facet") && closeMenus());
+    bar.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const open = bar.querySelector<HTMLElement>(".k-fb-menu:not([hidden])");
+      if (!open) return;
+      closeMenus();
+      open.parentElement!.querySelector("button")!.focus();
+    });
+
+    // what each facet button says: its name, or its value when active
+    const facetText = (f: Facet) => {
+      if (f.kind === "set") {
+        const chosen = [...(sets.get(f.key) ?? [])];
+        if (!chosen.length) return null;
+        const label = (v: string) => f.options?.find((o) => o.value === v)?.label ?? v;
+        return chosen.length === 1 ? label(chosen[0]) : `${label(chosen[0])} +${chosen.length - 1}`;
+      }
+      const r = ranges.get(f.key);
+      if (!r) return null;
+      const u = f.unit ? ` ${f.unit}` : "";
+      if (r.min !== undefined && r.max !== undefined) return `${fmt(r.min)} to ${fmt(r.max)}${u}`;
+      return r.min !== undefined ? `≥ ${fmt(r.min)}${u}` : `≤ ${fmt(r.max!)}${u}`;
+    };
+
+    const matches = (row: HTMLTableRowElement, words: string[]) => {
+      if (words.length) {
+        const hay = (row.dataset.name ?? row.textContent ?? "").toLowerCase();
+        if (!words.every((w) => hay.includes(w))) return false;
+      }
+      for (const [key, chosen] of sets) if (!vals(row, key).some((v) => chosen.has(v))) return false;
+      for (const [key, r] of ranges) {
+        const v = num(row.dataset[key]);
+        if (Number.isNaN(v) || (r.min !== undefined && v < r.min) || (r.max !== undefined && v > r.max)) return false;
+      }
+      return true;
+    };
+
+    const order = () => {
+      if (!sort) return;
+      const { key, dir } = sort;
+      const sign = dir === "asc" ? 1 : -1;
+      [...body.querySelectorAll<HTMLTableRowElement>("tr[data-row]")]
+        .sort((a, b) => {
+          const [x, y] = [a.dataset[key] ?? "", b.dataset[key] ?? ""];
+          if (x === "" || y === "") return x === y ? 0 : x === "" ? 1 : -1;
+          const [nx, ny] = [Number(x.split("|")[0]), Number(y.split("|")[0])];
+          return sign * (Number.isNaN(nx) || Number.isNaN(ny) ? x.localeCompare(y) : nx - ny);
+        })
+        .forEach((r) => body.append(r));
+      table.querySelectorAll<HTMLElement>("thead th").forEach((th) => {
+        th.dataset.sortKey === key ? th.setAttribute("aria-sort", dir === "asc" ? "ascending" : "descending") : th.removeAttribute("aria-sort");
+      });
+      if (sortSel) sortSel.value = `${key}:${dir}`;
+    };
+
+    const apply = () => {
+      const words = (q?.value ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+      order();
+      let shown = 0;
+      const ids: string[] = [];
+      body.querySelectorAll<HTMLTableRowElement>("tr[data-row]").forEach((row) => {
+        const ok = matches(row, words);
+        row.hidden = !ok;
+        if (ok) {
+          shown++;
+          ids.push(row.dataset.id ?? "");
+        }
+      });
+      cfg.facets.forEach((f) => {
+        const wrap = bar.querySelector<HTMLElement>(`[data-facet="${CSS.escape(f.key)}"]`)!;
+        const text = facetText(f);
+        wrap.querySelector<HTMLElement>("[data-facet-label]")!.textContent = text ? `${f.label}: ${text}` : f.label;
+        wrap.querySelector("button")!.classList.toggle("on", !!text);
+      });
+      const active = words.length > 0 || sets.size > 0 || ranges.size > 0;
+      clear.hidden = !active;
+      count.textContent = active ? `${shown} of ${rows.length} ${cfg.noun}` : `${rows.length} ${cfg.noun}`;
+      const filters: Record<string, string[] | Range> = {};
+      sets.forEach((v, k) => (filters[k] = [...v]));
+      ranges.forEach((v, k) => (filters[k] = { ...v }));
+      const detail = { ids, shown, total: rows.length, sort, filters, q: q?.value ?? "" };
+      // the latest state stays on the table for scripts that start later
+      (table as HTMLTableElement & { kitFilter?: typeof detail }).kitFilter = detail;
+      table.dispatchEvent(new CustomEvent("kit:filter", { bubbles: true, detail }));
+    };
+
+    const reset = () => {
+      sets.clear();
+      ranges.clear();
+      if (q) q.value = "";
+      bar.querySelectorAll<HTMLInputElement>(".k-fb-menu input").forEach((i) => (i.type === "checkbox" ? (i.checked = false) : (i.value = "")));
+    };
+
+    q?.addEventListener("input", apply);
+    clear.addEventListener("click", () => {
+      reset();
+      apply();
+    });
+    sortSel?.addEventListener("change", () => {
+      const [key, dir] = sortSel.value.split(":");
+      sort = { key, dir: dir as "asc" | "desc" };
+      apply();
+    });
+    table.addEventListener("kit:sort", (e) => {
+      const { key } = (e as CustomEvent<{ key: string }>).detail;
+      const th = table.querySelector<HTMLElement>(`th[data-sort-key="${CSS.escape(key)}"]`);
+      const first = (th?.dataset.sortFirst ?? cfg.sorts.find((s) => s.key === key)?.first ?? "desc") as "asc" | "desc";
+      sort = sort?.key === key ? { key, dir: sort.dir === "asc" ? "desc" : "asc" } : { key, dir: first };
+      apply();
+    });
+    // a chart or link can set a filter: { key, values } for a set, { key, min, max } for a range,
+    // { q } for the name box, { clear: true } for everything
+    table.addEventListener("kit:set", (e) => {
+      const d = (e as CustomEvent).detail as { key?: string; values?: string[]; min?: number | null; max?: number | null; q?: string; clear?: boolean };
+      if (d.clear) reset();
+      if (d.q !== undefined && q) q.value = d.q;
+      const f = cfg.facets.find((x) => x.key === d.key);
+      if (f) {
+        const menu = bar.querySelector<HTMLElement>(`[data-facet="${CSS.escape(f.key)}"] .k-fb-menu`)!;
+        if (f.kind === "set") {
+          const chosen = new Set(d.values ?? []);
+          menu.querySelectorAll<HTMLInputElement>("input[type=checkbox]").forEach((b) => (b.checked = chosen.has(b.value)));
+          chosen.size ? sets.set(f.key, chosen) : sets.delete(f.key);
+        } else {
+          const r: Range = {};
+          if (d.min !== undefined && d.min !== null) r.min = d.min;
+          if (d.max !== undefined && d.max !== null) r.max = d.max;
+          menu.querySelector<HTMLInputElement>("[data-min]")!.value = r.min !== undefined ? fmt(r.min) : "";
+          menu.querySelector<HTMLInputElement>("[data-max]")!.value = r.max !== undefined ? fmt(r.max) : "";
+          r.min === undefined && r.max === undefined ? ranges.delete(f.key) : ranges.set(f.key, r);
+        }
+      }
+      apply();
+    });
+    apply();
+    // and once more when the page's own scripts have run, so a chart that listens hears the start
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply, { once: true });
+    else setTimeout(apply);
+  });
+</script>

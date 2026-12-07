@@ -1,12 +1,13 @@
 ---
-import { guideHref } from "../../lib/routes";
+import { guideHref, slugify } from "../../lib/routes";
 // Every term the site uses, one short entry each, linkable by #id. Spec entries come from
 // lib/specs.ts (the same words as the actuator pages); concept entries are written here.
 import Base from "../../layouts/Base.astro";
 import { SPECS, ATTRIBUTES, INTERFACES } from "../../lib/specs";
 import { QDD_NOTE } from "../../lib/headline";
 
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// the same slug rule as termHref(slugify(…)) everywhere else
+const slug = slugify;
 const CONCEPTS = [
   { term: "Actuator", text: "A motor, gearbox, position sensor and driver in one unit, commanded over a bus. Also called an integrated joint module.", guide: "choosing-an-actuator" },
   { term: "Back-drivability", text: "How easily the output can be turned by an outside force, which turns the motor back. Low gear ratios back-drive easily; high-ratio harmonic, cycloidal and spur drives resist it.", guide: "quasi-direct-drive" },

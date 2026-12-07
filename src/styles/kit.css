@@ -1,0 +1,815 @@
+/* The redesign kit (docs/design/v2, Kit-*-v2 boards), as global classes.
+   Every class starts with "k-" so it never meets the older global and scoped classes
+   (.chip, .panel, .card, .foot, .lede … are taken). Global, not scoped, so markup a page
+   passes into a kit component's slot is styled too. Tokens live in Base.astro (:root).
+   Documented in docs/design/KIT.md. */
+
+/* ---------- type ---------- */
+.k-tt {
+  margin: 0;
+  font: 400 64px/1.02 var(--serif);
+  letter-spacing: -0.025em;
+}
+.k-lede {
+  margin: 14px 0 0;
+  max-width: 640px;
+  font: 400 17px/26px var(--sans);
+  color: var(--label);
+}
+.k-h2 {
+  margin: 0;
+  font: 400 32px/1.1 var(--serif);
+  letter-spacing: -0.02em;
+}
+.k-lbl {
+  font: 500 11px/16px var(--mono);
+  color: var(--label);
+}
+/* long-form reading: guides and term pages */
+.k-read {
+  font: 400 18px/30px var(--serif);
+}
+.k-read h2 {
+  font: 400 28px/1.15 var(--serif);
+  letter-spacing: -0.015em;
+  margin: 44px 0 10px;
+}
+.k-read p,
+.k-read li {
+  margin: 0 0 14px;
+}
+/* a glossary term in running text: link it with termHref() */
+.k-term {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+/* an empty cell or value: a muted dot, never a dash or "n/a" */
+.k-z {
+  color: var(--hi);
+}
+
+/* ---------- links ---------- */
+.k-a,
+.k-mast a,
+.k-foot a,
+.k-card,
+.k-table a {
+  color: inherit;
+}
+.k-a:hover,
+.k-mast a:hover,
+.k-foot a:hover,
+.k-table a:hover,
+a.k-card:hover .k-card-bar {
+  color: var(--sel);
+}
+
+/* ---------- controls ---------- */
+.k-chip {
+  display: inline-block;
+  border: 1px solid var(--hi);
+  padding: 0 5px;
+  font: 500 11px/16px var(--mono);
+  color: var(--label);
+  text-decoration: none;
+  background: none;
+  white-space: nowrap;
+}
+.k-chip.live {
+  border-color: var(--text);
+  color: var(--text);
+}
+.k-chip.on {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.k-btn {
+  display: inline-block;
+  border: 1px solid var(--text);
+  padding: 5px 12px;
+  font: 500 12px/20px var(--mono);
+  text-decoration: none;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.k-btn:hover {
+  color: var(--sel);
+  border-color: var(--sel);
+}
+/* the one primary button per view */
+.k-btn.k-ink {
+  background: var(--text);
+  color: var(--bg);
+}
+.k-btn.k-ink:hover {
+  color: var(--bg);
+  outline: 2px solid var(--sel);
+  outline-offset: 2px;
+}
+.k-in {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--text);
+  background: var(--bg);
+  font: 500 12px/24px var(--mono);
+  color: var(--text);
+}
+.k-sel {
+  appearance: none;
+  border: 1px solid var(--text);
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%231a140e'/%3E%3C/svg%3E") no-repeat right 9px center;
+  padding: 2px 26px 2px 8px;
+  font: 500 12px/20px var(--mono);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ---------- panel: a framed box with a dark title bar ---------- */
+.k-panel {
+  border: 1px solid var(--text);
+  background: var(--surface);
+}
+.k-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+  padding: 0 8px;
+  background: var(--text);
+  color: var(--bg);
+  font: 500 12px/24px var(--mono);
+}
+.k-bar a,
+.k-bar .k-bar-note {
+  color: var(--bg);
+  opacity: 0.75;
+  text-decoration: none;
+}
+.k-bar a:hover {
+  opacity: 1;
+  color: var(--bg);
+}
+
+/* ---------- masthead (Base.astro) ---------- */
+.k-mast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  padding: 18px 0;
+}
+.k-logo {
+  font: 600 15px/20px var(--sans);
+  text-decoration: none;
+  margin-right: 6px;
+}
+.k-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  min-width: 0;
+  font: 400 13px/20px var(--mono);
+  color: var(--label);
+}
+.k-crumbs > *::before {
+  content: "▸";
+  margin-right: 8px;
+}
+.k-crumbs a {
+  text-decoration: none;
+}
+/* a long page name (a guide's title) must not push the nav onto its own row */
+.k-crumbs > * {
+  max-width: 28ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font: 400 13px/20px var(--sans);
+}
+.k-nav a {
+  color: var(--label);
+  text-decoration: none;
+  padding: 2px 0;
+}
+.k-nav a[aria-current="page"] {
+  color: var(--text);
+  box-shadow: 0 2px 0 var(--text);
+}
+.k-find {
+  position: relative;
+  margin-left: auto;
+}
+.k-find label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 300px;
+  max-width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--hi);
+  background: var(--surface);
+  font: 400 12px/28px var(--mono);
+  color: var(--label);
+}
+.k-find label:focus-within {
+  border-color: var(--text);
+}
+.k-find input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  font: 400 13px/28px var(--sans);
+  color: var(--text);
+  outline-offset: 6px;
+}
+.k-find input::-webkit-search-cancel-button {
+  display: none;
+}
+.k-find kbd {
+  border: 1px solid var(--line);
+  padding: 0 5px;
+  font: 500 11px/16px var(--mono);
+}
+.k-find ul {
+  position: absolute;
+  z-index: 40;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: -1px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--text);
+  background: var(--surface);
+}
+.k-find ul[hidden] {
+  display: none;
+}
+.k-find li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 5px 8px;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  font: 400 13px/20px var(--sans);
+}
+.k-find li:first-child a {
+  border-top: 0;
+}
+.k-find li a span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-find li a small {
+  font: 400 11px/20px var(--mono);
+  color: var(--label);
+}
+.k-find li a[aria-selected="true"] {
+  background: var(--raised);
+  color: var(--text);
+  box-shadow: inset 2px 0 0 var(--sel);
+}
+.k-find .k-find-none {
+  padding: 5px 8px;
+  font: 400 12px/20px var(--mono);
+  color: var(--label);
+}
+.k-edit {
+  border: 1px solid var(--text);
+  padding: 5px 10px;
+  font: 500 12px/18px var(--mono);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ---------- footer (Base.astro) ---------- */
+.k-foot {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 112px;
+  padding-top: 20px;
+  border-top: 1px solid var(--text);
+  font: 400 13px/22px var(--sans);
+}
+.k-foot a {
+  display: block;
+  color: var(--label);
+  text-decoration: none;
+}
+.k-foot .k-foot-k {
+  font: 500 11px/22px var(--mono);
+  color: var(--text);
+}
+.k-foot p {
+  margin: 0;
+  max-width: 300px;
+  font: 400 12px/18px var(--mono);
+  color: var(--label);
+}
+.k-foot p + p {
+  margin-top: 10px;
+}
+
+/* ---------- PageTitle ---------- */
+.k-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px;
+  padding-top: 44px;
+}
+.k-title > div:first-child {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+.k-title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Section ---------- */
+.k-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin: 44px 0 6px;
+}
+.k-section > .k-section-end {
+  margin-left: auto;
+}
+
+/* ---------- FilterBar ---------- */
+.k-fb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--text);
+  background: var(--surface);
+  font: 400 12px/20px var(--mono);
+  color: var(--label);
+}
+.k-fb .k-in {
+  width: 200px;
+}
+.k-fb-facet {
+  position: relative;
+}
+.k-fc {
+  border: 1px solid var(--hi);
+  background: var(--bg);
+  padding: 2px 8px;
+  font: 500 12px/20px var(--mono);
+  color: var(--text);
+  cursor: pointer;
+}
+.k-fc:hover {
+  border-color: var(--text);
+}
+.k-fc.on {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.k-fb-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 200px;
+  max-height: 320px;
+  overflow: auto;
+  padding: 6px 0;
+  border: 1px solid var(--text);
+  background: var(--surface);
+  font: 400 12px/20px var(--mono);
+  color: var(--text);
+}
+.k-fb-menu[hidden] {
+  display: none;
+}
+.k-fb-menu label {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.k-fb-menu label:hover {
+  background: var(--raised);
+}
+.k-fb-menu label small {
+  color: var(--label);
+}
+.k-fb-menu input[type="checkbox"] {
+  margin: 0;
+  accent-color: var(--text);
+}
+.k-fb-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.k-fb-range .k-in {
+  width: 80px;
+}
+.k-fb-clear {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: 400 12px/20px var(--mono);
+  color: var(--label);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.k-fb-clear[hidden] {
+  display: none;
+}
+.k-fb-count {
+  margin-left: auto;
+  color: var(--text);
+}
+
+/* ---------- ChartBand ---------- */
+.k-band-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: start;
+}
+.k-band-side {
+  align-self: stretch;
+  padding: 12px 14px;
+  border-left: 1px solid var(--line);
+}
+.k-band-side p {
+  margin: 8px 0 0;
+  font: 400 13px/20px var(--sans);
+  color: var(--label);
+}
+.k-tool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font: 400 12px/20px var(--mono);
+  color: var(--label);
+}
+@media (max-width: 760px) {
+  .k-band-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .k-band-side {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ---------- DataTable ---------- */
+.k-table-wrap {
+  overflow-x: auto;
+}
+.k-table-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 4px;
+  font: 400 11px/16px var(--mono);
+  color: var(--label);
+}
+.k-table-tools button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--label);
+  cursor: pointer;
+}
+.k-table-tools button[aria-pressed="true"] {
+  color: var(--text);
+  text-decoration: underline;
+}
+table.k-table {
+  border-collapse: collapse;
+  width: 100%;
+  font: 400 13px/20px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+table.k-table th {
+  padding: 8px 9px 6px;
+  text-align: right;
+  font: 600 11px/16px var(--mono);
+  color: var(--label);
+  border-bottom: 1px solid var(--text);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+table.k-table th small {
+  display: block;
+  font-weight: 400;
+  color: var(--hi);
+}
+table.k-table th button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+table.k-table th button:hover {
+  color: var(--text);
+}
+table.k-table th[aria-sort] {
+  color: var(--text);
+}
+table.k-table th[aria-sort="descending"] .k-th-label::before {
+  content: "↓ ";
+}
+table.k-table th[aria-sort="ascending"] .k-th-label::before {
+  content: "↑ ";
+}
+table.k-table td {
+  padding: 3px 9px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+table.k-table.roomy td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+table.k-table tr.pick td {
+  background: var(--raised);
+}
+table.k-table .l {
+  text-align: left;
+}
+/* the vendor column: plain text, label colour */
+table.k-table .v {
+  font: 400 14px/20px var(--sans);
+  color: var(--label);
+}
+/* the name column: the row's link */
+table.k-table .n {
+  font: 500 14px/20px var(--sans);
+}
+table.k-table .n a {
+  text-decoration: none;
+}
+table.k-table .k-chip + .k-chip {
+  margin-left: 3px;
+}
+table.k-table input[type="checkbox"] {
+  margin: 0;
+  accent-color: var(--text);
+}
+table.k-table tr[hidden] {
+  display: none;
+}
+/* an inline bar before a number, its width the value's share of the column's top */
+.k-db {
+  display: inline-block;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--text);
+  vertical-align: middle;
+}
+
+/* ---------- KeySpecs ---------- */
+.k-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--text);
+  background: var(--text);
+}
+.k-specs > div,
+.k-specs > a {
+  background: var(--bg);
+  padding: 7px 10px 9px;
+  text-decoration: none;
+}
+.k-specs .k-specs-k {
+  font: 500 11px/14px var(--mono);
+  color: var(--label);
+}
+.k-specs .k-specs-x {
+  font: 500 20px/26px var(--mono);
+}
+.k-specs .k-specs-x small {
+  font-size: 12px;
+  color: var(--label);
+}
+.k-specs .k-specs-s {
+  font: 400 11px/15px var(--mono);
+  color: var(--label);
+}
+
+/* ---------- Datasheet ---------- */
+.k-sheet {
+  columns: 2 420px;
+  column-gap: 28px;
+}
+.k-sheet.one {
+  columns: 1;
+}
+.k-sheet > .k-panel {
+  break-inside: avoid;
+  margin-bottom: 20px;
+}
+.k-dr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--line);
+  font: 400 14px/20px var(--sans);
+}
+.k-bar + .k-dr {
+  border-top: 0;
+}
+.k-dv {
+  font: 500 14px/20px var(--mono);
+  text-align: right;
+}
+.k-dv small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--label);
+}
+.k-dv sup {
+  margin-left: 4px;
+  font: 400 10px/1 var(--mono);
+  color: var(--label);
+}
+.k-dv sup a {
+  text-decoration: none;
+}
+
+/* ---------- Cards ---------- */
+.k-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+.k-cards.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.k-card {
+  display: block;
+  border: 1px solid var(--text);
+  background: var(--surface);
+  text-decoration: none;
+  min-width: 0;
+}
+.k-card-bar {
+  height: 22px;
+  padding: 0 8px;
+  background: var(--text);
+  color: var(--bg);
+  font: 500 11px/22px var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.k-card-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+}
+.k-card-specs div {
+  background: var(--surface);
+  padding: 5px 8px 4px;
+  font: 500 13px/18px var(--mono);
+}
+.k-card-specs span {
+  display: block;
+  font: 500 10px/14px var(--sans);
+  color: var(--label);
+}
+.k-card-note {
+  padding: 5px 8px 6px;
+  border-top: 1px solid var(--line);
+  font: 400 11px/15px var(--mono);
+  color: var(--label);
+}
+.k-card-note:first-child,
+.k-card-bar + .k-card-note.alone {
+  border-top: 0;
+}
+.k-card-photo {
+  height: 150px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.k-card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.k-card-photo.none {
+  display: grid;
+  place-items: center;
+  font: 400 12px/16px var(--mono);
+  color: var(--hi);
+}
+.k-card-body {
+  padding: 8px 10px 10px;
+}
+.k-card-name {
+  font: 600 15px/20px var(--sans);
+}
+.k-card-price {
+  font: 500 13px/20px var(--mono);
+}
+.k-card-meta {
+  font: 400 11px/16px var(--mono);
+  color: var(--label);
+}
+
+/* ---------- CompareTray ---------- */
+.k-tray {
+  position: sticky;
+  bottom: 12px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 10px 14px;
+  background: var(--text);
+  color: var(--bg);
+  font: 400 13px/20px var(--mono);
+}
+.k-tray[hidden] {
+  display: none;
+}
+.k-tray-names {
+  opacity: 0.75;
+  min-width: 0;
+}
+.k-tray-clear {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--bg);
+  opacity: 0.75;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.k-tray-go {
+  margin-left: auto;
+  padding: 3px 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+.k-tray-go:hover {
+  outline: 2px solid var(--sel);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .k-tt {
+    font-size: 44px;
+  }
+  .k-find {
+    margin-left: 0;
+    flex: 1 1 100%;
+  }
+  .k-find label {
+    width: 100%;
+  }
+  .k-foot {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,35 @@
+---
+// ChartBand (board Kit-Chart-v2): a framed band with a title bar; the chart goes in the default
+// slot on the left and a 250px side panel (slot "side") on the right, e.g. the card under the
+// pointer or a sentence on how to use the chart. Below 760px the side panel drops under the chart.
+// Slot "tools" is an optional toolbar line above the chart (axis pickers, class k-sel).
+// The chart itself is the page's: listen for "kit:filter" on the table to dim filtered-out dots.
+//   <ChartBand title="Peak torque vs mass" link={{ label: "expand ↗", href: "#" }}>
+//     <Explorer … />
+//     <Fragment slot="side"><div class="k-lbl">under the pointer</div>…</Fragment>
+//   </ChartBand>
+interface Props {
+  title: string;
+  /** a link at the right of the title bar */
+  link?: { label: string; href: string };
+  /** or a short note there instead */
+  note?: string;
+  /** anchor id for the band */
+  id?: string;
+}
+const { title, link, note, id } = Astro.props;
+---
+
+<section class="k-panel k-band" id={id}>
+  <div class="k-bar">
+    <span>{title}</span>
+    {link ? <a href={link.href}>{link.label}</a> : note && <span class="k-bar-note">{note}</span>}
+  </div>
+  <div class="k-band-body">
+    <div class="k-band-main">
+      {Astro.slots.has("tools") && <div class="k-tool" style="padding: 10px 12px 0"><slot name="tools" /></div>}
+      <slot />
+    </div>
+    {Astro.slots.has("side") && <div class="k-band-side"><slot name="side" /></div>}
+  </div>
+</section>
