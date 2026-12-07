@@ -12,18 +12,14 @@ interface Props {
   title: string;
   /** a link at the right of the title bar */
   link?: { label: string; href: string };
-  /** or a short note there instead */
-  note?: string;
-  /** anchor id for the band */
-  id?: string;
 }
-const { title, link, note, id } = Astro.props;
+const { title, link } = Astro.props;
 ---
 
-<section class="k-panel k-band" id={id}>
+<section class="k-panel k-band">
   <div class="k-bar">
     <span>{title}</span>
-    {link ? <a href={link.href}>{link.label}</a> : note && <span class="k-bar-note">{note}</span>}
+    {link && <a href={link.href}>{link.label}</a>}
   </div>
   <div class="k-band-body">
     <div class="k-band-main">

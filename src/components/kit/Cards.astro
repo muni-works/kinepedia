@@ -8,10 +8,10 @@
 import type { ActuatorTile, RobotTile } from "../../lib/kit";
 
 type Props =
-  | { kind: "actuator"; items: ActuatorTile[]; width?: number; layout?: "row" | "grid" }
-  | { kind: "robot"; items: RobotTile[]; width?: number; layout?: "row" | "grid" };
+  | { kind: "actuator"; items: ActuatorTile[]; layout?: "row" | "grid" }
+  | { kind: "robot"; items: RobotTile[]; layout?: "row" | "grid" };
 const { kind, items, layout = "row" } = Astro.props;
-const width = Astro.props.width ?? (kind === "actuator" ? 220 : 200);
+const width = kind === "actuator" ? 220 : 200;
 const w = layout === "row" ? `width: ${width}px` : undefined;
 ---
 

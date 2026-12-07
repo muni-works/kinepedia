@@ -9,13 +9,11 @@ import type { KeySpec } from "../../lib/kit";
 
 interface Props {
   items: KeySpec[];
-  /** caps the block's width, e.g. "520px"; full width by default */
-  max?: string;
 }
-const { items, max } = Astro.props;
+const { items } = Astro.props;
 ---
 
-<div class="k-specs" style={max ? `max-width: ${max}` : undefined}>
+<div class="k-specs">
   {
     items.map((s) => {
       const Tag = s.href ? "a" : "div";

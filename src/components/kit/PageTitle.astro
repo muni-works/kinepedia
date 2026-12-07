@@ -8,15 +8,13 @@ interface Props {
   title: string;
   /** one line, sentence case */
   lede?: string;
-  /** the heading level; h1 unless the page already has one */
-  as?: "h1" | "h2";
 }
-const { title, lede, as: Tag = "h1" } = Astro.props;
+const { title, lede } = Astro.props;
 ---
 
 <header class="k-title">
   <div>
-    <Tag class="k-tt">{title}</Tag>
+    <h1 class="k-tt">{title}</h1>
     {lede && <p class="k-lede">{lede}</p>}
   </div>
   {Astro.slots.has("actions") && <div class="k-title-actions"><slot name="actions" /></div>}
