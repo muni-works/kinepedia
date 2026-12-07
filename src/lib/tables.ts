@@ -55,6 +55,7 @@ export const ACTUATOR_FACETS: Facet[] = [
   { key: "bus", label: "Bus", kind: "set" },
   { key: "volt", label: "Voltage", kind: "set" },
   { key: "peak", label: "Peak", kind: "range", unit: "N·m" },
+  { key: "speed", label: "Speed", kind: "range", unit: "rpm" },
   { key: "mass", label: "Mass", kind: "range", unit: "g" },
   { key: "price", label: "Price", kind: "range", unit: "$" },
 ];

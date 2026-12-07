@@ -1,0 +1,100 @@
+---
+// Keeps a table page's filter state in its address, so other pages can link to it pre-filtered
+// and a filtered view can be shared. It reads the address once on load and tells the FilterBar
+// (kit:set, and its sort select), then writes every change back with history.replaceState.
+//   <UrlFilters for="actuators" facets={ACTUATOR_FACETS} sort={ACTUATOR_SORT} />
+// Address format (all optional; a GET form with these input names works too):
+//   q=<words>                     the name box
+//   <key>=a,b                     a set facet (or repeat the key); matched without case
+//   <key>_min=<n>&<key>_max=<n>   a range facet; an empty value is ignored
+//   sort=<key>&dir=asc|desc       the sort, left out while it is the page's default
+// e.g. /actuators/?peak_min=100&mass_max=1500&bus=can
+import type { Facet } from "../../lib/kit";
+
+interface Props {
+  for: string;
+  facets: Facet[];
+  sort?: { key: string; dir: "asc" | "desc" };
+}
+const { for: target, facets, sort } = Astro.props;
+const cfg = { target, facets: facets.map((f) => ({ key: f.key, kind: f.kind })), sort: sort ?? null };
+---
+
+<div hidden data-url-filters={JSON.stringify(cfg)}></div>
+
+<script>
+  type Cfg = { target: string; facets: { key: string; kind: "set" | "range" }[]; sort: { key: string; dir: string } | null };
+  type Detail = { filters: Record<string, string[] | { min?: number; max?: number }>; q: string; sort: { key: string; dir: string } | null };
+
+  document.querySelectorAll<HTMLElement>("[data-url-filters]").forEach((el) => {
+    const cfg = JSON.parse(el.dataset.urlFilters!) as Cfg;
+    const table = document.getElementById(cfg.target) as (HTMLElement & { kitFilter?: Detail }) | null;
+    if (!table) return;
+    const bar = document.querySelector<HTMLElement>(`[data-kit-filter*='"target":"${CSS.escape(cfg.target)}"']`) ?? document;
+    let reading = true;
+
+    const read = () => {
+      const p = new URLSearchParams(location.search);
+      const set = (detail: object) => table.dispatchEvent(new CustomEvent("kit:set", { detail }));
+      const q = p.get("q");
+      if (q) set({ q });
+      cfg.facets.forEach((f) => {
+        if (f.kind === "set") {
+          const asked = p.getAll(f.key).flatMap((v) => v.split(",")).map((v) => v.trim().toLowerCase()).filter(Boolean);
+          if (!asked.length) return;
+          // the choices are the values on the rows; match them without case ("can" is "CAN")
+          const boxes = [...bar.querySelectorAll<HTMLInputElement>(`[data-facet="${CSS.escape(f.key)}"] input[type=checkbox]`)];
+          const values = boxes.map((b) => b.value).filter((v) => asked.includes(v.toLowerCase()));
+          if (values.length) set({ key: f.key, values });
+        } else {
+          const n = (k: string) => {
+            const v = p.get(k);
+            return v === null || v.trim() === "" || Number.isNaN(Number(v)) ? null : Number(v);
+          };
+          const [min, max] = [n(`${f.key}_min`), n(`${f.key}_max`)];
+          if (min !== null || max !== null) set({ key: f.key, min, max });
+        }
+      });
+      const key = p.get("sort");
+      const select = bar.querySelector<HTMLSelectElement>("[data-sort]");
+      if (key && select) {
+        const dir = p.get("dir") === "asc" || p.get("dir") === "desc" ? p.get("dir") : null;
+        const option = [...select.options].find((o) => (dir ? o.value === `${key}:${dir}` : o.value.startsWith(`${key}:`)));
+        if (option) {
+          select.value = option.value;
+          select.dispatchEvent(new Event("change"));
+        }
+      }
+    };
+
+    const write = (d: Detail) => {
+      if (reading) return;
+      const p = new URLSearchParams();
+      if (d.q.trim()) p.set("q", d.q.trim());
+      Object.entries(d.filters).forEach(([key, v]) => {
+        if (Array.isArray(v)) p.set(key, v.join(","));
+        else {
+          if (v.min !== undefined) p.set(`${key}_min`, String(v.min));
+          if (v.max !== undefined) p.set(`${key}_max`, String(v.max));
+        }
+      });
+      if (d.sort && (d.sort.key !== cfg.sort?.key || d.sort.dir !== cfg.sort?.dir)) {
+        p.set("sort", d.sort.key);
+        p.set("dir", d.sort.dir);
+      }
+      const qs = p.toString();
+      const url = `${location.pathname}${qs ? `?${qs}` : ""}${location.hash}`;
+      if (url !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(history.state, "", url);
+    };
+
+    table.addEventListener("kit:filter", (e) => write((e as CustomEvent<Detail>).detail));
+    // start once the filter bar has run (it leaves its first state on the table)
+    const start = () => {
+      read();
+      reading = false;
+      if (table.kitFilter) write(table.kitFilter);
+    };
+    if (table.kitFilter) start();
+    else table.addEventListener("kit:filter", start, { once: true });
+  });
+</script>
