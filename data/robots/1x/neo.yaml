@@ -93,10 +93,12 @@ chips:
     source: 1x_tech_2
     quote: Compute Chipset 1X NEO Cortex (Nvidia Jetson Thor) AI Compute Up to 2070 FP4 TFLOPS
 sensors:
-  - label: 4 beamforming microphones
+  - part: sensors/microphone
+    label: 4 beamforming microphones
     source: 1x_tech_2
     quote: Microphone 4 beamforming microphones
-  - label: Dual 8.85MP 90Hz Stereo Fisheye
+  - part: sensors/stereo-camera
+    label: Dual 8.85MP 90Hz Stereo Fisheye
     where: camera
     source: 1x_tech_2
     quote: Camera Dual 8.85MP 90Hz Stereo Fisheye
@@ -105,10 +107,12 @@ sensors:
     source: 1x_tech_2
     quote: IMUs Linkwise differential (velocity and accelerations)
 models:
-  - label: Redwood AI
+  - part: models/redwood-ai
+    label: Redwood AI
     source: 1x_tech_2
     quote: 'Redwood AI NEO’s vision language model for learning and performing chores around the house.'
-  - label: Built-in LLM
+  - part: models/large-language-model
+    label: Built-in LLM
     source: 1x_tech_2
     quote: Built-in LLM Interaction with NEO is driven by its built-in large language model, capable of understanding, reasoning, and conversing.
 notes: Legged home humanoid.

@@ -196,7 +196,8 @@ actuators:
     source: github_com_unitree_rl_lab
     quote: 'UNITREE_G1_23DOF_CFG = UnitreeArticulationCfg( ... "N5020-16-parallel": ImplicitActuatorCfg( ... joint_names_expr=[".*ankle.*"],'
 chips:
-  - label: 8-core high-performance CPU
+  - part: chips/cpu
+    label: 8-core high-performance CPU
     source: unitree_com
     quote: Basic Computing Power 8-core high-performance CPU 8-core high-performance CPU
   - part: chips/jetson-orin-nx
@@ -242,7 +243,8 @@ sensors:
     label: 4 Microphone Array
     source: unitree_com
     quote: 4 Microphone Array YES YES
-  - label: tactile sensor arrays
+  - part: sensors/tactile-sensor
+    label: tactile sensor arrays
     where: EDU version; optional on the Dex3-1 hand
     source: unitree_com
     quote: Dex3-1 can optionally be installed with tactile sensor arrays
@@ -252,19 +254,23 @@ sensors:
     source: unitree_com
     quote: Joint Encoder Dual encoder Dual encoder
 models:
-  - label: GPT model
+  - part: models/large-language-model
+    label: GPT model
     where: voice assistant; needs an internet connection
     source: support_unitree_com_voice_assistant
     quote: The GPT model (firmware version ≥1.3.0) has been connected to the G1 device.
-  - label: ASR (Automatic Speech Recognition)
+  - part: models/speech-recognition
+    label: ASR (Automatic Speech Recognition)
     where: local offline
     source: support_unitree_com_vui
     quote: ASR (Automatic Speech Recognition), default non - streaming model, local offline.
-  - label: TTS (Text - to - Speech)
+  - part: models/text-to-speech
+    label: TTS (Text - to - Speech)
     where: local offline
     source: support_unitree_com_vui
     quote: TTS (Text - to - Speech), local offline.
-  - label: G1 pre-trained model
+  - part: models/makers-own-model
+    label: G1 pre-trained model
     maker: Unitree
     where: reinforcement-learning policy in unitree_rl_gym
     source: github_com_unitree_rl_gym
@@ -299,7 +305,8 @@ software:
     where: EDU version; Jetson Orin NX factory image
     source: support_unitree_com_faq
     quote: "G1 NX Factory Image Name: g1_nx_Jetpack5.1.1_20250930.img.bz2"
-  - label: Jetson Linux 38.2.1 (Ubuntu-based)
+  - part: software/jetson-linux
+    label: Jetson Linux 38.2.1 (Ubuntu-based)
     maker: NVIDIA
     where: optional Thor Backpack accessory
     source: support_unitree_com_about
@@ -326,7 +333,8 @@ software:
     maker: Unitree
     source: github_com_unitree_rl_mjlab
     quote: currently supporting Unitree GO2, A2, AS2, G1, R1, H1_2, H2 and H2X.
-  - label: unitree_lerobot
+  - part: software/unitree-lerobot
+    label: unitree_lerobot
     maker: Unitree
     where: with Dex1 and Dex3 end effectors
     source: github_com_unitree_il_lerobot

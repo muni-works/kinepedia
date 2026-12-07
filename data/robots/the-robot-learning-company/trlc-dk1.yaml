@@ -33,11 +33,13 @@ prices:
     availability: backorder
     note: bimanual system (LeRobot-native bimanual teleoperation kit), not a single arm
 sensors:
-  - label: wrist camera
+  - part: sensors/camera
+    label: wrist camera
     where: follower arm
     source: docs_robot_learning_co_setup
     quote: every follower arm needs two USB cables; one for CAN adapter and one for the wrist camera
-  - label: Context Camera
+  - part: sensors/camera
+    label: Context Camera
     where: included accessory; external to the arms
     source: docs_robot_learning_co_setup
     quote: Context Camera (incl. 3m USB 3.0 cable)

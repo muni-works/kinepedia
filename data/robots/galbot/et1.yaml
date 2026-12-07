@@ -64,7 +64,8 @@ prices:
     availability: unknown
     note: 旗舰版 (Flagship); media report
 chips:
-  - label: RK3588 + RDK X5
+  - part: chips/rk3588
+    label: RK3588 + RDK X5
     where: '主控芯片 (main processor)'
     source: galbot_com
     quote: '主控芯片 Main Processor RK3588 + RDK X5'
@@ -73,7 +74,8 @@ chips:
     where: 'Pro (专业版) only'
     source: galbot_com
     quote: 'Pro: Orin Nano 40TOPS Flagship: NX 100TOPS'
-  - label: NX 100TOPS
+  - part: chips/ai-compute-module
+    label: NX 100TOPS
     where: 'Flagship (旗舰版) only'
     source: galbot_com
     quote: 'Pro: Orin Nano 40TOPS Flagship: NX 100TOPS'
@@ -83,7 +85,8 @@ sensors:
     source: galbot_com
     quote: '视觉感知 Visual Perception 双目摄像头 Stereo Camera'
 models:
-  - label: '亿级参数动作大模型'
+  - part: models/makers-own-model
+    label: '亿级参数动作大模型'
     source: galbot_com
     quote: '搭载 亿级参数动作大模型 Powered by a 100M-Scale Motion Foundation Model'
 notes: Legged (bipedal) entertainment humanoid. Vendor 'Buy Now' links to JD.com. Prices come from a QbitAI article ('银河通用消费级机器人开卖了，7.9万起售'), not a vendor page.

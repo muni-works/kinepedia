@@ -19,7 +19,8 @@ sources:
     retrieved: 2026-12-07
 specs: {}
 chips:
-  - label: NI myRIO
+  - part: chips/ni-myrio
+    label: NI myRIO
     maker: National Instruments
     where: main onboard microprocessor
     source: pmc_ncbi_nlm_nih_gov
@@ -31,12 +32,14 @@ chips:
     source: pmc_ncbi_nlm_nih_gov
     quote: The real-time machine-learning model runs on a comicroprocessor (Jetson Nano, NVIDIA, USA)
 sensors:
-  - label: MPU9250
+  - part: sensors/mpu9250
+    label: MPU9250
     maker: InvenSense
     where: six-axis IMUs on the thigh bar and shank bar of each leg
     source: pmc_ncbi_nlm_nih_gov
     quote: Two six-axis IMUs (MPU9250, InvenSense, USA) are mounted on each leg of the exoskeleton- one on the thigh bar and another on the shank bar.
-  - label: 12-bit rotary encoder
+  - part: sensors/encoder
+    label: 12-bit rotary encoder
     where: in the motor driver
     source: pmc_ncbi_nlm_nih_gov
     quote: A 12-bit rotary encoder installed in the motor driver measures both the actuator angle and angular velocity.
@@ -46,11 +49,13 @@ sensors:
     source: pmc_ncbi_nlm_nih_gov
     quote: the most recent heel contact detected by two FSRs, attached to the bottom of the shoes of each leg
 models:
-  - label: gait phase estimator (CNN)
+  - part: models/gait-estimator
+    label: gait phase estimator (CNN)
     where: Jetson Nano
     source: pmc_ncbi_nlm_nih_gov
     quote: The gait phase estimator model architecture consists of six one-dimensional convolutional layers and four fully connected layers.
-  - label: slope estimator (CNN)
+  - part: models/gait-estimator
+    label: slope estimator (CNN)
     where: Jetson Nano
     source: pmc_ncbi_nlm_nih_gov
     quote: our CNN architecture for the slope estimator consisted of two one-dimensional convolutional layers, two one-dimensional average pooling layers, and two fully connected layers

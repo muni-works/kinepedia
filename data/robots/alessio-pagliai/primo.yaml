@@ -68,12 +68,14 @@ chips:
     where: design; not built yet
     source: github_com_bom
     quote: Only onboard computer for perception, policy, state estimation and the 250 Hz RobStride target-refresh process.
-  - label: T5000 module
+  - part: chips/jetson-thor
+    label: T5000 module
     where: inside the Jetson AGX Thor Developer Kit; design, not built yet
     source: github_com_bom
     quote: T5000 module power configurable from 40 to 130 W.
 sensors:
-  - label: RealSense D436
+  - part: sensors/realsense-d436
+    label: RealSense D436
     where: head camera; design, not built yet
     source: github_com_scheme
     quote: RealSense D436 head camera (USB 3, direct; keep off the hub)
@@ -82,17 +84,20 @@ sensors:
     where: inside the RealSense D436; design, not built yet
     source: github_com_bom
     quote: RealSense D436 depth camera with RGB and IMU
-  - label: MOT0110_0 PhidgetSpatial Precision 3/3/3
+  - part: sensors/phidgetspatial-precision-3-3-3
+    label: MOT0110_0 PhidgetSpatial Precision 3/3/3
     maker: Phidgets
     where: pelvis IMU; design, not built yet
     source: github_com_bom
     quote: Phidgets MOT0110_0 PhidgetSpatial Precision 3/3/3 pelvis IMU
-  - label: onboard microphone
+  - part: sensors/microphone
+    label: onboard microphone
     where: on the Waveshare USB TO AUDIO sound card; design, not built yet
     source: github_com_bom
     quote: one USB 2.0 audio device with an onboard microphone, stereo codec and PH2.0 speaker connector
 models:
-  - label: kneehard_model_2999.pt
+  - part: models/locomotion-policy
+    label: kneehard_model_2999.pt
     where: walking policy trained in simulation; not yet ready for the real robot
     source: github_com_readme
     quote: the policy `kneehard_model_2999.pt` with the exact parameters it was trained with
@@ -107,11 +112,13 @@ software:
     where: walking-policy training in simulation
     source: github_com_readme
     quote: Walking is trained in Isaac Sim 5.1 / Isaac Lab 2.3.2 with RSL-RL PPO
-  - label: RSL-RL PPO
+  - part: software/rsl-rl
+    label: RSL-RL PPO
     where: walking-policy training in simulation
     source: github_com_readme
     quote: Walking is trained in Isaac Sim 5.1 / Isaac Lab 2.3.2 with RSL-RL PPO
-  - label: SocketCAN
+  - part: software/socketcan
+    label: SocketCAN
     where: CAN buses to the motors; design, not built yet
     source: github_com_bom
     quote: Use the STM32F072 CANable-MKS 1.0-compatible isolated model with candleLight/gs_usb and SocketCAN

@@ -108,7 +108,11 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
       <div>
         <div class="k-foot-k">{SITE.name}</div>
         <p>{SITE.tagline[0].toUpperCase() + SITE.tagline.slice(1)}, with a source for every value.</p>
-        <p><a href="https://muni.works" style="display: inline">{SITE.steward}</a></p>
+        <p>
+          <a href="https://muni.works" style="display: inline-block" aria-label={SITE.steward} title={SITE.steward}>
+            <img src="/muni-squiggle-on-light.svg" alt={SITE.steward} width="57" height="24" style="display: block" />
+          </a>
+        </p>
       </div>
       <div>
         <div class="k-foot-k">Data</div>

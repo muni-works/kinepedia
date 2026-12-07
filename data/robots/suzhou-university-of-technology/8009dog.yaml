@@ -35,7 +35,8 @@ sensors:
     source: github_com_ahrs_task
     quote: "JY901_Read(&Now_Angle);"
 software:
-  - label: FreeRTOS Kernel V10.2.1
+  - part: software/freertos
+    label: FreeRTOS Kernel V10.2.1
     where: STM32F427 firmware
     source: github_com_freertosconfig
     quote: FreeRTOS Kernel V10.2.1

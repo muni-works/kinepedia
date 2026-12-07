@@ -164,7 +164,7 @@ for (const file of robotFiles) {
     for (const [k, cs] of Object.entries(doc.specs ?? {})) cs.forEach((c, i) => (ref(c.source, `specs.${k}[${i}]`), !c.quote && errors.push(`specs.${k}[${i}]: claimed value needs a quote`)));
     (doc.prices ?? []).forEach((p, i) => ref(p.source, `prices[${i}]`));
     (doc.actuators ?? []).forEach((x, i) => ref(x.source, `actuators[${i}]`));
-    for (const kind of ["chips", "sensors", "models", "software"] as const) (doc[kind] ?? []).forEach((x, i) => (ref(x.source, `${kind}[${i}]`), x.part && !(partIds.has(x.part) && x.part.startsWith(`${kind}/`)) && errors.push(`${kind}[${i}]: unknown part "${x.part}"`)));
+    for (const kind of ["chips", "sensors", "models", "software"] as const) (doc[kind] ?? []).forEach((x, i) => (ref(x.source, `${kind}[${i}]`), !x.part ? errors.push(`${kind}[${i}]: "${x.label}" has no part; add a record under data/parts/${kind}/ (generic: true if the source names no make or model) and run scripts/link-parts.ts`) : !(partIds.has(x.part) && x.part.startsWith(`${kind}/`)) && errors.push(`${kind}[${i}]: unknown part "${x.part}"`)));
     for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
   }
   if (errors.length) {

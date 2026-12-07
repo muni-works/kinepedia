@@ -105,7 +105,8 @@ chips:
     source: limxdynamics_com
     quote: Computing Configuration (SoC / RAM / Storage) Motion Control (RK3588/8G/64G) Perception (Orin NX (157TOPS)/16G/1T)
 sensors:
-  - label: Self-Developed IMU
+  - part: sensors/imu
+    label: Self-Developed IMU
     source: limxdynamics_com
     quote: Perception Sensors Self-Developed IMU 6-Axis 6-Axis
   - part: sensors/depth-camera
@@ -134,7 +135,8 @@ software:
     where: supported simulation platform
     source: limxdynamics_com_2
     quote: 'Supports Major Simulation Platforms: NVIDIA Isaac Sim, Mujoco, Gazebo, etc.'
-  - label: Modular SDK
+  - part: software/sdk
+    label: Modular SDK
     source: limxdynamics_com_2
     quote: Supports Full Python Development Provides Modular SDK Open Upper and Lower Level APIs
 documents:

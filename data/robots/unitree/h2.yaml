@@ -123,7 +123,8 @@ prices:
     availability: unknown
     note: H2 base; also listed in shop.unitree.com at 29900.00 but marked unavailable ("available":false); EDU is Contact Sales
 chips:
-  - label: 2070 TOPS chip
+  - part: chips/ai-compute-module
+    label: 2070 TOPS chip
     source: unitree_com
     quote: Powered by a 2070 TOPS chip, it supports diverse intelligent models
   - part: chips/intel-core-i5
@@ -148,13 +149,20 @@ chips:
     source: support_unitree_com_about
     quote: Computing Module Jetson Thor（T5000） Jetson Orin NX（16GB）
 sensors:
-  - label: Humanoid Binocular Camera with Wide Field of View
+  - part: sensors/stereo-camera
+    label: Humanoid Binocular Camera with Wide Field of View
     source: unitree_com
     quote: Sensing Sensor Humanoid Binocular Camera with Wide Field of View Humanoid Binocular Camera with Wide Field of View
-  - label: GMSL cameras such as wrist cameras
+  - part: sensors/camera
+    label: GMSL cameras such as wrist cameras
     where: H2 EDU; optional, connected externally, needs PC3
     source: support_unitree_com_gmsl
     quote: The H2 edu robot offers PC3 as an optional accessory. Its binocular camera remains a network camera, and GMSL cameras such as wrist cameras can be externally connected.
+  - part: sensors/shf3l-camera
+    label: SHF3L Camera
+    where: H2 EDU; optional wrist camera, connected externally, needs PC3
+    source: support_unitree_com_gmsl
+    quote: Instructions for Using SHF3L Camera (Wrist Camera)
   - part: sensors/microphone-array
     label: Four-microphone array
     where: upper body
@@ -165,11 +173,13 @@ sensors:
     source: support_unitree_com_basic_services
     quote: IMUState_ H2 IMU Status
 models:
-  - label: ASR (Automatic Speech Recognition)
+  - part: models/speech-recognition
+    label: ASR (Automatic Speech Recognition)
     where: local offline
     source: support_unitree_com_vui
     quote: ASR (Automatic Speech Recognition), default non-streaming model, local offline.
-  - label: TTS (Text-to-Speech)
+  - part: models/text-to-speech
+    label: TTS (Text-to-Speech)
     where: local offline
     source: support_unitree_com_vui
     quote: TTS (Text-to-Speech), local offline synthesis with optional voice characters, supporting both Chinese and English.

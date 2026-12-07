@@ -5,6 +5,7 @@
 // quoted words are the row's tooltip. Panels with nothing on record are left out.
 //   <OnBoard record={rec} />
 import type { RobotRecord, RobotPart } from "../../lib/data";
+import { partHref } from "../../lib/routes";
 
 interface Props {
   record: RobotRecord;
@@ -32,7 +33,13 @@ const groups = (
             return (
               <div class="k-dr" title={`“${x.quote}”`}>
                 <span>
-                  {x.label}
+                  {x.part ? (
+                    <a class="k-a" href={partHref(x.part)} style="text-decoration: none">
+                      {x.label}
+                    </a>
+                  ) : (
+                    x.label
+                  )}
                   {x.maker && <small class="mk"> {x.maker}</small>}
                   {x.where && <small class="wh">{x.where}</small>}
                 </span>

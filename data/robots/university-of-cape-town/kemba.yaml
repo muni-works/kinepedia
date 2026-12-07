@@ -28,16 +28,19 @@ specs:
       conditions:
         note: excluding the boom arm
 chips:
-  - label: Speedgoat real-time target machine
+  - part: chips/speedgoat-real-time-target-machine
+    label: Speedgoat real-time target machine
     where: external
     source: chrismailer_github_io
     quote: controller executes at a fixed frequency of 1 kHz on an external Speedgoat real-time target machine
 sensors:
-  - label: Festo SDAT-MHS
+  - part: sensors/festo-sdat-mhs
+    label: Festo SDAT-MHS
     where: each knee piston; linear hall effect position sensor
     source: chrismailer_github_io
     quote: Each piston is fitted with a high resolution linear hall effect position sensor (Festo SDAT-MHS)
-  - label: accelerometer
+  - part: sensors/accelerometer
+    label: accelerometer
     where: end of the support boom
     source: chrismailer_github_io
     quote: an accelerometer mounted to the end which is fused with a Kalman Filter

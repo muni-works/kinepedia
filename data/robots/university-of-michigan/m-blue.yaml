@@ -30,13 +30,15 @@ chips:
     source: arxiv_org
     quote: communicates via USB to a central Raspberry Pi 3B+ embedded computer (Raspberry Pi Foundation, Cambridge, United Kingdom) in a 300 Hz real-time loop
 sensors:
-  - label: 3DM-GX5-25
+  - part: sensors/3dm-gx5-25
+    label: 3DM-GX5-25
     maker: LORD Microstrain
     where: thigh segment of the orthosis
     source: arxiv_org
     quote: an inertial measurement system (3DM-GX5-25, LORD Microstrain, Vermont, USA) that provides a global rotation matrix for the the orientation of the thigh segment of the orthosis
 software:
-  - label: Python application programming interface
+  - part: software/sdk
+    label: Python application programming interface
     where: Dephy FASTER motor driver system
     source: arxiv_org
     quote: The associated software application programming interface allows us to control the actuator in Python.

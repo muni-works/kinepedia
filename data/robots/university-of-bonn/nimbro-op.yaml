@@ -40,15 +40,18 @@ specs:
       stated_unit: count
       quote: 20 networked actuators (Robotis Dynamixel)
 chips:
-  - label: Zotac ZBOX nano XS
+  - part: chips/zotac-zbox-nano-xs
+    label: Zotac ZBOX nano XS
     where: robot PC
     source: ais_uni_bonn_de
     quote: Dual-Core PC (Zotac ZBOX nano XS)
-  - label: AMD E-450 processor
+  - part: chips/amd-e-450
+    label: AMD E-450 processor
     where: robot PC
     source: ais_uni_bonn_de
     quote: AMD E-450 processor (2x1.65GHz)
-  - label: Robotis CM-730 controller
+  - part: chips/cm-730
+    label: Robotis CM-730 controller
     source: ais_uni_bonn_de
     quote: Inertial sensors (in Robotis CM-730 controller)
 sensors:
@@ -56,23 +59,28 @@ sensors:
     label: Logitech C905
     source: ais_uni_bonn_de
     quote: Wide-angle camera (Logitech C905)
-  - label: 3-axis accelerometer
+  - part: sensors/accelerometer
+    label: 3-axis accelerometer
     where: in the Robotis CM-730 controller
     source: ais_uni_bonn_de
     quote: Inertial sensors (in Robotis CM-730 controller) 3-axis accelerometer
-  - label: 3-axis gyro
+  - part: sensors/gyroscope
+    label: 3-axis gyro
     where: in the Robotis CM-730 controller
     source: ais_uni_bonn_de
     quote: 3-axis accelerometer 3-axis gyro
 software:
-  - label: Linux or Windows
+  - part: software/linux
+    label: Linux or Windows
     where: robot PC
     source: ais_uni_bonn_de
     quote: The robot PC can run Linux or Windows.
-  - label: ROS-based software framework
+  - part: software/ros
+    label: ROS-based software framework
     source: ais_uni_bonn_de
     quote: We developed a ROS-based software framework for the robot providing functionality for hardware abstraction, visual perception, and behavior generation.
-  - label: DARwIn-OP open-source software
+  - part: software/darwin-op-open-source-software
+    label: DARwIn-OP open-source software
     maker: Robotis
     where: initial Linux-based release, modified for NimbRo-OP
     source: ais_uni_bonn_de

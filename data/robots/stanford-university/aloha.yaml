@@ -47,15 +47,18 @@ models:
     source: arxiv_org
     quote: we develop a simple yet novel algorithm, Action Chunking with Transformers (ACT), which learns a generative model over action sequences.
 software:
-  - label: Ubuntu 18.04 + ROS 1 noetic
+  - part: software/ubuntu
+    label: Ubuntu 18.04 + ROS 1 noetic
     where: tested
     source: github_com_readme
     quote: Ubuntu 18.04 + ROS 1 noetic
-  - label: Ubuntu 20.04 + ROS 1 noetic
+  - part: software/ubuntu
+    label: Ubuntu 20.04 + ROS 1 noetic
     where: tested
     source: github_com_readme
     quote: Ubuntu 20.04 + ROS 1 noetic
-  - label: interbotix software
+  - part: software/interbotix-software
+    label: interbotix software
     source: github_com_readme
     quote: 'Install ROS and interbotix software following https://docs.trossenrobotics.com/interbotix_xsarms_docs/'
 documents:

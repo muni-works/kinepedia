@@ -35,7 +35,8 @@ chips:
     source: arxiv_org
     quote: receives IMU measurements through an ESP32 (Espressif Systems)
 sensors:
-  - label: BNO085 IMUs
+  - part: sensors/bno085
+    label: BNO085 IMUs
     maker: Adafruit Industries
     where: two on the thigh cuffs, a third on the torso
     source: arxiv_org
@@ -47,7 +48,8 @@ sensors:
     source: arxiv_org
     quote: A chest-mounted RealSense D435i (Intel, USA) provides stereo and inertial measurements for navigation.
 models:
-  - label: LSTM-based gait-state classifier
+  - part: models/gait-estimator
+    label: LSTM-based gait-state classifier
     where: runs on the Jetson from two thigh-IMU pitch signals
     source: arxiv_org
     quote: A bilateral LSTM-based gait-state classifier uses two thigh-mounted IMUs to identify gait states
@@ -57,7 +59,8 @@ software:
     where: Jetson Orin Nano
     source: arxiv_org
     quote: A Jetson Orin Nano (NVIDIA, USA) running ROS 2 Humble
-  - label: RTAB-Map
+  - part: software/rtab-map
+    label: RTAB-Map
     where: mapping and localization with the chest camera
     source: arxiv_org
     quote: During navigation, RTAB-Map localized against the saved map

@@ -5,6 +5,7 @@
 // the robots nearest in price, the sources the numbers point to, and the edit line.
 import { actuatorHref, robotHref, vendorHref, ROBOTS } from "../../lib/routes";
 import Base from "../../layouts/Base.astro";
+import { robotSummary } from "../../lib/summary";
 import { robots, TYPE_LABEL, AVAILABILITY_LABEL, type Robot } from "../../lib/robots";
 import { shortVendor } from "../../lib/data";
 import { headline, topTorque, fmt } from "../../lib/headline";
@@ -102,7 +103,7 @@ const nearRows: Row[] = near.map((r) => {
 });
 const typeWord = rec.type === "other" ? null : `${TYPE_LABEL[rec.type]}s`;
 
-const description = `${rec.vendor} ${robot.name}: price, datasheet${joints.length ? ", the actuators inside" : ""} and sources.`;
+const description = robotSummary(rec, robot.name, joints.length);
 const path = `data/robots/${rec.id}.yaml`;
 ---
 
@@ -124,6 +125,7 @@ const path = `data/robots/${rec.id}.yaml`;
     store={storeLink(rec, rec.vendor)}
     compare={{ label: "Compare", href: ROBOTS }}
     specs={specs}
+    summary={description}
   >
     <Gallery alt={robot.name} robot={{ slug: robot.slug, photo }} drawing={plate ? "#inside" : undefined} />
   </ProductTop>

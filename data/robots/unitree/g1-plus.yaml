@@ -74,7 +74,8 @@ prices:
     availability: unknown
     note: G1+ base; G1+ EDU is 'Contact sales'; tax and shipping excluded
 chips:
-  - label: 8-Core high-performance CPU
+  - part: chips/cpu
+    label: 8-Core high-performance CPU
     source: unitree_com
     quote: Basic Computing Power 8-Core high-performance CPU 8-Core high-performance CPU
   - part: chips/jetson-orin-nx
@@ -94,7 +95,8 @@ sensors:
     where: head
     source: support_unitree_com_about
     quote: The G1+ head is equipped with a binocular camera
-  - label: chest wide-angle camera
+  - part: sensors/camera
+    label: chest wide-angle camera
     where: chest
     source: unitree_com
     quote: Sensing Sensors Binocular camera+chest wide-angle camera+3D laser radar Binocular camera+chest wide-angle camera+3D laser radar
@@ -103,14 +105,17 @@ sensors:
     where: head
     source: support_unitree_com_about
     quote: The G1+ head is equipped with the LIVOX-MID360 LiDAR
-  - label: Head-integrated tactile sensors
+  - part: sensors/tactile-sensor
+    label: Head-integrated tactile sensors
     where: head
     source: unitree_com
     quote: Head-integrated tactile sensors; tap to initiate dialogue and trigger motion
-  - label: 6-Microphone Array (4 Front + 2 Rear)
+  - part: sensors/microphone-array
+    label: 6-Microphone Array (4 Front + 2 Rear)
     source: unitree_com
     quote: 6-Microphone Array (4 Front + 2 Rear), Precise DOA Sound Source Localization
-  - label: external wireless microphones
+  - part: sensors/microphone
+    label: external wireless microphones
     where: optional
     source: unitree_com
     quote: Supports external wireless microphones

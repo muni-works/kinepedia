@@ -67,33 +67,40 @@ prices:
     availability: unknown
     note: per unit
 chips:
-  - label: 100 TOPS GPU Computing Power
+  - part: chips/ai-compute-module
+    label: 100 TOPS GPU Computing Power
     where: 'Bipedal and Wheeled Development Versions; Forerunner K2 product page, which does not use the Bumblebee name'
     source: gotokepler_com
     quote: 100 TOPS GPU Computing Power
 sensors:
-  - label: 6-axis force sensors
+  - part: sensors/force-torque-sensor
+    label: 6-axis force sensors
     where: '2 on the Bipedal and Wheeled Development Versions; Forerunner K2 product page, which does not use the Bumblebee name'
     source: gotokepler_com
     quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
-  - label: Flexible sensors
+  - part: sensors/tactile-sensor
+    label: Flexible sensors
     where: Forerunner K2 product page, which does not use the Bumblebee name
     source: gotokepler_com
     quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
-  - label: pure vision system
+  - part: sensors/camera
+    label: pure vision system
     where: Forerunner K2 product page, which does not use the Bumblebee name
     source: gotokepler_com
     quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
-  - label: inertial sensors
+  - part: sensors/imu
+    label: inertial sensors
     where: Forerunner K2 product page, which does not use the Bumblebee name
     source: gotokepler_com
     quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
-  - label: Auditory Sensor
+  - part: sensors/microphone
+    label: Auditory Sensor
     where: Forerunner K2 product page, which does not use the Bumblebee name
     source: gotokepler_com
     quote: Auditory Sensor
 software:
-  - label: Nebula System
+  - part: software/nebula-system
+    label: Nebula System
     where: Forerunner K2 product page, which does not use the Bumblebee name
     source: gotokepler_com
     quote: Self-developed Nebula System High-fidelity simulation of the real world. Modular integration of motion, vision, and voice functions.

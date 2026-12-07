@@ -58,11 +58,13 @@ software:
     where: simulation
     source: github_com_mujoco
     quote: This repository provides a working setup for MuJoCo-based robotic simulation
-  - label: Pinocchio
+  - part: software/pinocchio
+    label: Pinocchio
     where: simulation environment
     source: github_com_mujoco
     quote: Install Pinocchio from conda-forge
-  - label: 达妙Python库
+  - part: software/damiao-python-library
+    label: 达妙Python库
     where: Python motor library (DM_CAN.py)
     source: github_com_damiao_controller
     quote: 达妙Python库 ... 该库支持MAC,Linux,Windows三个平台

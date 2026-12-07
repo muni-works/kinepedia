@@ -3,23 +3,28 @@
 // uses; a part record gathers the labels that mean the same thing (scripts/link-parts.ts).
 import { parts, robotRecords, type Part, type PartKind, type RobotPart } from "./data";
 import { robots } from "./robots";
-import { robotHref } from "./routes";
+import { partHref, robotHref } from "./routes";
 import type { Column, Facet, Row, SortOption } from "./kit";
 
 export const PART_KINDS: { kind: PartKind; title: string; one: string; lede: string }[] = [
-  { kind: "chips", title: "Chips", one: "chip", lede: "The processors and compute modules robots carry, and which robots carry them." },
-  { kind: "sensors", title: "Sensors", one: "sensor", lede: "The cameras, lidar and other sensors robots carry, and which robots carry them." },
-  { kind: "models", title: "Models", one: "model", lede: "The AI models robots run, and which robots run them." },
-  { kind: "software", title: "Software", one: "software", lede: "The operating systems, middleware and SDKs robots run, and which robots run them." },
+  { kind: "chips", title: "Chips", one: "chip", lede: "A robot's chips are its computers: the processors, GPU modules and microcontrollers that run its software and control its joints. Here is each one makers name, and the robots that carry it." },
+  { kind: "sensors", title: "Sensors", one: "sensor", lede: "Sensors are how a robot perceives itself and the world: cameras, lidar, IMUs, microphones and force sensors. Here is each one makers name, and the robots that carry it." },
+  { kind: "models", title: "Models", one: "model", lede: "AI models are the trained networks a robot runs to see, speak, plan and move. Here is each one makers name, and the robots that run it." },
+  { kind: "software", title: "Software", one: "software", lede: "A robot's software is its operating system, middleware, SDKs and tools for control, simulation and training. Here is each piece makers name, and the robots that run it." },
 ];
 
 export const PART_COLUMNS = (title: string): Column[] => [
   { key: "name", label: title.replace(/s$/, ""), align: "text", role: "name", sort: "asc" },
   { key: "maker", label: "Maker", align: "text", role: "vendor", sort: "asc" },
+  { key: "named", label: "Named", align: "text" },
   { key: "robots", label: "Robots", sort: "desc" },
   { key: "used", label: "Used in", align: "text" },
 ];
-export const PART_FACETS: Facet[] = [{ key: "maker", label: "Maker", kind: "set" }];
+// named: a source gives the make or model; generic: sources say only what kind of part it is
+export const PART_FACETS: Facet[] = [
+  { key: "named", label: "Named", kind: "set" },
+  { key: "maker", label: "Maker", kind: "set" },
+];
 export const PART_SORTS: SortOption[] = [
   { key: "robots", label: "Robots", first: "desc" },
   { key: "name", label: "Name", first: "asc" },
@@ -34,7 +39,7 @@ export const usesOf = (part: Part) =>
 
 type Use = { rec: (typeof robotRecords)[number]; entry: RobotPart };
 
-const rowOf = (id: string, name: string, maker: string | undefined, uses: Use[]): Row => {
+const rowOf = (id: string, name: string, maker: string | undefined, uses: Use[], generic = false, href?: string): Row => {
   // one link per robot, its tooltip the labels and places its sources give
   const byRobot = new Map<string, { text: string; href: string; title: string }>();
   for (const { rec, entry } of uses) {
@@ -48,14 +53,14 @@ const rowOf = (id: string, name: string, maker: string | undefined, uses: Use[])
   return {
     id,
     name,
-    cells: { name, maker: maker ?? null, robots: links.length || null, used: links.length ? { links } : null },
-    data: { name: [name, maker, ...links.map((l) => l.text)].filter(Boolean).join(" "), maker: maker ?? "", robots: links.length },
+    cells: { name: href ? { text: name, href } : name, maker: maker ?? null, named: generic ? { chips: ["generic"] } : null, robots: links.length || null, used: links.length ? { links } : null },
+    data: { name: [name, maker, ...links.map((l) => l.text)].filter(Boolean).join(" "), maker: maker ?? "", named: generic ? "generic" : "named", robots: links.length },
   };
 };
 
 /** One row per part record, then one per label no part record claims (grouped by the label as written). */
 export const partRows = (kind: PartKind): Row[] => {
-  const known = parts.filter((p) => p.kind === kind).map((p) => rowOf(p.id, p.name, p.maker, usesOf(p)));
+  const known = parts.filter((p) => p.kind === kind).map((p) => rowOf(p.id, p.name, p.maker, usesOf(p), p.generic === true, partHref(p.id)));
   const loose = new Map<string, Use[]>();
   for (const rec of robotRecords)
     for (const entry of (rec[kind] ?? []) as RobotPart[]) {
@@ -69,3 +74,19 @@ export const partRows = (kind: PartKind): Row[] => {
   });
   return [...known, ...rest].filter((r) => r.cells.robots);
 };
+
+/** the robots that carry a part, each once, by name */
+export const robotsOf = (part: Part) => {
+  const seen = new Set<string>();
+  return usesOf(part)
+    .map((u) => slugOf.get(u.rec.id))
+    .filter((r): r is NonNullable<typeof r> => !!r && !seen.has(r.slug) && !!seen.add(r.slug))
+    .sort((a, b) => a.name.localeCompare(b.name));
+};
+/** a part's uses with the robot each is on, for the page's "as the makers name it" rows */
+export const namedUses = (part: Part) =>
+  usesOf(part)
+    .map(({ rec, entry }) => ({ robot: slugOf.get(rec.id), entry, source: rec.sources[entry.source] }))
+    .filter((u) => u.robot)
+    .sort((a, b) => a.robot!.name.localeCompare(b.robot!.name));
+export const partById = new Map(parts.map((p) => [p.id, p] as const));

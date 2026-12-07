@@ -121,15 +121,18 @@ prices:
     availability: in_stock
     note: R1-A7-D with MID360 LiDAR
 chips:
-  - label: 8-core high-performance CPU
+  - part: chips/cpu
+    label: 8-core high-performance CPU
     where: body
     source: unitree_com
     quote: "Base Computing Power Body: 8-core high-performance CPU Head: 8-core high-performance CPU + 10 TOPS"
-  - label: 8-core high-performance CPU + 10 TOPS
+  - part: chips/cpu
+    label: 8-core high-performance CPU + 10 TOPS
     where: head; binocular vision computing module
     source: unitree_com
     quote: "Base Computing Power Body: 8-core high-performance CPU Head: 8-core high-performance CPU + 10 TOPS"
-  - label: Orin(40-100TOPS)
+  - part: chips/jetson-orin
+    label: Orin(40-100TOPS)
     where: optional high-computing module
     source: unitree_com
     quote: High-Computing Module Multiple brands and models available such as Orin(40-100TOPS), etc.
@@ -144,11 +147,13 @@ sensors:
     where: chassis
     source: support_unitree_com_lidar_services
     quote: Standard and Smart edition devices are equipped with the Unitree L2 LiDAR; Flagship edition devices are equipped with the Mid-360 LiDAR.
-  - label: binocular depth camera module
+  - part: sensors/depth-camera
+    label: binocular depth camera module
     where: head
     source: support_unitree_com_about
     quote: R1-A5-D/R1-A7-D head is equipped with a binocular depth camera module
-  - label: Wrist Camera
+  - part: sensors/camera
+    label: Wrist Camera
     where: optional
     source: unitree_com
     quote: Chassis LiDAR + Binocular Camera + Optional Wrist Camera
@@ -162,7 +167,8 @@ sensors:
     source: unitree_com
     quote: Joint Encoder Dual encoder (arm) Dual encoder (arm) Dual encoder (arm) Dual encoder (arm)
 models:
-  - label: GPT model
+  - part: models/large-language-model
+    label: GPT model
     where: voice assistant; needs an internet connection
     source: support_unitree_com_voice_assistant
     quote: The R1-A-D device has been connected to the GPT model (with the chat go firmware version ≥ 1.9.5.21).

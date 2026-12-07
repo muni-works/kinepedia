@@ -17,6 +17,18 @@ sources:
     url: https://pal-robotics.com/datasheet/tiago-pro/
     type: vendor
     retrieved: 2026-11-30
+  docs_pal_robotics_com_hardware_overview:
+    url: https://docs.pal-robotics.com/edge/hardware/tiagopro/hardware-overview.html
+    type: vendor
+    retrieved: 2026-12-07
+  docs_pal_robotics_com_microphone:
+    url: https://docs.pal-robotics.com/edge/hardware/microphone.html
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_tiago_pro_robot_configuration:
+    url: https://github.com/pal-robotics/tiago_pro_robot/blob/b2fbaa3d0c8ea4dd01aed9ed6e2c8c172945fb09/tiago_pro_description/config/tiago_pro_configuration.yaml
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1550
@@ -75,25 +87,34 @@ chips:
     source: pal_robotics_com_2
     quote: GPU NVIDIA Jetson PC
 sensors:
-  - part: sensors/depth-camera
-    label: RGB-D Camera
+  - part: sensors/realsense-d435
+    label: Intel RealSense D435
+    maker: Intel
     where: head
-    source: pal_robotics_com_2
-    quote: Head Camera RGB-D Camera
-  - part: sensors/microphone-array
-    label: 4-Mic Array
+    source: docs_pal_robotics_com_hardware_overview
+    quote: RGB-D camera Intel RealSense D435
+  - part: sensors/respeaker-mic-array-v2
+    label: ReSpeaker Mic Array V2.0
     where: head
-    source: pal_robotics_com_2
-    quote: Microphone 4-Mic Array
-  - label: Laser Range Finder 10 m
+    source: docs_pal_robotics_com_microphone
+    quote: TIAGo Pro, TIAGo Pro Head and ARI have a ReSpeaker Mic Array V2.0 consisting of 4 microphones, positioned in the head (TIAGo Pro)
+  - part: sensors/laser-range-finder
+    label: Laser Range Finder 10 m
     where: mobile base, x2
     source: pal_robotics_com_2
     quote: 'LiDAR Sensors 2x Laser Range Finder 10 m 360º FoV'
-  - label: Laser Range Finder 25m
+  - part: sensors/laser-range-finder
+    label: Laser Range Finder 25m
     where: mobile base, x2, upgrade
     source: pal_robotics_com_2
     quote: 'LiDAR Sensors 2x Laser Range Finder 25m 360º FoV'
-  - label: Torque Sensing
+  - part: sensors/sick-571
+    label: sick-571
+    where: mobile base, default laser model in the robot description
+    source: github_com_tiago_pro_robot_configuration
+    quote: "description: 'Base laser model' choices: ['no-laser', 'sick-571'] default_value: 'sick-571'"
+  - part: sensors/torque-sensor
+    label: Torque Sensing
     where: each arm actuator
     source: pal_robotics_com_2
     quote: Torque Sensing On Each Arm Actuator
@@ -102,7 +123,8 @@ sensors:
     where: wrist, upgrade
     source: pal_robotics_com_2
     quote: Force/Torque Sensors Wrist 6-axis F/T Sensor
-  - label: Xela Fingertips Tactile Sensors
+  - part: sensors/xela-fingertips-tactile-sensors
+    label: Xela Fingertips Tactile Sensors
     where: upgrade, only for Allegro Hand
     source: pal_robotics_com_2
     quote: 4x Xela Fingertips Tactile Sensors (only for Allegro Hand)
@@ -131,7 +153,8 @@ software:
     label: Nav2
     source: pal_robotics_com_2
     quote: Integrations MoveIt2 Nav2 ros2_control
-  - label: PAL SDK
+  - part: software/pal-sdk
+    label: PAL SDK
     source: pal_robotics_com_2
     quote: Development Tools Docker Image with PAL SDK
   - part: software/mujoco

@@ -17,6 +17,10 @@ sources:
     url: https://pal-robotics.com/datasheet/talos/
     type: vendor
     retrieved: 2026-11-30
+  github_com_talos_robot_head_urdf:
+    url: https://github.com/pal-robotics/talos_robot/blob/79709aa4f4f453ec18a5e467e65f84ff58ea24d0/talos_description/urdf/head/head.urdf.xacro
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1750
@@ -78,21 +82,30 @@ sensors:
     where: both ankles and wrists
     source: pal_robotics_com_2
     quote: Force/Torque sensors (x4) 6 axis F/T sensor (in both ankles and wrists)
-  - label: Torque sensors
+  - part: sensors/torque-sensor
+    label: Torque sensors
     where: all joints except head, wrists and grippers
     source: pal_robotics_com_2
     quote: 'Torque sensors FULL TORQUE SENSOR FEEDBACK IN ALL JOINTS*'
-  - label: AHRS - IMU
+  - part: sensors/imu
+    label: AHRS - IMU
     source: pal_robotics_com_2
     quote: AHRS - IMU 1 kHz filtered orientation, gryo, acceleration
-  - label: RGB
+  - part: sensors/rgb-camera
+    label: RGB
     where: vision
     source: pal_robotics_com_2
     quote: RGB 1280x720 at 30 fps
-  - label: Depth
+  - part: sensors/depth-camera
+    label: Depth
     where: vision
     source: pal_robotics_com_2
     quote: Depth 640x480 at 30 fps, 0.4-8m range
+  - part: sensors/orbbec-astra-pro
+    label: Orbbec Astra Pro
+    where: head, default head type in the robot description
+    source: github_com_talos_robot_head_urdf
+    quote: '<xacro:orbbec_astra_pro name="rgbd" parent="${name}_2" disable_gazebo="${disable_gazebo_camera}">'
 software:
   - part: software/ubuntu
     label: Ubuntu LTS
@@ -106,7 +119,8 @@ software:
     label: ROS
     source: pal_robotics_com_2
     quote: Middleware ROS, OROCOS
-  - label: OROCOS
+  - part: software/orocos
+    label: OROCOS
     source: pal_robotics_com_2
     quote: Middleware ROS, OROCOS
   - part: software/gazebo

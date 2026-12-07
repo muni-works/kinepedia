@@ -37,3 +37,5 @@ export const partsHref = (kind: string, q?: string) => `/${kind}/${q ? `?q=${enc
 export const GLOSSARY = "/learn/glossary/";
 /** the build-time index the masthead's find box reads (src/pages/find.json.ts) */
 export const FIND_INDEX = "/find.json";
+/** a part's page: its id is <kind>/<slug> */
+export const partHref = (id: string) => `/${id}/`;

@@ -113,7 +113,8 @@ sensors:
     where: '底盘 (chassis)'
     source: galbot_com
     quote: '底盘 3D 激光雷达 ×1 超声传感器 ×8 · IMU ×1'
-  - label: '超声传感器 ×8'
+  - part: sensors/ultrasonic-sensor
+    label: '超声传感器 ×8'
     where: '底盘 (chassis)'
     source: galbot_com
     quote: '底盘 3D 激光雷达 ×1 超声传感器 ×8 · IMU ×1'
@@ -127,7 +128,8 @@ sensors:
     source: galbot_com
     quote: '麦克风 线性四麦克风阵列 ×2'
 models:
-  - label: '银河星脑 「AstraBrain」'
+  - part: models/astrabrain
+    label: '银河星脑 「AstraBrain」'
     source: galbot_com
     quote: '银河星脑 「AstraBrain」 多样场景、复杂任务迎刃而解'
 notes: Wheeled-base humanoid upper body (4-wheel omnidirectional chassis, 2-DOF leg lift). Vendor 'Buy Now' links to a JD.com store page.

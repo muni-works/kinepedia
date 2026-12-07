@@ -28,12 +28,14 @@ specs:
       conditions:
         note: 6 coxa + 12 femur/tibia servos (sum)
 chips:
-  - label: Teensy3.6
+  - part: chips/teensy-3-6
+    label: Teensy3.6
     where: body
     source: zentasrobots_com_archive
     quote: hexapod body containing a 3S 5000mAh LiPo, Teensy3.6 + Kurt’s T3.1 breakoutboard and the coxa servos (MX-64T)
 sensors:
-  - label: foot sensor/switch
+  - part: sensors/contact-switch
+    label: foot sensor/switch
     where: foot of the printed tibia; described as an attempt
     source: zentasrobots_com_archive
     quote: I did an attempt to add a simple foot sensor/switch made of some few parts

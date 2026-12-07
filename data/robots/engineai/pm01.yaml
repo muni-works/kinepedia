@@ -21,6 +21,14 @@ sources:
     url: https://github.com/engineai-robotics/engineai_ros2_workspace
     type: vendor
     retrieved: 2026-12-07
+  github_com_navigation_readme:
+    url: https://github.com/engineai-robotics/engineai_navigation/blob/7ee29a3ede5ecd7d884a1a53b258cd5a0147bd81/README.en.md
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_chat_knowledge:
+    url: https://github.com/engineai-robotics/engineai_robotics_chat/blob/01063c79a335c79aa551f8579a97f6c72de44685/data/knowledge_text.txt
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1400
@@ -79,7 +87,8 @@ prices:
     availability: backorder
     note: Education Edition; listing says it is backordered
 chips:
-  - label: 8 CORE High Performance CPU
+  - part: chips/cpu
+    label: 8 CORE High Performance CPU
     where: Base Computing Power
     source: en_engineai_com_cn
     quote: Base Computing Power 8 CORE High Performance CPU High Computing Module NVIDIA Jetson Orin NX (16G)
@@ -88,8 +97,15 @@ chips:
     where: High Computing Module
     source: en_engineai_com_cn
     quote: Base Computing Power 8 CORE High Performance CPU High Computing Module NVIDIA Jetson Orin NX (16G)
+  - part: chips/intel-n97
+    label: '英特尔 N97'
+    maker: Intel
+    where: 'Intel N97; x86 chip alongside the Jetson Orin, in the knowledge text of EngineAI''s on-robot chat repository'
+    source: github_com_chat_knowledge
+    quote: '众擎PM01搭载英特尔 N97 和英伟达 Jetson Orin 双芯片'
 sensors:
-  - label: Ultra-Wide Field-of-View Binocular Camera x2
+  - part: sensors/ultra-wide-field-of-view-binocular-camera-x2
+    label: Ultra-Wide Field-of-View Binocular Camera x2
     where: head and waist
     source: en_engineai_com_cn
     quote: 'Perception Sensors Ultra-Wide Field-of-View Binocular Camera x2 (Head&Waist)'
@@ -98,8 +114,15 @@ sensors:
     where: 2026 Navigation Edition only
     source: en_engineai_com_cn
     quote: 'Ultra-Wide Field-of-View Binocular Camera x2 (Head&Waist) 3D LiDAR √ Voice Interraction √'
+  - part: sensors/livox-mid-360
+    label: Livox Mid-360
+    maker: Livox
+    where: LiDAR in the real-robot deployment of EngineAI's PM01 navigation repository
+    source: github_com_navigation_readme
+    quote: Real-robot deployment. Validated on PM01 + Livox Mid-360
 software:
-  - label: EngineAI ROS
+  - part: software/engineai-ros
+    label: EngineAI ROS
     where: open-source deployment code
     source: en_engineai_com_cn
     quote: EngineAI ROS Deployment Framework with Dual-Mode Adaptation

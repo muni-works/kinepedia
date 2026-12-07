@@ -101,7 +101,8 @@ chips:
     where: development computing unit; the product page lists the High Computing Power Module as optional and only on the Development Edition
     source: support_magiclab_top
     quote: Model Jetson Orin NX
-  - label: 8-core high-performance CPU
+  - part: chips/cpu
+    label: 8-core high-performance CPU
     where: basic computing power
     source: magiclab_top
     quote: Basic Computing Power 8-core high-performance CPU
@@ -116,11 +117,13 @@ sensors:
     where: head
     source: support_magiclab_top
     quote: The Z1 head is equipped with a D435 depth camera (FOV horizontal 87°, vertical 58°) and a binocular fisheye camera (FOV horizontal 135°, vertical 75°).
-  - label: binocular fisheye camera
+  - part: sensors/stereo-camera
+    label: binocular fisheye camera
     where: head
     source: support_magiclab_top
     quote: The Z1 head is equipped with a D435 depth camera (FOV horizontal 87°, vertical 58°) and a binocular fisheye camera (FOV horizontal 135°, vertical 75°).
-  - label: Head Tactile Sensor
+  - part: sensors/tactile-sensor
+    label: Head Tactile Sensor
     where: head
     source: magiclab_top
     quote: 3D LiDAR + Depth Camera + Binocular Fisheye Camera + Head Tactile Sensor
@@ -129,10 +132,12 @@ sensors:
     source: magiclab_top
     quote: Microphone Array has
 software:
-  - label: magicbot-z1_sdk
+  - part: software/magicbot-z1-sdk
+    label: magicbot-z1_sdk
     source: support_magiclab_top_overview
     quote: magicbot-z1_sdk is Magic Lab’s next-generation robot Z1 development SDK.
-  - label: LCM/GRPC/UDP/ZMQ
+  - part: software/network-protocols
+    label: LCM/GRPC/UDP/ZMQ
     where: message middleware
     source: support_magiclab_top_overview
     quote: Z1 uses LCM/GRPC/UDP/ZMQ as message middleware

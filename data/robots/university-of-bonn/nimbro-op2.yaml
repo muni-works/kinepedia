@@ -31,7 +31,8 @@ specs:
       conditions:
         note: abstract value; the spec table gives 17.5 kg
 chips:
-  - label: Intel NUC NUC7I7BNH
+  - part: chips/intel-nuc7i7bnh
+    label: Intel NUC NUC7I7BNH
     where: onboard PC
     source: ar5iv_arxiv_org
     quote: Product Intel NUC NUC7I7BNH
@@ -76,7 +77,8 @@ software:
     label: ROS
     source: ar5iv_arxiv_org
     quote: Our open-source software based on the ROS middleware [13] has become a well-established framework in the research community
-  - label: rewritten CM740 firmware
+  - part: software/cm740-firmware
+    label: rewritten CM740 firmware
     where: CM740 sub controller board
     source: ar5iv_arxiv_org
     quote: the firmware has been redesigned and rewritten when developing the igus® Humanoid Open Platform

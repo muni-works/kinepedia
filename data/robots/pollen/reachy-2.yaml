@@ -29,6 +29,14 @@ sources:
     url: https://docs.pollen-robotics.com/hardware-guide/specifications/vision/
     type: vendor
     retrieved: 2026-12-07
+  github_com_reachy2_docs_vision:
+    url: https://github.com/pollen-robotics/reachy2-docs/blob/1caeb9710bb8f298958faf0d50a1e56bc6177814/content/hardware-guide/specifications/vision.md
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_reachy2_core_udev_rules:
+    url: https://github.com/pollen-robotics/reachy2_core/blob/b7000c1255f322826f4d0ad1f1e54d424e55c051/reachy_utils/reachy_utils/files/10-reachy-local.rules
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1660
@@ -80,34 +88,40 @@ chips:
     source: docs_pollen_robotics_com_vision
     quote: 'On-chip video encoding supporting h264/h265: OAK-FFC 4P'
 sensors:
-  - label: Arducam
+  - part: sensors/arducam-imx296
+    label: IMX296 color global shutter camera module
+    maker: Arducam
     where: head
-    source: docs_pollen_robotics_com_vision
-    quote: 'RGB cameras with fish-eye lenses for a wide field of view and more immersion: Arducam'
+    source: github_com_reachy2_docs_vision
+    quote: '[Arducam](https://www.arducam.com/product/1-58mp-imx296-color-global-shutter-camera-module-with-m12-lens-for-raspberry-pi/)'
   - part: sensors/oak-ffc-tof-33d
     label: OAK-FFC ToF 33D
     where: head
     source: docs_pollen_robotics_com_vision
     quote: 'Time of Flight (ToF) module between Reachy’s eyes: OAK-FFC ToF 33D'
-  - label: ORBBEC
+  - part: sensors/gemini-336
+    label: Gemini 336
+    maker: ORBBEC
     where: torso
-    source: docs_pollen_robotics_com_vision
-    quote: 'Depth camera - RGB-D camera fitted into the torso: ORBBEC'
-  - label: Lavalier Go
+    source: github_com_reachy2_docs_vision
+    quote: '[ORBBEC](https://www.orbbec.com/products/stereo-vision-camera/gemini-336/)'
+  - part: sensors/lavalier-go
+    label: Lavalier Go
     where: antennas
     source: docs_pollen_robotics_com_audio
     quote: 'Microphones: Two microphones fitted in Reachy 2’s antennas ⇒ Lavalier Go'
-  - part: sensors/lidar
-    label: LiDAR
+  - part: sensors/rplidar-s2
+    label: RPLIDAR S2
     where: mobile base
-    source: pollen_robotics_com
-    quote: Three omniwheels, a cylinder-like structure, a suite of sensors and a LiDAR make navigation effortless.
+    source: github_com_reachy2_core_udev_rules
+    quote: '# Rules for RPLIDAR S2'
 software:
   - part: software/ros-2
     label: ROS 2 Humble
     source: pollen_robotics_com
     quote: Runs on ROS 2 Humble.
-  - label: Python SDK
+  - part: software/sdk
+    label: Python SDK
     source: pollen_robotics_com
     quote: Jump straight into our Python SDK or VR teleoperation app and start prototyping.
 documents:

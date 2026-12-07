@@ -55,29 +55,35 @@ chips:
     source: neurarobotics_px_media
     quote: Thor T5000
 sensors:
-  - label: Sensor Skin
+  - part: sensors/tactile-sensor
+    label: Sensor Skin
     source: neurarobotics_px_media
     quote: Sensor Skin
-  - label: Safety human detection sensors
+  - part: sensors/human-detection-sensor
+    label: Safety human detection sensors
     where: optional
     source: neurarobotics_px_media
     quote: '* Safety human detection sensors are optional and available at an additional cost'
 software:
-  - label: Python SDK
+  - part: software/sdk
+    label: Python SDK
     source: neura_robotics_com
     quote: Interfaces Wi-Fi 6, Ethernet, Python SDK, ROS 2 interface, C++ SDK
   - part: software/ros-2
     label: ROS 2 interface
     source: neura_robotics_com
     quote: Interfaces Wi-Fi 6, Ethernet, Python SDK, ROS 2 interface, C++ SDK
-  - label: C++ SDK
+  - part: software/sdk
+    label: C++ SDK
     source: neura_robotics_com
     quote: Interfaces Wi-Fi 6, Ethernet, Python SDK, ROS 2 interface, C++ SDK
-  - label: NEURA Sync
+  - part: software/neura-sync
+    label: NEURA Sync
     where: Neuraverse integration
     source: neura_robotics_com
     quote: Neuraverse integration Full connection, enabled by NEURA Sync
-  - label: Neura Gym
+  - part: software/neura-gym
+    label: Neura Gym
     where: training
     source: neura_robotics_com
     quote: Digital twin access, teleoperation, ready for Neura Gym training

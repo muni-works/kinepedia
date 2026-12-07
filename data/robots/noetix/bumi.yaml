@@ -128,7 +128,8 @@ chips:
     source: web_noetixrobotics_com
     quote: '二开算力板 NVIDIA Jetson orin NX noetix bumi 192.168.55.101 117 Tops'
 sensors:
-  - label: DC_V93
+  - part: sensors/dc-v93
+    label: DC_V93
     where: camera, standard Bumi
     source: web_noetixrobotics_com
     quote: 'Bumi-标准：DC_V93'
@@ -146,7 +147,8 @@ sensors:
     source: web_noetixrobotics_com
     quote: '麦克风阵列 标配'
 software:
-  - label: SDK
+  - part: software/sdk
+    label: SDK
     where: 'DDS-based; runs on the development compute board'
     source: web_noetixrobotics_com
     quote: '本文档介绍Bumi基于 DDS消息中间件 通信开发，本SDK采用 C/S架构'
@@ -155,7 +157,8 @@ software:
     where: SDK middleware
     source: web_noetixrobotics_com
     quote: 'dds采用的是 CYCLONEDDS 0.11.0'
-  - label: '手机APP'
+  - part: software/mobile-app
+    label: '手机APP'
     source: web_noetixrobotics_com
     quote: '手机APP 有 OTA升级 有'
 notes: Legged (bipedal), child-size consumer humanoid. Reseller prices are far above the widely reported CNY 9,998 domestic launch price (not verified from a static vendor source).

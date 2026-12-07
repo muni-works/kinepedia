@@ -2,7 +2,10 @@ schema_version: 0
 id: sensors/dual-encoder
 kind: sensors
 name: "Dual encoder"
+about: "A dual encoder is a pair of position sensors on one joint, usually one on the motor and one on the output after the gearbox. With both, a robot knows the joint's true angle from power-on and can sense gearbox flex."
+generic: true
 aliases:
+  - "Dual + single encoder"
   - "Dual encoder"
   - "Dual encoder (arm)"
   - "dual encoders"

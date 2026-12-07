@@ -17,6 +17,7 @@ import Gallery from "../../../components/product/Gallery.astro";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
 import Sources from "../../../components/product/Sources.astro";
 import EditLine from "../../../components/product/EditLine.astro";
+import { actuatorSummary } from "../../../lib/summary";
 import Section from "../../../components/kit/Section.astro";
 import Datasheet from "../../../components/kit/Datasheet.astro";
 import DataTable from "../../../components/kit/DataTable.astro";
@@ -57,6 +58,7 @@ const specs = [
 
 const sheet = [...datasheet(a, { terms: true }), ...actuatorExtras(a)];
 const uses = usedIn(a);
+const summary = actuatorSummary(a, uses.map((u) => u.robot));
 const sellers = listings(a).map((l) => ({
   title: l.seller,
   href: l.url,
@@ -116,7 +118,7 @@ const path = `data/actuators/${a.id}.yaml`;
   edit={path}
   crumbs={[{ label: "Actuators", href: ACTUATORS }, { label: shortVendor(a.vendor), href: vendorHref(slug) }, a.model]}
   title={name}
-  description={`${name}: price, datasheet and sources. Torque, speed, mass and electrical specs, each with the source it comes from.`}
+  description={summary}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
 
@@ -130,6 +132,7 @@ const path = `data/actuators/${a.id}.yaml`;
     store={storeLink(a, a.vendor)}
     compare={{ label: "Compare", href: compareHref([a.id]) }}
     specs={specs}
+    summary={summary}
   >
     <Gallery alt={photo?.shows ? `${a.vendor} ${photo.shows}` : name} photo={photo} glb={glb} />
   </ProductTop>

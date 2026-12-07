@@ -39,25 +39,30 @@ specs:
       conditions:
         note: approximate ("around 8kg")
 chips:
-  - label: RDK X5
+  - part: chips/rdk-x5
+    label: RDK X5
     where: waist and torso; runs ROS 2 and policy inference
     source: forum_en_d_robotics_cc
     quote: "The Brain (RDK X5): The compute powerhouse."
-  - label: DM-MC02 Damiao STM32 Dev Board
+  - part: chips/dm-mc02
+    label: DM-MC02 Damiao STM32 Dev Board
     where: low-level motor control board
     source: forum_en_d_robotics_cc
     quote: we use the DM-MC02 Damiao STM32 Dev Board (featuring an onboard BMI088 IMU)
-  - label: STM32H723VGTX
+  - part: chips/stm32h723
+    label: STM32H723VGTX
     where: control board MCU
     source: github_com_legged_robot
     quote: "MCU: STM32H723VGTX"
 sensors:
-  - label: BMI088 IMU
+  - part: sensors/bmi088
+    label: BMI088 IMU
     where: onboard the DM-MC02 control board
     source: forum_en_d_robotics_cc
     quote: we use the DM-MC02 Damiao STM32 Dev Board (featuring an onboard BMI088 IMU)
 models:
-  - label: ONNX 模型
+  - part: models/locomotion-policy
+    label: ONNX 模型
     where: two reinforcement-learning policies, walking and standing; inference on the RDK X5
     source: github_com_legged_robot_ros2
     quote: 系统会根据状态切换调用两个不同的 ONNX 模型
@@ -67,15 +72,18 @@ software:
     where: on the RDK X5
     source: forum_en_d_robotics_cc
     quote: Running ROS 2 (Humble), it handles neural network forward inference at a stable 50Hz and manages the global state machine.
-  - label: FreeRTOS
+  - part: software/freertos
+    label: FreeRTOS
     where: on the STM32H7 control board
     source: forum_en_d_robotics_cc
     quote: This FreeRTOS-based control board is dedicated entirely to high-frequency PD closed-loop motor control and lightning-fast IMU attitude solving.
-  - label: MAVLink
+  - part: software/mavlink
+    label: MAVLink
     where: link between the RDK X5 and the STM32 board
     source: forum_en_d_robotics_cc
     quote: adopted the MAVLink protocol over a full-duplex USB virtual serial port
-  - label: STM32 HAL
+  - part: software/stm32-hal
+    label: STM32 HAL
     where: control board firmware
     source: github_com_legged_robot
     quote: The project uses STM32 HAL + FreeRTOS
@@ -90,11 +98,13 @@ software:
     where: cross-engine validation of the policy
     source: forum_en_d_robotics_cc
     quote: with MuJoCo cross-engine validation to minimize the Sim2Real gap
-  - label: rsl_rl
+  - part: software/rsl-rl
+    label: rsl_rl
     where: policy training
     source: forum_en_d_robotics_cc
     quote: Install core RL libraries (rsl_rl & legged_gym)
-  - label: legged_gym
+  - part: software/legged-gym
+    label: legged_gym
     where: policy training
     source: forum_en_d_robotics_cc
     quote: Install core RL libraries (rsl_rl & legged_gym)

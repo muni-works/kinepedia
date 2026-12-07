@@ -43,7 +43,8 @@ chips:
     where: Mini-ITX PC in the torso
     source: ar5iv_labs_arxiv_org
     quote: we have fitted the NimbRo-OP2X with an Intel Core i7-8700T processor with 6 cores running 12 threads
-  - label: Nvidia GTX 1050Ti GPU
+  - part: chips/geforce-gtx-1050-ti
+    label: Nvidia GTX 1050Ti GPU
     where: Mini-ITX PC in the torso
     source: ar5iv_labs_arxiv_org
     quote: and an Nvidia GTX 1050Ti GPU with 768 CUDA cores
@@ -78,27 +79,33 @@ sensors:
     source: ar5iv_labs_arxiv_org
     quote: Accelerometer 3-axis (LIS331DLH chip)
 models:
-  - label: ResNet-18
+  - part: models/resnet-18
+    label: ResNet-18
     where: encoder of the soccer object detection network
     source: ar5iv_labs_arxiv_org
     quote: A pre-trained ResNet-18 which is the lightest version in the pre-trained ResNet family is chosen as the encoder.
-  - label: deep cascaded multi-task framework
+  - part: models/deep-cascaded-multi-task-framework
+    label: deep cascaded multi-task framework
     where: face detection
     source: ar5iv_labs_arxiv_org
     quote: For real-time face detection, we use the deep cascaded multi-task framework [42].
-  - label: Part Affinity Fields
+  - part: models/part-affinity-fields
+    label: Part Affinity Fields
     where: 2D human pose estimation
     source: ar5iv_labs_arxiv_org
     quote: For the estimation part, the Part Affinity Fields method [43] is used.
-  - label: YOLOv3
+  - part: models/yolov3
+    label: YOLOv3
     where: general object detection
     source: ar5iv_labs_arxiv_org
     quote: Detecting non-soccer related objects is done with a general purpose pre-trained object detection method called YOLOv3 [44].
-  - label: YOLOv3-tiny
+  - part: models/yolov3
+    label: YOLOv3-tiny
     where: general object detection
     source: ar5iv_labs_arxiv_org
     quote: One of these is YOLOv3-tiny, which can run with 100 FPS.
-  - label: YOLOv3-608
+  - part: models/yolov3
+    label: YOLOv3-608
     where: general object detection
     source: ar5iv_labs_arxiv_org
     quote: The more precise YOLOv3-608 performs exceptionally well with objects of any size.
@@ -107,7 +114,8 @@ software:
     label: ROS
     source: ar5iv_labs_arxiv_org
     quote: The true capability of the robot comes from our open-source ROS [20] based software.
-  - label: rewritten open-source CM740 firmware
+  - part: software/cm740-firmware
+    label: rewritten open-source CM740 firmware
     where: CM740 sub-controller board
     source: ar5iv_labs_arxiv_org
     quote: the microcontroller firmware has been fully rewritten and open-sourced

@@ -83,7 +83,8 @@ prices:
     availability: in_stock
     note: "'From' price (Geek version), VAT incl.; €7,500.00 VAT excl."
 chips:
-  - label: High-performance ARM Processor
+  - part: chips/cpu
+    label: High-performance ARM Processor
     where: Geek edition
     source: docs_booster_tech
     quote: Geek Education Professional Processor High-performance ARM Processor Jetson Orin NX 8GB Jetson AGX Orin 32GB
@@ -113,17 +114,21 @@ sensors:
     source: booster_tech
     quote: With a stereo depth camera, a 9-axis IMU, a microphone array, and a speaker
 software:
-  - label: SDK
+  - part: software/sdk
+    label: SDK
     where: Python and C++
     source: booster_tech
     quote: SDK support for Python and C++, an Agent development framework, and open-source resources for simulation-based training
-  - label: Booster Studio
+  - part: software/booster-studio
+    label: Booster Studio
     source: booster_tech
     quote: From Agent development, simulation validation, and robot-state debugging to deployment on physical robots, Booster Studio brings the entire workflow together in one place.
-  - label: Booster App
+  - part: software/booster-app
+    label: Booster App
     source: booster_tech
     quote: 'Booster App. Set up the robot''s network connection via Bluetooth, view live camera feeds and operating status, and control movement, common actions, and Agents.'
-  - label: booster_train
+  - part: software/booster-train
+    label: booster_train
     where: reinforcement learning training repository, built on Isaac Lab
     source: docs_booster_tech_3
     quote: 'booster_train User Guide Overview ​ This repository provides a set of reinforcement learning tasks for Booster robots using'

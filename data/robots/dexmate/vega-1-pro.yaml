@@ -107,10 +107,12 @@ sensors:
     source: platform_dexmate_ai_specs
     quote: 'The camera itself is purchased separately — a ZED X attaches directly.'
 software:
-  - label: Python, C++, and Rust APIs
+  - part: software/sdk
+    label: Python, C++, and Rust APIs
     source: cdn_sanity_io
     quote: 'Software Python, C++, and Rust APIs; SimReady models (URDF/USD)'
-  - label: dexsensor
+  - part: software/dexsensor
+    label: dexsensor
     source: platform_dexmate_ai_sensors
     quote: '# launch dexsensor on Jetson'
 documents:

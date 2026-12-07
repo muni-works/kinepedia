@@ -81,7 +81,8 @@ sensors:
     where: x4
     source: pal_robotics_com_2
     quote: RGB-D Camera x 4 ... Intel Realsense D435i
-  - label: IMU and AHRS
+  - part: sensors/imu
+    label: IMU and AHRS
     source: pal_robotics_com_2
     quote: 'IMU and AHRS Acc. 0.25º (static) 0.5º (dynamic)'
   - part: sensors/force-torque-sensor
@@ -94,20 +95,24 @@ sensors:
     where: feet
     source: pal_robotics_com_2
     quote: Feet 6 Axis Force/Torque Sensor
-  - label: Integrated Force Sensor
+  - part: sensors/force-torque-sensor
+    label: Integrated Force Sensor
     where: leg actuators
     source: pal_robotics_com_2
     quote: Leg Actuators Integrated Force Sensor
-  - label: Fingertips Tactile Pressure Sensors
+  - part: sensors/tactile-sensor
+    label: Fingertips Tactile Pressure Sensors
     where: Seed Robotics RH8D hand option
     source: pal_robotics_com_2
     quote: Seed Robotics 5 Fingers, 7 DoF RH8D Fingertips Tactile Pressure Sensors
-  - label: Capacitive Tactile Sensors
+  - part: sensors/tactile-sensor
+    label: Capacitive Tactile Sensors
     where: Inspire Robots hand option
     source: pal_robotics_com_2
     quote: Inspire Robots 5 Fingers, 6 DoF RH56F1 - RH56E2 Capacitive Tactile Sensors
 models:
-  - label: RL Policies Library
+  - part: models/locomotion-policy
+    label: RL Policies Library
     source: pal_robotics_com_2
     quote: RL Policies Library Walking Push recovery Running Jumping Stair climbing Dance Box picking
 software:
@@ -119,18 +124,21 @@ software:
     label: ROS 2 LTS
     source: pal_robotics_com_2
     quote: OS and Middleware Ubuntu LTS + ROS 2 LTS + PAL OS
-  - label: PAL OS
+  - part: software/pal-os
+    label: PAL OS
     source: pal_robotics_com_2
     quote: OS and Middleware Ubuntu LTS + ROS 2 LTS + PAL OS
   - part: software/ros2-control
     label: ros2_control
     source: pal_robotics_com_2
     quote: Control Framework ros2_control
-  - label: MuJoCo and mijlab
+  - part: software/mujoco
+    label: MuJoCo and mijlab
     where: simulation and RL tools
     source: pal_robotics_com_2
     quote: 'Simulation and RL Tools * MuJoCo and mijlab'
-  - label: Rviz2
+  - part: software/rviz2
+    label: Rviz2
     where: visualization
     source: pal_robotics_com_2
     quote: WebGUI - web interface Hardware Statistics History Rviz2

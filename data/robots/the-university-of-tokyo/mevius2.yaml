@@ -62,7 +62,8 @@ sensors:
     where: body; two units
     source: arxiv_org
     quote: equipped with two LiDAR sensors (Livox Mid-360) and a high dynamic range RGB camera (Tier IV C1 Camera)
-  - label: Tier IV C1 Camera
+  - part: sensors/tier-iv-c1-camera
+    label: Tier IV C1 Camera
     where: body
     source: arxiv_org
     quote: equipped with two LiDAR sensors (Livox Mid-360) and a high dynamic range RGB camera (Tier IV C1 Camera)
@@ -71,7 +72,8 @@ sensors:
     source: arxiv_org
     quote: the system is equipped with a wireless emergency stop, power relay, diode, LiDAR/IMU, and RGB camera
 models:
-  - label: reinforcement learning locomotion policy
+  - part: models/locomotion-policy
+    label: reinforcement learning locomotion policy
     source: arxiv_org
     quote: policies trained in IsaacGym are verified in MuJoCo and deployed to the actual hardware using common Python scripts
 software:
@@ -79,11 +81,13 @@ software:
     label: ROS
     source: arxiv_org
     quote: It also includes launch programs for the LiDARs and camera, which can be visualized using ROS and Rviz.
-  - label: elevation mapping
+  - part: software/elevation-mapping
+    label: elevation mapping
     where: perception from the LiDARs and RGB camera
     source: arxiv_org
     quote: For perception, elevation mapping [26] is employed
-  - label: FAST_LIO
+  - part: software/fast-lio
+    label: FAST_LIO
     where: listed under Software Dependencies
     source: github_com_readme
     quote: "[FAST_LIO](https://github.com/tongtybj/FAST_LIO/tree/PR/odometry)"

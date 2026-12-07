@@ -83,28 +83,34 @@ prices:
     availability: unknown
     note: H2-X base; EDU is Contact Sales
 chips:
-  - label: 8-core high-performance CPU
+  - part: chips/cpu
+    label: 8-core high-performance CPU
     where: PC1, platform functions
     source: unitree_com
     quote: Basic Computing Power PC1：8-core high-performance CPU PC1：8-core high-performance CPU（Platform Functions）
-  - label: Intel Core i7 Or Orin NX
+  - part: chips/intel-core-i7
+    label: Intel Core i7 Or Orin NX
     where: H2-X EDU only; PC2, user development, one of two options
     source: unitree_com
     quote: "PC2：Intel Core i7 Or Orin NX （User Development: One of Two Options）"
-  - label: Thor T5000 Or Orin AGX
+  - part: chips/jetson-thor
+    label: Thor T5000 Or Orin AGX
     where: H2-X EDU only; optional PC3, one of two options
     source: unitree_com
     quote: "High-Power Computing Module / PC3：Thor T5000 Or Orin AGX （Optional Configuration: One of Two Options）"
 sensors:
-  - label: Wide-FOV Humanoid Binocular Camera (Head)
+  - part: sensors/stereo-camera
+    label: Wide-FOV Humanoid Binocular Camera (Head)
     where: head
     source: unitree_com
     quote: Sensing Sensor Wide-FOV Humanoid Binocular Camera (Head)； Wide-angle Monocular Camera (Chest)；
-  - label: Wide-angle Monocular Camera (Chest)
+  - part: sensors/camera
+    label: Wide-angle Monocular Camera (Chest)
     where: chest
     source: unitree_com
     quote: Sensing Sensor Wide-FOV Humanoid Binocular Camera (Head)； Wide-angle Monocular Camera (Chest)；
-  - label: Wide-FOV Humanoid RGBD Depth Camera (Optional Chest)
+  - part: sensors/depth-camera
+    label: Wide-FOV Humanoid RGBD Depth Camera (Optional Chest)
     where: H2-X EDU only; optional, chest
     source: unitree_com
     quote: Wide-FOV Humanoid RGBD Depth Camera (Optional Chest)
@@ -112,7 +118,8 @@ sensors:
     label: Array Microphone
     source: unitree_com
     quote: Voice Interaction Array Microphone and High-Power Speaker for Voice Interaction
-  - label: Wireless MI
+  - part: sensors/microphone
+    label: Wireless MI
     where: H2-X EDU only; optional
     source: unitree_com
     quote: "Wireless MI / （Optional） Transmission Type: 2.4 GHz Band"

@@ -117,19 +117,23 @@ prices:
     availability: in_stock
     note: R1 EDU (vendor page says Contact Sales; store lists this price)
 chips:
-  - label: 8-Core High-Performance Processor
+  - part: chips/cpu
+    label: 8-Core High-Performance Processor
     source: unitree_com
     quote: Basic Computing Power 8-Core High-Performance Processor 8-Core High-Performance Processor 8-Core High-Performance Processor
-  - label: NVIDIA Jetson Orin (40-100TOPS)
+  - part: chips/jetson-orin
+    label: NVIDIA Jetson Orin (40-100TOPS)
     where: R1 EDU only; optional
     source: support_unitree_com_about
     quote: High Computing Module / / Optional NVIDIA Jetson Orin (40-100TOPS)
 sensors:
-  - label: monocular camera
+  - part: sensors/camera
+    label: monocular camera
     where: R1 AIR; head
     source: support_unitree_com_about
     quote: The R1 AIR version features a monocular camera in the head
-  - label: binocular depth camera module
+  - part: sensors/depth-camera
+    label: binocular depth camera module
     where: R1 and R1 EDU; head
     source: support_unitree_com_about
     quote: The R1 Basic and R1-EDU versions feature a binocular depth camera module in the head
@@ -146,15 +150,18 @@ sensors:
     label: IMU
     source: support_unitree_com_basic_services
     quote: IMUState_ R1 IMU Status
-  - label: Dual + single encoder
+  - part: sensors/dual-encoder
+    label: Dual + single encoder
     where: joints
     source: unitree_com
     quote: Joint Encoder Dual + single encoder Dual + single encoder Dual + single encoder
 models:
-  - label: Large Multimodal Model for voice and images
+  - part: models/large-language-model
+    label: Large Multimodal Model for voice and images
     source: unitree_com
     quote: Integrated with a Large Multimodal Model for voice and images
-  - label: GPT model
+  - part: models/large-language-model
+    label: GPT model
     where: voice assistant; needs an internet connection
     source: support_unitree_com_voice_assistant
     quote: The R1 device has been connected to the GPT model (with the chat go firmware version ≥ 1.9.2.75).

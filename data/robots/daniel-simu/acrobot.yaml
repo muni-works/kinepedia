@@ -42,12 +42,14 @@ chips:
     source: github_com_platformio
     quote: board = esp32doit-devkit-v1
 sensors:
-  - label: HallSensor
+  - part: sensors/hall-sensor
+    label: HallSensor
     where: robot v3 only; one per limb motor (two arms, two legs), read through an ADS1115 ADC; in the firmware
     source: github_com_hallsensor
     quote: ADS = new ADS1115(address, &Wire); ... motorIDToSensorTable[ARM_L_ID - 1] = 2; ... debugI("ADC found, robot v3");
 software:
-  - label: platformio
+  - part: software/platformio
+    label: platformio
     where: "'main' ESP32"
     source: github_com_readme
     quote: The main project is setup in platformio.
@@ -56,11 +58,13 @@ software:
     where: framework of the 'main' firmware
     source: github_com_platformio
     quote: framework = arduino
-  - label: esp32_bluepad32 1.10.2
+  - part: software/bluepad32
+    label: esp32_bluepad32 1.10.2
     where: "'joystick_bt' ESP32"
     source: github_com_readme
     quote: "Install: esp32_bluepad32 1.10.2"
-  - label: bottango
+  - part: software/bottango
+    label: bottango
     where: choreography authoring
     source: github_com_choreography
     quote: Export as JSON from bottango to choreography folder

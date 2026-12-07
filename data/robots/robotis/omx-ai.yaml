@@ -71,7 +71,8 @@ chips:
     source: ai_robotis_com_hardware
     quote: OpenRB-150 2
 sensors:
-  - label: wrist USB camera
+  - part: sensors/camera
+    label: wrist USB camera
     where: wrist; not in the kit's included items, a USB camera connected to the user PC
     source: ai_robotis_com_prerequisites
     quote: 'Then, launch the wrist USB camera node:'
@@ -85,7 +86,8 @@ software:
     label: ros2_control
     source: ai_robotis_com_software
     quote: OMX uses ros2_control for modular, real-time control of its joints.
-  - label: ROBOTIS Physical AI Tools
+  - part: software/physical-ai-tools
+    label: ROBOTIS Physical AI Tools
     source: ai_robotis_com_introduction
     quote: Fully compatible with ROBOTIS Physical AI Tools and native LeRobot workflows.
   - part: software/lerobot

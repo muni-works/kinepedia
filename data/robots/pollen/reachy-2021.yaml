@@ -61,7 +61,8 @@ specs:
       conditions:
         note: per arm
 chips:
-  - label: NUC8i3PN
+  - part: chips/nuc8i3pn
+    label: NUC8i3PN
     maker: Intel
     where: torso, full/starter kit
     source: pollen_robotics_github_io_torso_specs
@@ -71,13 +72,15 @@ chips:
     where: torso, computer boost option
     source: pollen_robotics_github_io_torso_specs
     quote: 'With computer boost option: intel i7 quad core, 16 Go DDR4, 512 go SSD'
-  - label: Coral G950-01456-01
+  - part: chips/coral-g950-01456-01
+    label: Coral G950-01456-01
     maker: Google
     where: torso, full/starter kit
     source: pollen_robotics_github_io_torso_specs
     quote: Embedded TPU Google Coral G950-01456-01 for running ML models inference at high speed locally
 sensors:
-  - label: 'Dual 1080p@30fps camera with motorized zoom'
+  - part: sensors/stereo-camera
+    label: 'Dual 1080p@30fps camera with motorized zoom'
     where: head, full/starter kit
     source: pollen_robotics_github_io_head_specs
     quote: 'Dual 1080p@30fps camera with motorized zoom (FOV 65° to 125°), associated with 2 optical lenses'
@@ -87,7 +90,8 @@ sensors:
     where: torso, full/starter kit
     source: pollen_robotics_github_io_torso_specs
     quote: 'Seeed Studio - ReSpeaker Mic Array v2.0: Microphone array for NLU (ReSpeaker) and a 3.5mm jack audio output'
-  - label: micro load cell 0.78 Kg
+  - part: sensors/load-cell
+    label: micro load cell 0.78 Kg
     where: gripper
     source: pollen_robotics_github_io_gripper_specs
     quote: Includes a micro load cell 0.78 Kg
@@ -96,7 +100,8 @@ sensors:
     where: mobile base
     source: pollen_robotics_github_io_mobile_base_specs
     quote: 'RP Lidar S2 (30m radius distance, 32k measurments/s, 0.12° angle resolution, resistance to sunlight…)'
-  - label: Hall Sensors and IMU
+  - part: sensors/imu
+    label: Hall Sensors and IMU
     where: mobile base, each wheel
     source: pollen_robotics_github_io_mobile_base_specs
     quote: Hall Sensors and IMU on each wheel
@@ -105,10 +110,12 @@ software:
     label: ROS2 Foxy
     source: pollen_robotics_github_io_software
     quote: We are using ROS (Robotics Operating System), more precisely the ROS2 Foxy distribution
-  - label: reachy_sdk
+  - part: software/reachy-sdk
+    label: reachy_sdk
     source: pollen_robotics_github_io_software
     quote: 'reachy_sdk: SDK Python to control Reachy to develop applications'
-  - label: gRPC
+  - part: software/grpc
+    label: gRPC
     source: pollen_robotics_github_io_software
     quote: A ROS package is also used, along with gRPC, to create a server interacting with the different ROS nodes and services made for Reachy
 documents:

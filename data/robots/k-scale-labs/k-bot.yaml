@@ -23,12 +23,14 @@ sources:
     retrieved: 2026-12-07
 specs: {}
 sensors:
-  - label: imu_hiwonder
+  - part: sensors/hiwonder-imu
+    label: imu_hiwonder
     where: 'default IMU feature in the K-Scale OS build; imu_hexmove and imu_bno055 are alternatives'
     source: github_com_kos_kbot_cargo
     quote: 'default = ["imu_hiwonder"]'
 software:
-  - label: K-Scale OS
+  - part: software/k-scale-os
+    label: K-Scale OS
     source: github_com_kos_kbot_readme
     quote: 'Welcome to the K-Scale OS build for the K-Bot!'
 documents:

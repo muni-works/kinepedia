@@ -140,7 +140,8 @@ chips:
     where: Motion Control Computing Unit (PC 1)
     source: support_unitree_com_about
     quote: Model i5-1235U i7-1255U / i7-1265U
-  - label: i7-1255U / i7-1265U
+  - part: chips/intel-core-i7
+    label: i7-1255U / i7-1265U
     maker: Intel
     where: Development Computing Unit (PC 2, and optional PC 3)
     source: support_unitree_com_about
@@ -188,7 +189,8 @@ software:
     label: cyclonedds 0.10.2
     source: support_unitree_com_ros2
     quote: The cyclonedds version of Unitree robot is 0.10.2.
-  - label: SLAM service
+  - part: software/slam-service
+    label: SLAM service
     maker: Unitree
     where: runs on PC2
     source: support_unitree_com_slam_service

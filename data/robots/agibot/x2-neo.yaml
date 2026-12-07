@@ -108,28 +108,35 @@ chips:
     source: agibot_com
     quote: Main Compute Board RK3588 ×2 RK3588 ×2
 sensors:
-  - label: RGB camera for interaction
+  - part: sensors/rgb-camera
+    label: RGB camera for interaction
     source: agibot_com
     quote: 'Vision & Spatial Sensing RGB camera for interaction RGB camera for interaction, stereo RGB camera, RGB-D camera, rear-view camera, LiDAR'
-  - label: Head touch sensor
+  - part: sensors/tactile-sensor
+    label: Head touch sensor
     where: head
     source: agibot_com
     quote: Touch Sensing Head touch sensor Head touch sensor
-  - label: Microphone array, wireless microphone
+  - part: sensors/microphone-array
+    label: Microphone array, wireless microphone
     source: agibot_com
     quote: Audio Microphone array, wireless microphone, speaker Microphone array, wireless microphone, speaker
-  - label: GPS
+  - part: sensors/gps
+    label: GPS
     source: agibot_com
     quote: 'Positioning & Fleet Control GPS; optional UWB'
 software:
-  - label: Mobile app, OTA updates
+  - part: software/mobile-app
+    label: Mobile app, OTA updates
     source: agibot_com
     quote: Software Mobile app, OTA updates Mobile app, OTA updates
-  - label: LinkSoul
+  - part: software/linksoul
+    label: LinkSoul
     where: creation platform
     source: agibot_com
     quote: Creation Platforms LinkSoul, LinkCraft LinkSoul, LinkCraft, SkillForge
-  - label: LinkCraft
+  - part: software/linkcraft
+    label: LinkCraft
     where: creation platform
     source: agibot_com
     quote: Creation Platforms LinkSoul, LinkCraft LinkSoul, LinkCraft, SkillForge

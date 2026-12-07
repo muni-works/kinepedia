@@ -18,8 +18,10 @@ interface Props {
   store: { label: string; href: string } | null;
   compare: { label: string; href: string };
   specs: KeySpec[];
+  /** a sentence or two saying what this is, under the chips */
+  summary?: string;
 }
-const { vendor, title, variant, chips, price, versions, store, compare, specs } = Astro.props;
+const { vendor, title, variant, chips, price, versions, store, compare, specs, summary } = Astro.props;
 ---
 
 <section class="top">
@@ -44,6 +46,7 @@ const { vendor, title, variant, chips, price, versions, store, compare, specs } 
         </p>
       )
     }
+    {summary && <p class="summary">{summary}</p>}
     {
       price && (
         <div class="price">
@@ -119,6 +122,12 @@ const { vendor, title, variant, chips, price, versions, store, compare, specs } 
   a.k-chip:hover {
     border-color: var(--sel);
     color: var(--sel);
+  }
+  .summary {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    font: 400 15px/23px var(--sans);
+    color: var(--label);
   }
   .price {
     margin-top: 22px;

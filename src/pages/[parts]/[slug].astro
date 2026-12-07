@@ -1,0 +1,103 @@
+---
+// One chip, sensor, AI model or piece of software, on the product template robots and
+// actuators use: the gallery frame and the buying column (maker, name, summary, the link to buy
+// or get it, key figures), then the robots that carry it, what each maker calls it with the
+// source, and where to buy or get it. A part that cannot be bought has the same page; its links
+// go to the repository, docs or download instead of a store.
+import Base from "../../layouts/Base.astro";
+import ProductTop from "../../components/product/ProductTop.astro";
+import Gallery from "../../components/product/Gallery.astro";
+import LinkPanel from "../../components/product/LinkPanel.astro";
+import EditLine from "../../components/product/EditLine.astro";
+import Section from "../../components/kit/Section.astro";
+import Cards from "../../components/kit/Cards.astro";
+import { parts, shortVendor, type Part } from "../../lib/data";
+import { robotTile } from "../../lib/kit";
+import { PART_KINDS, namedUses, robotsOf } from "../../lib/parts";
+import { partSummary } from "../../lib/summary";
+import images from "../../data/part-images.json";
+import { partsHref, robotHref } from "../../lib/routes";
+
+export function getStaticPaths() {
+  return parts.map((p) => ({ params: { parts: p.kind, slug: p.id.split("/")[1] }, props: { p } }));
+}
+const { p } = Astro.props as { p: Part };
+const k = PART_KINDS.find((x) => x.kind === p.kind)!;
+const robots = robotsOf(p);
+const uses = namedUses(p);
+const makers = new Set(robots.map((r) => r.record!.vendor));
+const summary = partSummary(p, robots.map((r) => `${shortVendor(r.record!.vendor)} ${r.name}`));
+
+// where to buy it, or for what is not sold, where to get it
+const LINK: Record<string, string> = { buy: "store", page: "product page", repo: "repository", docs: "docs", download: "download" };
+const links = p.links ?? [];
+const buy = links.find((l) => l.kind === "buy");
+const first = buy ?? links[0];
+const store = first ? { label: buy ? `Buy at ${buy.label} ↗` : `${first.label} ${LINK[first.kind]} ↗`, href: first.url } : null;
+const rows = links.map((l) => ({ title: l.label, href: l.url, value: `${LINK[l.kind]} ↗` }));
+const specs = [
+  { label: "Robots", value: String(robots.length) },
+  { label: "Robot makers", value: String(makers.size) },
+  { label: "Named as", value: String(new Set(uses.map((u) => u.entry.label.toLowerCase())).size), unit: uses.length === 1 ? "label" : "labels" },
+];
+const photo = (images as Record<string, { src: string; page: string }>)[p.id];
+const path = `data/parts/${p.id}.yaml`;
+const title = `${p.maker && !p.name.includes(p.maker) ? `${p.maker} ` : ""}${p.name}: robots that ${p.kind === "models" || p.kind === "software" ? "run" : "carry"} it`;
+---
+
+<Base section={p.kind} edit={path} crumbs={[{ label: k.title, href: partsHref(p.kind) }, p.name]} title={title} description={summary} image={photo?.src}>
+  <ProductTop
+    vendor={{ name: p.maker ?? (p.generic ? "No one maker" : k.title) }}
+    title={p.name}
+    chips={[{ label: k.one }, ...(p.generic ? [{ label: "generic", title: "A kind of part: the robots' makers do not name the make or model." }] : [])]}
+    price={null}
+    versions={[]}
+    store={store}
+    compare={{ label: `All ${k.title.toLowerCase()}`, href: partsHref(p.kind) }}
+    specs={specs}
+    summary={summary}
+  >
+    <Gallery alt={`${p.maker ? `${p.maker} ` : ""}${p.name}`} photo={photo} />
+  </ProductTop>
+
+  {
+    robots.length > 0 && (
+      <>
+        <Section title="Used in" id="used-in" />
+        <Cards kind="robot" items={robots.map(robotTile)} />
+      </>
+    )
+  }
+
+  <Section title="As the makers name it" id="named" note="the words each robot's own source uses" />
+  <div class="k-sheet">
+    <div class="k-panel">
+      <div class="k-bar">On the robot</div>
+      {
+        uses.map((u) => (
+          <div class="k-dr">
+            <span style="flex: none">
+              <a class="k-a" href={`${robotHref(u.robot!.slug)}#on-board`} style="text-decoration: none">
+                {shortVendor(u.robot!.record!.vendor)} {u.robot!.name}
+              </a>
+            </span>
+            <span class="k-dv">
+              {u.entry.label}
+              {u.entry.where && <small> {u.entry.where}</small>}
+              {u.source && (
+                <sup>
+                  <a href={u.source.url} rel="noopener nofollow" title={`“${u.entry.quote}”`} aria-label="source">
+                    ↗
+                  </a>
+                </sup>
+              )}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+    <LinkPanel title={buy ? "Where to buy" : "Where to get it"} rows={rows} />
+  </div>
+
+  <EditLine path={path} record={p.id} />
+</Base>

@@ -29,6 +29,10 @@ sources:
     url: https://rainbowrobotics.github.io/rby1-dev/ros2/ros2_driver/overview.html
     type: vendor
     retrieved: 2026-12-07
+  github_com_rby1_dev_ros2_tools:
+    url: https://github.com/RainbowRobotics/rby1-dev/blob/841a83f7d7ae13c2b6f3e873624afdb130b1ccc2/manual/ros2/ros2_driver/tools.md
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1400
@@ -130,13 +134,15 @@ sensors:
     where: tool flange
     source: rainbowrobotics_github_io_electrical
     quote: The tool flange also features an I/O interface, supporting direct connections to the robot’s force/torque (F/T) sensor or gripper.
-  - part: sensors/lidar
-    label: LiDAR
+  - part: sensors/lakibeam-1
+    label: Richbeam LakiBeam1
+    maker: Richbeam
     where: mobile robot base
-    source: rainbowrobotics_github_io_electrical
-    quote: It receives sensor data such as LiDAR for tasks like collision avoidance.
+    source: github_com_rby1_dev_ros2_tools
+    quote: '`lidar_publisher` turns the UDP packets of the Richbeam LakiBeam1 2D LiDARs on the mobile base into `sensor_msgs/LaserScan`'
 software:
-  - label: rby1-sdk
+  - part: software/rby1-sdk
+    label: rby1-sdk
     source: github_com_rby1_sdk_readme
     quote: 'rby1-sdk is an SDK designed for seamless control and development with the RB-Y1 robot.'
   - part: software/ros-2
@@ -144,7 +150,8 @@ software:
     where: User PC
     source: rainbow_robotics_com
     quote: 'ROS 2와 RB-Y1 SDK를 활용해 다양한 로봇 알고리즘과 응용 기능을 구현할 수 있습니다.'
-  - label: rby1_ros2
+  - part: software/rby1-ros2
+    label: rby1_ros2
     source: rainbowrobotics_github_io_ros2_driver
     quote: rby1_ros2 is a unified ROS 2 driver package for controlling the Rainbow Robotics RBY1 robot.
   - part: software/ros-2

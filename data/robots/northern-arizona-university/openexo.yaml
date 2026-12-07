@@ -28,12 +28,14 @@ chips:
     where: "exoskeleton control: data acquisition, control and actuator communication"
     source: biorxiv_org
     quote: a Teensy 4.1 Development Board which was used to perform tasks such as data acquisition, control, and actuator communication
-  - label: Arduino Nano BLE 33
+  - part: chips/arduino-nano-33-ble
+    label: Arduino Nano BLE 33
     where: Bluetooth communication with the companion application
     source: biorxiv_org
     quote: an Arduino Nano BLE 33 which was responsible for communication with a companion application via Bluetooth Low Energy (BLE)
 sensors:
-  - label: torque transducer
+  - part: sensors/torque-sensor
+    label: torque transducer
     where: proprietary, strain-based; at a joint, optional, for low-level closed-loop control
     source: biorxiv_org
     quote: a proprietary, strain-based, torque transducer (29) to estimate applied torque at a joint
@@ -42,12 +44,14 @@ sensors:
     where: ball of the foot and heel; optional
     source: biorxiv_org
     quote: force sensitive resistors (FSRs) placed around the ball of the foot and heel
-  - label: hall effect magnetic angle encoders
+  - part: sensors/encoder
+    label: hall effect magnetic angle encoders
     where: joint; optional
     source: biorxiv_org
     quote: hall effect magnetic angle encoders to estimate joint position and velocity
 software:
-  - label: ExoCode.ino
+  - part: software/exocode-ino
+    label: ExoCode.ino
     where: firmware flashed to the control board microcontrollers
     source: theopenexo_readthedocs_io
     quote: they should all be flashed with ExoCode.ino through the Arduino IDE

@@ -45,7 +45,8 @@ specs:
       conditions:
         note: per arm
 chips:
-  - label: Intel i9 (24-core, 32-thread) + Dedicated GPU
+  - part: chips/intel-core-i9
+    label: Intel i9 (24-core, 32-thread) + Dedicated GPU
     where: high-performance computing module
     source: a_storyblok_com
     quote: Intel i9 (24-core, 32-thread) + Dedicated GPU
@@ -70,11 +71,13 @@ sensors:
     where: 'waist; optional'
     source: a_storyblok_com
     quote: Waist vision (optional) Depth Camera x 2
-  - label: 6-axis force sensor at end-effector
+  - part: sensors/force-torque-sensor
+    label: 6-axis force sensor at end-effector
     where: optional
     source: a_storyblok_com
     quote: Hand force sensing (optional) 6-axis force sensor at end-effector
-  - label: 360° omnidirectional microphone x 1
+  - part: sensors/microphone
+    label: 360° omnidirectional microphone x 1
     source: a_storyblok_com
     quote: 360° omnidirectional microphone x 1
   - part: sensors/lidar
@@ -92,7 +95,8 @@ software:
     where: stated for the ATOM series in the SDK guide that the ATOM-W user guide refers to
     source: a_storyblok_com_2
     quote: developers can carry out secondary development on the ATOM robot using either ROS2 or the SDK.
-  - label: low-level control SDK
+  - part: software/sdk
+    label: low-level control SDK
     where: secondary development, in debugging mode
     source: a_storyblok_com
     quote: switch the robot to debugging mode for secondary development using the low-level control SDK

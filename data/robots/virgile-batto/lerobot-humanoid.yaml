@@ -34,12 +34,14 @@ sensors:
     where: torso; BNO055 or BNO085
     source: github_com_bom_buy
     quote: "| electronics_imu | IMU | BNO055 or BNO085 | 1 | 1 |"
-  - label: jy901
+  - part: sensors/jy901
+    label: jy901
     where: alternative IMU backend in the runtime
     source: github_com_runtime
     quote: "`imu/IMU_integration.py`: IMU backends (`bno055`, `bno085`, `jy901`, `mock`)."
 models:
-  - label: policy.onnx
+  - part: models/locomotion-policy
+    label: policy.onnx
     where: reinforcement-learning walking policies kept in the runtime repo under control/policy
     source: github_com_runtime
     quote: Replace `--policy-dir` with your own policy folder (`config.yaml` + `policy.onnx`).
@@ -48,7 +50,8 @@ software:
     label: lerobot_humanoid_runtime
     source: github_com_runtime
     quote: Runtime and calibration stack for a 12-DOF bipedal humanoid (no arms)
-  - label: Ubuntu
+  - part: software/ubuntu
+    label: Ubuntu
     where: on the Raspberry Pi 5
     source: github_com_runtime
     quote: Supported Platform ... Raspberry Pi 5 ... Ubuntu
@@ -62,7 +65,8 @@ software:
     where: simulation
     source: github_com_runtime
     quote: simulation control (MuJoCo),
-  - label: MeshCat
+  - part: software/meshcat
+    label: MeshCat
     where: visualization
     source: github_com_runtime
     quote: Inspect joint states in MeshCat before enabling torque.

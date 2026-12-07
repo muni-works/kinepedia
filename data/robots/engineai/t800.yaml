@@ -84,7 +84,8 @@ prices:
     availability: backorder
     note: Pro Edition; listing says backordered
 chips:
-  - label: 8 CORE High-performance CPU
+  - part: chips/cpu
+    label: 8 CORE High-performance CPU
     where: Base Computing Power
     source: en_engineai_com_cn
     quote: Base Computing Power 8 CORE High-performance CPU High Computing Module Orin NX 16G
@@ -99,11 +100,13 @@ chips:
     source: en_engineai_com_cn
     quote: High Computing Module AGX Orin 64G (Upgradable to Thor upon Request)
 sensors:
-  - label: Intel Wide Field-of-view Binocular Camera
+  - part: sensors/stereo-camera
+    label: Intel Wide Field-of-view Binocular Camera
     where: head, Basic Edition
     source: en_engineai_com_cn
     quote: 'Perception Sensors Intel Wide Field-of-view Binocular Camera （Head） 3D LiDAR /'
-  - label: Ultra-Wide Field-of-View Binocular Camera
+  - part: sensors/stereo-camera
+    label: Ultra-Wide Field-of-View Binocular Camera
     where: Open Source, Pro and Max Editions
     source: en_engineai_com_cn
     quote: 'Perception Sensors Ultra-Wide Field-of-View Binocular Camera 3D LiDAR √'
@@ -112,10 +115,12 @@ sensors:
     where: Open Source, Pro and Max Editions
     source: en_engineai_com_cn
     quote: 'Perception Sensors Ultra-Wide Field-of-View Binocular Camera 3D LiDAR √'
-  - label: Microphone
+  - part: sensors/microphone
+    label: Microphone
     source: en_engineai_com_cn
     quote: 'Microphone&Speaker Equipped'
-  - label: tactile sensing
+  - part: sensors/tactile-sensor
+    label: tactile sensing
     where: Multi-modal Dexterous Hand
     source: en_engineai_com_cn
     quote: With 7 degrees of freedom (DOF) per hand, a payload capacity of 5 kg, and integrated tactile sensing.

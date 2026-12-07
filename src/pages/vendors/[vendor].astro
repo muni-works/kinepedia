@@ -4,6 +4,7 @@
 // make actuators, robots or both (Unitree sells both); many robot makers have no vendor record
 // yet, so every part of the page is optional and a fact not on record is the muted dot.
 import Base from "../../layouts/Base.astro";
+import { vendorSummary } from "../../lib/summary";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import Section from "../../components/kit/Section.astro";
 import KeySpecs from "../../components/kit/KeySpecs.astro";
@@ -108,7 +109,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
 ---
 
 <Base section="vendors" edit={`data/vendors/${slug}.yaml`} crumbs={[{ label: "Vendors", href: VENDORS }, name]} title={`${name}: ${makes}`} description={`${name}: ${makes} with sourced specs, prices and photos.`}>
-  <PageTitle title={name} lede={record?.summary}>
+  <PageTitle title={name} lede={record?.summary ?? vendorSummary(name, items.length, robotsOf(slug).length)}>
     {
       links.map((l) => (
         <a slot="actions" class="k-btn" href={l.url} rel="noopener" title={l.url}>

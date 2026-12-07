@@ -76,17 +76,20 @@ sensors:
     where: '标配 (standard)'
     source: web_noetixrobotics_com
     quote: '麦克风阵列 标配 标配'
-  - label: '环形6麦拾音器'
+  - part: sensors/microphone-array
+    label: '环形6麦拾音器'
     where: 'head; robots with the voice interaction feature'
     source: web_noetixrobotics_com
     quote: '带语音交互功能的机器人头部装有环形6麦拾音器，AI声卡和扬声器'
 models:
-  - label: '讯飞星火Spark4.0Ultra'
+  - part: models/spark-4-0-ultra
+    label: '讯飞星火Spark4.0Ultra'
     where: robots with the voice interaction feature
     source: web_noetixrobotics_com
     quote: '并接入讯飞AI大模型(讯飞星火Spark4.0Ultra)提供问答功能'
 software:
-  - label: SDK
+  - part: software/sdk
+    label: SDK
     where: 'DDS-based; runs on the development compute board'
     source: web_noetixrobotics_com
     quote: '本文档介绍E1基于DDS消息中间件通信开发，本SDK采用 C/S架构'

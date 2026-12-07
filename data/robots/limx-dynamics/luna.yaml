@@ -101,7 +101,8 @@ chips:
     source: limxdynamics_com
     quote: Compute (Chip/RAM/Storage) Motion Control RK3588 / 16G / 256G Perception RK3588 / 8G / 32G
 sensors:
-  - label: Self-Developed IMU
+  - part: sensors/imu
+    label: Self-Developed IMU
     source: limxdynamics_com
     quote: Sensors Self-Developed IMU 6-Axis 6-Axis
   - part: sensors/rgb-camera
@@ -109,24 +110,29 @@ sensors:
     where: marked standard with a tick icon
     source: limxdynamics_com
     quote: Sensors Self-Developed IMU 6-Axis 6-Axis RGB Camera
-  - label: Microphone
+  - part: sensors/microphone
+    label: Microphone
     where: marked standard with a tick icon
     source: limxdynamics_com
     quote: Interaction Facial Interaction Screen Microphone Speaker LED Light Strip
 software:
-  - label: LimX UP
+  - part: software/limx-up
+    label: LimX UP
     where: marked standard with a tick icon
     source: limxdynamics_com
     quote: 'Software LimX UP [2]'
-  - label: LimX Studio
+  - part: software/limx-studio
+    label: LimX Studio
     where: marked standard with a tick icon
     source: limxdynamics_com
     quote: 'LimX Studio [3]'
-  - label: COSA
+  - part: software/cosa
+    label: COSA
     where: marked standard with a tick icon
     source: limxdynamics_com
     quote: Cloud-Based Motion Capture Training Platform (Subscription Required) (Subscription Required) COSA
-  - label: LimX Luna SDK
+  - part: software/limx-luna-sdk
+    label: LimX Luna SDK
     where: high-level application protocol over WebSocket
     source: limxdynamics_com_2
     quote: LimX Luna SDK Development Guide

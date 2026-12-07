@@ -64,7 +64,8 @@ prices:
     availability: unknown
     note: assembled with gripper, without power supply (power adapter kit $79.00 extra)
 sensors:
-  - label: RGB USB Camera-100°-720P
+  - part: sensors/rgb-usb-camera-100-720p
+    label: RGB USB Camera-100°-720P
     where: optional accessory on the product listing
     source: seeedstudio_com
     quote: RGB USB Camera-100°-720P
@@ -78,24 +79,29 @@ sensors:
     where: optional wrist camera; mount provided
     source: github_com_readme
     quote: These wrist camera mounts are shared by **B601-RS and B601-DM**. ... | 32×32 UVC | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
-  - label: Gemini 305
+  - part: sensors/gemini-305
+    label: Gemini 305
     where: optional wrist camera; mount provided
     source: github_com_readme
     quote: These wrist camera mounts are shared by **B601-RS and B601-DM**. ... | 32×32 UVC | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
-  - label: Gemini 2
+  - part: sensors/gemini-2
+    label: Gemini 2
     where: optional wrist camera; mount provided
     source: github_com_readme
     quote: These wrist camera mounts are shared by **B601-RS and B601-DM**. ... | 32×32 UVC | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
 models:
-  - label: YOLO
+  - part: models/yolo
+    label: YOLO
     where: visual grasping demo with a depth camera
     source: github_com_readme
     quote: YOLO + depth camera visual grasping demo
 software:
-  - label: ROS1
+  - part: software/ros
+    label: ROS1
     source: seeedstudio_com
     quote: ROS1 ✅ Moveit1 ✅ ROS2 ✅ Moveit2 ✅ Python ✅ Lerobot ✅ Isaac Sim ✅ Pinocchio ✅
-  - label: Moveit1
+  - part: software/moveit
+    label: Moveit1
     source: seeedstudio_com
     quote: ROS1 ✅ Moveit1 ✅ ROS2 ✅ Moveit2 ✅ Python ✅ Lerobot ✅ Isaac Sim ✅ Pinocchio ✅
   - part: software/ros-2
@@ -114,13 +120,16 @@ software:
     label: Isaac Sim
     source: seeedstudio_com
     quote: ROS1 ✅ Moveit1 ✅ ROS2 ✅ Moveit2 ✅ Python ✅ Lerobot ✅ Isaac Sim ✅ Pinocchio ✅
-  - label: Pinocchio
+  - part: software/pinocchio
+    label: Pinocchio
     source: seeedstudio_com
     quote: ROS1 ✅ Moveit1 ✅ ROS2 ✅ Moveit2 ✅ Python ✅ Lerobot ✅ Isaac Sim ✅ Pinocchio ✅
-  - label: Python SDK
+  - part: software/sdk
+    label: Python SDK
     source: wiki_seeedstudio_com
     quote: "Software and algorithms : Python SDK, ROS1/2, Isaac Sim, LeRobot, etc."
-  - label: MotorBridge
+  - part: software/motorbridge
+    label: MotorBridge
     where: calibration, parameter writing and motor control from a host computer
     source: wiki_seeedstudio_com
     quote: MotorBridge features tailored for reBot include one-click zero calibration, parameter writing, drag-and-drop motor control, and built-in model visualization.
@@ -129,7 +138,8 @@ software:
     where: recommended on the host computer
     source: wiki_seeedstudio_com
     quote: We recommend installing Ubuntu 24.04 LTS
-  - label: SenseCraft Robotics
+  - part: software/sensecraft-robotics
+    label: SenseCraft Robotics
     maker: Seeed Studio
     where: optional setup and cloud training platform
     source: seeedstudio_com

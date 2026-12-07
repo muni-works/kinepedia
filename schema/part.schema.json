@@ -9,8 +9,24 @@
     "schema_version": { "const": 0 },
     "id": { "type": "string", "pattern": "^(chips|sensors|models|software)/[a-z0-9-]+$", "description": "<kind>/<slug>. Must equal the file path under data/parts/." },
     "kind": { "enum": ["chips", "sensors", "models", "software"] },
-    "name": { "type": "string", "description": "The part's usual name, without its maker." },
+    "name": { "type": "string", "description": "The part's usual name, without its maker. For a generic part, the plain name of the kind." },
     "maker": { "type": "string", "description": "Who makes it, when a robot's source says." },
+    "about": { "type": "string", "description": "One or two plain sentences: what the part is and what a robot uses it for. For a named product, only what its maker's own page says; for a generic kind, the ordinary meaning of the term." },
+    "generic": { "const": true, "description": "Set when this is a kind of part and not one product: sources say only \"IMU\" or \"depth camera\" without a make or model." },
+    "links": {
+      "type": "array",
+      "description": "Where to buy or get the part: the maker's own store or product page, its repository, docs or download. Maker's own pages only.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "label", "url"],
+        "properties": {
+          "kind": { "enum": ["buy", "page", "repo", "docs", "download"] },
+          "label": { "type": "string", "description": "Who or what the link is, e.g. \"NVIDIA\" or \"GitHub\"." },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
     "aliases": {
       "type": "array",
       "description": "Every label robot sources use for this part, exactly as recorded. scripts/link-parts.ts links a robot entry to this part when its label is one of these.",

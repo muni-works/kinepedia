@@ -94,7 +94,8 @@ prices:
     availability: in_stock
     note: reseller; conflicts strongly with Maverick Drone price
 chips:
-  - label: octa-core 64-bit industrial processor ×1
+  - part: chips/cpu
+    label: octa-core 64-bit industrial processor ×1
     where: DR02 and DR02 Pro
     source: deeprobotics_cn
     quote: Computing octa-core 64-bit industrial processor ×1
@@ -109,7 +110,8 @@ chips:
     source: deeprobotics_cn
     quote: The AI processor comes standard with NVIDIA AGX Orin (275 TOPS), with NVIDIA AGX Thor (2,070 TOPS) available as an option.
 sensors:
-  - label: Wide-angle camera ×1
+  - part: sensors/camera
+    label: Wide-angle camera ×1
     where: DR02 and DR02 Pro
     source: deeprobotics_cn
     quote: Wide-angle camera ×1 Speaker x1 Microphone array x1

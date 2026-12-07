@@ -38,16 +38,19 @@ chips:
     source: arxiv_org
     quote: The edge controller (Jetson Orin Nano, NVIDIA) ran a CPU-centric I/O process
 models:
-  - label: temporal convolutional network (TCN)
+  - part: models/gait-estimator
+    label: temporal convolutional network (TCN)
     where: gait phase estimator; final linear layer adapted online
     source: arxiv_org
     quote: The TCN estimated the user’s gait phase from bilateral hip encoder signals
 software:
-  - label: TensorRT
+  - part: software/tensorrt
+    label: TensorRT
     where: TCN inference on the edge controller GPU
     source: arxiv_org
     quote: "the TCN blocks were exported in TensorRT format [42] to accelerate inference on the edge controller’s GPU"
-  - label: PyTorch
+  - part: software/pytorch
+    label: PyTorch
     where: online weight updates of the final linear layer
     source: arxiv_org
     quote: "the parameters of the final linear layer were exported in PyTorch format [43] to allow for real-time weight updates"
