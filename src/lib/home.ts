@@ -22,9 +22,9 @@ const top3 = (xs: Actuator[], score: (a: Actuator) => number | undefined, dir: 1
 export type Link = { title: string; href: string; count?: number };
 
 // Ready-made comparisons: the same rules the compare page offers when nothing is picked (kept in
-// step with MATCHUPS in pages/compare/index.astro). Each is the top three by a stated measure,
-// or the actuators sourced to the robot with the most matched actuators; one with fewer than two
-// matches is left out.
+// step with MATCHUPS in pages/compare/index.astro). Four are the top three by a stated measure;
+// the fifth is the actuators (up to four) sourced to the first robot, in lib/robots order, with
+// two or more actuators on record. One with fewer than two matches is left out.
 const inRobot = robots
   .map((r) => ({ r, ids: [...new Set((r.record?.actuators ?? []).flatMap((x) => (x.actuator && actuators.some((a) => a.id === x.actuator) ? [x.actuator] : [])))] }))
   .find((x) => x.ids.length >= 2);
@@ -38,8 +38,8 @@ export const comparisons: Link[] = [
   .filter((m) => m.items.length >= 2)
   .map((m) => ({ title: m.title, href: compareHref(m.items.map((a) => a.id)) }));
 
-// Lists to start from: the three gearbox lists and the two voltage lists with the most
-// actuators, among the published topic pages.
+// Lists to start from: among the published topic pages, the three drive topics (QDD and the
+// gearbox types) and the two voltage topics with the most actuators.
 const DRIVES = ["qdd", "planetary", "harmonic", "cycloidal", "spur"];
 const VOLTS = ["12v", "24v", "48v"];
 const sized = (slugs: string[]) =>
