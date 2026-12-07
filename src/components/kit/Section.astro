@@ -18,10 +18,9 @@ const { title, note, link, id } = Astro.props;
 <div class="k-section">
   <h2 class="k-h2" id={id}>{title}</h2>
   {note && <span class="k-lbl">{note}</span>}
-  {(link || Astro.slots.has("end")) && (
+  {link && (
     <span class="k-section-end">
-      {link && <a class="k-btn" href={link.href}>{link.label}</a>}
-      <slot name="end" />
+      <a class="k-btn" href={link.href}>{link.label}</a>
     </span>
   )}
 </div>

@@ -1,9 +1,7 @@
 # The kit
 
-The shared parts of the redesign, drawn on the `Kit-*-v2` boards in [v2/](v2/). Pages are
-rebuilt from these and nothing else. A sample of every part, on real records, is at
-[`/kit/`](../../src/pages/kit/index.astro) (noindex, not linked, not in the sitemap; delete it once
-the pages use the kit).
+The shared parts of the redesign, drawn on the `Kit-*-v2` boards in [v2/](v2/). Every page is
+built from these.
 
 Rules that hold everywhere (Pilot Light): paper ground, IBM Plex Sans / Mono / Serif, no
 rounded corners, orange `--sel` only for focus and hover, sentence case, no needless rules. No
@@ -24,7 +22,7 @@ Files:
 
 ## Shell: `Base.astro`
 
-Props (all the old ones still work):
+Props:
 
 | prop | type | |
 | --- | --- | --- |
@@ -35,7 +33,6 @@ Props (all the old ones still work):
 | `edit` | string | repo path for the footer's "Edit this page" (a file, or a folder) |
 | `image` | string | link-preview picture |
 | `home` | boolean | front page title |
-| `noindex` | boolean | keeps the page out of search |
 
 Masthead, one row: logo · nav (Actuators, Robots, Vendors, Compare, Learn; on detail pages the
 page's name follows the lit item and opens its path) · find box. The find box searches every actuator, robot and vendor with a page
@@ -52,13 +49,16 @@ so the home hero does not move.
 
 `--bg #f3eee4` paper · `--surface #fbf8f2` panels · `--raised #e9e2d5` picked rows, pressed ·
 `--line #d9cfbf` hairlines · `--hi` (= `--line-hi`) `#8a7a64` box outlines, muted dot ·
-`--text #1a140e` · `--label #655644` dim text · `--sel #d45500` focus/hover only · `--caret` ·
-`--warn` · `--fault` · `--info` · `--sans` `--mono` `--serif` · `--ease` · `--gutter`.
+`--text #1a140e` · `--label #655644` dim text · `--sel #d45500` focus/hover only ·
+`--warn` · `--info` · `--sans` `--mono` `--serif` · `--ease` · `--gutter`.
+
+Base also keeps three older globals that components still use: `.meta` (mono 14, label
+colour), `.chip` (the hover card's tags) and `.tip` (the site tooltip).
 
 ## Global classes (`kit.css`)
 
 All start with `k-`, so they never meet the older global or scoped classes (`.chip`, `.panel`,
-`.card`, `.lede`, `.foot` … are taken). Global, so markup you pass into a slot is styled too.
+`.card`, `.lede`, `.foot` … are used by older components). Global, so markup you pass into a slot is styled too.
 
 | class | what |
 | --- | --- |
@@ -87,8 +87,8 @@ termHref(slugify("Peak torque")); // "/learn/glossary/peak-torque/"
 ```
 
 `slugify` is also what the glossary page uses for its anchors, so a spec label from
-`lib/specs` always maps to the same slug. The term pages themselves are the learn session's job;
-until they exist these links 404, so `datasheet()` only adds them with `terms: true`.
+`lib/specs` always maps to the same slug. Each term has its own page
+(`src/pages/learn/glossary/[slug].astro`).
 
 ## Components
 
@@ -102,7 +102,6 @@ Serif title, one-line lede, optional buttons on the right.
 | --- | --- |
 | `title` | string |
 | `lede?` | string |
-| `as?` | `"h1"` (default) \| `"h2"` |
 | slot `actions` | buttons (`.k-btn`) |
 
 ```astro
@@ -165,8 +164,6 @@ under the chart below 760px). The chart is the page's own.
 | --- | --- |
 | `title` | string |
 | `link?` | `{ label, href }` at the right of the bar ("expand ↗") |
-| `note?` | string there instead |
-| `id?` | anchor |
 | default slot | the chart |
 | slot `side` | the side panel: `<div class="k-lbl">under the pointer</div>` + a card, or a `<p>` on how to use the chart |
 | slot `tools` | toolbar above the chart (`x <select class="k-sel">…`) |
@@ -209,12 +206,12 @@ cell, optional compare ticks and compact/roomy toggle.
 
 The dark bar: "N picked · names · clear · Compare →". Follows the ticks of a DataTable with
 `compare`, marks picked rows (`tr.pick`), stops picks at `max`, links with `compareHref(ids)`.
-Hidden while nothing is picked; sticks to the bottom of the viewport.
+Allows four picks, the compare page's limit. Hidden while nothing is picked; sticks to the bottom
+of the viewport.
 
 | prop | type |
 | --- | --- |
 | `for` | id of the table |
-| `max?` | most picks (default 4, the compare page's limit) |
 
 ```astro
 <DataTable id="actuators" compare columns={columns} rows={rows} />
@@ -231,7 +228,6 @@ Section heading, optional mono note, optional button on the right.
 | `note?` | string (e.g. "most torque per kilogram first") |
 | `link?` | `{ label, href }`, drawn as `.k-btn` |
 | `id?` | heading anchor |
-| slot `end` | anything else for the right side |
 
 ```astro
 <Section title="Datasheet" link={{ label: "Product manual ↗", href: manual.url }} />
@@ -244,10 +240,9 @@ The headline numbers as a 3-column ruled block.
 | prop | type |
 | --- | --- |
 | `items` | `KeySpec[]`: `{ label, value: string \| null, unit?, note?, span?: 1 \| 2 \| 3, href? }` |
-| `max?` | CSS max-width, e.g. `"520px"` |
 
 ```astro
-<KeySpecs max="520px" items={[
+<KeySpecs items={[
   { label: "Peak torque", value: fmt(top.value), unit: "N·m", href: termHref(slugify("Peak torque")) },
   { label: "Torque density", value: roundText(d.value), unit: "N·m/kg", span: 2, note: "highest on record" },
 ]} />
@@ -260,7 +255,7 @@ Spec groups as panels with title bars, one value per spec, a small source number
 | prop | type |
 | --- | --- |
 | `groups` | `SheetGroup[]`: `{ title, rows: { label, value: string \| null, unit?, source?: number, sourceHref?, term? }[] }` |
-| `columns?` | 2 (default, panels flow into two columns at 420px+) \| 1 |
+| default slot | extra hand-built panels (`<div class="k-panel">`) that flow after the groups, e.g. downloads |
 
 `datasheet(record, { groups?, specs?, terms? })` in `lib/kit` builds the groups: for actuators
 (default) groups and labels from `lib/specs` `SPEC_GROUPS`/`SPECS`; for robots pass
@@ -268,9 +263,8 @@ Spec groups as panels with title bars, one value per spec, a small source number
 The value is the headline value from `lib/headline` (full precision via `fmt`); the source
 number is the record's `sources` in file order (`sourceNumbers(record.sources)`, use the same
 numbering for your source list; `sourceHref` is `#source-<n>`). `terms: true` links each label to
-`termHref(slugify(label))`. It is off by default because the term pages do not exist yet: the
-learn session must generate a page for every `lib/specs` `SPECS` label (and `ROBOT_SPECS` labels
-if robots link them) before the product session turns it on.
+`termHref(slugify(label))`; the product and robot pages pass it. It is off by default: only turn
+it on where every label has a term page (the build output is the check).
 
 ```astro
 <Datasheet groups={datasheet(a)} />
@@ -287,8 +281,7 @@ no record yet ("no record yet · add one ↗"). Robot: photo (or an empty frame)
 | --- | --- |
 | `kind` | `"actuator"` \| `"robot"` |
 | `items` | `ActuatorTile[]` (`{ name, href?, specs: Value[], note?, addHref? }`) or `RobotTile[]` (`{ name, href, photo, price, meta }`) |
-| `layout?` | `"row"` (default, fixed width, wraps) \| `"grid"` (auto-fill 200px+) |
-| `width?` | px in a row (220 actuator, 200 robot) |
+| `layout?` | `"row"` (default: 220px actuator tiles, 200px robot tiles, wrapping) \| `"grid"` (auto-fill 200px+) |
 
 Builders: `actuatorTile(a, { specs?: ("torque" | "speed" | "mass" | "density" | "price")[], note?, vendor? })`
 (default torque and speed) and `robotTile(robot)`.
@@ -309,7 +302,4 @@ Builders: `actuatorTile(a, { specs?: ("torque" | "speed" | "mass" | "density" | 
   so it is left out; the blurb is the site's tagline from `lib/site`.
 - **Width**: body stays 1240px with the old gutter (not the boards' 1120px) so the home hero
   does not move.
-- Old shared components (`RecordsTable`, `RobotsTable`, `Explorer`, `HoverCard`,
-  `ProductMedia`, `Plate`, `PageMeta`, `ActuatorCard`) and the old global classes (`.chip`,
-  `.section`, `.meta`, `.display`, `.heading`, `.reading`) still work; migrate off them page by
-  page. `HoverCard` works with DataTable: give a name cell `card: a.id`.
+- `HoverCard` works with DataTable: give a name cell `card: a.id`.

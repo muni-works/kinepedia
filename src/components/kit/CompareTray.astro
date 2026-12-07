@@ -2,7 +2,7 @@
 // CompareTray (the dark bar under the table on board Actuators-v2): "N picked · names ·
 // Compare →". It follows the compare ticks (input[data-compare], value = record id, data-name =
 // what to list) in the table with id `for`, marks picked rows (tr.pick), stops more picks at
-// `max`, and links to the compare page with compareHref(ids). Hidden while nothing is picked.
+// four (the compare page's limit), and links to the compare page with compareHref(ids). Hidden while nothing is picked.
 //   <DataTable id="actuators" compare … />
 //   <CompareTray for="actuators" />
 import { compareHref } from "../../lib/routes";
@@ -10,10 +10,10 @@ import { compareHref } from "../../lib/routes";
 interface Props {
   /** the id of the table whose ticks it follows */
   for: string;
-  /** most picks the compare page takes */
-  max?: number;
 }
-const { for: target, max = 4 } = Astro.props;
+const { for: target } = Astro.props;
+// the compare page takes at most four
+const max = 4;
 ---
 
 <div class="k-tray" data-kit-tray={target} data-max={max} data-href={compareHref()} hidden>

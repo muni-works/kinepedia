@@ -25,12 +25,10 @@ interface Props {
   image?: string;
   /** the site's front page: its title leads with the site's name */
   home?: boolean;
-  /** keep this page out of search engines (samples, drafts) */
-  noindex?: boolean;
   /** the section of the site this page belongs to, lit in the navigation */
   section?: "actuators" | "vendors" | "robots" | "compare" | "learn";
 }
-const { title, description, crumbs = [], edit = "data/actuators", image, section, home = false, noindex = false } = Astro.props;
+const { title, description, crumbs = [], edit = "data/actuators", image, section, home = false } = Astro.props;
 const trail = crumbs.length >= 2 ? crumbs : [];
 // the page's own name, shown beside the lit section; the full path opens under it
 const last = trail[trail.length - 1];
@@ -69,7 +67,6 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {noindex && <meta name="robots" content="noindex" />}
     <slot name="head" />
   </head>
   <body>
@@ -322,9 +319,7 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
     --faint: #8a7a64;
     --sel: #d45500;
     --sel-ink: #000000;
-    --caret: #9a3e00;
     --warn: #7d5c00;
-    --fault: #c42020;
     --info: #1d6a80;
     --sans: "IBM Plex Sans", system-ui, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -366,26 +361,9 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
     margin: 0;
     font-weight: 600;
   }
-  .mono {
-    font-family: var(--mono);
-    font-variant-numeric: tabular-nums;
-  }
-  /* type styles from tokens.json, Web group */
-  .display {
-    font: 600 clamp(56px, 9vw, 104px) / 0.92 var(--sans);
-    letter-spacing: -0.05em;
-  }
-  .heading {
-    font: 600 clamp(32px, 4.6vw, 56px) / 0.98 var(--sans);
-    letter-spacing: -0.04em;
-  }
   .meta {
     font: 400 14px/20px var(--mono);
     color: var(--label);
-  }
-  .reading {
-    font: 400 20px/33px var(--serif);
-    max-width: 660px;
   }
 
   /* masthead, page and footer share the gutter; the footer sets its own top margin */
@@ -400,12 +378,6 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
   main {
     padding: 0 var(--gutter);
   }
-  .section {
-    margin-top: clamp(72px, 10vw, 128px);
-  }
-  .section > .meta {
-    margin: 10px 0 24px;
-  }
   /* Chip: a small boxed word in mono 12 */
   .chip {
     display: inline-block;
@@ -416,15 +388,6 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
     background: transparent;
     white-space: nowrap;
     vertical-align: middle;
-  }
-  .chip.on {
-    background: var(--text);
-    color: var(--bg);
-    border-color: var(--text);
-  }
-  .chip.warn {
-    color: var(--warn);
-    border-color: var(--warn);
   }
   /* site tooltip: the hover card's frame, holding text */
   .tip {
