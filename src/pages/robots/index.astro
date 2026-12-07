@@ -1,33 +1,46 @@
 ---
-// Every robot in the database: the chart, then the table (components/RobotsTable.astro).
+// Every robot in the database, on the table-page template (board Robots-v2): title, filter bar,
+// the chart band, then the table. Rows, facets and points come from lib/tables.
 import Base from "../../layouts/Base.astro";
-import Explorer from "../../components/Explorer.astro";
-import RobotsTable from "../../components/RobotsTable.astro";
-import { robotExplore } from "../../lib/explore";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import FilterBar from "../../components/kit/FilterBar.astro";
+import DataTable from "../../components/kit/DataTable.astro";
+import TableChart from "../../components/tables/TableChart.astro";
 import { robots } from "../../lib/robots";
+import { ROBOT_COLUMNS, ROBOT_FACETS, ROBOT_METRICS, ROBOT_SORT, ROBOT_SORTS, robotPoints, robotRows, robotTiles } from "../../lib/tables";
+
+const rows = robotRows();
+const ranges = ROBOT_FACETS.filter((f) => f.kind === "range").map((f) => f.key);
 ---
 
 <Base section="robots" crumbs={["Robots"]} title="Robots: humanoids and more, with their actuators" description={`${robots.length} robots, from commercially available humanoids to research legs and arms: price, size, degrees of freedom and the actuators they use, each with a source.`}>
-  <h1 class="sr-only">Robots</h1>
+  <PageTitle title="Robots" lede="Price, size, joints and the actuators inside." />
 
-  <section class="chart">
-    <Explorer data={robotExplore()} />
-  </section>
+  <div class="tp-filters">
+    <FilterBar for="robots" noun="robots" placeholder="name or vendor" facets={ROBOT_FACETS} sorts={ROBOT_SORTS} sort={ROBOT_SORT} />
+  </div>
 
-  <RobotsTable filters />
+  <div class="tp-band">
+    <TableChart table="robots" kind="robot" points={robotPoints(rows)} metrics={ROBOT_METRICS} x="mass" y="price" tiles={robotTiles()} noun="robots" ranges={ranges} />
+  </div>
+
+  <div class="tp-table">
+    <DataTable id="robots" label="Robots" columns={ROBOT_COLUMNS} rows={rows} sort={ROBOT_SORT} />
+  </div>
 </Base>
 
 <style>
-  /* the page's name is in the navigation; the heading is kept for screen readers and search */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .tp-filters {
+    margin-top: 28px;
   }
-  .chart {
-    margin-top: clamp(24px, 4vw, 48px);
+  .tp-band {
+    margin-top: 16px;
+  }
+  .tp-table {
+    margin-top: 20px;
+  }
+  /* vendor names link to the vendor, plain as on the board until pointed at */
+  .tp-table :global(td.v a) {
+    text-decoration: none;
   }
 </style>

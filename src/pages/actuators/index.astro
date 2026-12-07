@@ -1,44 +1,12 @@
 ---
+// Every actuator, on the table-page template (board Actuators-v2).
 import Base from "../../layouts/Base.astro";
-import Explorer from "../../components/Explorer.astro";
-import { actuatorExplore } from "../../lib/explore";
-import RecordsTable from "../../components/RecordsTable.astro";
-import HoverCard from "../../components/HoverCard.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import ActuatorTablePage from "../../components/tables/ActuatorTablePage.astro";
 import { actuators } from "../../lib/data";
-
 ---
 
-<Base section="actuators" title="Robotic actuators, compared with sources" description="Specs for robotic actuators, normalized and comparable, with a source for every value.">
-  <section class="first">
-
-    <Explorer data={actuatorExplore()} />
-  </section>
-
-  <section class="records">
-    <RecordsTable items={actuators} />
-    <p class="empty meta" hidden>No records match.</p>
-  </section>
-  <HoverCard />
+<Base section="actuators" crumbs={["Actuators"]} title="Robotic actuators, compared with sources" description="Specs for robotic actuators, normalized and comparable, with a source for every value.">
+  <PageTitle title="Actuators" lede="Torque, speed, mass and price for integrated robot actuators." />
+  <ActuatorTablePage items={actuators} />
 </Base>
-
-<style>
-  .first {
-    margin-top: 40px;
-  }
-  .records {
-    margin-top: 56px;
-  }
-  .empty {
-    margin: 16px 0 0;
-  }
-  @media (max-width: 760px) {
-    }
-</style>
-
-<script>
-  // the table filters itself (vendor focus, chip filters) and says how many rows remain
-  const empty = document.querySelector<HTMLElement>(".empty");
-  document.addEventListener("records:filtered", (e) => {
-    if (empty) empty.hidden = (e as CustomEvent<{ shown: number }>).detail.shown > 0;
-  });
-</script>

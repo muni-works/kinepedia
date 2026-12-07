@@ -1,0 +1,56 @@
+---
+// The actuator table page body (board Actuators-v2), shared by /actuators/ and the topic lists
+// (/actuators/<topic>/, where `items` is already narrowed to the topic): filter bar, chart band,
+// the table with compare ticks and the row density toggle, and the compare tray.
+// The page supplies Base and the PageTitle; anything after the tray goes in the default slot.
+import FilterBar from "../kit/FilterBar.astro";
+import DataTable from "../kit/DataTable.astro";
+import CompareTray from "../kit/CompareTray.astro";
+import HoverCard from "../HoverCard.astro";
+import TableChart from "./TableChart.astro";
+import type { Actuator } from "../../lib/data";
+import { ACTUATOR_COLUMNS, ACTUATOR_FACETS, ACTUATOR_METRICS, ACTUATOR_SORT, ACTUATOR_SORTS, actuatorPoints, actuatorRows, actuatorTiles } from "../../lib/tables";
+
+interface Props {
+  items: Actuator[];
+}
+const { items } = Astro.props;
+const rows = actuatorRows(items);
+const ranges = ACTUATOR_FACETS.filter((f) => f.kind === "range").map((f) => f.key);
+---
+
+<div class="tp-filters">
+  <FilterBar for="actuators" noun="actuators" placeholder="model or vendor" facets={ACTUATOR_FACETS} sorts={ACTUATOR_SORTS} sort={ACTUATOR_SORT} />
+</div>
+
+<div class="tp-band">
+  <TableChart table="actuators" kind="actuator" points={actuatorPoints(items, rows)} metrics={ACTUATOR_METRICS} x="mass" y="peak" tiles={actuatorTiles(items)} noun="actuators" ranges={ranges} />
+</div>
+
+<div class="tp-table">
+  <DataTable id="actuators" label="Actuators" compare density columns={ACTUATOR_COLUMNS} rows={rows} sort={ACTUATOR_SORT} />
+</div>
+<div class="tp-tray">
+  <CompareTray for="actuators" />
+</div>
+<slot />
+<HoverCard />
+
+<style>
+  .tp-filters {
+    margin-top: 28px;
+  }
+  .tp-band {
+    margin-top: 16px;
+  }
+  .tp-table {
+    margin-top: 20px;
+  }
+  /* vendor names link to the vendor, plain as on the board until pointed at */
+  .tp-table :global(td.v a) {
+    text-decoration: none;
+  }
+  .tp-tray {
+    margin-top: 20px;
+  }
+</style>
