@@ -43,12 +43,34 @@ export type SheetGroup = { title: string; rows: SheetRow[] };
 /** a record's sources, numbered 1… in file order: the numbers the Datasheet shows */
 export const sourceNumbers = (sources: Record<string, Source>) => new Map(Object.keys(sources).map((key, i) => [key, i + 1]));
 
+/** a spec's label and unit; scale converts the stored value (robot height in mm → cm) */
+export type SpecLabel = { label: string; unit: string; scale?: number };
+
+/** robot record specs, labelled as on the robot pages */
+export const ROBOT_SPECS: Record<string, SpecLabel> = {
+  height_mm: { label: "Height", unit: "cm", scale: 0.1 },
+  mass_kg: { label: "Mass", unit: "kg" },
+  dof: { label: "Degrees of freedom", unit: "" },
+  payload_kg: { label: "Payload", unit: "kg" },
+  walking_speed_m_s: { label: "Walking speed", unit: "m/s" },
+  battery_wh: { label: "Battery", unit: "Wh" },
+  runtime_h: { label: "Run time", unit: "h" },
+  peak_joint_torque_nm: { label: "Peak joint torque", unit: "N·m" },
+};
+export const ROBOT_SPEC_GROUPS: { title: string; keys: string[] }[] = [
+  { title: "Size and mass", keys: ["height_mm", "mass_kg", "dof", "payload_kg"] },
+  { title: "Performance", keys: ["walking_speed_m_s", "peak_joint_torque_nm", "battery_wh", "runtime_h"] },
+];
+
 /**
- * The datasheet of an actuator or robot record: one row per spec on record, grouped as
- * lib/specs SPEC_GROUPS, each with its headline value (lib/headline) and its source number.
- * Groups with no values are left out. Labels link to their glossary term.
+ * A record's datasheet: one row per spec on record, in groups, each with its headline value
+ * (lib/headline, full precision) and its source number. Groups with no values are left out.
+ * Actuators by default (lib/specs SPECS and SPEC_GROUPS); robots with
+ * { specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS }. terms: true links each label to its
+ * glossary page (termHref(slugify(label))): turn it on once those pages exist.
  */
-export const datasheet = (record: Sourced, groups = SPEC_GROUPS): SheetGroup[] => {
+export const datasheet = (record: Sourced, opts: { groups?: { title: string; keys: string[] }[]; specs?: Record<string, SpecLabel>; terms?: boolean } = {}): SheetGroup[] => {
+  const { groups = SPEC_GROUPS, specs = SPECS, terms = false } = opts;
   const numbers = sourceNumbers(record.sources);
   return groups
     .map((g) => ({
@@ -56,9 +78,10 @@ export const datasheet = (record: Sourced, groups = SPEC_GROUPS): SheetGroup[] =
       rows: g.keys.flatMap((key): SheetRow[] => {
         const h = headline(record, key);
         if (!h) return [];
-        const spec = SPECS[key];
+        const spec = specs[key];
+        const label = spec?.label ?? key;
         const n = numbers.get(h.claim.source);
-        return [{ label: spec?.label ?? key, value: fmt(h.value), unit: spec?.unit, source: n, sourceHref: n ? `#source-${n}` : undefined, term: termHref(slugify(spec?.label ?? key)) }];
+        return [{ label, value: fmt(h.value * (spec?.scale ?? 1)), unit: spec?.unit || undefined, source: n, sourceHref: n ? `#source-${n}` : undefined, term: terms ? termHref(slugify(label)) : undefined }];
       }),
     }))
     .filter((g) => g.rows.length);

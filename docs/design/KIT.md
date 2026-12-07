@@ -87,7 +87,8 @@ termHref(slugify("Peak torque")); // "/learn/glossary/peak-torque/"
 ```
 
 `slugify` is also what the glossary page uses for its anchors, so a spec label from
-`lib/specs` always maps to the same slug.
+`lib/specs` always maps to the same slug. The term pages themselves are the learn session's job;
+until they exist these links 404, so `datasheet()` only adds them with `terms: true`.
 
 ## Components
 
@@ -129,6 +130,8 @@ nothing is filtered), sort. Generic: it reads only `data-*` on the rows of the t
 Contract:
 
 - **Rows**: `table#<for> tr[data-row]`, each with `data-id` (the record id).
+- **Keys**: `data-<key>` is read by attribute name, so any spelling works. `row`, `id` and
+  `name` are reserved (`name` is the name box's text).
 - **Name box** searches `data-name` (falls back to the row's text). Every word must match.
 - **Set facet** `data-<key>="a|b"`: several values joined with `|`; the row matches when any is
   chosen. Choices are the values found on the rows (or `options`, for order and wording), with
@@ -142,7 +145,8 @@ Contract:
 - **In**: dispatch `kit:set` on the table with `{ key, values }` (set), `{ key, min, max }`
   (range; `null` clears a side), `{ q }`, or `{ clear: true }`. A chart that is dragged across
   sets ranges this way. `kit:sort` `{ key }` sorts by a key (DataTable's headers send it; same key
-  again flips direction).
+  again flips direction). A header sort the select doesn't offer is added to it, named after
+  the header.
 
 ```astro
 <FilterBar for="robots" noun="robots" placeholder="name or vendor"
@@ -258,13 +262,19 @@ Spec groups as panels with title bars, one value per spec, a small source number
 | `groups` | `SheetGroup[]`: `{ title, rows: { label, value: string \| null, unit?, source?: number, sourceHref?, term? }[] }` |
 | `columns?` | 2 (default, panels flow into two columns at 420px+) \| 1 |
 
-`datasheet(record)` in `lib/kit` builds the groups from any actuator or robot record: groups and
-labels from `lib/specs`, the headline value from `lib/headline` (full precision via `fmt`), the
-source number from the record's `sources` in file order (`sourceNumbers(record.sources)`, same
-numbering for your source list; `sourceHref` is `#source-<n>`), labels linked to their term.
+`datasheet(record, { groups?, specs?, terms? })` in `lib/kit` builds the groups: for actuators
+(default) groups and labels from `lib/specs` `SPEC_GROUPS`/`SPECS`; for robots pass
+`{ specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS }` (the robot pages' labels; height shown in cm).
+The value is the headline value from `lib/headline` (full precision via `fmt`); the source
+number is the record's `sources` in file order (`sourceNumbers(record.sources)`, use the same
+numbering for your source list; `sourceHref` is `#source-<n>`). `terms: true` links each label to
+`termHref(slugify(label))`. It is off by default because the term pages do not exist yet: the
+learn session must generate a page for every `lib/specs` `SPECS` label (and `ROBOT_SPECS` labels
+if robots link them) before the product session turns it on.
 
 ```astro
 <Datasheet groups={datasheet(a)} />
+<Datasheet groups={datasheet(robot.record, { specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS })} />
 <ol>{Object.entries(a.sources).map(([k, s], i) => <li id={`source-${i + 1}`}>…</li>)}</ol>
 ```
 

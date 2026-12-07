@@ -2,8 +2,8 @@
 // KeySpecs (board Kit-Specs-v2): the headline numbers of a product as a 3-column ruled block.
 // Values come from records (lib/headline via lib/kit); a null value shows the muted dot.
 //   <KeySpecs items={[
-//     { label: "Peak torque", value: "185", unit: "N·m" },
-//     { label: "Torque density", value: "157", unit: "N·m/kg", span: 2, note: "highest on record" },
+//     { label: "Peak torque", value: top ? fmt(top.value) : null, unit: "N·m" },
+//     { label: "Torque density", value: d ? roundText(d.value) : null, unit: "N·m/kg", span: 2, note: rankNote },
 //   ]} />
 import type { KeySpec } from "../../lib/kit";
 

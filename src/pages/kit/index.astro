@@ -18,8 +18,9 @@ import { headline, topTorque, torqueDensity, nominalVoltages, fmt } from "../../
 import { lowestPrice, lowestUsd, money } from "../../lib/price";
 import { roundText } from "../../lib/round";
 import { INTERFACES } from "../../lib/specs";
-import { actuatorHref, compareHref, termHref, slugify, COMPARE } from "../../lib/routes";
-import { actuatorTile, robotTile, datasheet, type Column, type Row, type KeySpec } from "../../lib/kit";
+import { actuatorHref, compareHref, COMPARE } from "../../lib/routes";
+import HoverCard from "../../components/HoverCard.astro";
+import { actuatorTile, robotTile, datasheet, ROBOT_SPECS, ROBOT_SPEC_GROUPS, type Column, type Row, type KeySpec } from "../../lib/kit";
 
 const n = (v: number | undefined | null) => (v === undefined || v === null ? null : roundText(v));
 const dens = actuators.map((a) => torqueDensity(a)?.value ?? 0);
@@ -80,7 +81,7 @@ const rows: Row[] = actuators.map((a) => {
 const lead = actuators[dens.indexOf(topDensity)];
 const key = (label: string, k: string, unit: string): KeySpec => {
   const h = headline(lead, k);
-  return { label, value: h ? fmt(h.value) : null, unit, href: termHref(slugify(label)) };
+  return { label, value: h ? fmt(h.value) : null, unit };
 };
 const leadDensity = torqueDensity(lead);
 const specs: KeySpec[] = [
@@ -91,6 +92,8 @@ const specs: KeySpec[] = [
   { label: "Torque density", value: leadDensity ? roundText(leadDensity.value).replace("~", "") : null, unit: "N·m/kg", span: 2, note: `highest of ${dens.filter(Boolean).length} on record` },
 ];
 const withRecord = robots.filter((r) => r.record).slice(0, 4);
+// a robot datasheet: the robot with the most specs on record
+const robotSheet = robots.filter((r) => r.record?.specs).sort((x, y) => Object.keys(y.record!.specs!).length - Object.keys(x.record!.specs!).length)[0];
 ---
 
 <Base section="actuators" noindex edit="src/pages/kit/index.astro" crumbs={["Kit", "Sample"]} title="Kit sample" description="Every shared component of the redesign, on real records.">
@@ -144,11 +147,15 @@ const withRecord = robots.filter((r) => r.record).slice(0, 4);
   <Section title="Datasheet" />
   <Datasheet groups={datasheet(lead)} />
 
+  <Section title="Robot datasheet" note={robotSheet.name} />
+  <Datasheet groups={datasheet(robotSheet.record!, { specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS })} />
+
   <Section title="Cards" />
   <Cards kind="actuator" items={[actuatorTile(lead, { note: "the densest on record" }), { name: "A part with no record", specs: [], note: "ankle", addHref: "https://github.com/muni-works/kinepedia/blob/main/CONTRIBUTING.md" }]} />
   <div style="margin-top: 16px">
     <Cards kind="robot" items={withRecord.map(robotTile)} />
   </div>
+  <HoverCard />
 </Base>
 
 <script>

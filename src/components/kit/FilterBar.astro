@@ -12,6 +12,7 @@
 //
 // Contract (docs/design/KIT.md):
 //   rows      <tr data-row data-id="…"> inside table#<for>; data-name is what the name box searches
+//             ("row", "id" and "name" are reserved keys; any other key, any spelling, works)
 //   set       data-<key>="a|b": the row matches when any of its values is chosen
 //   range     data-<key>="123.4": a number; an empty value never matches an active range
 //   sort      by data-<key>, numbers when both parse, else text; empty values always last
@@ -100,7 +101,9 @@ const config = { target, noun, facets, sorts, sort: sort ?? null };
     const ranges = new Map<string, Range>();
     let sort = cfg.sort;
 
-    const vals = (row: HTMLElement, key: string) => (row.dataset[key] ?? "").split("|").filter(Boolean);
+    // data-<key> read by attribute name, so any key works ("peak", "price-usd")
+    const attr = (row: Element, key: string) => row.getAttribute(`data-${key}`) ?? "";
+    const vals = (row: HTMLElement, key: string) => attr(row, key).split("|").filter(Boolean);
     const num = (s: string | undefined) => (s === undefined || s === "" ? NaN : Number(s));
     const fmt = (n: number) => String(Number.isInteger(n) ? n : Number(n.toFixed(2)));
 
@@ -183,12 +186,12 @@ const config = { target, noun, facets, sorts, sort: sort ?? null };
 
     const matches = (row: HTMLTableRowElement, words: string[]) => {
       if (words.length) {
-        const hay = (row.dataset.name ?? row.textContent ?? "").toLowerCase();
+        const hay = (row.getAttribute("data-name") ?? row.textContent ?? "").toLowerCase();
         if (!words.every((w) => hay.includes(w))) return false;
       }
       for (const [key, chosen] of sets) if (!vals(row, key).some((v) => chosen.has(v))) return false;
       for (const [key, r] of ranges) {
-        const v = num(row.dataset[key]);
+        const v = num(attr(row, key));
         if (Number.isNaN(v) || (r.min !== undefined && v < r.min) || (r.max !== undefined && v > r.max)) return false;
       }
       return true;
@@ -200,7 +203,7 @@ const config = { target, noun, facets, sorts, sort: sort ?? null };
       const sign = dir === "asc" ? 1 : -1;
       [...body.querySelectorAll<HTMLTableRowElement>("tr[data-row]")]
         .sort((a, b) => {
-          const [x, y] = [a.dataset[key] ?? "", b.dataset[key] ?? ""];
+          const [x, y] = [attr(a, key), attr(b, key)];
           if (x === "" || y === "") return x === y ? 0 : x === "" ? 1 : -1;
           const [nx, ny] = [Number(x.split("|")[0]), Number(y.split("|")[0])];
           return sign * (Number.isNaN(nx) || Number.isNaN(ny) ? x.localeCompare(y) : nx - ny);
@@ -209,7 +212,15 @@ const config = { target, noun, facets, sorts, sort: sort ?? null };
       table.querySelectorAll<HTMLElement>("thead th").forEach((th) => {
         th.dataset.sortKey === key ? th.setAttribute("aria-sort", dir === "asc" ? "ascending" : "descending") : th.removeAttribute("aria-sort");
       });
-      if (sortSel) sortSel.value = `${key}:${dir}`;
+      if (sortSel) {
+        // a header sort the select doesn't offer gets an option named after the header
+        const value = `${key}:${dir}`;
+        if (![...sortSel.options].some((o) => o.value === value)) {
+          const th = table.querySelector(`th[data-sort-key="${CSS.escape(key)}"] .k-th-label`);
+          sortSel.add(new Option(`${th?.textContent ?? key} ${dir === "asc" ? "↑" : "↓"}`, value));
+        }
+        sortSel.value = value;
+      }
     };
 
     const apply = () => {

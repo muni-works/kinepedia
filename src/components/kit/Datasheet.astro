@@ -2,9 +2,10 @@
 // Datasheet (board Kit-Datasheet-v2): spec groups as framed panels with dark title bars, one
 // value per spec with a small source number after it. Two columns of panels when there is room.
 // No claims, no disagreements: the value is the record's headline value (lib/headline).
-// Build groups with datasheet(record) from lib/kit, or by hand.
+// Build groups with datasheet(record) from lib/kit, or by hand from lib/headline values.
 //   <Datasheet groups={datasheet(a)} />
-//   <Datasheet columns={1} groups={[{ title: "Torque", rows: [{ label: "Peak torque", value: "185", unit: "N·m", source: 2 }] }]} />
+//   <Datasheet groups={datasheet(robot.record, { specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS })} />
+//   <Datasheet columns={1} groups={[{ title: "Torque", rows: [{ label: SPECS.peak_torque_nm.label, value: fmt(h.value), unit: "N·m", source: n }] }]} />
 import type { SheetGroup } from "../../lib/kit";
 
 interface Props {
