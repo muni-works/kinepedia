@@ -1,0 +1,54 @@
+---
+// A hand-built datasheet panel for what is not a spec: downloads (documents, CAD) and where to
+// buy (each listing with its price and source number). Sits in the Datasheet's slot so it flows
+// in the same columns.
+interface Props {
+  title: string;
+  rows: { title: string; href: string; meta?: string; value?: string; source?: number }[];
+}
+const { title, rows } = Astro.props;
+---
+
+{
+  rows.length > 0 && (
+    <div class="k-panel">
+      <div class="k-bar">{title}</div>
+      {rows.map((r) => (
+        <div class="k-dr link-row">
+          <span>
+            <a class="k-a" href={r.href} rel="noopener nofollow">
+              {r.title}
+            </a>
+            {r.meta && r.value && <span class="sub">{r.meta}</span>}
+          </span>
+          <span class="k-dv">
+            {r.value ?? <span class="meta">{r.meta} ↓</span>}
+            {r.source !== undefined && (
+              <sup>
+                <a href={`#source-${r.source}`} aria-label={`source ${r.source}`}>
+                  {r.source}
+                </a>
+              </sup>
+            )}
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .link-row a {
+    text-decoration: none;
+  }
+  .sub {
+    display: block;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+  .meta {
+    font-weight: 400;
+    color: var(--label);
+    overflow-wrap: anywhere;
+  }
+</style>

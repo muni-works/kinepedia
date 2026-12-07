@@ -1,14 +1,26 @@
 ---
-import { actuatorHref, compareHref, robotHref, vendorHref } from "../../../lib/routes";
+// One actuator, as the product template shared with robot pages ("e-com + datasheet", boards
+// Actuator-v2 and Robot-v2): gallery and buying column, key specs, the datasheet (one value per
+// spec, the headline value, with its source number), the actuators closest in torque density,
+// the sources the numbers point to, and the edit line.
+import { actuatorHref, compareHref, vendorHref, ACTUATORS } from "../../../lib/routes";
 import Base from "../../../layouts/Base.astro";
-import { actuators, vendorSlug, type Actuator, type Claim } from "../../../lib/data";
+import { actuators, shortVendor, vendorSlug, type Actuator } from "../../../lib/data";
 import { headline, topTorque, torqueDensity, fmt } from "../../../lib/headline";
-import { tagsOf, TAG_ICON } from "../../../lib/tags";
-import { robotsUsing } from "../../../lib/robots";
-import { SPECS, ATTRIBUTES, INTERFACES, SPEC_GROUPS } from "../../../lib/specs";
-import { correctionUrl } from "../../../lib/wiki";
-import ProductMedia from "../../../components/ProductMedia.astro";
-import PageMeta from "../../../components/PageMeta.astro";
+import { tagsOf } from "../../../lib/tags";
+import { lowestPrice, money } from "../../../lib/price";
+import { roundText } from "../../../lib/round";
+import { datasheet, type Row } from "../../../lib/kit";
+import { actuatorDownloads, actuatorExtras, actuatorVersions, closestInDensity, densityRank, usedIn, listings, priceBlock, sourceList, storeLink, STOCK } from "../../../lib/product";
+import ProductTop from "../../../components/product/ProductTop.astro";
+import Gallery from "../../../components/product/Gallery.astro";
+import LinkPanel from "../../../components/product/LinkPanel.astro";
+import Sources from "../../../components/product/Sources.astro";
+import EditLine from "../../../components/product/EditLine.astro";
+import Section from "../../../components/kit/Section.astro";
+import Datasheet from "../../../components/kit/Datasheet.astro";
+import DataTable from "../../../components/kit/DataTable.astro";
+import HoverCard from "../../../components/HoverCard.astro";
 import models from "../../../data/models.json";
 import images from "../../../data/images.json";
 
@@ -25,1041 +37,159 @@ interface Props {
 const { a } = Astro.props;
 const slug = vendorSlug(a);
 const name = `${a.vendor} ${a.model}${a.variant ? ` ${a.variant}` : ""}`;
+const glb = (models as Record<string, { glb: string }>)[a.id]?.glb;
+const photo = (images as Record<string, { src: string; page: string; shows?: string }>)[a.id];
 
+// key specs: the board's set, the muted dot where a value is not on record
 const top = topTorque(a);
 const density = torqueDensity(a);
-const tiles = [
-  top && { label: top.basis === "peak" ? "Peak torque" : "Stall torque", h: top, unit: "N·m" },
-  headline(a, "rated_torque_nm") && { label: "Rated torque", h: headline(a, "rated_torque_nm")!, unit: "N·m" },
-  headline(a, "no_load_speed_rpm") && { label: "No-load speed", h: headline(a, "no_load_speed_rpm")!, unit: "rpm" },
-  headline(a, "mass_g") && { label: "Mass", h: headline(a, "mass_g")!, unit: "g" },
-  headline(a, "gear_ratio") && { label: "Gear ratio", h: headline(a, "gear_ratio")!, unit: ": 1" },
-].filter((t) => !!t);
-
-// spec sheet groups: every known key in its group, anything unknown under "Other"
-const known = new Set(SPEC_GROUPS.flatMap((g) => g.keys));
-const groups = [
-  ...SPEC_GROUPS.map((g) => ({ title: g.title, keys: g.keys.filter((k) => a.specs[k]) })),
-  { title: "Other", keys: Object.keys(a.specs).filter((k) => !known.has(k)) },
-].filter((g) => g.keys.length > 0);
-const specKeys = [...Object.keys(SPECS).filter((k) => a.specs[k]), ...Object.keys(a.specs).filter((k) => !SPECS[k])];
-const conditions = (c: Claim) =>
-  [
-    c.conditions?.voltage_v !== undefined && `${c.conditions.voltage_v} V`,
-    c.conditions?.current_a !== undefined && `${c.conditions.current_a} A`,
-    c.conditions?.speed_rpm !== undefined && `${c.conditions.speed_rpm} rpm`,
-    c.conditions?.duration_s !== undefined && `${c.conditions.duration_s} s`,
-    c.conditions?.temperature_c !== undefined && `${c.conditions.temperature_c} °C`,
-    c.conditions?.side && `${c.conditions.side} side`,
-  ].filter(Boolean) as string[];
-// the source's own words, shown on hover over its link
-const tip = (quote?: string, note?: string) => [quote && `“${quote}”`, note].filter(Boolean).join("\n") || undefined;
-const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
-const claimCount = Object.values(a.specs).flat().length;
-const model = (models as Record<string, { glb: string; source: string }>)[a.id];
-const photo = (images as Record<string, { src: string; page: string; shows?: string }>)[a.id];
-// one entry per robot, however many sources back it
-const usedIn = Object.values(
-  (a.used_in ?? []).reduce<Record<string, { robot: string; rows: NonNullable<typeof a.used_in> }>>((acc, u) => {
-    (acc[u.robot] ??= { robot: u.robot, rows: [] }).rows.push(u);
-    return acc;
-  }, {}),
-);
-// where to buy: one row per listing, in-stock first, then by currency and price
-const money = (amount: number, currency: string, digits?: number) =>
-  amount.toLocaleString("en-US", { useGrouping: false,
-    style: "currency",
-    currency,
-    currencyDisplay: "narrowSymbol",
-    ...(digits !== undefined ? { minimumFractionDigits: digits, maximumFractionDigits: digits } : {}),
-  });
-const STOCK: Record<string, string> = {
-  in_stock: "in stock",
-  out_of_stock: "out of stock",
-  backorder: "backorder",
-  preorder: "preorder",
-  discontinued: "discontinued",
-  unknown: "",
+const val = (key: string) => {
+  const h = headline(a, key);
+  return h ? fmt(h.value) : null;
 };
-const listings = (a.prices ?? [])
-  .map((p) => ({ ...p, src: a.sources[p.source], seller: p.seller ?? host(a.sources[p.source].url) }))
-  .sort(
-    (x, y) =>
-      Number(x.availability !== undefined && x.availability !== "in_stock") - Number(y.availability !== undefined && y.availability !== "in_stock") ||
-      Number(x.currency !== "USD") - Number(y.currency !== "USD") ||
-      x.currency.localeCompare(y.currency) ||
-      x.amount - y.amount,
-  );
-const cheapest = listings.find((l) => l.availability === undefined || l.availability === "in_stock") ?? listings[0];
-const sellerCount = new Set(listings.map((l) => l.seller)).size;
-// structured data for search: the product, its maker and, where listed, its price range
-const usdListings = listings.filter((l) => l.currency === "USD");
+const specs = [
+  { label: top?.basis === "stall" ? "Stall torque" : "Peak torque", value: top ? fmt(top.value) : null, unit: "N·m" },
+  { label: "Rated torque", value: val("rated_torque_nm"), unit: "N·m" },
+  { label: "Mass", value: val("mass_g"), unit: "g" },
+  { label: "Gear ratio", value: val("gear_ratio"), unit: ": 1" },
+  { label: "Torque density", value: density ? fmt(Number(density.value.toPrecision(3))) : null, unit: "N·m/kg", span: 2 as const, note: densityRank(a) },
+];
+
+const sheet = [...datasheet(a), ...actuatorExtras(a)];
+const uses = usedIn(a);
+const sellers = listings(a).map((l) => ({
+  title: l.seller,
+  href: l.url,
+  meta: [l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  value: money(l.amount, l.currency),
+  source: l.n,
+}));
+
+// the actuators closest in torque density, this one picked
+const near = closestInDensity(a);
+const maxDensity = Math.max(...near.map((x) => torqueDensity(x)!.value));
+const num = (x: Actuator, key: string) => {
+  const h = headline(x, key);
+  return h ? roundText(h.value) : null;
+};
+const nearRows: Row[] = near.map((x) => {
+  const d = torqueDensity(x)!;
+  const p = lowestPrice(x.prices);
+  const t = topTorque(x);
+  return {
+    id: x.id,
+    name: `${shortVendor(x.vendor)} ${x.model}`,
+    picked: x === a,
+    cells: {
+      vendor: shortVendor(x.vendor),
+      name: { text: `${x.model}${x.variant ? ` ${x.variant}` : ""}`, href: actuatorHref(x.id), card: x.id },
+      price: p ? money(p.amount, p.currency) : null,
+      density: { bar: d.value / maxDensity, text: roundText(d.value).replace("~", "") },
+      peak: t ? roundText(t.value) : null,
+      rated: num(x, "rated_torque_nm"),
+      mass: num(x, "mass_g"),
+      ratio: num(x, "gear_ratio"),
+    },
+  };
+});
+
+// structured data for search: the product, its maker and, where listed, its dollar price range
+const usd = (a.prices ?? []).filter((p) => p.currency === "USD");
 const productLd = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: name,
+  name,
   brand: { "@type": "Brand", name: a.vendor },
   ...(a.variant && { model: a.variant }),
   ...(photo && { image: new URL(photo.src, Astro.site).href }),
   url: new URL(actuatorHref(a.id), Astro.site).href,
-  ...(usdListings.length && {
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "USD",
-      lowPrice: Math.min(...usdListings.map((l) => l.amount)),
-      highPrice: Math.max(...usdListings.map((l) => l.amount)),
-      offerCount: usdListings.length,
-    },
+  ...(usd.length && {
+    offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...usd.map((p) => p.amount)), highPrice: Math.max(...usd.map((p) => p.amount)), offerCount: usd.length },
   }),
 };
-// claims that agree (same value, same conditions) share one row, with every source listed
-const sameValue = (claims: Claim[]) =>
-  Object.values(
-    claims.reduce<Record<string, Claim[]>>((acc, c) => {
-      (acc[JSON.stringify([c.value, c.conditions ?? {}])] ??= []).push(c);
-      return acc;
-    }, {}),
-  );
-const transmission = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null;
-
-// sources are cited by footnote: the number is the source's place in the Sources panel
-const sourceKeys = Object.keys(a.sources);
-const noteNum = (key: string) => sourceKeys.indexOf(key) + 1;
-// an image or file source is named by the page it sits on
-const srcName = (s: { url: string; page?: string }) => host(s.page ?? s.url);
-const noteTip = (c: { source: string; quote?: string; note?: string; kind?: string }) => {
-  const s = a.sources[c.source] as typeof a.sources[string] & { page?: string };
-  return [
-    `${srcName(s)}${s.type !== "vendor" ? ` (${s.type})` : ""}`,
-    c.quote && `“${c.quote}”`,
-    s.extraction === "image" && "Read from an image on the page; the quote is a transcription.",
-    c.kind && c.kind !== "claimed" && `${c.kind} value`,
-    c.note,
-  ]
-    .filter(Boolean)
-    .join("\n");
-};
-// the row leads with the value the table uses (the headline rule); other claims follow, smaller
-const orderedGroups = (key: string) => {
-  const groups = sameValue(a.specs[key]);
-  const lead = headline(a, key)?.claim;
-  return lead ? [...groups.filter((g) => g.includes(lead)), ...groups.filter((g) => !g.includes(lead))] : groups;
-};
-const fromImage = (group: Claim[]) => group.some((g) => a.sources[g.source].extraction === "image");
+const path = `data/actuators/${a.id}.yaml`;
 ---
 
-<Base section="actuators" image={photo?.src} edit={`data/actuators/${a.id}.yaml`} crumbs={[{ label: a.vendor, href: vendorHref(slug) }, `${a.model}${a.variant ? ` ${a.variant}` : ""}`]} title={`${name}`} description={`Sourced specs for the ${name} actuator: ${claimCount} claims with the vendor's wording and a quote for each.`}>
+<Base
+  section="actuators"
+  image={photo?.src}
+  edit={path}
+  crumbs={[{ label: "Actuators", href: ACTUATORS }, { label: shortVendor(a.vendor), href: vendorHref(slug) }, a.model]}
+  title={name}
+  description={`${name}: price, datasheet and sources. Torque, speed, mass and electrical specs, each with the source it comes from.`}
+>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
 
-  <header class="head">
-    {
-      cheapest && (
-        <a class="price-tag" href="#buy">
-          <span class="k">{listings.length > 1 ? "from" : "price"}</span>
-          <span class="amount">{money(Math.round(cheapest.amount), cheapest.currency, 0)}</span>
-          <span class="k">
-            {sellerCount} {sellerCount === 1 ? "seller" : "sellers"} ↓
-          </span>
-        </a>
-      )
-    }
-    <h2 class="vendor"><a href={vendorHref(slug)}>{a.vendor}</a></h2>
-    <h1 class="display">{a.model}</h1>
-    <ul class="tags">
-      {
-        tagsOf(a).map((t) => (
-          <li class="chip" title={t.title}>
-            <svg viewBox="0 0 12 12" aria-hidden="true" set:html={TAG_ICON[t.kind]} />
-            {t.label}
-          </li>
-        ))
-      }
-    </ul>
-    <a class="compare-link" href={compareHref([a.id])}>Compare <span aria-hidden="true">→</span></a>
-  </header>
+  <ProductTop
+    vendor={{ name: a.vendor, href: vendorHref(slug) }}
+    title={a.model}
+    variant={a.variant}
+    chips={tagsOf(a).map((t) => ({ label: t.label, title: t.title }))}
+    price={priceBlock(a)}
+    versions={actuatorVersions(a)}
+    store={storeLink(a, a.vendor)}
+    compare={{ label: "Compare", href: compareHref([a.id]) }}
+    specs={specs}
+  >
+    <Gallery alt={photo?.shows ? `${a.vendor} ${photo.shows}` : name} photo={photo} glb={glb} />
+  </ProductTop>
 
-  <section class="viewer">
-    <ProductMedia size="hero" photo={photo} glb={model?.glb} alt={photo?.shows ? `${a.vendor} ${photo.shows}` : name} />
-  </section>
-
-  <section class="readouts">
+  <Section title="Datasheet" id="datasheet" />
+  <Datasheet groups={sheet}>
+    <LinkPanel title="Where to buy" rows={sellers} />
+    <LinkPanel title="Downloads" rows={actuatorDownloads(a)} />
     {
-      tiles.map((t) => (
-        <div class="ro-card">
-          <p class="k">{t.label}</p>
-          <p class:list={["val", { attention: t.h.disputed }]}>
-            {fmt(t.h.value)}
-            <small>{t.unit}</small>
-          </p>
-          <p class="sub">
-            {[t.h.voltage !== undefined && `at ${t.h.voltage} V`, t.h.reseller && "reseller figure", t.h.disputed && `${t.h.total} claims disagree`].filter(Boolean).join(" · ")}
-          </p>
-        </div>
-      ))
-    }
-    {
-      density && (
-        <div class="ro-card">
-          <p class="k">Torque density</p>
-          <p class="val">
-            {fmt(Number(density.value.toPrecision(3)))}
-            <small>N·m/kg</small>
-          </p>
-          <p class="sub" title={`Derived: ${density.torque.basis} torque ÷ mass`}>
-            {fmt(density.torque.value)} N·m ÷ {fmt(density.mass.value / 1000)} kg
-          </p>
+      uses.length > 0 && (
+        <div class="k-panel">
+          <div class="k-bar">Used in</div>
+          {uses.map((u) => (
+            <div class="k-dr">
+              <span>{u.href ? <a class="k-a" href={u.href} style="text-decoration: none">{u.robot}</a> : u.robot}</span>
+              <span class="k-dv where">{u.where ?? <span class="k-z">·</span>}</span>
+            </div>
+          ))}
         </div>
       )
     }
-  </section>
+  </Datasheet>
+  {sheet.length === 0 && sellers.length === 0 && !a.cad?.length && <p class="k-lbl">No specs on record yet.</p>}
 
   {
-    listings.length > 0 && (
-      <section class="buy" id="buy">
-        <ul>
-          {listings.map((l) => (
-            <li>
-              <a class="seller" href={l.src.url} rel="noopener nofollow" title={l.quote ? `“${l.quote}”` : undefined}>
-                {l.seller}
-              </a>
-              <span class="what">{[l.includes, l.src.type === "vendor" ? "vendor store" : null].filter(Boolean).join(" · ")}</span>
-              {l.availability && STOCK[l.availability] && <span class:list={["chip", { warn: l.availability !== "in_stock" }]}>{STOCK[l.availability]}</span>}
-              <span class="amount">
-                {money(l.amount, l.currency)}
-                <small>{l.currency}</small>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p class="meta">listed {listings[0].src.retrieved} · currencies not converted</p>
-      </section>
+    nearRows.length > 1 && (
+      <>
+        <Section title="Closest in torque density" link={{ label: "Compare these →", href: compareHref(near.slice(0, 4).map((x) => x.id)) }} />
+        <div class="table">
+          <DataTable
+            id="closest"
+            label="Actuators closest in torque density"
+            columns={[
+              { key: "vendor", label: "Vendor", role: "vendor" },
+              { key: "name", label: "Actuator", align: "text", role: "name" },
+              { key: "price", label: "Price", unit: "from", align: "text" },
+              { key: "density", label: "Density", unit: "N·m/kg", align: "text" },
+              { key: "peak", label: "Peak", unit: "N·m" },
+              { key: "rated", label: "Rated", unit: "N·m" },
+              { key: "mass", label: "Mass", unit: "g" },
+              { key: "ratio", label: "Ratio", unit: ": 1" },
+            ]}
+            rows={nearRows}
+          />
+        </div>
+      </>
     )
   }
 
-
-  <section class="sheet">
-    {
-      groups.map((grp) => (
-        <section class="group">
-          <h2 class="group-title">{grp.title}</h2>
-      {
-        grp.keys.map((key) => {
-          const spec = SPECS[key] ?? { label: key, unit: "", desc: "" };
-          return (
-            <section class="spec" id={key}>
-              <h3>
-                {spec.label}
-                <span>{spec.desc}</span>
-                <a class="fix" href={correctionUrl({ record: a.id, field: key, current: [...new Set(a.specs[key].map((c) => `${fmt(c.value)} ${spec.unit}`.trim()))].join(", ") })} rel="noopener">
-                  suggest a fix
-                </a>
-              </h3>
-              <ul>
-                {orderedGroups(key).map((group, i) => {
-                  const c = group[0];
-                  const cond = conditions(c);
-                  return (
-                    <li class:list={{ alt: i > 0 }}>
-                      <span class="v">
-                        <span class:list={["n", { img: fromImage(group) }]}>{fmt(c.value)}</span>
-                        {spec.unit && <small>{spec.unit}</small>}
-                      </span>
-                      {cond.length > 0 && <span class="cond">at {cond.join(" · ")}</span>}
-                      <sup class="notes">{group.map((g, j) => <>{j > 0 && ","}<a href={`#source-${noteNum(g.source)}`} title={noteTip(g)}>{noteNum(g.source)}</a></>)}</sup>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })
-      }
-        </section>
-      ))
-    }
-
-  {
-    a.attributes && (
-        <section class="group">
-          <h2 class="group-title">Build</h2>
-          {Object.entries(a.attributes).map(([key, list]) => (
-            <section class="spec">
-              <h3>
-                {ATTRIBUTES[key]?.label ?? key}
-                <span>{ATTRIBUTES[key]?.desc}</span>
-              </h3>
-              <ul>
-                {list.map((c, i) => (
-                  <li class:list={{ alt: i > 0 }}>
-                    <span class:list={["v text", { img: a.sources[c.source].extraction === "image" }]}>{c.value}</span>
-                    <sup class="notes">
-                      <a href={`#source-${noteNum(c.source)}`} title={noteTip(c)}>{noteNum(c.source)}</a>
-                    </sup>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </section>
-    )
-  }
-
-
-
-  {
-    a.cad?.length && (
-        <section class="group">
-          <h2 class="group-title">3D model</h2>
-        <section class="spec">
-          <h3>
-            CAD file
-            <span>The vendor's own model</span>
-          </h3>
-          <ul>
-            {a.cad.map((m) => (
-              <li>
-                <div class="num">
-                  <span class="v">
-                    {m.format === "other" ? "3D" : m.format.toUpperCase()}
-                    {m.container && <small>in {m.container}</small>}
-                  </span>
-                  {m.note && <span class="aside">{m.note}</span>}
-                </div>
-                <div class="src">
-                  <a href={m.url} rel="noopener nofollow" title={m.license ? `Licence: ${m.license}` : undefined}>
-                    {host(m.url)}
-                  </a>
-                  {m.publisher !== "vendor" && <span class="chip">third party</span>}
-                  {m.size && <span class="when">{m.size}</span>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-        </section>
-    )
-  }
-  </section>
-
-  <section class="sheet">
-    {
-      usedIn.length > 0 && (
-        <section class="group">
-          <h2 class="group-title">Used in</h2>
-          {usedIn.map((g) => (
-            <section class="spec">
-              <h3>
-                {robotsUsing(a.id).find((r) => r.uses.some((u) => u.url && g.rows.some((x) => x.url === u.url))) ? (
-                  <a href={robotHref(robotsUsing(a.id).find((r) => r.uses.some((u) => g.rows.some((x) => x.url === u.url)))!.slug)}>{g.robot}</a>
-                ) : (
-                  g.robot
-                )}
-                {g.rows[0].maker && <span>{g.rows[0].maker}</span>}
-              </h3>
-              <ul>
-                <li>
-                  <div class="num text">{g.rows.find((u) => u.where)?.where}</div>
-                  <div class="src">
-                    {g.rows.map((u) => (
-                      <span class="one">
-                        <a href={u.url} rel="noopener nofollow" title={tip(u.quote)}>
-                          {host(u.url)}
-                        </a>
-                        {u.source_type !== "maker" && <span class="chip">{u.source_type.replace("_", " ")}</span>}
-                      </span>
-                    ))}
-                  </div>
-                </li>
-              </ul>
-            </section>
-          ))}
-        </section>
-      )
-    }
-
-    <section class="group">
-      <h2 class="group-title">Sources</h2>
-      {
-        Object.values(a.sources).map((s, i) => (
-          <section class="spec source-row" id={`source-${i + 1}`}>
-            <h3>
-              <span class="n">{i + 1}</span>
-              <a class="url" href={(s as { page?: string }).page ?? s.url} rel="noopener nofollow">
-                {srcName(s as { url: string; page?: string })}
-              </a>
-              <span class="path">{((s as { page?: string }).page ?? s.url).replace(/^https?:\/\/(www\.)?[^/]+/, "") || "/"}</span>
-            </h3>
-            <ul>
-              <li class="meta-line">
-                {[s.type, s.extraction === "image" && "read from an image", `read ${s.retrieved}`].filter(Boolean).join(" · ")}
-                {(s as { page?: string }).page && (
-                  <>
-                    {" · "}
-                    <a href={s.url} rel="noopener nofollow">image</a>
-                  </>
-                )}
-              </li>
-            </ul>
-          </section>
-        ))
-      }
-    </section>
-  </section>
-
-  <PageMeta path={`data/actuators/${a.id}.yaml`} record={a.id} />
+  <Sources items={sourceList(a.sources)} />
+  <EditLine path={path} record={a.id} />
+  <HoverCard />
 </Base>
 
 <style>
-  .head {
-    position: relative;
-    padding-top: clamp(40px, 7vw, 88px);
-  }
-  .vendor a {
-    text-decoration: none;
-  }
-  .vendor a:hover {
-    color: var(--text);
-  }
-  .vendor {
-    font: 500 clamp(18px, 2.2vw, 24px) / 1.2 var(--sans);
-    letter-spacing: -0.01em;
+  .where {
+    font: 400 13px/20px var(--sans);
     color: var(--label);
   }
-  /* Pilot Light bordered button, small */
-  .compare-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 28px;
-    margin-top: 12px;
-    padding: 0 10px;
-    border: 1px solid var(--text);
-    font: 500 12px/26px var(--sans);
-    text-decoration: none;
-  }
-  .compare-link span {
-    font-family: var(--mono);
-    color: var(--label);
-  }
-  .compare-link:hover {
-    background: var(--text);
-    color: var(--bg);
-  }
-  .compare-link:hover span {
-    color: var(--bg);
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    list-style: none;
-    margin: 18px 0 0;
-    padding: 0;
-  }
-  .tags .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 9px;
-    font: 500 12px/18px var(--mono);
-  }
-  .tags svg {
-    width: 12px;
-    height: 12px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.2;
-  }
-  .price-tag {
-    float: right;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    margin-top: 10px;
-    text-decoration: none;
-    color: var(--text);
-  }
-  .price-tag .k {
-    font: 400 13px/18px var(--mono);
-    color: var(--label);
-  }
-  .price-tag .amount {
-    font: 500 40px/46px var(--mono);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-  }
-  .price-tag:hover .amount {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-  }
-  .buy {
-    margin-top: 40px;
-  }
-  .sources-list {
-    margin-top: 56px;
-    overflow-x: auto;
-  }
-  .sources-list table {
-    border-collapse: collapse;
-    width: 100%;
-    font: 400 13px/20px var(--mono);
-  }
-  .sources-list th {
-    text-align: left;
-    font: 600 11px/20px var(--mono);
-    color: var(--label);
-    padding: 0 16px 6px 0;
-  }
-  .sources-list td {
-    padding: 3px 16px 3px 0;
-    vertical-align: top;
-  }
-  .sources-list .url {
-    overflow-wrap: anywhere;
-  }
-  .sources-list .when {
-    color: var(--label);
-    white-space: nowrap;
-    width: 1%;
-  }
-  .sources-list .tags {
-    white-space: nowrap;
-    width: 1%;
-  }
-  .sources-list .tags .chip {
-    vertical-align: top;
-    margin-top: 1px;
-  }
-  .sources-list .tags .chip + .chip {
-    margin-left: 6px;
-  }
-  .robots {
-    margin-top: 72px;
-    overflow-x: auto;
-  }
-  .robots table {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 640px;
-    font: 400 13px/20px var(--mono);
-  }
-  .robots thead th {
-    text-align: left;
-    font: 600 11px/20px var(--mono);
-    color: var(--label);
-    padding: 0 16px 6px 0;
-  }
-  .robots tbody th,
-  .robots td {
-    text-align: left;
-    vertical-align: top;
-    padding: 5px 16px 5px 0;
-  }
-  .robots tbody th {
-    font: 500 14px/20px var(--sans);
-    width: 30%;
-  }
-  .robots td {
-    color: var(--label);
-  }
-  .robots .links {
-    white-space: nowrap;
-    color: var(--text);
-  }
-  .robots .links > span {
-    display: block;
-  }
-  .robots .links .chip {
-    margin-left: 6px;
-  }
-  .robots tbody tr:hover {
-    background: var(--raised);
-  }
-  .buy ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .buy li {
-    display: grid;
-    grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto auto;
-    align-items: baseline;
-    gap: 4px 16px;
-    padding: 6px 0;
-  }
-  .buy .seller {
-    font: 500 16px/24px var(--sans);
-  }
-  .buy .what {
-    font: 400 13px/20px var(--mono);
-    color: var(--label);
-  }
-  .buy .amount {
-    font: 500 20px/24px var(--mono);
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-    white-space: nowrap;
-  }
-  .buy .amount small {
-    font-size: 12px;
-    color: var(--label);
-    margin-left: 6px;
-  }
-  .buy > .meta {
-    margin: 8px 0 0;
-    font-size: 12px;
-  }
-  .buy {
-    margin-bottom: 72px;
-  }
-  .spec .num .aside {
-    flex-basis: 100%;
-    font: 400 12.5px/18px var(--sans);
-    color: var(--label);
-  }
-  .spec .num .url {
-    font: 400 13px/20px var(--mono);
-    overflow-wrap: anywhere;
-  }
-  .head .display {
-    font-size: clamp(40px, 7.5vw, 88px);
-    margin-top: 6px;
-    overflow-wrap: anywhere;
-  }
-  .head .meta {
-    margin: 18px 0 0;
-  }
-  /* Readout: machine card, line box, mono readout value */
-  /* one strip of readouts: hairline dividers, every card the same three lines */
-  .readouts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 1px;
-    margin-top: 24px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-  .ro-card {
-    background: var(--bg);
-    padding: 12px 16px 10px;
-    min-width: 0;
-  }
-  .ro-card p {
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .ro-card .k {
-    font: 500 12px/18px var(--sans);
-    color: var(--label);
-  }
-  .ro-card .val {
-    margin-top: 4px;
-    font: 500 28px/34px var(--mono);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-  }
-  .ro-card .val small {
-    font-size: 13px;
-    letter-spacing: 0;
-    color: var(--label);
-    margin-left: 4px;
-  }
-  .ro-card .val.attention {
-    color: var(--warn);
-  }
-  .ro-card .sub {
-    min-height: 16px;
-    font: 400 11px/16px var(--mono);
-    color: var(--label);
-  }
-  .block {
-    margin-top: 28px;
-  }
-  .viewer {
-    margin-top: 40px;
-  }
-  .readouts + .block {
-    margin-top: 56px;
-  }
-  .spec {
-    display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    margin-top: 28px;
-  }
-  .spec:first-child {
-    margin-top: 0;
-  }
-  .spec h3 {
-    font: 500 14px/20px var(--sans);
-  }
-  /* per-value correction link: quiet until the row is hovered or the link is focused */
-  .spec h3 .fix {
-    display: inline-block;
-    margin-top: 4px;
-    font: 400 11px/16px var(--mono);
-    color: var(--label);
-    opacity: 0;
-    transition: opacity 80ms var(--ease);
-  }
-  .spec:hover h3 .fix,
-  .spec h3 .fix:focus-visible {
-    opacity: 1;
-  }
-  @media (hover: none) {
-    .spec h3 .fix {
-      opacity: 1;
-    }
-  }
-  .spec h3 span {
-    display: block;
-    font: 400 12px/17px var(--sans);
-    margin-top: 2px;
-    max-width: 22ch;
-    color: var(--label);
-    overflow-wrap: anywhere;
-  }
-  .spec ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .spec li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 200px;
-    gap: 18px;
-    margin-top: 14px;
-  }
-  .spec li:first-child {
-    margin-top: 0;
-  }
-  .spec li.wide {
-    grid-template-columns: 150px minmax(0, 1fr) 200px;
-  }
-  .spec .num {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    align-content: flex-start;
-    align-self: start;
-    gap: 2px 8px;
-    font: 500 15px/20px var(--mono);
-    font-variant-numeric: tabular-nums;
-  }
-  .spec .num .v {
-    white-space: nowrap;
-  }
-  .src .one {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 6px;
-    align-items: center;
-    width: 100%;
-  }
-  .src a[title] {
-    cursor: help;
-  }
-  .spec .num.text {
-    font: 400 14px/20px var(--sans);
-    white-space: normal;
-  }
-  .spec .num small {
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--label);
-    margin-left: 5px;
-  }
-  .body p {
-    margin: 0;
-  }
-  .stated {
-    font: 400 13px/20px var(--mono);
-    color: var(--label);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 10px;
-    align-items: center;
-  }
-  .stated .term {
-    color: var(--text);
-  }
-  .quote {
-    font: 400 13px/20px var(--mono);
-    color: var(--label);
-    overflow-wrap: anywhere;
-  }
-  .note {
-    color: var(--label);
-    overflow-wrap: anywhere;
-  }
-  .src {
-    font: 400 13px/20px var(--mono);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 6px;
-    align-content: flex-start;
-    align-items: center;
-  }
-  .src a {
-    width: 100%;
-    overflow-wrap: anywhere;
-  }
-  .spec .sources {
-    font: 400 13px/20px var(--mono);
-  }
-  .spec .sources li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 10px;
-    align-items: center;
-    margin-top: 6px;
-  }
-  .spec .sources li:first-child {
-    margin-top: 0;
-  }
-  .sources a {
-    overflow-wrap: anywhere;
-  }
-  .sources .when {
-    color: var(--label);
-  }
-  @media (max-width: 640px) {
-    .price-tag {
-      float: none;
-      align-items: flex-start;
-      flex-direction: row;
-      align-items: baseline;
-      gap: 8px;
-      margin: 0 0 6px;
-    }
-    .price-tag .amount {
-      font-size: 28px;
-      line-height: 34px;
-    }
-    .buy li {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-    .buy .what {
-      grid-column: 1 / -1;
-      grid-row: 2;
-    }
-  }
-  @media (max-width: 860px) {
-    .spec {
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-    .spec li:not(.sources li) {
-      grid-template-columns: 1fr;
-      gap: 4px;
-    }
-    .src a {
-      width: auto;
-    }
-  }
-
-  /* ---------- spec sheet: titled groups, one hairline row per spec ---------- */
-  /* panels flow into two columns on wide screens, like a printed spec sheet */
-  .sheet {
-    margin-top: 16px;
-    columns: 2 380px;
-    column-gap: 24px;
-  }
-  .sheet > .group {
-    break-inside: avoid;
-    margin: 0 0 24px;
-  }
-  /* each group is a "nutrition facts" panel: an ink frame, a dark title bar, mono rows on
-     hairlines with the label left and the values, with their sources, right */
-  .group {
-    border: 1px solid var(--text);
-    background: var(--surface);
-  }
-  .group-title {
-    margin: 0;
-    padding: 7px 12px;
-    background: var(--text);
-    color: var(--bg);
-    font: 600 12px/18px var(--mono);
-    letter-spacing: 0.01em;
-  }
-  .sheet .spec {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    gap: 0 24px;
-    margin: 0;
-    padding: 9px 12px;
-    border-top: 1px solid var(--line);
-  }
-  .sheet .group-title + .spec {
-    border-top: 0;
-  }
-  .sheet .spec h3 {
-    padding: 0;
-    font: 400 14px/22px var(--mono);
-  }
-  .sheet .spec h3 span {
-    max-width: none;
-    margin-top: 1px;
-    font: 400 12.5px/18px var(--sans);
-    color: var(--label);
-  }
-  /* a value row: the number, its conditions in quiet text, then footnote numbers to its sources */
-  .sheet .spec li {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: baseline;
-    gap: 2px 8px;
-    margin-top: 6px;
-    text-align: right;
-  }
-  .sheet .spec li .v {
-    font: 500 16px/22px var(--mono);
-    font-variant-numeric: tabular-nums;
-  }
-  .sheet .spec li .v small {
-    margin-left: 4px;
-    font-size: 12px;
-    color: var(--label);
-  }
-  .sheet .spec li .v.text {
-    font: 400 14px/22px var(--sans);
-  }
-  /* read from an image: a dotted underline, explained in the footnote's tooltip */
-  .sheet .spec li .img {
-    text-decoration: underline dotted var(--line-hi);
-    text-underline-offset: 5px;
-  }
-  .sheet .spec li .cond {
-    font: 400 12px/18px var(--mono);
-    color: var(--label);
-  }
-  .sheet .spec li .notes {
-    position: relative;
-    top: -0.45em;
-    margin-left: -4px;
-    font: 500 10px/1 var(--mono);
-    vertical-align: baseline;
-    color: var(--label);
-  }
-  .sheet .spec li .notes a {
-    padding: 0 1px;
-    color: var(--label);
-    text-decoration: none;
-  }
-  .sheet .spec li .notes a:hover {
-    color: var(--text);
-    text-decoration: underline;
-  }
-  /* other claims for the same spec follow the lead value, smaller */
-  .sheet .spec li.alt {
-    margin-top: 2px;
-  }
-  .sheet .spec li.alt .v {
-    font-size: 13px;
-    line-height: 18px;
-    font-weight: 400;
-    color: var(--label);
-  }
-  /* sources panel: numbered to match the footnotes */
-  .sheet .source-row h3 .n {
-    display: inline-block;
-    min-width: 18px;
-    margin-right: 6px;
-    font: 500 11px/20px var(--mono);
-    color: var(--label);
-  }
-  .sheet .source-row:target {
-    background: var(--raised);
-  }
-  .sheet .source-row .meta-line {
-    font: 400 12px/18px var(--mono);
-    color: var(--label);
-  }
-  .sheet .source-row .meta-line a {
-    color: inherit;
-  }
-  .sheet .spec li:first-child {
-    margin-top: 0;
-  }
-  .sheet .spec .num {
-    justify-content: flex-end;
-    font: 500 16px/22px var(--mono);
-    font-variant-numeric: tabular-nums;
-  }
-  .sheet .spec .num small {
-    font-size: 12px;
-    margin-left: 4px;
-  }
-  .sheet .spec .num.text {
-    font: 400 14px/22px var(--sans);
-    text-align: right;
-  }
-  .sheet .spec .num .chip {
-    font-size: 11px;
-    line-height: 16px;
-    padding: 0 6px;
-  }
-  .sheet .src {
-    justify-content: flex-end;
-    text-align: right;
-    font: 400 12px/20px var(--mono);
-  }
-  .sheet .src .one {
-    justify-content: flex-end;
-  }
-  .sheet .src a {
-    width: auto;
-    color: var(--label);
-    text-decoration: none;
-  }
-  .sheet .src a:hover {
-    color: var(--text);
-    text-decoration: underline;
-  }
-  .sheet .src .chip {
-    font-size: 10.5px;
-    line-height: 15px;
-    padding: 0 5px;
-    color: var(--label);
-    border-color: var(--line-hi);
-  }
-  @media (max-width: 640px) {
-    .sheet .spec {
-      grid-template-columns: 1fr;
-      gap: 4px;
-    }
-    .sheet .spec li {
-      justify-content: flex-start;
-      text-align: left;
-    }
-    .sheet .spec .num {
-      justify-content: flex-start;
-    }
-    .sheet .src,
-    .sheet .src .one {
-      justify-content: flex-start;
-      text-align: left;
-    }
-  }
-  .sheet .source-row h3 .url {
-    color: var(--text);
-    text-decoration: none;
-  }
-  .sheet .source-row h3 .url:hover {
-    text-decoration: underline;
-  }
-  .sheet .source-row h3 span {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    overflow-wrap: anywhere;
-  }
-  .sheet .source-row .num.text {
-    color: var(--label);
-  }
-  .sheet .source-row .num .chip {
-    margin-left: 8px;
+  .table {
+    margin-top: 20px;
   }
 </style>

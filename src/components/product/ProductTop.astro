@@ -1,0 +1,203 @@
+---
+// The top of a product page, the same for robots and actuators ("e-com + datasheet"): the gallery
+// on the left; on the right the vendor, the serif title, chips, the big price, a version picker
+// (only where sibling records with their own prices exist), the store and Compare buttons and the
+// key specs. Every value arrives worked out (lib/product, lib/kit); nothing is computed here.
+import KeySpecs from "../kit/KeySpecs.astro";
+import type { KeySpec } from "../../lib/kit";
+import type { Version } from "../../lib/product";
+
+interface Props {
+  vendor: { name: string; href?: string };
+  /** the model; variant drawn lighter after it */
+  title: string;
+  variant?: string | null;
+  chips: { label: string; live?: boolean; title?: string; href?: string }[];
+  price: { amount: string; note: string } | null;
+  versions: Version[];
+  store: { label: string; href: string } | null;
+  compare: { label: string; href: string };
+  specs: KeySpec[];
+}
+const { vendor, title, variant, chips, price, versions, store, compare, specs } = Astro.props;
+---
+
+<section class="top">
+  <slot />
+  <div class="side">
+    {vendor.href ? <a class="vendor" href={vendor.href}>{vendor.name}</a> : <span class="vendor">{vendor.name}</span>}
+    <h1 class="k-tt">
+      {title}
+      {variant && <span class="variant">{variant}</span>}
+    </h1>
+    {
+      chips.length > 0 && (
+        <p class="chips">
+          {chips.map((c) => {
+            const Tag = c.href ? "a" : "span";
+            return (
+              <Tag class:list={["k-chip", { live: c.live }]} href={c.href} title={c.title} rel={c.href ? "noopener" : undefined}>
+                {c.label}
+              </Tag>
+            );
+          })}
+        </p>
+      )
+    }
+    {
+      price && (
+        <div class="price">
+          <div class="amount">{price.amount}</div>
+          <div class="k-lbl">{price.note}</div>
+        </div>
+      )
+    }
+    {
+      versions.length > 0 && (
+        <fieldset class="versions">
+          <legend class="k-lbl">Version</legend>
+          {versions.map((v) => (
+            <a class:list={["version", { on: v.current }]} href={v.href} aria-current={v.current ? "page" : undefined}>
+              <span class="dot" aria-hidden="true" />
+              <span>
+                {v.label}
+                {v.stock && <span class="k-lbl stock">{v.stock}</span>}
+              </span>
+              <b>{v.price ?? <span class="k-z">·</span>}</b>
+            </a>
+          ))}
+        </fieldset>
+      )
+    }
+    <div class="buttons">
+      {
+        store && (
+          <a class="k-btn k-ink buy" href={store.href} rel="noopener nofollow">
+            {store.label}
+          </a>
+        )
+      }
+      <a class="k-btn" href={compare.href}>{compare.label}</a>
+    </div>
+    <div class="specs"><KeySpecs items={specs} /></div>
+  </div>
+</section>
+
+<style>
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 36px;
+    align-items: start;
+  }
+  .side {
+    min-width: 0;
+  }
+  .vendor {
+    font: 400 15px/22px var(--sans);
+    color: var(--label);
+    text-decoration: none;
+  }
+  a.vendor:hover {
+    color: var(--sel);
+  }
+  .k-tt {
+    margin-top: 2px;
+    font-size: 56px;
+    overflow-wrap: anywhere;
+  }
+  .variant {
+    color: var(--label);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+  }
+  a.k-chip:hover {
+    border-color: var(--sel);
+    color: var(--sel);
+  }
+  .price {
+    margin-top: 22px;
+  }
+  .amount {
+    font: 500 40px/44px var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .price .k-lbl {
+    margin-top: 2px;
+  }
+  .versions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 16px 0 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .versions legend {
+    padding: 0 0 6px;
+  }
+  .version {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font: 400 14px/20px var(--sans);
+    text-decoration: none;
+  }
+  .version.on {
+    border-color: var(--text);
+  }
+  .version:hover {
+    border-color: var(--sel);
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--text);
+    justify-self: center;
+  }
+  .version.on .dot {
+    background: var(--text);
+    box-shadow: inset 0 0 0 2px var(--surface);
+  }
+  .stock {
+    margin-left: 6px;
+  }
+  .version b {
+    font: 500 15px/20px var(--mono);
+  }
+  .buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .buttons .k-btn {
+    padding: 9px 12px;
+    text-align: center;
+  }
+  .buttons .buy {
+    flex: 1;
+  }
+  .specs {
+    margin-top: 20px;
+  }
+  @media (max-width: 860px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-top: 20px;
+    }
+    .k-tt {
+      font-size: 44px;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@
 // Build groups with datasheet(record) from lib/kit, or by hand from lib/headline values.
 //   <Datasheet groups={datasheet(a)} />
 //   <Datasheet groups={datasheet(robot.record, { specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS })} />
+//   <Datasheet groups={groups}><div class="k-panel">…a hand-built panel (downloads)…</div></Datasheet>
 //   <Datasheet columns={1} groups={[{ title: "Torque", rows: [{ label: SPECS.peak_torque_nm.label, value: fmt(h.value), unit: "N·m", source: n }] }]} />
 import type { SheetGroup } from "../../lib/kit";
 
@@ -39,4 +40,5 @@ const { groups, columns = 2 } = Astro.props;
       </div>
     ))
   }
+  <slot />
 </div>

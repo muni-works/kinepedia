@@ -1,533 +1,231 @@
 ---
-import { actuatorHref, robotHref, vendorHref } from "../../lib/routes";
-// One robot: its photo (a hosted copy, credited), what the sources call it and who built it,
-// then each of our actuators it uses, where, and the source that says so.
+// One robot, as the product template shared with actuator pages ("e-com + datasheet", boards
+// Robot-v2 and Actuator-v2): gallery and buying column, key specs, the datasheet (one value per
+// spec, the headline value, with its source number), the drawing with the actuators inside it,
+// the robots nearest in price, the sources the numbers point to, and the edit line.
+import { actuatorHref, robotHref, vendorHref, ROBOTS } from "../../lib/routes";
 import Base from "../../layouts/Base.astro";
-import ProductMedia from "../../components/ProductMedia.astro";
-import Plate from "../../components/Plate.astro";
-import RobotPhoto from "../../components/RobotPhoto.astro";
-import HoverCard from "../../components/HoverCard.astro";
-import { robots, KIND_LABEL, TYPE_LABEL, AVAILABILITY_LABEL, type Robot } from "../../lib/robots";
-import { headline, fmt } from "../../lib/headline";
+import { robots, TYPE_LABEL, AVAILABILITY_LABEL, type Robot } from "../../lib/robots";
+import { shortVendor } from "../../lib/data";
+import { headline, topTorque, fmt } from "../../lib/headline";
 import { lowestPrice, money } from "../../lib/price";
-import images from "../../data/images.json";
+import { roundText } from "../../lib/round";
+import { editHref } from "../../lib/wiki";
+import { actuatorTile, datasheet, ROBOT_SPECS, ROBOT_SPEC_GROUPS, type ActuatorTile, type Row } from "../../lib/kit";
+import { jointActuators, listings, nearestInPrice, plateCallouts, plateOf, priceBlock, robotDownloads, robotVersions, sourceList, storeLink, STOCK } from "../../lib/product";
+import ProductTop from "../../components/product/ProductTop.astro";
+import Gallery from "../../components/product/Gallery.astro";
+import LinkPanel from "../../components/product/LinkPanel.astro";
+import Sources from "../../components/product/Sources.astro";
+import EditLine from "../../components/product/EditLine.astro";
+import Section from "../../components/kit/Section.astro";
+import Datasheet from "../../components/kit/Datasheet.astro";
+import DataTable from "../../components/kit/DataTable.astro";
+import Cards from "../../components/kit/Cards.astro";
+import Plate from "../../components/Plate.astro";
+import HoverCard from "../../components/HoverCard.astro";
 import robotImages from "../../data/robot-images.json";
-import plates from "../../data/plates.json";
 
 export function getStaticPaths() {
   return robots.map((r) => ({ params: { slug: r.slug }, props: { robot: r } }));
 }
 
 const { robot } = Astro.props as { robot: Robot };
-const photos = images as Record<string, { src: string; page: string; shows?: string }>;
+// every robot with a page has a record (lib/robots)
+const rec = robot.record!;
 const photo = (robotImages as Record<string, { src: string; page: string }>)[robot.slug];
-const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
-// the same actuator can be cited by several sources; one tile per actuator
-const actuatorIds = [...new Set(robot.uses.map((u) => u.id))];
-const kind = robot.kind ? KIND_LABEL[robot.kind] ?? robot.kind : null;
-// a robot with its own record: availability, specs (full values, each with its quote), prices
-const rec = robot.record;
-const src = (key: string) => rec?.sources[key];
-const SPEC_ROWS: { key: string; label: string; unit: string; scale?: number }[] = [
-  { key: "height_mm", label: "Height", unit: "cm", scale: 0.1 },
-  { key: "mass_kg", label: "Mass", unit: "kg" },
-  { key: "dof", label: "Degrees of freedom", unit: "" },
-  { key: "payload_kg", label: "Payload", unit: "kg" },
-  { key: "walking_speed_m_s", label: "Walking speed", unit: "m/s" },
-  { key: "battery_wh", label: "Battery", unit: "Wh" },
-  { key: "runtime_h", label: "Run time", unit: "h" },
-  { key: "peak_joint_torque_nm", label: "Peak joint torque", unit: "N·m" },
+const plate = plateOf(robot.slug);
+const vendorName = shortVendor(rec.vendor);
+
+// key specs: the board's set, the muted dot where a value is not on record
+const spec = (key: string) => {
+  const h = rec.specs ? headline(rec, key) : null;
+  return h ? fmt(h.value * (ROBOT_SPECS[key].scale ?? 1)) : null;
+};
+const specs = [
+  { label: "Height", value: spec("height_mm"), unit: "cm" },
+  { label: "Mass", value: spec("mass_kg"), unit: "kg" },
+  { label: "Joints", value: spec("dof") },
+  { label: "Payload", value: spec("payload_kg"), unit: "kg" },
+  { label: "Run time", value: spec("runtime_h"), unit: "h" },
+  { label: "Peak joint torque", value: spec("peak_joint_torque_nm"), unit: "N·m" },
 ];
-const specCells = rec?.specs
-  ? SPEC_ROWS.map((r) => ({ ...r, h: headline(rec, r.key) })).filter((r) => r.h)
-  : [];
-const DOC_KIND = { datasheet: "datasheet", manual: "manual", paper: "paper", repository: "repository", model: "model" } as const;
-const prices = (rec?.prices ?? []).map((p) => ({ ...p, url: rec!.sources[p.source].url }));
-const hasPlate = robot.slug in plates;
-const cheapest = lowestPrice(prices);
-const sellers = new Set(prices.map((p) => p.seller ?? host(p.url))).size;
-// in stock first, then by price
-const RANK: Record<string, number> = { in_stock: 0, preorder: 1, backorder: 2, unknown: 3, out_of_stock: 4, discontinued: 5 };
-const listed = [...prices].sort((a, b) => (RANK[a.availability ?? "unknown"] ?? 3) - (RANK[b.availability ?? "unknown"] ?? 3) || a.currency.localeCompare(b.currency) || a.amount - b.amount);
-const others = robots.filter((r) => r.slug !== robot.slug && r.uses.some((u) => actuatorIds.includes(u.id))).slice(0, 8);
-const description = `${robot.name}${robot.maker ? ` by ${robot.maker}` : ""} uses ${actuatorIds.length} ${actuatorIds.length === 1 ? "actuator" : "actuators"} in this database: ${[...new Set(robot.uses.map((u) => u.actuator))].join(", ")}. Sourced.`;
+
+const availabilitySource = rec.sources[rec.availability.source];
+const chips = [
+  { label: TYPE_LABEL[rec.type] },
+  { label: AVAILABILITY_LABEL[rec.availability.status], live: rec.availability.status === "on_sale", href: availabilitySource?.url, title: `“${rec.availability.quote}”` },
+];
+
+const sheet = rec.specs ? datasheet(rec, { specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS }) : [];
+const sellers = listings(rec).map((l) => ({
+  title: l.seller,
+  href: l.url,
+  meta: [l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  value: money(l.amount, l.currency),
+  source: l.n,
+}));
+const downloads = robotDownloads(rec);
+const manual = rec.documents?.find((d) => d.kind === "manual") ?? rec.documents?.find((d) => d.kind === "datasheet");
+
+// the actuators inside: on the drawing where a joint can be pointed at, as cards otherwise
+const joints = jointActuators(robot);
+const placed = new Set(plate ? plateCallouts(robot).map((c) => c.id ?? c.label) : []);
+const tile = (j: (typeof joints)[number]): ActuatorTile => (j.actuator ? actuatorTile(j.actuator, { note: j.where }) : { name: j.label, note: j.where, addHref: editHref("data/actuators") });
+const loose = joints.filter((j) => !placed.has(j.id ?? j.label)).map(tile);
+
+// robots of the same type nearest in price, this one picked
+const near = nearestInPrice(robot);
+const nearRows: Row[] = near.map((r) => {
+  const x = r.record!;
+  const h = (key: string, scale = 1) => {
+    const v = x.specs ? headline(x, key) : null;
+    return v ? roundText(v.value * scale) : null;
+  };
+  const p = lowestPrice(x.prices);
+  return {
+    id: r.slug,
+    name: r.name,
+    picked: r === robot,
+    cells: {
+      vendor: shortVendor(x.vendor),
+      name: { text: r.name, href: robotHref(r.slug) },
+      price: p ? money(p.amount, p.currency) : null,
+      height: h("height_mm", 0.1),
+      mass: h("mass_kg"),
+      dof: h("dof"),
+      payload: h("payload_kg"),
+    },
+  };
+});
+const typeWord = rec.type === "other" ? null : `${TYPE_LABEL[rec.type]}s`;
+
+const description = `${rec.vendor} ${robot.name}: price, datasheet${joints.length ? ", the actuators inside" : ""} and sources.`;
+const path = `data/robots/${rec.id}.yaml`;
 ---
 
-<Base section="robots" crumbs={[{ label: "Robots", href: "/robots/" }, robot.name]} title={`${rec ? `${robot.maker} ${robot.name}: price, specs and actuators` : `${robot.name} actuators`}`} description={description} image={photo?.src}>
-  <header class="head">
-    {
-      cheapest && (
-        <a class="price-tag" href="#price">
-          <span class="k">{prices.length > 1 ? "from" : "price"}</span>
-          <span class="amount">{money(cheapest.amount, cheapest.currency)}</span>
-          <span class="k">
-            {sellers} {sellers === 1 ? "seller" : "sellers"} ↓
-          </span>
-        </a>
-      )
-    }
-    <p class="maker">{robot.vendor ? <a href={vendorHref(robot.vendor)}>{robot.maker}</a> : robot.maker}</p>
-    <h1 class="heading">{robot.name}</h1>
-    <ul class="tags">
-      {rec && <li class="chip">{TYPE_LABEL[rec.type]}</li>}
-      {!rec && kind && <li class="chip">{kind}</li>}
-      {
-        rec && (
-          <li>
-            <a class:list={["chip", { live: rec.availability.status === "on_sale" }]} href={src(rec.availability.source)?.url} rel="noopener" title={`“${rec.availability.quote}”`}>
-              {AVAILABILITY_LABEL[rec.availability.status]}
-            </a>
-          </li>
-        )
-      }
-    </ul>
-  </header>
+<Base
+  section="robots"
+  edit={path}
+  crumbs={[{ label: "Robots", href: ROBOTS }, { label: vendorName, href: vendorHref(robot.vendor!) }, robot.name]}
+  title={`${rec.vendor} ${robot.name}: price, specs and actuators`}
+  description={description}
+  image={photo?.src}
+>
+  <ProductTop
+    vendor={{ name: rec.vendor, href: vendorHref(robot.vendor!) }}
+    title={rec.model}
+    variant={rec.variant}
+    chips={chips}
+    price={priceBlock(rec)}
+    versions={robotVersions(rec)}
+    store={storeLink(rec, rec.vendor)}
+    compare={{ label: "Compare", href: ROBOTS }}
+    specs={specs}
+  >
+    <Gallery alt={robot.name} robot={{ slug: robot.slug, photo }} drawing={plate ? "#inside" : undefined} />
+  </ProductTop>
 
-  <!-- the lead: what it looks like, beside what it measures -->
-  <section class:list={["lead", { solo: !photo || specCells.length === 0 }]}>
+  <Section title="Datasheet" id="datasheet" link={manual ? { label: `${manual.kind === "manual" ? "User manual" : "Datasheet"} ↗`, href: manual.url } : undefined} />
+  <Datasheet groups={sheet}>
     {
-      photo && (
-        <figure class="photo">
-          <RobotPhoto slug={robot.slug} alt={robot.name} shape="lead" />
-          <figcaption>
-            <a href={photo.page} rel="noopener">
-              photo · {host(photo.page)}
-            </a>
-          </figcaption>
-        </figure>
-      )
-    }
-    {
-      specCells.length > 0 && (
-        <section class:list={["panel", "specs", { few: specCells.length < 4 }]}>
-          <h2 class="panel-title">Specifications</h2>
-          <dl>
-            {specCells.map((c) => (
-              <div class="row">
-                <dt>{c.label}</dt>
-                <dd>
-                  <span class:list={["v", { attention: c.h!.disputed }]} title={c.h!.disputed ? `${c.h!.total} claims disagree` : undefined}>
-                    {fmt(c.h!.value * (c.scale ?? 1))}
-                    {c.unit && <small>{c.unit}</small>}
-                  </span>
-                  <a class="from" href={src(c.h!.claim.source)!.url} rel="noopener nofollow" title={c.h!.claim.quote ? `“${c.h!.claim.quote}”` : undefined}>
-                    {host(src(c.h!.claim.source)!.url)}
-                  </a>
-                </dd>
+      rec.actuators?.length ? (
+        <div class="k-panel">
+          <div class="k-bar">Joints and actuators</div>
+          {rec.actuators.map((x) => {
+            const j = joints.find((y) => (y.id ?? y.label) === (x.actuator ?? x.label));
+            const t = j?.actuator ? topTorque(j.actuator) : null;
+            const n = Object.keys(rec.sources).indexOf(x.source) + 1;
+            return (
+              <div class="k-dr">
+                <span>{x.where ?? <span class="k-z">·</span>}</span>
+                <span class="k-dv">
+                  {x.actuator ? (
+                    <a class="k-a" href={actuatorHref(x.actuator)} data-card={x.actuator} style="text-decoration: none">
+                      {x.label}
+                    </a>
+                  ) : (
+                    x.label
+                  )}
+                  {t && <small> {roundText(t.value)} N·m</small>}
+                  {n > 0 && (
+                    <sup>
+                      <a href={`#source-${n}`} aria-label={`source ${n}`}>
+                        {n}
+                      </a>
+                    </sup>
+                  )}
+                </span>
               </div>
-            ))}
-          </dl>
-        </section>
-      )
-    }
-  </section>
-
-  <section class="pair">
-    {
-      listed.length > 0 && (
-        <section class="panel" id="price">
-          <h2 class="panel-title">Price</h2>
-          <ul class="rows">
-            {listed.map((p) => (
-              <li class="row">
-                <div class="main">
-                  <a href={p.url} rel="noopener nofollow" title={p.quote ? `“${p.quote}”` : undefined}>
-                    {p.seller ?? host(p.url)}
-                  </a>
-                  {p.availability && <span class="chip">{p.availability.replace(/_/g, " ")}</span>}
-                  {p.note && <p class="note">{p.note}</p>}
-                </div>
-                <span class="v">{money(p.amount, p.currency)}{p.currency !== "USD" && <small>{p.currency}</small>}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-    {
-      rec?.documents?.length ? (
-        <section class="panel">
-          <h2 class="panel-title">Documents</h2>
-          <ul class="rows">
-            {rec.documents.map((d) => (
-              <li class="row">
-                <div class="main">
-                  <a href={d.url} rel="noopener nofollow">
-                    {d.title}
-                  </a>
-                  <p class="note">
-                    {[d.format === "repository" || d.format === "html" ? null : d.format.toUpperCase(), host(d.url), d.login_required && "sign-in", d.publisher === "third_party" && "third party"].filter(Boolean).join(" · ")}
-                  </p>
-                </div>
-                <span class="chip kind">{DOC_KIND[d.kind]}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+            );
+          })}
+        </div>
       ) : null
     }
-  </section>
+    <LinkPanel title="Where to buy" rows={sellers} />
+    <LinkPanel title="Downloads" rows={downloads} />
+  </Datasheet>
+  {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && !rec.actuators?.length && <p class="k-lbl">No specs on record yet.</p>}
 
   {
-    hasPlate || rec?.actuators?.length ? (
-      <section class="panel stated">
-        <h2 class="panel-title">{rec?.actuators?.length ? "Actuators" : "Drawing"}</h2>
-        <Plate robot={robot} bare />
-        {rec?.actuators?.length ? (
-          <ul class="rows">
-            {rec.actuators.map((x) => (
-              <li class="row">
-                <div class="main">
-                  {x.actuator ? <a href={actuatorHref(x.actuator)} data-card={x.actuator}>{x.label}</a> : <span class="plain">{x.label}</span>}
-                  {x.where && <p class="note">{x.where}</p>}
-                </div>
-                <a class="from" href={src(x.source)?.url} rel="noopener nofollow" title={`“${x.quote}”`}>
-                  {host(src(x.source)!.url)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </section>
-    ) : null
-  }
-
-  <section class="uses" hidden={actuatorIds.length === 0}>
-    <h2 class="label">Actuator pages</h2>
-    <div class="grid">
-      {
-        actuatorIds.map((id) => {
-          const rows = robot.uses.filter((u) => u.id === id);
-          return (
-            <article class="card">
-              <a href={actuatorHref(id)} data-card={id} class="tile">
-                <ProductMedia photo={photos[id]} alt={rows[0].actuator} />
-                <span class="name">{rows[0].actuator}</span>
-              </a>
-              {rows.find((u) => u.where) && <p class="where">{rows.find((u) => u.where)!.where}</p>}
-              <p class="sources">
-                {rows.map((u) => (
-                  <a href={u.url} rel="noopener nofollow" title={`“${u.quote}”`}>
-                    {host(u.url)}
-                  </a>
-                ))}
-              </p>
-            </article>
-          );
-        })
-      }
-    </div>
-  </section>
-
-  {
-    others.length > 0 && (
-      <section class="others">
-        <h2 class="label">Robots with the same actuators</h2>
-        <ul>
-          {others.map((r) => (
-            <li>
-              <a class="chip" href={robotHref(r.slug)}>
-                {r.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+    (plate || joints.length > 0) && (
+      <>
+        <Section title={`Inside the ${robot.name}`} id="inside" note={plate ? `drawn from ${plate.source.holder}'s published model` : undefined} />
+        {plate && (
+          <section class="k-panel inside">
+            <div class="k-bar">
+              {plate.source.path.split("/").at(-1)}
+              <span class="k-bar-note">drag to turn · hover a joint</span>
+            </div>
+            <Plate robot={robot} bare />
+          </section>
+        )}
+        {loose.length > 0 && (
+          <div class:list={["loose", { under: !!plate }]}>
+            <Cards kind="actuator" items={loose} />
+          </div>
+        )}
+      </>
     )
   }
+
+  {
+    nearRows.length > 1 && (
+      <>
+        <Section title="Nearest in price" note={typeWord ?? undefined} link={{ label: typeWord ? `All ${typeWord} →` : "All robots →", href: ROBOTS }} />
+        <div class="table">
+          <DataTable
+            id="nearest"
+            label="Robots nearest in price"
+            columns={[
+              { key: "vendor", label: "Vendor", role: "vendor" },
+              { key: "name", label: "Robot", align: "text", role: "name" },
+              { key: "price", label: "Price", unit: "from", align: "text" },
+              { key: "height", label: "Height", unit: "cm" },
+              { key: "mass", label: "Mass", unit: "kg" },
+              { key: "dof", label: "DOF", unit: "joints" },
+              { key: "payload", label: "Payload", unit: "kg" },
+            ]}
+            rows={nearRows}
+          />
+        </div>
+      </>
+    )
+  }
+
+  <Sources items={sourceList(rec.sources)} />
+  <EditLine path={path} record={rec.id} />
   <HoverCard />
 </Base>
 
 <style>
-  /* One grid for the whole page: every section is full width, and the two-up rows split it in
-     the same proportions. Panels are the datasheet's: an ink frame with a dark title bar. */
-  .head {
-    padding-top: clamp(32px, 6vw, 72px);
+  .inside :global(.plate .sheet) {
+    height: min(80vh, 680px);
   }
-  .maker {
-    margin: 0 0 6px;
-    font: 500 15px/22px var(--sans);
-    color: var(--label);
+  .loose {
+    margin-top: 20px;
   }
-  .maker a {
-    color: inherit;
-    text-decoration: none;
-  }
-  .maker a:hover {
-    color: var(--text);
-    text-decoration: underline;
-  }
-  .head h1 {
-    margin: 0;
-    max-width: 16em;
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 16px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .tags .chip {
-    display: block;
-    padding: 1px 8px;
-    font: 500 12px/18px var(--mono);
-    color: var(--label);
-    text-decoration: none;
-  }
-  .tags .chip.live {
-    color: var(--text);
-    border-color: var(--text);
-  }
-  .tags a.chip:hover {
-    border-color: var(--text);
-  }
-  .price-tag {
-    float: right;
-    margin: 4px 0 16px 24px;
-    text-align: right;
-    text-decoration: none;
-  }
-  .price-tag .k {
-    display: block;
-    font: 400 12px/16px var(--mono);
-    color: var(--label);
-  }
-  .price-tag .amount {
-    display: block;
-    font: 500 clamp(26px, 3.4vw, 40px) / 1.1 var(--mono);
-  }
-  .price-tag:hover .amount {
-    text-decoration: underline;
-  }
-
-  .lead {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 24px;
-    align-items: start;
-    margin-top: 32px;
-  }
-  .lead.solo {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lead:empty {
-    display: none;
-  }
-  .photo {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    border: 1px solid var(--text);
-    background: var(--surface);
-  }
-  /* alone on the row, a photo doesn't need the full width */
-  .lead.solo .photo {
-    max-width: 760px;
-  }
-  .photo figcaption {
-    padding: 6px 10px;
-    border-top: 1px solid var(--line);
-    font: 400 12px/16px var(--mono);
-  }
-  .photo figcaption a {
-    color: var(--label);
-  }
-
-  .panel {
-    border: 1px solid var(--text);
-    background: var(--surface);
-  }
-  .panel-title {
-    margin: 0;
-    padding: 0 10px;
-    background: var(--text);
-    color: var(--bg);
-    font: 500 12px/24px var(--mono);
-  }
-  .panel dl,
-  .rows {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    padding: 9px 12px;
-    border-top: 1px solid var(--line);
-  }
-  .row:first-child {
-    border-top: 0;
-  }
-  .row dt {
-    font: 500 14px/20px var(--sans);
-    color: var(--label);
-  }
-  .row dd {
-    margin: 0;
-    text-align: right;
-  }
-  .row .v {
-    display: block;
-    font: 500 18px/24px var(--mono);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .row .v small {
-    margin-left: 4px;
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--label);
-  }
-  .row .from {
-    font: 400 11px/16px var(--mono);
-    color: var(--faint);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .row .from:hover {
-    color: var(--text);
-    text-decoration: underline;
-  }
-  .attention {
-    color: var(--warn);
-  }
-  /* the specs panel is as tall as the photo beside it; its rows share the height */
-  .specs {
-    display: flex;
-    flex-direction: column;
-    align-self: stretch;
-  }
-  .specs dl {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  .specs .row {
-    flex: 1;
-    align-items: center;
-  }
-  /* a few rows sit at the top at their own height; stretched, they would look empty */
-  .specs.few dl {
-    flex: none;
-  }
-  .specs.few .row:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  .row .main {
-    min-width: 0;
-    font: 500 14px/20px var(--sans);
-  }
-  .row .main .plain {
-    color: var(--text);
-  }
-  .row .main .chip {
-    margin-left: 8px;
-    padding: 0 5px;
-    font: 500 11px/16px var(--mono);
-    color: var(--label);
-    border-color: var(--line-hi);
-  }
-  .row .note {
-    margin: 2px 0 0;
-    font: 400 12px/18px var(--sans);
-    color: var(--label);
-  }
-  .row .kind {
-    flex: none;
-    padding: 0 5px;
-    font: 500 11px/16px var(--mono);
-    color: var(--label);
-    border-color: var(--line-hi);
-  }
-
-  .pair:not(:empty),
-  .stated {
-    margin-top: 24px;
-  }
-  /* the list under the drawing starts with a rule, since the drawing has no row of its own */
-  .stated :global(.plate) + .rows {
-    border-top: 1px solid var(--text);
-  }
-  .pair {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-    gap: 24px;
-    align-items: start;
-  }
-  .pair:empty {
-    display: none;
-  }
-
-  .uses[hidden] {
-    display: none;
-  }
-  .label {
-    margin: 56px 0 16px;
-    font: 600 13px/18px var(--mono);
-    color: var(--label);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 32px 20px;
-  }
-  .tile {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-  }
-  .tile .name {
-    margin-top: 10px;
-    font: 600 17px/22px var(--sans);
-  }
-  .tile:hover .name {
-    text-decoration: underline;
-  }
-  .where {
-    margin: 4px 0 0;
-    font: 400 14px/20px var(--serif);
-    color: var(--label);
-  }
-  .sources {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 10px;
-    margin: 6px 0 0;
-    font: 400 12px/18px var(--mono);
-  }
-  .sources a {
-    color: var(--label);
-  }
-  .others ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .others .chip {
-    padding: 2px 9px;
-    font: 500 12px/18px var(--mono);
-    text-decoration: none;
-  }
-  .others .chip:hover {
-    border-color: var(--text);
-  }
-  @media (max-width: 860px) {
-    .lead {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .price-tag {
-      float: none;
-      display: inline-block;
-      margin: 0 0 12px;
-      text-align: left;
-    }
+  .table {
+    margin-top: 20px;
   }
 </style>

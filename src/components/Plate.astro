@@ -3,9 +3,8 @@
 // each actuator its sources place at a joint, led to that joint. Where a source names an actuator
 // but no joint ("all joints"), there is nothing to point at, so it has no card here; the page lists
 // it with the robot's other actuators.
-import plates from "../data/plates.json";
-import type { PlateLink } from "../lib/plate";
 import type { Robot } from "../lib/robots";
+import { plateOf, plateCallouts } from "../lib/product";
 import ActuatorCard from "./ActuatorCard.astro";
 
 interface Props {
@@ -14,44 +13,10 @@ interface Props {
   bare?: boolean;
 }
 const { robot, bare = false } = Astro.props;
-type Entry = { glb: string; joints: number; links: PlateLink[]; source: { repo: string; path: string; commit: string; license: string; holder: string } };
-const plate = (plates as unknown as Record<string, Entry>)[robot.slug];
+const plate = plateOf(robot.slug);
 const sourceUrl = plate && `https://github.com/${plate.source.repo}/blob/${plate.source.commit}/${plate.source.path}`;
-
-// a joint, as sources name it, to the part of the model it points at: the left side, and the
-// pitch link where a joint has several
-const REGIONS: [RegExp, RegExp[]][] = [
-  [/\bknee/i, [/^left_knee/i]],
-  [/\bankle/i, [/^left_ankle_pitch/i, /^left_ankle/i]],
-  [/\bhip/i, [/^left_hip_pitch/i, /^left_hip/i]],
-  [/\bwaist|\btorso/i, [/^waist_pitch/i, /^waist_yaw/i, /^torso/i]],
-  [/\bshoulder/i, [/^left_shoulder_pitch/i, /^left_shoulder/i]],
-  [/\belbow/i, [/^left_elbow/i]],
-  [/\bwrist/i, [/^left_wrist/i]],
-  [/\bhead|\bneck/i, [/^head/i]],
-];
-const drawn = plate?.links.filter((l) => l.drawn).map((l) => l.name) ?? [];
-const linkFor = (where?: string) => {
-  if (!where) return undefined;
-  for (const [said, parts] of REGIONS) if (said.test(where)) for (const p of parts) {
-    const hit = drawn.find((n) => p.test(n));
-    if (hit) return hit;
-  }
-  return undefined;
-};
-// from the robot's own record, then from actuator records that name this robot
-const named = [
-  ...(robot.record?.actuators ?? []).map((a) => ({ id: a.actuator, label: a.label, where: a.where })),
-  ...robot.uses.map((u) => ({ id: u.id, label: u.actuator, where: u.where })),
-];
-const seen = new Set<string>();
-const callouts = named.flatMap((n) => {
-  const link = linkFor(n.where);
-  const key = `${n.id ?? n.label}|${link}`;
-  if (!link || seen.has(key)) return [];
-  seen.add(key);
-  return [{ ...n, link }];
-});
+// the joints lib/product can point the named actuators at
+const callouts = plateCallouts(robot);
 ---
 
 {
@@ -74,8 +39,8 @@ const callouts = named.flatMap((n) => {
         </div>
         <p class="part" aria-live="polite" />
       </div>
-      <figcaption class="meta">
-        Model: <a href={sourceUrl} rel="noopener">{plate.source.path.split("/").at(-1)}</a>, {plate.source.holder} ({plate.source.license})
+      <figcaption class="k-lbl">
+        Model by {plate.source.holder}, {plate.source.license} · <a class="k-a" href={sourceUrl} rel="noopener">{plate.source.path.split("/").at(-1)}</a>
       </figcaption>
       <script type="application/json" set:html={JSON.stringify({ glb: plate.glb, links: plate.links })} />
     </figure>
@@ -198,7 +163,8 @@ const callouts = named.flatMap((n) => {
     border-top: 1px solid var(--line);
   }
   figcaption {
-    padding: 8px 12px;
+    margin: 0;
+    padding: 8px 14px;
     border-top: 1px solid var(--line);
   }
 </style>
