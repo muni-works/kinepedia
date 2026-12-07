@@ -12,13 +12,13 @@ import DataTable from "../../components/kit/DataTable.astro";
 import HoverCard from "../../components/HoverCard.astro";
 import PageMeta from "../../components/PageMeta.astro";
 import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "../../lib/data";
-import { topTorque, torqueDensity, headline, nominalVoltages, fmt } from "../../lib/headline";
+import { topTorque, torqueDensity } from "../../lib/headline";
 import { roundText } from "../../lib/round";
-import { lowestPrice, lowestUsd, money } from "../../lib/price";
-import { INTERFACES } from "../../lib/specs";
-import { actuatorHref, compareHref, VENDORS } from "../../lib/routes";
+import { lowestUsd, money } from "../../lib/price";
+import { ACTUATOR_COLUMNS, ACTUATOR_SORT, actuatorRows } from "../../lib/tables";
+import { compareHref, VENDORS } from "../../lib/routes";
 import { robotsOf } from "../../lib/robots";
-import { robotTile, type Column, type Row, type KeySpec } from "../../lib/kit";
+import { robotTile, type KeySpec } from "../../lib/kit";
 
 export function getStaticPaths() {
   return vendors.map((v) => ({
@@ -98,49 +98,11 @@ const facts: KeySpec[] = [
   { label: "Actuator price, from", value: range(usd, dollars) },
 ];
 
-// the actuators, in the actuators table's columns less the vendor; the density bar is scaled to
-// the densest actuator on record, as in the index, so bars read the same on every page
-const topDensity = Math.max(...actuators.map((a) => torqueDensity(a)?.value ?? 0));
-const n = (v: number | undefined | null) => (v === undefined || v === null ? null : roundText(v));
-const columns: Column[] = [
-  { key: "name", label: "Actuator", align: "text", role: "name" },
-  { key: "price", label: "Price", unit: "from", align: "text" },
-  { key: "density", label: "Density", unit: "N·m/kg", align: "text" },
-  { key: "drive", label: "Drive", unit: "type", align: "text" },
-  { key: "peak", label: "Peak", unit: "N·m" },
-  { key: "rated", label: "Rated", unit: "N·m" },
-  { key: "speed", label: "Speed", unit: "rpm" },
-  { key: "mass", label: "Mass", unit: "g" },
-  { key: "ratio", label: "Ratio", unit: ": 1" },
-  { key: "volt", label: "Voltage", unit: "V", align: "text" },
-  { key: "bus", label: "Bus", unit: "interface", align: "text" },
-];
-const rows: Row[] = items.map((a) => {
-  const top = topTorque(a);
-  const d = torqueDensity(a);
-  const price = lowestPrice(a.prices);
-  const volts = nominalVoltages(a);
-  const buses = (a.interfaces ?? []).map((i) => INTERFACES[i] ?? i);
-  const model = `${a.model}${a.variant ? ` ${a.variant}` : ""}`;
-  return {
-    id: a.id,
-    name: model,
-    cells: {
-      name: { text: model, href: actuatorHref(a.id), card: a.id },
-      price: price ? money(price.amount, price.currency) : null,
-      density: d ? { bar: d.value / topDensity, text: roundText(d.value).replace("~", "") } : null,
-      drive: a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission.type : null,
-      peak: n(top?.value),
-      rated: n(headline(a, "rated_torque_nm")?.value),
-      speed: n(headline(a, "no_load_speed_rpm")?.value),
-      mass: n(headline(a, "mass_g")?.value),
-      ratio: n(headline(a, "gear_ratio")?.value),
-      volt: volts.length ? volts.map(fmt).join(" ") : null,
-      bus: buses.length ? { chips: buses } : null,
-    },
-    data: { name: model.toLowerCase(), density: d?.value },
-  };
-});
+// the actuators, in the actuators index's columns and cells less the vendor (lib/tables), with
+// the density bar scaled across every actuator as on the index, so bars read the same on both
+const ids = new Set(items.map((a) => a.id));
+const rows = actuatorRows(actuators).filter((r) => ids.has(r.id));
+const columns = ACTUATOR_COLUMNS.filter((c) => c.key !== "vendor").map(({ sort, ...c }) => c);
 // the compare button takes the four densest (the table's first four)
 const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (torqueDensity(x)?.value ?? -1)).slice(0, 4);
 ---
@@ -176,7 +138,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
       <>
         <Section title="Actuators" id="actuators" note="most torque per kilogram first" link={densest.length > 1 ? { label: "Compare →", href: compareHref(densest.map((a) => a.id)) } : undefined} />
         <div class="table">
-          <DataTable id="vendor-actuators" label={`${name} actuators`} sort={{ key: "density", dir: "desc" }} columns={columns} rows={rows} />
+          <DataTable id="vendor-actuators" label={`${name} actuators`} sort={ACTUATOR_SORT} columns={columns} rows={rows} />
         </div>
       </>
     )
