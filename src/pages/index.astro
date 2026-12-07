@@ -1,178 +1,284 @@
 ---
-// The front page goes straight into the data. Every section has the same shape: a head (name,
-// count, what the rows show, a link to all of them), then its chart, which holds in view, beside
-// the first rows of its real table. A new section adds one more. Every number is read from the
-// records at build time.
+// The front page: the hero, then ways in (ready-made comparisons, lists to start from, sizing a
+// joint), then the robots and the actuators, each a chart beside the first rows of its table,
+// then the actuator makers and the guides. Every number is read from the records at build time
+// (lib/home.ts).
 import Base from "../layouts/Base.astro";
-import RobotsTable from "../components/RobotsTable.astro";
-import RecordsTable from "../components/RecordsTable.astro";
 import Explorer from "../components/Explorer.astro";
 import Hero from "../components/Hero.astro";
 import HoverCard from "../components/HoverCard.astro";
-import { actuators, shortVendor, vendorRecords } from "../lib/data";
+import Section from "../components/kit/Section.astro";
+import ChartBand from "../components/kit/ChartBand.astro";
+import DataTable from "../components/kit/DataTable.astro";
+import { actuators } from "../lib/data";
 import { robots } from "../lib/robots";
 import { actuatorExplore, robotExplore } from "../lib/explore";
 import { GUIDES } from "../lib/guides";
 import { SITE } from "../lib/site";
-import { ACTUATORS, ROBOTS, VENDORS, LEARN, vendorHref, guideHref } from "../lib/routes";
+import { comparisons, lists, makers, robotColumns, robotRows, robotCount, actuatorColumns, actuatorRows } from "../lib/home";
+import { ACTUATORS, ROBOTS, VENDORS, GLOSSARY, guideHref } from "../lib/routes";
 
-// enough rows to run past the chart beside them
-const ROWS = 20;
-const vendorList = Object.values(vendorRecords).sort((a, b) => a.name.localeCompare(b.name));
+// enough rows to stand level with the chart beside them
+const ROWS = 14;
+const robotData = robotExplore();
+const actuatorData = actuatorExplore();
+// the band's title is the chart's starting axes; the script below keeps it in step
+const chartTitle = (d: typeof robotData) => `${d.metrics[d.y].label} vs ${d.metrics[d.x].label.toLowerCase()}`;
 ---
 
 <Base home title={SITE.name} description={`${SITE.name}: ${robots.length} robots and ${actuators.length} actuators, compared, with a source for every value.`}>
   <Hero />
 
-  <section class="section" aria-labelledby="robots-h">
-    <header class="head">
-      <h2 id="robots-h"><a href={ROBOTS}>Robots</a> <span class="count">{robots.length}</span></h2>
-      <p class="desc">Price, size and joints, cheapest first.</p>
-      <a class="all" href={ROBOTS}>All {robots.length} robots <span aria-hidden="true">→</span></a>
-    </header>
-    <div class="body">
-      <div class="chart">
-        <Explorer data={robotExplore()} showKey={false} />
+  <section class="h-sec">
+    <Section title="Find a part" />
+    <div class="h-find">
+      <div>
+        <div class="k-lbl h-ledger-head"><span>Start from a question</span><span>top three</span></div>
+        {
+          comparisons.map((c) => (
+            <a class="h-row" href={c.href}>
+              <span class="h-name">{c.title}</span>
+              <span class="h-num" />
+              <span class="h-num h-dim" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
       </div>
-      <div class="rows">
-        <RobotsTable limit={ROWS} compact byPrice />
-        <a class="more" href={ROBOTS}>{robots.length - ROWS} more robots <span aria-hidden="true">→</span></a>
+      <div>
+        <div class="k-lbl h-ledger-head"><span>Start from a kind</span><span>actuators</span></div>
+        {
+          lists.map((l) => (
+            <a class="h-row" href={l.href}>
+              <span class="h-name">{l.title}</span>
+              <span class="h-num">{l.count}</span>
+              <span class="h-num" />
+            </a>
+          ))
+        }
+      </div>
+      <form class="k-panel h-joint" action={ACTUATORS} method="get">
+        <div class="k-bar"><span>Size a joint</span></div>
+        <div class="h-joint-body">
+          <div class="h-joint-grid">
+            <label for="jt">Torque the joint needs</label><input id="jt" class="k-in" type="text" inputmode="decimal" placeholder="N·m" />
+            <label for="js">Top speed</label><input id="js" class="k-in" type="text" inputmode="decimal" placeholder="rpm" />
+            <label for="jm">Heaviest it can be</label><input id="jm" class="k-in" type="text" inputmode="decimal" placeholder="g" />
+          </div>
+          <button class="k-btn k-ink h-joint-go" type="submit">Find actuators that fit →</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="h-sec">
+    <Section title="Robots" note="price, size and joints, cheapest first" link={{ label: `All ${robotCount} robots →`, href: ROBOTS }} />
+    <div class="h-pair">
+      <div class="h-chart">
+        <ChartBand title={chartTitle(robotData)}>
+          <Explorer data={robotData} showKey={false} />
+        </ChartBand>
+      </div>
+      <div>
+        <DataTable id="robots" label="Robots, cheapest first" columns={robotColumns} rows={robotRows(ROWS)} />
+        <a class="h-more" href={ROBOTS}>{robotCount - ROWS} more robots →</a>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="actuators-h">
-    <header class="head">
-      <h2 id="actuators-h"><a href={ACTUATORS}>Actuators</a> <span class="count">{actuators.length}</span></h2>
-      <p class="desc">Torque, mass and price, most torque per kilogram first.</p>
-      <a class="all" href={ACTUATORS}>All {actuators.length} actuators <span aria-hidden="true">→</span></a>
-    </header>
-    <div class="body">
-      <div class="chart">
-        <Explorer data={actuatorExplore()} />
+  <section class="h-sec">
+    <Section title="Actuators" note="torque, mass and price, most torque per kilogram first" link={{ label: `All ${actuators.length} actuators →`, href: ACTUATORS }} />
+    <div class="h-pair">
+      <div class="h-chart">
+        <ChartBand title={chartTitle(actuatorData)}>
+          <Explorer data={actuatorData} showKey={false} />
+        </ChartBand>
       </div>
-      <div class="rows">
-        <RecordsTable items={actuators} limit={ROWS} compact />
-        <a class="more" href={ACTUATORS}>{actuators.length - ROWS} more actuators <span aria-hidden="true">→</span></a>
+      <div>
+        <DataTable id="records" label="Actuators, most torque per kilogram first" columns={actuatorColumns} rows={actuatorRows(ROWS)} />
+        <a class="h-more" href={ACTUATORS}>{actuators.length - ROWS} more actuators →</a>
       </div>
     </div>
   </section>
 
-  <section class="section index">
+  <section class="h-sec h-two">
     <div>
-      <header class="head">
-        <h2><a href={VENDORS}>Vendors</a> <span class="count">{vendorList.length}</span></h2>
-      </header>
-      <p class="chips">{vendorList.map((v) => <a class="chip" href={vendorHref(v.slug)}>{shortVendor(v.name)}</a>)}</p>
+      <Section title="Actuator makers" />
+      <div class="k-lbl h-ledger-head"><span /><span>actuators · price from</span></div>
+      {
+        makers.map((m) => (
+          <a class="h-row" href={m.href}>
+            <span class="h-name">{m.name}</span>
+            <span class="h-num">{m.count}</span>
+            <span class="h-num h-dim">{m.from ?? <span class="k-z">·</span>}</span>
+          </a>
+        ))
+      }
+      <a class="h-more" href={VENDORS}>All vendors →</a>
     </div>
     <div>
-      <header class="head">
-        <h2><a href={LEARN}>Guides</a> <span class="count">{GUIDES.length}</span></h2>
-      </header>
-      <ul class="guides">{GUIDES.map((g) => <li><a href={guideHref(g.slug)}>{g.title}</a></li>)}</ul>
+      <Section title="Guides" />
+      <div class="k-lbl h-ledger-head"><span /><span /></div>
+      {
+        GUIDES.map((g) => (
+          <a class="h-row h-row-text" href={guideHref(g.slug)}>
+            <span class="h-name">{g.title}</span>
+          </a>
+        ))
+      }
+      <a class="h-more" href={GLOSSARY}>Glossary →</a>
     </div>
   </section>
   <HoverCard />
 </Base>
 
 <style>
-  .section {
-    margin-top: clamp(88px, 10vw, 160px);
+  .h-sec {
+    margin-top: clamp(56px, 7vw, 84px);
   }
-  /* a section's head: its name in the hero's serif, what the rows show, and a way to all of them */
-  .head {
+  .h-sec :global(.k-section) {
+    margin-bottom: 22px;
+  }
+  /* a ledger: a ruled head, then one linked row per item, name · number · note */
+  .h-ledger-head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 20px;
-    row-gap: 4px;
-    margin-bottom: 24px;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--text);
   }
-  h2 {
-    margin: 0;
-    font: 400 clamp(32px, 3.4vw, 44px) / 1 var(--serif);
-    letter-spacing: -0.02em;
-  }
-  h2 a {
+  .h-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 64px;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--line);
     text-decoration: none;
   }
-  h2 a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.12em;
+  .h-row-text {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .count {
-    margin-left: 4px;
-    font: 400 14px/20px var(--mono);
-    letter-spacing: 0;
+  .h-row:hover {
+    color: var(--sel);
+  }
+  .h-name {
+    font: 500 14px/20px var(--sans);
+  }
+  .h-num {
+    font: 400 13px/20px var(--mono);
+    text-align: right;
+  }
+  .h-dim {
     color: var(--label);
   }
-  .desc {
-    margin: 0;
-    font: 400 15px/22px var(--sans);
-    color: var(--label);
-  }
-  .all {
-    margin-left: auto;
-    font: 500 13px/20px var(--mono);
-  }
-  /* where the rows stop, the rest are one click on */
-  .more {
+  .h-more {
     display: block;
-    padding: 8px 9px;
-    border-top: 1px solid var(--line);
+    padding: 8px 9px 8px 0;
     font: 500 13px/20px var(--mono);
     text-align: right;
   }
-  /* the chart holds in view on the left while the rows scroll past on the right */
-  .body {
+  .h-more:hover {
+    color: var(--sel);
+  }
+
+  /* find a part: two ledgers and the sizing panel */
+  .h-find {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 320px;
+    gap: 40px;
+    align-items: start;
+  }
+  .h-joint {
+    margin: 0;
+  }
+  .h-joint-body {
+    padding: 12px 14px;
+  }
+  .h-joint-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 8px 12px;
+    align-items: center;
+    font: 400 13px/20px var(--sans);
+  }
+  .h-joint-grid .k-in {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .h-joint-go {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  /* a chart beside the first rows of its table */
+  .h-pair {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 40px;
     align-items: start;
   }
-  .chart {
+  .h-chart {
     position: sticky;
     top: 32px;
   }
+  /* the band frames the explorer and carries its title, so the explorer's own frame steps back */
+  .h-chart :global(.explorer.frame) {
+    border: 0;
+    background: none;
+  }
+  .h-chart :global(.explorer .frame-bar) {
+    display: none;
+  }
+  /* no side panel in a half-width column: the chart takes the band's whole width */
+  .h-chart :global(.k-band-body) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* makers and guides side by side */
+  .h-two {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
   @media (max-width: 960px) {
-    .body {
+    .h-find {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .h-joint {
+      grid-column: 1 / -1;
+      max-width: 420px;
+    }
+    .h-pair {
       grid-template-columns: minmax(0, 1fr);
     }
-    .chart {
+    .h-chart {
       position: static;
     }
   }
-  /* vendors and guides: two short indexes side by side */
-  .index {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 40px;
-  }
-  .index .head {
-    margin-bottom: 16px;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0;
-  }
-  .chips .chip {
-    padding: 2px 9px;
-    font: 500 12px/18px var(--mono);
-    text-decoration: none;
-  }
-  .chips .chip:hover {
-    border-color: var(--text);
-  }
-  .guides {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .guides li {
-    padding: 3px 0;
-    font: 400 14px/20px var(--sans);
+  @media (max-width: 640px) {
+    .h-find,
+    .h-two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .h-joint {
+      max-width: none;
+    }
   }
 </style>
+
+<script>
+  // the explorer retitles itself when its axes change; the band's bar shows that title
+  document.querySelectorAll<HTMLElement>(".h-chart").forEach((box) => {
+    const from = box.querySelector<HTMLElement>(".explorer .frame-bar .title");
+    const to = box.querySelector<HTMLElement>(".k-bar > span");
+    if (!from || !to) return;
+    const sync = () => (to.textContent = from.textContent);
+    new MutationObserver(sync).observe(from, { childList: true, characterData: true, subtree: true });
+    sync();
+  });
+</script>
