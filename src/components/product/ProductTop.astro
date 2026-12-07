@@ -163,11 +163,11 @@ const { vendor, title, variant, chips, price, versions, store, compare, specs } 
     width: 12px;
     height: 12px;
     border: 1px solid var(--text);
-    border-radius: 50%;
     justify-self: center;
   }
   .version.on .dot {
-    background: radial-gradient(var(--text) 0 3px, transparent 3.5px);
+    background: var(--text);
+    box-shadow: inset 0 0 0 2px var(--surface);
   }
   .stock {
     margin-left: 6px;

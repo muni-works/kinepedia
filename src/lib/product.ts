@@ -225,12 +225,13 @@ export const closestInDensity = (a: Actuator, n = 5) => {
     .map((e) => e.x);
 };
 
-/** where an actuator's torque density ranks among every actuator with one: "highest on record", "3rd highest on record" */
+/** where an actuator's torque density ranks among every actuator with one, when in the top ten: "highest on record", "3rd highest on record" */
 export const densityRank = (a: Actuator) => {
   const me = torqueDensity(a)?.value;
   if (me === undefined) return undefined;
   const rank = actuators.filter((x) => (torqueDensity(x)?.value ?? -1) > me).length + 1;
   if (rank === 1) return "highest on record";
+  if (rank > 10) return undefined;
   const suffix = rank % 100 >= 11 && rank % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[rank % 10] ?? "th";
   return `${rank}${suffix} highest on record`;
 };

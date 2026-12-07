@@ -114,7 +114,7 @@ const path = `data/actuators/${a.id}.yaml`;
   section="actuators"
   image={photo?.src}
   edit={path}
-  crumbs={[{ label: "Actuators", href: ACTUATORS }, { label: shortVendor(a.vendor), href: vendorHref(slug) }, `${a.model}${a.variant ? ` ${a.variant}` : ""}`]}
+  crumbs={[{ label: "Actuators", href: ACTUATORS }, { label: shortVendor(a.vendor), href: vendorHref(slug) }, a.model]}
   title={name}
   description={`${name}: price, datasheet and sources. Torque, speed, mass and electrical specs, each with the source it comes from.`}
 >
