@@ -55,7 +55,7 @@ const specs = [
   { label: "Torque density", value: density ? fmt(Number(density.value.toPrecision(3))) : null, unit: "N·m/kg", span: 2 as const, note: densityRank(a) },
 ];
 
-const sheet = [...datasheet(a), ...actuatorExtras(a)];
+const sheet = [...datasheet(a, { terms: true }), ...actuatorExtras(a)];
 const uses = usedIn(a);
 const sellers = listings(a).map((l) => ({
   title: l.seller,

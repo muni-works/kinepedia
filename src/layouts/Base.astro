@@ -32,6 +32,9 @@ interface Props {
 }
 const { title, description, crumbs = [], edit = "data/actuators", image, section, home = false, noindex = false } = Astro.props;
 const trail = crumbs.length >= 2 ? crumbs : [];
+// the page's own name, shown beside the lit section; the full path opens under it
+const last = trail[trail.length - 1];
+const here = last ? (typeof last === "string" ? last : last.label) : "";
 // every title ends with the site's name; the home page leads with it
 const pageTitle = home ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
 // search and link previews: one canonical address per page
@@ -72,13 +75,24 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
   <body>
     <header class="k-mast">
       <a class="k-logo" href={HOME}>{SITE.name}</a>
-      {trail.length > 0 && (
-        <nav class="k-crumbs" aria-label="Breadcrumb">
-          {trail.map((c) => (typeof c === "string" ? <span title={c}>{c}</span> : <a href={c.href} title={c.label}>{c.label}</a>))}
-        </nav>
-      )}
       <nav class="k-nav" aria-label="Sections">
-        {SECTIONS.map((s) => <a href={s.href} aria-current={s.on ? "page" : undefined}>{s.label}</a>)}
+        {SECTIONS.map((s) => (
+          <>
+            <a href={s.href} aria-current={s.on ? (here ? "true" : "page") : undefined}>{s.label}</a>
+            {s.on && here && (
+              <details class="k-here">
+                <summary title={here} aria-label={`You are here: ${here}. Show the path`}><span>{here}</span></summary>
+                <ol aria-label="Breadcrumb">
+                  {trail.map((c, i) => (
+                    <li style={`--d:${i}`}>
+                      {typeof c === "string" ? <span aria-current="page">{c}</span> : <a href={c.href}>{c.label}</a>}
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+          </>
+        ))}
       </nav>
       <div class="k-find" role="search" data-index={FIND_INDEX}>
         <label>
@@ -98,7 +112,6 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
         </label>
         <ul id="k-find-list" role="listbox" aria-label="Matches" hidden></ul>
       </div>
-      <a class="k-edit" href={editHref(edit)} rel="noopener">Edit this page ↗</a>
     </header>
     <main>
       <slot />
@@ -175,6 +188,21 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
         });
         addEventListener("scroll", hide, { passive: true });
         document.addEventListener("pointerdown", hide);
+      }
+    </script>
+    <script>
+      // The path under the page's name closes on Escape or a click elsewhere.
+      const here = document.querySelector<HTMLDetailsElement>(".k-here");
+      if (here) {
+        document.addEventListener("pointerdown", (e) => {
+          if (!here.contains(e.target as Node)) here.open = false;
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && here.open) {
+            here.open = false;
+            here.querySelector("summary")!.focus();
+          }
+        });
       }
     </script>
     <script>

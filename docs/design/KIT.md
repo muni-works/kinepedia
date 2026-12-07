@@ -31,14 +31,14 @@ Props (all the old ones still work):
 | `title` | string | page title; " \| Kinepedia" is added |
 | `description` | string | meta description |
 | `section` | `"actuators" \| "robots" \| "vendors" \| "compare" \| "learn"` | lights that nav item |
-| `crumbs` | `(string \| { label, href })[]` | breadcrumb beside the logo. **Shown only with 2+ entries** (detail pages); a one-entry trail repeats the lit section and is dropped |
-| `edit` | string | repo path for "Edit this page" (a file, or a folder) |
+| `crumbs` | `(string \| { label, href })[]` | the page's path. **Used only with 2+ entries** (detail pages): the last entry shows beside the lit nav item and opens the whole path as a dropdown (`.k-here`) |
+| `edit` | string | repo path for the footer's "Edit this page" (a file, or a folder) |
 | `image` | string | link-preview picture |
 | `home` | boolean | front page title |
 | `noindex` | boolean | keeps the page out of search |
 
-Masthead, one row: logo · crumbs · nav (Actuators, Robots, Vendors, Compare, Learn) · find box ·
-"Edit this page ↗". The find box searches every actuator, robot and vendor with a page
+Masthead, one row: logo · nav (Actuators, Robots, Vendors, Compare, Learn; on detail pages the
+page's name follows the lit item and opens its path) · find box. The find box searches every actuator, robot and vendor with a page
 (`/find.json`, built from records, fetched on first focus). `/` focuses it from anywhere but a
 text field; arrows move, Enter opens, Escape clears.
 

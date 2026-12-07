@@ -57,7 +57,7 @@ const chips = [
   { label: AVAILABILITY_LABEL[rec.availability.status], live: rec.availability.status === "on_sale", href: availabilitySource?.url, title: `“${rec.availability.quote}”` },
 ];
 
-const sheet = rec.specs ? datasheet(rec, { specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS }) : [];
+const sheet = rec.specs ? datasheet(rec, { specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS, terms: true }) : [];
 const sellers = listings(rec).map((l) => ({
   title: l.seller,
   href: l.url,
