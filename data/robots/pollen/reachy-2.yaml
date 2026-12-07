@@ -70,10 +70,12 @@ actuators:
     source: pollen_robotics_com
     quote: Orbita 2D/3D Parallel actuators
 chips:
-  - label: Solidrun Bedrock v3000
+  - part: chips/bedrock-v3000
+    label: Solidrun Bedrock v3000
     source: docs_pollen_robotics_com_general
     quote: 'One computer to run Reachy 2’s stack: Solidrun Bedrock v3000 CPU computer (as opposed to GPU/TPU used for AI needs)'
-  - label: OAK-FFC 4P
+  - part: chips/oak-ffc-4p
+    label: OAK-FFC 4P
     where: head
     source: docs_pollen_robotics_com_vision
     quote: 'On-chip video encoding supporting h264/h265: OAK-FFC 4P'
@@ -82,7 +84,8 @@ sensors:
     where: head
     source: docs_pollen_robotics_com_vision
     quote: 'RGB cameras with fish-eye lenses for a wide field of view and more immersion: Arducam'
-  - label: OAK-FFC ToF 33D
+  - part: sensors/oak-ffc-tof-33d
+    label: OAK-FFC ToF 33D
     where: head
     source: docs_pollen_robotics_com_vision
     quote: 'Time of Flight (ToF) module between Reachy’s eyes: OAK-FFC ToF 33D'
@@ -94,12 +97,14 @@ sensors:
     where: antennas
     source: docs_pollen_robotics_com_audio
     quote: 'Microphones: Two microphones fitted in Reachy 2’s antennas ⇒ Lavalier Go'
-  - label: LiDAR
+  - part: sensors/lidar
+    label: LiDAR
     where: mobile base
     source: pollen_robotics_com
     quote: Three omniwheels, a cylinder-like structure, a suite of sensors and a LiDAR make navigation effortless.
 software:
-  - label: ROS 2 Humble
+  - part: software/ros-2
+    label: ROS 2 Humble
     source: pollen_robotics_com
     quote: Runs on ROS 2 Humble.
   - label: Python SDK

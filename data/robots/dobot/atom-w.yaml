@@ -50,19 +50,23 @@ chips:
     source: a_storyblok_com
     quote: Intel i9 (24-core, 32-thread) + Dedicated GPU
 sensors:
-  - label: Depth camera x 1
+  - part: sensors/depth-camera
+    label: Depth camera x 1
     where: head
     source: a_storyblok_com
     quote: Head vision Depth camera x 1, Stereo camera x 1
-  - label: Stereo camera x 1
+  - part: sensors/stereo-camera
+    label: Stereo camera x 1
     where: head
     source: a_storyblok_com
     quote: Head vision Depth camera x 1, Stereo camera x 1
-  - label: Depth Camera x 2
+  - part: sensors/depth-camera
+    label: Depth Camera x 2
     where: 'hand; optional'
     source: a_storyblok_com
     quote: Hand vision (optional) Depth Camera x 2
-  - label: Depth Camera x 2
+  - part: sensors/depth-camera
+    label: Depth Camera x 2
     where: 'waist; optional'
     source: a_storyblok_com
     quote: Waist vision (optional) Depth Camera x 2
@@ -73,15 +77,18 @@ sensors:
   - label: 360° omnidirectional microphone x 1
     source: a_storyblok_com
     quote: 360° omnidirectional microphone x 1
-  - label: 2 LiDAR sensors
+  - part: sensors/lidar
+    label: 2 LiDAR sensors
     where: chassis, front and rear
     source: a_storyblok_com
     quote: Laser SLAM (with 2 LiDAR sensors, front and rear)
-  - label: IMU
+  - part: sensors/imu
+    label: IMU
     source: a_storyblok_com
     quote: access real-time operating data including battery, motor, and IMU
 software:
-  - label: ROS2
+  - part: software/ros-2
+    label: ROS2
     where: stated for the ATOM series in the SDK guide that the ATOM-W user guide refers to
     source: a_storyblok_com_2
     quote: developers can carry out secondary development on the ATOM robot using either ROS2 or the SDK.
@@ -89,7 +96,8 @@ software:
     where: secondary development, in debugging mode
     source: a_storyblok_com
     quote: switch the robot to debugging mode for secondary development using the low-level control SDK
-  - label: cyclonedds
+  - part: software/cyclone-dds
+    label: cyclonedds
     where: 'used by the SDK; version for Python'
     source: a_storyblok_com
     quote: Check whether the cyclonedds version for Python is 0.10.5.

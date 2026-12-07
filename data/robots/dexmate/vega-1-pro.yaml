@@ -59,41 +59,50 @@ specs:
       stated_unit: hrs
       quote: Runtime 20 hrs of operation
 chips:
-  - label: NVIDIA Jetson AGX Thor
+  - part: chips/jetson-thor
+    label: NVIDIA Jetson AGX Thor
     where: main compute
     source: cdn_sanity_io
     quote: Compute NVIDIA Jetson AGX Thor
-  - label: NVIDIA Jetson Nano
+  - part: chips/jetson-nano
+    label: NVIDIA Jetson Nano
     where: camera streaming
     source: platform_dexmate_ai_specs
     quote: A dedicated NVIDIA Jetson Nano, which streams the ZED cameras
 sensors:
-  - label: Stereo RGB camera
+  - part: sensors/stereo-camera
+    label: Stereo RGB camera
     where: head
     source: cdn_sanity_io
     quote: Head Sensors Stereo RGB camera
-  - label: RGB cameras
+  - part: sensors/rgb-camera
+    label: RGB cameras
     where: base, x4
     source: platform_dexmate_ai_specs
     quote: 'Vega 1 and Vega 1 Pro: four RGB cameras, one on each side of the base — front, back, left and right.'
-  - label: 3D lidars
+  - part: sensors/lidar-3d
+    label: 3D lidars
     maker: RoboSense
     where: front and back of the chassis, x2
     source: platform_dexmate_ai_specs
     quote: 'Vega 1 Pro: two 3D lidars from RoboSense, on the front and the back of the chassis.'
-  - label: IMU
+  - part: sensors/imu
+    label: IMU
     where: built into the head camera
     source: platform_dexmate_ai_specs
     quote: All three models have an IMU built into the head camera.
-  - label: IMU
+  - part: sensors/imu
+    label: IMU
     where: inside each 3D lidar
     source: platform_dexmate_ai_specs
     quote: Vega 1 Pro additionally carries one embedded IMU inside each of its two 3D lidars.
-  - label: Force/torque sensor
+  - part: sensors/force-torque-sensor
+    label: Force/torque sensor
     where: each end effector, only on arms shipped before July 2026
     source: platform_dexmate_ai_specs
     quote: Discontinued since July 2026. Arms shipped before that date carry a force/torque sensor at each end effector.
-  - label: ZED X
+  - part: sensors/zed-x
+    label: ZED X
     where: wrist, optional, purchased separately
     source: platform_dexmate_ai_specs
     quote: 'The camera itself is purchased separately — a ZED X attaches directly.'

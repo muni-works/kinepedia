@@ -39,6 +39,17 @@ specs:
       vendor_term: smart LiPo battery
       stated_unit: Wh
       quote: Power is supplied by a TATTU 22.2V 222Wh smart LiPo battery
+chips:
+  - part: chips/arduino-uno
+    label: Arduino Uno
+    where: controller, with a CAN bus shield
+    source: arxiv_org
+    quote: The control system was implemented on an Arduino Uno which is based on the ATmega328P microcontroller.
+  - part: chips/atmega328p
+    label: ATmega328P
+    where: microcontroller of the Arduino Uno
+    source: arxiv_org
+    quote: an Arduino Uno which is based on the ATmega328P microcontroller
 documents:
   - kind: paper
     title: "Advancements in Upper Body Exoskeleton: Implementing Active Gravity Compensation with a Feedforward Controller"

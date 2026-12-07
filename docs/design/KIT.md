@@ -28,8 +28,8 @@ Props:
 | --- | --- | --- |
 | `title` | string | page title; " \| Kinepedia" is added |
 | `description` | string | meta description |
-| `section` | `"actuators" \| "robots" \| "vendors" \| "compare" \| "learn"` | lights that nav item |
-| `crumbs` | `(string \| { label, href })[]` | the page's path. **Used only with 2+ entries** (detail pages): the last entry shows beside the lit nav item and opens the whole path as a dropdown (`.k-here`) |
+| `section` | `"actuators" \| "robots" \| "chips" \| "sensors" \| "models" \| "software" \| "vendors" \| "learn"` | lights that nav item |
+| `crumbs` | `(string \| { label, href })[]` | the page's path. **Used only with 2+ entries** (detail pages): drawn as a plain trail (`.k-trail`) in the space above the page title; the header only lights the section |
 | `edit` | string | repo path for the footer's "Edit this page" (a file, or a folder) |
 | `image` | string | link-preview picture |
 | `home` | boolean | front page title |
@@ -192,7 +192,8 @@ cell, optional compare ticks and compact/roomy toggle.
 
 `Cell` is one of: `string` / `number`; `null` / `undefined` / `""` (muted dot);
 `{ text, href?, title?, card? }` (a link; `card` = actuator id for the existing HoverCard);
-`{ chips: string[], live?: string[] }`; `{ bar: 0..1, text }` (the density bar, 56px at 1).
+`{ chips: string[], live?: string[] }`; `{ bar: 0..1, text }` (the density bar, 56px at 1);
+`{ links: { text, href, title? }[] }` (a comma-separated list of links that wraps, e.g. "Used in").
 `row.data` becomes `data-<key>` on the `<tr>`; put `name` there for the name box.
 
 ```astro

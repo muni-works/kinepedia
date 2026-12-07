@@ -21,6 +21,51 @@ specs:
       vendor_term: degree-of-freedom
       stated_unit: count
       quote: XoNav is a bilateral, four-degree-of-freedom hip exoskeleton
+chips:
+  - part: chips/jetson-orin-nano
+    label: Jetson Orin Nano
+    maker: NVIDIA
+    where: backpack
+    source: arxiv_org
+    quote: A Jetson Orin Nano (NVIDIA, USA) running ROS 2 Humble performs gait inference, cue generation and navigation.
+  - part: chips/esp32
+    label: ESP32
+    maker: Espressif Systems
+    where: relays IMU measurements to the Jetson
+    source: arxiv_org
+    quote: receives IMU measurements through an ESP32 (Espressif Systems)
+sensors:
+  - label: BNO085 IMUs
+    maker: Adafruit Industries
+    where: two on the thigh cuffs, a third on the torso
+    source: arxiv_org
+    quote: Two BNO085 IMUs (Adafruit Industries, USA) are mounted on the thigh cuffs and a third on the torso.
+  - part: sensors/realsense-d435i
+    label: RealSense D435i
+    maker: Intel
+    where: chest
+    source: arxiv_org
+    quote: A chest-mounted RealSense D435i (Intel, USA) provides stereo and inertial measurements for navigation.
+models:
+  - label: LSTM-based gait-state classifier
+    where: runs on the Jetson from two thigh-IMU pitch signals
+    source: arxiv_org
+    quote: A bilateral LSTM-based gait-state classifier uses two thigh-mounted IMUs to identify gait states
+software:
+  - part: software/ros-2
+    label: ROS 2 Humble
+    where: Jetson Orin Nano
+    source: arxiv_org
+    quote: A Jetson Orin Nano (NVIDIA, USA) running ROS 2 Humble
+  - label: RTAB-Map
+    where: mapping and localization with the chest camera
+    source: arxiv_org
+    quote: During navigation, RTAB-Map localized against the saved map
+  - part: software/nav2
+    label: Nav2
+    where: path planning; velocity commands converted to haptic cues
+    source: arxiv_org
+    quote: A ROS 2 node converts smoothed Nav2 velocity commands
 documents:
   - kind: paper
     title: "XoNav: An Exoskeleton as a Personalized Haptic Interface for Assisted Navigation"

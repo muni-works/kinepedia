@@ -30,6 +30,56 @@ specs:
       quote: Being almost 135 cm tall and only 18 kg in weight
       conditions:
         note: abstract value; the spec table gives 17.5 kg
+chips:
+  - label: Intel NUC NUC7I7BNH
+    where: onboard PC
+    source: ar5iv_arxiv_org
+    quote: Product Intel NUC NUC7I7BNH
+  - part: chips/intel-core-i7
+    label: Intel Core i7-7567U
+    where: onboard PC
+    source: ar5iv_arxiv_org
+    quote: At the core of the computing unit lies the newest Intel NUC computer with an Intel Core i7-7567U processor
+  - part: chips/cm740
+    label: CM740 sub controller board
+    maker: Robotis
+    source: ar5iv_arxiv_org
+    quote: we employ the CM740 sub controller board provided by the same manufacturer—Robotis, from South Korea
+  - part: chips/stm32f103re
+    label: STM32F103RE microcontroller
+    where: CM740 sub controller board
+    source: ar5iv_arxiv_org
+    quote: The sub controller consists of an STM32F103RE microcontroller with on-board peripherals
+sensors:
+  - part: sensors/logitech-c905
+    label: 720p Logitech C905 camera
+    where: right eye
+    source: ar5iv_arxiv_org
+    quote: we have decided to use the 720p Logitech C905 camera
+  - part: sensors/imu
+    label: 6-axis IMU
+    where: built into the CM740 sub controller board
+    source: ar5iv_arxiv_org
+    quote: In the NimbRo-OP2 we use a 6-axis IMU built into the CM740 sub controller board.
+  - part: sensors/l3g4200d
+    label: L3G4200D
+    where: 3-axis gyroscope
+    source: ar5iv_arxiv_org
+    quote: Gyroscope 3-axis (L3G4200D chip)
+  - part: sensors/lis331dlh
+    label: LIS331DLH
+    where: 3-axis accelerometer
+    source: ar5iv_arxiv_org
+    quote: Accelerometer 3-axis (LIS331DLH chip)
+software:
+  - part: software/ros
+    label: ROS
+    source: ar5iv_arxiv_org
+    quote: Our open-source software based on the ROS middleware [13] has become a well-established framework in the research community
+  - label: rewritten CM740 firmware
+    where: CM740 sub controller board
+    source: ar5iv_arxiv_org
+    quote: the firmware has been redesigned and rewritten when developing the igus® Humanoid Open Platform
 documents:
   - kind: paper
     title: "NimbRo-OP2: Grown-up 3D Printed Open Humanoid Platform for Research"

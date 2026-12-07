@@ -17,7 +17,7 @@ import { headline, topTorque, torqueDensity, fmt } from "../../lib/headline";
 import { SPECS, SPEC_GROUPS } from "../../lib/specs";
 import { tagsOf } from "../../lib/tags";
 import { lowestPrice, lowestUsd, money } from "../../lib/price";
-import { compareHref, termHref, slugify, COMPARE } from "../../lib/routes";
+import { compareHref, termHref, slugify, COMPARE, LEARN } from "../../lib/routes";
 import { TERMS } from "../../lib/glossary";
 import images from "../../data/images.json";
 
@@ -94,7 +94,7 @@ const MATCHUPS = [
 ].filter((m) => m.items.length >= 2);
 ---
 
-<Base section="compare" crumbs={["Compare"]} title="Compare actuators" description="Put robotic actuators side by side: torque, speed, mass, price and every sourced spec.">
+<Base section="learn" crumbs={[{ label: "Learn", href: LEARN }, "Compare"]} title="Compare actuators" description="Put robotic actuators side by side: torque, speed, mass, price and every sourced spec.">
   <PageTitle title="Compare" lede="Up to four actuators, side by side. The link keeps your picks.">
     <button slot="actions" type="button" class="k-btn" id="cmp-copy">Copy link</button>
     <a slot="actions" class="k-btn" href={COMPARE}>Start over</a>

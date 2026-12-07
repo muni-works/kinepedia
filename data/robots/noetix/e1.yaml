@@ -52,22 +52,27 @@ prices:
     availability: backorder
     note: E1 EDU
 chips:
-  - label: '瑞芯微 RK3588S'
+  - part: chips/rk3588
+    label: '瑞芯微 RK3588S'
     where: '运控板 (motion control board)'
     source: web_noetixrobotics_com
     quote: '运控板 瑞芯微 RK3588S 运控板不对用户开放'
-  - label: NVIDIA Jetson orin nano super
+  - part: chips/jetson-orin-nano
+    label: NVIDIA Jetson orin nano super
     where: '二开算力板 (development compute board), E1 教育版 only'
     source: web_noetixrobotics_com
     quote: '二开算力板 NVIDIA Jetson orin nano super noetix e1 192.168.55.101 67 Tops'
 sensors:
-  - label: '英特尔® 实感™ 深度摄像头 D435i'
+  - part: sensors/realsense-d435i
+    label: '英特尔® 实感™ 深度摄像头 D435i'
     source: web_noetixrobotics_com
     quote: '英特尔® 实感™ 深度摄像头 D435i'
-  - label: IMU
+  - part: sensors/imu
+    label: IMU
     source: web_noetixrobotics_com
     quote: '感知传感器 IMU 深度相机 IMU 深度相机'
-  - label: '麦克风阵列'
+  - part: sensors/microphone-array
+    label: '麦克风阵列'
     where: '标配 (standard)'
     source: web_noetixrobotics_com
     quote: '麦克风阵列 标配 标配'
@@ -85,7 +90,8 @@ software:
     where: 'DDS-based; runs on the development compute board'
     source: web_noetixrobotics_com
     quote: '本文档介绍E1基于DDS消息中间件通信开发，本SDK采用 C/S架构'
-  - label: CYCLONEDDS 0.11.0
+  - part: software/cyclone-dds
+    label: CYCLONEDDS 0.11.0
     where: SDK middleware
     source: web_noetixrobotics_com
     quote: 'dds采用的是 CYCLONEDDS 0.11.0'

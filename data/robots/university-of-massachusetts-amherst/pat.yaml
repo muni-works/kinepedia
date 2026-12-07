@@ -35,6 +35,28 @@ specs:
       vendor_term: DoF
       stated_unit: count
       quote: Pat is a 70cm tall 5.4kg 6-DoF point-foot biped
+chips:
+  - part: chips/up-xtreme
+    label: UP-Xtreme computer
+    where: onboard
+    source: arxiv_org
+    quote: An onboard UP-Xtreme computer with Intel Core i3-8145UE processor
+  - part: chips/intel-core-i3
+    label: Intel Core i3-8145UE
+    where: onboard UP-Xtreme computer
+    source: arxiv_org
+    quote: An onboard UP-Xtreme computer with Intel Core i3-8145UE processor
+sensors:
+  - part: sensors/imu
+    label: IMU
+    source: arxiv_org
+    quote: joint encoder and IMU data are used to estimate the floating base and CoM states
+software:
+  - part: software/preempt-rt
+    label: CONFIG_PREEMPT_RT patched Ubuntu 18.04
+    where: onboard UP-Xtreme computer
+    source: arxiv_org
+    quote: running CONFIG_PREEMPT_RT patched Ubuntu 18.04 is used to control the robot
 documents:
   - kind: paper
     title: Integration of Riemannian Motion Policy with Whole-Body Control for Collision-Free Legged Locomotion

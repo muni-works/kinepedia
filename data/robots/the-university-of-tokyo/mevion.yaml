@@ -13,6 +13,10 @@ sources:
     url: https://arxiv.org/html/2607.17970
     type: vendor
     retrieved: 2026-11-30
+  github_com_readme:
+    url: https://github.com/haraduka/mevion/blob/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   dof:
     - value: 6
@@ -48,6 +52,40 @@ specs:
       quote: The peak payload at maximum extension is 7.6 kg for MEVION
       conditions:
         note: peak, at maximum extension
+sensors:
+  - part: sensors/realsense-d405
+    label: Intel RealSense D405 cameras
+    where: fixed and wrist-mounted
+    source: arxiv_org
+    quote: Unless otherwise specified, Intel RealSense D405 cameras are employed as both fixed and wrist-mounted cameras.
+models:
+  - part: models/act
+    label: Action Chunking Transformer
+    where: imitation learning experiments
+    source: arxiv_org
+    quote: Using the collected data, imitation learning was conducted with the Action Chunking Transformer [7].
+software:
+  - part: software/ros
+    label: ROS
+    where: visualization in RViz
+    source: arxiv_org
+    quote: visualization in RViz via ROS and interactive visualization using Scikit-Robot are also supported
+  - label: Scikit-Robot
+    where: interactive visualization
+    source: arxiv_org
+    quote: visualization in RViz via ROS and interactive visualization using Scikit-Robot are also supported
+  - label: Pinocchio
+    where: gravity compensation feedforward torque
+    source: arxiv_org
+    quote: is computed using Pinocchio [19].
+  - part: software/ubuntu
+    label: Ubuntu 24.04
+    source: github_com_readme
+    quote: The supported environment is Ubuntu 24.04 with ROS 2 Jazzy.
+  - part: software/ros-2
+    label: ROS 2 Jazzy
+    source: github_com_readme
+    quote: The supported environment is Ubuntu 24.04 with ROS 2 Jazzy.
 documents:
   - kind: paper
     title: "MEVION: Low-Cost Open-Source Data Collection System for Powerful and High-Speed Dual-Arm Manipulation"

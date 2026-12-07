@@ -92,15 +92,18 @@ software:
   - label: ROS 1/2
     source: hightorquerobotics_com
     quote: Python/C++ SDK + ROS 1/2 with full API docs
-  - label: NVIDIA Isaac Lab
+  - part: software/isaac-lab
+    label: NVIDIA Isaac Lab
     where: compatible simulator
     source: hightorquerobotics_com
     quote: NVIDIA Isaac Lab, MuJoCo, NVIDIA Isaac Gym compatible
-  - label: MuJoCo
+  - part: software/mujoco
+    label: MuJoCo
     where: compatible simulator
     source: hightorquerobotics_com
     quote: NVIDIA Isaac Lab, MuJoCo, NVIDIA Isaac Gym compatible
-  - label: NVIDIA Isaac Gym
+  - part: software/isaac-gym
+    label: NVIDIA Isaac Gym
     where: compatible simulator
     source: hightorquerobotics_com
     quote: NVIDIA Isaac Lab, MuJoCo, NVIDIA Isaac Gym compatible

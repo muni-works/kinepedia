@@ -174,8 +174,8 @@ export type Column = {
   sort?: "asc" | "desc";
 };
 
-/** a cell: text, a number, a link, chips or a bar; null or "" is the muted dot */
-export type Cell = string | number | null | undefined | { text: string; href?: string; title?: string; card?: string } | { chips: string[]; live?: string[] } | { bar: number; text: string };
+/** a cell: text, a number, a link, chips, a bar or a list of links; null or "" is the muted dot */
+export type Cell = string | number | null | undefined | { text: string; href?: string; title?: string; card?: string } | { chips: string[]; live?: string[] } | { bar: number; text: string } | { links: { text: string; href: string; title?: string }[] };
 
 export type Row = {
   /** stable id: the compare tick's value and the FilterBar event's ids (a record id) */

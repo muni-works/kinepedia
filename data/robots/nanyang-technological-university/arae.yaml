@@ -32,6 +32,24 @@ specs:
       quote: The maximum external load applicable at the end-effector is 12.43
       conditions:
         note: at maximum working range
+chips:
+  - part: chips/stm32f429
+    label: STM32F429
+    maker: STMicroelectronics
+    where: embedded system microcontroller
+    source: arxiv_org
+    quote: An STM32F429 (STMicroelectronics) microcontroller (MCU) is utilized for the embedded system
+software:
+  - part: software/ros
+    label: robot operating system (ROS)
+    where: communication between the MCU and the host PC
+    source: arxiv_org
+    quote: The communication between MCU and the host PC is written in C++ as nodes for the robot operating system (ROS).
+  - part: software/linux
+    label: Linux
+    where: host PC
+    source: arxiv_org
+    quote: A computer running Linux is used as a host PC for the data logging and user interface.
 documents:
   - kind: paper
     title: Design and Evaluation of a Compact 3D End-effector Assistive Robot for Adaptive Arm Support

@@ -13,7 +13,30 @@ sources:
     url: https://scholar.sun.ac.za/handle/10019.1/127119
     type: vendor
     retrieved: 2026-11-30
+  scholar_sun_ac_za_thesis:
+    url: https://scholar.sun.ac.za/bitstreams/0d0f6735-40c7-4960-a91c-966be10bd02b/download
+    type: vendor
+    retrieved: 2026-12-07
 specs: {}
+chips:
+  - part: chips/teensy-4-0
+    label: Teensy 4.0
+    where: "implements the robot's controllers"
+    source: scholar_sun_ac_za_thesis
+    quote: A Teensy 4.0 micro-controller equipped with a ARM Cortex-M7 processor, operating at a clock speed of 600 MHz was selected to implement the robot’s controllers.
+sensors:
+  - label: BMP280 pressure sensors
+    where: molded in the feet
+    source: scholar_sun_ac_za_thesis
+    quote: The two BMP280 pressure sensors molded in the feet of the robot were connected to the Teensy 4.0 micro-controller via I2C communication.
+  - label: 12-bit absolute encoders
+    where: built into the AK70-10 motors
+    source: scholar_sun_ac_za_thesis
+    quote: motor’s built-in 12-bit absolute encoders transmitted the joint position, angular velocity and applied torque
+  - label: Generic 1000PPR optical encoder
+    where: pivot axis of the boom arm (test rig, not the robot body)
+    source: scholar_sun_ac_za_thesis
+    quote: a Generic 1000PPR optical encoder was implemented at the pivot axis of the boom arm
 documents:
   - kind: paper
     title: Design of a series articulated bipedal robot capable of agile and transient maneuvers

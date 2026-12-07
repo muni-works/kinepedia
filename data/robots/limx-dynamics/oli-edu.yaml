@@ -94,11 +94,13 @@ prices:
     availability: in_stock
     note: Knoxlabs reseller listing 'LimX Oli Full-Size Humanoid Robot'; edition not stated in the price row
 chips:
-  - label: RK3588
+  - part: chips/rk3588
+    label: RK3588
     where: Motion Control
     source: limxdynamics_com
     quote: Computing Configuration (SoC / RAM / Storage) Motion Control (RK3588/8G/64G) Perception (Orin NX (157TOPS)/16G/1T)
-  - label: Orin NX (157TOPS)
+  - part: chips/jetson-orin-nx
+    label: Orin NX (157TOPS)
     where: Perception
     source: limxdynamics_com
     quote: Computing Configuration (SoC / RAM / Storage) Motion Control (RK3588/8G/64G) Perception (Orin NX (157TOPS)/16G/1T)
@@ -106,24 +108,29 @@ sensors:
   - label: Self-Developed IMU
     source: limxdynamics_com
     quote: Perception Sensors Self-Developed IMU 6-Axis 6-Axis
-  - label: Head Depth Camera
+  - part: sensors/depth-camera
+    label: Head Depth Camera
     where: 'head; marked standard with a tick icon'
     source: limxdynamics_com
     quote: Head Depth Camera
-  - label: Chest Depth Camera
+  - part: sensors/depth-camera
+    label: Chest Depth Camera
     where: 'chest; marked standard with a tick icon'
     source: limxdynamics_com
     quote: Chest Depth Camera
 software:
-  - label: NVIDIA Isaac Sim
+  - part: software/isaac-sim
+    label: NVIDIA Isaac Sim
     where: supported simulation platform
     source: limxdynamics_com_2
     quote: 'Supports Major Simulation Platforms: NVIDIA Isaac Sim, Mujoco, Gazebo, etc.'
-  - label: Mujoco
+  - part: software/mujoco
+    label: Mujoco
     where: supported simulation platform
     source: limxdynamics_com_2
     quote: 'Supports Major Simulation Platforms: NVIDIA Isaac Sim, Mujoco, Gazebo, etc.'
-  - label: Gazebo
+  - part: software/gazebo
+    label: Gazebo
     where: supported simulation platform
     source: limxdynamics_com_2
     quote: 'Supports Major Simulation Platforms: NVIDIA Isaac Sim, Mujoco, Gazebo, etc.'

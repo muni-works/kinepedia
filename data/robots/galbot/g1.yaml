@@ -77,32 +77,39 @@ prices:
     availability: backorder
     note: reseller listing, backordered; no vendor price found
 chips:
-  - label: NVIDIA AGX Orin 64GB
+  - part: chips/jetson-agx-orin
+    label: NVIDIA AGX Orin 64GB
     where: '算力平台 (compute platform)'
     source: galbot_com
     quote: '算力平台 NVIDIA AGX Orin 64GB 275 TOPS'
 sensors:
-  - label: '双目相机 ×1'
+  - part: sensors/stereo-camera
+    label: '双目相机 ×1'
     where: '头部 (head)'
     source: galbot_com
     quote: '头部 双目相机 ×1'
-  - label: 'RGB 相机 ×4'
+  - part: sensors/rgb-camera
+    label: 'RGB 相机 ×4'
     where: '躯干 (torso)'
     source: galbot_com
     quote: '躯干 RGB 相机 ×4 IMU ×1'
-  - label: IMU ×1
+  - part: sensors/imu
+    label: IMU ×1
     where: '躯干 (torso)'
     source: galbot_com
     quote: '躯干 RGB 相机 ×4 IMU ×1'
-  - label: '深度相机 ×2'
+  - part: sensors/depth-camera
+    label: '深度相机 ×2'
     where: '腕部 (wrists), left and right combined'
     source: galbot_com
     quote: '腕部（左右合计） 深度相机 ×2 腕部六维力传感器 ×2'
-  - label: '腕部六维力传感器 ×2'
+  - part: sensors/force-torque-sensor
+    label: '腕部六维力传感器 ×2'
     where: '腕部 (wrists), left and right combined'
     source: galbot_com
     quote: '腕部（左右合计） 深度相机 ×2 腕部六维力传感器 ×2'
-  - label: '3D 激光雷达 ×1'
+  - part: sensors/lidar-3d
+    label: '3D 激光雷达 ×1'
     where: '底盘 (chassis)'
     source: galbot_com
     quote: '底盘 3D 激光雷达 ×1 超声传感器 ×8 · IMU ×1'
@@ -110,11 +117,13 @@ sensors:
     where: '底盘 (chassis)'
     source: galbot_com
     quote: '底盘 3D 激光雷达 ×1 超声传感器 ×8 · IMU ×1'
-  - label: IMU ×1
+  - part: sensors/imu
+    label: IMU ×1
     where: '底盘 (chassis)'
     source: galbot_com
     quote: '底盘 3D 激光雷达 ×1 超声传感器 ×8 · IMU ×1'
-  - label: '线性四麦克风阵列 ×2'
+  - part: sensors/microphone-array
+    label: '线性四麦克风阵列 ×2'
     source: galbot_com
     quote: '麦克风 线性四麦克风阵列 ×2'
 models:

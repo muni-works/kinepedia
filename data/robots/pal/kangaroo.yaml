@@ -60,31 +60,37 @@ specs:
       stated_unit: hrs
       quote: 15 Ah Battery 3 hrs autonomy
 chips:
-  - label: Intel i7
+  - part: chips/intel-core-i7
+    label: Intel i7
     where: control PC
     source: pal_robotics_com_2
     quote: Control PC Intel i7, 32GB RAM, 1 TB SSD
-  - label: Intel i7
+  - part: chips/intel-core-i7
+    label: Intel i7
     where: multimedia PC
     source: pal_robotics_com_2
     quote: Multimedia PC Intel i7, 32GB RAM, 1 TB SSD
-  - label: NVIDIA Jetson GPU
+  - part: chips/jetson
+    label: NVIDIA Jetson GPU
     where: optional
     source: pal_robotics_com_2
     quote: GPU NVIDIA Jetson GPU (Optional)
 sensors:
-  - label: Intel Realsense D435i
+  - part: sensors/realsense-d435i
+    label: Intel Realsense D435i
     where: x4
     source: pal_robotics_com_2
     quote: RGB-D Camera x 4 ... Intel Realsense D435i
   - label: IMU and AHRS
     source: pal_robotics_com_2
     quote: 'IMU and AHRS Acc. 0.25º (static) 0.5º (dynamic)'
-  - label: 6 Axis Force/Torque Sensor
+  - part: sensors/force-torque-sensor
+    label: 6 Axis Force/Torque Sensor
     where: wrist
     source: pal_robotics_com_2
     quote: Wrist 6 Axis Force/Torque Sensor
-  - label: 6 Axis Force/Torque Sensor
+  - part: sensors/force-torque-sensor
+    label: 6 Axis Force/Torque Sensor
     where: feet
     source: pal_robotics_com_2
     quote: Feet 6 Axis Force/Torque Sensor
@@ -105,16 +111,19 @@ models:
     source: pal_robotics_com_2
     quote: RL Policies Library Walking Push recovery Running Jumping Stair climbing Dance Box picking
 software:
-  - label: Ubuntu LTS
+  - part: software/ubuntu
+    label: Ubuntu LTS
     source: pal_robotics_com_2
     quote: OS and Middleware Ubuntu LTS + ROS 2 LTS + PAL OS
-  - label: ROS 2 LTS
+  - part: software/ros-2
+    label: ROS 2 LTS
     source: pal_robotics_com_2
     quote: OS and Middleware Ubuntu LTS + ROS 2 LTS + PAL OS
   - label: PAL OS
     source: pal_robotics_com_2
     quote: OS and Middleware Ubuntu LTS + ROS 2 LTS + PAL OS
-  - label: ros2_control
+  - part: software/ros2-control
+    label: ros2_control
     source: pal_robotics_com_2
     quote: Control Framework ros2_control
   - label: MuJoCo and mijlab

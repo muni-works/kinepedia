@@ -112,15 +112,18 @@ prices:
     availability: backorder
     note: Bumi EDU Max
 chips:
-  - label: '瑞芯微 RK3576'
+  - part: chips/rk3576
+    label: '瑞芯微 RK3576'
     where: '运控板 (motion control board)'
     source: web_noetixrobotics_com
     quote: '运控板 瑞芯微 RK3576 运控板不对用户开放'
-  - label: NVIDIA Jetson orin nano super
+  - part: chips/jetson-orin-nano
+    label: NVIDIA Jetson orin nano super
     where: '二开算力板 (development compute board), Bumi-教育版 only'
     source: web_noetixrobotics_com
     quote: '二开算力板 NVIDIA Jetson orin nano super noetix bumi 192.168.55.101 67 Tops'
-  - label: NVIDIA Jetson orin NX
+  - part: chips/jetson-orin-nx
+    label: NVIDIA Jetson orin NX
     where: '二开算力板 (development compute board), Bumi-教育版 only'
     source: web_noetixrobotics_com
     quote: '二开算力板 NVIDIA Jetson orin NX noetix bumi 192.168.55.101 117 Tops'
@@ -129,14 +132,17 @@ sensors:
     where: camera, standard Bumi
     source: web_noetixrobotics_com
     quote: 'Bumi-标准：DC_V93'
-  - label: Realsense D435i
+  - part: sensors/realsense-d435i
+    label: Realsense D435i
     where: camera, Bumi-EDU only
     source: web_noetixrobotics_com
     quote: 'Bumi-EDU：Realsense D435i 英特尔® 实感™ 深度摄像头 D435i'
-  - label: IMU
+  - part: sensors/imu
+    label: IMU
     source: web_noetixrobotics_com
     quote: '感知传感器 IMU、相机'
-  - label: '麦克风阵列'
+  - part: sensors/microphone-array
+    label: '麦克风阵列'
     source: web_noetixrobotics_com
     quote: '麦克风阵列 标配'
 software:
@@ -144,7 +150,8 @@ software:
     where: 'DDS-based; runs on the development compute board'
     source: web_noetixrobotics_com
     quote: '本文档介绍Bumi基于 DDS消息中间件 通信开发，本SDK采用 C/S架构'
-  - label: CYCLONEDDS 0.11.0
+  - part: software/cyclone-dds
+    label: CYCLONEDDS 0.11.0
     where: SDK middleware
     source: web_noetixrobotics_com
     quote: 'dds采用的是 CYCLONEDDS 0.11.0'

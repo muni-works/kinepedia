@@ -59,23 +59,28 @@ prices:
     availability: backorder
     note: N2 EDU
 chips:
-  - label: '鲁班猫 RK3588S'
+  - part: chips/rk3588
+    label: '鲁班猫 RK3588S'
     where: '运控板 (motion control board)'
     source: web_noetixrobotics_com
     quote: '运控板 鲁班猫 RK3588S 运控板不对用户开放'
-  - label: NVIDIA Jetson Orin Nano Super(67 TOPS)
+  - part: chips/jetson-orin-nano
+    label: NVIDIA Jetson Orin Nano Super(67 TOPS)
     where: '算力模块 (compute module), N2 EDU only'
     source: web_noetixrobotics_com
     quote: '算力模块 / NVIDIA Jetson Orin Nano Super(67 TOPS)'
 sensors:
-  - label: 'Intel Realsense D435i摄像头'
+  - part: sensors/realsense-d435i
+    label: 'Intel Realsense D435i摄像头'
     where: '标配 (standard)'
     source: web_noetixrobotics_com
     quote: 'Intel Realsense D435i摄像头(标配)'
-  - label: IMU
+  - part: sensors/imu
+    label: IMU
     source: web_noetixrobotics_com
     quote: '感知传感器 IMU、深度相机'
-  - label: '麦克风阵列'
+  - part: sensors/microphone-array
+    label: '麦克风阵列'
     where: '选配 (optional)'
     source: web_noetixrobotics_com
     quote: '麦克风阵列 选配'
@@ -84,7 +89,8 @@ software:
     where: 'DDS-based; runs on the development compute board'
     source: web_noetixrobotics_com
     quote: '本文档介绍N2基于 DDS消息中间件 通信开发，本SDK采用 C/S架构'
-  - label: CYCLONEDDS 0.11.0
+  - part: software/cyclone-dds
+    label: CYCLONEDDS 0.11.0
     where: SDK middleware
     source: web_noetixrobotics_com
     quote: 'dds采用的是 CYCLONEDDS 0.11.0'

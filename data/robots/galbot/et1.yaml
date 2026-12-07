@@ -68,7 +68,8 @@ chips:
     where: '主控芯片 (main processor)'
     source: galbot_com
     quote: '主控芯片 Main Processor RK3588 + RDK X5'
-  - label: Orin Nano 40TOPS
+  - part: chips/jetson-orin-nano
+    label: Orin Nano 40TOPS
     where: 'Pro (专业版) only'
     source: galbot_com
     quote: 'Pro: Orin Nano 40TOPS Flagship: NX 100TOPS'
@@ -77,7 +78,8 @@ chips:
     source: galbot_com
     quote: 'Pro: Orin Nano 40TOPS Flagship: NX 100TOPS'
 sensors:
-  - label: '双目摄像头 Stereo Camera'
+  - part: sensors/stereo-camera
+    label: '双目摄像头 Stereo Camera'
     source: galbot_com
     quote: '视觉感知 Visual Perception 双目摄像头 Stereo Camera'
 models:

@@ -13,6 +13,22 @@ sources:
     url: https://github.com/Ragtime-LAB/Ragtime_Panthera/blob/master/README.md
     type: vendor
     retrieved: 2026-11-30
+  github_com_noetic_vm:
+    url: https://github.com/Ragtime-LAB/Ragtime_Panthera/blob/3743671c5ff60234fb0f07da3b95f7828fe0e182/0_VMware_noeticVM/1_Ubuntu20.04_ROS_noetic/Readme.md
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_dm_drive:
+    url: https://github.com/Ragtime-LAB/Ragtime_Panthera/blob/3743671c5ff60234fb0f07da3b95f7828fe0e182/3_ROS_workspace/ROS1-Noetic+Ubuntu20.04/panther_ws/src/dm_drive/src/README.md
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_mujoco:
+    url: https://github.com/Ragtime-LAB/Ragtime_Panthera/blob/3743671c5ff60234fb0f07da3b95f7828fe0e182/4_Mujoco/ReadMe.md
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_damiao_controller:
+    url: https://github.com/Ragtime-LAB/Ragtime_Panthera/blob/3743671c5ff60234fb0f07da3b95f7828fe0e182/4_Mujoco/Python_Panthera/damiao_controller/README.md
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   dof:
     - value: 6
@@ -21,6 +37,35 @@ specs:
       vendor_term: DOF
       stated_unit: count
       quote: The current release focuses on the 6-DOF version
+software:
+  - part: software/ubuntu
+    label: Ubuntu 20.04
+    where: virtual machine image provided with the project
+    source: github_com_noetic_vm
+    quote: This project includes a **Ubuntu 20.04 Virtual Machine Image** and a related **ROS installation guide**.
+  - part: software/ros
+    label: ROS
+    where: control workspace (dm_drive package)
+    source: github_com_dm_drive
+    quote: rosrun dm_drive ZeroGraMode
+  - part: software/moveit
+    label: Moveit
+    where: control workspace
+    source: github_com_dm_drive
+    quote: Moveit控制 ... roslaunch panther_moveit_config demo.launch
+  - part: software/mujoco
+    label: MuJoCo
+    where: simulation
+    source: github_com_mujoco
+    quote: This repository provides a working setup for MuJoCo-based robotic simulation
+  - label: Pinocchio
+    where: simulation environment
+    source: github_com_mujoco
+    quote: Install Pinocchio from conda-forge
+  - label: 达妙Python库
+    where: Python motor library (DM_CAN.py)
+    source: github_com_damiao_controller
+    quote: 达妙Python库 ... 该库支持MAC,Linux,Windows三个平台
 documents:
   - kind: repository
     title: Ragtime_Panthera

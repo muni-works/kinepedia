@@ -85,14 +85,17 @@ chips:
     source: robotera_com
     quote: Compute Performance 80 TOPS(X86)+275 TOPS(Orin)
 sensors:
-  - label: Binocular Camera
+  - part: sensors/stereo-camera
+    label: Binocular Camera
     where: head
     source: robotera_com
     quote: Head Binocular Camera
-  - label: 3D LiDAR
+  - part: sensors/lidar-3d
+    label: 3D LiDAR
     source: robotera_com
     quote: 3D LiDAR Equipped
-  - label: Microphone Array
+  - part: sensors/microphone-array
+    label: Microphone Array
     source: robotera_com
     quote: Microphone Array & Speaker Equipped
 notes: Legged (bipedal). Vendor site (robotera.com) is JavaScript-only; all data from a reseller listing. Battery stated only as 60 V 15 Ah (no Wh).

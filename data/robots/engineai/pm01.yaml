@@ -83,7 +83,8 @@ chips:
     where: Base Computing Power
     source: en_engineai_com_cn
     quote: Base Computing Power 8 CORE High Performance CPU High Computing Module NVIDIA Jetson Orin NX (16G)
-  - label: NVIDIA Jetson Orin NX (16G)
+  - part: chips/jetson-orin-nx
+    label: NVIDIA Jetson Orin NX (16G)
     where: High Computing Module
     source: en_engineai_com_cn
     quote: Base Computing Power 8 CORE High Performance CPU High Computing Module NVIDIA Jetson Orin NX (16G)
@@ -92,7 +93,8 @@ sensors:
     where: head and waist
     source: en_engineai_com_cn
     quote: 'Perception Sensors Ultra-Wide Field-of-View Binocular Camera x2 (Head&Waist)'
-  - label: 3D LiDAR
+  - part: sensors/lidar-3d
+    label: 3D LiDAR
     where: 2026 Navigation Edition only
     source: en_engineai_com_cn
     quote: 'Ultra-Wide Field-of-View Binocular Camera x2 (Head&Waist) 3D LiDAR √ Voice Interraction √'
@@ -101,11 +103,13 @@ software:
     where: open-source deployment code
     source: en_engineai_com_cn
     quote: EngineAI ROS Deployment Framework with Dual-Mode Adaptation
-  - label: ROS2
+  - part: software/ros-2
+    label: ROS2
     where: deployment code repository linked from the PM01 page
     source: github_com
     quote: EngineAI ROS is a ROS2 Workspace that includes the ROS2 interface and example code for EngineAI robots.
-  - label: Cyclone DDS
+  - part: software/cyclone-dds
+    label: Cyclone DDS
     where: ROS2 middleware, in the deployment code repository linked from the PM01 page
     source: github_com
     quote: '# Set RMW_IMPLEMENTATION to rmw_cyclonedds_cpp (Cyclone DDS as ROS2 middleware)'

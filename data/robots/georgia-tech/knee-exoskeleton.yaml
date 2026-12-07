@@ -13,7 +13,47 @@ sources:
     url: https://research.gatech.edu/robotics/AI_Mobility
     type: vendor
     retrieved: 2026-11-30
+  pmc_ncbi_nlm_nih_gov:
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11654697/
+    type: vendor
+    retrieved: 2026-12-07
 specs: {}
+chips:
+  - label: NI myRIO
+    maker: National Instruments
+    where: main onboard microprocessor
+    source: pmc_ncbi_nlm_nih_gov
+    quote: The main onboard microprocessor (NI myRIO, National Instruments, USA) facilitates communication between electronics.
+  - part: chips/jetson-nano
+    label: Jetson Nano
+    maker: NVIDIA
+    where: comicroprocessor running the real-time machine-learning model
+    source: pmc_ncbi_nlm_nih_gov
+    quote: The real-time machine-learning model runs on a comicroprocessor (Jetson Nano, NVIDIA, USA)
+sensors:
+  - label: MPU9250
+    maker: InvenSense
+    where: six-axis IMUs on the thigh bar and shank bar of each leg
+    source: pmc_ncbi_nlm_nih_gov
+    quote: Two six-axis IMUs (MPU9250, InvenSense, USA) are mounted on each leg of the exoskeleton- one on the thigh bar and another on the shank bar.
+  - label: 12-bit rotary encoder
+    where: in the motor driver
+    source: pmc_ncbi_nlm_nih_gov
+    quote: A 12-bit rotary encoder installed in the motor driver measures both the actuator angle and angular velocity.
+  - part: sensors/force-sensitive-resistor
+    label: force-sensitive resistors (FSRs)
+    where: bottom of the shoes; heel-contact detection for ground-truth labels and the time-based baseline
+    source: pmc_ncbi_nlm_nih_gov
+    quote: the most recent heel contact detected by two FSRs, attached to the bottom of the shoes of each leg
+models:
+  - label: gait phase estimator (CNN)
+    where: Jetson Nano
+    source: pmc_ncbi_nlm_nih_gov
+    quote: The gait phase estimator model architecture consists of six one-dimensional convolutional layers and four fully connected layers.
+  - label: slope estimator (CNN)
+    where: Jetson Nano
+    source: pmc_ncbi_nlm_nih_gov
+    quote: our CNN architecture for the slope estimator consisted of two one-dimensional convolutional layers, two one-dimensional average pooling layers, and two fully connected layers
 documents:
   - kind: paper
     title: AI-driven universal lower-limb exoskeleton system for community ambulation

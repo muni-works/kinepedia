@@ -32,6 +32,8 @@ export const VENDORS = "/vendors/";
 export const ROBOTS = "/robots/";
 export const COMPARE = "/compare/";
 export const LEARN = "/learn/";
+/** the four part tables: /chips/, /sensors/, /models/, /software/ */
+export const partsHref = (kind: string, q?: string) => `/${kind}/${q ? `?q=${encodeURIComponent(q)}` : ""}`;
 export const GLOSSARY = "/learn/glossary/";
 /** the build-time index the masthead's find box reads (src/pages/find.json.ts) */
 export const FIND_INDEX = "/find.json";

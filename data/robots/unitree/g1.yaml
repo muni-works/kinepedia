@@ -199,46 +199,55 @@ chips:
   - label: 8-core high-performance CPU
     source: unitree_com
     quote: Basic Computing Power 8-core high-performance CPU 8-core high-performance CPU
-  - label: Jetson Orin NX
+  - part: chips/jetson-orin-nx
+    label: Jetson Orin NX
     maker: NVIDIA
     where: EDU version only; development computing unit (PC2)
     source: support_unitree_com_about
     quote: Model Jetson Orin NX CPU Arm® Cortex®-A78AE
-  - label: Jetson T5000
+  - part: chips/jetson-thor
+    label: Jetson T5000
     maker: NVIDIA
     where: optional Thor Backpack accessory
     source: support_unitree_com_about
     quote: Core Module Jetson T5000
 sensors:
-  - label: LIVOX-MID360 laser radar
+  - part: sensors/livox-mid-360
+    label: LIVOX-MID360 laser radar
     where: head
     source: support_unitree_com_about
     quote: The G1 head is equipped with LIVOX-MID360 laser radar
-  - label: Mid360s
+  - part: sensors/livox-mid-360s
+    label: Mid360s
     maker: Livox
     where: head; units produced after April 2026
     source: support_unitree_com_lidar_services
     quote: "The lidar of G1 produced after April 2026 has been changed to 'Mid360s'."
-  - label: realsense D435i
+  - part: sensors/realsense-d435i
+    label: realsense D435i
     maker: Intel RealSense
     where: head
     source: support_unitree_com_depth_camera
     quote: The G1 robot depth camera is located overhead and is a realsense D435i.
-  - label: 6-axis imu
+  - part: sensors/imu
+    label: 6-axis imu
     where: inside the D435i depth camera
     source: support_unitree_com_depth_camera
     quote: The camera includes binocular infrared camera (global shutter), laser transmitter, RGB camera (rolling shutter), and 6-axis imu.
-  - label: IMU
+  - part: sensors/imu
+    label: IMU
     source: support_unitree_com_basic_services
     quote: IMUState_ G1 IMU Status
-  - label: 4 Microphone Array
+  - part: sensors/microphone-array
+    label: 4 Microphone Array
     source: unitree_com
     quote: 4 Microphone Array YES YES
   - label: tactile sensor arrays
     where: EDU version; optional on the Dex3-1 hand
     source: unitree_com
     quote: Dex3-1 can optionally be installed with tactile sensor arrays
-  - label: Dual encoder
+  - part: sensors/dual-encoder
+    label: Dual encoder
     where: joints
     source: unitree_com
     quote: Joint Encoder Dual encoder Dual encoder
@@ -260,27 +269,33 @@ models:
     where: reinforcement-learning policy in unitree_rl_gym
     source: github_com_unitree_rl_gym
     quote: There is also an example of deploying the G1 pre-trained model in C++.
-  - label: GR00T Vision-Language-Action (VLA)
+  - part: models/gr00t
+    label: GR00T Vision-Language-Action (VLA)
     maker: NVIDIA
     where: NVIDIA's GR00T reference workflow for the G1; deployed through a Jetson Thor
     source: docs_nvidia_com_gr00t
     quote: GR00T Vision-Language-Action (VLA) post-training Evaluation in Isaac Lab-Arena Deployment back to the G1
 software:
-  - label: DDS
+  - part: software/dds
+    label: DDS
     source: support_unitree_com_sdk_overview
     quote: G1 uses DDS as the message middleware
-  - label: ROS2
+  - part: software/ros-2
+    label: ROS2
     where: EDU version
     source: support_unitree_com_architecture
     quote: DDS IDL is compatible with ROS2 (you need to select the adapted RMW). The EDU version can call the interface through DDS or ROS2.
-  - label: unitree_sdk2
+  - part: software/unitree-sdk2
+    label: unitree_sdk2
     maker: Unitree
     source: support_unitree_com_ros2
     quote: unitree_sdk2 implements an easy-to-use robot communication mechanism based on Cyclonedds, which enable developers to achieve robot communication and control (Supports Unitree Go2, B2, H1,and G1).
-  - label: cyclonedds 0.10.2
+  - part: software/cyclone-dds
+    label: cyclonedds 0.10.2
     source: support_unitree_com_ros2
     quote: The cyclonedds version of Unitree robot is 0.10.2.
-  - label: Jetpack5.1.1
+  - part: software/jetpack
+    label: Jetpack5.1.1
     where: EDU version; Jetson Orin NX factory image
     source: support_unitree_com_faq
     quote: "G1 NX Factory Image Name: g1_nx_Jetpack5.1.1_20250930.img.bz2"
@@ -289,21 +304,25 @@ software:
     where: optional Thor Backpack accessory
     source: support_unitree_com_about
     quote: Operating System Jetson Linux 38.2.1 (Ubuntu-based)
-  - label: Jetpack 7
+  - part: software/jetpack
+    label: Jetpack 7
     maker: NVIDIA
     where: optional Thor Backpack accessory
     source: support_unitree_com_about
     quote: Jetpack Jetpack 7
-  - label: unitree_rl_gym
+  - part: software/unitree-rl-gym
+    label: unitree_rl_gym
     maker: Unitree
     source: github_com_unitree_rl_gym
     quote: This is a repository for reinforcement learning implementation based on Unitree robots, supporting Unitree Go2, H1, H1_2, and G1.
-  - label: unitree_rl_lab
+  - part: software/unitree-rl-lab
+    label: unitree_rl_lab
     maker: Unitree
     where: 29-DOF configuration
     source: github_com_unitree_rl_lab_readme
     quote: Currently supports Unitree Go2, H1 and G1-29dof robots.
-  - label: Unitree RL Mjlab
+  - part: software/unitree-rl-mjlab
+    label: Unitree RL Mjlab
     maker: Unitree
     source: github_com_unitree_rl_mjlab
     quote: currently supporting Unitree GO2, A2, AS2, G1, R1, H1_2, H2 and H2X.
@@ -312,12 +331,14 @@ software:
     where: with Dex1 and Dex3 end effectors
     source: github_com_unitree_il_lerobot
     quote: Support data conversion, model deployment, and real-world testing for G1 + Dex1 + Dex3.
-  - label: xr_teleoperate
+  - part: software/xr-teleoperate
+    label: xr_teleoperate
     maker: Unitree
     where: 29-DOF configuration
     source: github_com_xr_teleoperate
     quote: G1 (29 DoF)
-  - label: unitree_sim_isaaclab
+  - part: software/unitree-sim-isaaclab
+    label: unitree_sim_isaaclab
     maker: Unitree
     where: 29-DOF configuration
     source: github_com_unitree_sim_isaaclab

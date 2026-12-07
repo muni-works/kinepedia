@@ -60,23 +60,28 @@ specs:
       conditions:
         note: per arm, extended
 chips:
-  - label: Intel i5
+  - part: chips/intel-core-i5
+    label: Intel i5
     source: pal_robotics_com_2
     quote: Intel i5, RAM 16 GB, 512GB SSD
-  - label: Intel i7
+  - part: chips/intel-core-i7
+    label: Intel i7
     where: upgrade
     source: pal_robotics_com_2
     quote: CPU Intel i7, 32 GB RAM, 1 TB SSD
-  - label: NVIDIA Jetson PC
+  - part: chips/jetson
+    label: NVIDIA Jetson PC
     where: upgrade
     source: pal_robotics_com_2
     quote: GPU NVIDIA Jetson PC
 sensors:
-  - label: RGB-D Camera
+  - part: sensors/depth-camera
+    label: RGB-D Camera
     where: head
     source: pal_robotics_com_2
     quote: Head Camera RGB-D Camera
-  - label: 4-Mic Array
+  - part: sensors/microphone-array
+    label: 4-Mic Array
     where: head
     source: pal_robotics_com_2
     quote: Microphone 4-Mic Array
@@ -92,7 +97,8 @@ sensors:
     where: each arm actuator
     source: pal_robotics_com_2
     quote: Torque Sensing On Each Arm Actuator
-  - label: Wrist 6-axis F/T Sensor
+  - part: sensors/force-torque-sensor
+    label: Wrist 6-axis F/T Sensor
     where: wrist, upgrade
     source: pal_robotics_com_2
     quote: Force/Torque Sensors Wrist 6-axis F/T Sensor
@@ -101,32 +107,40 @@ sensors:
     source: pal_robotics_com_2
     quote: 4x Xela Fingertips Tactile Sensors (only for Allegro Hand)
 software:
-  - label: Ubuntu LTS 64-bits
+  - part: software/ubuntu
+    label: Ubuntu LTS 64-bits
     source: pal_robotics_com_2
     quote: OS Ubuntu LTS 64-bits PREEMPT-RT
-  - label: PREEMPT-RT
+  - part: software/preempt-rt
+    label: PREEMPT-RT
     source: pal_robotics_com_2
     quote: OS Ubuntu LTS 64-bits PREEMPT-RT
-  - label: ROS 2
+  - part: software/ros-2
+    label: ROS 2
     source: pal_robotics_com_2
     quote: Middleware ROS 2
-  - label: ros2_control
+  - part: software/ros2-control
+    label: ros2_control
     source: pal_robotics_com_2
     quote: Integrations MoveIt2 Nav2 ros2_control
-  - label: MoveIt2
+  - part: software/moveit-2
+    label: MoveIt2
     source: pal_robotics_com_2
     quote: Integrations MoveIt2 Nav2 ros2_control
-  - label: Nav2
+  - part: software/nav2
+    label: Nav2
     source: pal_robotics_com_2
     quote: Integrations MoveIt2 Nav2 ros2_control
   - label: PAL SDK
     source: pal_robotics_com_2
     quote: Development Tools Docker Image with PAL SDK
-  - label: MuJoCo
+  - part: software/mujoco
+    label: MuJoCo
     where: compatible simulator
     source: pal_robotics_com_2
     quote: Compatible Simulators MuJoCo Gazebo
-  - label: Gazebo
+  - part: software/gazebo
+    label: Gazebo
     where: compatible simulator
     source: pal_robotics_com_2
     quote: Compatible Simulators MuJoCo Gazebo

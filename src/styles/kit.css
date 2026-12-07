@@ -182,70 +182,37 @@ a.k-card:hover .k-card-bar {
   color: var(--text);
   box-shadow: 0 2px 0 var(--text);
 }
-/* the page's name beside the lit section; its path opens under it */
-.k-nav {
-  align-items: center;
-}
-.k-here {
+/* the path to a detail page, in the space above its title */
+main {
   position: relative;
-  margin-left: -8px;
-  font: 400 13px/20px var(--mono);
 }
-.k-here summary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 0;
-  list-style: none;
-  cursor: pointer;
-  color: var(--text);
-}
-.k-here summary::-webkit-details-marker {
-  display: none;
-}
-.k-here summary::before {
-  content: "▸";
-  color: var(--label);
-}
-.k-here summary::after {
-  content: "▾";
-  color: var(--label);
-}
-.k-here summary span {
-  max-width: 22ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.k-here summary:hover,
-.k-here summary:hover::after {
-  color: var(--sel);
-}
-.k-here ol {
+.k-trail {
   position: absolute;
-  z-index: 30;
-  top: calc(100% + 6px);
-  left: 0;
-  min-width: 100%;
-  width: max-content;
-  max-width: min(320px, 80vw);
-  margin: 0;
-  padding: 6px 0;
-  list-style: none;
-  border: 1px solid var(--text);
-  background: var(--surface);
+  top: 12px;
+  left: var(--gutter);
+  right: var(--gutter);
+  font: 400 12px/20px var(--mono);
+  color: var(--label);
 }
-.k-here li > * {
-  display: block;
-  padding: 4px 12px 4px calc(12px + var(--d) * 14px);
+.k-trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.k-trail li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--line);
+}
+.k-trail a {
+  color: var(--label);
   text-decoration: none;
 }
-.k-here li + li > *::before {
-  content: "└ ";
-  color: var(--label);
-}
-.k-here li [aria-current] {
-  color: var(--label);
+.k-trail a:hover {
+  color: var(--sel);
 }
 .k-find {
   position: relative;
@@ -858,4 +825,10 @@ table.k-table tr[hidden] {
   .k-foot {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* a cell holding a list of links (the robots a part is in): wraps, unlike the other cells */
+table.k-table td:has(> .k-links) {
+  white-space: normal;
+  min-width: 260px;
 }

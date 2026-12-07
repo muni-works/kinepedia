@@ -65,7 +65,8 @@ prices:
     availability: unknown
     note: VAT incl. (€370.00 excl.); delivery within 3 to 4 weeks; listing does not say whether leader and follower are both included
 chips:
-  - label: OpenRB-150
+  - part: chips/openrb-150
+    label: OpenRB-150
     where: x2, in the OMX-AI set
     source: ai_robotis_com_hardware
     quote: OpenRB-150 2
@@ -75,17 +76,20 @@ sensors:
     source: ai_robotis_com_prerequisites
     quote: 'Then, launch the wrist USB camera node:'
 software:
-  - label: ROS 2 Jazzy
+  - part: software/ros-2
+    label: ROS 2 Jazzy
     where: on the user PC
     source: ai_robotis_com_software
     quote: Compute User PC ROS 2 Jazzy
-  - label: ros2_control
+  - part: software/ros2-control
+    label: ros2_control
     source: ai_robotis_com_software
     quote: OMX uses ros2_control for modular, real-time control of its joints.
   - label: ROBOTIS Physical AI Tools
     source: ai_robotis_com_introduction
     quote: Fully compatible with ROBOTIS Physical AI Tools and native LeRobot workflows.
-  - label: LeRobot
+  - part: software/lerobot
+    label: LeRobot
     source: ai_robotis_com_introduction
     quote: Fully compatible with ROBOTIS Physical AI Tools and native LeRobot workflows.
 documents:

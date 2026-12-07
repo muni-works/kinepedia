@@ -13,6 +13,16 @@ sources:
     url: https://www.roboticscenter.ai/store/product/dk1-bimanual/
     type: reseller
     retrieved: 2026-11-30
+  docs_robot_learning_co_setup:
+    url: https://docs.robot-learning.co/1_unboxing_and_setup.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://docs.robot-learning.co/1_unboxing_and_setup
+  docs_robot_learning_co_installation:
+    url: https://docs.robot-learning.co/2_installation.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://docs.robot-learning.co/2_installation
 specs: {}
 prices:
   - amount: 8500
@@ -22,6 +32,20 @@ prices:
     seller: Robotics Center
     availability: backorder
     note: bimanual system (LeRobot-native bimanual teleoperation kit), not a single arm
+sensors:
+  - label: wrist camera
+    where: follower arm
+    source: docs_robot_learning_co_setup
+    quote: every follower arm needs two USB cables; one for CAN adapter and one for the wrist camera
+  - label: Context Camera
+    where: included accessory; external to the arms
+    source: docs_robot_learning_co_setup
+    quote: Context Camera (incl. 3m USB 3.0 cable)
+software:
+  - part: software/lerobot
+    label: LeRobot
+    source: docs_robot_learning_co_installation
+    quote: TRLC-DK1 uses LeRobot's plugin conventions and will be detected by LeRobot if installed in the same Python environment.
 documents:
   - kind: manual
     title: TRLC-DK1 Docs

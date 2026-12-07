@@ -31,16 +31,19 @@ sources:
     retrieved: 2026-12-07
 specs: {}
 sensors:
-  - label: Logitech C922x webcams
+  - part: sensors/logitech-c922x
+    label: Logitech C922x webcams
     where: 'x4: two on the follower wrists, one front, one top'
     source: arxiv_org_pdf
     quote: There is a total of four Logitech C922x webcams, each streaming 480×640 RGB images.
-  - label: Logitech C922x Pro Stream Webcam
+  - part: sensors/logitech-c922x
+    label: Logitech C922x Pro Stream Webcam
     where: build tutorial bill of materials
     source: docs_google_com
     quote: Logitech C922x Pro Stream Webcam
 models:
-  - label: Action Chunking with Transformers (ACT)
+  - part: models/act
+    label: Action Chunking with Transformers (ACT)
     source: arxiv_org
     quote: we develop a simple yet novel algorithm, Action Chunking with Transformers (ACT), which learns a generative model over action sequences.
 software:

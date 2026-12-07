@@ -1,0 +1,40 @@
+---
+// The four part tables (/chips/, /sensors/, /models/, /software/) on the table-page template:
+// title, filter bar, one table. A row is a part record, or a label no record claims yet; "Used in" lists the robots whose own
+// sources name it, each linking to that robot's On board section.
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import FilterBar from "../../components/kit/FilterBar.astro";
+import DataTable from "../../components/kit/DataTable.astro";
+import UrlFilters from "../../components/tables/UrlFilters.astro";
+import { PART_KINDS, PART_COLUMNS, PART_FACETS, PART_SORT, PART_SORTS, partRows } from "../../lib/parts";
+
+export function getStaticPaths() {
+  return PART_KINDS.map((k) => ({ params: { parts: k.kind }, props: { k } }));
+}
+const { k } = Astro.props as { k: (typeof PART_KINDS)[number] };
+const rows = partRows(k.kind);
+---
+
+<Base section={k.kind} edit={`data/parts/${k.kind}`} title={`${k.title} in robots, with sources`} description={k.lede}>
+  <PageTitle title={k.title} lede={k.lede} />
+
+  <div class="tp-filters">
+    <FilterBar for="parts" noun={k.kind === "software" ? "entries" : k.kind} placeholder="part, maker or robot" facets={PART_FACETS} sorts={PART_SORTS} sort={PART_SORT} />
+    <UrlFilters for="parts" facets={PART_FACETS} sort={PART_SORT} />
+  </div>
+
+  <div class="tp-table">
+    <DataTable id="parts" label={k.title} columns={PART_COLUMNS(k.title)} rows={rows} sort={PART_SORT} />
+  </div>
+
+</Base>
+
+<style>
+  .tp-filters {
+    margin-top: 28px;
+  }
+  .tp-table {
+    margin-top: 20px;
+  }
+</style>

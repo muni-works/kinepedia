@@ -13,6 +13,10 @@ sources:
     url: https://www.cubemars.com/kemba-quadrupedal-robot-power-precision-control.html
     type: vendor
     retrieved: 2026-11-30
+  chrismailer_github_io:
+    url: https://chrismailer.github.io/assets/pdf/mailer-icra-2023.pdf
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   mass_kg:
     - value: 4.3
@@ -23,6 +27,20 @@ specs:
       quote: a weight (excluding the boom arm) of approximately 4.3 kilograms
       conditions:
         note: excluding the boom arm
+chips:
+  - label: Speedgoat real-time target machine
+    where: external
+    source: chrismailer_github_io
+    quote: controller executes at a fixed frequency of 1 kHz on an external Speedgoat real-time target machine
+sensors:
+  - label: Festo SDAT-MHS
+    where: each knee piston; linear hall effect position sensor
+    source: chrismailer_github_io
+    quote: Each piston is fitted with a high resolution linear hall effect position sensor (Festo SDAT-MHS)
+  - label: accelerometer
+    where: end of the support boom
+    source: chrismailer_github_io
+    quote: an accelerometer mounted to the end which is fused with a Kalman Filter
 documents:
   - kind: paper
     title: "Getting Air: Modelling and Control of a Hybrid Pneumatic-Electric Legged Robot"

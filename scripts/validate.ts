@@ -104,6 +104,41 @@ for (const file of vendorFiles) {
 }
 if (vendorFiles.length) console.log(`${vendorFiles.length - vendorFailures}/${vendorFiles.length} vendor files valid`);
 
+// part records: schema check, id matches path, no label claimed by two parts of a kind
+const partDir = join(root, "data", "parts");
+const validatePart = ajv.compile(JSON.parse(readFileSync(join(root, "schema", "part.schema.json"), "utf8")));
+const partFiles = process.argv[2] ? [] : (() => {
+  try {
+    return yamlFiles(partDir);
+  } catch {
+    return [];
+  }
+})();
+const partIds = new Set<string>();
+const aliasOwner = new Map<string, string>();
+let partFailures = 0;
+for (const file of partFiles) {
+  const doc = parse(readFileSync(file, "utf8")) as { id: string; kind: string; aliases: string[] };
+  const errors = validatePart(doc) ? [] : (validatePart.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}`);
+  if (!errors.length) {
+    const expected = relative(partDir, file).replace(/\.yaml$/, "");
+    if (doc.id !== expected) errors.push(`id "${doc.id}" does not match path (expected "${expected}")`);
+    if (!doc.id.startsWith(`${doc.kind}/`)) errors.push(`kind "${doc.kind}" does not match id`);
+    for (const a of doc.aliases) {
+      const k = `${doc.kind}:${a.trim().toLowerCase()}`;
+      if (aliasOwner.has(k) && aliasOwner.get(k) !== doc.id) errors.push(`alias "${a}" is also claimed by ${aliasOwner.get(k)}`);
+      aliasOwner.set(k, doc.id);
+    }
+    partIds.add(doc.id);
+  }
+  if (errors.length) {
+    partFailures++;
+    console.error(`✗ ${relative(root, file)}`);
+    for (const error of errors) console.error(`    ${error}`);
+  }
+}
+if (partFiles.length) console.log(`${partFiles.length - partFailures}/${partFiles.length} part files valid`);
+
 // robot records: schema check, id matches path, every source referenced and every reference known
 const robotDir = join(root, "data", "robots");
 const validateRobot = ajv.compile(JSON.parse(readFileSync(join(root, "schema", "robot.schema.json"), "utf8")));
@@ -116,7 +151,7 @@ const robotFiles = process.argv[2] ? [] : (() => {
 })();
 let robotFailures = 0;
 for (const file of robotFiles) {
-  type R = { id: string; sources: Record<string, unknown>; availability: { source: string }; specs?: Record<string, Claim[]>; prices?: { source: string }[]; actuators?: { source: string }[]; chips?: { source: string }[]; sensors?: { source: string }[]; models?: { source: string }[]; software?: { source: string }[] };
+  type R = { id: string; sources: Record<string, unknown>; availability: { source: string }; specs?: Record<string, Claim[]>; prices?: { source: string }[]; actuators?: { source: string }[]; chips?: { source: string; part?: string }[]; sensors?: { source: string; part?: string }[]; models?: { source: string; part?: string }[]; software?: { source: string; part?: string }[] };
   const doc = parse(readFileSync(file, "utf8")) as R;
   const errors = validateRobot(doc) ? [] : (validateRobot.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
   if (!errors.length) {
@@ -129,7 +164,7 @@ for (const file of robotFiles) {
     for (const [k, cs] of Object.entries(doc.specs ?? {})) cs.forEach((c, i) => (ref(c.source, `specs.${k}[${i}]`), !c.quote && errors.push(`specs.${k}[${i}]: claimed value needs a quote`)));
     (doc.prices ?? []).forEach((p, i) => ref(p.source, `prices[${i}]`));
     (doc.actuators ?? []).forEach((x, i) => ref(x.source, `actuators[${i}]`));
-    for (const kind of ["chips", "sensors", "models", "software"] as const) (doc[kind] ?? []).forEach((x, i) => ref(x.source, `${kind}[${i}]`));
+    for (const kind of ["chips", "sensors", "models", "software"] as const) (doc[kind] ?? []).forEach((x, i) => (ref(x.source, `${kind}[${i}]`), x.part && !(partIds.has(x.part) && x.part.startsWith(`${kind}/`)) && errors.push(`${kind}[${i}]: unknown part "${x.part}"`)));
     for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
   }
   if (errors.length) {
@@ -140,4 +175,4 @@ for (const file of robotFiles) {
 }
 if (robotFiles.length) console.log(`${robotFiles.length - robotFailures}/${robotFiles.length} robot files valid`);
 
-if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || robotFailures > 0) process.exit(1);
+if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0) process.exit(1);

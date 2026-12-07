@@ -108,7 +108,8 @@ sensors:
     where: H2-X EDU only; optional, chest
     source: unitree_com
     quote: Wide-FOV Humanoid RGBD Depth Camera (Optional Chest)
-  - label: Array Microphone
+  - part: sensors/microphone-array
+    label: Array Microphone
     source: unitree_com
     quote: Voice Interaction Array Microphone and High-Power Speaker for Voice Interaction
   - label: Wireless MI
@@ -116,7 +117,8 @@ sensors:
     source: unitree_com
     quote: "Wireless MI / （Optional） Transmission Type: 2.4 GHz Band"
 software:
-  - label: Unitree RL Mjlab
+  - part: software/unitree-rl-mjlab
+    label: Unitree RL Mjlab
     maker: Unitree
     source: github_com_unitree_rl_mjlab
     quote: currently supporting Unitree GO2, A2, AS2, G1, R1, H1_2, H2 and H2X.

@@ -30,6 +30,27 @@ specs:
       quote: provided joint torque up to 22 N·m in the sagittal plane
       conditions:
         note: sagittal plane
+chips:
+  - part: chips/jetson-orin-nano
+    label: Jetson Orin Nano
+    maker: NVIDIA
+    where: edge controller
+    source: arxiv_org
+    quote: The edge controller (Jetson Orin Nano, NVIDIA) ran a CPU-centric I/O process
+models:
+  - label: temporal convolutional network (TCN)
+    where: gait phase estimator; final linear layer adapted online
+    source: arxiv_org
+    quote: The TCN estimated the user’s gait phase from bilateral hip encoder signals
+software:
+  - label: TensorRT
+    where: TCN inference on the edge controller GPU
+    source: arxiv_org
+    quote: "the TCN blocks were exported in TensorRT format [42] to accelerate inference on the edge controller’s GPU"
+  - label: PyTorch
+    where: online weight updates of the final linear layer
+    source: arxiv_org
+    quote: "the parameters of the final linear layer were exported in PyTorch format [43] to allow for real-time weight updates"
 documents:
   - kind: paper
     title: Continual Online Personalization of Exoskeleton Control via Manifold-Aware Experience Replay

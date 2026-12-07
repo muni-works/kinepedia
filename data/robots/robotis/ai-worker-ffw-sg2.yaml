@@ -92,48 +92,60 @@ actuators:
     source: ai_robotis_com
     quote: "Arm Joint 1~6: DYNAMIXEL-Y Arm Joint 7: DYNAMIXEL-P Head: DYNAMIXEL-X Lift: DYNAMIXEL-Y"
 chips:
-  - label: NVIDIA Jetson AGX Orin 32GB
+  - part: chips/jetson-agx-orin
+    label: NVIDIA Jetson AGX Orin 32GB
     source: ai_robotis_com
     quote: Computer NVIDIA Jetson AGX Orin 32GB
 sensors:
-  - label: Stereolabs ZED Mini
+  - part: sensors/zed-mini
+    label: Stereolabs ZED Mini
     where: head
     source: ai_robotis_com
     quote: A ZED Mini camera is mounted on the head for wide-area environmental understanding and navigation.
-  - label: Intel RealSense D405
+  - part: sensors/realsense-d405
+    label: Intel RealSense D405
     where: hands/grippers, x2
     source: ai_robotis_com
     quote: 'Two Intel RealSense D405 cameras are integrated into the robot''s hands/grippers'
-  - label: LakiBeam 1
+  - part: sensors/lakibeam-1
+    label: LakiBeam 1
     where: platform, x2
     source: ai_robotis_com
     quote: Two LakiBeam 1 units are mounted on the platform to provide wide horizontal coverage
-  - label: IMU
+  - part: sensors/imu
+    label: IMU
     source: ai_robotis_com
     quote: Sensor RGBD Camera x 3, LiDAR x 2, IMU
 models:
-  - label: NVIDIA Isaac GR00T N1.5
+  - part: models/gr00t
+    label: NVIDIA Isaac GR00T N1.5
     where: 'fine-tuned in ROBOTIS''s own demo project'
     source: ai_robotis_com_isaac_gr00t
     quote: we leveraged imitation learning as our core methodology, utilizing NVIDIA Isaac GR00T N1.5 foundation model
-  - label: act
+  - part: models/act
+    label: act
     where: policy type in the LeRobot CLI training example
     source: ai_robotis_com_model_training
     quote: '--policy.type=act'
 software:
-  - label: ROS 2 Jazzy
+  - part: software/ros-2
+    label: ROS 2 Jazzy
     source: ai_robotis_com_software
     quote: The platform runs on ROS 2 Jazzy and uses the ros2_control framework for real-time joint-level control.
-  - label: Jetpack 6.2
+  - part: software/jetpack
+    label: Jetpack 6.2
     source: ai_robotis_com_software
     quote: NVIDIA Jetson AGX Orin 32GB Jetpack 6.2 + Docker container (ROS 2 Jazzy)
-  - label: ros2_control
+  - part: software/ros2-control
+    label: ros2_control
     source: ai_robotis_com_software
     quote: Motion Control ros2_control 100Hz joint control loop
-  - label: Dynamixel SDK
+  - part: software/dynamixel-sdk
+    label: Dynamixel SDK
     source: ai_robotis_com_software
     quote: connected via a single RS-485 bus, using the Dynamixel SDK
-  - label: LeRobot CLI
+  - part: software/lerobot
+    label: LeRobot CLI
     where: model training
     source: ai_robotis_com_model_training
     quote: the policy model can be trained using either the Web UI or the LeRobot CLI

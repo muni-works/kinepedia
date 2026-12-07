@@ -96,7 +96,8 @@ prices:
     availability: in_stock
     note: Development version; reseller
 chips:
-  - label: Jetson Orin NX
+  - part: chips/jetson-orin-nx
+    label: Jetson Orin NX
     where: development computing unit; the product page lists the High Computing Power Module as optional and only on the Development Edition
     source: support_magiclab_top
     quote: Model Jetson Orin NX
@@ -105,11 +106,13 @@ chips:
     source: magiclab_top
     quote: Basic Computing Power 8-core high-performance CPU
 sensors:
-  - label: LIVOX-MID360
+  - part: sensors/livox-mid-360
+    label: LIVOX-MID360
     where: head
     source: support_magiclab_top
     quote: The MagicBot Z1 is equipped with a LIVOX-MID360 lidar on its head
-  - label: D435 depth camera
+  - part: sensors/realsense-d435
+    label: D435 depth camera
     where: head
     source: support_magiclab_top
     quote: The Z1 head is equipped with a D435 depth camera (FOV horizontal 87°, vertical 58°) and a binocular fisheye camera (FOV horizontal 135°, vertical 75°).
@@ -121,7 +124,8 @@ sensors:
     where: head
     source: magiclab_top
     quote: 3D LiDAR + Depth Camera + Binocular Fisheye Camera + Head Tactile Sensor
-  - label: Microphone Array
+  - part: sensors/microphone-array
+    label: Microphone Array
     source: magiclab_top
     quote: Microphone Array has
 software:

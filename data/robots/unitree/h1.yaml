@@ -134,7 +134,8 @@ actuators:
     source: github_com_unitree_rl_lab
     quote: 'UNITREE_H1_CFG = UnitreeArticulationCfg( ... "M107-24-2": IdealPDActuatorCfg( ... joint_names_expr=[".*_hip_.*", "torso_joint"],'
 chips:
-  - label: i5-1235U
+  - part: chips/intel-core-i5
+    label: i5-1235U
     maker: Intel
     where: Motion Control Computing Unit (PC 1)
     source: support_unitree_com_about
@@ -144,38 +145,47 @@ chips:
     where: Development Computing Unit (PC 2, and optional PC 3)
     source: support_unitree_com_about
     quote: Model i5-1235U i7-1255U / i7-1265U
-  - label: Nvidia Jetson Orin NX
+  - part: chips/jetson-orin-nx
+    label: Nvidia Jetson Orin NX
     where: optional
     source: support_unitree_com_about
     quote: "Optional Configuration: Intel Core i7 or Nvidia Jetson Orin NX"
 sensors:
-  - label: MID-360 Lidar
+  - part: sensors/livox-mid-360
+    label: MID-360 Lidar
     where: head
     source: support_unitree_com_about
     quote: The H1 robot’s head is equipped with the MID-360 Lidar
-  - label: D435 depth camera
+  - part: sensors/realsense-d435
+    label: D435 depth camera
     where: head
     source: support_unitree_com_about
     quote: The H1 robot’s head is equipped with the D435 depth camera
-  - label: IMU
+  - part: sensors/imu
+    label: IMU
     source: support_unitree_com_basic_services
     quote: Users can obtain motor, battery, IMU, and remote control data
-  - label: dual encoders
+  - part: sensors/dual-encoder
+    label: dual encoders
     where: M107 joint motor
     source: support_unitree_com_about
     quote: The M107 motor is also equipped with dual encoders
 software:
-  - label: DDS
+  - part: software/dds
+    label: DDS
     source: support_unitree_com_sdk_overview
     quote: H1 uses DDS as the message middleware
-  - label: ROS2
+  - part: software/ros-2
+    label: ROS2
     source: support_unitree_com_architecture
     quote: DDS IDL is compatible with ROS2 (you need to select the adapted RMW). The EDU version can call the interface through DDS or ROS2.
-  - label: Unitree sdk2
+  - part: software/unitree-sdk2
+    label: Unitree sdk2
     maker: Unitree
     source: support_unitree_com_ros2
     quote: Unitree sdk2 implements an easy-to-use robot communication mechanism based on Cyclonedds, which enable developers to achieve robot communication and control (Supports Unitree Go2, B2, and H1).
-  - label: cyclonedds 0.10.2
+  - part: software/cyclone-dds
+    label: cyclonedds 0.10.2
     source: support_unitree_com_ros2
     quote: The cyclonedds version of Unitree robot is 0.10.2.
   - label: SLAM service
@@ -183,15 +193,18 @@ software:
     where: runs on PC2
     source: support_unitree_com_slam_service
     quote: The SLAM service runs in PC2 (IP address 192.168.123.162), PC1 (IP address 192.168.123.161) is responsible for providing motion information.
-  - label: unitree_rl_gym
+  - part: software/unitree-rl-gym
+    label: unitree_rl_gym
     maker: Unitree
     source: github_com_unitree_rl_gym
     quote: This is a repository for reinforcement learning implementation based on Unitree robots, supporting Unitree Go2, H1, H1_2, and G1.
-  - label: unitree_rl_lab
+  - part: software/unitree-rl-lab
+    label: unitree_rl_lab
     maker: Unitree
     source: github_com_unitree_rl_lab_readme
     quote: Currently supports Unitree Go2, H1 and G1-29dof robots.
-  - label: xr_teleoperate
+  - part: software/xr-teleoperate
+    label: xr_teleoperate
     maker: Unitree
     source: github_com_xr_teleoperate
     quote: H1 (4‑DoF arm)

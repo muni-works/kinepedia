@@ -88,7 +88,8 @@ actuators:
     source: 1x_tech_2
     quote: Safe Movements 1X Tendon Drive actuation creates precise, low-energy movements necessary for home use.
 chips:
-  - label: 1X NEO Cortex (Nvidia Jetson Thor)
+  - part: chips/jetson-thor
+    label: 1X NEO Cortex (Nvidia Jetson Thor)
     source: 1x_tech_2
     quote: Compute Chipset 1X NEO Cortex (Nvidia Jetson Thor) AI Compute Up to 2070 FP4 TFLOPS
 sensors:
@@ -99,7 +100,8 @@ sensors:
     where: camera
     source: 1x_tech_2
     quote: Camera Dual 8.85MP 90Hz Stereo Fisheye
-  - label: IMUs
+  - part: sensors/imu
+    label: IMUs
     source: 1x_tech_2
     quote: IMUs Linkwise differential (velocity and accelerations)
 models:

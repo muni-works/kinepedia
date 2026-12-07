@@ -48,7 +48,8 @@ prices:
     availability: preorder
     note: estimated; 100 € refundable reservation fee
 chips:
-  - label: Thor T5000
+  - part: chips/jetson-thor
+    label: Thor T5000
     maker: NVIDIA
     where: NVIDIA logo shown above the name on the datasheet tile
     source: neurarobotics_px_media
@@ -65,7 +66,8 @@ software:
   - label: Python SDK
     source: neura_robotics_com
     quote: Interfaces Wi-Fi 6, Ethernet, Python SDK, ROS 2 interface, C++ SDK
-  - label: ROS 2 interface
+  - part: software/ros-2
+    label: ROS 2 interface
     source: neura_robotics_com
     quote: Interfaces Wi-Fi 6, Ethernet, Python SDK, ROS 2 interface, C++ SDK
   - label: C++ SDK

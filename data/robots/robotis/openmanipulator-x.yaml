@@ -54,27 +54,33 @@ prices:
     availability: unknown
     note: RM-X52-TNM, with servo motors; VAT incl.; delivery time on request
 chips:
-  - label: OpenCR
+  - part: chips/opencr
+    label: OpenCR
     where: optional embedded controller
     source: emanual_robotis_com
     quote: Main Controller - PC, OpenCR
 software:
-  - label: ROS
+  - part: software/ros
+    label: ROS
     source: emanual_robotis_com
     quote: Software - ROS, DYNAMIXEL SDK, Arduino, Processing
-  - label: DYNAMIXEL SDK
+  - part: software/dynamixel-sdk
+    label: DYNAMIXEL SDK
     source: emanual_robotis_com
     quote: Software - ROS, DYNAMIXEL SDK, Arduino, Processing
-  - label: Arduino
+  - part: software/arduino
+    label: Arduino
     source: emanual_robotis_com
     quote: Software - ROS, DYNAMIXEL SDK, Arduino, Processing
   - label: Processing
     source: emanual_robotis_com
     quote: Software - ROS, DYNAMIXEL SDK, Arduino, Processing
-  - label: 'MoveIt!'
+  - part: software/moveit
+    label: 'MoveIt!'
     source: emanual_robotis_com_overview
     quote: 'Users can easily control it through the MoveIt! ROS package.'
-  - label: Gazebo
+  - part: software/gazebo
+    label: Gazebo
     where: simulation
     source: emanual_robotis_com_overview
     quote: you can control the robot in the Gazebo simulator

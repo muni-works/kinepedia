@@ -13,7 +13,32 @@ sources:
     url: https://github.com/Childhood-zml/ROBOCON2025-8009DOG/blob/main/README_EN.md
     type: vendor
     retrieved: 2026-11-30
+  github_com_ahrs_task:
+    url: https://github.com/Childhood-zml/ROBOCON2025-8009DOG/blob/main/1.Software/DM8009DOG/project_8009/robohorse2022/Task/Src/ahrs_task.c
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_freertosconfig:
+    url: https://github.com/Childhood-zml/ROBOCON2025-8009DOG/blob/main/1.Software/DM8009DOG/project_8009/robohorse2022/Core/Inc/FreeRTOSConfig.h
+    type: vendor
+    retrieved: 2026-12-07
 specs: {}
+chips:
+  - part: chips/stm32f427
+    label: STM32F427
+    where: lower-computer control board
+    source: github_com
+    quote: Full lower computer (STM32F427, Keil uVision project
+sensors:
+  - part: sensors/jy901s
+    label: JY901S
+    where: IMU read by the AHRS task for attitude correction
+    source: github_com_ahrs_task
+    quote: "JY901_Read(&Now_Angle);"
+software:
+  - label: FreeRTOS Kernel V10.2.1
+    where: STM32F427 firmware
+    source: github_com_freertosconfig
+    quote: FreeRTOS Kernel V10.2.1
 documents:
   - kind: repository
     title: ROBOCON2025-8009DOG

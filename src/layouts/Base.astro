@@ -1,6 +1,6 @@
 ---
 import { SITE } from "../lib/site";
-import { ACTUATORS, VENDORS, ROBOTS, COMPARE, LEARN, GLOSSARY, HOME, FIND_INDEX } from "../lib/routes";
+import { ACTUATORS, VENDORS, ROBOTS, COMPARE, LEARN, GLOSSARY, HOME, FIND_INDEX, partsHref } from "../lib/routes";
 // Styled with Pilot Light (web register): paper ground, IBM Plex, no rounded corners,
 // one orange (--sel) used only for focus rings, sentence case, no needless rules.
 import "@fontsource/ibm-plex-sans/latin-400.css";
@@ -26,13 +26,10 @@ interface Props {
   /** the site's front page: its title leads with the site's name */
   home?: boolean;
   /** the section of the site this page belongs to, lit in the navigation */
-  section?: "actuators" | "vendors" | "robots" | "compare" | "learn";
+  section?: "actuators" | "vendors" | "robots" | "chips" | "sensors" | "models" | "software" | "learn";
 }
 const { title, description, crumbs = [], edit = "data/actuators", image, section, home = false } = Astro.props;
 const trail = crumbs.length >= 2 ? crumbs : [];
-// the page's own name, shown beside the lit section; the full path opens under it
-const last = trail[trail.length - 1];
-const here = last ? (typeof last === "string" ? last : last.label) : "";
 // every title ends with the site's name; the home page leads with it
 const pageTitle = home ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
 // search and link previews: one canonical address per page
@@ -43,8 +40,11 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
 const SECTIONS = [
   { key: "actuators", label: "Actuators", href: ACTUATORS },
   { key: "robots", label: "Robots", href: ROBOTS },
+  { key: "chips", label: "Chips", href: partsHref("chips") },
+  { key: "sensors", label: "Sensors", href: partsHref("sensors") },
+  { key: "models", label: "Models", href: partsHref("models") },
+  { key: "software", label: "Software", href: partsHref("software") },
   { key: "vendors", label: "Vendors", href: VENDORS },
-  { key: "compare", label: "Compare", href: COMPARE },
   { key: "learn", label: "Learn", href: LEARN },
 ].map((s) => ({ ...s, on: s.key === section }));
 const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
@@ -73,23 +73,7 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
     <header class="k-mast">
       <a class="k-logo" href={HOME}>{SITE.name}</a>
       <nav class="k-nav" aria-label="Sections">
-        {SECTIONS.map((s) => (
-          <>
-            <a href={s.href} aria-current={s.on ? (here ? "true" : "page") : undefined}>{s.label}</a>
-            {s.on && here && (
-              <details class="k-here">
-                <summary title={here} aria-label={`You are here: ${here}. Show the path`}><span>{here}</span></summary>
-                <ol aria-label="Breadcrumb">
-                  {trail.map((c, i) => (
-                    <li style={`--d:${i}`}>
-                      {typeof c === "string" ? <span aria-current="page">{c}</span> : <a href={c.href}>{c.label}</a>}
-                    </li>
-                  ))}
-                </ol>
-              </details>
-            )}
-          </>
-        ))}
+        {SECTIONS.map((s) => <a href={s.href} aria-current={s.on ? (trail.length ? "true" : "page") : undefined}>{s.label}</a>)}
       </nav>
       <div class="k-find" role="search" data-index={FIND_INDEX}>
         <label>
@@ -111,6 +95,13 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
       </div>
     </header>
     <main>
+      {trail.length > 0 && (
+        <nav class="k-trail" aria-label="Breadcrumb">
+          <ol>
+            {trail.map((c) => <li>{typeof c === "string" ? <span aria-current="page">{c}</span> : <a href={c.href}>{c.label}</a>}</li>)}
+          </ol>
+        </nav>
+      )}
       <slot />
     </main>
     <footer class="k-foot">
@@ -123,13 +114,17 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
         <div class="k-foot-k">Data</div>
         <a href={ACTUATORS}>Actuators</a>
         <a href={ROBOTS}>Robots</a>
+        <a href={partsHref("chips")}>Chips</a>
+        <a href={partsHref("sensors")}>Sensors</a>
+        <a href={partsHref("models")}>Models</a>
+        <a href={partsHref("software")}>Software</a>
         <a href={VENDORS}>Vendors</a>
-        <a href={COMPARE}>Compare</a>
       </div>
       <div>
         <div class="k-foot-k">Learn</div>
         <a href={LEARN}>Guides</a>
         <a href={GLOSSARY}>Glossary</a>
+        <a href={COMPARE}>Compare</a>
       </div>
       <div>
         <div class="k-foot-k">Contribute</div>
@@ -185,21 +180,6 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
         });
         addEventListener("scroll", hide, { passive: true });
         document.addEventListener("pointerdown", hide);
-      }
-    </script>
-    <script>
-      // The path under the page's name closes on Escape or a click elsewhere.
-      const here = document.querySelector<HTMLDetailsElement>(".k-here");
-      if (here) {
-        document.addEventListener("pointerdown", (e) => {
-          if (!here.contains(e.target as Node)) here.open = false;
-        });
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && here.open) {
-            here.open = false;
-            here.querySelector("summary")!.focus();
-          }
-        });
       }
     </script>
     <script>

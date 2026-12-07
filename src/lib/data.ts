@@ -164,3 +164,11 @@ export const vendorRecords: Record<string, Vendor> = Object.fromEntries(
   }),
 );
 
+
+/** a chip, sensor, AI model or piece of software, named once; robots point at it from their own lists */
+export type PartKind = "chips" | "sensors" | "models" | "software";
+export type Part = { id: string; kind: PartKind; name: string; maker?: string; aliases: string[] };
+const partFiles = import.meta.glob("../../data/parts/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+export const parts: Part[] = Object.values(partFiles)
+  .map((raw) => parse(raw) as Part)
+  .sort((a, b) => a.id.localeCompare(b.id));

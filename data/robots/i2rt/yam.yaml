@@ -17,6 +17,14 @@ sources:
     url: https://github.com/i2rt-robotics/i2rt/blob/main/README.md
     type: vendor
     retrieved: 2026-11-30
+  github_com_readme:
+    url: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/README.md
+    type: vendor
+    retrieved: 2026-12-07
+  doc_i2rt_com:
+    url: https://doc.i2rt.com/products/yam
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   payload_kg:
     - value: 2
@@ -62,6 +70,20 @@ prices:
     quote: i2rt YAM 6-DOF Robot Arm $2,999.00 In stock Buy
     seller: Robotics Center
     availability: in_stock
+software:
+  - label: I2RT Python API
+    maker: I2RT
+    source: github_com_readme
+    quote: A Python client library for interacting with I2RT products
+  - part: software/mujoco
+    label: MuJoCo
+    where: gravity compensation, simulation and visualization in the SDK
+    source: doc_i2rt_com
+    quote: The SDK uses MuJoCo for gravity computation, simulation, and visualization.
+  - label: Viser
+    where: browser control interface
+    source: github_com_readme
+    quote: Viser (browser) control interface
 documents:
   - kind: manual
     title: YAM Arm Series

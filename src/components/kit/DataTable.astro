@@ -102,6 +102,15 @@ const cls = (c: Column) => [c.align === "text" && "l", c.role === "vendor" && "v
                       <span class="k-z" title="not on record">·</span>
                     ) : typeof v === "object" && v && "chips" in v ? (
                       v.chips.map((t) => <span class:list={["k-chip", { live: v.live?.includes(t) }]}>{t}</span>)
+                    ) : typeof v === "object" && v && "links" in v ? (
+                      <span class="k-links">
+                        {v.links.map((l, i) => (
+                          <>
+                            {i > 0 && ", "}
+                            <a href={l.href} title={l.title}>{l.text}</a>
+                          </>
+                        ))}
+                      </span>
                     ) : typeof v === "object" && v && "bar" in v ? (
                       <>
                         <span class="k-db" style={`width: ${Math.round(Math.max(0, Math.min(1, v.bar)) * 56)}px`} />

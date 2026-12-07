@@ -100,7 +100,8 @@ chips:
     where: Education Edition
     source: docs_booster_tech
     quote: 'Education Edition Pro Edition Processor High‑performance ARM processor Jetson Thor T5000 Compute Performance 16-core Arm Cortex A78AE CPU@1.9GHz AI performance: 375 TOPS (INT8)'
-  - label: Jetson Thor T5000
+  - part: chips/jetson-thor
+    label: Jetson Thor T5000
     where: Pro Edition
     source: docs_booster_tech_2
     quote: The Pro edition is equipped with the industry-leading Jetson Thor T5000 compute platform
@@ -113,19 +114,23 @@ sensors:
     where: waist
     source: docs_booster_tech
     quote: Waist Color + Depth Camera Mid-to-low viewpoint environment perception, providing RGB images and aligned depth images
-  - label: OAK-1-W
+  - part: sensors/oak-1-w
+    label: OAK-1-W
     where: 'left and right wrist; gripper and dexterous-hand configurations'
     source: docs_booster_tech
     quote: Both wrist cameras use the OAK-1-W, an RGB camera from the DepthAI series.
-  - label: Hesai JT128 LiDAR
+  - part: sensors/hesai-jt128
+    label: Hesai JT128 LiDAR
     where: 'head; optional'
     source: docs_booster_tech
     quote: The head is equipped with a Hesai JT128 LiDAR, providing the robot with omnidirectional environment perception.
-  - label: Microphone array
+  - part: sensors/microphone-array
+    label: Microphone array
     where: head
     source: docs_booster_tech_2
     quote: The head houses a binocular camera, a microphone array, a speaker, and other components.
-  - label: IMU
+  - part: sensors/imu
+    label: IMU
     where: torso
     source: docs_booster_tech_2
     quote: houses the controller and battery, an abdominal camera, an IMU, and other components.
@@ -134,7 +139,8 @@ software:
     where: with selected Python bindings and ROS 2 interfaces
     source: docs_booster_tech_3
     quote: This guide covers the public C++ SDK, selected Python bindings, and ROS 2 interfaces for supported T2 hardware.
-  - label: Fast DDS
+  - part: software/fast-dds
+    label: Fast DDS
     where: SDK messaging middleware
     source: docs_booster_tech_3
     quote: The SDK uses Fast DDS as its messaging middleware, which is compatible with the DDS communication mechanism used by ROS 2.

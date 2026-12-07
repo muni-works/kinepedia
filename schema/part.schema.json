@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Part",
+  "description": "A chip, sensor, AI model or piece of software that robots carry. The record only gives the part one name; what is known about it is on the robot records that name it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "kind", "name", "aliases"],
+  "properties": {
+    "schema_version": { "const": 0 },
+    "id": { "type": "string", "pattern": "^(chips|sensors|models|software)/[a-z0-9-]+$", "description": "<kind>/<slug>. Must equal the file path under data/parts/." },
+    "kind": { "enum": ["chips", "sensors", "models", "software"] },
+    "name": { "type": "string", "description": "The part's usual name, without its maker." },
+    "maker": { "type": "string", "description": "Who makes it, when a robot's source says." },
+    "aliases": {
+      "type": "array",
+      "description": "Every label robot sources use for this part, exactly as recorded. scripts/link-parts.ts links a robot entry to this part when its label is one of these.",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    }
+  }
+}

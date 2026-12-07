@@ -32,15 +32,18 @@ specs:
       conditions:
         note: lite_biped variant (legs-only floating base); full-body lite is 72 incl. hands
 sensors:
-  - label: base IMU
+  - part: sensors/imu
+    label: base IMU
     where: pelvis
     source: github_com_ros2_control
     quote: On the real robot, humanoid_devices_witmotion/WitImuSensor reads the IMU on imu_port.
 software:
-  - label: ROS 2
+  - part: software/ros-2
+    label: ROS 2
     source: github_com_readme
     quote: lite_description is also an ament_cmake package. Build it with colcon build in a ROS 2 workspace.
-  - label: ros2_control
+  - part: software/ros2-control
+    label: ros2_control
     where: hardware backend for lite_biped
     source: github_com_ros2_control
     quote: 'A variant with a cad/ros2_control.json has a <ros2_control> block in its xacro: lite_dummy, lite_bimanual, lite_biped and lite_biped_alpha.'

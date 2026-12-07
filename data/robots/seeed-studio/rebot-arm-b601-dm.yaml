@@ -13,6 +13,14 @@ sources:
     url: https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html
     type: vendor
     retrieved: 2026-11-30
+  wiki_seeedstudio_com:
+    url: https://wiki.seeedstudio.com/rebot_b601_dm_getting_started/
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_readme:
+    url: https://github.com/Seeed-Projects/reBot-DevArm/blob/09cfa74a4b77ab00af4c291f483de755e4046075/README.md
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   dof:
     - value: 6
@@ -47,6 +55,85 @@ prices:
     seller: Seeed Studio
     availability: unknown
     note: assembled with gripper, without power supply
+sensors:
+  - label: RGB USB Camera-100°-720P
+    where: optional accessory on the product listing
+    source: seeedstudio_com
+    quote: RGB USB Camera-100°-720P
+  - part: sensors/realsense-d435i
+    label: Intel D435i
+    where: optional wrist camera; mount provided
+    source: github_com_readme
+    quote: These wrist camera mounts are shared by **B601-RS and B601-DM**. ... | 32×32 UVC | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
+  - part: sensors/realsense-d405
+    label: Intel D405
+    where: optional wrist camera; mount provided
+    source: github_com_readme
+    quote: These wrist camera mounts are shared by **B601-RS and B601-DM**. ... | 32×32 UVC | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
+  - label: Gemini 305
+    where: optional wrist camera; mount provided
+    source: github_com_readme
+    quote: These wrist camera mounts are shared by **B601-RS and B601-DM**. ... | 32×32 UVC | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
+  - label: Gemini 2
+    where: optional wrist camera; mount provided
+    source: github_com_readme
+    quote: These wrist camera mounts are shared by **B601-RS and B601-DM**. ... | 32×32 UVC | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
+  - label: reSpeaker Flex 4-mic array
+    where: optional; voice control integration
+    source: github_com_readme
+    quote: reSpeaker Flex 4-mic array, voice-driven control with spatial awareness
+models:
+  - label: YOLO
+    where: visual grasping demo with a depth camera
+    source: github_com_readme
+    quote: YOLO + depth camera visual grasping demo
+software:
+  - label: ROS1
+    source: seeedstudio_com
+    quote: ROS1 ✅ Moveit1 ✅ ROS2 ✅ Moveit2 ✅ Python ✅ Lerobot ✅ Isaac Sim ✅ Pinocchio ✅
+  - label: Moveit1
+    source: seeedstudio_com
+    quote: ROS1 ✅ Moveit1 ✅ ROS2 ✅ Moveit2 ✅ Python ✅ Lerobot ✅ Isaac Sim ✅ Pinocchio ✅
+  - part: software/ros-2
+    label: ROS2
+    source: seeedstudio_com
+    quote: ROS1 ✅ Moveit1 ✅ ROS2 ✅ Moveit2 ✅ Python ✅ Lerobot ✅ Isaac Sim ✅ Pinocchio ✅
+  - part: software/moveit-2
+    label: Moveit2
+    source: seeedstudio_com
+    quote: ROS1 ✅ Moveit1 ✅ ROS2 ✅ Moveit2 ✅ Python ✅ Lerobot ✅ Isaac Sim ✅ Pinocchio ✅
+  - part: software/lerobot
+    label: Lerobot
+    source: seeedstudio_com
+    quote: ROS1 ✅ Moveit1 ✅ ROS2 ✅ Moveit2 ✅ Python ✅ Lerobot ✅ Isaac Sim ✅ Pinocchio ✅
+  - part: software/isaac-sim
+    label: Isaac Sim
+    source: seeedstudio_com
+    quote: ROS1 ✅ Moveit1 ✅ ROS2 ✅ Moveit2 ✅ Python ✅ Lerobot ✅ Isaac Sim ✅ Pinocchio ✅
+  - label: Pinocchio
+    source: seeedstudio_com
+    quote: ROS1 ✅ Moveit1 ✅ ROS2 ✅ Moveit2 ✅ Python ✅ Lerobot ✅ Isaac Sim ✅ Pinocchio ✅
+  - label: Python SDK
+    source: wiki_seeedstudio_com
+    quote: "Software and algorithms : Python SDK, ROS1/2, Isaac Sim, LeRobot, etc."
+  - label: MotorBridge
+    where: calibration and motor control from a host computer
+    source: wiki_seeedstudio_com
+    quote: "Step 3: Use MotorBridge to Calibrate the Arm and Complete the First Run"
+  - label: DM_Tools
+    where: motor ID setup
+    source: wiki_seeedstudio_com
+    quote: Open the DM_Tools host software, select the corresponding USB COM port, and set the baud rate to 921600
+  - part: software/ubuntu
+    label: Ubuntu 24.04 LTS
+    where: recommended on the host computer
+    source: wiki_seeedstudio_com
+    quote: We recommend installing Ubuntu 24.04 LTS
+  - label: SenseCraft Robotics
+    maker: Seeed Studio
+    where: optional setup and cloud training platform
+    source: seeedstudio_com
+    quote: SenseCraft Robotics is an in‑house developed, exclusive platform from Seeed Studio.
 documents:
   - kind: datasheet
     title: "Industrial Product Datasheet: reBot Arm B601-DM Assembled Bundle"

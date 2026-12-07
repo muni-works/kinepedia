@@ -98,11 +98,13 @@ chips:
     where: DR02 and DR02 Pro
     source: deeprobotics_cn
     quote: Computing octa-core 64-bit industrial processor ×1
-  - label: NVIDIA AGX Orin (275 TOPS)
+  - part: chips/jetson-agx-orin
+    label: NVIDIA AGX Orin (275 TOPS)
     where: 'AI processor; DR02 Pro only'
     source: deeprobotics_cn
     quote: The AI processor comes standard with NVIDIA AGX Orin (275 TOPS), with NVIDIA AGX Thor (2,070 TOPS) available as an option.
-  - label: NVIDIA AGX Thor (2,070 TOPS)
+  - part: chips/jetson-thor
+    label: NVIDIA AGX Thor (2,070 TOPS)
     where: 'AI processor; DR02 Pro only, optional'
     source: deeprobotics_cn
     quote: The AI processor comes standard with NVIDIA AGX Orin (275 TOPS), with NVIDIA AGX Thor (2,070 TOPS) available as an option.
@@ -111,15 +113,18 @@ sensors:
     where: DR02 and DR02 Pro
     source: deeprobotics_cn
     quote: Wide-angle camera ×1 Speaker x1 Microphone array x1
-  - label: Microphone array x1
+  - part: sensors/microphone-array
+    label: Microphone array x1
     where: DR02 and DR02 Pro
     source: deeprobotics_cn
     quote: Wide-angle camera ×1 Speaker x1 Microphone array x1
-  - label: LiDAR ×1
+  - part: sensors/lidar
+    label: LiDAR ×1
     where: DR02 Pro only
     source: deeprobotics_cn
     quote: 'AI processor ×1 [2] LiDAR ×1 Wide-angle camera ×1 Speaker x1 Microphone array x1 Depth camera ×3'
-  - label: Depth camera ×3
+  - part: sensors/depth-camera
+    label: Depth camera ×3
     where: DR02 Pro only
     source: deeprobotics_cn
     quote: 'AI processor ×1 [2] LiDAR ×1 Wide-angle camera ×1 Speaker x1 Microphone array x1 Depth camera ×3'

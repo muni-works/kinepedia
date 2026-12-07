@@ -13,6 +13,10 @@ sources:
     url: https://arxiv.org/html/2603.22031
     type: vendor
     retrieved: 2026-11-30
+  github_com_readme:
+    url: https://github.com/haraduka/mevius2/blob/master/README.md
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   mass_kg:
     - value: 22.9
@@ -46,6 +50,43 @@ specs:
       quote: approximately one hour of continuous operation is possible
       conditions:
         note: approximate
+chips:
+  - part: chips/jetson
+    label: NVIDIA Jetson
+    where: onboard PC
+    source: arxiv_org
+    quote: The onboard PC is a NVIDIA Jetson, to which two LiDAR sensors and an RGB camera are connected; image and point cloud processing is performed using the GPU on the Jetson.
+sensors:
+  - part: sensors/livox-mid-360
+    label: Livox Mid-360
+    where: body; two units
+    source: arxiv_org
+    quote: equipped with two LiDAR sensors (Livox Mid-360) and a high dynamic range RGB camera (Tier IV C1 Camera)
+  - label: Tier IV C1 Camera
+    where: body
+    source: arxiv_org
+    quote: equipped with two LiDAR sensors (Livox Mid-360) and a high dynamic range RGB camera (Tier IV C1 Camera)
+  - part: sensors/imu
+    label: IMU
+    source: arxiv_org
+    quote: the system is equipped with a wireless emergency stop, power relay, diode, LiDAR/IMU, and RGB camera
+models:
+  - label: reinforcement learning locomotion policy
+    source: arxiv_org
+    quote: policies trained in IsaacGym are verified in MuJoCo and deployed to the actual hardware using common Python scripts
+software:
+  - part: software/ros
+    label: ROS
+    source: arxiv_org
+    quote: It also includes launch programs for the LiDARs and camera, which can be visualized using ROS and Rviz.
+  - label: elevation mapping
+    where: perception from the LiDARs and RGB camera
+    source: arxiv_org
+    quote: For perception, elevation mapping [26] is employed
+  - label: FAST_LIO
+    where: listed under Software Dependencies
+    source: github_com_readme
+    quote: "[FAST_LIO](https://github.com/tongtybj/FAST_LIO/tree/PR/odometry)"
 documents:
   - kind: paper
     title: "MEVIUS2: Practical Open-Source Quadruped Robot with Sheet Metal Welding and Multimodal Perception"

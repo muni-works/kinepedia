@@ -90,11 +90,13 @@ prices:
     availability: in_stock
     note: Knoxlabs reseller listing 'LimX Luna Interactive Humanoid Robot'
 chips:
-  - label: RK3588
+  - part: chips/rk3588
+    label: RK3588
     where: Motion Control
     source: limxdynamics_com
     quote: Compute (Chip/RAM/Storage) Motion Control RK3588 / 16G / 256G Perception RK3588 / 8G / 32G
-  - label: RK3588
+  - part: chips/rk3588
+    label: RK3588
     where: Perception
     source: limxdynamics_com
     quote: Compute (Chip/RAM/Storage) Motion Control RK3588 / 16G / 256G Perception RK3588 / 8G / 32G
@@ -102,7 +104,8 @@ sensors:
   - label: Self-Developed IMU
     source: limxdynamics_com
     quote: Sensors Self-Developed IMU 6-Axis 6-Axis
-  - label: RGB Camera
+  - part: sensors/rgb-camera
+    label: RGB Camera
     where: marked standard with a tick icon
     source: limxdynamics_com
     quote: Sensors Self-Developed IMU 6-Axis 6-Axis RGB Camera

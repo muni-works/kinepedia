@@ -13,7 +13,26 @@ sources:
     url: https://github.com/AlexanderKoch-Koch/low_cost_robot
     type: vendor
     retrieved: 2026-11-30
+  github_com_readme:
+    url: https://github.com/AlexanderKoch-Koch/low_cost_robot/blob/0602b0c1e6a67d8f6ab96f81d1378639018d98af/README.md
+    type: vendor
+    retrieved: 2026-12-07
 specs: {}
+software:
+  - part: software/dynamixel-sdk
+    label: Dynamixel SDK
+    source: github_com_readme
+    quote: The robot arm can be controlled with the Dynamixel SDK
+  - part: software/dynamixel-wizard
+    label: Dynamixel Wizard
+    where: motor setup
+    source: github_com_readme
+    quote: Scan each motor individually with Dynamixel Wizard
+  - part: software/mujoco
+    label: MuJoCo
+    where: simulation
+    source: github_com_readme
+    quote: A basic simulation environment in MuJoCo is available by running `simulation.py`.
 documents:
   - kind: repository
     title: low_cost_robot

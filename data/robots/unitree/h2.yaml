@@ -126,19 +126,23 @@ chips:
   - label: 2070 TOPS chip
     source: unitree_com
     quote: Powered by a 2070 TOPS chip, it supports diverse intelligent models
-  - label: Intel Core i5
+  - part: chips/intel-core-i5
+    label: Intel Core i5
     where: PC1, platform capabilities
     source: unitree_com
     quote: Basic Computing Power PC1：Intel Core i5（Platform Capabilities） PC1：Intel Core i5（Platform Capabilities） PC2：Intel Core i7（Custom Development）
-  - label: Intel Core i7
+  - part: chips/intel-core-i7
+    label: Intel Core i7
     where: H2 EDU only; PC2, custom development
     source: unitree_com
     quote: Basic Computing Power PC1：Intel Core i5（Platform Capabilities） PC1：Intel Core i5（Platform Capabilities） PC2：Intel Core i7（Custom Development）
-  - label: Jetson ThorT5000 computing module
+  - part: chips/jetson-thor
+    label: Jetson ThorT5000 computing module
     where: H2 EDU; optional PC3
     source: support_unitree_com_gmsl
     quote: PC3 is the Jetson ThorT5000 computing module. 1. The H2 edu robot offers PC3 as an optional accessory.
-  - label: Jetson Orin NX（16GB）
+  - part: chips/jetson-orin-nx
+    label: Jetson Orin NX（16GB）
     maker: NVIDIA
     where: optional development computing unit (PC4)
     source: support_unitree_com_about
@@ -151,11 +155,13 @@ sensors:
     where: H2 EDU; optional, connected externally, needs PC3
     source: support_unitree_com_gmsl
     quote: The H2 edu robot offers PC3 as an optional accessory. Its binocular camera remains a network camera, and GMSL cameras such as wrist cameras can be externally connected.
-  - label: Four-microphone array
+  - part: sensors/microphone-array
+    label: Four-microphone array
     where: upper body
     source: support_unitree_com_vui
     quote: Four-microphone array, microphone spacing 30mm (quasi-linear, MEMS microphone)
-  - label: IMU
+  - part: sensors/imu
+    label: IMU
     source: support_unitree_com_basic_services
     quote: IMUState_ H2 IMU Status
 models:
@@ -168,30 +174,37 @@ models:
     source: support_unitree_com_vui
     quote: TTS (Text-to-Speech), local offline synthesis with optional voice characters, supporting both Chinese and English.
 software:
-  - label: DDS
+  - part: software/dds
+    label: DDS
     source: support_unitree_com_sdk_overview
     quote: H2 uses DDS as the message middleware
-  - label: Unitree SDK2
+  - part: software/unitree-sdk2
+    label: Unitree SDK2
     maker: Unitree
     source: support_unitree_com_quick_development
     quote: This article introduces how to quickly get started with H2 development using the Unitree SDK2.
-  - label: Ubuntu 22.04
+  - part: software/ubuntu
+    label: Ubuntu 22.04
     where: onboard user development unit
     source: support_unitree_com_quick_development
     quote: You can also use the onboard user development unit (Ubuntu 22.04).
-  - label: ROS2 Foxy/Humble
+  - part: software/ros-2
+    label: ROS2 Foxy/Humble
     where: recommended development environment; dependency of Unitree ROS2, not of Unitree SDK2
     source: support_unitree_com_quick_development
     quote: "ROS2 Foxy/Humble [2]"
-  - label: Jetpack JP7.0 and JP7.1
+  - part: software/jetpack
+    label: Jetpack JP7.0 and JP7.1
     where: optional PC3 (Jetson Thor)
     source: support_unitree_com_gmsl
     quote: confirm the Jetpack version compatible with the current PC3. JP7.0 and JP7.1 are supported.
-  - label: Unitree RL Mjlab
+  - part: software/unitree-rl-mjlab
+    label: Unitree RL Mjlab
     maker: Unitree
     source: github_com_unitree_rl_mjlab
     quote: currently supporting Unitree GO2, A2, AS2, G1, R1, H1_2, H2 and H2X.
-  - label: xr_teleoperate
+  - part: software/xr-teleoperate
+    label: xr_teleoperate
     maker: Unitree
     source: github_com_xr_teleoperate
     quote: support H2 robot

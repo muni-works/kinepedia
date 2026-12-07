@@ -13,6 +13,10 @@ sources:
     url: https://www.realbotix.com/series-1
     type: vendor
     retrieved: 2026-11-30
+  realbotix_com_pricing:
+    url: https://www.realbotix.com/pricing
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   dof:
     - value: 39
@@ -47,4 +51,25 @@ prices:
     seller: Realbotix
     availability: preorder
     note: plus monthly AI subscription; ships 2027
+sensors:
+  - label: Dual cameras
+    source: realbotix_com
+    quote: Dual cameras Sees in depth, the way your eyes do.
+  - label: Four microphones
+    source: realbotix_com
+    quote: Four microphones Built to hear you clearly.
+models:
+  - label: Realbotix AI models
+    maker: Realbotix
+    where: tier depends on the monthly AI plan
+    source: realbotix_com_pricing
+    quote: Base Realbotix AI models ... Smartest Realbotix AI models
+software:
+  - label: Realbotix App
+    source: realbotix_com
+    quote: Shape its personality in the Realbotix App to suit you.
+  - label: Vinci Vision System
+    where: optional upgrade
+    source: realbotix_com
+    quote: Optional upgrade Vinci Vision System Your Realbotix Series 1 humanoid knows your face, meets your eyes, and notices how you’re feeling.
 notes: Lifelike social humanoid with silicone skin; vendor does not state whether it walks (28x28 in footprint) — likely stationary. Tabletop bust version excluded.

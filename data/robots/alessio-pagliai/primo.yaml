@@ -13,6 +13,18 @@ sources:
     url: https://github.com/AlessioPagliai/primo
     type: vendor
     retrieved: 2026-11-30
+  github_com_readme:
+    url: https://github.com/AlessioPagliai/primo/blob/6060390b3390fab388968b0a30ba4f92f2e05bbd/README.md
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_scheme:
+    url: https://github.com/AlessioPagliai/primo/blob/6060390b3390fab388968b0a30ba4f92f2e05bbd/electrical/scheme.md
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_bom:
+    url: https://github.com/AlessioPagliai/primo/blob/6060390b3390fab388968b0a30ba4f92f2e05bbd/bom/bom.csv
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1400
@@ -50,6 +62,59 @@ specs:
       quote: 48 V 13S2P Li-ion 421 Wh
       conditions:
         note: design
+chips:
+  - part: chips/jetson-thor
+    label: NVIDIA Jetson AGX Thor Developer Kit
+    where: design; not built yet
+    source: github_com_bom
+    quote: Only onboard computer for perception, policy, state estimation and the 250 Hz RobStride target-refresh process.
+  - label: T5000 module
+    where: inside the Jetson AGX Thor Developer Kit; design, not built yet
+    source: github_com_bom
+    quote: T5000 module power configurable from 40 to 130 W.
+sensors:
+  - label: RealSense D436
+    where: head camera; design, not built yet
+    source: github_com_scheme
+    quote: RealSense D436 head camera (USB 3, direct; keep off the hub)
+  - part: sensors/imu
+    label: IMU
+    where: inside the RealSense D436; design, not built yet
+    source: github_com_bom
+    quote: RealSense D436 depth camera with RGB and IMU
+  - label: MOT0110_0 PhidgetSpatial Precision 3/3/3
+    maker: Phidgets
+    where: pelvis IMU; design, not built yet
+    source: github_com_bom
+    quote: Phidgets MOT0110_0 PhidgetSpatial Precision 3/3/3 pelvis IMU
+  - label: onboard microphone
+    where: on the Waveshare USB TO AUDIO sound card; design, not built yet
+    source: github_com_bom
+    quote: one USB 2.0 audio device with an onboard microphone, stereo codec and PH2.0 speaker connector
+models:
+  - label: kneehard_model_2999.pt
+    where: walking policy trained in simulation; not yet ready for the real robot
+    source: github_com_readme
+    quote: the policy `kneehard_model_2999.pt` with the exact parameters it was trained with
+software:
+  - part: software/isaac-sim
+    label: Isaac Sim 5.1
+    where: walking-policy training in simulation
+    source: github_com_readme
+    quote: Walking is trained in Isaac Sim 5.1 / Isaac Lab 2.3.2 with RSL-RL PPO
+  - part: software/isaac-lab
+    label: Isaac Lab 2.3.2
+    where: walking-policy training in simulation
+    source: github_com_readme
+    quote: Walking is trained in Isaac Sim 5.1 / Isaac Lab 2.3.2 with RSL-RL PPO
+  - label: RSL-RL PPO
+    where: walking-policy training in simulation
+    source: github_com_readme
+    quote: Walking is trained in Isaac Sim 5.1 / Isaac Lab 2.3.2 with RSL-RL PPO
+  - label: SocketCAN
+    where: CAN buses to the motors; design, not built yet
+    source: github_com_bom
+    quote: Use the STM32F072 CANable-MKS 1.0-compatible isolated model with candleLight/gs_usb and SocketCAN
 documents:
   - kind: repository
     title: primo

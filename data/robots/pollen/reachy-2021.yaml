@@ -66,7 +66,8 @@ chips:
     where: torso, full/starter kit
     source: pollen_robotics_github_io_torso_specs
     quote: Powerful internal computer NUC intel i3 dual-core 2.1Ghz with 8Go DDR4 and 256Go SSD (NUC8i3PN)
-  - label: intel i7 quad core
+  - part: chips/intel-core-i7
+    label: intel i7 quad core
     where: torso, computer boost option
     source: pollen_robotics_github_io_torso_specs
     quote: 'With computer boost option: intel i7 quad core, 16 Go DDR4, 512 go SSD'
@@ -80,7 +81,8 @@ sensors:
     where: head, full/starter kit
     source: pollen_robotics_github_io_head_specs
     quote: 'Dual 1080p@30fps camera with motorized zoom (FOV 65° to 125°), associated with 2 optical lenses'
-  - label: ReSpeaker Mic Array v2.0
+  - part: sensors/respeaker-mic-array-v2
+    label: ReSpeaker Mic Array v2.0
     maker: Seeed Studio
     where: torso, full/starter kit
     source: pollen_robotics_github_io_torso_specs
@@ -89,7 +91,8 @@ sensors:
     where: gripper
     source: pollen_robotics_github_io_gripper_specs
     quote: Includes a micro load cell 0.78 Kg
-  - label: RP Lidar S2
+  - part: sensors/rplidar-s2
+    label: RP Lidar S2
     where: mobile base
     source: pollen_robotics_github_io_mobile_base_specs
     quote: 'RP Lidar S2 (30m radius distance, 32k measurments/s, 0.12° angle resolution, resistance to sunlight…)'
@@ -98,7 +101,8 @@ sensors:
     source: pollen_robotics_github_io_mobile_base_specs
     quote: Hall Sensors and IMU on each wheel
 software:
-  - label: ROS2 Foxy
+  - part: software/ros-2
+    label: ROS2 Foxy
     source: pollen_robotics_github_io_software
     quote: We are using ROS (Robotics Operating System), more precisely the ROS2 Foxy distribution
   - label: reachy_sdk

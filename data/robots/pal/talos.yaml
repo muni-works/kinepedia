@@ -67,12 +67,14 @@ specs:
       conditions:
         note: walking; 3 h stand-by
 chips:
-  - label: Intel Core i7
+  - part: chips/intel-core-i7
+    label: Intel Core i7
     where: x2, control and multimedia PC
     source: pal_robotics_com_2
     quote: Intel Core i7 (x2) control and multimedia PC (COM Express Type-6)
 sensors:
-  - label: 6 axis F/T sensor
+  - part: sensors/force-torque-sensor
+    label: 6 axis F/T sensor
     where: both ankles and wrists
     source: pal_robotics_com_2
     quote: Force/Torque sensors (x4) 6 axis F/T sensor (in both ankles and wrists)
@@ -92,26 +94,32 @@ sensors:
     source: pal_robotics_com_2
     quote: Depth 640x480 at 30 fps, 0.4-8m range
 software:
-  - label: Ubuntu LTS
+  - part: software/ubuntu
+    label: Ubuntu LTS
     source: pal_robotics_com_2
     quote: OS Ubuntu LTS, Linux RT Preempt
-  - label: Linux RT Preempt
+  - part: software/preempt-rt
+    label: Linux RT Preempt
     source: pal_robotics_com_2
     quote: OS Ubuntu LTS, Linux RT Preempt
-  - label: ROS
+  - part: software/ros
+    label: ROS
     source: pal_robotics_com_2
     quote: Middleware ROS, OROCOS
   - label: OROCOS
     source: pal_robotics_com_2
     quote: Middleware ROS, OROCOS
-  - label: Gazebo
+  - part: software/gazebo
+    label: Gazebo
     where: simulation
     source: pal_robotics_com_2
     quote: Simulation Gazebo simulation and URDF model
-  - label: ros_control
+  - part: software/ros-control
+    label: ros_control
     source: pal_robotics_com_2
     quote: Control Real-time ros_control loop at +1 kHz
-  - label: 'MoveIt!'
+  - part: software/moveit
+    label: 'MoveIt!'
     source: pal_robotics_com_2
     quote: 'Planning MoveIt!'
 documents:

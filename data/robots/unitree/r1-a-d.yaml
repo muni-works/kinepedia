@@ -134,11 +134,13 @@ chips:
     source: unitree_com
     quote: High-Computing Module Multiple brands and models available such as Orin(40-100TOPS), etc.
 sensors:
-  - label: Unitree L2 LiDAR
+  - part: sensors/unitree-l2
+    label: Unitree L2 LiDAR
     where: chassis
     source: support_unitree_com_lidar_services
     quote: Standard and Smart edition devices are equipped with the Unitree L2 LiDAR; Flagship edition devices are equipped with the Mid-360 LiDAR.
-  - label: Mid-360 LiDAR
+  - part: sensors/livox-mid-360
+    label: Mid-360 LiDAR
     where: chassis
     source: support_unitree_com_lidar_services
     quote: Standard and Smart edition devices are equipped with the Unitree L2 LiDAR; Flagship edition devices are equipped with the Mid-360 LiDAR.
@@ -150,10 +152,12 @@ sensors:
     where: optional
     source: unitree_com
     quote: Chassis LiDAR + Binocular Camera + Optional Wrist Camera
-  - label: 4-microphone array
+  - part: sensors/microphone-array
+    label: 4-microphone array
     source: support_unitree_com_about
     quote: voice interaction system (4-microphone array + dual speakers)
-  - label: Dual encoder (arm)
+  - part: sensors/dual-encoder
+    label: Dual encoder (arm)
     where: arm joints
     source: unitree_com
     quote: Joint Encoder Dual encoder (arm) Dual encoder (arm) Dual encoder (arm) Dual encoder (arm)
@@ -163,17 +167,21 @@ models:
     source: support_unitree_com_voice_assistant
     quote: The R1-A-D device has been connected to the GPT model (with the chat go firmware version ≥ 1.9.5.21).
 software:
-  - label: DDS
+  - part: software/dds
+    label: DDS
     source: support_unitree_com_sdk_overview
     quote: R1-A-D uses DDS as the message middleware
-  - label: ROS2
+  - part: software/ros-2
+    label: ROS2
     source: support_unitree_com_architecture
     quote: The DDS IDL is compatible with ROS2 (requires selecting an appropriate RMW). The EDU version can call interfaces via DDS or ROS2.
-  - label: unitree_sdk2
+  - part: software/unitree-sdk2
+    label: unitree_sdk2
     maker: Unitree
     source: support_unitree_com_quick_development
     quote: This document provides a guide on how to quickly develop applications for the R1-A-D robot using the unitree_sdk2
-  - label: unitree_sim_isaaclab
+  - part: software/unitree-sim-isaaclab
+    label: unitree_sim_isaaclab
     maker: Unitree
     where: R1-A7-D
     source: github_com_unitree_sim_isaaclab

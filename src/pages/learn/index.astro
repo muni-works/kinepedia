@@ -9,7 +9,7 @@ import { published } from "../../lib/topics";
 import { actuators, shortVendor } from "../../lib/data";
 import { headline, topTorque } from "../../lib/headline";
 import { TERMS } from "../../lib/glossary";
-import { guideHref, topicHref, ACTUATORS, GLOSSARY } from "../../lib/routes";
+import { guideHref, topicHref, ACTUATORS, GLOSSARY, COMPARE } from "../../lib/routes";
 
 const lists = published.map((t) => ({ label: t.title, value: String(actuators.filter(t.match).length), href: topicHref(t.slug) }));
 // the sizer searches these: top torque, no-load speed and mass, from the headline values
@@ -62,6 +62,8 @@ const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
         </form>
         <script type="application/json" id="sizer-data" set:html={JSON.stringify(pool)} />
       </div>
+
+      <RailList title="Compare" links={[{ label: "Put actuators side by side →", href: COMPARE }]} />
 
       <RailList title="Ready-made lists" note="actuators" rows={lists} />
 

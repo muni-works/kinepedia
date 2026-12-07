@@ -67,27 +67,33 @@ chips:
     where: main controller
     source: emanual_robotis_com
     quote: Main Controller INTEL NUC i3 Intel Core i3 processor dual core
-  - label: OpenCR
+  - part: chips/opencr
+    label: OpenCR
     where: sub controller
     source: emanual_robotis_com
     quote: Sub Controller OpenCR
 sensors:
-  - label: Logitech C920 HD Pro Webcam
+  - part: sensors/logitech-c920
+    label: Logitech C920 HD Pro Webcam
     source: emanual_robotis_com
     quote: Camera Logitech C920 HD Pro Webcam
-  - label: IMU Sensor
+  - part: sensors/imu
+    label: IMU Sensor
     source: emanual_robotis_com
     quote: IMU Sensor 3-Axis Gyroscope, 3-Axis Accelerometer, 3-Axis Magnetometer
 software:
-  - label: Linux (64-bit)
+  - part: software/linux
+    label: Linux (64-bit)
     where: development environment
     source: emanual_robotis_com
     quote: 'OS : Linux (64-bit) C++, ROS2, DYNAMIXEL SDK'
-  - label: ROS2
+  - part: software/ros-2
+    label: ROS2
     where: development environment
     source: emanual_robotis_com
     quote: 'OS : Linux (64-bit) C++, ROS2, DYNAMIXEL SDK'
-  - label: DYNAMIXEL SDK
+  - part: software/dynamixel-sdk
+    label: DYNAMIXEL SDK
     where: development environment
     source: emanual_robotis_com
     quote: 'OS : Linux (64-bit) C++, ROS2, DYNAMIXEL SDK'

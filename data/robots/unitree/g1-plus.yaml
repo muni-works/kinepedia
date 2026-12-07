@@ -77,17 +77,20 @@ chips:
   - label: 8-Core high-performance CPU
     source: unitree_com
     quote: Basic Computing Power 8-Core high-performance CPU 8-Core high-performance CPU
-  - label: Jetson Orin NX
+  - part: chips/jetson-orin-nx
+    label: Jetson Orin NX
     maker: NVIDIA
     where: EDU version only; development computing unit (PC2)
     source: support_unitree_com_about
     quote: Model Jetson Orin NX CPU Arm® Cortex®-A78AE
-  - label: NVIDIA Jetson Thor module (T5000)
+  - part: chips/jetson-thor
+    label: NVIDIA Jetson Thor module (T5000)
     where: optional Thor backpack
     source: support_unitree_com_thor_backpack
     quote: The G1+ Thor backpack (model G1-Plus-Thor) is a high-performance computing unit based on the NVIDIA Jetson Thor module (T5000).
 sensors:
-  - label: binocular camera
+  - part: sensors/stereo-camera
+    label: binocular camera
     where: head
     source: support_unitree_com_about
     quote: The G1+ head is equipped with a binocular camera
@@ -95,7 +98,8 @@ sensors:
     where: chest
     source: unitree_com
     quote: Sensing Sensors Binocular camera+chest wide-angle camera+3D laser radar Binocular camera+chest wide-angle camera+3D laser radar
-  - label: LIVOX-MID360 LiDAR
+  - part: sensors/livox-mid-360
+    label: LIVOX-MID360 LiDAR
     where: head
     source: support_unitree_com_about
     quote: The G1+ head is equipped with the LIVOX-MID360 LiDAR
@@ -110,7 +114,8 @@ sensors:
     where: optional
     source: unitree_com
     quote: Supports external wireless microphones
-  - label: Dual encoders
+  - part: sensors/dual-encoder
+    label: Dual encoders
     where: joints
     source: unitree_com
     quote: Joint Encoder Dual encoders Dual encoders

@@ -1,0 +1,71 @@
+// The part tables (/chips/, /sensors/, /models/, /software/): one row per part, with
+// the robots whose own sources name it. Robots list these parts under the label their source
+// uses; a part record gathers the labels that mean the same thing (scripts/link-parts.ts).
+import { parts, robotRecords, type Part, type PartKind, type RobotPart } from "./data";
+import { robots } from "./robots";
+import { robotHref } from "./routes";
+import type { Column, Facet, Row, SortOption } from "./kit";
+
+export const PART_KINDS: { kind: PartKind; title: string; one: string; lede: string }[] = [
+  { kind: "chips", title: "Chips", one: "chip", lede: "The processors and compute modules robots carry, and which robots carry them." },
+  { kind: "sensors", title: "Sensors", one: "sensor", lede: "The cameras, lidar and other sensors robots carry, and which robots carry them." },
+  { kind: "models", title: "Models", one: "model", lede: "The AI models robots run, and which robots run them." },
+  { kind: "software", title: "Software", one: "software", lede: "The operating systems, middleware and SDKs robots run, and which robots run them." },
+];
+
+export const PART_COLUMNS = (title: string): Column[] => [
+  { key: "name", label: title.replace(/s$/, ""), align: "text", role: "name", sort: "asc" },
+  { key: "maker", label: "Maker", align: "text", role: "vendor", sort: "asc" },
+  { key: "robots", label: "Robots", sort: "desc" },
+  { key: "used", label: "Used in", align: "text" },
+];
+export const PART_FACETS: Facet[] = [{ key: "maker", label: "Maker", kind: "set" }];
+export const PART_SORTS: SortOption[] = [
+  { key: "robots", label: "Robots", first: "desc" },
+  { key: "name", label: "Name", first: "asc" },
+];
+export const PART_SORT = { key: "robots", dir: "desc" } as const;
+
+const slugOf = new Map(robots.map((r) => [r.record!.id, r] as const));
+
+/** every use of a part: the robot and the entry that names it */
+export const usesOf = (part: Part) =>
+  robotRecords.flatMap((rec) => ((rec[part.kind] ?? []) as RobotPart[]).filter((e) => e.part === part.id).map((entry) => ({ rec, entry })));
+
+type Use = { rec: (typeof robotRecords)[number]; entry: RobotPart };
+
+const rowOf = (id: string, name: string, maker: string | undefined, uses: Use[]): Row => {
+  // one link per robot, its tooltip the labels and places its sources give
+  const byRobot = new Map<string, { text: string; href: string; title: string }>();
+  for (const { rec, entry } of uses) {
+    const r = slugOf.get(rec.id);
+    if (!r) continue;
+    const note = [entry.label, entry.where].filter(Boolean).join(" · ");
+    const prev = byRobot.get(rec.id);
+    byRobot.set(rec.id, { text: r.name, href: `${robotHref(r.slug)}#on-board`, title: prev ? `${prev.title}; ${note}` : note });
+  }
+  const links = [...byRobot.values()].sort((a, b) => a.text.localeCompare(b.text));
+  return {
+    id,
+    name,
+    cells: { name, maker: maker ?? null, robots: links.length || null, used: links.length ? { links } : null },
+    data: { name: [name, maker, ...links.map((l) => l.text)].filter(Boolean).join(" "), maker: maker ?? "", robots: links.length },
+  };
+};
+
+/** One row per part record, then one per label no part record claims (grouped by the label as written). */
+export const partRows = (kind: PartKind): Row[] => {
+  const known = parts.filter((p) => p.kind === kind).map((p) => rowOf(p.id, p.name, p.maker, usesOf(p)));
+  const loose = new Map<string, Use[]>();
+  for (const rec of robotRecords)
+    for (const entry of (rec[kind] ?? []) as RobotPart[]) {
+      if (entry.part) continue;
+      const key = entry.label.trim().toLowerCase();
+      loose.set(key, [...(loose.get(key) ?? []), { rec, entry }]);
+    }
+  const rest = [...loose.entries()].map(([key, uses]) => {
+    const makers = new Set(uses.map((u) => u.entry.maker).filter(Boolean));
+    return rowOf(`label-${key.replace(/[^a-z0-9]+/g, "-")}`, uses[0].entry.label, makers.size === 1 ? [...makers][0] : undefined, uses);
+  });
+  return [...known, ...rest].filter((r) => r.cells.robots);
+};

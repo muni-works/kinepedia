@@ -23,6 +23,16 @@ specs:
       quote: each providing up to 25 Nm peak torque
       conditions:
         note: per hip actuator (T-motor AK80-9 with Dephy FASTER driver)
+chips:
+  - part: chips/raspberry-pi-5
+    label: Raspberry Pi 5 (8 GB RAM)
+    source: arxiv_org
+    quote: The control algorithm ran on a Raspberry Pi 5 (8 GB RAM) at 250 Hz.
+sensors:
+  - label: Microstrain 3DM-GX5 AHRS
+    where: thigh bands (left/right) and waist belt; three units
+    source: arxiv_org
+    quote: Three IMUs (Microstrain 3DM-GX5 AHRS) were attached to the thigh bands (left/right) and waist belt (torso)
 documents:
   - kind: paper
     title: Versatile Exoskeleton Control Supports Elderly Joint Energetics During Hip-Intensive Tasks
