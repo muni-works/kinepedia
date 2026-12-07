@@ -73,8 +73,9 @@ const links = KIND_ORDER.flatMap((kind) => {
   return ofKind.map((l, i) => {
     if (i > 0) return { url: l.url, text: `${LINK_LABEL[kind]} · ${qualifier(l.url, kind, ofKind[0].url)}` };
     if (kind !== "store" || ofKind.length > 1) return { url: l.url, text: LINK_LABEL[kind] };
+    // a lone store is named only by its marketplace or region
     const q = qualifier(l.url, kind, l.url);
-    return { url: l.url, text: q === host(l.url) ? "Store" : `Store · ${q}` };
+    return { url: l.url, text: ["AliExpress", "Taobao", "Amazon", "US", "Japan", "China"].includes(q) ? `Store · ${q}` : "Store" };
   });
 });
 

@@ -638,14 +638,14 @@ const MATCHUPS = [
             h("div", { class: "c-frame" }, d.photo ? h("img", { src: d.photo, alt: "" }) : h("div", { class: "none" }, "no photo")),
             h("div", {}, h("a", { class: "c-name", href: actuatorHref(d.id) }, h("span", {}, d.vendor), model(d)), h("div", { class: "c-tags" }, ...d.tags.map((t) => h("span", { class: "k-chip" }, t)))),
           ),
-          h("div", { class: "c-foot" }, h("span", {}, wins[i] ? `best in ${wins[i]} ${wins[i] === 1 ? "row" : "rows"}` : "best in no rows"), removeButton(d)),
+          h("div", { class: "c-foot" }, h("span", {}, items.length < 2 ? "" : wins[i] ?`best in ${wins[i]} ${wins[i] === 1 ? "row" : "rows"}` : "best in no rows"), removeButton(d)),
         ),
       );
       miniCells.push(h("div", {}, h("a", { href: actuatorHref(d.id) }, h("span", {}, `${d.vendor} `), model(d))));
     });
     while (head.children.length < columns + 1) head.append(h("th", { scope: "col" }));
     table.tHead!.replaceChildren(head);
-    table.style.minWidth = `${180 + columns * 170}px`;
+    table.style.minWidth = `${180 + columns * 150}px`;
     mini.style.gridTemplateColumns = `180px repeat(${columns}, minmax(0, 1fr))`;
     mini.replaceChildren(...miniCells);
 
