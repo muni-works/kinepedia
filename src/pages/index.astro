@@ -60,9 +60,9 @@ const chartTitle = (d: typeof robotData) => `${d.metrics[d.y].label} vs ${d.metr
         <div class="k-bar"><span>Size a joint</span></div>
         <div class="h-joint-body">
           <div class="h-joint-grid">
-            <label for="jt">Torque the joint needs</label><input id="jt" class="k-in" type="text" inputmode="decimal" placeholder="N·m" />
-            <label for="js">Top speed</label><input id="js" class="k-in" type="text" inputmode="decimal" placeholder="rpm" />
-            <label for="jm">Heaviest it can be</label><input id="jm" class="k-in" type="text" inputmode="decimal" placeholder="g" />
+            <label for="jt">Torque the joint needs</label><input id="jt" name="peak_min" class="k-in" type="text" inputmode="decimal" placeholder="N·m" />
+            <label for="js">Top speed</label><input id="js" name="speed_min" class="k-in" type="text" inputmode="decimal" placeholder="rpm" />
+            <label for="jm">Heaviest it can be</label><input id="jm" name="mass_max" class="k-in" type="text" inputmode="decimal" placeholder="g" />
           </div>
           <button class="k-btn k-ink h-joint-go" type="submit">Find actuators that fit →</button>
         </div>
