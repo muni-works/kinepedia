@@ -13,6 +13,46 @@ sources:
     url: https://www.unitree.com/H2
     type: vendor
     retrieved: 2026-11-30
+  support_unitree_com_about:
+    url: https://doc-cdn.unitree.com/25/1061/en/25_1061_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H2_developer/About_H2
+  support_unitree_com_gmsl:
+    url: https://doc-cdn.unitree.com/25/1576/en/25_1576_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H2_developer/H2Plus%20GMSL%20camera
+  support_unitree_com_vui:
+    url: https://doc-cdn.unitree.com/25/1126/en/25_1126_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H2_developer/VuiClient_Service
+  support_unitree_com_basic_services:
+    url: https://doc-cdn.unitree.com/25/1132/en/25_1132_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H2_developer/basic_services_interface
+  support_unitree_com_sdk_overview:
+    url: https://doc-cdn.unitree.com/25/1105/en/25_1105_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H2_developer/sdk_overview
+  support_unitree_com_quick_development:
+    url: https://doc-cdn.unitree.com/25/1107/en/25_1107_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H2_developer/quick_development
+  github_com_unitree_rl_mjlab:
+    url: https://raw.githubusercontent.com/unitreerobotics/unitree_rl_mjlab/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/unitree_rl_mjlab
+  github_com_xr_teleoperate:
+    url: https://raw.githubusercontent.com/unitreerobotics/xr_teleoperate/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/xr_teleoperate
 specs:
   height_mm:
     - value: 1820
@@ -82,6 +122,79 @@ prices:
     seller: Unitree (vendor page)
     availability: unknown
     note: H2 base; also listed in shop.unitree.com at 29900.00 but marked unavailable ("available":false); EDU is Contact Sales
+chips:
+  - label: 2070 TOPS chip
+    source: unitree_com
+    quote: Powered by a 2070 TOPS chip, it supports diverse intelligent models
+  - label: Intel Core i5
+    where: PC1, platform capabilities
+    source: unitree_com
+    quote: Basic Computing Power PC1：Intel Core i5（Platform Capabilities） PC1：Intel Core i5（Platform Capabilities） PC2：Intel Core i7（Custom Development）
+  - label: Intel Core i7
+    where: H2 EDU only; PC2, custom development
+    source: unitree_com
+    quote: Basic Computing Power PC1：Intel Core i5（Platform Capabilities） PC1：Intel Core i5（Platform Capabilities） PC2：Intel Core i7（Custom Development）
+  - label: Jetson ThorT5000 computing module
+    where: H2 EDU; optional PC3
+    source: support_unitree_com_gmsl
+    quote: PC3 is the Jetson ThorT5000 computing module. 1. The H2 edu robot offers PC3 as an optional accessory.
+  - label: Jetson Orin NX（16GB）
+    maker: NVIDIA
+    where: optional development computing unit (PC4)
+    source: support_unitree_com_about
+    quote: Computing Module Jetson Thor（T5000） Jetson Orin NX（16GB）
+sensors:
+  - label: Humanoid Binocular Camera with Wide Field of View
+    source: unitree_com
+    quote: Sensing Sensor Humanoid Binocular Camera with Wide Field of View Humanoid Binocular Camera with Wide Field of View
+  - label: GMSL cameras such as wrist cameras
+    where: H2 EDU; optional, connected externally, needs PC3
+    source: support_unitree_com_gmsl
+    quote: The H2 edu robot offers PC3 as an optional accessory. Its binocular camera remains a network camera, and GMSL cameras such as wrist cameras can be externally connected.
+  - label: Four-microphone array
+    where: upper body
+    source: support_unitree_com_vui
+    quote: Four-microphone array, microphone spacing 30mm (quasi-linear, MEMS microphone)
+  - label: IMU
+    source: support_unitree_com_basic_services
+    quote: IMUState_ H2 IMU Status
+models:
+  - label: ASR (Automatic Speech Recognition)
+    where: local offline
+    source: support_unitree_com_vui
+    quote: ASR (Automatic Speech Recognition), default non-streaming model, local offline.
+  - label: TTS (Text-to-Speech)
+    where: local offline
+    source: support_unitree_com_vui
+    quote: TTS (Text-to-Speech), local offline synthesis with optional voice characters, supporting both Chinese and English.
+software:
+  - label: DDS
+    source: support_unitree_com_sdk_overview
+    quote: H2 uses DDS as the message middleware
+  - label: Unitree SDK2
+    maker: Unitree
+    source: support_unitree_com_quick_development
+    quote: This article introduces how to quickly get started with H2 development using the Unitree SDK2.
+  - label: Ubuntu 22.04
+    where: onboard user development unit
+    source: support_unitree_com_quick_development
+    quote: You can also use the onboard user development unit (Ubuntu 22.04).
+  - label: ROS2 Foxy/Humble
+    where: recommended development environment; dependency of Unitree ROS2, not of Unitree SDK2
+    source: support_unitree_com_quick_development
+    quote: "ROS2 Foxy/Humble [2]"
+  - label: Jetpack JP7.0 and JP7.1
+    where: optional PC3 (Jetson Thor)
+    source: support_unitree_com_gmsl
+    quote: confirm the Jetpack version compatible with the current PC3. JP7.0 and JP7.1 are supported.
+  - label: Unitree RL Mjlab
+    maker: Unitree
+    source: github_com_unitree_rl_mjlab
+    quote: currently supporting Unitree GO2, A2, AS2, G1, R1, H1_2, H2 and H2X.
+  - label: xr_teleoperate
+    maker: Unitree
+    source: github_com_xr_teleoperate
+    quote: support H2 robot
 documents:
   - kind: manual
     title: H2 User Manual V1.1

@@ -13,7 +13,24 @@ sources:
     url: https://github.com/kscalelabs/kbot
     type: vendor
     retrieved: 2026-11-30
+  github_com_kos_kbot_cargo:
+    url: https://github.com/kscalelabs/kos-kbot/blob/00fea353dd058a4d84c6897bfc27fde92c165f6e/Cargo.toml
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_kos_kbot_readme:
+    url: https://github.com/kscalelabs/kos-kbot/blob/00fea353dd058a4d84c6897bfc27fde92c165f6e/README.md
+    type: vendor
+    retrieved: 2026-12-07
 specs: {}
+sensors:
+  - label: imu_hiwonder
+    where: 'default IMU feature in the K-Scale OS build; imu_hexmove and imu_bno055 are alternatives'
+    source: github_com_kos_kbot_cargo
+    quote: 'default = ["imu_hiwonder"]'
+software:
+  - label: K-Scale OS
+    source: github_com_kos_kbot_readme
+    quote: 'Welcome to the K-Scale OS build for the K-Bot!'
 documents:
   - kind: repository
     title: K-Bot

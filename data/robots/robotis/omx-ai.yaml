@@ -13,6 +13,22 @@ sources:
     url: https://www.generationrobots.com/en/404372-robotis-omx-ai-robotic-arm.html
     type: vendor
     retrieved: 2026-11-30
+  ai_robotis_com_hardware:
+    url: https://ai.robotis.com/omx/hardware_omx.html
+    type: vendor
+    retrieved: 2026-12-07
+  ai_robotis_com_introduction:
+    url: https://ai.robotis.com/omx/introduction_omx.html
+    type: vendor
+    retrieved: 2026-12-07
+  ai_robotis_com_prerequisites:
+    url: https://ai.robotis.com/omx/dataset_preparation_prerequisites_omx.html
+    type: vendor
+    retrieved: 2026-12-07
+  ai_robotis_com_software:
+    url: https://ai.robotis.com/omx/software_omx.html
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   dof:
     - value: 6
@@ -48,6 +64,30 @@ prices:
     seller: Generation Robots
     availability: unknown
     note: VAT incl. (€370.00 excl.); delivery within 3 to 4 weeks; listing does not say whether leader and follower are both included
+chips:
+  - label: OpenRB-150
+    where: x2, in the OMX-AI set
+    source: ai_robotis_com_hardware
+    quote: OpenRB-150 2
+sensors:
+  - label: wrist USB camera
+    where: wrist; not in the kit's included items, a USB camera connected to the user PC
+    source: ai_robotis_com_prerequisites
+    quote: 'Then, launch the wrist USB camera node:'
+software:
+  - label: ROS 2 Jazzy
+    where: on the user PC
+    source: ai_robotis_com_software
+    quote: Compute User PC ROS 2 Jazzy
+  - label: ros2_control
+    source: ai_robotis_com_software
+    quote: OMX uses ros2_control for modular, real-time control of its joints.
+  - label: ROBOTIS Physical AI Tools
+    source: ai_robotis_com_introduction
+    quote: Fully compatible with ROBOTIS Physical AI Tools and native LeRobot workflows.
+  - label: LeRobot
+    source: ai_robotis_com_introduction
+    quote: Fully compatible with ROBOTIS Physical AI Tools and native LeRobot workflows.
 documents:
   - kind: manual
     title: About OMX

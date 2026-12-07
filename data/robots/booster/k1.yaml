@@ -17,6 +17,18 @@ sources:
     url: https://www.booster.tech/booster-k1?target=en
     type: vendor
     retrieved: 2026-11-30
+  docs_booster_tech:
+    url: https://docs.booster.tech/docs/product-manual/k1/getting-started/specifications/
+    type: vendor
+    retrieved: 2026-12-07
+  docs_booster_tech_2:
+    url: https://docs.booster.tech/docs/product-manual/k1/getting-started/overview/
+    type: vendor
+    retrieved: 2026-12-07
+  docs_booster_tech_3:
+    url: https://docs.booster.tech/docs/developer-guide/open-source/booster-train/
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 950
@@ -70,6 +82,46 @@ prices:
     seller: Generation Robots
     availability: in_stock
     note: "'From' price (Geek version), VAT incl.; €7,500.00 VAT excl."
+chips:
+  - label: High-performance ARM Processor
+    where: Geek edition
+    source: docs_booster_tech
+    quote: Geek Education Professional Processor High-performance ARM Processor Jetson Orin NX 8GB Jetson AGX Orin 32GB
+  - label: Jetson Orin NX 8GB
+    where: Education edition
+    source: docs_booster_tech
+    quote: Geek Education Professional Processor High-performance ARM Processor Jetson Orin NX 8GB Jetson AGX Orin 32GB
+  - label: Jetson AGX Orin 32GB
+    where: Professional edition
+    source: docs_booster_tech
+    quote: Geek Education Professional Processor High-performance ARM Processor Jetson Orin NX 8GB Jetson AGX Orin 32GB
+sensors:
+  - label: Depth Camera
+    where: head
+    source: docs_booster_tech_2
+    quote: The depth camera and microphone array are located in the head.
+  - label: Microphone Array
+    where: head
+    source: docs_booster_tech
+    quote: Microphone Microphone Array Microphone Array Microphone Array
+  - label: 9-axis IMU
+    source: booster_tech
+    quote: With a stereo depth camera, a 9-axis IMU, a microphone array, and a speaker
+software:
+  - label: SDK
+    where: Python and C++
+    source: booster_tech
+    quote: SDK support for Python and C++, an Agent development framework, and open-source resources for simulation-based training
+  - label: Booster Studio
+    source: booster_tech
+    quote: From Agent development, simulation validation, and robot-state debugging to deployment on physical robots, Booster Studio brings the entire workflow together in one place.
+  - label: Booster App
+    source: booster_tech
+    quote: 'Booster App. Set up the robot''s network connection via Bluetooth, view live camera feeds and operating status, and control movement, common actions, and Agents.'
+  - label: booster_train
+    where: reinforcement learning training repository, built on Isaac Lab
+    source: docs_booster_tech_3
+    quote: 'booster_train User Guide Overview ​ This repository provides a set of reinforcement learning tasks for Booster robots using'
 documents:
   - kind: manual
     title: K1 Product Manual

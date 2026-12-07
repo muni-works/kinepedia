@@ -17,6 +17,18 @@ sources:
     url: https://www.pollen-robotics.com/reachy-2/
     type: vendor
     retrieved: 2026-11-30
+  docs_pollen_robotics_com_general:
+    url: https://docs.pollen-robotics.com/hardware-guide/specifications/general/
+    type: vendor
+    retrieved: 2026-12-07
+  docs_pollen_robotics_com_audio:
+    url: https://docs.pollen-robotics.com/hardware-guide/specifications/audio/
+    type: vendor
+    retrieved: 2026-12-07
+  docs_pollen_robotics_com_vision:
+    url: https://docs.pollen-robotics.com/hardware-guide/specifications/vision/
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1660
@@ -57,6 +69,42 @@ actuators:
   - label: Orbita 2D/3D
     source: pollen_robotics_com
     quote: Orbita 2D/3D Parallel actuators
+chips:
+  - label: Solidrun Bedrock v3000
+    source: docs_pollen_robotics_com_general
+    quote: 'One computer to run Reachy 2’s stack: Solidrun Bedrock v3000 CPU computer (as opposed to GPU/TPU used for AI needs)'
+  - label: OAK-FFC 4P
+    where: head
+    source: docs_pollen_robotics_com_vision
+    quote: 'On-chip video encoding supporting h264/h265: OAK-FFC 4P'
+sensors:
+  - label: Arducam
+    where: head
+    source: docs_pollen_robotics_com_vision
+    quote: 'RGB cameras with fish-eye lenses for a wide field of view and more immersion: Arducam'
+  - label: OAK-FFC ToF 33D
+    where: head
+    source: docs_pollen_robotics_com_vision
+    quote: 'Time of Flight (ToF) module between Reachy’s eyes: OAK-FFC ToF 33D'
+  - label: ORBBEC
+    where: torso
+    source: docs_pollen_robotics_com_vision
+    quote: 'Depth camera - RGB-D camera fitted into the torso: ORBBEC'
+  - label: Lavalier Go
+    where: antennas
+    source: docs_pollen_robotics_com_audio
+    quote: 'Microphones: Two microphones fitted in Reachy 2’s antennas ⇒ Lavalier Go'
+  - label: LiDAR
+    where: mobile base
+    source: pollen_robotics_com
+    quote: Three omniwheels, a cylinder-like structure, a suite of sensors and a LiDAR make navigation effortless.
+software:
+  - label: ROS 2 Humble
+    source: pollen_robotics_com
+    quote: Runs on ROS 2 Humble.
+  - label: Python SDK
+    source: pollen_robotics_com
+    quote: Jump straight into our Python SDK or VR teleoperation app and start prototyping.
 documents:
   - kind: manual
     title: Reachy 2 Documentation

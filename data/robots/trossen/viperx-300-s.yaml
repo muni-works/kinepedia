@@ -13,6 +13,14 @@ sources:
     url: https://www.trossenrobotics.com/viperx-300
     type: vendor
     retrieved: 2026-11-30
+  docs_trossenrobotics_com_spec:
+    url: https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300s.html
+    type: vendor
+    retrieved: 2026-12-07
+  docs_trossenrobotics_com:
+    url: https://docs.trossenrobotics.com/interbotix_xsarms_docs/
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   dof:
     - value: 6
@@ -28,6 +36,21 @@ specs:
       vendor_term: Payload
       stated_unit: g
       quote: ViperX 300 S Features 750mm Reach 1500mm Span 6 Degrees of Freedom 750g Payload
+software:
+  - label: ROS
+    source: docs_trossenrobotics_com_spec
+    quote: At the heart of the ViperX-300 6DOF is the Robotis DYNAMIXEL U2D2 which enables easy access to DYNAMIXEL Wizard software as well as ROS.
+  - label: DYNAMIXEL Wizard
+    source: docs_trossenrobotics_com_spec
+    quote: At the heart of the ViperX-300 6DOF is the Robotis DYNAMIXEL U2D2 which enables easy access to DYNAMIXEL Wizard software as well as ROS.
+  - label: MoveIt
+    where: software demos for all X-Series arms
+    source: docs_trossenrobotics_com
+    quote: All of the X-Series arms are supported with tutorials, videos and software demos including MoveIt and Gazebo simulation
+  - label: Gazebo
+    where: simulation, for all X-Series arms
+    source: docs_trossenrobotics_com
+    quote: All of the X-Series arms are supported with tutorials, videos and software demos including MoveIt and Gazebo simulation
 documents:
   - kind: manual
     title: ViperX-300 6DOF

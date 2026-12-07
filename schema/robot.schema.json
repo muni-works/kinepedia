@@ -207,6 +207,150 @@
         }
       }
     },
+    "chips": {
+      "type": "array",
+      "description": "Compute the robot carries: processors, GPUs and compute modules, as its sources state.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "part": {
+            "type": "string",
+            "description": "A record id in data/parts when the part is in the database."
+          },
+          "label": {
+            "type": "string",
+            "description": "The chip or module as the source names it."
+          },
+          "maker": {
+            "type": "string",
+            "description": "Who makes it, when the source says and the label does not."
+          },
+          "where": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sensors": {
+      "type": "array",
+      "description": "Sensors the robot carries: cameras, lidar, IMUs, force and touch sensing, as its sources state.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "part": {
+            "type": "string",
+            "description": "A record id in data/parts when the part is in the database."
+          },
+          "label": {
+            "type": "string",
+            "description": "The sensor as the source names it."
+          },
+          "maker": {
+            "type": "string",
+            "description": "Who makes it, when the source says and the label does not."
+          },
+          "where": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "description": "AI models the robot runs or ships with, as its sources state.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "part": {
+            "type": "string",
+            "description": "A record id in data/parts when the part is in the database."
+          },
+          "label": {
+            "type": "string",
+            "description": "The model as the source names it."
+          },
+          "maker": {
+            "type": "string",
+            "description": "Who makes it, when the source says and the label does not."
+          },
+          "where": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "software": {
+      "type": "array",
+      "description": "Operating systems, middleware and SDKs the robot runs or supports, as its sources state.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "part": {
+            "type": "string",
+            "description": "A record id in data/parts when the part is in the database."
+          },
+          "label": {
+            "type": "string",
+            "description": "The software as the source names it."
+          },
+          "maker": {
+            "type": "string",
+            "description": "Who makes it, when the source says and the label does not."
+          },
+          "where": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "documents": {
       "description": "Published documents about this robot: its datasheet, manual, paper, repository, or model. Links only: each stays where its publisher put it.",
       "type": "array",

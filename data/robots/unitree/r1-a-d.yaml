@@ -21,6 +21,41 @@ sources:
     url: https://shop.unitree.com/products/unitree-r1-d.json
     type: vendor
     retrieved: 2026-11-30
+  support_unitree_com_about:
+    url: https://doc-cdn.unitree.com/37/1597/en/37_1597_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1-A-D_SDK_Development_Guide/R1-A-D_SDK_Development_Guide
+  support_unitree_com_voice_assistant:
+    url: https://doc-cdn.unitree.com/37/1703/en/37_1703_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1-A-D_SDK_Development_Guide/voice_assistant_instructions
+  support_unitree_com_sdk_overview:
+    url: https://doc-cdn.unitree.com/37/1692/en/37_1692_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1-A-D_SDK_Development_Guide/sdk_overview
+  support_unitree_com_architecture:
+    url: https://doc-cdn.unitree.com/37/1693/en/37_1693_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1-A-D_SDK_Development_Guide/architecture_description
+  support_unitree_com_quick_development:
+    url: https://doc-cdn.unitree.com/37/1695/en/37_1695_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1-A-D_SDK_Development_Guide/quick_development
+  support_unitree_com_lidar_services:
+    url: https://doc-cdn.unitree.com/37/1785/en/37_1785_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1-A-D_SDK_Development_Guide/lidar_services
+  github_com_unitree_sim_isaaclab:
+    url: https://raw.githubusercontent.com/unitreerobotics/unitree_sim_isaaclab/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/unitree_sim_isaaclab
 specs:
   mass_kg:
     - value: 30
@@ -85,4 +120,62 @@ prices:
     seller: Unitree official store (shop.unitree.com)
     availability: in_stock
     note: R1-A7-D with MID360 LiDAR
+chips:
+  - label: 8-core high-performance CPU
+    where: body
+    source: unitree_com
+    quote: "Base Computing Power Body: 8-core high-performance CPU Head: 8-core high-performance CPU + 10 TOPS"
+  - label: 8-core high-performance CPU + 10 TOPS
+    where: head; binocular vision computing module
+    source: unitree_com
+    quote: "Base Computing Power Body: 8-core high-performance CPU Head: 8-core high-performance CPU + 10 TOPS"
+  - label: Orin(40-100TOPS)
+    where: optional high-computing module
+    source: unitree_com
+    quote: High-Computing Module Multiple brands and models available such as Orin(40-100TOPS), etc.
+sensors:
+  - label: Unitree L2 LiDAR
+    where: chassis
+    source: support_unitree_com_lidar_services
+    quote: Standard and Smart edition devices are equipped with the Unitree L2 LiDAR; Flagship edition devices are equipped with the Mid-360 LiDAR.
+  - label: Mid-360 LiDAR
+    where: chassis
+    source: support_unitree_com_lidar_services
+    quote: Standard and Smart edition devices are equipped with the Unitree L2 LiDAR; Flagship edition devices are equipped with the Mid-360 LiDAR.
+  - label: binocular depth camera module
+    where: head
+    source: support_unitree_com_about
+    quote: R1-A5-D/R1-A7-D head is equipped with a binocular depth camera module
+  - label: Wrist Camera
+    where: optional
+    source: unitree_com
+    quote: Chassis LiDAR + Binocular Camera + Optional Wrist Camera
+  - label: 4-microphone array
+    source: support_unitree_com_about
+    quote: voice interaction system (4-microphone array + dual speakers)
+  - label: Dual encoder (arm)
+    where: arm joints
+    source: unitree_com
+    quote: Joint Encoder Dual encoder (arm) Dual encoder (arm) Dual encoder (arm) Dual encoder (arm)
+models:
+  - label: GPT model
+    where: voice assistant; needs an internet connection
+    source: support_unitree_com_voice_assistant
+    quote: The R1-A-D device has been connected to the GPT model (with the chat go firmware version ≥ 1.9.5.21).
+software:
+  - label: DDS
+    source: support_unitree_com_sdk_overview
+    quote: R1-A-D uses DDS as the message middleware
+  - label: ROS2
+    source: support_unitree_com_architecture
+    quote: The DDS IDL is compatible with ROS2 (requires selecting an appropriate RMW). The EDU version can call interfaces via DDS or ROS2.
+  - label: unitree_sdk2
+    maker: Unitree
+    source: support_unitree_com_quick_development
+    quote: This document provides a guide on how to quickly develop applications for the R1-A-D robot using the unitree_sdk2
+  - label: unitree_sim_isaaclab
+    maker: Unitree
+    where: R1-A7-D
+    source: github_com_unitree_sim_isaaclab
+    quote: R1-A7-D r1a7d Dex1 gripper
 notes: Wheeled-base humanoid upper body (dual arm, waist, head on a 3-DOF chassis). Covers R1-A5-D and R1-A7-D; fixed-base R1-A5/R1-A7 excluded.

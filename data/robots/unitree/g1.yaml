@@ -25,6 +25,90 @@ sources:
     url: https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py
     type: vendor
     retrieved: 2026-11-30
+  support_unitree_com_about:
+    url: https://doc-cdn.unitree.com/11/223/en/11_223_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1_developer/about_G1
+  support_unitree_com_depth_camera:
+    url: https://doc-cdn.unitree.com/11/267/en/11_267_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1_developer/depth_camera_instruction
+  support_unitree_com_lidar_services:
+    url: https://doc-cdn.unitree.com/11/733/en/11_733_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1_developer/lidar_services_interface
+  support_unitree_com_voice_assistant:
+    url: https://doc-cdn.unitree.com/11/786/en/11_786_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1_developer/voice_assistant_instructions
+  support_unitree_com_vui:
+    url: https://doc-cdn.unitree.com/11/731/en/11_731_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1_developer/VuiClient_Service
+  support_unitree_com_architecture:
+    url: https://doc-cdn.unitree.com/11/233/en/11_233_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1_developer/architecture_description
+  support_unitree_com_sdk_overview:
+    url: https://doc-cdn.unitree.com/11/232/en/11_232_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1_developer/sdk_overview
+  support_unitree_com_faq:
+    url: https://doc-cdn.unitree.com/11/242/en/11_242_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1_developer/FAQ
+  support_unitree_com_basic_services:
+    url: https://doc-cdn.unitree.com/11/254/en/11_254_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1_developer/basic_services_interface
+  support_unitree_com_ros2:
+    url: https://doc-cdn.unitree.com/11/244/en/11_244_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1_developer/ros2_communication_routine
+  github_com_unitree_rl_gym:
+    url: https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/unitree_rl_gym
+  github_com_unitree_rl_lab_readme:
+    url: https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/unitree_rl_lab
+  github_com_unitree_rl_mjlab:
+    url: https://raw.githubusercontent.com/unitreerobotics/unitree_rl_mjlab/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/unitree_rl_mjlab
+  github_com_xr_teleoperate:
+    url: https://raw.githubusercontent.com/unitreerobotics/xr_teleoperate/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/xr_teleoperate
+  github_com_unitree_sim_isaaclab:
+    url: https://raw.githubusercontent.com/unitreerobotics/unitree_sim_isaaclab/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/unitree_sim_isaaclab
+  github_com_unitree_il_lerobot:
+    url: https://raw.githubusercontent.com/unitreerobotics/unitree_IL_lerobot/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/unitree_IL_lerobot
+  docs_nvidia_com_gr00t:
+    url: https://docs.nvidia.com/learning/physical-ai/gr00t-e2e-workflow/latest/index.html
+    type: independent
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1320
@@ -111,6 +195,133 @@ actuators:
     where: ankle, in Unitree's simulation config
     source: github_com_unitree_rl_lab
     quote: 'UNITREE_G1_23DOF_CFG = UnitreeArticulationCfg( ... "N5020-16-parallel": ImplicitActuatorCfg( ... joint_names_expr=[".*ankle.*"],'
+chips:
+  - label: 8-core high-performance CPU
+    source: unitree_com
+    quote: Basic Computing Power 8-core high-performance CPU 8-core high-performance CPU
+  - label: Jetson Orin NX
+    maker: NVIDIA
+    where: EDU version only; development computing unit (PC2)
+    source: support_unitree_com_about
+    quote: Model Jetson Orin NX CPU Arm® Cortex®-A78AE
+  - label: Jetson T5000
+    maker: NVIDIA
+    where: optional Thor Backpack accessory
+    source: support_unitree_com_about
+    quote: Core Module Jetson T5000
+sensors:
+  - label: LIVOX-MID360 laser radar
+    where: head
+    source: support_unitree_com_about
+    quote: The G1 head is equipped with LIVOX-MID360 laser radar
+  - label: Mid360s
+    maker: Livox
+    where: head; units produced after April 2026
+    source: support_unitree_com_lidar_services
+    quote: "The lidar of G1 produced after April 2026 has been changed to 'Mid360s'."
+  - label: realsense D435i
+    maker: Intel RealSense
+    where: head
+    source: support_unitree_com_depth_camera
+    quote: The G1 robot depth camera is located overhead and is a realsense D435i.
+  - label: 6-axis imu
+    where: inside the D435i depth camera
+    source: support_unitree_com_depth_camera
+    quote: The camera includes binocular infrared camera (global shutter), laser transmitter, RGB camera (rolling shutter), and 6-axis imu.
+  - label: IMU
+    source: support_unitree_com_basic_services
+    quote: IMUState_ G1 IMU Status
+  - label: 4 Microphone Array
+    source: unitree_com
+    quote: 4 Microphone Array YES YES
+  - label: tactile sensor arrays
+    where: EDU version; optional on the Dex3-1 hand
+    source: unitree_com
+    quote: Dex3-1 can optionally be installed with tactile sensor arrays
+  - label: Dual encoder
+    where: joints
+    source: unitree_com
+    quote: Joint Encoder Dual encoder Dual encoder
+models:
+  - label: GPT model
+    where: voice assistant; needs an internet connection
+    source: support_unitree_com_voice_assistant
+    quote: The GPT model (firmware version ≥1.3.0) has been connected to the G1 device.
+  - label: ASR (Automatic Speech Recognition)
+    where: local offline
+    source: support_unitree_com_vui
+    quote: ASR (Automatic Speech Recognition), default non - streaming model, local offline.
+  - label: TTS (Text - to - Speech)
+    where: local offline
+    source: support_unitree_com_vui
+    quote: TTS (Text - to - Speech), local offline.
+  - label: G1 pre-trained model
+    maker: Unitree
+    where: reinforcement-learning policy in unitree_rl_gym
+    source: github_com_unitree_rl_gym
+    quote: There is also an example of deploying the G1 pre-trained model in C++.
+  - label: GR00T Vision-Language-Action (VLA)
+    maker: NVIDIA
+    where: NVIDIA's GR00T reference workflow for the G1; deployed through a Jetson Thor
+    source: docs_nvidia_com_gr00t
+    quote: GR00T Vision-Language-Action (VLA) post-training Evaluation in Isaac Lab-Arena Deployment back to the G1
+software:
+  - label: DDS
+    source: support_unitree_com_sdk_overview
+    quote: G1 uses DDS as the message middleware
+  - label: ROS2
+    where: EDU version
+    source: support_unitree_com_architecture
+    quote: DDS IDL is compatible with ROS2 (you need to select the adapted RMW). The EDU version can call the interface through DDS or ROS2.
+  - label: unitree_sdk2
+    maker: Unitree
+    source: support_unitree_com_ros2
+    quote: unitree_sdk2 implements an easy-to-use robot communication mechanism based on Cyclonedds, which enable developers to achieve robot communication and control (Supports Unitree Go2, B2, H1,and G1).
+  - label: cyclonedds 0.10.2
+    source: support_unitree_com_ros2
+    quote: The cyclonedds version of Unitree robot is 0.10.2.
+  - label: Jetpack5.1.1
+    where: EDU version; Jetson Orin NX factory image
+    source: support_unitree_com_faq
+    quote: "G1 NX Factory Image Name: g1_nx_Jetpack5.1.1_20250930.img.bz2"
+  - label: Jetson Linux 38.2.1 (Ubuntu-based)
+    maker: NVIDIA
+    where: optional Thor Backpack accessory
+    source: support_unitree_com_about
+    quote: Operating System Jetson Linux 38.2.1 (Ubuntu-based)
+  - label: Jetpack 7
+    maker: NVIDIA
+    where: optional Thor Backpack accessory
+    source: support_unitree_com_about
+    quote: Jetpack Jetpack 7
+  - label: unitree_rl_gym
+    maker: Unitree
+    source: github_com_unitree_rl_gym
+    quote: This is a repository for reinforcement learning implementation based on Unitree robots, supporting Unitree Go2, H1, H1_2, and G1.
+  - label: unitree_rl_lab
+    maker: Unitree
+    where: 29-DOF configuration
+    source: github_com_unitree_rl_lab_readme
+    quote: Currently supports Unitree Go2, H1 and G1-29dof robots.
+  - label: Unitree RL Mjlab
+    maker: Unitree
+    source: github_com_unitree_rl_mjlab
+    quote: currently supporting Unitree GO2, A2, AS2, G1, R1, H1_2, H2 and H2X.
+  - label: unitree_lerobot
+    maker: Unitree
+    where: with Dex1 and Dex3 end effectors
+    source: github_com_unitree_il_lerobot
+    quote: Support data conversion, model deployment, and real-world testing for G1 + Dex1 + Dex3.
+  - label: xr_teleoperate
+    maker: Unitree
+    where: 29-DOF configuration
+    source: github_com_xr_teleoperate
+    quote: G1 (29 DoF)
+  - label: unitree_sim_isaaclab
+    maker: Unitree
+    where: 29-DOF configuration
+    source: github_com_unitree_sim_isaaclab
+    quote: G1 29-DoF g129 Dex1 gripper
 documents:
   - kind: manual
     title: G1 User Manual V1.6

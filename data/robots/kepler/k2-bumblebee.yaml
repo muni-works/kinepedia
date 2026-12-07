@@ -17,6 +17,10 @@ sources:
     url: https://www.prnewswire.com/news-releases/kepler-debuts-forerunner-k2-humanoid-robot-accelerating-commercial-deployment-302281546.html
     type: vendor
     retrieved: 2026-11-30
+  gotokepler_com:
+    url: https://www.gotokepler.com/productDetailK2?id=2
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   payload_kg:
     - value: 30
@@ -62,4 +66,35 @@ prices:
     seller: Kepler Robotics (press release)
     availability: unknown
     note: per unit
+chips:
+  - label: 100 TOPS GPU Computing Power
+    where: 'Bipedal and Wheeled Development Versions; Forerunner K2 product page, which does not use the Bumblebee name'
+    source: gotokepler_com
+    quote: 100 TOPS GPU Computing Power
+sensors:
+  - label: 6-axis force sensors
+    where: '2 on the Bipedal and Wheeled Development Versions; Forerunner K2 product page, which does not use the Bumblebee name'
+    source: gotokepler_com
+    quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
+  - label: Flexible sensors
+    where: Forerunner K2 product page, which does not use the Bumblebee name
+    source: gotokepler_com
+    quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
+  - label: pure vision system
+    where: Forerunner K2 product page, which does not use the Bumblebee name
+    source: gotokepler_com
+    quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
+  - label: inertial sensors
+    where: Forerunner K2 product page, which does not use the Bumblebee name
+    source: gotokepler_com
+    quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
+  - label: Auditory Sensor
+    where: Forerunner K2 product page, which does not use the Bumblebee name
+    source: gotokepler_com
+    quote: Auditory Sensor
+software:
+  - label: Nebula System
+    where: Forerunner K2 product page, which does not use the Bumblebee name
+    source: gotokepler_com
+    quote: Self-developed Nebula System High-fidelity simulation of the real world. Modular integration of motion, vision, and voice functions.
 notes: Legged (bipedal). Vendor site gotokepler.com is JavaScript-only; data from vendor-issued PR Newswire releases. Battery and DOF are from the Oct 2024 Forerunner K2 release and may differ on the Bumblebee.

@@ -17,6 +17,10 @@ sources:
     url: https://aifitlab.com/products/robotera-l7.json
     type: vendor
     retrieved: 2026-11-30
+  robotera_com:
+    url: https://www.robotera.com/en/#/product/L7
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1710
@@ -76,4 +80,19 @@ prices:
     seller: aifitlab.com (reseller)
     availability: backorder
     note: listing says backordered
+chips:
+  - label: 80 TOPS(X86)+275 TOPS(Orin)
+    source: robotera_com
+    quote: Compute Performance 80 TOPS(X86)+275 TOPS(Orin)
+sensors:
+  - label: Binocular Camera
+    where: head
+    source: robotera_com
+    quote: Head Binocular Camera
+  - label: 3D LiDAR
+    source: robotera_com
+    quote: 3D LiDAR Equipped
+  - label: Microphone Array
+    source: robotera_com
+    quote: Microphone Array & Speaker Equipped
 notes: Legged (bipedal). Vendor site (robotera.com) is JavaScript-only; all data from a reseller listing. Battery stated only as 60 V 15 Ah (no Wh).

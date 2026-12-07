@@ -21,6 +21,14 @@ sources:
     url: https://aifitlab.com/products/magiclab-magicbot-z1-robot.json
     type: vendor
     retrieved: 2026-11-30
+  support_magiclab_top_overview:
+    url: https://support.magiclab.top/en/docs/human-z1/overview_reference
+    type: vendor
+    retrieved: 2026-12-07
+  support_magiclab_top:
+    url: https://support.magiclab.top/en/docs/human-z1/about
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1369
@@ -87,6 +95,43 @@ prices:
     seller: AIFitLab
     availability: in_stock
     note: Development version; reseller
+chips:
+  - label: Jetson Orin NX
+    where: development computing unit; the product page lists the High Computing Power Module as optional and only on the Development Edition
+    source: support_magiclab_top
+    quote: Model Jetson Orin NX
+  - label: 8-core high-performance CPU
+    where: basic computing power
+    source: magiclab_top
+    quote: Basic Computing Power 8-core high-performance CPU
+sensors:
+  - label: LIVOX-MID360
+    where: head
+    source: support_magiclab_top
+    quote: The MagicBot Z1 is equipped with a LIVOX-MID360 lidar on its head
+  - label: D435 depth camera
+    where: head
+    source: support_magiclab_top
+    quote: The Z1 head is equipped with a D435 depth camera (FOV horizontal 87°, vertical 58°) and a binocular fisheye camera (FOV horizontal 135°, vertical 75°).
+  - label: binocular fisheye camera
+    where: head
+    source: support_magiclab_top
+    quote: The Z1 head is equipped with a D435 depth camera (FOV horizontal 87°, vertical 58°) and a binocular fisheye camera (FOV horizontal 135°, vertical 75°).
+  - label: Head Tactile Sensor
+    where: head
+    source: magiclab_top
+    quote: 3D LiDAR + Depth Camera + Binocular Fisheye Camera + Head Tactile Sensor
+  - label: Microphone Array
+    source: magiclab_top
+    quote: Microphone Array has
+software:
+  - label: magicbot-z1_sdk
+    source: support_magiclab_top_overview
+    quote: magicbot-z1_sdk is Magic Lab’s next-generation robot Z1 development SDK.
+  - label: LCM/GRPC/UDP/ZMQ
+    where: message middleware
+    source: support_magiclab_top_overview
+    quote: Z1 uses LCM/GRPC/UDP/ZMQ as message middleware
 documents:
   - kind: manual
     title: MagicBot-Z1 Development Guide

@@ -13,6 +13,11 @@ sources:
     url: https://www.unitree.com/H2-X
     type: vendor
     retrieved: 2026-11-30
+  github_com_unitree_rl_mjlab:
+    url: https://raw.githubusercontent.com/unitreerobotics/unitree_rl_mjlab/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/unitree_rl_mjlab
 specs:
   height_mm:
     - value: 1725
@@ -77,6 +82,44 @@ prices:
     seller: Unitree (vendor page)
     availability: unknown
     note: H2-X base; EDU is Contact Sales
+chips:
+  - label: 8-core high-performance CPU
+    where: PC1, platform functions
+    source: unitree_com
+    quote: Basic Computing Power PC1：8-core high-performance CPU PC1：8-core high-performance CPU（Platform Functions）
+  - label: Intel Core i7 Or Orin NX
+    where: H2-X EDU only; PC2, user development, one of two options
+    source: unitree_com
+    quote: "PC2：Intel Core i7 Or Orin NX （User Development: One of Two Options）"
+  - label: Thor T5000 Or Orin AGX
+    where: H2-X EDU only; optional PC3, one of two options
+    source: unitree_com
+    quote: "High-Power Computing Module / PC3：Thor T5000 Or Orin AGX （Optional Configuration: One of Two Options）"
+sensors:
+  - label: Wide-FOV Humanoid Binocular Camera (Head)
+    where: head
+    source: unitree_com
+    quote: Sensing Sensor Wide-FOV Humanoid Binocular Camera (Head)； Wide-angle Monocular Camera (Chest)；
+  - label: Wide-angle Monocular Camera (Chest)
+    where: chest
+    source: unitree_com
+    quote: Sensing Sensor Wide-FOV Humanoid Binocular Camera (Head)； Wide-angle Monocular Camera (Chest)；
+  - label: Wide-FOV Humanoid RGBD Depth Camera (Optional Chest)
+    where: H2-X EDU only; optional, chest
+    source: unitree_com
+    quote: Wide-FOV Humanoid RGBD Depth Camera (Optional Chest)
+  - label: Array Microphone
+    source: unitree_com
+    quote: Voice Interaction Array Microphone and High-Power Speaker for Voice Interaction
+  - label: Wireless MI
+    where: H2-X EDU only; optional
+    source: unitree_com
+    quote: "Wireless MI / （Optional） Transmission Type: 2.4 GHz Band"
+software:
+  - label: Unitree RL Mjlab
+    maker: Unitree
+    source: github_com_unitree_rl_mjlab
+    quote: currently supporting Unitree GO2, A2, AS2, G1, R1, H1_2, H2 and H2X.
 documents:
   - kind: model
     title: h2x_description

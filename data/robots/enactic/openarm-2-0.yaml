@@ -13,6 +13,18 @@ sources:
     url: https://github.com/enactic/openarm/blob/main/README.md
     type: vendor
     retrieved: 2026-11-30
+  docs_openarm_dev_setup:
+    url: https://docs.openarm.dev/tutorial/setup
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_readme:
+    url: https://github.com/enactic/openarm/blob/766f96f54d083424bc845f2986f19ec90321fe4d/README.md
+    type: vendor
+    retrieved: 2026-12-07
+  docs_openarm_dev:
+    url: https://docs.openarm.dev
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   dof:
     - value: 7
@@ -21,6 +33,34 @@ specs:
       vendor_term: DOF
       stated_unit: count
       quote: OpenArm is an open-source 7DOF humanoid arm
+sensors:
+  - label: in-hand camera
+    where: gripper
+    source: docs_openarm_dev
+    quote: End-effector Compact parallel gripper with in-hand camera
+  - label: Arducam
+    where: wrist camera, in the tutorial camera setup
+    source: docs_openarm_dev_setup
+    quote: 'Arducam''s default serial number is the same for all cameras, so we need to set the serial number for each camera using arducam config tool.'
+software:
+  - label: openarm_can
+    source: github_com_readme
+    quote: openarm_can ... CAN motor control library and CLI
+  - label: openarm_ros2
+    source: github_com_readme
+    quote: openarm_ros2 ... ros2_control and MoveIt packages
+  - label: openarm_mujoco
+    where: simulation
+    source: github_com_readme
+    quote: openarm_mujoco ... MuJoCo models, including the Cell scene
+  - label: dora-rs
+    where: teleoperation, data collection, inference
+    source: github_com_readme
+    quote: The tutorial runs on dora-rs.
+  - label: Ubuntu 22.04 or later
+    where: host machine, tutorial pre-requisite
+    source: docs_openarm_dev_setup
+    quote: Ubuntu 22.04 or later installed on your machine
 documents:
   - kind: manual
     title: Project Overview | OpenArm

@@ -13,6 +13,16 @@ sources:
     url: https://www.unitree.com/G1pl
     type: vendor
     retrieved: 2026-11-30
+  support_unitree_com_about:
+    url: https://doc-cdn.unitree.com/39/1623/en/39_1623_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1pl_developer/about_G1+
+  support_unitree_com_thor_backpack:
+    url: https://doc-cdn.unitree.com/39/1770/en/39_1770_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/G1pl_developer/thor_backpack
 specs:
   height_mm:
     - value: 1340
@@ -63,6 +73,47 @@ prices:
     seller: Unitree (vendor page)
     availability: unknown
     note: G1+ base; G1+ EDU is 'Contact sales'; tax and shipping excluded
+chips:
+  - label: 8-Core high-performance CPU
+    source: unitree_com
+    quote: Basic Computing Power 8-Core high-performance CPU 8-Core high-performance CPU
+  - label: Jetson Orin NX
+    maker: NVIDIA
+    where: EDU version only; development computing unit (PC2)
+    source: support_unitree_com_about
+    quote: Model Jetson Orin NX CPU Arm® Cortex®-A78AE
+  - label: NVIDIA Jetson Thor module (T5000)
+    where: optional Thor backpack
+    source: support_unitree_com_thor_backpack
+    quote: The G1+ Thor backpack (model G1-Plus-Thor) is a high-performance computing unit based on the NVIDIA Jetson Thor module (T5000).
+sensors:
+  - label: binocular camera
+    where: head
+    source: support_unitree_com_about
+    quote: The G1+ head is equipped with a binocular camera
+  - label: chest wide-angle camera
+    where: chest
+    source: unitree_com
+    quote: Sensing Sensors Binocular camera+chest wide-angle camera+3D laser radar Binocular camera+chest wide-angle camera+3D laser radar
+  - label: LIVOX-MID360 LiDAR
+    where: head
+    source: support_unitree_com_about
+    quote: The G1+ head is equipped with the LIVOX-MID360 LiDAR
+  - label: Head-integrated tactile sensors
+    where: head
+    source: unitree_com
+    quote: Head-integrated tactile sensors; tap to initiate dialogue and trigger motion
+  - label: 6-Microphone Array (4 Front + 2 Rear)
+    source: unitree_com
+    quote: 6-Microphone Array (4 Front + 2 Rear), Precise DOA Sound Source Localization
+  - label: external wireless microphones
+    where: optional
+    source: unitree_com
+    quote: Supports external wireless microphones
+  - label: Dual encoders
+    where: joints
+    source: unitree_com
+    quote: Joint Encoder Dual encoders Dual encoders
 documents:
   - kind: manual
     title: G1+ User Manual V1.0

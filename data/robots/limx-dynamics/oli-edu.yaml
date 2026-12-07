@@ -21,6 +21,10 @@ sources:
     url: https://www.knoxlabs.com/products/limx-oli-full-size-humanoid-robot.json
     type: vendor
     retrieved: 2026-11-30
+  limxdynamics_com_2:
+    url: https://www.limxdynamics.com/en/products/oli
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1650
@@ -89,6 +93,43 @@ prices:
     seller: Knoxlabs
     availability: in_stock
     note: Knoxlabs reseller listing 'LimX Oli Full-Size Humanoid Robot'; edition not stated in the price row
+chips:
+  - label: RK3588
+    where: Motion Control
+    source: limxdynamics_com
+    quote: Computing Configuration (SoC / RAM / Storage) Motion Control (RK3588/8G/64G) Perception (Orin NX (157TOPS)/16G/1T)
+  - label: Orin NX (157TOPS)
+    where: Perception
+    source: limxdynamics_com
+    quote: Computing Configuration (SoC / RAM / Storage) Motion Control (RK3588/8G/64G) Perception (Orin NX (157TOPS)/16G/1T)
+sensors:
+  - label: Self-Developed IMU
+    source: limxdynamics_com
+    quote: Perception Sensors Self-Developed IMU 6-Axis 6-Axis
+  - label: Head Depth Camera
+    where: 'head; marked standard with a tick icon'
+    source: limxdynamics_com
+    quote: Head Depth Camera
+  - label: Chest Depth Camera
+    where: 'chest; marked standard with a tick icon'
+    source: limxdynamics_com
+    quote: Chest Depth Camera
+software:
+  - label: NVIDIA Isaac Sim
+    where: supported simulation platform
+    source: limxdynamics_com_2
+    quote: 'Supports Major Simulation Platforms: NVIDIA Isaac Sim, Mujoco, Gazebo, etc.'
+  - label: Mujoco
+    where: supported simulation platform
+    source: limxdynamics_com_2
+    quote: 'Supports Major Simulation Platforms: NVIDIA Isaac Sim, Mujoco, Gazebo, etc.'
+  - label: Gazebo
+    where: supported simulation platform
+    source: limxdynamics_com_2
+    quote: 'Supports Major Simulation Platforms: NVIDIA Isaac Sim, Mujoco, Gazebo, etc.'
+  - label: Modular SDK
+    source: limxdynamics_com_2
+    quote: Supports Full Python Development Provides Modular SDK Open Upper and Lower Level APIs
 documents:
   - kind: datasheet
     title: LimX Oli - Full-Size General-Purpose Humanoid Robot

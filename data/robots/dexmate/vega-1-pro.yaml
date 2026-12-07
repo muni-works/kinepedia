@@ -13,6 +13,18 @@ sources:
     url: https://www.dexmate.ai/product/vega-1-pro
     type: vendor
     retrieved: 2026-11-30
+  platform_dexmate_ai_specs:
+    url: https://platform.dexmate.ai/hub/manual/d3017b01-07bf-465d-ba7a-3d5bf7f9ffc1
+    type: vendor
+    retrieved: 2026-12-07
+  platform_dexmate_ai_sensors:
+    url: https://platform.dexmate.ai/hub/manual/fe216ebc-3130-4fb7-a4c0-50217221dcf6
+    type: vendor
+    retrieved: 2026-12-07
+  cdn_sanity_io:
+    url: https://cdn.sanity.io/files/b8xzly2c/production/56e18905248095f153b2aac9b1dee64c733db286.pdf
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   mass_kg:
     - value: 135
@@ -46,6 +58,52 @@ specs:
       vendor_term: Runtime
       stated_unit: hrs
       quote: Runtime 20 hrs of operation
+chips:
+  - label: NVIDIA Jetson AGX Thor
+    where: main compute
+    source: cdn_sanity_io
+    quote: Compute NVIDIA Jetson AGX Thor
+  - label: NVIDIA Jetson Nano
+    where: camera streaming
+    source: platform_dexmate_ai_specs
+    quote: A dedicated NVIDIA Jetson Nano, which streams the ZED cameras
+sensors:
+  - label: Stereo RGB camera
+    where: head
+    source: cdn_sanity_io
+    quote: Head Sensors Stereo RGB camera
+  - label: RGB cameras
+    where: base, x4
+    source: platform_dexmate_ai_specs
+    quote: 'Vega 1 and Vega 1 Pro: four RGB cameras, one on each side of the base — front, back, left and right.'
+  - label: 3D lidars
+    maker: RoboSense
+    where: front and back of the chassis, x2
+    source: platform_dexmate_ai_specs
+    quote: 'Vega 1 Pro: two 3D lidars from RoboSense, on the front and the back of the chassis.'
+  - label: IMU
+    where: built into the head camera
+    source: platform_dexmate_ai_specs
+    quote: All three models have an IMU built into the head camera.
+  - label: IMU
+    where: inside each 3D lidar
+    source: platform_dexmate_ai_specs
+    quote: Vega 1 Pro additionally carries one embedded IMU inside each of its two 3D lidars.
+  - label: Force/torque sensor
+    where: each end effector, only on arms shipped before July 2026
+    source: platform_dexmate_ai_specs
+    quote: Discontinued since July 2026. Arms shipped before that date carry a force/torque sensor at each end effector.
+  - label: ZED X
+    where: wrist, optional, purchased separately
+    source: platform_dexmate_ai_specs
+    quote: 'The camera itself is purchased separately — a ZED X attaches directly.'
+software:
+  - label: Python, C++, and Rust APIs
+    source: cdn_sanity_io
+    quote: 'Software Python, C++, and Rust APIs; SimReady models (URDF/USD)'
+  - label: dexsensor
+    source: platform_dexmate_ai_sensors
+    quote: '# launch dexsensor on Jetson'
 documents:
   - kind: datasheet
     title: Vega 1 Pro Full Spec Sheet

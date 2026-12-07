@@ -17,6 +17,10 @@ sources:
     url: https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/
     type: vendor
     retrieved: 2026-11-30
+  emanual_robotis_com_overview:
+    url: https://emanual.robotis.com/docs/en/platform/openmanipulator_x/overview/
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   dof:
     - value: 5
@@ -49,6 +53,31 @@ prices:
     seller: Generation Robots
     availability: unknown
     note: RM-X52-TNM, with servo motors; VAT incl.; delivery time on request
+chips:
+  - label: OpenCR
+    where: optional embedded controller
+    source: emanual_robotis_com
+    quote: Main Controller - PC, OpenCR
+software:
+  - label: ROS
+    source: emanual_robotis_com
+    quote: Software - ROS, DYNAMIXEL SDK, Arduino, Processing
+  - label: DYNAMIXEL SDK
+    source: emanual_robotis_com
+    quote: Software - ROS, DYNAMIXEL SDK, Arduino, Processing
+  - label: Arduino
+    source: emanual_robotis_com
+    quote: Software - ROS, DYNAMIXEL SDK, Arduino, Processing
+  - label: Processing
+    source: emanual_robotis_com
+    quote: Software - ROS, DYNAMIXEL SDK, Arduino, Processing
+  - label: 'MoveIt!'
+    source: emanual_robotis_com_overview
+    quote: 'Users can easily control it through the MoveIt! ROS package.'
+  - label: Gazebo
+    where: simulation
+    source: emanual_robotis_com_overview
+    quote: you can control the robot in the Gazebo simulator
 documents:
   - kind: manual
     title: OpenMANIPULATOR-X

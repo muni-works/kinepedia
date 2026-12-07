@@ -21,6 +21,26 @@ sources:
     url: https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/arm-specs
     type: vendor
     retrieved: 2026-11-30
+  pollen_robotics_github_io_gripper_specs:
+    url: https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/gripper-specs/
+    type: vendor
+    retrieved: 2026-12-07
+  pollen_robotics_github_io_head_specs:
+    url: https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/head-specs/
+    type: vendor
+    retrieved: 2026-12-07
+  pollen_robotics_github_io_torso_specs:
+    url: https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/torso-specs/
+    type: vendor
+    retrieved: 2026-12-07
+  pollen_robotics_github_io_mobile_base_specs:
+    url: https://pollen-robotics.github.io/reachy-2021-docs/advanced/specifications/mobile-base-specs/
+    type: vendor
+    retrieved: 2026-12-07
+  pollen_robotics_github_io_software:
+    url: https://pollen-robotics.github.io/reachy-2021-docs/advanced/software/presentation/
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   mass_kg:
     - value: 6.2
@@ -40,6 +60,53 @@ specs:
       quote: "Maximum payload: 500g (this may vary depending on the holding and duration configuration)"
       conditions:
         note: per arm
+chips:
+  - label: NUC8i3PN
+    maker: Intel
+    where: torso, full/starter kit
+    source: pollen_robotics_github_io_torso_specs
+    quote: Powerful internal computer NUC intel i3 dual-core 2.1Ghz with 8Go DDR4 and 256Go SSD (NUC8i3PN)
+  - label: intel i7 quad core
+    where: torso, computer boost option
+    source: pollen_robotics_github_io_torso_specs
+    quote: 'With computer boost option: intel i7 quad core, 16 Go DDR4, 512 go SSD'
+  - label: Coral G950-01456-01
+    maker: Google
+    where: torso, full/starter kit
+    source: pollen_robotics_github_io_torso_specs
+    quote: Embedded TPU Google Coral G950-01456-01 for running ML models inference at high speed locally
+sensors:
+  - label: 'Dual 1080p@30fps camera with motorized zoom'
+    where: head, full/starter kit
+    source: pollen_robotics_github_io_head_specs
+    quote: 'Dual 1080p@30fps camera with motorized zoom (FOV 65° to 125°), associated with 2 optical lenses'
+  - label: ReSpeaker Mic Array v2.0
+    maker: Seeed Studio
+    where: torso, full/starter kit
+    source: pollen_robotics_github_io_torso_specs
+    quote: 'Seeed Studio - ReSpeaker Mic Array v2.0: Microphone array for NLU (ReSpeaker) and a 3.5mm jack audio output'
+  - label: micro load cell 0.78 Kg
+    where: gripper
+    source: pollen_robotics_github_io_gripper_specs
+    quote: Includes a micro load cell 0.78 Kg
+  - label: RP Lidar S2
+    where: mobile base
+    source: pollen_robotics_github_io_mobile_base_specs
+    quote: 'RP Lidar S2 (30m radius distance, 32k measurments/s, 0.12° angle resolution, resistance to sunlight…)'
+  - label: Hall Sensors and IMU
+    where: mobile base, each wheel
+    source: pollen_robotics_github_io_mobile_base_specs
+    quote: Hall Sensors and IMU on each wheel
+software:
+  - label: ROS2 Foxy
+    source: pollen_robotics_github_io_software
+    quote: We are using ROS (Robotics Operating System), more precisely the ROS2 Foxy distribution
+  - label: reachy_sdk
+    source: pollen_robotics_github_io_software
+    quote: 'reachy_sdk: SDK Python to control Reachy to develop applications'
+  - label: gRPC
+    source: pollen_robotics_github_io_software
+    quote: A ROS package is also used, along with gRPC, to create a server interacting with the different ROS nodes and services made for Reachy
 documents:
   - kind: manual
     title: Reachy 2021 Full Documentation

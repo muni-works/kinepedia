@@ -13,7 +13,48 @@ sources:
     url: https://github.com/tonyzhaozh/aloha
     type: vendor
     retrieved: 2026-11-30
+  docs_google_com:
+    url: https://docs.google.com/document/d/1sgRZmpS7HMcZTPfGy3kAxDrqFMtNNzmK-yVtX5cKYME/edit?usp=sharing
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_readme:
+    url: https://github.com/tonyzhaozh/aloha/blob/06369f03cd8e0a47e16d3a90167853fd33af7557/README.md
+    type: vendor
+    retrieved: 2026-12-07
+  arxiv_org_pdf:
+    url: https://arxiv.org/pdf/2304.13705
+    type: vendor
+    retrieved: 2026-12-07
+  arxiv_org:
+    url: https://arxiv.org/abs/2304.13705
+    type: vendor
+    retrieved: 2026-12-07
 specs: {}
+sensors:
+  - label: Logitech C922x webcams
+    where: 'x4: two on the follower wrists, one front, one top'
+    source: arxiv_org_pdf
+    quote: There is a total of four Logitech C922x webcams, each streaming 480×640 RGB images.
+  - label: Logitech C922x Pro Stream Webcam
+    where: build tutorial bill of materials
+    source: docs_google_com
+    quote: Logitech C922x Pro Stream Webcam
+models:
+  - label: Action Chunking with Transformers (ACT)
+    source: arxiv_org
+    quote: we develop a simple yet novel algorithm, Action Chunking with Transformers (ACT), which learns a generative model over action sequences.
+software:
+  - label: Ubuntu 18.04 + ROS 1 noetic
+    where: tested
+    source: github_com_readme
+    quote: Ubuntu 18.04 + ROS 1 noetic
+  - label: Ubuntu 20.04 + ROS 1 noetic
+    where: tested
+    source: github_com_readme
+    quote: Ubuntu 20.04 + ROS 1 noetic
+  - label: interbotix software
+    source: github_com_readme
+    quote: 'Install ROS and interbotix software following https://docs.trossenrobotics.com/interbotix_xsarms_docs/'
 documents:
   - kind: repository
     title: "ALOHA: A Low-cost Open-source Hardware System for Bimanual Teleoperation"

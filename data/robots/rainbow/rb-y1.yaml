@@ -17,6 +17,18 @@ sources:
     url: https://rainbow-robotics.com/products/rb-y1/
     type: vendor
     retrieved: 2026-11-30
+  rainbowrobotics_github_io_electrical:
+    url: https://rainbowrobotics.github.io/rby1-dev/hardware/electrical_part.html
+    type: vendor
+    retrieved: 2026-12-07
+  github_com_rby1_sdk_readme:
+    url: https://github.com/RainbowRobotics/rby1-sdk/blob/dc2b2c35cfc41f9dc0a2793540e94ec25566e8a1/README.md
+    type: vendor
+    retrieved: 2026-12-07
+  rainbowrobotics_github_io_ros2_driver:
+    url: https://rainbowrobotics.github.io/rby1-dev/ros2/ros2_driver/overview.html
+    type: vendor
+    retrieved: 2026-12-07
 specs:
   height_mm:
     - value: 1400
@@ -101,6 +113,47 @@ prices:
     seller: Rainbow Robotics
     availability: preorder
     note: commercial platform, 2024 pre-order price
+chips:
+  - label: UP Xtreme i12
+    where: R-PC (Robot PC), in the body
+    source: rainbowrobotics_github_io_electrical
+    quote: 'The R-PC consists of an Up Xtreme i12 equipped with a 12th Gen Intel® Core™ processor.'
+  - label: Jetson AGX Orin Module 64G
+    where: U-PC (User PC), in the body
+    source: rainbowrobotics_github_io_electrical
+    quote: The U-PC is powered by a Jetson AGX Orin Module 64G paired with a Carrier Board (AverMedia, D315).
+sensors:
+  - label: force/torque (F/T) sensor
+    where: tool flange
+    source: rainbowrobotics_github_io_electrical
+    quote: The tool flange also features an I/O interface, supporting direct connections to the robot’s force/torque (F/T) sensor or gripper.
+  - label: LiDAR
+    where: mobile robot base
+    source: rainbowrobotics_github_io_electrical
+    quote: It receives sensor data such as LiDAR for tasks like collision avoidance.
+software:
+  - label: rby1-sdk
+    source: github_com_rby1_sdk_readme
+    quote: 'rby1-sdk is an SDK designed for seamless control and development with the RB-Y1 robot.'
+  - label: ROS 2
+    where: User PC
+    source: rainbow_robotics_com
+    quote: 'ROS 2와 RB-Y1 SDK를 활용해 다양한 로봇 알고리즘과 응용 기능을 구현할 수 있습니다.'
+  - label: rby1_ros2
+    source: rainbowrobotics_github_io_ros2_driver
+    quote: rby1_ros2 is a unified ROS 2 driver package for controlling the Rainbow Robotics RBY1 robot.
+  - label: ROS 2 Humble
+    where: rby1_ros2 driver package
+    source: rainbowrobotics_github_io_ros2_driver
+    quote: 'ROS 2 version: Humble'
+  - label: Ubuntu 22.04
+    where: rby1_ros2 driver package
+    source: rainbowrobotics_github_io_ros2_driver
+    quote: 'OS: Ubuntu 22.04'
+  - label: MoveIt 2
+    where: rby1_ros2 driver package
+    source: rainbowrobotics_github_io_ros2_driver
+    quote: 'MoveIt 2 Integration (rby1_hardware): Bridges MoveIt 2 and ros2_control to the robot'
 documents:
   - kind: manual
     title: RB-Y1 Developer & Expert Manual

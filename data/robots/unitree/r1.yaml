@@ -21,6 +21,46 @@ sources:
     url: https://shop.unitree.com/products/unitree-r1.json
     type: vendor
     retrieved: 2026-11-30
+  support_unitree_com_about:
+    url: https://doc-cdn.unitree.com/27/1135/en/27_1135_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1_developer/about_R1
+  support_unitree_com_voice_assistant:
+    url: https://doc-cdn.unitree.com/27/1147/en/27_1147_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1_developer/voice_assistant_instructions
+  support_unitree_com_sdk_overview:
+    url: https://doc-cdn.unitree.com/27/1149/en/27_1149_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1_developer/sdk_overview
+  support_unitree_com_architecture:
+    url: https://doc-cdn.unitree.com/27/1150/en/27_1150_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1_developer/architecture_description
+  support_unitree_com_ros2:
+    url: https://doc-cdn.unitree.com/27/1164/en/27_1164_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1_developer/ros2_communication_routine
+  support_unitree_com_slam:
+    url: https://doc-cdn.unitree.com/27/1354/en/27_1354_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1_developer/slam_navigation_services_interface
+  support_unitree_com_basic_services:
+    url: https://doc-cdn.unitree.com/27/1158/en/27_1158_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/R1_developer/basic_services_interface
+  github_com_unitree_rl_mjlab:
+    url: https://raw.githubusercontent.com/unitreerobotics/unitree_rl_mjlab/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/unitree_rl_mjlab
 specs:
   height_mm:
     - value: 1230
@@ -76,6 +116,64 @@ prices:
     seller: Unitree official store (shop.unitree.com)
     availability: in_stock
     note: R1 EDU (vendor page says Contact Sales; store lists this price)
+chips:
+  - label: 8-Core High-Performance Processor
+    source: unitree_com
+    quote: Basic Computing Power 8-Core High-Performance Processor 8-Core High-Performance Processor 8-Core High-Performance Processor
+  - label: NVIDIA Jetson Orin (40-100TOPS)
+    where: R1 EDU only; optional
+    source: support_unitree_com_about
+    quote: High Computing Module / / Optional NVIDIA Jetson Orin (40-100TOPS)
+sensors:
+  - label: monocular camera
+    where: R1 AIR; head
+    source: support_unitree_com_about
+    quote: The R1 AIR version features a monocular camera in the head
+  - label: binocular depth camera module
+    where: R1 and R1 EDU; head
+    source: support_unitree_com_about
+    quote: The R1 Basic and R1-EDU versions feature a binocular depth camera module in the head
+  - label: Mid360 lidar
+    where: R1 EDU; required by the SLAM and navigation service interface
+    source: support_unitree_com_slam
+    quote: This interface only supports robots with R1-EDU + Mid360 lidar.
+  - label: 4-Mic Array
+    source: unitree_com
+    quote: Microphone Array 4-Mic Array 4-Mic Array 4-Mic Array
+  - label: IMU
+    source: support_unitree_com_basic_services
+    quote: IMUState_ R1 IMU Status
+  - label: Dual + single encoder
+    where: joints
+    source: unitree_com
+    quote: Joint Encoder Dual + single encoder Dual + single encoder Dual + single encoder
+models:
+  - label: Large Multimodal Model for voice and images
+    source: unitree_com
+    quote: Integrated with a Large Multimodal Model for voice and images
+  - label: GPT model
+    where: voice assistant; needs an internet connection
+    source: support_unitree_com_voice_assistant
+    quote: The R1 device has been connected to the GPT model (with the chat go firmware version ≥ 1.9.2.75).
+software:
+  - label: DDS
+    source: support_unitree_com_sdk_overview
+    quote: R1 uses DDS as the message middleware
+  - label: ROS2
+    where: EDU version
+    source: support_unitree_com_architecture
+    quote: The DDS IDL is compatible with ROS2 (requires selecting an appropriate RMW). The EDU version can call interfaces via DDS or ROS2.
+  - label: unitree_sdk2
+    maker: Unitree
+    source: support_unitree_com_ros2
+    quote: unitree_sdk2 implements an easy-to-use robot communication mechanism based on Cyclonedds, which enable developers to achieve robot communication and control (Supports Unitree Go2, B2, H1, G1 and R1).
+  - label: cyclonedds 0.10.2
+    source: support_unitree_com_ros2
+    quote: The cyclonedds version of Unitree robot is 0.10.2.
+  - label: Unitree RL Mjlab
+    maker: Unitree
+    source: github_com_unitree_rl_mjlab
+    quote: currently supporting Unitree GO2, A2, AS2, G1, R1, H1_2, H2 and H2X.
 documents:
   - kind: manual
     title: R1 User Manual V1.4

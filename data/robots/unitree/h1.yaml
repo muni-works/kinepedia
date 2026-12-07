@@ -25,6 +25,51 @@ sources:
     url: https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py
     type: vendor
     retrieved: 2026-11-30
+  support_unitree_com_about:
+    url: https://doc-cdn.unitree.com/10/166/en/10_166_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H1_developer/About_H1
+  support_unitree_com_sdk_overview:
+    url: https://doc-cdn.unitree.com/10/171/en/10_171_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H1_developer/SDK_Overview
+  support_unitree_com_architecture:
+    url: https://doc-cdn.unitree.com/10/190/en/10_190_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H1_developer/Architecture_Description
+  support_unitree_com_ros2:
+    url: https://doc-cdn.unitree.com/10/188/en/10_188_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H1_developer/ROS2_Communication_Routine
+  support_unitree_com_slam_service:
+    url: https://doc-cdn.unitree.com/10/736/en/10_736_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H1_developer/SLAM%20Service
+  support_unitree_com_basic_services:
+    url: https://doc-cdn.unitree.com/10/177/en/10_177_en
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://support.unitree.com/home/en/H1_developer/Basic_Services_Interface
+  github_com_unitree_rl_gym:
+    url: https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/unitree_rl_gym
+  github_com_unitree_rl_lab_readme:
+    url: https://raw.githubusercontent.com/unitreerobotics/unitree_rl_lab/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/unitree_rl_lab
+  github_com_xr_teleoperate:
+    url: https://raw.githubusercontent.com/unitreerobotics/xr_teleoperate/main/README.md
+    type: vendor
+    retrieved: 2026-12-07
+    page: https://github.com/unitreerobotics/xr_teleoperate
 specs:
   height_mm:
     - value: 1800
@@ -88,6 +133,68 @@ actuators:
     where: hip and torso, in Unitree's simulation config
     source: github_com_unitree_rl_lab
     quote: 'UNITREE_H1_CFG = UnitreeArticulationCfg( ... "M107-24-2": IdealPDActuatorCfg( ... joint_names_expr=[".*_hip_.*", "torso_joint"],'
+chips:
+  - label: i5-1235U
+    maker: Intel
+    where: Motion Control Computing Unit (PC 1)
+    source: support_unitree_com_about
+    quote: Model i5-1235U i7-1255U / i7-1265U
+  - label: i7-1255U / i7-1265U
+    maker: Intel
+    where: Development Computing Unit (PC 2, and optional PC 3)
+    source: support_unitree_com_about
+    quote: Model i5-1235U i7-1255U / i7-1265U
+  - label: Nvidia Jetson Orin NX
+    where: optional
+    source: support_unitree_com_about
+    quote: "Optional Configuration: Intel Core i7 or Nvidia Jetson Orin NX"
+sensors:
+  - label: MID-360 Lidar
+    where: head
+    source: support_unitree_com_about
+    quote: The H1 robot’s head is equipped with the MID-360 Lidar
+  - label: D435 depth camera
+    where: head
+    source: support_unitree_com_about
+    quote: The H1 robot’s head is equipped with the D435 depth camera
+  - label: IMU
+    source: support_unitree_com_basic_services
+    quote: Users can obtain motor, battery, IMU, and remote control data
+  - label: dual encoders
+    where: M107 joint motor
+    source: support_unitree_com_about
+    quote: The M107 motor is also equipped with dual encoders
+software:
+  - label: DDS
+    source: support_unitree_com_sdk_overview
+    quote: H1 uses DDS as the message middleware
+  - label: ROS2
+    source: support_unitree_com_architecture
+    quote: DDS IDL is compatible with ROS2 (you need to select the adapted RMW). The EDU version can call the interface through DDS or ROS2.
+  - label: Unitree sdk2
+    maker: Unitree
+    source: support_unitree_com_ros2
+    quote: Unitree sdk2 implements an easy-to-use robot communication mechanism based on Cyclonedds, which enable developers to achieve robot communication and control (Supports Unitree Go2, B2, and H1).
+  - label: cyclonedds 0.10.2
+    source: support_unitree_com_ros2
+    quote: The cyclonedds version of Unitree robot is 0.10.2.
+  - label: SLAM service
+    maker: Unitree
+    where: runs on PC2
+    source: support_unitree_com_slam_service
+    quote: The SLAM service runs in PC2 (IP address 192.168.123.162), PC1 (IP address 192.168.123.161) is responsible for providing motion information.
+  - label: unitree_rl_gym
+    maker: Unitree
+    source: github_com_unitree_rl_gym
+    quote: This is a repository for reinforcement learning implementation based on Unitree robots, supporting Unitree Go2, H1, H1_2, and G1.
+  - label: unitree_rl_lab
+    maker: Unitree
+    source: github_com_unitree_rl_lab_readme
+    quote: Currently supports Unitree Go2, H1 and G1-29dof robots.
+  - label: xr_teleoperate
+    maker: Unitree
+    source: github_com_xr_teleoperate
+    quote: H1 (4‑DoF arm)
 documents:
   - kind: manual
     title: H1 User Manual V1.1
