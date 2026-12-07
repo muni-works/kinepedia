@@ -1,0 +1,352 @@
+---
+// The chart band of a table page (boards Robots-v2, Actuators-v2, Kit-Chart-v2): any two of the
+// rows' numbers against each other on log axes, inside a ChartBand. It follows the table's
+// FilterBar ("kit:filter"): shown rows stay solid, the rest fade. Dragging across it sets the
+// two axes' range filters ("kit:set") where the filter bar has a range facet with that key.
+// Pointing at a dot shows its card in the side panel; clicking opens its page.
+//   <TableChart table="robots" kind="robot" points={robotPoints(rows)} metrics={ROBOT_METRICS}
+//     x="mass" y="price" tiles={robotTiles()} noun="robots" />
+// Points come from lib/tables, with the same ids as the table rows and values from row.data.
+import ChartBand from "../kit/ChartBand.astro";
+import type { ChartMetric, ChartPoint } from "../../lib/tables";
+import type { ActuatorTile, RobotTile } from "../../lib/kit";
+
+interface Props {
+  /** id of the table (and its FilterBar) the chart follows */
+  table: string;
+  kind: "actuator" | "robot";
+  points: ChartPoint[];
+  metrics: Record<string, ChartMetric>;
+  x: string;
+  y: string;
+  /** the side panel card for each point id */
+  tiles: Record<string, ActuatorTile | RobotTile>;
+  /** what the points are, plural: "robots" */
+  noun: string;
+  /** the range facet keys the filter bar has; dragging sets these */
+  ranges?: string[];
+}
+const { table, kind, points, metrics, x, y, tiles, noun, ranges = [] } = Astro.props;
+const title = (yk: string, xk: string) => `${metrics[yk].label} vs ${metrics[xk].label.toLowerCase()}`;
+const options = Object.entries(metrics);
+const dragKeys = ranges.filter((k) => k in metrics).map((k) => metrics[k].label.toLowerCase());
+const listed = dragKeys.length > 1 ? `${dragKeys.slice(0, -1).join(", ")} and ${dragKeys.at(-1)}` : dragKeys[0];
+const dragText = dragKeys.length ? ` Drag across it to set the ${listed} filters.` : "";
+---
+
+<div class="tc" data-table-chart={JSON.stringify({ table, kind, x, y, ranges })}>
+  <ChartBand title={title(y, x)}>
+    <Fragment slot="tools">
+      <label>x <select class="k-sel" data-axis="x" aria-label="x axis">{options.map(([k, m]) => <option value={k} selected={k === x}>{m.label}</option>)}</select></label>
+      <label>y <select class="k-sel" data-axis="y" aria-label="y axis">{options.map(([k, m]) => <option value={k} selected={k === y}>{m.label}</option>)}</select></label>
+    </Fragment>
+    <div class="tc-plot" data-plot role="img" aria-label={`Scatter plot of ${noun}, log scales`}>
+      <div class="tc-dots" data-dots></div>
+      <div class="tc-brush" data-brush hidden></div>
+      <span class="tc-ax" data-ax="ymax" style="left: -48px; top: 0"></span>
+      <span class="tc-ax" data-ax="yname" style="left: -48px; top: 50%; transform: translateY(-50%)"></span>
+      <span class="tc-ax" data-ax="ymin" style="left: -48px; bottom: 0"></span>
+      <span class="tc-ax" data-ax="xmin" style="left: 0; bottom: -20px"></span>
+      <span class="tc-ax" data-ax="xname" style="left: 50%; bottom: -20px; transform: translateX(-50%)"></span>
+      <span class="tc-ax" data-ax="xmax" style="right: 0; bottom: -20px"></span>
+    </div>
+    <Fragment slot="side">
+      <div data-side-help>
+        <div class="k-lbl">in this chart</div>
+        <p>Filtered {noun} stay solid; the rest fade.{dragText} <span data-missing></span></p>
+      </div>
+      <div data-side-card hidden>
+        <div class="k-lbl">under the pointer</div>
+        <div class="k-cards grid" style="margin-top: 8px" data-card-slot></div>
+      </div>
+    </Fragment>
+  </ChartBand>
+  <script type="application/json" data-chart-data set:html={JSON.stringify({ points, metrics, tiles })} />
+</div>
+
+<style>
+  .tc-plot {
+    position: relative;
+    height: 240px;
+    margin: 14px 16px 34px 60px;
+    border-left: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    touch-action: none;
+    cursor: crosshair;
+    user-select: none;
+  }
+  .tc-dots {
+    position: absolute;
+    inset: 0;
+  }
+  .tc-plot :global(i) {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px;
+    background: var(--text);
+    /* chart marks are dots, as on the boards; the shell squares every corner, so this overrides it */
+    border-radius: 50% !important;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .tc-plot :global(i.dim) {
+    opacity: 0.16;
+  }
+  .tc-plot :global(i.hot) {
+    width: 11px;
+    height: 11px;
+    margin: -5.5px;
+    opacity: 1;
+    background: var(--sel);
+    box-shadow:
+      0 0 0 3px var(--surface),
+      0 0 0 4px var(--sel);
+    z-index: 1;
+  }
+  .tc-brush {
+    position: absolute;
+    border: 1px dashed var(--text);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    pointer-events: none;
+  }
+  .tc-ax {
+    position: absolute;
+    font: 400 11px/14px var(--mono);
+    color: var(--label);
+    white-space: nowrap;
+  }
+  [data-missing]:empty {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .tc-plot {
+      height: 200px;
+    }
+  }
+</style>
+
+<script>
+  import type { ChartMetric, ChartPoint } from "../../lib/tables";
+  import type { ActuatorTile, RobotTile } from "../../lib/kit";
+
+  type Detail = { ids: string[] };
+  type Cfg = { table: string; kind: "actuator" | "robot"; x: string; y: string; ranges: string[] };
+
+  // log axes snapped to 1, 2, 5 steps so the end labels are round
+  const STEPS = [1, 2, 5, 10];
+  const snap = (v: number, up: boolean) => {
+    const p = 10 ** Math.floor(Math.log10(v));
+    const m = v / p;
+    const s = up ? STEPS.find((k) => k >= m - 1e-9)! : [...STEPS].reverse().find((k) => k <= m + 1e-9)!;
+    return s * p;
+  };
+  const short = (v: number) => (v >= 1e6 ? `${+(v / 1e6).toFixed(1)}M` : v >= 1000 ? `${+(v / 1000).toFixed(1)}k` : `${+v.toPrecision(3)}`);
+  const tick = (v: number, unit: string) => {
+    if (unit === "USD") return `$${short(v)}`;
+    if (unit === "g") return v >= 1000 ? `${+(v / 1000).toFixed(1)} kg` : `${+v.toPrecision(3)} g`;
+    return short(v);
+  };
+
+  const h = (tag: string, cls?: string, text?: string) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  // the same markup as components/kit/Cards.astro, filled from lib/kit tiles
+  const card = (kind: Cfg["kind"], t: ActuatorTile | RobotTile) => {
+    const a = h("a", "k-card") as HTMLAnchorElement;
+    a.href = t.href ?? "#";
+    if (kind === "actuator") {
+      const tile = t as ActuatorTile;
+      a.append(h("div", "k-card-bar", tile.name));
+      const specs = h("div", "k-card-specs");
+      tile.specs.forEach((s) => {
+        const d = h("div");
+        d.append(h("span", undefined, s.label));
+        if (s.value) d.append(`${s.value}${s.unit ? ` ${s.unit}` : ""}`);
+        else {
+          const z = h("span", "k-z", "·");
+          z.style.display = "inline";
+          d.append(z);
+        }
+        specs.append(d);
+      });
+      a.append(specs);
+    } else {
+      const tile = t as RobotTile;
+      if (tile.photo) {
+        const ph = h("div", "k-card-photo");
+        const img = h("img") as HTMLImageElement;
+        img.src = tile.photo;
+        img.alt = "";
+        ph.append(img);
+        a.append(ph);
+      } else a.append(h("div", "k-card-photo none", "no photo"));
+      const body = h("div", "k-card-body");
+      body.append(h("div", "k-card-name", tile.name));
+      const price = h("div", "k-card-price");
+      if (tile.price) price.textContent = tile.price;
+      else price.append(h("span", "k-z", "·"));
+      body.append(price);
+      if (tile.meta) body.append(h("div", "k-card-meta", tile.meta));
+      a.append(body);
+    }
+    return a;
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-table-chart]").forEach((root) => {
+    const cfg = JSON.parse(root.dataset.tableChart!) as Cfg;
+    const { points, metrics, tiles } = JSON.parse(root.querySelector("[data-chart-data]")!.textContent!) as {
+      points: ChartPoint[];
+      metrics: Record<string, ChartMetric>;
+      tiles: Record<string, ActuatorTile | RobotTile>;
+    };
+    const table = document.getElementById(cfg.table) as (HTMLElement & { kitFilter?: Detail }) | null;
+    const plot = root.querySelector<HTMLElement>("[data-plot]")!;
+    const dots = root.querySelector<HTMLElement>("[data-dots]")!;
+    const brush = root.querySelector<HTMLElement>("[data-brush]")!;
+    const barTitle = root.querySelector<HTMLElement>(".k-bar > span")!;
+    const help = root.querySelector<HTMLElement>("[data-side-help]")!;
+    const missing = root.querySelector<HTMLElement>("[data-missing]")!;
+    const side = root.querySelector<HTMLElement>("[data-side-card]")!;
+    const slot = root.querySelector<HTMLElement>("[data-card-slot]")!;
+    const sel = (a: string) => root.querySelector<HTMLSelectElement>(`select[data-axis="${a}"]`)!;
+    const ax = (k: string) => root.querySelector<HTMLElement>(`[data-ax="${k}"]`)!;
+
+    let shown: Set<string> | null = null;
+    let drawn: { p: ChartPoint; el: HTMLElement; fx: number; fy: number }[] = [];
+    let X: [number, number] = [1, 10];
+    let Y: [number, number] = [1, 10];
+    let hot: string | null = null;
+
+    const fx = (v: number) => (Math.log10(v) - Math.log10(X[0])) / (Math.log10(X[1]) - Math.log10(X[0]));
+    const fy = (v: number) => (Math.log10(v) - Math.log10(Y[0])) / (Math.log10(Y[1]) - Math.log10(Y[0]));
+    const unfx = (f: number) => 10 ** (Math.log10(X[0]) + f * (Math.log10(X[1]) - Math.log10(X[0])));
+    const unfy = (f: number) => 10 ** (Math.log10(Y[0]) + f * (Math.log10(Y[1]) - Math.log10(Y[0])));
+
+    const fade = () => drawn.forEach((d) => d.el.classList.toggle("dim", !!shown && !shown.has(d.p.id)));
+
+    const draw = () => {
+      const x = sel("x").value;
+      const y = sel("y").value;
+      const have = points.filter((p) => p.v[x] > 0 && p.v[y] > 0);
+      barTitle.textContent = `${metrics[y].label} vs ${metrics[x].label.toLowerCase()}`;
+      const lost = points.length - have.length;
+      missing.textContent = lost ? `${lost} of ${points.length} lack ${metrics[x].label.toLowerCase()} or ${metrics[y].label.toLowerCase()} and are not drawn.` : "";
+      if (!have.length) {
+        dots.replaceChildren();
+        drawn = [];
+        return;
+      }
+      const xs = have.map((p) => p.v[x]);
+      const ys = have.map((p) => p.v[y]);
+      X = [snap(Math.min(...xs), false), snap(Math.max(...xs), true)];
+      Y = [snap(Math.min(...ys), false), snap(Math.max(...ys), true)];
+      if (X[0] === X[1]) X = [X[0] / 2, X[1] * 2];
+      if (Y[0] === Y[1]) Y = [Y[0] / 2, Y[1] * 2];
+      ax("xmin").textContent = tick(X[0], metrics[x].unit);
+      ax("xmax").textContent = tick(X[1], metrics[x].unit);
+      ax("ymin").textContent = tick(Y[0], metrics[y].unit);
+      ax("ymax").textContent = tick(Y[1], metrics[y].unit);
+      const unit = (k: string) => (metrics[k].unit && metrics[k].unit !== "USD" && metrics[k].unit !== "g" ? `, ${metrics[k].unit}` : "");
+      ax("xname").textContent = `${metrics[x].label.toLowerCase()}${unit(x)}, log`;
+      ax("yname").textContent = `${metrics[y].label.toLowerCase()}${unit(y)}`;
+      drawn = have.map((p) => {
+        const el = document.createElement("i");
+        const a = fx(p.v[x]);
+        const b = fy(p.v[y]);
+        el.style.left = `${a * 100}%`;
+        el.style.top = `${(1 - b) * 100}%`;
+        return { p, el, fx: a, fy: b };
+      });
+      dots.replaceChildren(...drawn.map((d) => d.el));
+      fade();
+    };
+
+    const setHot = (id: string | null) => {
+      if (id === hot) return;
+      hot = id;
+      drawn.forEach((d) => d.el.classList.toggle("hot", d.p.id === id));
+      const t = id ? tiles[id] : null;
+      help.hidden = !!t;
+      side.hidden = !t;
+      slot.replaceChildren(...(t ? [card(cfg.kind, t)] : []));
+    };
+
+    // the nearest dot within 14px of the pointer
+    const nearest = (cx: number, cy: number) => {
+      const r = plot.getBoundingClientRect();
+      let best: string | null = null;
+      let dist = 14 * 14;
+      drawn.forEach((d) => {
+        const dx = r.left + d.fx * r.width - cx;
+        const dy = r.top + (1 - d.fy) * r.height - cy;
+        const dd = dx * dx + dy * dy;
+        if (dd < dist) {
+          dist = dd;
+          best = d.p.id;
+        }
+      });
+      return best as string | null;
+    };
+
+    let start: { x: number; y: number } | null = null;
+    const frac = (e: PointerEvent) => {
+      const r = plot.getBoundingClientRect();
+      return { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / r.height)) };
+    };
+    plot.addEventListener("pointerdown", (e) => {
+      start = frac(e);
+      plot.setPointerCapture(e.pointerId);
+    });
+    plot.addEventListener("pointermove", (e) => {
+      if (!start) return setHot(nearest(e.clientX, e.clientY));
+      const f = frac(e);
+      const [l, r] = [Math.min(start.x, f.x), Math.max(start.x, f.x)];
+      const [b, t] = [Math.min(start.y, f.y), Math.max(start.y, f.y)];
+      if (r - l < 0.01 && t - b < 0.01) return;
+      brush.hidden = false;
+      Object.assign(brush.style, { left: `${l * 100}%`, width: `${(r - l) * 100}%`, top: `${(1 - t) * 100}%`, height: `${(t - b) * 100}%` });
+    });
+    plot.addEventListener("pointerup", (e) => {
+      if (!start) return;
+      const f = frac(e);
+      const s = start;
+      start = null;
+      brush.hidden = true;
+      const dragged = Math.abs(f.x - s.x) > 0.02 || Math.abs(f.y - s.y) > 0.02;
+      if (!dragged) {
+        const id = nearest(e.clientX, e.clientY);
+        const p = id && points.find((q) => q.id === id);
+        if (p) location.href = p.href;
+        return;
+      }
+      if (!table) return;
+      const round = (v: number) => +v.toPrecision(3);
+      const send = (key: string, lo: number, hi: number) =>
+        cfg.ranges.includes(key) && table.dispatchEvent(new CustomEvent("kit:set", { detail: { key, min: round(lo), max: round(hi) } }));
+      const x = sel("x").value;
+      const y = sel("y").value;
+      if (Math.abs(f.x - s.x) > 0.02) send(x, unfx(Math.min(s.x, f.x)), unfx(Math.max(s.x, f.x)));
+      if (Math.abs(f.y - s.y) > 0.02) send(y, unfy(Math.min(s.y, f.y)), unfy(Math.max(s.y, f.y)));
+    });
+    plot.addEventListener("pointerleave", () => !start && setHot(null));
+    plot.addEventListener("pointercancel", () => {
+      start = null;
+      brush.hidden = true;
+    });
+
+    sel("x").addEventListener("change", draw);
+    sel("y").addEventListener("change", draw);
+    if (table) {
+      table.addEventListener("kit:filter", (e) => {
+        shown = new Set((e as CustomEvent<Detail>).detail.ids);
+        fade();
+      });
+      if (table.kitFilter) shown = new Set(table.kitFilter.ids);
+    }
+    draw();
+  });
+</script>

@@ -1,142 +1,35 @@
 ---
-import { vendorHref } from "../../lib/routes";
-// Every vendor on the site: a tile with its strongest actuator's photo, then the facts the
-// vendor records hold (sourced) and figures worked out from its actuators. Each links to the
-// vendor's own page.
+// Every vendor, on the table-page template (board Vendors-v2): title, filter bar, then one table.
+// The board's map band ("Where they are") is held back for a data decision; it goes where the
+// comment below marks, between the filter bar and the table, as a ChartBand like the others.
 import Base from "../../layouts/Base.astro";
-import ProductMedia from "../../components/ProductMedia.astro";
-import { actuators, vendors, vendorSlug, vendorRecords } from "../../lib/data";
-import { topTorque } from "../../lib/headline";
-import { roundText } from "../../lib/round";
-import images from "../../data/images.json";
-import robotImages from "../../data/robot-images.json";
-import RobotPhoto from "../../components/RobotPhoto.astro";
-import { robotsOf } from "../../lib/robots";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import FilterBar from "../../components/kit/FilterBar.astro";
+import DataTable from "../../components/kit/DataTable.astro";
+import { VENDOR_COLUMNS, VENDOR_FACETS, VENDOR_SORT, VENDOR_SORTS, vendorRows } from "../../lib/tables";
 
-const photos = images as Record<string, { src: string; page: string; shows?: string }>;
-const usd = (n: number) => `$${Math.round(n)}`;
-const span = (xs: number[], f: (n: number) => string) => (xs.length ? (Math.min(...xs) === Math.max(...xs) ? f(xs[0]) : `${f(Math.min(...xs))}–${f(Math.max(...xs))}`) : null);
-
-const cards = vendors
-  .map((v) => {
-    const items = actuators.filter((a) => vendorSlug(a) === v.slug);
-    const record = vendorRecords[v.slug];
-    const tops = items.map((a) => topTorque(a)?.value).filter((x): x is number => x !== undefined);
-    const prices = items
-      .map((a) => (a.prices ?? []).filter((p) => p.currency === "USD").sort((x, y) => x.amount - y.amount)[0]?.amount)
-      .filter((x): x is number => x !== undefined);
-    // the tile shows the vendor's strongest actuator that has a photo
-    const flagship = [...items].filter((a) => photos[a.id]).sort((x, y) => (topTorque(y)?.value ?? 0) - (topTorque(x)?.value ?? 0))[0];
-    const robots = robotsOf(v.slug);
-    // a vendor with no actuator photo shows one of its robots instead
-    const robotSlug = robots.find((r) => r.slug in robotImages)?.slug;
-    return {
-      robots: robots.length,
-      robotSlug,
-      slug: v.slug,
-      name: v.name,
-      count: items.length,
-      flagship,
-      headquarters: record?.facts?.headquarters?.[0]?.value,
-      founded: record?.facts?.founded?.[0]?.value,
-      torque: span(tops, roundText),
-      price: prices.length ? usd(Math.min(...prices)) : null,
-    };
-  })
-  .sort((x, y) => y.count + y.robots - (x.count + x.robots) || x.name.localeCompare(y.name));
+const rows = vendorRows();
 ---
 
-<Base section="vendors" edit="data/vendors" crumbs={["Vendors"]} title="Actuator and robot vendors" description={`${cards.length} makers of robotic actuators and robots, with where they are, when they started and what they make.`}>
-  <h1 class="sr-only">Vendors</h1>
+<Base section="vendors" edit="data/vendors" crumbs={["Vendors"]} title="Actuator and robot vendors" description={`${rows.length} makers of robotic actuators and robots, with where they are, when they started and what they make.`}>
+  <PageTitle title="Vendors" lede="Who makes the actuators, and who builds robots from them." />
 
-  <section class="grid">
-    {
-      cards.map((c) => (
-        <a class="card" href={vendorHref(c.slug)}>
-          {c.flagship || !c.robotSlug ? <ProductMedia photo={c.flagship ? photos[c.flagship.id] : undefined} alt={c.flagship ? `${c.name} ${c.flagship.model}` : c.name} /> : <div class="robot-tile"><RobotPhoto slug={c.robotSlug} alt={c.name} shape="square" /></div>}
-          <span class="name">{c.name}</span>
-          <span class="meta">
-            {[c.headquarters, c.founded && `since ${c.founded}`].filter(Boolean).join(" · ")}
-          </span>
-          <dl class="figures">
-            <div>
-              <dt>Actuators</dt>
-              <dd>{c.count}</dd>
-            </div>
-            <div>
-              <dt>Robots</dt>
-              <dd>{c.robots || ""}</dd>
-            </div>
-            <div>
-              <dt>Price, from</dt>
-              <dd>{c.price ?? ""}</dd>
-            </div>
-          </dl>
-        </a>
-      ))
-    }
-  </section>
+  <div class="tp-filters">
+    <FilterBar for="vendors" noun="vendors" facets={VENDOR_FACETS} sorts={VENDOR_SORTS} sort={VENDOR_SORT} />
+  </div>
+
+  {/* map band goes here (Kit-Map-v2), in a <div class="tp-band"> like the robots and actuators pages */}
+
+  <div class="tp-table">
+    <DataTable id="vendors" label="Vendors" columns={VENDOR_COLUMNS} rows={rows} sort={VENDOR_SORT} />
+  </div>
 </Base>
 
 <style>
-  .robot-tile {
-    border: 1px solid var(--line);
+  .tp-filters {
+    margin-top: 28px;
   }
-  /* the page's name is in the navigation; the heading is kept for screen readers and search */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 40px 20px;
-    margin-top: clamp(24px, 4vw, 48px);
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-  }
-  .name {
-    margin-top: 12px;
-    font: 600 20px/26px var(--sans);
-    letter-spacing: -0.01em;
-  }
-  .card:hover .name {
-    text-decoration: underline;
-  }
-  .card .meta {
-    min-height: 20px;
-    font-size: 13px;
-  }
-  .figures {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    margin: 10px 0 0;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-  .figures div {
-    background: var(--bg);
-    padding: 6px 8px 5px;
-    min-width: 0;
-  }
-  .figures dt {
-    font: 500 11px/16px var(--sans);
-    color: var(--label);
-  }
-  .figures dd {
-    margin: 0;
-    font: 500 14px/20px var(--mono);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .tp-table {
+    margin-top: 20px;
   }
 </style>

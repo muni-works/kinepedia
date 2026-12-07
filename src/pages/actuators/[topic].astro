@@ -1,10 +1,11 @@
 ---
-import { ACTUATORS, guideHref, topicHref } from "../../lib/routes";
-// One generated page per topic in lib/topics.ts: a heading, a sentence worked out from the
-// matches, the filtered table, and links to the guide and the other topics.
+// One generated list per topic in lib/topics.ts, on the actuator table-page template with the
+// topic's matches only: the title, a sentence worked out from the matches, the table page, then
+// the guide and the other lists.
 import Base from "../../layouts/Base.astro";
-import RecordsTable from "../../components/RecordsTable.astro";
-import HoverCard from "../../components/HoverCard.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import ActuatorTablePage from "../../components/tables/ActuatorTablePage.astro";
+import { ACTUATORS, guideHref, topicHref } from "../../lib/routes";
 import { actuators } from "../../lib/data";
 import { intro, published, type Topic } from "../../lib/topics";
 import { GUIDES } from "../../lib/guides";
@@ -21,62 +22,34 @@ const others = published.filter((t) => t.slug !== topic.slug);
 ---
 
 <Base section="actuators" crumbs={[{ label: "Actuators", href: ACTUATORS }, topic.title]} title={`${topic.title} — compared with sources`} description={`${sentence} Specs, prices and photos, with a source for every value.`}>
-  <header class="head">
-    <h1 class="display">{topic.title}</h1>
-    <p class="reading">{sentence}</p>
-    {
-      guide && (
-        <p class="guide meta">
-          Learn: <a href={guideHref(guide.slug)}>{guide.title}</a>
-        </p>
-      )
-    }
-  </header>
+  <PageTitle title={topic.title} lede={sentence}>
+    {guide && <a slot="actions" class="k-btn" href={guideHref(guide.slug)}>{guide.title} →</a>}
+  </PageTitle>
 
-  <section class="table">
-    <RecordsTable items={items} />
-  </section>
-
-  <nav class="others" aria-label="Other lists">
-    <h2 class="meta">Other lists</h2>
-    <ul>
-      {
-        others.map((t) => (
-          <li>
-            <a class="chip" href={topicHref(t.slug)}>
-              {t.title}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
-  <HoverCard />
+  <ActuatorTablePage items={items}>
+    <nav class="others" aria-label="Other lists">
+      <h2 class="k-lbl">Other lists</h2>
+      <ul>
+        {
+          others.map((t) => (
+            <li>
+              <a class="k-chip" href={topicHref(t.slug)}>
+                {t.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </ActuatorTablePage>
 </Base>
 
 <style>
-  .head {
-    padding-top: clamp(40px, 7vw, 88px);
-  }
-  .head .display {
-    font-size: clamp(36px, 6vw, 72px);
-  }
-  .head .reading {
-    margin: 16px 0 0;
-    color: var(--label);
-  }
-  .guide {
-    margin: 12px 0 0;
-  }
-  .table {
-    margin-top: 48px;
-  }
   .others {
-    margin-top: 64px;
+    margin-top: 56px;
   }
   .others h2 {
     margin: 0 0 10px;
-    font-size: 13px;
   }
   .others ul {
     display: flex;
@@ -86,12 +59,8 @@ const others = published.filter((t) => t.slug !== topic.slug);
     padding: 0;
     list-style: none;
   }
-  .others .chip {
-    padding: 2px 9px;
-    font: 500 12px/18px var(--mono);
-    text-decoration: none;
-  }
-  .others .chip:hover {
-    border-color: var(--text);
+  .others .k-chip:hover {
+    border-color: var(--sel);
+    color: var(--sel);
   }
 </style>
