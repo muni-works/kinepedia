@@ -11,6 +11,17 @@ export const robotHref = (slug: string) => `/robots/${slug}/`;
 export const topicHref = (slug: string) => `/actuators/${slug}/`;
 /** a guide, by guide slug */
 export const guideHref = (slug: string) => `/learn/${slug}/`;
+/** a glossary term's own page, by term slug: termHref(slugify("Torque density")) */
+export const termHref = (slug: string) => `/learn/glossary/${slug}/`;
+/** a URL slug from a name or term: "Peak torque, 1.5 s" → "peak-torque-1-5-s". The glossary's
+ * anchors use the same rule, so termHref(slugify(label)) works for any spec label in lib/specs. */
+export const slugify = (s: string) =>
+  s
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 /** the compare page, with these record ids chosen */
 export const compareHref = (ids: string[] = []) => (ids.length ? `/compare/?ids=${ids.join(",")}` : "/compare/");
 
@@ -22,3 +33,5 @@ export const ROBOTS = "/robots/";
 export const COMPARE = "/compare/";
 export const LEARN = "/learn/";
 export const GLOSSARY = "/learn/glossary/";
+/** the build-time index the masthead's find box reads (src/pages/find.json.ts) */
+export const FIND_INDEX = "/find.json";

@@ -1,0 +1,27 @@
+---
+// Section (board Kit-Section-v2): a section heading with an optional short note in mono and an
+// optional link or button on the right. No count in the title.
+//   <Section title="Datasheet" link={{ label: "Product manual ↗", href: manual }} />
+//   <Section title="Actuators" note="most torque per kilogram first" link={{ label: "Compare →", href: compareHref(ids) }} />
+interface Props {
+  title: string;
+  /** a few words beside the title, label colour */
+  note?: string;
+  /** a bordered button at the right */
+  link?: { label: string; href: string };
+  /** anchor id for the heading */
+  id?: string;
+}
+const { title, note, link, id } = Astro.props;
+---
+
+<div class="k-section">
+  <h2 class="k-h2" id={id}>{title}</h2>
+  {note && <span class="k-lbl">{note}</span>}
+  {(link || Astro.slots.has("end")) && (
+    <span class="k-section-end">
+      {link && <a class="k-btn" href={link.href}>{link.label}</a>}
+      <slot name="end" />
+    </span>
+  )}
+</div>

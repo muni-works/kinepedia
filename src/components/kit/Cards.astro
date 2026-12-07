@@ -1,0 +1,70 @@
+---
+// Cards (board Kit-Cards-v2): tiles for actuators (dark name bar, two or four specs, a note) and
+// robots (photo, name, price, size). Build items with actuatorTile(a) / robotTile(r) from
+// lib/kit. An actuator tile with no href is a part with no record yet: it says so and can link
+// to adding one.
+//   <Cards kind="actuator" items={uses.map((a) => actuatorTile(a, { note: "hip roll and knee" }))} />
+//   <Cards kind="robot" layout="grid" items={robots.map(robotTile)} />
+import type { ActuatorTile, RobotTile } from "../../lib/kit";
+
+type Props =
+  | { kind: "actuator"; items: ActuatorTile[]; width?: number; layout?: "row" | "grid" }
+  | { kind: "robot"; items: RobotTile[]; width?: number; layout?: "row" | "grid" };
+const { kind, items, layout = "row" } = Astro.props;
+const width = Astro.props.width ?? (kind === "actuator" ? 220 : 200);
+const w = layout === "row" ? `width: ${width}px` : undefined;
+---
+
+<div class:list={["k-cards", { grid: layout === "grid" }]}>
+  {
+    kind === "actuator" &&
+      (items as ActuatorTile[]).map((t) =>
+        t.href ? (
+          <a class="k-card" href={t.href} style={w}>
+            <div class="k-card-bar">{t.name}</div>
+            <div class="k-card-specs">
+              {t.specs.map((s) => (
+                <div>
+                  <span>{s.label}</span>
+                  {s.value ? `${s.value}${s.unit ? ` ${s.unit}` : ""}` : <span class="k-z" style="display: inline">·</span>}
+                </div>
+              ))}
+            </div>
+            {t.note && <div class="k-card-note">{t.note}</div>}
+          </a>
+        ) : (
+          <div class="k-card" style={w}>
+            <div class="k-card-bar">{t.name}</div>
+            <div class="k-card-note alone">
+              {t.note ? `${t.note} · ` : ""}no record yet
+              {t.addHref && (
+                <>
+                  {" · "}
+                  <a class="k-a" href={t.addHref} rel="noopener">add one ↗</a>
+                </>
+              )}
+            </div>
+          </div>
+        ),
+      )
+  }
+  {
+    kind === "robot" &&
+      (items as RobotTile[]).map((t) => (
+        <a class="k-card" href={t.href} style={w}>
+          {t.photo ? (
+            <div class="k-card-photo">
+              <img src={t.photo} alt="" loading="lazy" />
+            </div>
+          ) : (
+            <div class="k-card-photo none">no photo</div>
+          )}
+          <div class="k-card-body">
+            <div class="k-card-name">{t.name}</div>
+            <div class="k-card-price">{t.price ?? <span class="k-z">·</span>}</div>
+            {t.meta && <div class="k-card-meta">{t.meta}</div>}
+          </div>
+        </a>
+      ))
+  }
+</div>

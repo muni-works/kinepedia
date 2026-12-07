@@ -1,0 +1,39 @@
+---
+// KeySpecs (board Kit-Specs-v2): the headline numbers of a product as a 3-column ruled block.
+// Values come from records (lib/headline via lib/kit); a null value shows the muted dot.
+//   <KeySpecs items={[
+//     { label: "Peak torque", value: top ? fmt(top.value) : null, unit: "N·m" },
+//     { label: "Torque density", value: d ? roundText(d.value) : null, unit: "N·m/kg", span: 2, note: rankNote },
+//   ]} />
+import type { KeySpec } from "../../lib/kit";
+
+interface Props {
+  items: KeySpec[];
+  /** caps the block's width, e.g. "520px"; full width by default */
+  max?: string;
+}
+const { items, max } = Astro.props;
+---
+
+<div class="k-specs" style={max ? `max-width: ${max}` : undefined}>
+  {
+    items.map((s) => {
+      const Tag = s.href ? "a" : "div";
+      return (
+        <Tag href={s.href} style={s.span && s.span > 1 ? `grid-column: span ${s.span}` : undefined}>
+          <div class="k-specs-k">{s.label}</div>
+          <div class="k-specs-x">
+            {s.value ? (
+              <>
+                {s.value}{s.unit && <>{" "}<small>{s.unit}</small></>}
+              </>
+            ) : (
+              <span class="k-z" title="not on record">·</span>
+            )}
+          </div>
+          {s.note && <div class="k-specs-s">{s.note}</div>}
+        </Tag>
+      );
+    })
+  }
+</div>

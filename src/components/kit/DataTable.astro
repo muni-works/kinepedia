@@ -1,0 +1,163 @@
+---
+// DataTable (board Kit-Table-v2): the one table look for actuators, robots and vendors. Mono
+// numbers right-aligned, text columns left, a muted dot in every empty cell, an optional compare
+// tick column, and an optional compact/roomy row toggle. Pair it with FilterBar (same id) for
+// filtering and sorting, and CompareTray for the picked rows. Rows are data (lib/kit Row), so
+// every value comes from records; build them in the page from src/lib.
+//   <DataTable id="actuators" compare density sort={{ key: "density", dir: "desc" }}
+//     columns={[{ key: "vendor", label: "Vendor", align: "text", role: "vendor" },
+//               { key: "name", label: "Actuator", align: "text", role: "name" },
+//               { key: "peak", label: "Peak", unit: "N·m", sort: "desc" }]}
+//     rows={rows} />
+// Client contract (docs/design/KIT.md): each <tr data-row data-id> carries data-<key> for every
+// key in row.data; a header with column.sort is a button that sends "kit:sort" {key} to the table.
+import type { Column, Row, Cell } from "../../lib/kit";
+
+interface Props {
+  /** the table's id: FilterBar and CompareTray find it by this */
+  id: string;
+  columns: Column[];
+  rows: Row[];
+  /** a first column of compare ticks (value = row.id) */
+  compare?: boolean;
+  /** the compact/roomy toggle above the table */
+  density?: boolean;
+  /** the order the rows start in; rows are sorted here by row.data[key], empty values last */
+  sort?: { key: string; dir: "asc" | "desc" };
+  /** accessible name for the table */
+  label?: string;
+}
+const { id, columns, rows, compare = false, density = false, sort, label } = Astro.props;
+
+const empty = (c: Cell) => c === null || c === undefined || c === "";
+const sortVal = (r: Row) => r.data?.[sort!.key];
+const ordered = sort
+  ? [...rows].sort((x, y) => {
+      const [a, b] = [sortVal(x), sortVal(y)];
+      const ea = a === undefined || a === null || a === "";
+      const eb = b === undefined || b === null || b === "";
+      if (ea || eb) return ea === eb ? 0 : ea ? 1 : -1;
+      const d = typeof a === "number" && typeof b === "number" ? a - b : String(a).localeCompare(String(b));
+      return sort.dir === "asc" ? d : -d;
+    })
+  : rows;
+const dataAttrs = (r: Row) => Object.fromEntries(Object.entries(r.data ?? {}).map(([k, v]) => [`data-${k}`, v === null || v === undefined ? "" : String(v)]));
+const cls = (c: Column) => [c.align === "text" && "l", c.role === "vendor" && "v", c.role === "name" && "n"].filter(Boolean).join(" ") || undefined;
+---
+
+<div class="k-table-box">
+  {
+    density && (
+      <div class="k-table-tools" data-density-for={id}>
+        <span>rows</span>
+        <button type="button" data-density="compact" aria-pressed="true">compact</button>
+        <button type="button" data-density="roomy" aria-pressed="false">roomy</button>
+      </div>
+    )
+  }
+  <div class="k-table-wrap">
+    <table class="k-table" id={id} data-kit-table aria-label={label}>
+      <thead>
+        <tr>
+          {compare && <th><span class="k-lbl">vs</span></th>}
+          {
+            columns.map((c) => (
+              <th
+                class={c.align === "text" ? "l" : undefined}
+                title={c.title}
+                data-sort-key={c.sort ? c.key : undefined}
+                data-sort-first={c.sort}
+                aria-sort={sort?.key === c.key ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}
+              >
+                {c.sort ? (
+                  <button type="button">
+                    <span class="k-th-label">{c.label}</span>
+                    {c.unit && <small>{c.unit}</small>}
+                  </button>
+                ) : (
+                  <>
+                    <span class="k-th-label">{c.label}</span>
+                    {c.unit && <small>{c.unit}</small>}
+                  </>
+                )}
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          ordered.map((r) => (
+            <tr data-row data-id={r.id} class={r.picked ? "pick" : undefined} {...dataAttrs(r)}>
+              {compare && (
+                <td>
+                  <input type="checkbox" data-compare value={r.id} data-name={r.name ?? r.id} aria-label={`Compare ${r.name ?? r.id}`} checked={r.picked} />
+                </td>
+              )}
+              {columns.map((c) => {
+                const v = r.cells[c.key];
+                return (
+                  <td class={cls(c)}>
+                    {empty(v) ? (
+                      <span class="k-z" title="not on record">·</span>
+                    ) : typeof v === "object" && v && "chips" in v ? (
+                      v.chips.map((t) => <span class:list={["k-chip", { live: v.live?.includes(t) }]}>{t}</span>)
+                    ) : typeof v === "object" && v && "bar" in v ? (
+                      <>
+                        <span class="k-db" style={`width: ${Math.round(Math.max(0, Math.min(1, v.bar)) * 56)}px`} />
+                        {v.text}
+                      </>
+                    ) : typeof v === "object" && v ? (
+                      v.href ? (
+                        <a href={v.href} title={v.title} data-card={v.card}>
+                          {v.text}
+                        </a>
+                      ) : (
+                        <span title={v.title}>{v.text}</span>
+                      )
+                    ) : (
+                      v
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  // header sort buttons ask the table's FilterBar to sort (kit:sort); the density toggle is
+  // remembered across pages
+  document.querySelectorAll<HTMLTableElement>("table[data-kit-table]").forEach((table) => {
+    table.querySelectorAll<HTMLElement>("th[data-sort-key] button").forEach((b) =>
+      b.addEventListener("click", () => {
+        const key = b.closest<HTMLElement>("th")!.dataset.sortKey!;
+        table.dispatchEvent(new CustomEvent("kit:sort", { detail: { key }, bubbles: true }));
+      }),
+    );
+  });
+  document.querySelectorAll<HTMLElement>("[data-density-for]").forEach((tools) => {
+    const table = document.getElementById(tools.dataset.densityFor!);
+    if (!table) return;
+    const set = (d: string) => {
+      table.classList.toggle("roomy", d === "roomy");
+      tools.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.density === d)));
+      try {
+        localStorage.setItem("kit:density", d);
+      } catch {}
+    };
+    let saved = "compact";
+    try {
+      saved = localStorage.getItem("kit:density") ?? "compact";
+    } catch {}
+    set(saved);
+    tools.addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>("button[data-density]");
+      if (b) set(b.dataset.density!);
+    });
+  });
+</script>

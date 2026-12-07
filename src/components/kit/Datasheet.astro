@@ -1,0 +1,42 @@
+---
+// Datasheet (board Kit-Datasheet-v2): spec groups as framed panels with dark title bars, one
+// value per spec with a small source number after it. Two columns of panels when there is room.
+// No claims, no disagreements: the value is the record's headline value (lib/headline).
+// Build groups with datasheet(record) from lib/kit, or by hand from lib/headline values.
+//   <Datasheet groups={datasheet(a)} />
+//   <Datasheet groups={datasheet(robot.record, { specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS })} />
+//   <Datasheet columns={1} groups={[{ title: "Torque", rows: [{ label: SPECS.peak_torque_nm.label, value: fmt(h.value), unit: "N·m", source: n }] }]} />
+import type { SheetGroup } from "../../lib/kit";
+
+interface Props {
+  groups: SheetGroup[];
+  /** 2 (default): panels flow into two columns at 420px+; 1: one column */
+  columns?: 1 | 2;
+}
+const { groups, columns = 2 } = Astro.props;
+---
+
+<div class:list={["k-sheet", { one: columns === 1 }]}>
+  {
+    groups.map((g) => (
+      <div class="k-panel">
+        <div class="k-bar">{g.title}</div>
+        {g.rows.map((r) => (
+          <div class="k-dr">
+            <span>{r.term ? <a class="k-a" href={r.term} style="text-decoration: none">{r.label}</a> : r.label}</span>
+            <span class="k-dv">
+              {r.value ? (
+                <>
+                  {r.value}{r.unit && <>{" "}<small>{r.unit}</small></>}
+                </>
+              ) : (
+                <span class="k-z" title="not on record">·</span>
+              )}
+              {r.source !== undefined && <sup>{r.sourceHref ? <a href={r.sourceHref} aria-label={`source ${r.source}`}>{r.source}</a> : r.source}</sup>}
+            </span>
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</div>
