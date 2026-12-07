@@ -41,7 +41,9 @@ export const mountPlate = async (root: HTMLElement, data: PlateData, options: Pl
   const scene = new THREE.Scene();
   const robot = new THREE.Group();
   scene.add(robot);
-  const fill = new THREE.MeshBasicMaterial({ color: PAPER, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  // the paper body is pushed back in depth so the ink edges drawn on its surface always win; with
+  // too little push the edges z-fight the body and break into dots at some angles
+  const fill = new THREE.MeshBasicMaterial({ color: PAPER, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8 });
   const rim = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
   // three.js replaces characters it reserves in node names; match links the same way
   const byNode = new Map(data.links.map((l) => [THREE.PropertyBinding.sanitizeNodeName(l.name), l]));
@@ -98,6 +100,8 @@ export const mountPlate = async (root: HTMLElement, data: PlateData, options: Pl
 
   const box = new THREE.Box3().setFromObject(robot);
   const mid = box.getCenter(new THREE.Vector3());
+  /** half the robot's diagonal: the depth range only needs to span this either side of its centre */
+  const reach = box.getSize(new THREE.Vector3()).length() / 2;
   const v = new THREE.Vector3();
   let lit: Part | null = null;
 
@@ -124,6 +128,11 @@ export const mountPlate = async (root: HTMLElement, data: PlateData, options: Pl
     camera.right = cx + (half * w) / h;
     camera.top = cy + half;
     camera.bottom = cy - half;
+    // depth spans just the robot (not a fixed ±50 m), so the depth buffer has the precision to
+    // keep edges in front of the surfaces they lie on
+    const dist = camera.position.distanceTo(mid);
+    camera.near = dist - reach * 1.2;
+    camera.far = dist + reach * 1.2;
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
 

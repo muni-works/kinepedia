@@ -220,6 +220,10 @@ const chartTitle = (d: typeof robotData) => `${d.metrics[d.y].label} vs ${d.metr
     gap: 40px;
     align-items: start;
   }
+  /* vendor names link to the vendor, plain until pointed at, as on the table pages */
+  .h-pair :global(td.v a) {
+    text-decoration: none;
+  }
   .h-chart {
     position: sticky;
     top: 32px;
