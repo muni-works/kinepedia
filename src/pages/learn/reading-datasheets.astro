@@ -1,5 +1,6 @@
 ---
 import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
 import { actuators } from "../../lib/data";
 import { SPECS, SPEC_GROUPS } from "../../lib/specs";
 import DatasheetFigure from "../../components/learn/DatasheetFigure.astro";
@@ -23,9 +24,9 @@ const groups = SPEC_GROUPS.map((g) => ({ title: g.title, keys: g.keys.filter((k)
 
   <h2>Things to check on any figure</h2>
   <ul>
-    <li><strong>Which side of the gearbox.</strong> Torque and speed at the output are what the joint sees. Motor-side figures differ by the gear ratio.</li>
+    <li><strong>Which side of the gearbox.</strong> Torque and speed at the output are what the joint sees. Motor-side figures differ by the <T t="Gear ratio">gear ratio</T>.</li>
     <li><strong>At what voltage.</strong> Speed scales with voltage; many vendors list figures at two.</li>
-    <li><strong>For how long.</strong> Peak torque without a duration is a ceiling, not a working figure.</li>
+    <li><strong>For how long.</strong> <T t="Peak torque">Peak torque</T> without a duration is a ceiling, not a working figure.</li>
     <li><strong>Which current.</strong> Phase or supply, peak or RMS: vendors rarely say, and the numbers can differ by more than 40%.</li>
   </ul>
 

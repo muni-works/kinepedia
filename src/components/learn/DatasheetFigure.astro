@@ -1,6 +1,6 @@
 ---
 import { SITE } from "../../lib/site";
-import { actuatorHref } from "../../lib/routes";
+import { actuatorHref, termHref, slugify } from "../../lib/routes";
 // One actuator's datasheet as its vendor wrote it, next to how this site
 // stores each figure. Picks the record whose claims carry the most distinct vendor labels.
 import { actuators } from "../../lib/data";
@@ -41,7 +41,7 @@ const name = `${pick.vendor} ${pick.model}${pick.variant ? ` ${pick.variant}` : 
         rows.map((r) => (
           <p class="row">
             <span class="term">
-              <a href={`/learn/glossary/#${SPECS[r.k].label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}>{SPECS[r.k].label}</a>
+              <a href={termHref(slugify(SPECS[r.k].label))}>{SPECS[r.k].label}</a>
             </span>
             <span class="val">
               {fmt(r.c.value)} {SPECS[r.k].unit}

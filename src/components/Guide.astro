@@ -1,12 +1,20 @@
 ---
 import { SITE } from "../lib/site";
-import { guideHref, topicHref } from "../lib/routes";
-// The frame for a Learn guide: title and summary, the article, then the lists that go with it
-// and the next guide. Prose is editorial; figures from the database link to what they are drawn from.
+import { guideHref, topicHref, termHref } from "../lib/routes";
+// The frame for a Learn guide (board Guide-v2): title and lede, the 680px article, previous and
+// next, and a 300px rail with the sections on the page, the leaders for the guide's measure
+// (from the records), the lists that go with it and the glossary terms the article links.
+// Prose is editorial; figures from the database link to what they are drawn from. Link a term
+// in the prose with <T t="Peak torque">peak torque</T> (components/learn/T.astro).
 import Base from "../layouts/Base.astro";
 import HoverCard from "./HoverCard.astro";
-import { GUIDES } from "../lib/guides";
+import RailList from "./learn/RailList.astro";
+import PageTitle from "./kit/PageTitle.astro";
+import { GUIDES, leaders } from "../lib/guides";
 import { published } from "../lib/topics";
+import { actuators } from "../lib/data";
+import { termBySlug } from "../lib/glossary";
+import { slugify } from "../lib/routes";
 
 interface Props {
   slug: string;
@@ -14,8 +22,28 @@ interface Props {
 const { slug } = Astro.props;
 const i = GUIDES.findIndex((g) => g.slug === slug);
 const guide = GUIDES[i];
+const prev = GUIDES[(i - 1 + GUIDES.length) % GUIDES.length];
 const next = GUIDES[(i + 1) % GUIDES.length];
-const lists = guide.topics.map((s) => published.find((t) => t.slug === s)).filter(Boolean);
+const lists = guide.topics
+  .map((s) => published.find((t) => t.slug === s))
+  .filter((t) => t !== undefined)
+  .map((t) => ({ label: t.title, value: String(actuators.filter(t.match).length), href: topicHref(t.slug) }));
+const lead = leaders(slug);
+
+// the article, rendered here so its sections get anchors for the rail and its term links can
+// be listed: every <h2> gets an id from its text, every <T> carries data-term
+const decode = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').trim();
+const sections: { label: string; href: string }[] = [];
+const html = (await Astro.slots.render("default")).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs: string, inner: string) => {
+  const label = decode(inner);
+  const id = /\bid="([^"]+)"/.exec(attrs)?.[1] ?? slugify(label);
+  sections.push({ label, href: `#${id}` });
+  return /\bid="/.test(attrs) ? m : `<h2${attrs} id="${id}">${inner}</h2>`;
+});
+const terms = [...new Set([...html.matchAll(/data-term="([^"]+)"/g)].map((m) => m[1]))]
+  .map((s) => termBySlug(s)!)
+  .map((t) => ({ label: t.term, href: termHref(t.slug) }));
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -25,86 +53,108 @@ const jsonLd = {
 };
 ---
 
-<Base section="learn" edit={`src/pages/learn/${slug}.astro`} crumbs={[{ label: "Learn", href: "/learn/" }, guide.title]} title={`${guide.title}`} description={guide.description}>
+<Base section="learn" edit={`src/pages/learn/${slug}.astro`} crumbs={[{ label: "Learn", href: "/learn/" }, guide.title]} title={guide.title} description={guide.description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <article class="guide">
-    <header>
-      <p class="kicker meta">Guide</p>
-      <h1 class="heading">{guide.title}</h1>
-      <p class="dek">{guide.description}</p>
-    </header>
-    <div class="body">
-      <slot />
+  <section class="page">
+    <div class="main">
+      <div class="head"><PageTitle title={guide.title} lede={guide.description} /></div>
+      <article class="k-read body" set:html={html} />
+      <nav class="more" aria-label="More guides">
+        <a href={guideHref(prev.slug)}><span class="k-lbl">← previous</span><span class="t">{prev.title}</span></a>
+        <a href={guideHref(next.slug)} class="nx"><span class="k-lbl">next →</span><span class="t">{next.title}</span></a>
+      </nav>
     </div>
-    {
-      lists.length > 0 && (
-        <nav class="lists" aria-label="Lists for this guide">
-          <h2 class="meta">Browse</h2>
-          <ul>
-            {lists.map((t) => (
-              <li>
-                <a class="chip" href={topicHref(t!.slug)}>
-                  {t!.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )
-    }
-    <p class="note meta">General guidance. Figures link to their actuators.</p>
-    <a class="next" href={guideHref(next.slug)}>
-      <span class="meta">Next guide</span>
-      <span class="title">{next.title} →</span>
-    </a>
-  </article>
+    <aside class="rail">
+      {sections.length > 1 && <RailList title="On this page" links={sections} />}
+      {lead && <RailList title={lead.title} note={lead.unit} rows={lead.rows} />}
+      {terms.length > 0 && <RailList title="Terms used here" links={terms} />}
+      {lists.length > 0 && <RailList title="Ready-made lists" note="actuators" rows={lists} />}
+    </aside>
+  </section>
   <HoverCard />
 </Base>
 
 <style>
-  .guide {
-    max-width: 760px;
-    padding-top: clamp(40px, 7vw, 88px);
-  }
-  .kicker {
-    margin: 0 0 10px;
-  }
-  .dek {
-    margin: 16px 0 0;
-    font: 400 20px/30px var(--serif);
-    color: var(--label);
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 680px) 300px;
+    gap: 72px;
+    align-items: start;
   }
   .body {
-    margin-top: 40px;
-    font: 400 18px/30px var(--serif);
+    margin-top: 36px;
   }
-  .body :global(h2) {
-    margin: 48px 0 12px;
-    font: 600 24px/30px var(--sans);
-    letter-spacing: -0.02em;
+  .rail {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-top: 96px;
   }
+  .more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: 56px;
+    border: 1px solid var(--text);
+    background: var(--text);
+  }
+  .more a {
+    background: var(--bg);
+    padding: 12px 14px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .more a:hover .t {
+    color: var(--sel);
+  }
+  .more .nx {
+    text-align: right;
+  }
+  .more .t {
+    display: block;
+    font: 400 18px/24px var(--serif);
+  }
+  @media (max-width: 1000px) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+    .rail {
+      padding-top: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .head :global(.k-tt) {
+      font-size: 40px;
+    }
+    .more {
+      grid-template-columns: 1fr;
+    }
+    .more .nx {
+      text-align: left;
+    }
+  }
+
+  /* the article: kit reading type, plus what the guides use inside it */
   .body :global(h3) {
     margin: 32px 0 8px;
     font: 600 18px/24px var(--sans);
   }
-  .body :global(p),
   .body :global(ul),
   .body :global(ol) {
-    margin: 0 0 18px;
-  }
-  .body :global(li) {
-    margin-bottom: 6px;
+    margin: 0 0 14px;
+    padding-left: 22px;
   }
   .body :global(code),
   .body :global(.formula) {
-    font: 400 15px/24px var(--mono);
+    font: 500 15px/24px var(--mono);
   }
   .body :global(.formula) {
     display: block;
-    margin: 0 0 18px;
-    padding: 12px 16px;
+    margin: 0 0 14px;
+    padding: 14px 16px;
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: 1px solid var(--text);
   }
   .body :global(.data) {
     margin: 0 0 18px;
@@ -135,6 +185,10 @@ const jsonLd = {
   .body :global(th) {
     font: 600 12px/18px var(--mono);
     color: var(--label);
+    border-bottom-color: var(--text);
+  }
+  .body :global(a:hover) {
+    color: var(--sel);
   }
   /* figures: diagrams and charts in ink on the paper, captioned once */
   .body :global(.fig) {
@@ -212,47 +266,6 @@ const jsonLd = {
   }
   .body :global(.fig a:hover text) {
     fill: var(--text);
-    text-decoration: underline;
-  }
-  .lists {
-    margin-top: 48px;
-  }
-  .lists h2 {
-    margin: 0 0 10px;
-    font-size: 13px;
-  }
-  .lists ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .lists .chip {
-    padding: 2px 9px;
-    font: 500 12px/18px var(--mono);
-    text-decoration: none;
-  }
-  .lists .chip:hover {
-    border-color: var(--text);
-  }
-  .note {
-    margin: 40px 0 0;
-    font-size: 13px;
-  }
-  .next {
-    display: flex;
-    flex-direction: column;
-    margin-top: 32px;
-    padding: 16px 0;
-    border-top: 1px solid var(--text);
-    text-decoration: none;
-  }
-  .next .title {
-    font: 600 20px/26px var(--sans);
-  }
-  .next:hover .title {
     text-decoration: underline;
   }
 </style>

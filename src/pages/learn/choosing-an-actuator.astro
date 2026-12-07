@@ -1,5 +1,6 @@
 ---
 import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
 import LeverFigure from "../../components/learn/LeverFigure.astro";
 import TorqueSpeedFigure from "../../components/learn/TorqueSpeedFigure.astro";
 import { actuators, shortVendor } from "../../lib/data";
@@ -28,19 +29,19 @@ const pool = actuators
   <p>Moving the load fast adds torque to accelerate it, and legged robots see impact loads several times body weight when a foot lands. Static torque is the floor, not the answer.</p>
 
   <h2>2. Size against rated torque, with margin</h2>
-  <p>An actuator can give its <a href="/learn/torque-ratings/">peak torque</a> only briefly before it overheats. A load it holds all the time should sit within its <strong>rated</strong> (continuous) torque. Peak torque is for short bursts: a jump, a lift, a stumble.</p>
+  <p>An actuator can give its <a href="/learn/torque-ratings/">peak torque</a> only briefly before it overheats. A load it holds all the time should sit within its <strong><T t="Rated torque">rated</T></strong> (continuous) torque. Peak torque is for short bursts: a jump, a lift, a stumble.</p>
   <p>A safety factor of 1.5 to 2 over the calculated load is common, because real motion, friction and cable drag add to it and vendors rarely say under what cooling a rating holds.</p>
 
   <h2>3. Check speed</h2>
   <TorqueSpeedFigure />
-  <p>The joint's top speed in rpm is its no-load speed at your supply voltage, and it falls as torque rises. Convert what the motion needs: a joint that swings 90° in 0.2 s averages 75 rpm and peaks higher. Higher gear ratios give torque but cost speed.</p>
+  <p>The joint's top speed in rpm is its <T t="No-load speed">no-load speed</T> at your supply voltage, and it falls as torque rises. Convert what the motion needs: a joint that swings 90° in 0.2 s averages 75 rpm and peaks higher. Higher <T t="Gear ratio">gear ratios</T> give torque but cost speed.</p>
 
   <h2>4. Weigh the actuator itself</h2>
   <p>Every actuator out on a limb is load for the joints behind it, so mass compounds. This is why legged robots favour high <a href="/learn/torque-density/">torque density</a>, torque per kilogram, at the hip and knee.</p>
 
   <h2>5. Match voltage, bus and gearing to the rest of the robot</h2>
   <ul>
-    <li><strong>Voltage:</strong> pick actuators that share a supply. 24 V and 48 V are the common rails for larger actuators; 12 V and below for hobby servos. Higher voltage gives more speed at the same current.</li>
+    <li><strong><T t="Nominal voltage">Voltage</T>:</strong> pick actuators that share a supply. 24 V and 48 V are the common rails for larger actuators; 12 V and below for hobby servos. Higher voltage gives more speed at the same current.</li>
     <li><strong>Bus:</strong> all actuators on a chain should speak the same <a href="/learn/communication-buses/">interface</a>, and your controller needs it too.</li>
     <li><strong>Gearing:</strong> <a href="/learn/quasi-direct-drive/">quasi-direct drive</a> suits legs and anything that touches the world; high-ratio <a href="/learn/gear-types/">harmonic or cycloidal</a> drives suit precise, stiff arms.</li>
   </ul>

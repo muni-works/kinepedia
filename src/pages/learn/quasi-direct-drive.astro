@@ -1,6 +1,7 @@
 ---
 import { actuatorHref, topicHref } from "../../lib/routes";
 import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
 import ReflectedInertiaFigure from "../../components/learn/ReflectedInertiaFigure.astro";
 import RatioDensityFigure from "../../components/learn/RatioDensityFigure.astro";
 import { actuators, shortVendor } from "../../lib/data";
@@ -14,23 +15,23 @@ const top = [...qdd].sort((x, y) => (torqueDensity(y)?.value ?? 0) - (torqueDens
 ---
 
 <Guide slug="quasi-direct-drive">
-  <p>A quasi-direct drive (QDD) actuator pairs a large, high-torque motor with a gearbox of low ratio, typically somewhere between about 6:1 and 10:1. It sits between a direct-drive motor, with no gearbox at all, and a conventional servo, which might reduce 100:1 or more.</p>
+  <p>A <T t="Quasi-direct drive (QDD)">quasi-direct drive (QDD)</T> <T t="Actuator">actuator</T> pairs a large, high-torque motor with a gearbox of low ratio, typically somewhere between about 6:1 and 10:1. It sits between a direct-drive motor, with no gearbox at all, and a conventional servo, which might reduce 100:1 or more.</p>
 
   <h2>Why a low ratio matters</h2>
-  <p>A gearbox multiplies the motor's torque by its ratio, but it also multiplies the motor's inertia and friction as felt from the output, by the ratio squared for inertia. At 100:1 the output feels stiff and heavy. At 8:1 it stays light enough to push by hand. That gives a QDD actuator three properties legged robots care about:</p>
+  <p>A gearbox multiplies the motor's torque by its ratio, but it also multiplies the motor's <T t="Inertia">inertia</T> and friction as felt from the output, by the ratio squared for inertia. At 100:1 the output feels stiff and heavy. At 8:1 it stays light enough to push by hand. That gives a QDD actuator three properties legged robots care about:</p>
   <ReflectedInertiaFigure />
   <ul>
-    <li><strong>Back-drivability.</strong> Forces at the output can turn the motor. A leg can absorb a landing instead of transmitting the shock straight into the gears.</li>
-    <li><strong>Force control without a sensor.</strong> Because little is lost in the gearbox, motor current is a good estimate of output torque. This is often called proprioceptive actuation.</li>
+    <li><strong><T t="Back-drivability">Back-drivability</T>.</strong> Forces at the output can turn the motor. A leg can absorb a landing instead of transmitting the shock straight into the gears.</li>
+    <li><strong>Force control without a sensor.</strong> Because little is lost in the gearbox, motor current is a good estimate of output torque. This is often called <T t="Proprioceptive actuation">proprioceptive actuation</T>.</li>
     <li><strong>Speed.</strong> A low ratio leaves more of the motor's speed at the output, which matters for fast leg swings.</li>
   </ul>
 
   <h2>What it gives up</h2>
   <p>To get torque without a big reduction, the motor itself has to be large in diameter, which costs weight and space. Holding a load still draws current all the time, so a QDD actuator holding an arm out runs warm where a high-ratio, self-locking drive would not. And position stiffness relies on the control loop rather than the gearbox.</p>
-  <p>That is why QDD dominates in quadruped and humanoid legs, while precise industrial arms tend toward harmonic or cycloidal reducers. See <a href="/learn/gear-types/">gearing compared</a>.</p>
+  <p>That is why QDD dominates in quadruped and humanoid legs, while precise industrial arms tend toward <T t="Harmonic drive">harmonic</T> or <T t="Cycloidal drive">cycloidal</T> reducers. See <a href="/learn/gear-types/">gearing compared</a>.</p>
 
   <h2>How this site marks QDD</h2>
-  <p>Vendors use "QDD" loosely, sometimes as a marketing word. Here the label is worked out, not taken on trust: an actuator is marked QDD when its recorded drive is planetary or direct and its recorded gear ratio is {QDD_MAX_RATIO}:1 or less. Actuators whose drive type the vendor doesn't state can't qualify, even if they probably would.</p>
+  <p>Vendors use "QDD" loosely, sometimes as a marketing word. Here the label is worked out, not taken on trust: an actuator is marked QDD when its recorded drive is planetary or direct and its recorded <T t="Gear ratio">gear ratio</T> is {QDD_MAX_RATIO}:1 or less. Actuators whose drive type the vendor doesn't state can't qualify, even if they probably would.</p>
   <RatioDensityFigure />
   <p class="data"><a href={topicHref("qdd")}>{qdd.length} actuators qualify</a>, with gear ratios from {r1(Math.min(...ratios))}:1 to {r1(Math.max(...ratios))}:1 and a median torque density of {Math.round(median(dens))} N·m/kg. Highest torque density: {top.map((a, i) => (
     <>
