@@ -1,0 +1,283 @@
+---
+// The glossary (board Glossary-v2): a lookup bar and topic buttons, the concept terms grouped
+// by topic, then every spec as a card with what the database holds for it (a dot per record,
+// and how many records state it). Each term has its own page; the words and figures come from
+// lib/glossary. Old links to /learn/glossary/#<slug> land on the entry, then go to its page.
+import Base from "../../../layouts/Base.astro";
+import PageTitle from "../../../components/kit/PageTitle.astro";
+import Strip from "../../../components/learn/Strip.astro";
+import { TERMS, TERM_TOPICS, distribution, coverage, type Term } from "../../../lib/glossary";
+import { SPEC_GROUPS } from "../../../lib/specs";
+import { termHref, LEARN } from "../../../lib/routes";
+
+const concepts = TERM_TOPICS.filter((t) => t.key !== "specs").map((t) => ({ ...t, terms: TERMS.filter((x) => x.topic === t.key) }));
+const density = TERMS.find((t) => t.stat?.kind === "density")!;
+const specGroups = [
+  ...SPEC_GROUPS.map((g) => ({
+    title: g.title,
+    terms: [...TERMS.filter((t) => t.stat?.kind === "spec" && t.group === g.title), ...(g.title === "Torque" ? [density] : [])],
+  })),
+  { title: "Attributes", terms: TERMS.filter((t) => t.stat?.kind === "attribute") },
+  { title: "Robots", terms: TERMS.filter((t) => t.stat?.kind === "robot") },
+].filter((g) => g.terms.length);
+const card = (t: Term) => ({ t, d: distribution(t), c: coverage(t) });
+const search = (t: Term) => `${t.term} ${t.text}`.toLowerCase();
+---
+
+<Base
+  section="learn"
+  edit="src/lib/glossary.ts"
+  crumbs={[{ label: "Learn", href: LEARN }, "Glossary"]}
+  title="Robotic actuator glossary"
+  description="Every term used for robotic actuators, from back-drivability to torque density, in a sentence each, with what the database holds for each spec."
+>
+  <PageTitle title="Glossary" lede="Every term the site uses, in a sentence each." />
+
+  <div class="k-fb bar" id="gbar">
+    <input id="gq" class="k-in" type="search" aria-label="Look up a term" placeholder="look up a term" autocomplete="off" />
+    <span class="topics" role="group" aria-label="Topic">
+      <button type="button" class="k-fc on" data-topic="">all</button>
+      {TERM_TOPICS.map((t) => <button type="button" class="k-fc" data-topic={t.key}>{t.title.toLowerCase()}</button>)}
+    </span>
+    <span class="none" id="gnone" hidden>no term matches</span>
+  </div>
+
+  {
+    concepts.map((g) => (
+      <section class="grp" data-topic={g.key}>
+        <h2 class="gh">{g.title}</h2>
+        <div class="list">
+          {g.terms.map((t) => (
+            <a class="entry" id={t.slug} href={termHref(t.slug)} data-q={search(t)}>
+              <span class="nm">{t.term}</span>
+              <span class="df">{t.text}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="specs grp" data-topic="specs">
+    <div class="sh">
+      <h2 class="gh">Specs</h2>
+      <span class="k-lbl">one dot per record, lowest to highest</span>
+    </div>
+    {
+      specGroups.map((g) => (
+        <div class="sg">
+          <h3 class="k-lbl">{g.title}</h3>
+          <div class="cards">
+            {g.terms.map(card).map(({ t, d, c }) => (
+              <a class="card" id={t.topic === "specs" ? t.slug : undefined} href={termHref(t.slug)} data-q={search(t)}>
+                <span class="ct">
+                  <span class="nm">{t.term}</span>
+                  {t.unit && <span class="u">{t.unit}</span>}
+                </span>
+                <span class="df">{t.text}</span>
+                {d ? <Strip dist={d} unit={t.unit} height={28} /> : <span class="nostrip" />}
+                {c && (
+                  <span class="cv">
+                    {c.n} of {c.total} {c.noun}
+                    {d?.log && " · log scale"}
+                  </span>
+                )}
+              </a>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+</Base>
+
+<script>
+  import { termHref } from "../../../lib/routes";
+  // an old link to /learn/glossary/#<slug> goes on to the term's own page
+  const hash = decodeURIComponent(location.hash.slice(1));
+  if (hash && document.querySelector(`[data-q][id="${CSS.escape(hash)}"]`)) location.replace(termHref(hash));
+
+  const q = document.getElementById("gq") as HTMLInputElement;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("#gbar [data-topic]")];
+  const groups = [...document.querySelectorAll<HTMLElement>("section.grp")];
+  const none = document.getElementById("gnone")!;
+  let topic = "";
+  const run = () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const g of groups) {
+      const onTopic = !topic || g.dataset.topic === topic;
+      let any = false;
+      for (const el of g.querySelectorAll<HTMLElement>("[data-q]")) {
+        const ok = onTopic && words.every((w) => el.dataset.q!.includes(w));
+        el.hidden = !ok;
+        any ||= ok;
+        if (ok) shown++;
+      }
+      for (const sg of g.querySelectorAll<HTMLElement>(".sg")) sg.hidden = !sg.querySelector("[data-q]:not([hidden])");
+      g.hidden = !any;
+    }
+    none.hidden = shown > 0;
+  };
+  for (const b of buttons)
+    b.addEventListener("click", () => {
+      topic = b.dataset.topic!;
+      for (const o of buttons) o.classList.toggle("on", o === b);
+      run();
+    });
+  q.addEventListener("input", run);
+  const start = new URLSearchParams(location.search).get("q");
+  if (start) q.value = start;
+  run();
+</script>
+
+<style>
+  .bar {
+    margin-top: 28px;
+  }
+  .bar .k-in {
+    width: 240px;
+  }
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: 8px;
+  }
+  .none {
+    margin-left: auto;
+  }
+  .grp {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 40px;
+    padding-top: 14px;
+    border-top: 1px solid var(--text);
+  }
+  .gh {
+    margin: 0;
+    font: 500 12px/20px var(--mono);
+  }
+  .list {
+    columns: 2 320px;
+    column-gap: 40px;
+    margin-top: -12px;
+  }
+  .entry {
+    display: block;
+    padding: 12px 0 14px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--text);
+    break-inside: avoid;
+    scroll-margin-top: 24px;
+  }
+  .entry[hidden],
+  .card[hidden],
+  .grp[hidden] {
+    display: none;
+  }
+  .nm {
+    display: block;
+    font: 400 22px/28px var(--serif);
+    letter-spacing: -0.01em;
+  }
+  .entry:hover .nm,
+  .card:hover .nm {
+    color: var(--sel);
+  }
+  .df {
+    display: block;
+    margin-top: 3px;
+    font: 400 14px/21px var(--sans);
+    color: var(--label);
+  }
+  .entry:target,
+  .card:target {
+    background: var(--raised);
+  }
+
+  .specs {
+    display: block;
+    margin-top: 56px;
+  }
+  .sh {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .sh .k-lbl {
+    margin-left: auto;
+  }
+  .sg h3 {
+    margin: 24px 0 8px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px 14px;
+    border: 1px solid var(--text);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    scroll-margin-top: 24px;
+  }
+  .ct {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .ct .nm {
+    display: inline;
+  }
+  .u {
+    font: 500 12px/20px var(--mono);
+    color: var(--label);
+    white-space: nowrap;
+  }
+  .card .df {
+    min-height: 42px;
+    margin-bottom: 14px;
+  }
+  .card :global(.strip) {
+    margin-top: auto;
+  }
+  .nostrip {
+    margin-top: auto;
+  }
+  .cv {
+    margin-top: 10px;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+  @media (max-width: 900px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .grp {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    .list {
+      margin-top: 0;
+    }
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bar .k-in {
+      width: 100%;
+    }
+    .topics {
+      margin-left: 0;
+    }
+  }
+</style>

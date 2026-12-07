@@ -1,0 +1,73 @@
+---
+// A block of the right rail on learn pages (boards Learn-v2, Guide-v2, Term-v2): a mono label
+// over a rule, then plain links, or rows with a figure on the right.
+//   <RailList title="On this page" links={[{ label: "Why it matters", href: "#why-it-matters" }]} />
+//   <RailList title="The leaders" note="N·m/kg" rows={[{ pre: "Westwood", label: "…", value: "157", href }]} />
+interface Props {
+  title: string;
+  /** the right end of the label row: a unit or a word */
+  note?: string;
+  links?: { label: string; href: string }[];
+  rows?: { pre?: string; label: string; value: string; href: string; card?: string }[];
+}
+const { title, note = "", links = [], rows = [] } = Astro.props;
+---
+
+<div class="rl">
+  <div class="k-lbl head"><span>{title}</span><span>{note}</span></div>
+  {links.length > 0 && <div class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</div>}
+  {
+    rows.map((r) => (
+      <a class="row" href={r.href} data-card={r.card}>
+        <span>
+          {r.pre && <span class="pre">{r.pre} </span>}
+          {r.label}
+        </span>
+        <span class="v">{r.value}</span>
+      </a>
+    ))
+  }
+  <slot />
+</div>
+
+<style>
+  .rl {
+    font: 400 13px/20px var(--sans);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--text);
+  }
+  .links {
+    padding-top: 5px;
+  }
+  .links a {
+    display: block;
+    padding: 3px 0;
+    color: var(--label);
+    text-decoration: none;
+  }
+  .links a:hover,
+  .row:hover {
+    color: var(--sel);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .pre {
+    color: var(--label);
+  }
+  .v {
+    font: 500 13px/20px var(--mono);
+    text-align: right;
+  }
+</style>

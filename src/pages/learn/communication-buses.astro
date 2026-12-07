@@ -1,26 +1,21 @@
 ---
 import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
 import { actuators } from "../../lib/data";
 import { INTERFACES } from "../../lib/specs";
 import { listHref } from "../../lib/topics";
+import { BUS_TEXT } from "../../lib/glossary";
 import BusFigure from "../../components/learn/BusFigure.astro";
 
 const keys = Object.keys(INTERFACES);
 const count = Object.fromEntries(keys.map((k) => [k, actuators.filter((a) => (a.interfaces ?? []).includes(k))]));
 const vendorsOf = (k: string) => [...new Set(count[k].map((a) => a.vendor.replace(/\s+Robotics$/, "")))].join(", ");
-const ROWS: { key: string; text: string }[] = [
-  { key: "can", text: "Two-wire differential bus, robust to noise, many devices on one pair. Classic CAN tops out at 1 Mbit/s with 8-byte frames, enough for a handful of joints at a few hundred hertz." },
-  { key: "can_fd", text: "CAN with a faster data phase (commonly 5 Mbit/s or more) and frames up to 64 bytes. Same wiring, more joints or faster control loops per bus." },
-  { key: "ethercat", text: "Industrial Ethernet with fixed, very short cycle times and precise synchronisation across many devices. Needs a master that supports it; common in commercial humanoids and industrial arms." },
-  { key: "rs485", text: "Differential serial, multi-drop, simple and cheap. Speed depends on the device, from hundreds of kbit/s to several Mbit/s. The protocol on top is usually the vendor's own." },
-  { key: "ttl", text: "Single-wire, half-duplex logic-level serial, the hobby and educational servo standard. Easy to drive from a microcontroller; less tolerant of long cables and noise." },
-  { key: "uart", text: "Point-to-point serial, often for setup or debugging rather than control of many joints." },
-  { key: "pwm", text: "A pulse width sets the target position. No feedback, one wire per servo; the old RC standard." },
-];
+// the descriptions live in lib/glossary, so the bus terms' pages read the same words
+const ROWS = ["can", "can_fd", "ethercat", "rs485", "ttl", "uart", "pwm"].map((key) => ({ key, text: BUS_TEXT[key] }));
 ---
 
 <Guide slug="communication-buses">
-  <p>Every actuator here has a driver built in, so the robot's computer doesn't drive the motor directly. It sends targets (a position, a velocity, a torque) over a bus and reads back state. The bus decides how many joints can share a cable, how fast the control loop can run, and what controller you need.</p>
+  <p>Every <T t="Actuator">actuator</T> here has a driver built in, so the robot's computer doesn't drive the motor directly. It sends targets (a position, a velocity, a torque) over a bus and reads back state. The bus decides how many joints can share a cable, how fast the control loop can run, and what controller you need.</p>
 
   <BusFigure />
   <h2>The common buses</h2>

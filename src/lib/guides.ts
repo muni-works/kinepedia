@@ -1,6 +1,10 @@
 // The Learn section's guides, in reading order. Guides explain concepts in general terms
 // (editorial, written with care); any figure about actual actuators is computed from the
 // records at build time and says so. Each guide lives at src/pages/learn/<slug>.astro.
+import { actuators, shortVendor, type Actuator } from "./data";
+import { isQdd, topTorque, torqueDensity } from "./headline";
+import { actuatorHref } from "./routes";
+import { short } from "./glossary";
 export type Guide = { slug: string; title: string; description: string; topics: string[] };
 
 export const GUIDES: Guide[] = [
@@ -47,3 +51,26 @@ export const GUIDES: Guide[] = [
     topics: [],
   },
 ];
+
+// ---------- the leaders: a guide's rail, drawn from the records ----------
+
+type Leaders = { title: string; unit: string; value: (a: Actuator) => number | undefined; pool?: (a: Actuator) => boolean };
+const LEADERS: Record<string, Leaders> = {
+  "torque-ratings": { title: "Most peak torque", unit: "N·m", value: (a) => (topTorque(a)?.basis === "peak" ? topTorque(a)!.value : undefined) },
+  "quasi-direct-drive": { title: "QDD leaders", unit: "N·m/kg", value: (a) => torqueDensity(a)?.value, pool: isQdd },
+  "torque-density": { title: "The leaders", unit: "N·m/kg", value: (a) => torqueDensity(a)?.value },
+};
+
+/** the top five actuators for a guide's own measure, or null when the guide has none */
+export const leaders = (slug: string, n = 5) => {
+  const l = LEADERS[slug];
+  if (!l) return null;
+  const rows = actuators
+    .filter((a) => !l.pool || l.pool(a))
+    .map((a) => ({ a, v: l.value(a) }))
+    .filter((x): x is { a: Actuator; v: number } => x.v !== undefined)
+    .sort((x, y) => y.v - x.v)
+    .slice(0, n)
+    .map(({ a, v }) => ({ pre: shortVendor(a.vendor), label: `${a.model}${a.variant ? ` ${a.variant}` : ""}`, value: short(v), href: actuatorHref(a.id), card: a.id }));
+  return rows.length ? { title: l.title, unit: l.unit, rows } : null;
+};

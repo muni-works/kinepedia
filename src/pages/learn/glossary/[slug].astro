@@ -1,0 +1,292 @@
+---
+// A glossary term's own page (board Term-v2), one per lib/glossary term at
+// /learn/glossary/<slug>/: the definition, the formula where the site states one, what the
+// database holds for it (a dot per record and the top five, or how many records state it), the
+// guide that covers it, and a rail with related terms, where it appears, and the neighbours.
+import Base from "../../../layouts/Base.astro";
+import HoverCard from "../../../components/HoverCard.astro";
+import DataTable from "../../../components/kit/DataTable.astro";
+import Strip from "../../../components/learn/Strip.astro";
+import RailList from "../../../components/learn/RailList.astro";
+import { TERMS, distribution, coverage, related, short, type Term } from "../../../lib/glossary";
+import { GUIDES } from "../../../lib/guides";
+import { listHref, published } from "../../../lib/topics";
+import { actuators } from "../../../lib/data";
+import { headline, topTorque } from "../../../lib/headline";
+import { termHref, guideHref, slugify, LEARN, GLOSSARY, ACTUATORS, ROBOTS } from "../../../lib/routes";
+import { SITE } from "../../../lib/site";
+import type { Column, Row } from "../../../lib/kit";
+
+export const getStaticPaths = () => TERMS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+const { t } = Astro.props as { t: Term };
+
+const i = TERMS.indexOf(t);
+const prev = i > 0 ? TERMS[i - 1] : null;
+const next = i < TERMS.length - 1 ? TERMS[i + 1] : null;
+const dist = distribution(t);
+const cov = coverage(t);
+const guide = t.guide ? GUIDES.find((g) => g.slug === t.guide) : undefined;
+const list = t.list ? listHref(t.list) : null;
+const listTitle = t.list ? published.find((p) => p.slug === t.list)?.title : undefined;
+
+// the guides whose prose links this term (<T t="…"> in src/pages/learn/<guide>.astro)
+const sources = import.meta.glob("../*.astro", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const inGuides = GUIDES.filter((g) => {
+  const src = sources[`../${g.slug}.astro`] ?? "";
+  return [...src.matchAll(/<T t="([^"]+)"/g)].some((m) => slugify(m[1]) === t.slug);
+});
+const appears = [
+  ...(t.stat && t.stat.kind !== "robot" && t.stat.kind !== "interface" ? [{ label: "Every actuator's datasheet", href: ACTUATORS }] : []),
+  ...(t.stat?.kind === "robot" ? [{ label: "Every robot's datasheet", href: ROBOTS }] : []),
+  ...(list && listTitle ? [{ label: listTitle, href: list }] : []),
+  ...inGuides.map((g) => ({ label: g.title, href: guideHref(g.slug) })),
+];
+
+// the formula's note links the terms it names
+const others = TERMS.filter((o) => o !== t).sort((a, b) => b.term.length - a.term.length);
+const linkify = (s: string) => {
+  const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  // longest terms first, each swapped for a placeholder so a shorter term never matches inside a link
+  const links: string[] = [];
+  let out = esc(s);
+  for (const o of others) {
+    const re = new RegExp(`\\b(${o.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\b`, "i");
+    out = out.replace(re, (m) => {
+      links.push(`<a class="k-term" href="${termHref(o.slug)}">${m}</a>`);
+      return `\u0000${links.length - 1}\u0000`;
+    });
+  }
+  return out.replace(/\u0000(\d+)\u0000/g, (_, n) => links[Number(n)]);
+};
+
+// the top five: highest first (lowest first for terms where small is the point)
+const top = dist?.points.slice(0, 5) ?? [];
+const bar = (v: number) => {
+  const vals = top.map((p) => Math.abs(p.value));
+  const m = Math.max(...vals);
+  return m ? Math.abs(v) / m : 0;
+};
+const isDensity = t.stat?.kind === "density";
+const columns: Column[] = [
+  ...(dist?.noun === "actuators" ? [{ key: "vendor", label: "Vendor", align: "text", role: "vendor" } as Column] : []),
+  { key: "name", label: dist?.noun === "robots" ? "Robot" : "Actuator", align: "text", role: "name" },
+  { key: "value", label: isDensity ? "Density" : t.term, unit: t.unit, align: "text" },
+  ...(isDensity ? ([{ key: "peak", label: "Top torque", unit: "N·m" }, { key: "mass", label: "Mass", unit: "g" }] as Column[]) : []),
+];
+const rows: Row[] = top.map((p) => {
+  const a = isDensity ? actuators.find((x) => x.id === p.id) : undefined;
+  return {
+    id: p.id,
+    name: p.name,
+    cells: {
+      vendor: p.vendor,
+      name: { text: p.name, href: p.href, card: p.card },
+      value: { bar: bar(p.value), text: short(p.value) },
+      ...(a ? { peak: short(topTorque(a)!.value), mass: short(headline(a, "mass_g")!.value) } : {}),
+    },
+  };
+});
+
+// a text attribute: its most common values, from the records
+const values =
+  t.stat?.kind === "attribute"
+    ? [...actuators.flatMap((a) => (a.attributes?.[(t.stat as { key: string }).key] ?? []).slice(0, 1).map((c) => c.value.trim())).reduce((m, v) => m.set(v, (m.get(v) ?? 0) + 1), new Map<string, number>())]
+        .sort((x, y) => y[1] - x[1])
+        .slice(0, 8)
+    : [];
+
+const title = `${t.term}: what it means${dist ? " and the values on record" : ""}`;
+const description = `${t.text}${dist ? ` ${dist.points.length} ${dist.noun} on record state it, from ${short(dist.min)} to ${short(dist.max)}${t.unit ? ` ${t.unit}` : ""}.` : ""}`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTerm",
+  name: t.term,
+  description: t.text,
+  inDefinedTermSet: { "@type": "DefinedTermSet", name: `${SITE.name} glossary`, url: new URL(GLOSSARY, Astro.site).href },
+};
+---
+
+<Base section="learn" edit="src/lib/glossary.ts" crumbs={[{ label: "Learn", href: LEARN }, { label: "Glossary", href: GLOSSARY }, t.term]} title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <section class="page">
+    <div class="main">
+      <header class="head">
+        <h1 class="k-tt">{t.term}</h1>
+        <p class="def">{t.text}</p>
+      </header>
+      {t.formula && <p class="formula">{t.formula}</p>}
+      {t.formulaNote && <p class="note" set:html={linkify(t.formulaNote)} />}
+
+      {
+        dist && (
+          <>
+            <div class="grp">
+              <h2 class="k-h2">In the database</h2>
+              <span class="k-lbl">
+                {dist.points.length} of {dist.total} {dist.noun}
+                {dist.log && " · log scale"}
+              </span>
+            </div>
+            <div class="k-panel strip">
+              <Strip dist={dist} unit={t.unit} links={dist.noun === "actuators"} hot={dist.points[0]?.id} />
+            </div>
+            <div class="k-lbl tl">{t.low ? "lowest five" : "highest five"}</div>
+            <DataTable id="top" columns={columns} rows={rows} label={`${t.term}: ${t.low ? "lowest" : "highest"} five`} />
+            <a class="all k-a" href={dist.noun === "robots" ? ROBOTS : ACTUATORS}>
+              All {dist.noun} →
+            </a>
+          </>
+        )
+      }
+      {
+        !dist && cov && (
+          <>
+            <div class="grp">
+              <h2 class="k-h2">In the database</h2>
+              <span class="k-lbl">
+                {cov.n} of {cov.total} {cov.noun}
+              </span>
+            </div>
+            {values.length > 0 && (
+              <div class="k-panel vals">
+                {values.map(([v, n]) => (
+                  <div class="k-dr">
+                    <span>{v}</span>
+                    <span class="k-dv">{n}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {list && listTitle && (
+              <a class="all k-a" href={list}>
+                {listTitle} →
+              </a>
+            )}
+          </>
+        )
+      }
+
+      {
+        guide && (
+          <>
+            <div class="grp">
+              <h2 class="k-h2">Read more</h2>
+            </div>
+            <a class="guide" href={guideHref(guide.slug)}>
+              <span class="gt">{guide.title}</span>
+              <span class="gd">{guide.description}</span>
+            </a>
+          </>
+        )
+      }
+    </div>
+    <aside class="rail">
+      {related(t).length > 0 && <RailList title="Related terms" links={related(t).map((o) => ({ label: o.term, href: termHref(o.slug) }))} />}
+      {appears.length > 0 && <RailList title="Where it appears" links={appears} />}
+      <RailList
+        title="Glossary"
+        links={[...(prev ? [{ label: `← ${prev.term}`, href: termHref(prev.slug) }] : []), { label: "All terms", href: GLOSSARY }, ...(next ? [{ label: `${next.term} →`, href: termHref(next.slug) }] : [])]}
+      />
+    </aside>
+  </section>
+  <HoverCard />
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 680px) 300px;
+    gap: 72px;
+    align-items: start;
+  }
+  .head {
+    padding-top: 44px;
+  }
+  .def {
+    margin: 18px 0 0;
+    font: 400 24px/34px var(--serif);
+  }
+  .formula {
+    margin: 28px 0 0;
+    padding: 14px 16px;
+    border: 1px solid var(--text);
+    background: var(--surface);
+    font: 500 15px/24px var(--mono);
+  }
+  .note {
+    margin: 14px 0 0;
+    font: 400 16px/26px var(--serif);
+    color: var(--label);
+  }
+  .note :global(a:hover) {
+    color: var(--sel);
+  }
+  .grp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+    margin: 44px 0 6px;
+  }
+  .strip {
+    padding: 20px 24px 14px;
+  }
+  .tl {
+    margin: 20px 0 0;
+  }
+  .vals {
+    padding: 4px 0;
+  }
+  .all {
+    display: block;
+    padding: 8px 9px;
+    font: 500 13px/20px var(--mono);
+    text-align: right;
+    text-decoration: none;
+  }
+  .guide {
+    display: block;
+    padding: 14px 0;
+    border-top: 1px solid var(--text);
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .gt {
+    display: block;
+    font: 400 24px/30px var(--serif);
+  }
+  .guide:hover .gt {
+    color: var(--sel);
+  }
+  .gd {
+    display: block;
+    margin-top: 4px;
+    font: 400 15px/22px var(--sans);
+    color: var(--label);
+  }
+  .rail {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-top: 60px;
+  }
+  @media (max-width: 1000px) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+    .rail {
+      padding-top: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .head :global(.k-tt) {
+      font-size: 40px;
+    }
+    .def {
+      font-size: 20px;
+      line-height: 30px;
+    }
+  }
+</style>

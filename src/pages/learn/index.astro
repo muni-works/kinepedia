@@ -1,123 +1,230 @@
 ---
-import { guideHref, topicHref } from "../../lib/routes";
-// The Learn section: guides in reading order, the glossary, and the generated lists.
+// The Learn section (board Learn-v2): the guides in reading order, and a rail with a joint
+// sizer that searches the records, the ready-made actuator lists and a glossary lookup.
 import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import RailList from "../../components/learn/RailList.astro";
 import { GUIDES } from "../../lib/guides";
 import { published } from "../../lib/topics";
-import { actuators } from "../../lib/data";
+import { actuators, shortVendor } from "../../lib/data";
+import { headline, topTorque } from "../../lib/headline";
+import { TERMS } from "../../lib/glossary";
+import { guideHref, topicHref, ACTUATORS, GLOSSARY } from "../../lib/routes";
 
-const lists = published.map((t) => ({ t, n: actuators.filter(t.match).length }));
+const lists = published.map((t) => ({ label: t.title, value: String(actuators.filter(t.match).length), href: topicHref(t.slug) }));
+// the sizer searches these: top torque, no-load speed and mass, from the headline values
+const pool = actuators
+  .map((a) => ({
+    id: a.id,
+    vendor: shortVendor(a.vendor),
+    name: `${a.model}${a.variant ? ` ${a.variant}` : ""}`,
+    torque: topTorque(a)?.value ?? null,
+    speed: headline(a, "no_load_speed_rpm")?.value ?? null,
+    mass: headline(a, "mass_g")?.value ?? null,
+  }))
+  .filter((d) => d.torque !== null);
+const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
 ---
 
-<Base section="learn" edit="src/lib/guides.ts" crumbs={["Learn"]} title="Learn about robotic actuators" description="Guides to choosing and comparing robotic actuators: sizing a joint, torque ratings, quasi-direct drive, gearboxes, buses and datasheets.">
-  <header class="head">
-    <h1 class="display">Learn</h1>
-    <p class="reading">How to choose and compare actuators for a robot, from sizing a joint to reading a datasheet.</p>
-  </header>
+<Base
+  section="learn"
+  edit="src/lib/guides.ts"
+  crumbs={["Learn"]}
+  title="Learn about robotic actuators"
+  description="Guides to choosing and comparing robotic actuators: sizing a joint, torque ratings, quasi-direct drive, gearboxes, buses and datasheets."
+>
+  <PageTitle title="Learn" lede="How to choose and compare actuators for a robot, from sizing a joint to reading a datasheet." />
 
-  <ol class="guides">
-    {
-      GUIDES.map((g, i) => (
-        <li>
-          <a href={guideHref(g.slug)}>
-            <span class="n meta">{String(i + 1).padStart(2, "0")}</span>
-            <span class="title">{g.title}</span>
-            <span class="desc">{g.description}</span>
-          </a>
-        </li>
-      ))
-    }
-    <li>
-      <a href="/learn/glossary/">
-        <span class="n meta">A–Z</span>
-        <span class="title">Glossary</span>
-        <span class="desc">Every term the site uses, in a sentence each.</span>
-      </a>
-    </li>
-  </ol>
-
-  <section class="lists">
-    <h2 class="meta">Lists</h2>
-    <ul>
+  <section class="page">
+    <nav class="guides" aria-label="Guides">
       {
-        lists.map(({ t, n }) => (
-          <li>
-            <a class="chip" href={topicHref(t.slug)}>
-              {t.title} <span>{n}</span>
-            </a>
-          </li>
+        GUIDES.map((g) => (
+          <a href={guideHref(g.slug)}>
+            <span class="t">{g.title}</span>
+            <span class="d">{g.description}</span>
+          </a>
         ))
       }
-    </ul>
+    </nav>
+
+    <aside class="rail">
+      <div class="k-panel">
+        <div class="k-bar">Size a joint</div>
+        <form class="sizer" id="sizer" onsubmit="return false">
+          <div class="fields">
+            <label for="jt">Torque the joint needs</label><input id="jt" name="t" class="k-in" type="text" inputmode="decimal" placeholder="N·m" />
+            <label for="js">Top speed</label><input id="js" name="s" class="k-in" type="text" inputmode="decimal" placeholder="rpm" />
+            <label for="jm">Heaviest it can be</label><input id="jm" name="m" class="k-in" type="text" inputmode="decimal" placeholder="g" />
+          </div>
+          <p class="k-lbl out" id="sizer-out" aria-live="polite"></p>
+          <div class="fit" id="sizer-fit"></div>
+          <a class="k-btn k-ink go" href={ACTUATORS}>All actuators →</a>
+        </form>
+        <script type="application/json" id="sizer-data" set:html={JSON.stringify(pool)} />
+      </div>
+
+      <RailList title="Ready-made lists" note="actuators" rows={lists} />
+
+      <RailList title="Glossary">
+        <form class="gl" action={GLOSSARY} method="get">
+          <label for="gq">Every term the site uses, in a sentence each.</label>
+          <input id="gq" name="q" class="k-in" type="search" placeholder="look up a term" list="gterms" autocomplete="off" />
+          <datalist id="gterms">{terms.map((t) => <option value={t.term} />)}</datalist>
+          <script type="application/json" id="gterms-data" set:html={JSON.stringify(terms)} />
+          <a href={GLOSSARY}>Open the glossary →</a>
+        </form>
+      </RailList>
+    </aside>
   </section>
 </Base>
 
+<script>
+  import { actuatorHref, termHref } from "../../lib/routes";
+  type D = { id: string; vendor: string; name: string; torque: number | null; speed: number | null; mass: number | null };
+  const pool: D[] = JSON.parse(document.getElementById("sizer-data")!.textContent!);
+  const form = document.getElementById("sizer") as HTMLFormElement;
+  const out = document.getElementById("sizer-out")!;
+  const fit = document.getElementById("sizer-fit")!;
+  const num = (n: string) => {
+    const v = parseFloat((form.elements.namedItem(n) as HTMLInputElement).value.replace(",", "."));
+    return Number.isFinite(v) && v > 0 ? v : null;
+  };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const run = () => {
+    const [t, s, m] = [num("t"), num("s"), num("m")];
+    if (t === null && s === null && m === null) {
+      out.textContent = "";
+      fit.innerHTML = "";
+      return;
+    }
+    // a figure the record lacks can't be checked, so the actuator doesn't count as fitting
+    const hits = pool
+      .filter((d) => (t === null || d.torque! >= t) && (s === null || (d.speed !== null && d.speed >= s)) && (m === null || (d.mass !== null && d.mass <= m)))
+      .sort((x, y) => (x.mass ?? Infinity) - (y.mass ?? Infinity));
+    out.textContent = `${hits.length} of ${pool.length} fit, lightest first`;
+    fit.innerHTML = hits
+      .slice(0, 5)
+      .map((d) => `<a href="${actuatorHref(d.id)}"><span><span class="v">${esc(d.vendor)}</span> ${esc(d.name)}</span><span class="n">${d.mass !== null ? `${Math.round(d.mass)} g` : ""}</span></a>`)
+      .join("");
+  };
+  form.addEventListener("input", run);
+
+  // picking a term from the list opens its page; anything else searches the glossary
+  const terms: { term: string; slug: string }[] = JSON.parse(document.getElementById("gterms-data")!.textContent!);
+  const gq = document.getElementById("gq") as HTMLInputElement;
+  gq.addEventListener("change", () => {
+    const hit = terms.find((x) => x.term.toLowerCase() === gq.value.trim().toLowerCase());
+    if (hit) location.href = termHref(hit.slug);
+  });
+</script>
+
 <style>
-  .head {
-    padding-top: clamp(40px, 7vw, 88px);
-  }
-  .head .display {
-    font-size: clamp(40px, 7.5vw, 88px);
-  }
-  .head .reading {
-    margin: 16px 0 0;
-    color: var(--label);
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 56px;
+    margin-top: 36px;
+    align-items: start;
   }
   .guides {
-    max-width: 820px;
-    margin: 48px 0 0;
-    padding: 0;
-    list-style: none;
     border-top: 1px solid var(--text);
   }
   .guides a {
-    display: grid;
-    grid-template-columns: 56px 1fr;
-    gap: 2px 16px;
+    display: block;
     padding: 16px 0;
     border-bottom: 1px solid var(--line);
+    color: var(--text);
     text-decoration: none;
   }
-  .n {
-    grid-row: span 2;
-    font-size: 13px;
-  }
-  .title {
-    font: 600 20px/26px var(--sans);
+  .t {
+    display: block;
+    font: 400 24px/30px var(--serif);
     letter-spacing: -0.01em;
   }
-  .guides a:hover .title {
-    text-decoration: underline;
+  .guides a:hover .t {
+    color: var(--sel);
   }
-  .desc {
-    font: 400 16px/24px var(--serif);
+  .d {
+    display: block;
+    margin-top: 4px;
+    font: 400 15px/22px var(--sans);
     color: var(--label);
   }
-  .lists {
-    margin-top: 56px;
-  }
-  .lists h2 {
-    margin: 0 0 10px;
-    font-size: 13px;
-  }
-  .lists ul {
+  .rail {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    flex-direction: column;
+    gap: 32px;
   }
-  .lists .chip {
-    padding: 2px 9px;
-    font: 500 12px/18px var(--mono);
+  .sizer {
+    padding: 12px 14px;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 96px;
+    gap: 8px 12px;
+    align-items: center;
+    font: 400 13px/20px var(--sans);
+  }
+  .fields .k-in {
+    width: 100%;
+    min-width: 0;
+  }
+  .out {
+    margin: 10px 0 0;
+  }
+  .out:empty {
+    display: none;
+  }
+  .fit :global(a) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--line);
+    font: 400 13px/20px var(--sans);
+    color: var(--text);
     text-decoration: none;
   }
-  .lists .chip span {
-    color: var(--label);
-    margin-left: 4px;
+  .fit :global(a:hover) {
+    color: var(--sel);
   }
-  .lists .chip:hover {
-    border-color: var(--text);
+  .fit :global(.v) {
+    color: var(--label);
+  }
+  .fit :global(.n) {
+    font: 400 12px/20px var(--mono);
+    color: var(--label);
+  }
+  .go {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+  }
+  .gl {
+    font: 400 13px/20px var(--sans);
+  }
+  .gl label {
+    display: block;
+    margin: 8px 0 6px;
+    color: var(--label);
+  }
+  .gl .k-in {
+    width: 100%;
+  }
+  .gl a {
+    display: block;
+    padding-top: 8px;
+    font: 500 12px/20px var(--mono);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .gl a:hover {
+    color: var(--sel);
+  }
+  @media (max-width: 900px) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
   }
 </style>

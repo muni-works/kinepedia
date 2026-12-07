@@ -1,11 +1,12 @@
 import { robots } from "../lib/robots";
-import { robotHref, actuatorHref, guideHref, topicHref, vendorHref } from "../lib/routes";
+import { robotHref, actuatorHref, guideHref, topicHref, vendorHref, termHref } from "../lib/routes";
 // The sitemap, built from the same data the pages are: every section, vendor, actuator,
 // guide and generated list.
 import type { APIRoute } from "astro";
 import { actuators, vendors } from "../lib/data";
 import { GUIDES } from "../lib/guides";
 import { published } from "../lib/topics";
+import { TERMS } from "../lib/glossary";
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
@@ -17,6 +18,7 @@ export const GET: APIRoute = ({ site }) => {
     "/learn/",
     "/learn/glossary/",
     ...GUIDES.map((g) => guideHref(g.slug)),
+    ...TERMS.map((t) => termHref(t.slug)),
     ...published.map((t) => topicHref(t.slug)),
     ...vendors.map((v) => vendorHref(v.slug)),
     ...actuators.map((a) => actuatorHref(a.id)),

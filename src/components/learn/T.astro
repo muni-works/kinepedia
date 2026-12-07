@@ -1,0 +1,14 @@
+---
+// A glossary term in a guide's running text: a dotted link to its term page. The build fails
+// if the term is not in lib/glossary, so a guide can't link a page that doesn't exist.
+//   <T t="Peak torque">peak torque</T>     (slot = the words as they read in the sentence)
+import { termHref } from "../../lib/routes";
+import { term } from "../../lib/glossary";
+
+interface Props {
+  t: string;
+}
+const t = term(Astro.props.t);
+---
+
+<a class="k-term" href={termHref(t.slug)} data-term={t.slug}><slot>{t.term}</slot></a>
