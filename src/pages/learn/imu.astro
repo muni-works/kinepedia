@@ -47,13 +47,22 @@ const rows = NAMED.map((id) => ({ id, p: part(id), uses: uses(id) })).filter((r)
   <h2>Named IMUs on record</h2>
   <p>Large commercial robots seldom name the chip. Open and research robots do, and the parts they name show the range, from hobby modules to chips soldered to a controller board.</p>
   <table>
-    <thead><tr><th>Sensor</th><th>Maker</th><th>Robots</th></tr></thead>
+    <thead><tr><th>Sensor</th><th>Robots</th></tr></thead>
     <tbody>
       {
         rows.map((r) => (
           <tr>
-            <td><MaybeLink href={a(partHref(r.id))}>{r.p.name}</MaybeLink></td>
-            <td>{r.p.maker ? <MaybeLink href={makerHref(r.p.maker) && a(makerHref(r.p.maker)!)}>{r.p.maker}</MaybeLink> : <span class="k-z">·</span>}</td>
+            <td>
+              <MaybeLink href={a(partHref(r.id))}>{r.p.name}</MaybeLink>
+              {r.p.maker && (
+                <>
+                  <br />
+                  <span class="meta">
+                    <MaybeLink href={makerHref(r.p.maker) && a(makerHref(r.p.maker)!)}>{r.p.maker}</MaybeLink>
+                  </span>
+                </>
+              )}
+            </td>
             <td>
               {r.uses.map((u, i) => (
                 <>

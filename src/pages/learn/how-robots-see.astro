@@ -65,25 +65,27 @@ const with3d = robotsWith([...kind("stereo").ids, ...kind("depth").ids]).filter(
   <p><T t="Lidar">Lidar</T> times laser pulses as they bounce off surfaces and sweeps them around the robot. It gives far fewer points than a camera has pixels, but each is an accurate distance, out to tens of metres, in any light. That makes it the sensor for building a map and knowing where the robot is in it. On wheeled robots a flat 2D scanner low on the base is the norm; walking robots need to see steps and slopes, so they carry 3D lidar, often in the head. <a href={guideHref("robot-lidar")}>Lidar on humanoid and legged robots</a> covers the models on record. {with3d.length} robots on record carry both lidar and a stereo or depth camera.</p>
 
   <h2>Where each sensor sits</h2>
-  <p>Every entry on record for each kind of vision sensor, sorted by where the robot's source says it is mounted. A robot with two cameras in different places counts twice; "not stated" means the source names the sensor but not its place.</p>
+  <p>Every entry on record for each kind of vision sensor, sorted by where the robot's source says it is mounted, and the number of robots carrying each. A robot with two cameras in different places counts twice; "not stated" means the source names the sensor but not its place.</p>
   <table>
     <thead>
       <tr>
-        <th>Kind</th>
-        <th>Robots</th>
-        {cols.map((c) => <th>{c}</th>)}
+        <th>Where</th>
+        {table.map((r) => <th><MaybeLink href={a(partHref(r.page))}>{r.label}</MaybeLink></th>)}
       </tr>
     </thead>
     <tbody>
       {
-        table.map((r) => (
+        cols.map((c) => (
           <tr>
-            <td><MaybeLink href={a(partHref(r.page))}>{r.label}</MaybeLink></td>
-            <td>{r.robots}</td>
-            {cols.map((c) => <td>{r.by[c] || <span class="k-z">·</span>}</td>)}
+            <td>{c}</td>
+            {table.map((r) => <td>{r.by[c] || <span class="k-z">·</span>}</td>)}
           </tr>
         ))
       }
+      <tr>
+        <td>robots</td>
+        {table.map((r) => <td>{r.robots}</td>)}
+      </tr>
     </tbody>
   </table>
   <p>The pattern follows the job. The head is the highest point and turns with the robot's attention, so {pct("stereo", "head")}% of stereo entries are there. Hands and wrists get cameras because grasping needs a close view that the head cannot give once the hand is in the way: {pct("depth", "hands and wrists")}% of depth camera entries and {pct("colour", "hands and wrists")}% of colour camera entries are at the wrist or hand. Chest and waist cameras look down at the ground and the feet. Lidar sits in the head on walking robots and on the base of wheeled ones.</p>

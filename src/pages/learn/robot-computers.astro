@@ -95,15 +95,18 @@ const top = [...chips].filter((p) => !p.generic).sort((x, y) => n([y.id]) - n([x
   <p>Counted from the robots' own sources; a robot that offers a chip as an option counts for it. Generic entries are robots whose makers say only what kind of chip it is.</p>
 
   <h2>Which computers the robots on record carry</h2>
-  <p>Every robot on record that names a computer, with the role or edition its source gives in grey. Only part of the <a href="/robots/?type=humanoid">humanoid table</a> and the other robot types appear, because many makers name no computer at all.</p>
+  <p>Every robot on record that names a computer, with its type and the role or edition its source gives in grey. Only part of the <a href="/robots/?type=humanoid">humanoid table</a> and the other robot types appear, because many makers name no computer at all.</p>
   <table>
-    <thead><tr><th>Robot</th><th>Type</th><th>Computers</th></tr></thead>
+    <thead><tr><th>Robot</th><th>Computers</th></tr></thead>
     <tbody>
       {
         carrying.map(({ r, entries }) => (
           <tr>
-            <td><MaybeLink href={a(robotHref(r.slug))}>{robotName(r)}</MaybeLink></td>
-            <td>{TYPE_LABEL[r.record!.type] ?? r.record!.type}</td>
+            <td>
+              <MaybeLink href={a(robotHref(r.slug))}>{robotName(r)}</MaybeLink>
+              <br />
+              <span class="meta">{TYPE_LABEL[r.record!.type] ?? r.record!.type}</span>
+            </td>
             <td>
               {entries.map(({ entry, part: p }, i) => (
                 <>
