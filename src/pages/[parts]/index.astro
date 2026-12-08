@@ -2,13 +2,12 @@
 // The four part tables (/chips/, /sensors/, /models/, /software/) on the table-page template:
 // title, filter bar, one table. A row is a part record, or a label no record claims yet; "Used in" lists the robots whose own
 // sources name it, each linking to that robot's On board section.
+import GuidesAbout from "../../components/learn/GuidesAbout.astro";
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
-import ReadMore from "../../components/kit/ReadMore.astro";
-import { partsHref } from "../../lib/routes";
 import { PART_KINDS, PART_COLUMNS, PART_FACETS, PART_SORT, PART_SORTS, partRows } from "../../lib/parts";
 
 export function getStaticPaths() {
@@ -30,8 +29,7 @@ const rows = partRows(k.kind);
     <DataTable id="parts" label={k.title} columns={PART_COLUMNS(k.title)} rows={rows} sort={PART_SORT} />
   </div>
 
-  <ReadMore path={partsHref(k.kind)} />
-
+  <GuidesAbout path={Astro.url.pathname} />
 </Base>
 
 <style>

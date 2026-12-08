@@ -5,4 +5,4 @@ import { GUIDES } from "./guides";
 import { guideHref } from "./routes";
 
 /** the guides that explain the page at this site path ("/sensors/imu/", "/robots/"), in reading order */
-export const guidesAbout = (path: string) => GUIDES.filter((g) => g.about?.includes(path)).map((g) => ({ label: g.title, note: g.description, href: guideHref(g.slug) }));
+export const guidesAbout = (path: string) => GUIDES.filter((g) => g.about?.includes(path)).map((g) => ({ label: g.title, href: guideHref(g.slug) }));

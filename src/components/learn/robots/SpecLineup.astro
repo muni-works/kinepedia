@@ -1,0 +1,130 @@
+---
+// The humanoids on record lined up by one spec at a time: a bar per robot that states it, highest
+// first, with the median marked. The buttons switch the spec; a bar, tapped or hovered, shows the
+// robot, its figure and the note its source gives. Built from the robot records.
+import "./fig.css";
+import { humanoids, nameOf, spec, specNote, spread, n, rec } from "../../../lib/guides/robot-data";
+import { AVAILABILITY_LABEL } from "../../../lib/robots";
+
+const SPECS = [
+  { key: "height_mm", label: "height", unit: "cm" },
+  { key: "mass_kg", label: "mass", unit: "kg" },
+  { key: "dof", label: "joints", unit: "DOF" },
+  { key: "payload_kg", label: "payload", unit: "kg" },
+  { key: "runtime_h", label: "run time", unit: "h" },
+];
+const sets = SPECS.map((s) => {
+  const bars = humanoids
+    .map((r) => ({ r, v: spec(r, s.key), note: specNote(r, s.key) }))
+    .filter((x): x is typeof x & { v: number } => x.v !== undefined)
+    .sort((a, b) => b.v - a.v);
+  const st = spread(humanoids, s.key);
+  return { ...s, bars, st, max: st.max };
+}).filter((s) => s.bars.length);
+const total = humanoids.length;
+---
+
+<figure class="rf lu" data-rf="lineup">
+  <div class="rf-tools" role="group" aria-label="Pick a spec">
+    <span class="rf-lab">line up by</span>
+    {sets.map((s, i) => <button type="button" class="rf-btn" aria-pressed={String(i === 0)} data-set={s.key}>{s.label}</button>)}
+  </div>
+  {
+    sets.map((s, i) => (
+      <div class="set" data-set={s.key} hidden={i > 0}>
+        <div class="bars" role="img" aria-label={`${s.bars.length} of ${total} humanoids state ${s.label}: ${n(s.st.min)} to ${n(s.st.max)} ${s.unit}, median ${n(s.st.median)}`}>
+          <i class="median" style={`bottom:${(s.st.median / s.max) * 100}%`}><span>median {n(s.st.median)} {s.unit}</span></i>
+          {s.bars.map((b) => (
+            <button
+              type="button"
+              class="rf-mark bar"
+              style={`height:${Math.max((b.v / s.max) * 100, 1.5)}%`}
+              data-name={nameOf(b.r)}
+              data-value={`${n(b.v)} ${s.unit}`}
+              data-status={AVAILABILITY_LABEL[rec(b.r).availability.status]}
+              data-note={b.note ?? ""}
+              aria-label={`${nameOf(b.r)}: ${n(b.v)} ${s.unit}`}
+            />
+          ))}
+        </div>
+        <div class="scale">
+          <span>{n(s.st.max)} {s.unit}</span>
+          <span>{s.bars.length} of {total} state it</span>
+          <span>{n(s.st.min)} {s.unit}</span>
+        </div>
+      </div>
+    ))
+  }
+  <div class="rf-out" aria-live="polite">Tap or hover a bar for the robot.</div>
+  <figcaption class="rf-cap">Each bar is one humanoid that states the spec, highest first; humanoids that do not state it are left out, which is itself worth noticing.</figcaption>
+</figure>
+
+<style>
+  .bars {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 180px;
+    border-bottom: 1px solid var(--text);
+  }
+  .bar {
+    flex: 1 1 0;
+    min-width: 3px;
+    padding: 0;
+    border: 0;
+    background: var(--text);
+  }
+  .bar:hover,
+  .bar.pick {
+    background: var(--sel);
+  }
+  .median {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--hi);
+    pointer-events: none;
+  }
+  .median span {
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    padding: 0 4px;
+    background: var(--bg);
+    font: 400 11px/14px var(--mono);
+    color: var(--label);
+  }
+  .scale {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rf="lineup"]').forEach((fig) => {
+    const out = fig.querySelector<HTMLElement>(".rf-out")!;
+    const bars = [...fig.querySelectorAll<HTMLButtonElement>(".bar")];
+    const show = (el: HTMLButtonElement) => {
+      bars.forEach((x) => x.classList.toggle("pick", x === el));
+      const d = el.dataset;
+      out.innerHTML = "";
+      const b = document.createElement("b");
+      b.textContent = `${d.name} ${d.value}`;
+      out.append(b, ` · ${d.status}${d.note ? ` · ${d.note}` : ""}`);
+    };
+    bars.forEach((el) => ["click", "mouseenter", "focus"].forEach((ev) => el.addEventListener(ev, () => show(el))));
+    const btns = [...fig.querySelectorAll<HTMLButtonElement>(".rf-tools .rf-btn")];
+    const sets = [...fig.querySelectorAll<HTMLElement>(".set")];
+    btns.forEach((b) =>
+      b.addEventListener("click", () => {
+        btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        sets.forEach((s) => (s.hidden = s.dataset.set !== b.dataset.set));
+      }),
+    );
+  });
+</script>

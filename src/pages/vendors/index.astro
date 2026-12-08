@@ -8,8 +8,6 @@ import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
 import PlaceMap from "../../components/kit/PlaceMap.astro";
-import ReadMore from "../../components/kit/ReadMore.astro";
-import { VENDORS } from "../../lib/routes";
 import { vendorMap } from "../../lib/places";
 import { VENDOR_COLUMNS, VENDOR_FACETS, VENDOR_SORT, VENDOR_SORTS, vendorRows } from "../../lib/tables";
 
@@ -38,8 +36,6 @@ const map = vendorMap();
   <div class="tp-table">
     <DataTable id="vendors" label="Vendors" columns={VENDOR_COLUMNS} rows={rows} sort={VENDOR_SORT} />
   </div>
-
-  <ReadMore path={VENDORS} />
 </Base>
 
 <style>

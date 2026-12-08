@@ -1,6 +1,7 @@
 ---
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import EditionPicker from "../../components/learn/robots/EditionPicker.astro";
 import { robots } from "../../lib/robots";
 import { unitreeRobots, nameOf, rec, usd, lowest, priceText, entries, eduEntries, eduPrices, eduContactSales, editionEntries, optionEntries, linker, noteHead, type Entry } from "../../lib/guides/robot-data";
 import { money } from "../../lib/price";
@@ -62,6 +63,7 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
 
   <h2>The Unitree line</h2>
   <p>{word(line.filter((x) => x.base).length, "Unitree robot on record has", "Unitree robots on record have")} a price, and {contactSales} of them list the EDU edition as "contact sales" rather than a price. "EDU-only entries" counts the computers, sensors and software that the robot's own sources tie to the EDU edition.</p>
+  <EditionPicker />
   <table>
     <thead><tr><th>Robot</th><th>Lowest price</th><th>EDU price</th><th>EDU-only entries</th></tr></thead>
     <tbody>

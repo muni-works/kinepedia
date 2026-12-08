@@ -5,12 +5,12 @@
 // source, and where to buy or get it. A part that cannot be bought has the same page; its links
 // go to the repository, docs or download instead of a store. A generic part (a kind, not a
 // product) adds what to look for and the named parts of its kind; a named part links up to its kind.
+import GuidesAbout from "../../components/learn/GuidesAbout.astro";
 import Base from "../../layouts/Base.astro";
 import ProductTop from "../../components/product/ProductTop.astro";
 import Gallery from "../../components/product/Gallery.astro";
 import LinkPanel from "../../components/product/LinkPanel.astro";
 import EditLine from "../../components/product/EditLine.astro";
-import ReadMore from "../../components/kit/ReadMore.astro";
 import Section from "../../components/kit/Section.astro";
 import Cards from "../../components/kit/Cards.astro";
 import DataTable from "../../components/kit/DataTable.astro";
@@ -35,12 +35,14 @@ const summary = partSummary(p, robots.map((r) => `${shortVendor(r.record!.vendor
 // where to buy it, or for what is not sold, where to get it
 const LINK: Record<string, string> = { buy: "store", page: "product page", repo: "repository", docs: "docs", download: "download" };
 const links = p.links ?? [];
-const buy = links.find((l) => l.kind === "buy");
+// the maker's own store first; a reseller (reseller: true) only when the maker doesn't sell it
+const buy = links.find((l) => l.kind === "buy" && !l.reseller) ?? links.find((l) => l.kind === "buy");
 const first = buy ?? links[0];
 // a buy link is tagged when its store pays us (lib/affiliate); the record keeps the clean URL
 const out = (l: { kind: string; url: string }) => (l.kind === "buy" ? affiliateLink(l.url) : { href: l.url, sponsored: false });
-const store = first ? { label: buy ? `Buy at ${buy.label} ↗` : `${first.label} ${LINK[first.kind]} ↗`, ...out(first) } : null;
-const rows = links.map((l) => ({ title: l.label, value: `${LINK[l.kind]} ↗`, ...out(l) }));
+const kindOf = (l: { kind: string; reseller?: true }) => (l.reseller ? "reseller" : LINK[l.kind]);
+const store = first ? { label: buy ? `Buy at ${buy.label}${buy.reseller ? " (reseller)" : ""} ↗` : `${first.label} ${LINK[first.kind]} ↗`, ...out(first) } : null;
+const rows = links.map((l) => ({ title: l.label, value: `${kindOf(l)} ↗`, ...out(l) }));
 const specs = [
   { label: "Robots", value: String(robots.length) },
   { label: "Robot makers", value: String(makers.size) },
@@ -152,8 +154,7 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
     <LinkPanel title={buy ? "Where to buy" : "Where to get it"} rows={rows} />
   </div>
 
-  <ReadMore path={partHref(p.id)} />
-
+  <GuidesAbout path={Astro.url.pathname} />
   <EditLine path={path} record={p.id} />
 </Base>
 

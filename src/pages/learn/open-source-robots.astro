@@ -1,6 +1,7 @@
 ---
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import PublishMatrix from "../../components/learn/robots/PublishMatrix.astro";
 import { robots, TYPE_LABEL } from "../../lib/robots";
 import { openRobots, nameOf, rec, actuatorsOf, jointParts, actuatorName, actuatorPrice, priceText, linker } from "../../lib/guides/robot-data";
 import { robotHref, actuatorHref, guideHref } from "../../lib/routes";
@@ -18,14 +19,6 @@ const has = {
   paper: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.kind === "paper"),
   manual: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.kind === "manual"),
 };
-const coverage = [
-  { label: "a code repository", key: "repo" },
-  { label: "a robot model for simulation (URDF or MJCF)", key: "sim" },
-  { label: "CAD in STEP", key: "cad" },
-  { label: "a paper", key: "paper" },
-  { label: "a manual or build guide", key: "manual" },
-].map((c) => ({ ...c, count: openRobots.filter(has[c.key as keyof typeof has]).length }));
-
 const published = (r: (typeof openRobots)[number]) => {
   const out: string[] = [];
   if (has.repo(r)) out.push("code");
@@ -66,11 +59,8 @@ const some = (k: number, all: number, noun: string) => (k === all ? `Every ${nou
 
   <h2>What open covers</h2>
   <p><T t="Open hardware">Open hardware</T> in the full sense means the design files are published under a licence that lets you build, change and share the robot. In practice projects publish different pieces: software to run it, a robot description for simulation, CAD you can print or machine from, a <T t="Bill of materials (BOM)">bill of materials</T>, firmware for the boards, and a paper or build guide that explains the design.</p>
-  <p>The records keep the documents each project's sources point to. Of the {total} open-source robots, the number that publish each kind:</p>
-  <table>
-    <thead><tr><th>Published</th><th>Robots</th></tr></thead>
-    <tbody>{coverage.map((c) => <tr><td>{c.label}</td><td>{c.count}</td></tr>)}</tbody>
-  </table>
+  <p>The records keep the documents each project's sources point to. Here is what each of the {total} open-source robots publishes, and whether its actuators have a price on record:</p>
+  <PublishMatrix />
   <p>A repository can hold far more than its name suggests, from CAD to firmware to a parts list, so open the repository linked on the robot's page to see what it contains. And check its licence: a project published without a licence file is visible, not open in the legal sense, and the author's permission is still needed to reuse it.</p>
   <p>Publishing a simulation model is not the same as being open source. {modelOnly} robots on record that are sold rather than open publish a URDF or MJCF model, so you can simulate them, but you cannot build one from it.</p>
 
