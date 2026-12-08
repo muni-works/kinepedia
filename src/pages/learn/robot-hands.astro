@@ -4,6 +4,8 @@
 // hands, actuators placed at a gripper or hand, and sensors placed there.
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import GripperHandFigure from "../../components/learn/GripperHandFigure.astro";
+import HandBasisFigure from "../../components/learn/HandBasisFigure.astro";
 import { actuatorHref, guideHref, partHref } from "../../lib/routes";
 import { partById } from "../../lib/parts";
 import { dofHandRows, handActuators, handBasis, handSensors, linker, num, robotName, robotPath } from "../../lib/systems";
@@ -40,6 +42,7 @@ const sensors = handSensors().map((s) => ({
 
 <Guide slug="robot-hands">
   <p>Whatever sits at the end of a robot arm decides what the robot can actually pick up. That part is called the <T t="End effector">end effector</T>, and on the robots in this database it is nearly always one of two things: a gripper or a hand. They solve the same problem in very different ways, and the choice changes a robot's price, its joint count and the software it needs.</p>
+  <GripperHandFigure />
 
   <h2>What a gripper is for</h2>
   <p>A <T t="Gripper">gripper</T> closes two or three fingers on an object. The common kind is the parallel-jaw gripper, two flat pads that slide toward each other, usually moved by a single actuator through a screw or a linkage. It adds one degree of freedom to the arm.</p>
@@ -51,6 +54,7 @@ const sensors = handSensors().map((s) => ({
 
   <h2>How hands are counted</h2>
   <p>Because a pair of dexterous hands can add a dozen or more joints each, whether hands are counted changes a humanoid's <T t="Degrees of freedom">degrees of freedom</T> more than anything else. Some makers include hands in the headline figure, some quote the body without them, and some sell the same body with grippers, simple hands or dexterous hands and give a range. These are the DOF claims on record that say which:</p>
+  <HandBasisFigure />
   <table>
     <thead><tr><th>Robot</th><th>DOF</th><th>Hands</th><th>As recorded</th></tr></thead>
     <tbody>

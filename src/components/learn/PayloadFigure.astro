@@ -1,0 +1,91 @@
+---
+// Every payload claim on a log axis, one row for arms and one for everything else, stacked where
+// they overlap. Fill says rated or peak, a square marks a both-arms figure (lib/systems
+// payloadBases). Dots link to the robot pages.
+import { claimRows, logBounds, logScale, logTicks, num, payloadBases, robotName, robotPath, stack, type SpecRow } from "../../lib/systems";
+
+const all = claimRows("payload_kg");
+const { lo, hi } = logBounds(Math.min(...all.map((r) => r.claim.value)), Math.max(...all.map((r) => r.claim.value)));
+const W = 640;
+const X0 = 120;
+const sx = logScale(lo, hi, X0, W - 20);
+const style = (r: SpecRow) => {
+  const keys = payloadBases(r).map((b) => b.key);
+  return { cls: keys.includes("rated") && !keys.includes("peak") ? "rated" : keys.includes("peak") ? "peak" : "bare", dual: keys.includes("dual") };
+};
+const groups = [
+  { title: "Arms", rows: all.filter((r) => r.robot.record!.type === "arm") },
+  { title: "Humanoids, other", rows: all.filter((r) => r.robot.record!.type !== "arm") },
+].map((g) => {
+  const dots = stack([...g.rows].sort((a, b) => a.claim.value - b.claim.value), (r) => sx(r.claim.value), 12);
+  return { ...g, dots, levels: Math.max(0, ...dots.map((d) => d.level)) + 1 };
+});
+let y = 12;
+const placed = groups.map((g) => {
+  const h = 24 + g.levels * 12;
+  const out = { ...g, base: y + h };
+  y += h + 12;
+  return out;
+});
+const axisY = y;
+const H = axisY + 70;
+const ticks = logTicks(lo, hi);
+---
+
+<figure class="fig payfig">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${all.length} payload claims, ${num(Math.min(...all.map((r) => r.claim.value)))} to ${num(Math.max(...all.map((r) => r.claim.value)))} kg`}>
+    {ticks.map((v) => (
+      <g>
+        <line class="grid" x1={sx(v)} x2={sx(v)} y1="8" y2={axisY} />
+        <text x={sx(v)} y={axisY + 18} text-anchor="middle">{num(v)}</text>
+      </g>
+    ))}
+    <text x={W - 20} y={axisY + 36} text-anchor="end">payload, kg (log scale) →</text>
+    {placed.map((g) => (
+      <g>
+        <text x={X0 - 14} y={g.base - 4} text-anchor="end" class="strong">{g.title}</text>
+        <line class="faint" x1={X0} x2={W - 20} y1={g.base} y2={g.base} />
+        {g.dots.map((d) => {
+          const s = style(d.item);
+          const cy = g.base - 8 - d.level * 12;
+          const label = `${robotName(d.item.robot)}: ${num(d.item.claim.value)} kg, "${d.item.wording}"`;
+          return (
+            <a href={robotPath(d.item.robot)} aria-label={label}>
+              <title>{label}</title>
+              {s.dual ? <rect class:list={["pt", s.cls]} x={d.x - 5} y={cy - 5} width="10" height="10" /> : <circle class:list={["pt", s.cls]} cx={d.x} cy={cy} r="5.5" />}
+            </a>
+          );
+        })}
+      </g>
+    ))}
+    <g transform={`translate(${X0} ${axisY + 58})`}>
+      <circle class="pt rated" cx="5" cy="-4" r="5" /><text x="16" y="0">rated</text>
+      <circle class="pt peak" cx="85" cy="-4" r="5" /><text x="96" y="0">peak or maximum</text>
+      <circle class="pt bare" cx="235" cy="-4" r="5" /><text x="246" y="0">no qualifier</text>
+      <rect class="pt bare" x="350" y="-9" width="10" height="10" /><text x="366" y="0">both arms</text>
+    </g>
+  </svg>
+  <figcaption>Every payload claim on record, one mark each; a robot with several claims has several marks. Hover a mark for the maker's wording.</figcaption>
+</figure>
+
+<style>
+  .payfig .pt {
+    stroke: var(--text);
+    stroke-width: 1.2;
+  }
+  .payfig .rated {
+    fill: var(--text);
+  }
+  .payfig .peak {
+    fill: var(--surface);
+  }
+  .payfig .bare {
+    fill: var(--line);
+    stroke: var(--line-hi);
+  }
+  .payfig a:hover .pt,
+  .payfig a:focus-visible .pt {
+    fill: var(--sel);
+    stroke: var(--sel);
+  }
+</style>
