@@ -27,7 +27,7 @@ const H = 250;
     <text x={W - 10} y="20" text-anchor="end">joint position</text>
   </svg>
   <p class="k-tool out"><span class="o-held"></span><span class="o-err"></span></p>
-  <figcaption><b>Dashed</b>: where the joint should go. <b>Solid</b>: what the controller does with the model's chunks. Grey blocks: a chunk ran out before the next model run, so the joint held still. Longer chunks cover the gaps but drift further from the target. Made-up units, not any one model.</figcaption>
+  <figcaption>The <b>dashed</b> line is where the joint should go, and the <b>solid</b> line is what the controller does with the model's chunks. A grey block means a chunk ran out before the next model run, so the joint held still. Longer chunks cover the gaps but drift further from the target. The units are made up and show no particular model.</figcaption>
 </figure>
 
 <style>
