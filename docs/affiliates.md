@@ -283,4 +283,4 @@ Keep records clean and add tags at build time:
   - "Buy at the Kepler store" → a prnewswire.com release
   - "Buy at the Pollen store" (Reachy 2) → a huggingface.co blog post
   - "Buy at the Rainbow store" → a roboticstomorrow.com article These sources should be typed as resellers (or `storeLink` should check that the host is the maker's), so the button text is true. This matters before any affiliate tags go on.
-- Robot and actuator records have no way to mark a reseller (`reseller: true` exists only on part `links`). If resellers get buy buttons there, `prices[]` or `sources` need a matching flag.
+- **Reseller flag on robots and actuators: done 2026-12-08.** The flag was already in the data (`sources[].type: reseller`); now each "Where to buy" row says whose it is: maker store (80), reseller (110) or announced price (4, a maker's press release or blog post, not a store). The label never enters the sort (`listings` in `src/lib/product.ts`).
