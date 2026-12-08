@@ -1,0 +1,108 @@
+---
+// The affiliate disclosure: which stores pay us when a reader buys through a link, at what rate,
+// and what payment never changes. The list of stores is AFFILIATES (lib/affiliate), so the page
+// and the links can't disagree. Linked from the footer and from every "paid link" label.
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import { AFFILIATES } from "../../lib/affiliate";
+import { SITE } from "../../lib/site";
+import { REPO } from "../../lib/wiki";
+
+const ISSUES = `https://github.com/${REPO}/issues/new`;
+
+const stores = Object.entries(AFFILIATES)
+  .map(([host, a]) => ({ host, ...a }))
+  .sort((x, y) => x.name.localeCompare(y.name));
+const title = "Affiliate links";
+const lede = `How ${SITE.name} makes money from buy links, and what that never changes.`;
+---
+
+<Base title={title} description={lede} edit="src/lib/affiliate.ts" crumbs={[title]}>
+  <section class="page">
+    <PageTitle title={title} lede={lede} />
+    <article class="k-read body">
+      <p>
+        Product pages have a button to buy the thing, and a list of the stores that sell it. Some stores pay {SITE.steward}, which runs {SITE.name}, a commission when a reader follows one of these
+        links and buys something. Those links are affiliate links. The price you pay is the same.
+      </p>
+
+      <h2>How to tell</h2>
+      <p>
+        Every affiliate link is labelled <b>paid link</b> right next to it, and links to this page. Links without the label earn us nothing. In the page source, affiliate links carry
+        <code>rel="sponsored"</code>.
+      </p>
+
+      <h2>Stores that pay us</h2>
+      {
+        stores.length ? (
+          <table>
+            <thead>
+              <tr>
+                <th>Store</th>
+                <th>Program</th>
+                <th>Commission</th>
+              </tr>
+            </thead>
+            <tbody>
+              {stores.map((s) => (
+                <tr>
+                  <td>
+                    {s.name} <span class="host">{s.host}</span>
+                  </td>
+                  <td>{s.program}</td>
+                  <td>{s.rate}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p>None yet. No link on the site earns a commission today.</p>
+        )
+      }
+
+      <h2>What payment never changes</h2>
+      <ul>
+        <li>Which facts a page shows. Every value comes from a source, and is the same whether or not the store pays us.</li>
+        <li>The order of the listings. Stores are listed in stock first, then by price, and a commission is never part of that.</li>
+        <li>Which store gets the big buy button. It goes to the maker's own store, when the maker sells direct.</li>
+        <li>Whether a store is listed. A maker's own store stays on the page even when it pays nothing.</li>
+      </ul>
+      <p>
+        The records themselves hold the plain store address. The affiliate tag is added to the link only when the site is built, so the open data ({SITE.name}'s records under CC BY-SA)
+        has no affiliate links in it.
+      </p>
+
+      <h2>Questions</h2>
+      <p>If a link is labelled wrong or a page looks swayed by a store, <a href={ISSUES} rel="noopener">report it</a>.</p>
+    </article>
+  </section>
+</Base>
+
+<style>
+  .page {
+    max-width: 680px;
+  }
+  .body {
+    margin-top: 36px;
+  }
+  .body :global(ul) {
+    margin: 0 0 14px;
+    padding-left: 22px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 14px;
+    font: 400 14px/20px var(--sans);
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 6px 8px 6px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .host {
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+</style>

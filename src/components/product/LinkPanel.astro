@@ -2,9 +2,11 @@
 // A hand-built datasheet panel for what is not a spec: downloads (documents, CAD) and where to
 // buy (each listing with its price and source number). Sits in the Datasheet's slot so it flows
 // in the same columns.
+import { DISCLOSURE, storeRel } from "../../lib/affiliate";
 interface Props {
   title: string;
-  rows: { title: string; href: string; meta?: string; value?: string; source?: number }[];
+  /** sponsored: the store pays us for referrals (lib/affiliate); the row carries a "paid link" label */
+  rows: { title: string; href: string; meta?: string; value?: string; source?: number; sponsored?: boolean }[];
 }
 const { title, rows } = Astro.props;
 ---
@@ -16,9 +18,14 @@ const { title, rows } = Astro.props;
       {rows.map((r) => (
         <div class="k-dr link-row">
           <span>
-            <a class="k-a" href={r.href} rel="noopener nofollow">
+            <a class="k-a" href={r.href} rel={storeRel(!!r.sponsored)}>
               {r.title}
             </a>
+            {r.sponsored && (
+              <a class="paid" href={DISCLOSURE} title="We earn a commission if you buy through this link">
+                paid link
+              </a>
+            )}
             {r.meta && r.value && <span class="sub">{r.meta}</span>}
           </span>
           <span class="k-dv">
@@ -40,6 +47,11 @@ const { title, rows } = Astro.props;
 <style>
   .link-row a {
     text-decoration: none;
+  }
+  .paid {
+    margin-left: 6px;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
   }
   .sub {
     display: block;
