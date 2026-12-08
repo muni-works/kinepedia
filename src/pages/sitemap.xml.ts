@@ -17,6 +17,7 @@ export const GET: APIRoute = ({ site }) => {
     "/robots/",
     ...PART_KINDS.map((k) => partsHref(k.kind)),
     "/compare/",
+    "/changes/",
     "/learn/",
     "/learn/glossary/",
     ...GUIDES.map((g) => guideHref(g.slug)),
