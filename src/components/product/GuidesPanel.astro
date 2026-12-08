@@ -1,0 +1,32 @@
+---
+// The Learn guides that explain this page, as a datasheet panel: one row per guide that names the
+// page in its `about` list (lib/links guidesAbout). Sits in the Datasheet's slot like LinkPanel;
+// draws nothing when no guide names the page.
+//   <GuidesPanel path={robotHref(robot.slug)} />
+import { guidesAbout } from "../../lib/links";
+
+interface Props {
+  /** this page's site path, as guides list it ("/robots/unitree-g1/") */
+  path: string;
+}
+const guides = guidesAbout(Astro.props.path);
+---
+
+{
+  guides.length > 0 && (
+    <div class="k-panel">
+      <div class="k-bar">Guides</div>
+      {guides.map((g) => (
+        <div class="k-dr guide-row">
+          <a class="k-a" href={g.href}>{g.label}</a>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .guide-row a {
+    text-decoration: none;
+  }
+</style>
