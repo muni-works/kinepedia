@@ -46,28 +46,28 @@ const aloha = robots.find((r) => r.slug === "stanford-university-aloha");
 ---
 
 <Guide slug="teleoperation-and-data-collection">
-  <p><T t="Teleoperation">Teleoperation</T> means a person drives a robot in real time from somewhere else. It has always been used for dangerous or distant work, and it is now also how robots are taught: many learned manipulation skills start as demonstrations recorded by someone operating the robot by hand. This guide covers why leader-follower arms and VR kits exist, what <T t="Imitation learning">imitation learning</T> needs from the recordings, and which robots and software on record are built for it.</p>
+  <p><T t="Teleoperation">Teleoperation</T> means a person drives a robot in real time from somewhere else. People have long used it for dangerous or distant work. It is now also how robots learn. Many manipulation skills start as demonstrations that someone records by operating the robot by hand. This guide covers why leader-follower arms and VR kits exist, what <T t="Imitation learning">imitation learning</T> needs from the recordings, and which robots and software on record are built for it.</p>
 
   <h2>Why demonstrations</h2>
-  <p>A policy that folds a shirt or loads a dishwasher is hard to write by hand and slow to learn by trial and error, because a real robot cannot try a million times. Imitation learning takes a shortcut: record what a skilled operator does, as camera images and joint positions, and train a network to do the same thing in the same situation. The robot's own body records the demonstration, so what the policy learns is already in the robot's joint space and camera view.</p>
-  <p>That only works if the operator can control the robot well, quickly and for hours. Teleoperation hardware is built around that.</p>
+  <p>A policy that folds a shirt or loads a dishwasher is hard to write by hand and slow to learn by trial and error, because a real robot cannot try a million times. Imitation learning instead records what a skilled operator does, as camera images and joint positions, and trains a network to do the same thing in the same situation. The robot's own body records the demonstration, so what the policy learns is already in the robot's joint space and camera view.</p>
+  <p>That only works if the operator can control the robot well, quickly and for hours. Makers design teleoperation hardware for that.</p>
 
   <h2>Leader-follower arms</h2>
-  <p>In a <T t="Leader-follower arm">leader-follower</T> setup, the operator holds a small leader arm with the same joints as the robot's follower arm. Each leader joint has a position sensor, often a cheap servo used only as an encoder, and the follower copies the leader's joint angles many times a second. No inverse kinematics, no tracking cameras: the operator's hand moves the leader, and the follower goes to the same pose.</p>
+  <p>In a <T t="Leader-follower arm">leader-follower</T> setup, the operator holds a small leader arm with the same joints as the robot's follower arm. Each leader joint has a position sensor, often a cheap servo used only as an encoder, and the follower copies the leader's joint angles many times a second. There is no inverse kinematics and no tracking camera. The operator's hand moves the leader, and the follower goes to the same pose.</p>
   <LeaderFollowerFigure />
-  <p>It is cheap, low-latency and intuitive, and with two pairs the operator can work with both hands. <Fragment set:html={aloha ? L.robot(aloha) : "A bimanual rig"} /> is one on record, which its record describes as a bimanual teleoperation and data-collection rig. The cost is that the leader is tied to one arm design and carries no sense of touch back to the operator unless the follower's motor currents are fed back.</p>
+  <p>The setup is cheap and adds little delay, and with two pairs the operator can work with both hands. <Fragment set:html={aloha ? L.robot(aloha) : "A bimanual rig"} /> is one on record, which its record describes as a bimanual teleoperation and data-collection rig. The cost is that the leader is tied to one arm design and carries no sense of touch back to the operator unless the rig feeds the follower's motor currents back.</p>
 
   <h2>VR and other interfaces</h2>
-  <p>For humanoids with hands, a leader arm per limb is awkward. The usual alternative is an XR headset that tracks the operator's head, wrists and fingers; software maps those poses onto the robot's arms and hands, and streams the robot's cameras back to the headset. <Fragment set:html={L.id("software/xr-teleoperate")} /> does this for {countOf("software/xr-teleoperate")} of <Fragment set:html={L.vendor("unitree")} />'s humanoids. Retargeting a human hand onto a <T t="Dexterous hand">robot hand</T> with different proportions (see <a href="/learn/robot-hands/">dexterous hands vs grippers</a>) is the hard part, and some precision is lost against a leader arm.</p>
+  <p>For humanoids with hands, a leader arm per limb is awkward. The usual alternative is an XR headset that tracks the operator's head, wrists and fingers; software maps those poses onto the robot's arms and hands, and streams the robot's cameras back to the headset. <Fragment set:html={L.id("software/xr-teleoperate")} /> does this for {countOf("software/xr-teleoperate")} of <Fragment set:html={L.vendor("unitree")} />'s humanoids. Retargeting a human hand onto a <T t="Dexterous hand">robot hand</T> with different proportions (see <a href="/learn/robot-hands/">dexterous hands vs grippers</a>) is the hard part, and the result is less precise than a leader arm.</p>
 
   <p>Simpler interfaces exist too. A gamepad or phone app is enough to drive a robot around or trigger a stored motion, and many makers ship one, but it cannot give the fine, continuous control a demonstration needs. At the other end, some research rigs feed contact forces back to the operator's hands, which helps with delicate tasks at the cost of a much more complex leader.</p>
 
   <h2>What imitation learning needs</h2>
   <ul>
-    <li><strong>Many consistent demonstrations.</strong> Tens to hundreds per task, done the same way. An operator who hesitates or changes strategy teaches the policy to hesitate.</li>
-    <li><strong>Synchronised streams.</strong> Every camera frame matched to the joint positions and commands at that instant, at a fixed rate. Dropped or skewed frames teach the wrong action.</li>
+    <li><strong>Many consistent demonstrations.</strong> You need tens to hundreds per task, done the same way. An operator who hesitates or changes strategy teaches the policy to hesitate.</li>
+    <li><strong>Synchronised streams.</strong> Every camera frame has to match the joint positions and commands at that instant, at a fixed rate. Dropped or skewed frames teach the wrong action.</li>
     <li><strong>The same cameras at test time.</strong> A policy trained with a wrist camera needs that camera, mounted the same way, when it runs.</li>
-    <li><strong>A dataset format and a training recipe.</strong> This is what toolkits such as <Fragment set:html={L.id("software/lerobot")} /> supply: recording, a shared dataset format, and policies such as <Fragment set:html={L.id("models/act", "ACT")} /> ready to train. Larger <a href="/learn/vision-language-action-models/">vision-language-action models</a> are fine-tuned from the same kind of data.</li>
+    <li><strong>A dataset format and a training recipe.</strong> Toolkits such as <Fragment set:html={L.id("software/lerobot")} /> supply recording, a shared dataset format, and policies such as <Fragment set:html={L.id("models/act", "ACT")} /> ready to train. People fine-tune larger <a href="/learn/vision-language-action-models/">vision-language-action models</a> on the same kind of data.</li>
   </ul>
   <p>{toolkitRobots.length} robots on record name a data collection and training toolkit.</p>
 
@@ -116,7 +116,7 @@ const aloha = robots.find((r) => r.slug === "stanford-university-aloha");
   <ul>
     <li><strong>Leader included?</strong> Some kits sell the follower alone; check the listing.</li>
     <li><strong>Toolkit support.</strong> A robot with a maintained driver for a common toolkit saves weeks. Check the version it supports.</li>
-    <li><strong>Cameras.</strong> Which cameras, where, and whether they are synchronised with the joints.</li>
+    <li><strong>Cameras.</strong> Check which cameras come with it, where they mount, and whether they are synchronised with the joints.</li>
     <li><strong>Joint access.</strong> The follower needs a position mode at a steady rate through the maker's SDK or ROS 2; see <a href="/learn/ros-2-dds-and-sdks/">how software talks to a robot</a>.</li>
   </ul>
 </Guide>
