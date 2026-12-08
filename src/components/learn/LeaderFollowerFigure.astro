@@ -1,0 +1,234 @@
+---
+// Leader-follower teleoperation with a two-joint arm: drag the leader's tip and the follower
+// copies its joint angles, not its tip position, after a delay you set. Recording drops a dot
+// at the follower's tip each frame, the way a demonstration is stored: joint angles (and camera
+// images) at a fixed rate. Left alone, the leader traces a loop by itself. Illustration.
+---
+
+<figure class="fig lf">
+  <div class="k-tool ctl">
+    <label>Delay <input type="range" class="lag" min="0" max="600" step="10" value="80" /> <output class="lag-v">80</output> ms</label>
+    <button type="button" class="k-btn rec" aria-pressed="false">Record</button>
+    <button type="button" class="k-btn clr">Clear</button>
+  </div>
+  <svg viewBox="0 0 640 300" role="img" aria-label="A leader arm you can drag and a follower arm that copies its joint angles">
+    <line class="grid" x1="320" x2="320" y1="10" y2="280" />
+    <text x="20" y="24" class="strong">leader: drag its tip</text>
+    <text x="340" y="24" class="strong">follower: copies the joint angles</text>
+    <line class="ink" x1="40" x2="300" y1="262" y2="262" />
+    <line class="ink" x1="340" x2="600" y1="262" y2="262" />
+    <g class="trail"></g>
+    <g class="arm leader">
+      <rect class="paper thin" x="150" y="250" width="40" height="12" />
+      <line class="l1 lk" stroke-width="7" />
+      <line class="l2 lk" stroke-width="5" />
+      <circle class="j0 paper thin" r="7" />
+      <circle class="j1 paper thin" r="6" />
+      <circle class="tip handle" r="11" />
+    </g>
+    <g class="arm follower">
+      <rect class="fill" x="450" y="250" width="40" height="12" />
+      <line class="l1 bone" stroke-width="9" />
+      <line class="l2 bone" stroke-width="7" />
+      <circle class="j0 paper ink" r="7" />
+      <circle class="j1 paper ink" r="6" />
+      <path class="grip ink" />
+    </g>
+    <text class="ang-l" x="20" y="286"></text>
+    <text class="ang-f" x="340" y="286"></text>
+  </svg>
+  <p class="k-tool out"><span class="frames">0 frames recorded</span><span>each frame: two joint angles (and, on a real rig, camera images)</span></p>
+  <figcaption>The follower never sees where the leader's tip is, only its joint angles, so the two arms must share the same joints. <b>Delay</b> is how far behind the follower runs; the longer it is, the harder precise placing gets, because the operator steers by what they saw a moment ago. Illustration.</figcaption>
+</figure>
+
+<style>
+  .ctl {
+    margin-bottom: 10px;
+  }
+  .ctl label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctl input[type="range"] {
+    width: 150px;
+    accent-color: var(--text);
+  }
+  .ctl output {
+    min-width: 2em;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .rec,
+  .clr {
+    padding: 0 10px;
+  }
+  .rec[aria-pressed="true"] {
+    background: var(--text);
+    color: var(--bg);
+  }
+  svg {
+    touch-action: none;
+    user-select: none;
+  }
+  .lf :global(.bone) {
+    stroke: var(--text);
+    stroke-linecap: round;
+  }
+  .lk {
+    stroke: var(--hi);
+    stroke-linecap: round;
+  }
+  .handle {
+    fill: var(--surface);
+    stroke: var(--text);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 3;
+    cursor: grab;
+  }
+  .handle:hover,
+  .lf.drag .handle {
+    stroke: var(--sel);
+  }
+  .lf :global(.tr) {
+    fill: var(--text);
+    fill-opacity: 0.35;
+  }
+  .out {
+    margin: 8px 0 0 !important;
+    gap: 4px 20px;
+  }
+  .frames {
+    color: var(--text);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  const L1 = 95;
+  const L2 = 85;
+  const BASE = { leader: { x: 170, y: 250 }, follower: { x: 470, y: 250 } };
+  type Q = [number, number];
+  // joint angles for a tip at (x, y) from the base, elbow up; out-of-reach targets are pulled in
+  const ik = (x: number, y: number): Q => {
+    let d = Math.hypot(x, y);
+    const lo = Math.abs(L1 - L2) + 8;
+    const hi = L1 + L2 - 1;
+    if (d < lo || d > hi) {
+      const k = (d < lo ? lo : hi) / (d || 1);
+      x *= k;
+      y *= k;
+      d = Math.hypot(x, y);
+    }
+    const c2 = Math.max(-1, Math.min(1, (d * d - L1 * L1 - L2 * L2) / (2 * L1 * L2)));
+    const q2 = -Math.acos(c2);
+    const q1 = Math.atan2(y, x) - Math.atan2(L2 * Math.sin(q2), L1 + L2 * Math.cos(q2));
+    return [q1, q2];
+  };
+  const fk = (b: { x: number; y: number }, [q1, q2]: Q) => {
+    const e = { x: b.x + L1 * Math.cos(q1), y: b.y + L1 * Math.sin(q1) };
+    return { e, t: { x: e.x + L2 * Math.cos(q1 + q2), y: e.y + L2 * Math.sin(q1 + q2) } };
+  };
+  const deg = (r: number) => Math.round((r * 180) / Math.PI);
+
+  document.querySelectorAll<HTMLElement>(".lf").forEach((fig) => {
+    const svg = fig.querySelector("svg")!;
+    const lag = fig.querySelector<HTMLInputElement>(".lag")!;
+    const rec = fig.querySelector<HTMLButtonElement>(".rec")!;
+    const trail = fig.querySelector(".trail")!;
+    const set = (g: Element, sel: string, attrs: Record<string, number | string>) => {
+      const e = g.querySelector(sel)!;
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    };
+    const drawArm = (name: "leader" | "follower", q: Q) => {
+      const g = fig.querySelector(`.${name}`)!;
+      const b = BASE[name];
+      const { e, t } = fk(b, q);
+      set(g, ".l1", { x1: b.x, y1: b.y, x2: e.x, y2: e.y });
+      set(g, ".l2", { x1: e.x, y1: e.y, x2: t.x, y2: t.y });
+      set(g, ".j0", { cx: b.x, cy: b.y });
+      set(g, ".j1", { cx: e.x, cy: e.y });
+      if (name === "leader") set(g, ".tip", { cx: t.x, cy: t.y });
+      else {
+        const a = q[0] + q[1];
+        const ux = Math.cos(a);
+        const uy = Math.sin(a);
+        const nx = -uy * 8;
+        const ny = ux * 8;
+        set(g, ".grip", { d: `M${t.x + nx} ${t.y + ny} L${t.x - nx} ${t.y - ny} M${t.x + nx} ${t.y + ny} l${ux * 10} ${uy * 10} M${t.x - nx} ${t.y - ny} l${ux * 10} ${uy * 10}` });
+      }
+      return t;
+    };
+
+    let target = { x: 60, y: -110 };
+    let dragging = false;
+    let lastTouch = -Infinity;
+    const hist: { t: number; q: Q }[] = [];
+    let frames = 0;
+    let lastFrame = 0;
+
+    const toLocal = (ev: PointerEvent) => {
+      const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
+      return { x: Math.min(300, Math.max(30, p.x)) - BASE.leader.x, y: Math.min(BASE.leader.y - 10, p.y) - BASE.leader.y };
+    };
+    svg.addEventListener("pointerdown", (ev) => {
+      const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
+      if (p.x > 320) return;
+      dragging = true;
+      fig.classList.add("drag");
+      svg.setPointerCapture(ev.pointerId);
+      target = toLocal(ev);
+    });
+    svg.addEventListener("pointermove", (ev) => {
+      if (dragging) target = toLocal(ev);
+    });
+    const up = () => {
+      dragging = false;
+      lastTouch = performance.now();
+      fig.classList.remove("drag");
+    };
+    svg.addEventListener("pointerup", up);
+    svg.addEventListener("pointercancel", up);
+    rec.addEventListener("click", () => rec.setAttribute("aria-pressed", String(rec.getAttribute("aria-pressed") !== "true")));
+    fig.querySelector(".clr")!.addEventListener("click", () => {
+      trail.replaceChildren();
+      frames = 0;
+      fig.querySelector(".frames")!.textContent = "0 frames recorded";
+    });
+    lag.addEventListener("input", () => (fig.querySelector(".lag-v")!.textContent = lag.value));
+
+    let visible = true;
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(fig);
+    const tick = (now: number) => {
+      requestAnimationFrame(tick);
+      if (!visible) return;
+      // left alone for a moment, the leader traces a loop
+      if (!dragging && now - lastTouch > 2500) {
+        const s = now / 1000;
+        target = { x: 55 + 45 * Math.sin(s * 0.9), y: -105 + 40 * Math.sin(s * 1.8) };
+      }
+      const q = ik(target.x, target.y);
+      hist.push({ t: now, q });
+      const delay = Number(lag.value);
+      while (hist.length > 2 && hist[1].t <= now - delay) hist.shift();
+      const fq = hist[0].q;
+      drawArm("leader", q);
+      const tip = drawArm("follower", fq);
+      fig.querySelector(".ang-l")!.textContent = `shoulder ${deg(-q[0])}°  elbow ${deg(-q[1])}°`;
+      fig.querySelector(".ang-f")!.textContent = `shoulder ${deg(-fq[0])}°  elbow ${deg(-fq[1])}°`;
+      if (rec.getAttribute("aria-pressed") === "true" && now - lastFrame > 66) {
+        lastFrame = now;
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("class", "tr");
+        c.setAttribute("r", "2.2");
+        c.setAttribute("cx", tip.x.toFixed(1));
+        c.setAttribute("cy", tip.y.toFixed(1));
+        trail.append(c);
+        if (trail.childElementCount > 400) trail.firstElementChild!.remove();
+        frames++;
+        fig.querySelector(".frames")!.textContent = `${frames} frames recorded`;
+      }
+    };
+    requestAnimationFrame(tick);
+  });
+</script>

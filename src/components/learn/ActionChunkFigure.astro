@@ -1,0 +1,140 @@
+---
+// Why a VLA outputs action chunks: over two seconds, a joint should follow a target (dashed).
+// The model runs a few times a second; each run plans a chunk of motion ahead, which drifts the
+// further ahead it looks; a fast controller tracks the newest chunk, and holds still once a chunk
+// runs out before the next run arrives. Sliders set the model's rate and the chunk's length.
+// Illustration of the trade-off with made-up units, not any model.
+const W = 640;
+const H = 250;
+---
+
+<figure class="fig chunks">
+  <div class="k-tool ctl">
+    <label>Model runs <input type="range" class="rate" min="1" max="20" step="1" value="3" /> <output class="rate-v">3</output>/s</label>
+    <label>Each plans ahead <input type="range" class="len" min="0.05" max="1" step="0.05" value="0.25" /> <output class="len-v">0.25</output> s</label>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="A joint's target and the motion a controller produces from a model's action chunks">
+    <line class="grid" x1="40" x2={W - 10} y1="105" y2="105" />
+    <path class="thin dash target" />
+    <g class="held"></g>
+    <g class="plans"></g>
+    <path class="ink exec" />
+    <line class="ink" x1="40" x2={W - 10} y1="200" y2="200" />
+    <g class="calls"></g>
+    <rect class="ctrl" x="40" y="214" width={W - 50} height="8" />
+    <text x="40" y="196">model runs</text>
+    <text x="40" y="240">controller: hundreds of updates a second, tracking the newest chunk</text>
+    <text x={W - 10} y="20" text-anchor="end">joint position</text>
+  </svg>
+  <p class="k-tool out"><span class="o-held"></span><span class="o-err"></span></p>
+  <figcaption><b>Dashed</b>: where the joint should go. <b>Solid</b>: what the controller does with the model's chunks. Grey blocks: a chunk ran out before the next model run, so the joint held still. Longer chunks cover the gaps but drift further from the target. Made-up units, not any one model.</figcaption>
+</figure>
+
+<style>
+  .ctl {
+    margin-bottom: 10px;
+  }
+  .ctl label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctl input[type="range"] {
+    width: 130px;
+    accent-color: var(--text);
+  }
+  .ctl output {
+    min-width: 2.6em;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .ctrl {
+    fill: var(--raised);
+  }
+  .out {
+    margin: 8px 0 0 !important;
+    gap: 4px 20px;
+  }
+  .out span {
+    color: var(--text);
+  }
+  .chunks :global(.plan) {
+    stroke: var(--line-hi);
+    stroke-width: 1;
+    fill: none;
+  }
+  .chunks :global(.gap) {
+    fill: var(--raised);
+  }
+</style>
+
+<script>
+  const W = 640;
+  const X0 = 40;
+  const X1 = W - 10;
+  const T = 2;
+  const sx = (t: number) => X0 + (t / T) * (X1 - X0);
+  const sy = (v: number) => 105 - v * 70;
+  const target = (t: number) => 0.62 * Math.sin(2 * Math.PI * 0.6 * t) + 0.3 * Math.sin(2 * Math.PI * 1.7 * t + 1);
+  // a fixed sequence of drifts, so the picture only changes when a slider does
+  const drift = (i: number) => Math.sin(i * 12.9898 + 4.1) * 1.1;
+  const path = (pts: [number, number][]) => pts.map(([t, v], i) => `${i ? "L" : "M"}${sx(t).toFixed(1)} ${sy(v).toFixed(1)}`).join(" ");
+
+  document.querySelectorAll<HTMLElement>(".chunks").forEach((fig) => {
+    const rate = fig.querySelector<HTMLInputElement>(".rate")!;
+    const len = fig.querySelector<HTMLInputElement>(".len")!;
+    const ns = "http://www.w3.org/2000/svg";
+    const el = (tag: string, attrs: Record<string, string | number>) => {
+      const e = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+      return e;
+    };
+    fig.querySelector(".target")!.setAttribute("d", path(Array.from({ length: 201 }, (_, i) => [(i / 200) * T, target((i / 200) * T)])));
+
+    const draw = () => {
+      const f = Number(rate.value);
+      const c = Number(len.value);
+      fig.querySelector(".rate-v")!.textContent = String(f);
+      fig.querySelector(".len-v")!.textContent = c.toFixed(2);
+      const calls = Array.from({ length: Math.ceil(T * f) }, (_, i) => i / f);
+      // the plan made at call i, for time t in [ti, ti + c]: the target plus a drift that grows with the horizon
+      const plan = (i: number, t: number) => target(t) + drift(i) * (t - calls[i]) * 0.9;
+      const exec: [number, number][] = [];
+      const gaps: [number, number][] = [];
+      let err = 0;
+      let held = 0;
+      const N = 800;
+      let gapStart: number | null = null;
+      for (let k = 0; k <= N; k++) {
+        const t = (k / N) * T;
+        const i = Math.min(calls.length - 1, Math.floor(t * f + 1e-9));
+        const end = calls[i] + c;
+        const stale = t > end;
+        const v = plan(i, Math.min(t, end));
+        exec.push([t, v]);
+        err += Math.abs(v - target(t));
+        if (stale) held++;
+        if (stale && gapStart === null) gapStart = t;
+        if (!stale && gapStart !== null) (gaps.push([gapStart, t]), (gapStart = null));
+      }
+      if (gapStart !== null) gaps.push([gapStart, T]);
+      fig.querySelector(".exec")!.setAttribute("d", path(exec));
+
+      const g = fig.querySelector(".held")!;
+      g.replaceChildren(...gaps.map(([a, b]) => el("rect", { class: "gap", x: sx(a), y: 30, width: Math.max(0, sx(b) - sx(a)), height: 160 })));
+      const p = fig.querySelector(".plans")!;
+      p.replaceChildren(
+        ...calls.map((ti, i) =>
+          el("path", { class: "plan", d: path(Array.from({ length: 21 }, (_, j) => { const t = Math.min(T, ti + (j / 20) * c); return [t, plan(i, t)] as [number, number]; })) }),
+        ),
+      );
+      const cg = fig.querySelector(".calls")!;
+      cg.replaceChildren(...calls.map((ti) => el("rect", { class: "fill", x: sx(ti) - 2, y: 202, width: 4, height: 8 })));
+      fig.querySelector(".o-held")!.textContent = `held still ${Math.round((100 * held) / (N + 1))}% of the time`;
+      fig.querySelector(".o-err")!.textContent = `average miss ${((err / (N + 1)) * 100).toFixed(0)} (made-up units)`;
+    };
+    rate.addEventListener("input", draw);
+    len.addEventListener("input", draw);
+    draw();
+  });
+</script>

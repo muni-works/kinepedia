@@ -1,4 +1,116 @@
 // Learn guides: what is on board. Each guide's page is src/pages/learn/<slug>.astro.
 import type { Guide } from "./types";
+import { parts } from "../data";
+import { partHref } from "../routes";
 
-export const ON_BOARD_GUIDES: Guide[] = [];
+// every chip on record: the compute guide's table names each one
+const CHIPS = parts.filter((p) => p.kind === "chips").map((p) => partHref(p.id));
+
+export const ON_BOARD_GUIDES: Guide[] = [
+  {
+    category: "on-board",
+    slug: "robot-computers",
+    title: "What computer is inside a robot?",
+    description: "Application processors, Jetson GPU modules and microcontrollers: why many robots carry two or three computers, x86 versus Jetson, and who carries which.",
+    topics: [],
+    about: ["/chips/", "/robots/", ...CHIPS],
+  },
+  {
+    category: "on-board",
+    slug: "nvidia-jetson-robots",
+    title: "NVIDIA Jetson in robots: Orin Nano vs Orin NX vs AGX Orin vs Thor",
+    description: "What each Jetson tier is for, from Orin Nano to AGX Orin and Thor, and which humanoids and other robots on record carry each one, standard or as an option.",
+    topics: [],
+    about: ["/chips/", "/chips/jetson/", "/chips/jetson-nano/", "/chips/jetson-orin/", "/chips/jetson-orin-nano/", "/chips/jetson-orin-nx/", "/chips/jetson-agx-orin/", "/chips/jetson-thor/", "/chips/ai-compute-module/"],
+  },
+  {
+    category: "on-board",
+    slug: "how-robots-see",
+    title: "How do robots see? Cameras, stereo, depth and lidar",
+    description: "What colour cameras, stereo pairs, depth cameras and lidar each tell a robot, and where makers mount them, counted from the robots' own sources on record.",
+    topics: [],
+    about: ["/sensors/", "/sensors/camera/", "/sensors/rgb-camera/", "/sensors/stereo-camera/", "/sensors/depth-camera/", "/sensors/lidar/", "/sensors/lidar-3d/", "/sensors/dc-v93/", "/sensors/rgb-usb-camera-100-720p/", "/sensors/logitech-c905/", "/sensors/logitech-c920/", "/sensors/logitech-c922x/", "/sensors/ov5640/", "/sensors/arducam-b0495/", "/sensors/arducam-imx296/", "/sensors/tier-iv-c1-camera/", "/sensors/shf3l-camera/", "/sensors/oak-1-w/", "/sensors/ultra-wide-field-of-view-binocular-camera-x2/"],
+  },
+  {
+    category: "on-board",
+    slug: "depth-cameras",
+    title: "Depth cameras for robots: RealSense vs Orbbec vs ZED vs OAK",
+    description: "Stereo, structured light and time of flight explained, and the RealSense, Orbbec, ZED and OAK depth cameras on record with the robots that carry each one.",
+    topics: [],
+    about: [
+      "/sensors/",
+      "/sensors/depth-camera/",
+      "/sensors/stereo-camera/",
+      "/sensors/realsense-d405/",
+      "/sensors/realsense-d435/",
+      "/sensors/realsense-d435i/",
+      "/sensors/gemini-2/",
+      "/sensors/gemini-305/",
+      "/sensors/gemini-336/",
+      "/sensors/orbbec-astra-pro/",
+      "/sensors/zed-mini/",
+      "/sensors/zed-x/",
+      "/sensors/oak-ffc-tof-33d/",
+    ],
+  },
+  {
+    category: "on-board",
+    slug: "robot-lidar",
+    title: "Lidar on humanoid and legged robots: 2D vs 3D",
+    description: "What lidar adds over cameras, how 2D and 3D lidar differ, and the Livox, Hesai, Unitree, Slamtec and Richbeam lidars on record with the robots that carry them.",
+    topics: [],
+    about: [
+      "/sensors/lidar/",
+      "/sensors/lidar-3d/",
+      "/sensors/livox-mid-360/",
+      "/sensors/livox-mid-360s/",
+      "/sensors/hesai-jt128/",
+      "/sensors/unitree-l2/",
+      "/sensors/rplidar-s2/",
+      "/sensors/lakibeam-1/",
+      "/sensors/sick-571/",
+      "/sensors/laser-range-finder/",
+      "/vendors/unitree/",
+    ],
+  },
+  {
+    category: "on-board",
+    slug: "imu",
+    title: "What does an IMU do in a walking robot?",
+    description: "What an inertial measurement unit measures, why a legged robot can't balance without one, where it sits in the body, and the named IMUs in robots on record.",
+    topics: [],
+    about: [
+      "/sensors/imu/",
+      "/sensors/accelerometer/",
+      "/sensors/gyroscope/",
+      "/sensors/hiwonder-imu/",
+      "/sensors/jy901s/",
+      "/sensors/mpu9250/",
+      "/sensors/l3g4200d/",
+      "/sensors/lis331dlh/",
+      "/chips/cm-730/",
+      "/chips/cm740/",
+      "/chips/arduino-nano-33-ble/",
+      "/sensors/realsense-d435i/",
+      "/sensors/gemini-2/",
+      "/sensors/zed-mini/",
+      "/sensors/zed-x/",
+      "/sensors/unitree-l2/",
+    ],
+  },
+  {
+    category: "on-board",
+    slug: "force-torque-tactile-sensors",
+    title: "Force, torque and tactile sensors in robots",
+    description: "Force-torque sensors in wrists and ankles, joint torque sensors, tactile sensors in hands and pressure pads in feet: what each measures and who has them.",
+    topics: [],
+    about: [
+      "/sensors/force-torque-sensor/",
+      "/sensors/torque-sensor/",
+      "/sensors/load-cell/",
+      "/sensors/tactile-sensor/",
+      "/sensors/xela-fingertips-tactile-sensors/",
+      "/sensors/force-sensitive-resistor/",
+    ],
+  },
+];

@@ -4,6 +4,16 @@ kind: sensors
 name: "Microphone array"
 about: "A microphone array is several microphones working together. By comparing when a sound reaches each one, a robot can tell where a voice is coming from and pick it out of background noise."
 generic: true
+guide: "Compare the number of microphones and their layout: a ring hears all around, a line hears best in front. Check whether the array does its own processing, such as cancelling the robot's own voice and finding the direction of a speaker, or passes raw sound to the robot's computer. Check also where it is mounted, away from fans and motors."
+includes:
+  - sensors/respeaker-flex
+  - sensors/respeaker-mic-array-v2
+photo:
+  src: "/images/parts/sensors/microphone-array.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Amazon_Echo_Dot_(RS03QR)_-_LED_and_microphone_board-0548.jpg"
+  kind: "example"
+  credit: "Raimond Spekking"
+  licence: "CC BY-SA 4.0"
 aliases:
   - "4 Microphone Array"
   - "4-Mic Array"

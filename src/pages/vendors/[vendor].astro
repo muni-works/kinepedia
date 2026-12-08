@@ -13,6 +13,7 @@ import Cards from "../../components/kit/Cards.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import HoverCard from "../../components/HoverCard.astro";
 import PageMeta from "../../components/PageMeta.astro";
+import History from "../../components/product/History.astro";
 import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "../../lib/data";
 import { topTorque, torqueDensity } from "../../lib/headline";
 import { roundText } from "../../lib/round";
@@ -149,6 +150,8 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
       </>
     )
   }
+
+  <History kind="vendor" id={slug} />
 
   <div class="meta">
     <PageMeta path={`data/vendors/${slug}.yaml`} record={slug} />

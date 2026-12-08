@@ -1,0 +1,76 @@
+---
+// Actuators on the left, robots on the right, a line for every pairing the sources make
+// (lib/systems pairings, actuators with records only). Robots sit at the average height of the
+// actuators they use, so lines cross as little as a simple order allows.
+import { actuatorHref, robotHref } from "../../lib/routes";
+import { vendorSlug } from "../../lib/data";
+import { actuatorName, pairings } from "../../lib/systems";
+
+const pairs = pairings().filter((p) => p.actuator);
+const acts = [...new Map(pairs.map((p) => [p.actuator!.id, p.actuator!])).values()].sort(
+  (a, b) => vendorSlug(a).localeCompare(vendorSlug(b)) || actuatorName(a).localeCompare(actuatorName(b)),
+);
+const ai = new Map(acts.map((a, i) => [a.id, i]));
+const robotKeys = [...new Set(pairs.map((p) => p.robotLabel))];
+const bary = (label: string) => {
+  const ix = pairs.filter((p) => p.robotLabel === label).map((p) => ai.get(p.actuator!.id)!);
+  return ix.reduce((s, i) => s + i, 0) / ix.length;
+};
+const robots = robotKeys
+  .map((label) => ({ label, robot: pairs.find((p) => p.robotLabel === label)!.robot, b: bary(label) }))
+  .sort((a, b) => a.b - b.b || a.label.localeCompare(b.label));
+const ri = new Map(robots.map((r, i) => [r.label, i]));
+const W = 640;
+const ROW = 17;
+const n = Math.max(acts.length, robots.length);
+const H = 30 + n * ROW;
+// centre the shorter column against the taller one
+const ay = (i: number) => 30 + (n - acts.length) * (ROW / 2) + i * ROW;
+const ry = (i: number) => 30 + (n - robots.length) * (ROW / 2) + i * ROW;
+const XA = 228;
+const XR = 412;
+const links = [...new Set(pairs.map((p) => `${p.actuator!.id}|${p.robotLabel}`))].map((k) => {
+  const [id, label] = k.split("|");
+  return { y1: ay(ai.get(id)!), y2: ry(ri.get(label)!) };
+});
+---
+
+<figure class="fig pairmap">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${links.length} pairings between ${acts.length} actuators and ${robots.length} robots`}>
+    <text x={XA} y="12" text-anchor="end" class="strong">Actuator</text>
+    <text x={XR} y="12" class="strong">Robot</text>
+    {links.map((l) => (
+      <path class="thin" d={`M${XA + 6} ${l.y1} C${(XA + XR) / 2} ${l.y1} ${(XA + XR) / 2} ${l.y2} ${XR - 6} ${l.y2}`} style="stroke-opacity: 0.45" />
+    ))}
+    {acts.map((a, i) => (
+      <a href={actuatorHref(a.id)} data-card={a.id}>
+        <circle class="fill" cx={XA + 4} cy={ay(i)} r="3" />
+        <text x={XA - 4} y={ay(i) + 4} text-anchor="end">{actuatorName(a)}</text>
+      </a>
+    ))}
+    {robots.map((r, i) => (
+      r.robot ? (
+        <a href={robotHref(r.robot.slug)}>
+          <circle class="fill" cx={XR - 4} cy={ry(i)} r="3" />
+          <text x={XR + 4} y={ry(i) + 4}>{r.label}</text>
+        </a>
+      ) : (
+        <g>
+          <circle class="fill" cx={XR - 4} cy={ry(i)} r="3" />
+          <text x={XR + 4} y={ry(i) + 4}>{r.label}</text>
+        </g>
+      )
+    ))}
+  </svg>
+  <figcaption>Every pairing between an actuator with a record here and a robot, from either side's sources. Hover an actuator for its card; names link to their pages.</figcaption>
+</figure>
+
+<style>
+  .pairmap a:hover text {
+    fill: var(--sel);
+    text-decoration: none;
+  }
+  .pairmap a:hover circle {
+    fill: var(--sel);
+  }
+</style>

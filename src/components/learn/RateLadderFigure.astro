@@ -1,0 +1,39 @@
+---
+// How often each layer of a robot's software runs, on a log scale from 1 to 100,000 times a
+// second: the main computer's planning and perception, the real-time control loops, and the
+// microcontrollers' motor current loops. Typical ranges in general terms, not any one robot.
+const W = 640;
+const X0 = 150;
+const X1 = 620;
+const lx = (hz: number) => X0 + (Math.log10(hz) / 5) * (X1 - X0);
+const rows = [
+  { label: "main computer", note: "planning, perception, AI models · Linux", lo: 10, hi: 100 },
+  { label: "real-time control", note: "balance, joint control · RT kernel or controller", lo: 200, hi: 2000 },
+  { label: "microcontrollers", note: "motor current loop, sensors · firmware or RTOS", lo: 10000, hi: 40000 },
+];
+const ticks = [1, 10, 100, 1000, 10000, 100000];
+const tickLabel = (t: number) => (t >= 1000 ? `${t / 1000}k` : String(t));
+---
+
+<figure class="fig">
+  <svg viewBox={`0 0 ${W} 250`} role="img" aria-label="Update rates of each software layer on a log scale">
+    {ticks.map((t) => (
+      <g>
+        <line class="grid" x1={lx(t)} x2={lx(t)} y1="10" y2="200" />
+        <text x={lx(t)} y="218" text-anchor="middle">{tickLabel(t)}</text>
+      </g>
+    ))}
+    <text x={X1} y="240" text-anchor="end">updates per second (log scale) →</text>
+    {rows.map((r, i) => {
+      const y = 30 + i * 62;
+      return (
+        <g>
+          <text x="0" y={y + 12} class="strong big">{r.label}</text>
+          <rect class="fill" x={lx(r.lo)} y={y} width={lx(r.hi) - lx(r.lo)} height="18" />
+          <text x="0" y={y + 32}>{r.note}</text>
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption>Each layer runs ten or more times faster than the one above it, which is why each gets its own computer or kernel. Typical ranges, not any one robot.</figcaption>
+</figure>

@@ -17,6 +17,7 @@ import ProductTop from "../../../components/product/ProductTop.astro";
 import Gallery from "../../../components/product/Gallery.astro";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
 import Sources from "../../../components/product/Sources.astro";
+import History from "../../../components/product/History.astro";
 import EditLine from "../../../components/product/EditLine.astro";
 import { actuatorSummary } from "../../../lib/summary";
 import Section from "../../../components/kit/Section.astro";
@@ -185,6 +186,7 @@ const path = `data/actuators/${a.id}.yaml`;
   }
 
   <GuidesAbout path={Astro.url.pathname} />
+  <History kind="actuator" id={a.id} />
   <Sources items={sourceList(a.sources)} />
   <EditLine path={path} record={a.id} />
   <HoverCard />

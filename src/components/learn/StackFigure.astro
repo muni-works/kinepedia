@@ -1,0 +1,186 @@
+---
+// A robot's software as a stack of layers, top to bottom. With no robot picked, each layer
+// shows how many robots on record name something in it; pick a robot and each layer shows what
+// that robot's own sources name there, or that they name nothing. Layers are the guide's
+// editorial grouping of part ids; every name and count comes from the records.
+//   <StackFigure layers={[{ label: "ROS 2 or ROS", note: "framework", ids: ["software/ros-2"] }]} caption="…" />
+import { robots } from "../../lib/robots";
+import { partById, robotsOf } from "../../lib/parts";
+import { robotName } from "../../lib/guides/software-parts";
+
+interface Props {
+  layers: { label: string; note?: string; ids: string[] }[];
+  caption: string;
+  /** what the robots are counted against, for the "n of N" readout */
+  noun?: string;
+}
+const { layers, caption, noun = "robots on record" } = Astro.props;
+
+// per layer: robot slug → the part names it names there
+const byLayer = layers.map((l) => {
+  const m = new Map<string, string[]>();
+  for (const id of l.ids) {
+    const p = partById.get(id);
+    if (!p) continue;
+    for (const r of robotsOf(p)) m.set(r.slug, [...(m.get(r.slug) ?? []), p.name]);
+  }
+  return m;
+});
+const pool = robots.filter((r) => byLayer.some((m) => m.has(r.slug))).sort((a, b) => robotName(a).localeCompare(robotName(b)));
+const data = {
+  noun,
+  total: robots.length,
+  counts: byLayer.map((m) => m.size),
+  robots: pool.map((r) => ({ s: r.slug, n: robotName(r), l: byLayer.map((m) => m.get(r.slug) ?? []) })),
+};
+const max = Math.max(...data.counts, 1);
+---
+
+<figure class="fig stack" data-stack={JSON.stringify(data)}>
+  <div class="k-tool ctl">
+    <label>Robot
+      <select class="k-sel pick" aria-label="Pick a robot">
+        <option value="">All {pool.length} that name any</option>
+        {pool.map((r) => <option value={r.slug}>{robotName(r)}</option>)}
+      </select>
+    </label>
+    <button type="button" class="k-btn step" data-d="-1" aria-label="Previous robot">←</button>
+    <button type="button" class="k-btn step" data-d="1" aria-label="Next robot">→</button>
+  </div>
+  <ol class="layers">
+    {
+      layers.map((l, i) => (
+        <li class="layer" data-i={i}>
+          <div class="name">
+            <b>{l.label}</b>
+            {l.note && <span>{l.note}</span>}
+          </div>
+          <div class="val">
+            <span class="bar" style={`width: ${(100 * data.counts[i]) / max}%`} />
+            <span class="txt">{data.counts[i]} of {data.total} {noun}</span>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .ctl {
+    margin-bottom: 12px;
+  }
+  .ctl .k-sel {
+    max-width: 260px;
+  }
+  .step {
+    padding: 0 10px;
+  }
+  .layers {
+    list-style: none;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: grid;
+    gap: 4px;
+  }
+  .layer {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    border: 1px solid var(--text);
+    background: var(--surface);
+    margin: 0 !important;
+    transition: background 0.15s var(--ease);
+  }
+  .name {
+    padding: 8px 12px;
+    border-right: 1px solid var(--text);
+    font: 400 12px/18px var(--mono);
+    color: var(--label);
+  }
+  .name b {
+    display: block;
+    font: 600 14px/20px var(--sans);
+    color: var(--text);
+  }
+  .val {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    font: 500 13px/20px var(--mono);
+    color: var(--text);
+    min-height: 40px;
+  }
+  .bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--raised);
+    transition: width 0.3s var(--ease);
+  }
+  .txt {
+    position: relative;
+  }
+  /* a robot picked: layers it names are filled, the rest dashed */
+  .stack.picked .layer.has {
+    background: var(--text);
+  }
+  .stack.picked .layer.has .name,
+  .stack.picked .layer.has .name b,
+  .stack.picked .layer.has .val {
+    color: var(--bg);
+  }
+  .stack.picked .layer.has .name {
+    border-right-color: var(--bg);
+  }
+  .stack.picked .layer:not(.has) {
+    border-style: dashed;
+    background: transparent;
+  }
+  .stack.picked .layer:not(.has) .val {
+    color: var(--label);
+  }
+  .stack.picked .bar {
+    width: 0 !important;
+  }
+  @media (max-width: 560px) {
+    .layer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .name {
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .stack.picked .layer.has .name {
+      border-bottom-color: var(--bg);
+    }
+  }
+</style>
+
+<script>
+  type Data = { noun: string; total: number; counts: number[]; robots: { s: string; n: string; l: string[][] }[] };
+  document.querySelectorAll<HTMLElement>("[data-stack]").forEach((fig) => {
+    const d = JSON.parse(fig.dataset.stack!) as Data;
+    const sel = fig.querySelector<HTMLSelectElement>(".pick")!;
+    const rows = [...fig.querySelectorAll<HTMLElement>(".layer")];
+    const show = () => {
+      const r = d.robots.find((x) => x.s === sel.value);
+      fig.classList.toggle("picked", !!r);
+      rows.forEach((row, i) => {
+        const txt = row.querySelector(".txt")!;
+        const names = r?.l[i] ?? [];
+        row.classList.toggle("has", names.length > 0);
+        txt.textContent = r ? (names.length ? names.join(", ") : "nothing named in its sources") : `${d.counts[i]} of ${d.total} ${d.noun}`;
+      });
+    };
+    sel.addEventListener("change", show);
+    fig.querySelectorAll<HTMLButtonElement>(".step").forEach((b) =>
+      b.addEventListener("click", () => {
+        const n = sel.options.length;
+        sel.selectedIndex = (sel.selectedIndex + Number(b.dataset.d) + n) % n;
+        show();
+      }),
+    );
+  });
+</script>

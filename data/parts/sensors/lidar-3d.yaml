@@ -4,6 +4,18 @@ kind: sensors
 name: "3D LiDAR"
 about: "A 3D LiDAR sweeps laser pulses across a wide field to build a three-dimensional point cloud of the surroundings. A robot uses it to map spaces and find its position in them."
 generic: true
+guide: "Compare the field of view, all around or a forward cone, and how much of it is vertical: a wide vertical view sees the ground near the feet and the ceiling. Check the range, the closest distance it can measure, and whether it has an IMU built in for mapping on the move. Check also where it is mounted, often on the head, where the body blocks less of the view."
+includes:
+  - sensors/hesai-jt128
+  - sensors/livox-mid-360
+  - sensors/livox-mid-360s
+  - sensors/unitree-l2
+photo:
+  src: "/images/parts/sensors/lidar-3d.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Velodyne_High-Def_LIDAR.jpg"
+  kind: "example"
+  credit: "Steve Jurvetson"
+  licence: "CC BY 2.0"
 aliases:
   - "3D Laser Radar"
   - "3D LiDAR"

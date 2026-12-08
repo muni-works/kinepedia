@@ -22,8 +22,10 @@ interface Props {
   specs: KeySpec[];
   /** a sentence or two saying what this is, under the chips */
   summary?: string;
+  /** the generic kinds a part is one of, linked: "A kind of: IMU" */
+  kinds?: { label: string; href: string }[];
 }
-const { vendor, title, variant, chips, price, versions, store, compare, specs, summary } = Astro.props;
+const { vendor, title, variant, chips, price, versions, store, compare, specs, summary, kinds = [] } = Astro.props;
 ---
 
 <section class="top">
@@ -49,6 +51,19 @@ const { vendor, title, variant, chips, price, versions, store, compare, specs, s
       )
     }
     {summary && <p class="summary">{summary}</p>}
+    {
+      kinds.length > 0 && (
+        <p class="summary">
+          A kind of:{" "}
+          {kinds.map((k, i) => (
+            <>
+              {i > 0 && ", "}
+              <a class="k-a" href={k.href}>{k.label}</a>
+            </>
+          ))}
+        </p>
+      )
+    }
     {
       price && (
         <div class="price">

@@ -1,0 +1,98 @@
+---
+// What changed in the records, newest first, on the table-page template: title, filter bar, then
+// one table. Rows come from the change log (data/history/*.jsonl via lib/changes); the filter
+// state lives in the address like the other tables (/changes/?kind=robot&field=price).
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import FilterBar from "../../components/kit/FilterBar.astro";
+import DataTable from "../../components/kit/DataTable.astro";
+import UrlFilters from "../../components/tables/UrlFilters.astro";
+import { events, newest, recordOf, fieldLabel, fieldGroup, valueText, sourceOf, KIND_LABEL, TYPE_LABEL } from "../../lib/changes";
+import type { Column, Facet, Row, SortOption } from "../../lib/kit";
+import { editHref } from "../../lib/wiki";
+import { CHANGES_FEED } from "../../lib/routes";
+
+// the newest events; older ones stay in the log files on GitHub
+const LIMIT = 500;
+const shown = newest().slice(0, LIMIT);
+const order = new Map(events.map((e, i) => [e, i]));
+
+const columns: Column[] = [
+  { key: "date", label: "Date", align: "text", sort: "desc" },
+  { key: "name", label: "Record", align: "text", role: "name" },
+  { key: "kind", label: "Kind", align: "text" },
+  { key: "type", label: "Change", align: "text" },
+  { key: "field", label: "Field", align: "text" },
+  { key: "was", label: "Was", align: "text" },
+  { key: "now", label: "Now", align: "text" },
+  { key: "source", label: "Source", align: "text" },
+];
+const opts = (xs: string[]) => xs.map((x) => ({ value: x, label: x }));
+const facets: Facet[] = [
+  { key: "kind", label: "Kind", kind: "set", options: opts(["robot", "actuator", "vendor"]) },
+  { key: "type", label: "Change", kind: "set", options: opts(Object.values(TYPE_LABEL)) },
+  { key: "field", label: "Field", kind: "set", options: opts(["record", "spec", "price", "availability", "actuators", "on board", "used in", "vendor fact"]) },
+];
+const sorts: SortOption[] = [{ key: "date", label: "Date", first: "desc" }];
+const sort = { key: "date", dir: "desc" } as const;
+
+const rows: Row[] = shown.map((e) => {
+  const rec = recordOf(e.kind, e.id);
+  const src = sourceOf(e);
+  let host = "";
+  try {
+    host = src ? new URL(src).hostname.replace(/^www\./, "") : "";
+  } catch {}
+  return {
+    id: String(order.get(e)),
+    name: rec.name,
+    cells: {
+      date: e.date,
+      name: rec.href ? { text: rec.name, href: rec.href } : rec.name,
+      kind: KIND_LABEL[e.kind],
+      type: TYPE_LABEL[e.type],
+      field: fieldLabel(e.kind, e.path),
+      was: valueText(e.kind, e.path, e.old),
+      now: valueText(e.kind, e.path, e.new),
+      source: src ? { text: `${host} ↗`, href: src, title: src } : null,
+    },
+    data: { name: `${rec.name} ${e.id} ${fieldLabel(e.kind, e.path)}`.toLowerCase(), date: order.get(e)!, kind: e.kind, type: TYPE_LABEL[e.type], field: fieldGroup(e.path) },
+  };
+});
+const since = events[0]?.date;
+---
+
+<Base crumbs={["Changes"]} edit="data/history" title="Changes to the records" description="Every spec, price, availability and source change in Kinepedia's robot, actuator and vendor records, dated, with what each value was before.">
+  <PageTitle title="Changes" lede={`Every sourced value that was added, changed or removed${since ? ` since ${since}` : ""}, with what it was before.`}>
+    <a slot="actions" class="k-btn" href={CHANGES_FEED}>Atom feed</a>
+  </PageTitle>
+  <link slot="head" rel="alternate" type="application/atom+xml" title="Kinepedia changes" href={CHANGES_FEED} />
+
+  <div class="tp-filters">
+    <FilterBar for="changes" noun="changes" placeholder="record or field" facets={facets} sorts={sorts} sort={sort} />
+    <UrlFilters for="changes" facets={facets} sort={sort} />
+  </div>
+
+  <div class="tp-table">
+    <DataTable id="changes" label="Changes" columns={columns} rows={rows} sort={sort} />
+    {
+      events.length > LIMIT && (
+        <p class="meta tp-more">
+          The newest {LIMIT} are shown. The whole log is in <a class="k-a" href={editHref("data/history")}>data/history ↗</a>.
+        </p>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .tp-filters {
+    margin-top: 28px;
+  }
+  .tp-table {
+    margin-top: 20px;
+  }
+  .tp-more {
+    margin-top: 12px;
+  }
+</style>

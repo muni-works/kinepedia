@@ -1,0 +1,66 @@
+---
+// A record's history block: its change log events (lib/changes), newest first, as a kit table.
+// Nothing is drawn while the log has nothing to say beyond the record being added.
+//   <History kind="robot" id={rec.id} />
+import Section from "../kit/Section.astro";
+import DataTable from "../kit/DataTable.astro";
+import { hasHistory, historyOf, fieldLabel, valueText, sourceOf, TYPE_LABEL, type Kind } from "../../lib/changes";
+import type { Row } from "../../lib/kit";
+import { CHANGES } from "../../lib/routes";
+
+interface Props {
+  kind: Kind;
+  id: string;
+}
+const { kind, id } = Astro.props;
+const show = hasHistory(kind, id);
+const rows: Row[] = show
+  ? historyOf(kind, id).map((e, i) => {
+      const src = sourceOf(e);
+      let host = "";
+      try {
+        host = src ? new URL(src).hostname.replace(/^www\./, "") : "";
+      } catch {}
+      return {
+        id: String(i),
+        cells: {
+          date: e.date,
+          type: TYPE_LABEL[e.type],
+          field: fieldLabel(kind, e.path),
+          was: valueText(kind, e.path, e.old),
+          now: valueText(kind, e.path, e.new),
+          source: src ? { text: `${host} ↗`, href: src, title: src } : null,
+        },
+      };
+    })
+  : [];
+---
+
+{
+  show && (
+    <>
+      <Section title="History" id="history" note="sourced values as they changed, newest first" link={{ label: "All changes →", href: `${CHANGES}?kind=${kind}` }} />
+      <div class="history">
+        <DataTable
+          id="history-table"
+          label="History"
+          columns={[
+            { key: "date", label: "Date", align: "text" },
+            { key: "type", label: "Change", align: "text" },
+            { key: "field", label: "Field", align: "text" },
+            { key: "was", label: "Was", align: "text" },
+            { key: "now", label: "Now", align: "text" },
+            { key: "source", label: "Source", align: "text" },
+          ]}
+          rows={rows}
+        />
+      </div>
+    </>
+  )
+}
+
+<style>
+  .history {
+    margin-top: 20px;
+  }
+</style>
