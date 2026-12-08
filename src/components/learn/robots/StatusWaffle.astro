@@ -128,7 +128,7 @@ const clip = (q: string) => (q.length > 140 ? `${q.slice(0, 137).replace(/\s+\S*
       const a = document.createElement("a");
       a.href = d.href!;
       a.textContent = "robot page →";
-      out.append(b, ` · ${d.what} · `, a, document.createElement("br"), `“${d.quote}”`);
+      out.append(b, ` · ${d.what} · `, a, document.createElement("br"), `"${d.quote}"`);
     };
     cells.forEach((c) => {
       c.addEventListener("click", () => show(c));
