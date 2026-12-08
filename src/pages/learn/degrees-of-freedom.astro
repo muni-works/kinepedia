@@ -32,8 +32,8 @@ const names = (rs: typeof hum) => rs.map((r) => robotName(r.robot)).join(", ");
   <p>That means a count follows axes, not the joints you can see. A shoulder that can lift, swing and twist is three degrees of freedom even though it looks like one joint. A knee is one. Some joints are moved by two motors working together through a linkage, such as a parallel ankle, so the motor count and the DOF can differ. Makers sometimes say "active" DOF to separate joints with their own motor from passive ones that only follow a spring or a linkage.</p>
 
   <h2>Six or seven for an arm</h2>
-  <p>An arm is a <T t="Kinematic chain">kinematic chain</T>: a base, a run of joints, and a tool at the tip. To put that tool anywhere within <T t="Reach">reach</T> at any angle, the chain needs six degrees of freedom, the same six a free object has. Roughly, three joints place the wrist and three orient the tool. Fewer than six and some positions or angles are out of reach.</p>
-  <p>A seventh joint makes the arm redundant: the elbow can swing while the hand stays still, which helps an arm reach around obstacles and avoid awkward poses. A human arm has seven from shoulder to wrist, which is why humanoid arms often do too. Of the {armSpread.n} arms on record with a count, {armCount(6)} state six and {armCount(7)} seven. Some makers add the gripper to the count, so a "7 DOF" arm can be six joints and a gripper; the notes say which. The <a href={armTable}>arms table</a> has the rest of their specs.</p>
+  <p>An arm is a <T t="Kinematic chain">kinematic chain</T>: a base, a run of joints, and a tool at the tip. To put that tool anywhere within <T t="Reach">reach</T> at any angle, the chain needs six degrees of freedom, the same six a free object has. Roughly, three joints place the wrist and three orient the tool. With fewer than six, some positions or angles are out of reach.</p>
+  <p>A seventh joint makes the arm redundant. The elbow can then swing while the hand stays still, which helps an arm reach around obstacles and avoid awkward poses. A human arm has seven from shoulder to wrist, which is why humanoid arms often do too. Of the {armSpread.n} arms on record with a count, {armCount(6)} state six and {armCount(7)} seven. Some makers add the gripper to the count, so a "7 DOF" arm can be six joints and a gripper; the notes say which. The <a href={armTable}>arms table</a> has the rest of their specs.</p>
   <table>
     <thead><tr><th>Arm</th><th>DOF</th><th>As recorded</th></tr></thead>
     <tbody>
@@ -58,7 +58,7 @@ const names = (rs: typeof hum) => rs.map((r) => robotName(r.robot)).join(", ");
   <p>Across the {hs.n} humanoids on record with a count, the median is {num(hs.median)} degrees of freedom, from {hs.min} ({names(lowest)}) to {hs.max} ({names(highest)}). Extremes like these are usually about what was counted, such as a legs-only version or hands included, so check the note beside each count in the table below.</p>
 
   <h2>Why hands change the number so much</h2>
-  <p>A human hand has more than twenty degrees of freedom. A robot <T t="Dexterous hand">dexterous hand</T> copies some of that with several jointed fingers and a thumb, and can add a dozen or more joints per hand. Two of them can nearly double a humanoid's count. A <T t="Gripper">gripper</T>, by contrast, usually adds one. So the same body can be sold with very different totals, and makers deal with it in different ways.</p>
+  <p>A human hand has more than twenty degrees of freedom. A robot <T t="Dexterous hand">dexterous hand</T> copies some of that with several jointed fingers and a thumb, and can add a dozen or more joints per hand. Two of them can nearly double a humanoid's count. A <T t="Gripper">gripper</T>, by contrast, usually adds one. So makers can sell the same body with very different totals, and they report hands in different ways.</p>
   <p>Of the {hands.length} DOF claims on record that say how hands or grippers are handled, {basis["hands counted"]} include hands in the total, {basis["gripper counted"]} include a gripper, {basis["hands left out"]} leave hands or <T t="End effector">end effectors</T> out, and {basis["hands in other versions"]} give the hand joints only for other versions of the robot. The guide to <a href={guideHref("robot-hands")}>dexterous hands and grippers</a> lists them.</p>
 
   <h2>Every humanoid count on record</h2>
@@ -84,7 +84,7 @@ const names = (rs: typeof hum) => rs.map((r) => robotName(r.robot)).join(", ");
     <li><strong>Active or passive.</strong> A finger that curls with a linkage moves, but it is not a joint the controller can set on its own.</li>
     <li><strong>Where the joints are.</strong> Three wrist joints matter more for handling objects than an extra joint in the neck.</li>
   </ul>
-  <p>More is not simply better. Every joint adds an actuator's mass, cost and wiring, another part that can fail, and another axis for the control software to coordinate. The useful question is whether the joints sit where the task needs them. To see what drives each joint, read <a href={guideHref("actuators-in-robots")}>which actuators are in which robots</a>; for what an arm can lift once it gets there, see <a href={guideHref("robot-payload")}>robot payload and reach</a>.</p>
+  <p>A higher count is not better by itself. Every joint adds an actuator's mass, cost and wiring, another part that can fail, and another axis for the control software to coordinate. What matters is whether the joints are where the task needs them. To see what drives each joint, read <a href={guideHref("actuators-in-robots")}>which actuators are in which robots</a>; for what an arm can lift once it gets there, see <a href={guideHref("robot-payload")}>robot payload and reach</a>.</p>
 </Guide>
 
 <style>

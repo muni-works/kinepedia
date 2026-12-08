@@ -36,7 +36,7 @@ const table = rows.map((r) => ({
   <h2>What makers state</h2>
   <p>Four figures turn up, in roughly this order of how often makers give them:</p>
   <ul>
-    <li><strong><T t="Run time">Run time</T>.</strong> Also called battery life, endurance or autonomy: hours of operation on one charge. Nearly every humanoid maker states it. It is also the softest of the four.</li>
+    <li><strong><T t="Run time">Run time</T>.</strong> Also called battery life, endurance or autonomy: hours of operation on one charge. Nearly every humanoid maker states it. It is also the least reliable of the four.</li>
     <li><strong><T t="Battery">Battery</T> capacity.</strong> The energy the pack stores, in watt-hours (Wh). Some makers give only amp-hours (Ah), which need the pack voltage to mean anything: watt-hours are volts times amp-hours, so a 15 Ah pack at about 65 V and one at about 25 V hold very different energy.</li>
     <li><strong>Charge time.</strong> How long a flat pack takes to refill. Fewer makers state it, and the records here do not keep it as a figure yet.</li>
     <li><strong>Swapping.</strong> Whether the pack comes out. A <T t="Hot-swappable battery">hot-swappable battery</T> can be changed without shutting down, which makes the length of a shift a question of spare packs, not of one charge.</li>
@@ -44,7 +44,7 @@ const table = rows.map((r) => ({
   <p>Of the robots on record, {runtimes.length} runtime claims and {capacities.length} capacity claims are kept, each with the maker's wording and a quote. {swapRobots.length > 0 && <>Battery quotes that mention a removable or hot-swappable pack: {swapRobots.map((r, i) => (<>{i > 0 && ", "}{r.href ? <a href={r.href}>{r.name}</a> : r.name}</>))}.</>}</p>
 
   <h2>Why runtime figures rarely compare</h2>
-  <p>Like an actuator's torque, a robot's runtime is not one number but a point on a curve, and the maker picks the point. The guide to <a href={guideHref("torque-ratings")}>peak, rated and stall torque</a> makes the same argument for motors. For batteries the main variables are:</p>
+  <p>A runtime figure depends on what the robot was doing when it was measured, and the maker chooses those conditions. The guide to <a href={guideHref("torque-ratings")}>peak, rated and stall torque</a> makes the same point about motor torque. For batteries the main variables are:</p>
   <ul>
     <li><strong>What the robot was doing.</strong> Standing still draws a fraction of what walking does, and an arm holding a load draws more than one at rest. Several makers give two figures, standing and walking, and they can differ by a factor of two or more.</li>
     <li><strong>How fast and how loaded.</strong> A walking figure at a slow pace says little about a fast one. Few makers say what speed or what payload they assumed.</li>
@@ -58,8 +58,8 @@ const table = rows.map((r) => ({
     ))}
   </ul>
 
-  <h2>Capacity is the firmer number</h2>
-  <p>Watt-hours are a property of the pack, not of a test, so capacity compares across makers in a way runtime does not. Dividing capacity by the stated runtime gives the average power the maker's figure implies. It is a rough check, not a measurement: it ignores the reserve a battery keeps back and assumes the runtime was measured on the full pack. Still, it shows at a glance whether a runtime claim is a walking figure or a standing one.</p>
+  <h2>Capacity compares better</h2>
+  <p>Watt-hours describe the pack itself, so capacity compares across makers in a way runtime does not. Dividing capacity by the stated runtime gives the average power the maker's figure implies. It is a rough check, not a measurement: it ignores the reserve a battery keeps back and assumes the runtime was measured on the full pack. It does show whether a runtime claim is a walking figure or a standing one.</p>
   {draw && <p>For the {draw.n} robots on record with both figures, the implied average draw runs from {num(Math.round(draw.min))} W to {num(Math.round(draw.max))} W, median {num(Math.round(draw.median))} W. A claim that implies far less than its peers was probably measured standing still.</p>}
 
   <h2>Every battery and runtime claim on record</h2>
@@ -80,7 +80,7 @@ const table = rows.map((r) => ({
       ))}
     </tbody>
   </table>
-  <p>Across the {rt.n} robots with a runtime, the stated figures run from {num(rt.min)} to {num(rt.max)} hours, median {num(rt.median)}. Read the long ones with the questions below in mind: a wheeled base, a robot that mostly stands, or an "up to" claim each stretch the number.</p>
+  <p>Across the {rt.n} robots with a runtime, the stated figures run from {num(rt.min)} to {num(rt.max)} hours, median {num(rt.median)}. A wheeled base, a robot that mostly stands and an "up to" claim each make the number longer, so read the long ones with the questions below in mind.</p>
 
   <h2>How to read a runtime claim</h2>
   <ul>
@@ -90,7 +90,7 @@ const table = rows.map((r) => ({
     <li>Check which version the figure belongs to, and whether the pack swaps.</li>
     <li>Expect less in practice: batteries lose capacity with age and in the cold, and a robot doing real work with a payload draws more than one demonstrating a walk.</li>
   </ul>
-  <p>Payload and runtime pull against each other, since carrying a load costs power. The guide to <a href={guideHref("robot-payload")}>robot payload and reach</a> covers how load ratings are stated, with the same caution about conditions.</p>
+  <p>Carrying a load uses power, so payload cuts runtime. The guide to <a href={guideHref("robot-payload")}>robot payload and reach</a> covers how load ratings are stated, with the same caution about conditions.</p>
 </Guide>
 
 <style>

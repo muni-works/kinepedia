@@ -43,14 +43,14 @@ const sensors = handSensors().map((s) => ({
 
   <h2>What a gripper is for</h2>
   <p>A <T t="Gripper">gripper</T> closes two or three fingers on an object. The common kind is the parallel-jaw gripper, two flat pads that slide toward each other, usually moved by a single actuator through a screw or a linkage. It adds one degree of freedom to the arm.</p>
-  <p>That simplicity is the point. A gripper is cheap, stiff and hard to break, its one joint is easy to control, and a learning system only has to decide where to put it and when to close it. Most robot learning and <a href={guideHref("teleoperation-and-data-collection")}>teleoperation and data collection</a> is done with grippers for that reason. The limits are just as clear: a gripper holds objects, but it cannot turn a pen in its fingers, press a button while holding something, or use a tool designed for a human hand. Grippers often carry a small camera or a load cell, so the controller can see and feel what it is holding.</p>
+  <p>Grippers are popular because they are simple. A gripper is cheap, stiff and hard to break, its one joint is easy to control, and a learning system only has to decide where to put it and when to close it. Most robot learning and <a href={guideHref("teleoperation-and-data-collection")}>teleoperation and data collection</a> is done with grippers for that reason. But a gripper can only hold objects. It cannot turn a pen in its fingers, press a button while holding something, or use a tool designed for a human hand. Grippers often carry a small camera or a load cell, so the controller can see and feel what it is holding.</p>
 
   <h2>What a dexterous hand is for</h2>
-  <p>A <T t="Dexterous hand">dexterous hand</T> has several jointed fingers and an opposable thumb. The appeal for a humanoid is obvious: the world is full of handles, switches, tools and packaging shaped for human hands, and a robot hand can in principle use all of them without special fixtures. It can also move an object within its grasp, re-gripping or rotating it without putting it down.</p>
-  <p>The costs are many small actuators packed into a small space, often driving fingers through tendons or linkages, which makes hands expensive and more fragile than the arm they sit on. Many hands are underactuated: fewer motors than joints, with linkages coupling the finger segments so one motor curls a whole finger. That is why makers separate active from passive degrees of freedom. Hands also need sensing to be useful, from motor current alone to fingertip {tactile?.href ? <a href={tactile.href}>{tactile.name}s</a> : "tactile sensors"} and a {ft?.href ? <a href={ft.href}>{ft.name}</a> : "force/torque sensor"} at the wrist, and control software that can coordinate a dozen or more joints at once.</p>
+  <p>A <T t="Dexterous hand">dexterous hand</T> has several jointed fingers and an opposable thumb. Humanoids use them because the world is full of handles, switches, tools and packaging shaped for human hands, and a robot hand can in principle use all of them without special fixtures. It can also move an object within its grasp, re-gripping or rotating it without putting it down.</p>
+  <p>A hand packs many small actuators into a small space, often driving the fingers through tendons or linkages. That makes hands expensive and more fragile than the arm they attach to. Many hands are underactuated, with fewer motors than joints and linkages coupling the finger segments so one motor curls a whole finger. That is why makers separate active from passive degrees of freedom. Hands also need sensing to be useful, from motor current alone to fingertip {tactile?.href ? <a href={tactile.href}>{tactile.name}s</a> : "tactile sensors"} and a {ft?.href ? <a href={ft.href}>{ft.name}</a> : "force/torque sensor"} at the wrist, and control software that can coordinate a dozen or more joints at once.</p>
 
   <h2>How hands are counted</h2>
-  <p>Because a pair of dexterous hands can add a dozen or more joints each, the hand question moves a humanoid's <T t="Degrees of freedom">degrees of freedom</T> more than anything else. Some makers include hands in the headline figure, some quote the body without them, and some sell the same body with grippers, simple hands or dexterous hands and give a range. These are the DOF claims on record that say which:</p>
+  <p>Because a pair of dexterous hands can add a dozen or more joints each, whether hands are counted changes a humanoid's <T t="Degrees of freedom">degrees of freedom</T> more than anything else. Some makers include hands in the headline figure, some quote the body without them, and some sell the same body with grippers, simple hands or dexterous hands and give a range. These are the DOF claims on record that say which:</p>
   <table>
     <thead><tr><th>Robot</th><th>DOF</th><th>Hands</th><th>As recorded</th></tr></thead>
     <tbody>
@@ -64,7 +64,7 @@ const sensors = handSensors().map((s) => ({
       ))}
     </tbody>
   </table>
-  <p>The practical rule: before comparing two robots' counts, subtract the hands or add them back. The guide to <a href={guideHref("degrees-of-freedom")}>degrees of freedom</a> covers the rest of what goes into a total.</p>
+  <p>Before comparing two robots' counts, subtract the hands or add them back. The guide to <a href={guideHref("degrees-of-freedom")}>degrees of freedom</a> covers the rest of what goes into a total.</p>
 
   <h2>What the robots on record carry</h2>
   <p>The database does not yet keep hands and grippers as records of their own, so what follows is what robot and actuator records say about the end of the arm. Treat it as a partial picture: many makers describe their hands in marketing terms without naming the parts inside.</p>
@@ -81,7 +81,7 @@ const sensors = handSensors().map((s) => ({
       ))}
     </tbody>
   </table>
-  <p>In {wristToo} of these {acts.length} rows the same actuator also drives the wrist, which says something about gripper design: the gripper is often just one more joint on the same bus, run by the same kind of motor. The full joint-by-joint lists are in <a href={guideHref("actuators-in-robots")}>which actuators are in which robots</a>.</p>
+  <p>In {wristToo} of these {acts.length} rows the same actuator also drives the wrist, so a gripper is often one more joint on the same bus, run by the same kind of motor. The full joint-by-joint lists are in <a href={guideHref("actuators-in-robots")}>which actuators are in which robots</a>.</p>
   <h3>Sensors at the hand, gripper or wrist</h3>
   <table>
     <thead><tr><th>Robot</th><th>Sensor</th><th>Where, as the source says</th></tr></thead>
@@ -99,7 +99,7 @@ const sensors = handSensors().map((s) => ({
 
   <h2>Gripper or hand?</h2>
   <p>For a fixed task with known objects, a gripper is nearly always the better buy: cheaper, sturdier and simpler to program, with fewer joints to wear out. Choose a hand when the robot must use tools and fixtures made for people, handle many different objects, or move them within its grasp, and when the budget and the software can carry a dozen more joints per side. Some makers sell the same body with either, as the version notes above show, which lets a buyer start with grippers and move up later; the <a href={robotsTable}>humanoids table</a> lists them all.</p>
-  <p>Whichever it is, the end effector's weight comes out of the arm's payload. A heavy hand on a light arm leaves little to lift; the guide to <a href={guideHref("robot-payload")}>payload and reach</a> explains how makers state what is left.</p>
+  <p>Whichever it is, the end effector's weight counts against the arm's payload. A heavy hand on a light arm leaves little to lift; the guide to <a href={guideHref("robot-payload")}>payload and reach</a> explains how makers state what is left.</p>
 </Guide>
 
 <style>

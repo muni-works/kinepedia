@@ -33,15 +33,15 @@ const otherRows = rows.filter((r) => r.robot.record!.type !== "arm").map(shape);
   <p>A payload figure looks like the simplest number on a spec sheet: how much the robot can lift. In practice it is one of the most conditional. Whether it is per arm or both, held briefly or all day, close to the body or at full stretch, can change the answer several times over. This guide explains what a <T t="Payload">payload</T> rating means for robot arms and for humanoids, and lists every payload claim on record with the conditions its maker gives.</p>
 
   <h2>What a payload rating measures</h2>
-  <p>For an arm, payload is the mass it can carry at the end of the arm, at the tool flange or the wrist, while still moving with its stated speed and accuracy. Some makers count the <T t="End effector">end effector</T> as part of it and some do not, so a heavy gripper can eat a good share of a small arm's rating.</p>
-  <p>The limit is almost always torque at one joint. A load held out from the body pulls on every joint behind it, and the pull grows with distance: torque is weight times lever arm. Two kilograms held half a metre out is about 10 N·m on the shoulder, and the same load at a full metre is about 20 N·m, before counting the weight of the arm itself. So the shoulder, the joint furthest from the load, usually sets the rating, and the rating only holds at the distance the maker assumed.</p>
+  <p>For an arm, payload is the mass it can carry at the end of the arm, at the tool flange or the wrist, while still moving with its stated speed and accuracy. Some makers count the <T t="End effector">end effector</T> as part of it and some do not, so a heavy gripper can use up much of a small arm's rating.</p>
+  <p>The limit is almost always torque at one joint. A load held out from the body pulls on every joint behind it, and the pull grows with distance. Torque is weight times lever arm. Two kilograms held half a metre out is about 10 N·m on the shoulder, and the same load at a full metre is about 20 N·m, before counting the weight of the arm itself. So the shoulder, the joint furthest from the load, usually sets the rating, and the rating only holds at the distance the maker assumed.</p>
 
   <h2>Continuous or peak</h2>
-  <p>Actuators have a <T t="Rated torque">rated torque</T> they can hold all day and a higher <T t="Peak torque">peak torque</T> they can give for a few seconds, a difference the guide to <a href={guideHref("torque-ratings")}>peak, rated and stall torque</a> explains. Payload inherits the split. A rated, nominal or continuous payload is what the arm can work with indefinitely; a maximum or peak payload is what it can lift briefly without damage. The two can differ by a factor of two.</p>
+  <p>Actuators have a <T t="Rated torque">rated torque</T> they can hold all day and a higher <T t="Peak torque">peak torque</T> they can give for a few seconds, a difference the guide to <a href={guideHref("torque-ratings")}>peak, rated and stall torque</a> explains. Payload ratings split the same way. A rated, nominal or continuous payload is what the arm can work with indefinitely; a maximum or peak payload is what it can lift briefly without damage. The two can differ by a factor of two.</p>
   <p>{pairs.length > 0 ? <>On record, {pairs.length} payload claims give both in one breath: {pairs.map((p, i) => (<>{i > 0 && ", "}{p.href ? <a href={p.href}>{p.name}</a> : p.name}{p.note && ` (${p.note})`}</>))}. </> : null}Across all {all.length} claims for {robotsWith} robots, {count("rated")} are labelled rated, nominal or continuous and {count("peak")} maximum, peak or "up to"; {bare} carry no qualifier at all. An unqualified figure is best read as a maximum.</p>
 
   <h2>At what reach</h2>
-  <p><T t="Reach">Reach</T> is how far from its base an arm can put its end effector. Because the torque a load costs grows with distance, payload falls as reach grows, and a payload rating without a reach is half a statement. Makers that are careful say where the rating applies: at the wrist centre, with the arm stretched out, flexed at 90 degrees, or at some fraction of full reach. Of the claims on record, {count("pose")} state a pose or reach like this.</p>
+  <p><T t="Reach">Reach</T> is how far from its base an arm can put its end effector. Because the torque a load costs grows with distance, payload falls as reach grows, and a payload rating without a reach is incomplete. Makers that are careful say where the rating applies: at the wrist centre, with the arm stretched out, flexed at 90 degrees, or at some fraction of full reach. Of the claims on record, {count("pose")} state a pose or reach like this.</p>
   {reach.length > 0 && (
     <>
       <p>A few quotes give the reach beside the payload, in the makers' own words:</p>
@@ -55,7 +55,7 @@ const otherRows = rows.filter((r) => r.robot.record!.type !== "arm").map(shape);
   <p>Reach is not yet a figure of its own in the records, so it shows here only inside the payload quotes.</p>
 
   <h2>Payload on a humanoid</h2>
-  <p>A humanoid adds two complications. First, it has two arms, and makers quote either one or both: {count("per-arm")} claims on record are per arm and {count("dual")} for both arms together, so the same robot can look twice as strong depending on the wording. Second, the arms are not the only limit. A humanoid lifting from the floor uses its legs and back, and one walking with a load has to keep its balance and carry the extra weight on every step, which costs runtime. Some makers give separate figures for lifting, carrying and holding at arm's length; these are different tests and should not be compared with each other.</p>
+  <p>A humanoid adds two complications. First, it has two arms, and makers quote either one or both. Of the claims on record, {count("per-arm")} are per arm and {count("dual")} for both arms together, so the same robot can look twice as strong depending on the wording. Second, the arms are not the only limit. A humanoid lifting from the floor uses its legs and back, and one walking with a load has to keep its balance and carry the extra weight on every step, which costs runtime. Some makers give separate figures for lifting, carrying and holding at arm's length; these are different tests, so don't compare one with another.</p>
   <p>The <a href={humanoidTable}>humanoids table, sorted by payload</a>, uses one figure per robot by the site's usual rule. The tables below keep every claim.</p>
 
   <h2>Every payload claim on record</h2>
@@ -102,7 +102,7 @@ const otherRows = rows.filter((r) => r.robot.record!.type !== "arm").map(shape);
     <li><strong>With or without the end effector.</strong> Subtract the gripper or hand if the rating includes it.</li>
     <li><strong>Lift, carry or hold.</strong> Whole-body lifting, carrying while walking and holding with the arms are separate figures.</li>
   </ul>
-  <p>Hands are part of the sum: a dexterous hand weighs more than a gripper, and the guide to <a href={guideHref("robot-hands")}>dexterous hands and grippers</a> covers that trade. For the motors that set the limit, see <a href={guideHref("actuators-in-robots")}>which actuators are in which robots</a>.</p>
+  <p>The end effector's weight counts against payload, and a dexterous hand weighs more than a gripper; and the guide to <a href={guideHref("robot-hands")}>dexterous hands and grippers</a> covers that trade. For the motors that set the limit, see <a href={guideHref("actuators-in-robots")}>which actuators are in which robots</a>.</p>
 </Guide>
 
 <style>
