@@ -7,6 +7,8 @@ import PageTitle from "../../components/kit/PageTitle.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
+import ReadMore from "../../components/kit/ReadMore.astro";
+import { partsHref } from "../../lib/routes";
 import { PART_KINDS, PART_COLUMNS, PART_FACETS, PART_SORT, PART_SORTS, partRows } from "../../lib/parts";
 
 export function getStaticPaths() {
@@ -27,6 +29,8 @@ const rows = partRows(k.kind);
   <div class="tp-table">
     <DataTable id="parts" label={k.title} columns={PART_COLUMNS(k.title)} rows={rows} sort={PART_SORT} />
   </div>
+
+  <ReadMore path={partsHref(k.kind)} />
 
 </Base>
 

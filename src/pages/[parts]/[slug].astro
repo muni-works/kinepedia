@@ -10,6 +10,7 @@ import ProductTop from "../../components/product/ProductTop.astro";
 import Gallery from "../../components/product/Gallery.astro";
 import LinkPanel from "../../components/product/LinkPanel.astro";
 import EditLine from "../../components/product/EditLine.astro";
+import ReadMore from "../../components/kit/ReadMore.astro";
 import Section from "../../components/kit/Section.astro";
 import Cards from "../../components/kit/Cards.astro";
 import DataTable from "../../components/kit/DataTable.astro";
@@ -150,6 +151,8 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
     </div>
     <LinkPanel title={buy ? "Where to buy" : "Where to get it"} rows={rows} />
   </div>
+
+  <ReadMore path={partHref(p.id)} />
 
   <EditLine path={path} record={p.id} />
 </Base>

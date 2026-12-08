@@ -353,3 +353,13 @@ every part page keeps the same layout.
   not the masthead (already eight items). Robot, actuator and vendor pages end with a History
   block (`components/product/History.astro`: Section + DataTable), drawn only when the record has
   events beyond being added.
+
+### ReadMore
+
+The Learn guides that explain this page, as guide cards (title, description) under a "Read
+more" section heading. Reads each guide's `about` list through `guidesAbout` (`src/lib/links.ts`);
+draws nothing when no guide names the page. Used at the foot of part pages and table pages.
+
+| prop | type |
+| --- | --- |
+| `path` | this page's site path, as guides list it (`partHref(p.id)`, `"/robots/"`) |

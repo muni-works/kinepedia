@@ -7,6 +7,8 @@ import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import TableChart from "../../components/tables/TableChart.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
+import ReadMore from "../../components/kit/ReadMore.astro";
+import { ROBOTS } from "../../lib/routes";
 import { robots } from "../../lib/robots";
 import { ROBOT_COLUMNS, ROBOT_FACETS, ROBOT_METRICS, ROBOT_SORT, ROBOT_SORTS, robotPoints, robotRows, robotTiles } from "../../lib/tables";
 
@@ -29,6 +31,8 @@ const ranges = ROBOT_FACETS.filter((f) => f.kind === "range").map((f) => f.key);
   <div class="tp-table">
     <DataTable id="robots" label="Robots" columns={ROBOT_COLUMNS} rows={rows} sort={ROBOT_SORT} />
   </div>
+
+  <ReadMore path={ROBOTS} />
 </Base>
 
 <style>
