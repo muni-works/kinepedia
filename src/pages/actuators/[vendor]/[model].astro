@@ -64,7 +64,7 @@ const summary = actuatorSummary(a, uses.map((u) => u.robot));
 const sellers = listings(a).map((l) => ({
   title: l.seller,
   href: l.url,
-  meta: [l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  meta: [l.kind, l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
   source: l.n,
   sponsored: l.sponsored,

@@ -65,7 +65,7 @@ const sheet = rec.specs ? datasheet(rec, { specs: ROBOT_SPECS, groups: ROBOT_SPE
 const sellers = listings(rec).map((l) => ({
   title: l.seller,
   href: l.url,
-  meta: [l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  meta: [l.kind, l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
   source: l.n,
   sponsored: l.sponsored,

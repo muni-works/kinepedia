@@ -65,11 +65,20 @@ const outLink = (url: string) => {
   return { url: href, sponsored };
 };
 
-/** every listing, in stock first, then dollars, then by price; each with its source number */
-export const listings = (rec: Priced) => {
+/** whose listing it is: the maker's own store, a reseller, or the maker's price quoted off its stores (a press release, a blog) */
+export type Seller = "maker store" | "reseller" | "announced price";
+const sellerKind = (rec: Priced & { id?: string }, url: string, type: string): Seller =>
+  type === "reseller" ? "reseller" : onVendorSite(rec, url) ? "maker store" : "announced price";
+
+/** every listing, in stock first, then dollars, then by price; each with its source number and seller kind.
+ *  who sells it never enters the sort, nor does whether the store pays us */
+export const listings = (rec: Priced & { id?: string }) => {
   const numbers = sourceNumbers(rec.sources);
   return (rec.prices ?? [])
-    .map((p) => ({ ...p, ...outLink(rec.sources[p.source].url), seller: p.seller ?? host(rec.sources[p.source].url), n: numbers.get(p.source) }))
+    .map((p) => {
+      const s = rec.sources[p.source];
+      return { ...p, ...outLink(s.url), seller: p.seller ?? host(s.url), kind: sellerKind(rec, s.url, s.type), n: numbers.get(p.source) };
+    })
     .sort(
       (x, y) =>
         Number(x.availability !== undefined && x.availability !== "in_stock") - Number(y.availability !== undefined && y.availability !== "in_stock") ||
