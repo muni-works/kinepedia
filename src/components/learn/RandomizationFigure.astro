@@ -1,0 +1,147 @@
+---
+// Domain randomization in two dimensions: each training run gets a simulated robot whose mass
+// and floor friction are drawn from a range around the model's values (the box). The real robot
+// sits somewhere the model did not quite predict. Too narrow a range misses it; a wider range
+// covers it but asks the policy to cope with more, so it plays safer. Illustration with
+// made-up values, not any robot.
+const W = 640;
+const H = 300;
+---
+
+<figure class="fig rand">
+  <div class="k-tool ctl">
+    <label>Randomize by ± <input type="range" class="amt" min="0" max="45" step="1" value="8" /> <output class="amt-v">8</output>%</label>
+    <button type="button" class="k-btn again">New draw</button>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Simulated robots drawn around the model's mass and friction, and where the real robot falls">
+    <rect class="grid" x="60" y="20" width="540" height="230" />
+    <line class="grid" x1="330" x2="330" y1="20" y2="250" />
+    <line class="grid" x1="60" x2="600" y1="135" y2="135" />
+    <rect class="box" />
+    <g class="sims"></g>
+    <circle class="fill" cx="330" cy="135" r="4" />
+    <text x="336" y="34" class="strong">the model's values</text>
+    <g class="real">
+      <circle class="ring" r="9" />
+      <circle class="fill" r="3" />
+      <text class="strong" dx="14" dy="4">the real robot</text>
+    </g>
+    <text x="600" y="272" text-anchor="end">mass: lighter ← → heavier than modelled</text>
+    <text x="40" y="250" transform="rotate(-90 40 250)">floor grip: slippier ← → grippier</text>
+  </svg>
+  <div class="meters">
+    <p><span class="k-lbl">Covers the real robot</span> <b class="cov"></b></p>
+    <p><span class="k-lbl">How cautious the policy must be</span> <span class="meter"><span class="m"></span></span></p>
+  </div>
+  <figcaption>Each dot is one simulated robot a policy trains on. <b>Too narrow</b> and the real robot falls outside everything the policy has seen; <b>too wide</b> and the policy must handle robots far from the real one, so it plays safe and slow. Made-up values, not any one robot.</figcaption>
+</figure>
+
+<style>
+  .ctl {
+    margin-bottom: 10px;
+  }
+  .ctl label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctl input[type="range"] {
+    width: 160px;
+    accent-color: var(--text);
+  }
+  .ctl output {
+    min-width: 1.6em;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .again {
+    padding: 0 10px;
+  }
+  .rand :global(.box) {
+    fill: var(--raised);
+    stroke: var(--text);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    transition: all 0.2s var(--ease);
+  }
+  .rand :global(.ring) {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.5;
+  }
+  .rand :global(.sim) {
+    fill: var(--text);
+    fill-opacity: 0.45;
+  }
+  .meters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    margin-top: 8px;
+  }
+  .meters p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 !important;
+    font: 600 13px/20px var(--mono);
+  }
+  .meter {
+    display: inline-block;
+    width: 120px;
+    height: 10px;
+    border: 1px solid var(--text);
+  }
+  .m {
+    display: block;
+    height: 100%;
+    background: var(--text);
+    transition: width 0.2s var(--ease);
+  }
+</style>
+
+<script>
+  // plot: x 60–600 is ±50% mass, y 20–250 is ±50% grip; the model at the centre
+  const cx = 330;
+  const cy = 135;
+  const px = 540 / 100; // px per percent
+  const py = 230 / 100;
+  const real = { dm: 17, dg: -12 }; // percent off the model, made up
+  let seed = 1;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+  document.querySelectorAll<HTMLElement>(".rand").forEach((fig) => {
+    const amt = fig.querySelector<HTMLInputElement>(".amt")!;
+    const ns = "http://www.w3.org/2000/svg";
+    const g = fig.querySelector(".real")!;
+    g.setAttribute("transform", `translate(${cx + real.dm * px} ${cy - real.dg * py})`);
+    let draws: [number, number][] = [];
+    const redraw = () => (draws = Array.from({ length: 48 }, () => [rnd() * 2 - 1, rnd() * 2 - 1]));
+    const draw = () => {
+      const a = Number(amt.value);
+      fig.querySelector(".amt-v")!.textContent = String(a);
+      const box = fig.querySelector(".box")!;
+      box.setAttribute("x", String(cx - a * px));
+      box.setAttribute("y", String(cy - a * py));
+      box.setAttribute("width", String(2 * a * px));
+      box.setAttribute("height", String(2 * a * py));
+      fig.querySelector(".sims")!.replaceChildren(
+        ...draws.map(([u, v]) => {
+          const c = document.createElementNS(ns, "circle");
+          c.setAttribute("class", "sim");
+          c.setAttribute("r", "3");
+          c.setAttribute("cx", String(cx + u * a * px));
+          c.setAttribute("cy", String(cy - v * a * py));
+          return c;
+        }),
+      );
+      const inside = Math.abs(real.dm) <= a && Math.abs(real.dg) <= a;
+      fig.querySelector(".cov")!.textContent = inside ? "yes" : "no";
+      fig.querySelector<HTMLElement>(".m")!.style.width = `${Math.min(100, (a / 45) * 100)}%`;
+    };
+    fig.querySelector(".again")!.addEventListener("click", () => (redraw(), draw()));
+    amt.addEventListener("input", draw);
+    redraw();
+    draw();
+  });
+</script>

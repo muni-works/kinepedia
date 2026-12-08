@@ -1,6 +1,7 @@
 ---
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import StackFigure from "../../components/learn/StackFigure.astro";
 import { robots, TYPE_LABEL } from "../../lib/robots";
 import { partRowsOf, robotsNaming, linker, countOf } from "../../lib/guides/software-parts";
 
@@ -38,6 +39,15 @@ const pct = (n: number, d: number) => `${Math.round((100 * n) / d)}%`;
 
 <Guide slug="ros-2-dds-and-sdks">
   <p>A robot's joints, sensors and computers are separate programs, often on separate boards, and your own code is one more. Something has to carry messages between them: joint commands out, sensor readings back, many times a second. That something is <T t="Middleware">middleware</T>, and on most research and developer robots it is either <Fragment set:html={L.id("software/ros-2", "ROS 2")} />, the maker's own <T t="SDK">SDK</T>, or both.</p>
+  <StackFigure
+    layers={[
+      { label: "ROS packages", note: "planning, navigation, control", ids: ROLES[4].ids },
+      { label: "ROS 2 or ROS", note: "the framework", ids: ROLES[0].ids },
+      { label: "Maker's SDK", note: "this robot's own library", ids: ROLES[3].ids },
+      { label: "DDS and messaging", note: "the transport", ids: [...ROLES[1].ids, ...ROLES[2].ids] },
+    ]}
+    caption="The layers between your code and a robot's joints. Pick a robot to see what its own sources name at each layer; a dashed layer means its sources name nothing there, not that it has none."
+  />
 
   <h2>What middleware does</h2>
   <p>Middleware sits between the programs on a robot and the network that joins them. Each program publishes what it knows (an IMU's orientation, a camera frame, a joint's position) on a named topic, and any program that cares subscribes to it. Neither side needs to know where the other runs. This <T t="Publish-subscribe">publish-subscribe</T> pattern is why you can swap a simulator for the real robot, or move a planner from the onboard computer to a laptop, without rewriting the code around it.</p>
