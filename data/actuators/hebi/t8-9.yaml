@@ -17,9 +17,9 @@ sources:
     type: vendor
     retrieved: 2026-11-29
   shophebi_com:
-    url: https://shophebi.com/products/t-series-actuators.js
+    url: https://shop.hebi.us/products/t-series-actuators?variant=42665104539828
     type: vendor
-    retrieved: 2026-11-29
+    retrieved: 2026-12-08
   docs_hebi_us_2:
     url: https://docs.hebi.us/resources/datasheets/T-SeriesDatasheet.pdf
     type: vendor
@@ -186,5 +186,5 @@ prices:
     currency: USD
     source: shophebi_com
     quote: '"name":"T-Series Actuators - T8-9 Actuator","public_title":"T8-9 Actuator","options":["T8-9 Actuator"],"price":350000'
-    note: shophebi.com variant SKU A-2475-08-09; JSON 'price' is in cents (product page shows '$' prices)
+    note: shop.hebi.us variant SKU A-2475-08-09; the page's embedded product JSON gives 'price' in cents
 notes: "Requested X-Series is DISCONTINUED: docs.hebi.us states 'The X-Series Actuators are Discontinued' and hebirobotics.com/actuators says the X-Series 'have been replaced by the T-Series'; docs say the T5/T8 charts 'can be directly correlated to the corresponding X-Series Actuators'. T-Series substituted. Continuous/peak torque, max speed, mass and dimensions are NOT recorded: they are only in the T-Series datasheet PDF (https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf), speed-torque chart images, and the 'Actuator Performance Range' chart (https://docs.hebi.us/_images/resources/t-series/performance_range/Actuator_Performance_Range.png), which plots continuous/peak stall torque vs max speed as unlabelled markers (no numeric labels, so not transcribed). WebFetch of the datasheet PDF returned undecodable binary and the harness auto-saved a copy to the session tool-results dir; it was not opened or used. Legacy X-Series datasheet PDF (not opened): https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf. Shopify JSON also has \"weight\":907 for every variant — a shipping weight, not recorded as actuator mass. Quotes from docs.hebi.us tables are whitespace-normalised innerText (cells joined with spaces). The news page says 'Moving forward, all new T-Series and R-Series will be the \"+\" versions' and legacy units are offered 'at a 10% discount', yet the store JSON lists legacy and + T8 variants at the same price. Winding resistance/motor inertia from the T8-3 row (rowspan 3 over legacy T8 group)."

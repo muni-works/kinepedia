@@ -36,16 +36,19 @@ export const priceBlock = (rec: Priced) => {
 };
 
 /** the vendor's own store listing, when one is on record: the lowest-priced listing whose source is the vendor */
+/** where a person shops: a store's product page, not the product JSON (.js, .json) a price is quoted from */
+export const shopHref = (url: string) => url.replace(/(\/products\/[^/?#]+)\.js(on)?(?=$|[?#])/, "$1");
+
 export const storeLink = (rec: Priced, vendor: string) => {
   const own = lowestPrice((rec.prices ?? []).filter((p) => rec.sources[p.source]?.type === "vendor"));
-  return own ? { label: `Buy at the ${shortVendor(vendor)} store ↗`, href: rec.sources[own.source].url } : null;
+  return own ? { label: `Buy at the ${shortVendor(vendor)} store ↗`, href: shopHref(rec.sources[own.source].url) } : null;
 };
 
 /** every listing, in stock first, then dollars, then by price; each with its source number */
 export const listings = (rec: Priced) => {
   const numbers = sourceNumbers(rec.sources);
   return (rec.prices ?? [])
-    .map((p) => ({ ...p, url: rec.sources[p.source].url, seller: p.seller ?? host(rec.sources[p.source].url), n: numbers.get(p.source) }))
+    .map((p) => ({ ...p, url: shopHref(rec.sources[p.source].url), seller: p.seller ?? host(rec.sources[p.source].url), n: numbers.get(p.source) }))
     .sort(
       (x, y) =>
         Number(x.availability !== undefined && x.availability !== "in_stock") - Number(y.availability !== undefined && y.availability !== "in_stock") ||
