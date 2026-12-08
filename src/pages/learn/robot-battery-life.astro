@@ -94,6 +94,12 @@ const table = rows.map((r) => ({
 </Guide>
 
 <style>
+  td {
+    overflow-wrap: anywhere;
+  }
+  td + td {
+    white-space: nowrap;
+  }
   .said {
     display: block;
     margin-top: 2px;

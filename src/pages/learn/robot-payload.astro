@@ -22,7 +22,7 @@ const shape = (r: SpecRow) => ({
   kg: num(r.claim.value),
   wording: r.wording,
   note: r.note,
-  basis: payloadBases(r).map((b) => b.title).join(", "),
+  basis: payloadBases(r).map((b) => b.title).join(" · "),
 });
 const rows = payloadRows();
 const armRows = rows.filter((r) => r.robot.record!.type === "arm").map(shape);
@@ -41,7 +41,7 @@ const otherRows = rows.filter((r) => r.robot.record!.type !== "arm").map(shape);
   <p>{pairs.length > 0 ? <>On record, {pairs.length} payload claims give both in one breath: {pairs.map((p, i) => (<>{i > 0 && ", "}{p.href ? <a href={p.href}>{p.name}</a> : p.name}{p.note && ` (${p.note})`}</>))}. </> : null}Across all {all.length} claims for {robotsWith} robots, {count("rated")} are labelled rated, nominal or continuous and {count("peak")} maximum, peak or "up to"; {bare} carry no qualifier at all. An unqualified figure is best read as a maximum.</p>
 
   <h2>At what reach</h2>
-  <p><T t="Reach">Reach</T> is how far from its base an arm can put its end effector. Because the torque a load costs grows with distance, payload falls as reach grows, and a payload rating without a reach is half a statement. Makers that are careful say where the rating applies: at the wrist centre, with the arm stretched out, flexed at 90 degrees, or at some fraction of full reach. {count("pose")} of the claims on record state a pose or reach like this.</p>
+  <p><T t="Reach">Reach</T> is how far from its base an arm can put its end effector. Because the torque a load costs grows with distance, payload falls as reach grows, and a payload rating without a reach is half a statement. Makers that are careful say where the rating applies: at the wrist centre, with the arm stretched out, flexed at 90 degrees, or at some fraction of full reach. Of the claims on record, {count("pose")} state a pose or reach like this.</p>
   {reach.length > 0 && (
     <>
       <p>A few quotes give the reach beside the payload, in the makers' own words:</p>
@@ -106,6 +106,12 @@ const otherRows = rows.filter((r) => r.robot.record!.type !== "arm").map(shape);
 </Guide>
 
 <style>
+  td {
+    overflow-wrap: anywhere;
+  }
+  td:nth-child(2) {
+    white-space: nowrap;
+  }
   .said {
     display: block;
     margin-top: 2px;

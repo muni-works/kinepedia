@@ -73,7 +73,7 @@ const bigTable = L("/actuators/?peak_min=50&sort=peak&dir=desc");
       ))}
     </tbody>
   </table>
-  {noPage.length > 0 && <p>Rows for {noPage.join(", ")} come from an actuator's own record; that robot has no page here yet.</p>}
+  {noPage.length > 0 && <p>Rows for {noPage.join(", ")} come from an actuator's own record; {noPage.length === 1 ? "that robot has" : "those robots have"} no page here yet.</p>}
 
   <h2>Actuators and the robots they are in</h2>
   <p>The same pairings read the other way. One actuator in many robots usually means a cheap, well-documented unit that open-source and research projects share.</p>
@@ -112,3 +112,9 @@ const bigTable = L("/actuators/?peak_min=50&sort=peak&dir=desc");
   <p>A few cautions before drawing conclusions from the tables. A robot's actuators can change between versions without a new model name. A simulation config shows what the maker modelled, which is usually but not always what ships. And an actuator named for one robot in a research paper may have been swapped since. Each robot's page shows the source behind each row under "Inside", and each actuator's page lists every robot its sources name, so the trail is always one click away.</p>
   <p>The joint count itself is covered in <a href={guideHref("degrees-of-freedom")}>what degrees of freedom are</a>, which explains why two robots of the same height can need very different numbers of actuators.</p>
 </Guide>
+
+<style>
+  td {
+    overflow-wrap: anywhere;
+  }
+</style>
