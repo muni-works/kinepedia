@@ -27,7 +27,7 @@ export const ROBOT_GUIDES: Guide[] = [
   {
     category: "robots",
     slug: "robot-availability",
-    title: "On sale, preorder, open source or discontinued: robot availability explained",
+    title: "Robot availability: what on sale and preorder mean",
     description: "What each availability status on a robot means, how many robots on record carry it, and why on sale does not always mean a robot ships this month.",
     topics: [],
     about: ["/robots/", ...paths(robots)],

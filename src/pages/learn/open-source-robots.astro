@@ -75,15 +75,14 @@ const some = (k: number, all: number, noun: string) => (k === all ? `Every ${nou
   <p>Publishing a simulation model is not the same as being open source. {modelOnly} robots on record that are sold rather than open publish a URDF or MJCF model, so you can simulate them, but you cannot build one from it.</p>
 
   <h2>The open-source robots on record</h2>
-  <p>Each robot with what its record's documents cover and the actuators its sources name. The robot's page has the links, the source that calls it open source and the full specs.</p>
+  <p>Each robot, grouped by type, with what its record's documents cover and the actuators its sources name. The robot's page has the links, the source that calls it open source and the full specs.</p>
   <table>
-    <thead><tr><th>Robot</th><th>Type</th><th>Published</th><th>Actuators</th></tr></thead>
+    <thead><tr><th>Robot</th><th>Published</th><th>Actuators</th></tr></thead>
     <tbody>
       {
         rows.map((x) => (
           <tr>
             <td>{x.href ? <a href={x.href}>{x.name}</a> : x.name}</td>
-            <td>{x.type}</td>
             <td>{x.published || <span class="k-z">·</span>}</td>
             <td>{x.acts.length ? x.acts.map((a, i) => <>{i > 0 && ", "}{a.href ? <a href={a.href}>{a.name}</a> : a.name}</>) : <span class="k-z">·</span>}</td>
           </tr>

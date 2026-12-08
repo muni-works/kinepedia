@@ -2,16 +2,15 @@
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
 import { robots, TYPE_LABEL, AVAILABILITY_LABEL } from "../../lib/robots";
-import { STATUSES, byStatus, statusHref, nameOf, rec, linker } from "../../lib/guides/robot-data";
+import { STATUSES, TYPES, byStatus, statusHref, nameOf, rec, linker } from "../../lib/guides/robot-data";
 import { robotHref, guideHref } from "../../lib/routes";
 
 const link = linker();
 const total = robots.length;
-// the type columns: the three common types, then everything else
-const COLS = ["humanoid", "quadruped", "arm"] as const;
 const counts = STATUSES.map((s) => {
   const rs = byStatus(s);
-  return { s, label: AVAILABILITY_LABEL[s], total: rs.length, cols: COLS.map((t) => rs.filter((r) => rec(r).type === t).length), other: rs.filter((r) => !(COLS as readonly string[]).includes(rec(r).type)).length };
+  const types = TYPES.map((t) => ({ label: TYPE_LABEL[t], count: rs.filter((r) => rec(r).type === t).length })).filter((t) => t.count).sort((a, b) => b.count - a.count);
+  return { s, label: AVAILABILITY_LABEL[s], total: rs.length, types };
 }).filter((c) => c.total);
 const count = (s: string) => byStatus(s).length;
 const humanoidCount = robots.filter((r) => rec(r).type === "humanoid").length;
@@ -45,15 +44,14 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
   <p>Every robot on this site carries one availability status, set from a source the robot's page links: the maker's store, a press release, a repository or a reseller. The status answers the first question a buyer has, which is whether you can get one at all. Here is what each status means, how many of the {total} robots on record carry it, and what to read into it.</p>
 
   <table>
-    <thead><tr><th>Status</th><th>All</th><th>Humanoid</th><th>Quadruped</th><th>Arm</th><th>Other</th></tr></thead>
+    <thead><tr><th>Status</th><th>Robots</th><th>By type</th></tr></thead>
     <tbody>
       {
         counts.map((c) => (
           <tr>
             <td><a href={statusHref(c.s)}>{c.label}</a></td>
             <td>{c.total}</td>
-            {c.cols.map((v) => <td>{v || <span class="k-z">·</span>}</td>)}
-            <td>{c.other || <span class="k-z">·</span>}</td>
+            <td>{c.types.map((t) => `${t.count} ${t.label}`).join(", ")}</td>
           </tr>
         ))
       }
