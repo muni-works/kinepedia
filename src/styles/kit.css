@@ -836,3 +836,111 @@ table.k-table td:has(> .k-links) {
   white-space: normal;
   min-width: 260px;
 }
+
+/* ---------- PlaceMap ---------- */
+.k-map-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px 250px;
+  align-items: stretch;
+}
+.k-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.k-map-world {
+  padding: 16px 16px 10px;
+}
+.k-map-world p {
+  margin: 8px 0 0;
+}
+.k-map-inset {
+  padding: 16px;
+  border-left: 1px solid var(--line);
+}
+.k-map-inset .k-lbl {
+  margin-bottom: 8px;
+}
+.k-map-frame {
+  border: 1px solid var(--line);
+}
+.k-map-land {
+  fill: var(--raised);
+  stroke: var(--hi);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.k-map circle {
+  fill: var(--text);
+  fill-opacity: 0.8;
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+.k-map a:hover circle,
+.k-map a:focus-visible circle {
+  fill: var(--sel);
+  fill-opacity: 1;
+}
+.k-map text {
+  font: 500 10px var(--mono);
+  fill: var(--text);
+  pointer-events: none;
+}
+.k-map-list {
+  padding: 12px 14px;
+  border-left: 1px solid var(--line);
+  max-height: 340px;
+  overflow-y: auto;
+}
+.k-map-list > .k-lbl {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--text);
+}
+.k-map-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+.k-map-name {
+  font: 500 14px/20px var(--sans);
+  color: var(--text);
+  text-decoration: none;
+}
+.k-map-items {
+  display: block;
+  font: 400 12px/17px var(--sans);
+  color: var(--label);
+}
+.k-map-items a {
+  color: var(--label);
+  text-decoration: none;
+}
+.k-map-row a:hover {
+  color: var(--sel);
+}
+.k-map-n {
+  font: 500 13px/20px var(--mono);
+  color: var(--text);
+}
+@media (max-width: 1000px) {
+  .k-map-body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .k-map-list {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    max-height: none;
+  }
+}
+@media (max-width: 760px) {
+  .k-map-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .k-map-inset {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}

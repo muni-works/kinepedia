@@ -1,0 +1,121 @@
+---
+// PlaceMap (board Kit-Map-v2): a framed band with the world, an East Asia inset and a list by
+// country. One dot per city, sized by `weight`; a dot and a country link wherever the page says
+// (the vendors page filters its table by country). Inset dots carry the city's name where there
+// is room. Below 760px the three parts stack.
+//   <PlaceMap title="Where they are" note="52 of 68 vendors have a headquarters on record"
+//     dots={dots} groups={groups} caption="Dot size follows …" inset="East Asia" list="By country" />
+// The land outline is src/data/land.json (Natural Earth, scripts/land.ts); the window of the
+// inset is fixed here and in that script.
+import land from "../../data/land.json";
+import type { MapDot, MapGroup } from "../../lib/kit";
+
+interface Props {
+  title: string;
+  /** right of the title bar, e.g. how many are on the map */
+  note?: string;
+  dots: MapDot[];
+  groups: MapGroup[];
+  caption?: string;
+  inset?: string;
+  list?: string;
+}
+const { title, note, dots, groups, caption, inset = "East Asia", list = "By country" } = Astro.props;
+
+type Ring = [number, number][];
+type Proj = (lon: number, lat: number) => [number, number];
+// the world: 2px a degree, 80°N to 58°S
+const W = { w: 720, h: 276 };
+const world: Proj = (lon, lat) => [(lon + 180) * 2, (80 - lat) * 2];
+// the inset: 10px a degree, 104–134°E and 43–19°N
+const I = { w: 300, h: 240 };
+const east: Proj = (lon, lat) => [(lon - 104) * 10, (43 - lat) * 10];
+const path = (rings: Ring[], p: Proj) => rings.map((r) => `M${r.map(([x, y]) => p(x, y).map((n) => n.toFixed(1)).join(" ")).join("L")}Z`).join("");
+const radius = (d: MapDot) => Math.min(10, 3.5 + 1.4 * Math.sqrt(d.weight));
+
+const worldDots = dots.map((d) => ({ d, r: radius(d), at: world(d.lon, d.lat) }));
+const insetDots = dots.map((d) => ({ d, r: radius(d), at: east(d.lon, d.lat) })).filter(({ at }) => at[0] > 4 && at[0] < I.w - 4 && at[1] > 4 && at[1] < I.h - 4);
+
+// name the inset's dots, biggest first, to the right or else the left, where no dot or earlier
+// name is in the way
+type Box = { x0: number; x1: number; y0: number; y1: number };
+const hits = (a: Box, b: Box) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+const taken: Box[] = insetDots.map(({ at, r }) => ({ x0: at[0] - r, x1: at[0] + r, y0: at[1] - r, y1: at[1] + r }));
+const labels = insetDots.flatMap(({ d, r, at }) => {
+  const text = d.count > 1 ? `${d.label} · ${d.count}` : d.label;
+  const w = text.length * 6.1;
+  const own = { x0: at[0] - r, x1: at[0] + r, y0: at[1] - r, y1: at[1] + r };
+  for (const side of ["start", "end"] as const) {
+    const x = side === "start" ? at[0] + r + 4 : at[0] - r - 4;
+    const box = { x0: side === "start" ? x : x - w, x1: side === "start" ? x + w : x, y0: at[1] - 6, y1: at[1] + 6 };
+    if (box.x0 < 2 || box.x1 > I.w - 2) continue;
+    if (taken.some((t) => !(t.x0 === own.x0 && t.y0 === own.y0 && t.x1 === own.x1) && hits(t, box))) continue;
+    taken.push(box);
+    return [{ text, x, y: at[1] + 3.5, side }];
+  }
+  return [];
+});
+---
+
+<section class="k-panel k-map">
+  <div class="k-bar">
+    <span>{title}</span>
+    {note && <span>{note}</span>}
+  </div>
+  <div class="k-map-body">
+    <div class="k-map-world">
+      <svg viewBox={`0 0 ${W.w} ${W.h}`} role="img" aria-label={`${title}: world map`}>
+        <path class="k-map-land" d={path(land.world as Ring[], world)}></path>
+        {
+          worldDots.map(({ d, r, at }) => (
+            <a href={d.href}>
+              <circle cx={at[0].toFixed(1)} cy={at[1].toFixed(1)} r={r.toFixed(1)}>
+                <title>{d.title}</title>
+              </circle>
+            </a>
+          ))
+        }
+      </svg>
+      {caption && <p class="k-lbl">{caption}</p>}
+    </div>
+    <div class="k-map-inset">
+      <div class="k-lbl">{inset}</div>
+      <div class="k-map-frame">
+        <svg viewBox={`0 0 ${I.w} ${I.h}`} role="img" aria-label={`${title}: ${inset}`}>
+          <path class="k-map-land" d={path(land.eastAsia as Ring[], east)}></path>
+          {
+            insetDots.map(({ d, r, at }) => (
+              <a href={d.href}>
+                <circle cx={at[0].toFixed(1)} cy={at[1].toFixed(1)} r={r.toFixed(1)}>
+                  <title>{d.title}</title>
+                </circle>
+              </a>
+            ))
+          }
+          {labels.map((l) => <text x={l.x.toFixed(1)} y={l.y.toFixed(1)} text-anchor={l.side}>{l.text}</text>)}
+        </svg>
+      </div>
+    </div>
+    <div class="k-map-list">
+      <div class="k-lbl">{list}</div>
+      {
+        groups.map((g) => (
+          <div class="k-map-row">
+            <span>
+              {g.href ? <a class="k-map-name" href={g.href}>{g.label}</a> : <span class="k-map-name">{g.label}</span>}
+              <span class="k-map-items">
+                {g.items.map((it, i) => (
+                  <>
+                    {i > 0 && ", "}
+                    {it.href ? <a href={it.href}>{it.text}</a> : it.text}
+                  </>
+                ))}
+              </span>
+            </span>
+            <span class="k-map-n">{g.items.length}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

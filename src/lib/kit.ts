@@ -204,3 +204,7 @@ export type Facet =
   | { key: string; label: string; kind: "range"; unit?: string; step?: number };
 /** a sort choice; `first` is the direction a fresh pick starts in (default "desc") */
 export type SortOption = { key: string; label: string; first?: "asc" | "desc" };
+
+/** PlaceMap: a dot on the map (one city) and a group in its side list (one country) */
+export type MapDot = { label: string; count: number; lon: number; lat: number; weight: number; title: string; href?: string };
+export type MapGroup = { label: string; href?: string; items: { text: string; href?: string }[] };

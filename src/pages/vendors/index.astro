@@ -1,15 +1,18 @@
 ---
 // Every vendor, on the table-page template (board Vendors-v2): title, filter bar, then one table.
-// The board's map band ("Where they are") is held back for a data decision; it goes where the
-// comment below marks, between the filter bar and the table, as a ChartBand like the others.
+// Between the filter bar and the table is the map band ("Where they are", board Kit-Map-v2):
+// vendors with a sourced headquarters, by city; a dot or a country filters the table.
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
+import PlaceMap from "../../components/kit/PlaceMap.astro";
+import { vendorMap } from "../../lib/places";
 import { VENDOR_COLUMNS, VENDOR_FACETS, VENDOR_SORT, VENDOR_SORTS, vendorRows } from "../../lib/tables";
 
 const rows = vendorRows();
+const map = vendorMap();
 ---
 
 <Base section="vendors" edit="data/vendors" crumbs={["Vendors"]} title="Actuator and robot vendors" description={`${rows.length} makers of robotic actuators and robots, with where they are, when they started and what they make.`}>
@@ -20,7 +23,15 @@ const rows = vendorRows();
     <UrlFilters for="vendors" facets={VENDOR_FACETS} sort={VENDOR_SORT} />
   </div>
 
-  {/* map band goes here (Kit-Map-v2), in a <div class="tp-band"> like the robots and actuators pages */}
+  <div class="tp-band">
+    <PlaceMap
+      title="Where they are"
+      note={`${map.placed} of ${map.total} vendors have a headquarters on record`}
+      dots={map.dots}
+      groups={map.groups}
+      caption="Dot size follows the number of actuators and robots on record. Click a dot to filter the table by country. Land outline: Natural Earth. Coordinates: GeoNames, CC BY 4.0."
+    />
+  </div>
 
   <div class="tp-table">
     <DataTable id="vendors" label="Vendors" columns={VENDOR_COLUMNS} rows={rows} sort={VENDOR_SORT} />
@@ -30,6 +41,9 @@ const rows = vendorRows();
 <style>
   .tp-filters {
     margin-top: 28px;
+  }
+  .tp-band {
+    margin-top: 16px;
   }
   .tp-table {
     margin-top: 20px;

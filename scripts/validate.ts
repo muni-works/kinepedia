@@ -91,11 +91,15 @@ const vendorFiles = process.argv[2] ? [] : (() => {
     return [];
   }
 })();
+const knownPlaces = (parse(readFileSync(join(root, "data", "places.yaml"), "utf8")) ?? {}) as Record<string, unknown>;
 let vendorFailures = 0;
 for (const file of vendorFiles) {
-  const doc = parse(readFileSync(file, "utf8")) as { slug?: string };
+  const doc = parse(readFileSync(file, "utf8")) as { slug?: string; facts?: { headquarters?: { value: string }[] } };
   const errors = validateVendor(doc) ? [] : (validateVendor.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}`);
   if (doc?.slug && relative(vendorDir, file) !== `${doc.slug}.yaml`) errors.push(`slug "${doc.slug}" does not match file name`);
+  // the vendor map needs the city's coordinates, looked up (never typed in) by scripts/places.ts
+  const hq = doc?.facts?.headquarters?.[0]?.value;
+  if (hq && !knownPlaces[hq]) errors.push(`headquarters "${hq}" has no entry in data/places.yaml; run scripts/places.ts`);
   if (errors.length) {
     vendorFailures++;
     console.error(`✗ ${relative(root, file)}`);

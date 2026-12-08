@@ -292,9 +292,27 @@ Builders: `actuatorTile(a, { specs?: ("torque" | "speed" | "mass" | "density" | 
 <Cards kind="robot" layout="grid" items={robots.map(robotTile)} />
 ```
 
+### PlaceMap
+
+Board `Kit-Map-v2`. A framed band: the world, an East Asia inset and a list by country. One dot
+per city, sized by `weight`; inset dots carry the city's name where there is room.
+
+```astro
+<PlaceMap title="Where they are" note="52 of 68 vendors have a headquarters on record" dots={map.dots} groups={map.groups} caption="Dot size follows …" />
+```
+
+`dots`: `MapDot[]` (`label`, `count`, `lon`, `lat`, `weight`, `title`, `href?`); `groups`:
+`MapGroup[]` (`label`, `href?`, `items: { text, href? }[]`). `vendorMap()` in `src/lib/places.ts`
+builds both. Coordinates come from `data/places.yaml` (GeoNames, written by `scripts/places.ts`),
+keyed by the vendor's sourced headquarters value; the land outline is `src/data/land.json`
+(Natural Earth, `scripts/land.ts`). Neither is edited by hand.
+
 ## Decisions and gaps
 
-- **Not built**: the vendor map (`Kit-Map-v2`), waiting on a data decision.
+- **Vendor map** (`Kit-Map-v2`, `PlaceMap.astro`): built. Dots are sized by actuators plus
+  robots on record, not actuators alone as on the board, since most vendors make only robots. A
+  dot or country filters the table by country. Only organizations are placed; a person who builds
+  robots has no headquarters claim and is left off.
 - **Left out on purpose** (owner's rules): `.eye` (eyebrows), `.cnt` (counts in titles), `.cl`
   and `.spec .st` (claims and disagreements).
 - **KeySpecs labels** are sentence case, not the board's uppercase tracked `.tb .k`.
