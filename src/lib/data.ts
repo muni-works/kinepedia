@@ -169,7 +169,7 @@ export const vendorRecords: Record<string, Vendor> = Object.fromEntries(
 export type PartKind = "chips" | "sensors" | "models" | "software";
 /** a part's one picture: the product, a project's logo, or a typical example of a generic kind */
 export type PartPhoto = { src: string; page: string; kind?: "photo" | "logo" | "example"; credit?: string; licence?: string };
-export type Part = { id: string; kind: PartKind; name: string; maker?: string; about?: string; generic?: true; links?: { kind: "buy" | "page" | "repo" | "docs" | "download"; label: string; url: string; reseller?: true }[]; photo?: PartPhoto; aliases: string[] };
+export type Part = { id: string; kind: PartKind; name: string; maker?: string; about?: string; generic?: true; guide?: string; includes?: string[]; links?: { kind: "buy" | "page" | "repo" | "docs" | "download"; label: string; url: string; reseller?: true }[]; photo?: PartPhoto; aliases: string[] };
 const partFiles = import.meta.glob("../../data/parts/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 export const parts: Part[] = Object.values(partFiles)
   .map((raw) => parse(raw) as Part)

@@ -4,5 +4,14 @@ kind: sensors
 name: "Gyroscope"
 about: "A gyroscope measures how fast a body is rotating. A robot uses it to track its orientation as it moves."
 generic: true
+guide: "Compare the number of axes, the fastest rotation it can measure and how quickly its reading drifts while the body is still. A gyroscope alone loses track of orientation over time, so robots pair it with an accelerometer in an IMU. Check where it is mounted, usually in the torso near the body's centre."
+includes:
+  - sensors/l3g4200d
+photo:
+  src: "/images/parts/sensors/gyroscope.webp"
+  page: "https://commons.wikimedia.org/wiki/File:SparkFun_Triple-Axis-Gyro-Breakout_ITG-3200_11977-02.jpg"
+  kind: "example"
+  credit: "SparkFun"
+  licence: "CC BY 2.0"
 aliases:
   - "3-axis gyro"

@@ -4,6 +4,23 @@ kind: sensors
 name: "Depth camera"
 about: "A depth camera measures the distance to each point it sees, giving a 3D image. A robot uses it to judge how far away objects and obstacles are."
 generic: true
+guide: "Compare how it measures depth: stereo cameras compare two views, structured light projects a pattern, time-of-flight times pulses of light. Projected light and time-of-flight can wash out in sunlight, while plain stereo struggles on blank walls. Check the closest and farthest distances it works at, its field of view, and whether it also gives a colour image and has an IMU built in."
+includes:
+  - sensors/gemini-2
+  - sensors/gemini-305
+  - sensors/gemini-336
+  - sensors/oak-ffc-tof-33d
+  - sensors/orbbec-astra-pro
+  - sensors/realsense-d405
+  - sensors/realsense-d435
+  - sensors/realsense-d435i
+  - sensors/zed-mini
+photo:
+  src: "/images/parts/sensors/depth-camera.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Kinect_Sensor_at_E3_2010_(front).jpg"
+  kind: "example"
+  credit: "James Pfaff (litheon)"
+  licence: "CC BY 2.0"
 aliases:
   - "binocular depth camera module"
   - "Chest Depth Camera"

@@ -3,7 +3,8 @@
 // actuators use: the gallery frame and the buying column (maker, name, summary, the link to buy
 // or get it, key figures), then the robots that carry it, what each maker calls it with the
 // source, and where to buy or get it. A part that cannot be bought has the same page; its links
-// go to the repository, docs or download instead of a store.
+// go to the repository, docs or download instead of a store. A generic part (a kind, not a
+// product) adds what to look for and the named parts of its kind; a named part links up to its kind.
 import Base from "../../layouts/Base.astro";
 import ProductTop from "../../components/product/ProductTop.astro";
 import Gallery from "../../components/product/Gallery.astro";
@@ -11,11 +12,13 @@ import LinkPanel from "../../components/product/LinkPanel.astro";
 import EditLine from "../../components/product/EditLine.astro";
 import Section from "../../components/kit/Section.astro";
 import Cards from "../../components/kit/Cards.astro";
+import DataTable from "../../components/kit/DataTable.astro";
 import { parts, shortVendor, type Part } from "../../lib/data";
 import { robotTile } from "../../lib/kit";
-import { PART_KINDS, namedUses, robotsOf } from "../../lib/parts";
+import { PART_KINDS, NAMED_COLUMNS, kindsOf, namedRows, namedUses, robotsOf } from "../../lib/parts";
+import { term } from "../../lib/glossary";
 import { partSummary } from "../../lib/summary";
-import { partHref, partsHref, robotHref } from "../../lib/routes";
+import { partHref, partsHref, robotHref, termHref } from "../../lib/routes";
 
 export function getStaticPaths() {
   return parts.map((p) => ({ params: { parts: p.kind, slug: p.id.split("/")[1] }, props: { p } }));
@@ -40,10 +43,24 @@ const specs = [
   { label: "Named as", value: String(new Set(uses.map((u) => u.entry.label.toLowerCase())).size), unit: uses.length === 1 ? "label" : "labels" },
 ];
 const photo = p.photo;
+// a generic kind: its guide, [[Term]] / [[Term|words]] linked to the glossary (an unknown term fails the build)
+const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+const guide = p.guide && esc(p.guide).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, w) => `<a class="k-term" href="${termHref(term(t).slug)}">${w ?? t}</a>`);
+const named = namedRows(p);
+const kinds = kindsOf(p);
 const path = `data/parts/${p.id}.yaml`;
-// structured data for search: hardware is a product, models and software an application
+// structured data for search: a generic kind is a defined term, hardware a product, models and
+// software an application
 const soft = p.kind === "models" || p.kind === "software";
-const partLd = {
+const partLd = p.generic ? {
+  "@context": "https://schema.org",
+  "@type": "DefinedTerm",
+  name: p.name,
+  description: summary,
+  ...(photo && { image: new URL(photo.src, Astro.site).href }),
+  url: new URL(partHref(p.id), Astro.site).href,
+  inDefinedTermSet: { "@type": "DefinedTermSet", name: k.title, url: new URL(partsHref(p.kind), Astro.site).href },
+} : {
   "@context": "https://schema.org",
   "@type": soft ? "SoftwareApplication" : "Product",
   name: p.name,
@@ -53,7 +70,7 @@ const partLd = {
   url: new URL(partHref(p.id), Astro.site).href,
   ...(links.length && { sameAs: links.map((l) => l.url) }),
 };
-const title = `${p.maker && !p.name.includes(p.maker) ? `${p.maker} ` : ""}${p.name}: robots that ${p.kind === "models" || p.kind === "software" ? "run" : "carry"} it`;
+const title = p.generic ? `${p.name} in robots: what it is and what to look for` : `${p.maker && !p.name.includes(p.maker) ? `${p.maker} ` : ""}${p.name}: robots that ${p.kind === "models" || p.kind === "software" ? "run" : "carry"} it`;
 ---
 
 <Base section={p.kind} edit={path} crumbs={[{ label: k.title, href: partsHref(p.kind) }, p.name]} title={title} description={summary} image={photo?.src}>
@@ -69,9 +86,28 @@ const title = `${p.maker && !p.name.includes(p.maker) ? `${p.maker} ` : ""}${p.n
     compare={{ label: `All ${k.title.toLowerCase()}`, href: partsHref(p.kind) }}
     specs={specs}
     summary={summary}
+    kinds={kinds.map((g) => ({ label: g.name, href: partHref(g.id) }))}
   >
-    <Gallery alt={`${p.maker ? `${p.maker} ` : ""}${p.name}`} photo={photo} />
+    <Gallery alt={`${p.maker ? `${p.maker} ` : ""}${p.name}`} photo={photo} none={p.generic ? "a kind, not one thing to picture" : undefined} />
   </ProductTop>
+
+  {
+    guide && (
+      <>
+        <Section title="What to look for" id="look-for" />
+        <div class="k-read look-for"><p set:html={guide} /></div>
+      </>
+    )
+  }
+
+  {
+    named.length > 0 && (
+      <>
+        <Section title={`Named ${k.title.toLowerCase()}`} id="named-parts" note={`${k.title.toLowerCase()} on record that are this kind`} />
+        <DataTable id="named-parts" label={`Named ${k.title.toLowerCase()}`} columns={NAMED_COLUMNS(k.title)} rows={named} sort={{ key: "robots", dir: "desc" }} />
+      </>
+    )
+  }
 
   {
     robots.length > 0 && (
@@ -114,3 +150,10 @@ const title = `${p.maker && !p.name.includes(p.maker) ? `${p.maker} ` : ""}${p.n
 
   <EditLine path={path} record={p.id} />
 </Base>
+
+<style>
+  .look-for p {
+    max-width: 66ch;
+    margin: 0;
+  }
+</style>

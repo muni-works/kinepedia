@@ -307,6 +307,32 @@ builds both. Coordinates come from `data/places.yaml` (GeoNames, written by `scr
 keyed by the vendor's sourced headquarters value; the land outline is `src/data/land.json`
 (Natural Earth, `scripts/land.ts`). Neither is edited by hand.
 
+## Generic part pages
+
+A part record with `generic: true` is a kind of part (IMU, depth camera, maker's SDK), not a
+product. Its page (`src/pages/[parts]/[slug].astro`) is the same product template as a named
+part's, with two sections between the top block and "Used in":
+
+- **What to look for**: the record's `guide`, two to four sentences of the site's own words on
+  what tells one of the kind from another. Drawn as `.k-read`. `[[Term]]` or `[[Term|words]]`
+  in the text links a glossary term through `term()` in `lib/glossary`, so a missing term fails
+  the build; `guidePlain()` in `lib/parts` strips the markers.
+- **Named <kind>**: the record's `includes` (ids of named parts of the same kind, checked by
+  `scripts/validate.ts`) as a DataTable with the part table's columns less "Named"
+  (`NAMED_COLUMNS`, `namedRows()` in `lib/parts`).
+
+A named part that some generic record includes gets one line under its summary in ProductTop
+(`kinds` prop, from `kindsOf()`): "A kind of: Depth camera, Stereo camera". A generic page's
+title is "<kind> in robots: what it is and what to look for", and its JSON-LD is a
+`DefinedTerm` in the kind's `DefinedTermSet`, not a `Product`.
+
+The gallery shows `photo.kind: example`, a freely licensed Commons picture of a typical one,
+captioned "a typical example · <author>, <licence>". For a model or software kind it is a
+freely licensed diagram where a clear one exists (reinforcement learning loop, transformer,
+pub-sub). Where nothing fits (maker's own model, mobile app) the record has no `photo` and the
+frame stays, lower (2:1), saying "a kind, not one thing to picture" (Gallery's `none` prop), so
+every part page keeps the same layout.
+
 ## Decisions and gaps
 
 - **Vendor map** (`Kit-Map-v2`, `PlaceMap.astro`): built. Dots are sized by actuators plus
