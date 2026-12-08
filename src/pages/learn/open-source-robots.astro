@@ -1,0 +1,126 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import { robots, TYPE_LABEL } from "../../lib/robots";
+import { openRobots, nameOf, rec, actuatorsOf, jointParts, actuatorName, actuatorPrice, priceText, linker } from "../../lib/guides/robot-data";
+import { robotHref, actuatorHref, guideHref } from "../../lib/routes";
+
+const link = linker();
+const total = openRobots.length;
+const docs = (r: (typeof openRobots)[number]) => rec(r).documents ?? [];
+const FORMAT: Record<string, string> = { urdf: "URDF", mjcf: "MJCF", step: "STEP" };
+
+// what each project publishes, as the documents on its record say
+const has = {
+  repo: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.kind === "repository" || d.format === "repository"),
+  sim: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.format === "urdf" || d.format === "mjcf"),
+  cad: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.format === "step"),
+  paper: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.kind === "paper"),
+  manual: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.kind === "manual"),
+};
+const coverage = [
+  { label: "a code repository", key: "repo" },
+  { label: "a robot model for simulation (URDF or MJCF)", key: "sim" },
+  { label: "CAD in STEP", key: "cad" },
+  { label: "a paper", key: "paper" },
+  { label: "a manual or build guide", key: "manual" },
+].map((c) => ({ ...c, count: openRobots.filter(has[c.key as keyof typeof has]).length }));
+
+const published = (r: (typeof openRobots)[number]) => {
+  const out: string[] = [];
+  if (has.repo(r)) out.push("code");
+  const models = [...new Set(docs(r).filter((d) => FORMAT[d.format] && d.format !== "step").map((d) => FORMAT[d.format]))];
+  if (models.length) out.push(models.join(", "));
+  if (has.cad(r)) out.push("STEP CAD");
+  if (has.paper(r)) out.push("paper");
+  if (has.manual(r)) out.push("manual");
+  return out.join(", ");
+};
+
+// the table: every open-source robot, its type, what it publishes and its actuators on record
+const rows = [...openRobots]
+  .sort((a, b) => rec(a).type.localeCompare(rec(b).type) || a.name.localeCompare(b.name))
+  .map((r) => ({
+    name: nameOf(r),
+    href: link(robotHref(r.slug)),
+    type: TYPE_LABEL[rec(r).type],
+    published: published(r),
+    acts: actuatorsOf(r).map((a) => ({ name: actuatorName(a), href: link(actuatorHref(a.id)) })),
+  }));
+
+// the actuators: unit prices only, since the records give no quantities per robot
+const parts = jointParts(openRobots)
+  .map((a) => ({ a, p: actuatorPrice(a), used: openRobots.filter((r) => actuatorsOf(r).some((x) => x.id === a.id)).length }))
+  .sort((x, y) => (x.p && y.p && x.p.currency === y.p.currency ? x.p.amount - y.p.amount : x.p ? -1 : 1));
+const priced = parts.filter((x) => x.p);
+const withActs = openRobots.filter((r) => actuatorsOf(r).length).length;
+
+// robots that publish a simulation model without being open source
+const modelOnly = robots.filter((r) => rec(r).availability.status !== "open_source" && (rec(r).documents ?? []).some((d) => d.format === "urdf" || d.format === "mjcf")).length;
+const types = [...new Set(openRobots.filter((r) => rec(r).type !== "other").map((r) => TYPE_LABEL[rec(r).type]))];
+const some = (k: number, all: number, noun: string) => (k === all ? `Every ${noun}` : `${k} of the ${all} ${noun}s`);
+---
+
+<Guide slug="open-source-robots">
+  <p>An open-source robot is one whose design is published so you can build it yourself. That can mean a full set of mechanical files, electronics, firmware and a parts list, or just the code and a paper describing the machine. This guide lists the {total} open-source robots on record ({types.join(", ")} and more), shows what each one publishes as far as its record says, and gives the price of each actuator they are built from, which is usually the biggest cost of a build.</p>
+
+  <h2>What open covers</h2>
+  <p><T t="Open hardware">Open hardware</T> in the full sense means the design files are published under a licence that lets you build, change and share the robot. In practice projects publish different pieces: software to run it, a robot description for simulation, CAD you can print or machine from, a <T t="Bill of materials (BOM)">bill of materials</T>, firmware for the boards, and a paper or build guide that explains the design.</p>
+  <p>The records keep the documents each project's sources point to. Of the {total} open-source robots, the number that publish each kind:</p>
+  <table>
+    <thead><tr><th>Published</th><th>Robots</th></tr></thead>
+    <tbody>{coverage.map((c) => <tr><td>{c.label}</td><td>{c.count}</td></tr>)}</tbody>
+  </table>
+  <p>A repository can hold far more than its name suggests, from CAD to firmware to a parts list, so open the repository linked on the robot's page to see what it contains. And check its licence: a project published without a licence file is visible, not open in the legal sense, and the author's permission is still needed to reuse it.</p>
+  <p>Publishing a simulation model is not the same as being open source. {modelOnly} robots on record that are sold rather than open publish a URDF or MJCF model, so you can simulate them, but you cannot build one from it.</p>
+
+  <h2>The open-source robots on record</h2>
+  <p>Each robot with what its record's documents cover and the actuators its sources name. The robot's page has the links, the source that calls it open source and the full specs.</p>
+  <table>
+    <thead><tr><th>Robot</th><th>Type</th><th>Published</th><th>Actuators</th></tr></thead>
+    <tbody>
+      {
+        rows.map((x) => (
+          <tr>
+            <td>{x.href ? <a href={x.href}>{x.name}</a> : x.name}</td>
+            <td>{x.type}</td>
+            <td>{x.published || <span class="k-z">·</span>}</td>
+            <td>{x.acts.length ? x.acts.map((a, i) => <>{i > 0 && ", "}{a.href ? <a href={a.href}>{a.name}</a> : a.name}</>) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>The whole list is also in the <a href="/robots/?status=open+source">robots table filtered to open source</a>, beside the robots you can buy.</p>
+
+  <h2>What the actuators cost</h2>
+  <p>{some(withActs, total, "project")} {withActs === 1 ? "names" : "name"} actuators that have records here. Many open designs are built around off-the-shelf <a href="/actuators/">actuators</a> sold by the unit, which makes them easier to build than designs with custom motors, and makes the actuator count the main line in the budget. The lowest price on record for each:</p>
+  <table>
+    <thead><tr><th>Actuator</th><th>Open robots using it</th><th>Lowest price</th></tr></thead>
+    <tbody>
+      {
+        parts.map((x) => (
+          <tr>
+            <td>{actuatorName(x.a)}</td>
+            <td>{x.used}</td>
+            <td>{x.p ? priceText(x.p) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>{some(priced.length, parts.length, "actuator")} here {priced.length === 1 ? "has" : "have"} a price on record. These are unit prices: the records do not say how many of each a robot uses, so multiply by the joint count in the project's own parts list. Shipping, spares for the ones you will burn out while tuning, and a power supply that can feed every joint at once add to it. The actuator's page lists every listing with its seller and date.</p>
+
+  <h2>Building against buying</h2>
+  <p>Building an open robot is cheaper than buying a finished one only if your time is free. Beyond the actuators you need a frame (printed, machined or welded), a computer, a battery and its charger, wiring and connectors, and usually a few rounds of reprinting parts that crack. Then comes the work no parts list covers: calibrating each joint, tuning the controllers, and getting the published software to run on your build, which may differ from the authors' in small ways that matter.</p>
+  <p>What you get in return is a robot you understand completely and can repair, change and extend without asking anyone. For a lab that will modify the hardware, or a course that teaches how robots are built, that is worth more than the time. For a team that needs a working robot to run software on next month, a finished one, perhaps with an <T t="EDU edition">EDU edition</T> for programming access, is usually the better buy.</p>
+
+  <h2>Before you build one</h2>
+  <ul>
+    <li><strong>Check what is really published.</strong> Code without CAD, or CAD without a parts list, can leave weeks of reverse engineering.</li>
+    <li><strong>Check the licence.</strong> Hardware and software can carry different licences, and some forbid commercial use.</li>
+    <li><strong>Check the actuators can still be bought.</strong> A design built around a discontinued servo is hard to reproduce. <a href="/learn/choosing-an-actuator/">How to choose an actuator</a> helps when you need a substitute.</li>
+    <li><strong>Check who else has built it.</strong> A project with community builds, issues answered and forks is much easier to finish than a paper's one-off.</li>
+  </ul>
+  <p>If you would rather buy than build, <a href={guideHref("robot-availability")}>robot availability explained</a> covers what on sale and preorder mean, and some open projects are also sold as kits.</p>
+</Guide>

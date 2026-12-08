@@ -1,0 +1,155 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import { humanoids, nameOf, usd, lowest, priceText, isReseller, noteHead, spec, n, linker } from "../../lib/guides/robot-data";
+import { median } from "../../lib/stats";
+import { money } from "../../lib/price";
+import { robotHref, guideHref } from "../../lib/routes";
+
+const link = linker();
+const priced = humanoids.filter((r) => r.record!.prices?.length);
+const inUsd = priced.filter((r) => usd(r) !== undefined).sort((a, b) => usd(a)! - usd(b)!);
+const other = priced.filter((r) => usd(r) === undefined);
+const med = inUsd.length ? median(inUsd.map((r) => usd(r)!)) : NaN;
+
+// price bands on the lowest dollar price, the same figure the robots table filters on
+const BANDS = [
+  { label: "under $10000", min: 0, max: 10000 },
+  { label: "$10000 to $30000", min: 10000, max: 30000 },
+  { label: "$30000 to $60000", min: 30000, max: 60000 },
+  { label: "$60000 to $100000", min: 60000, max: 100000 },
+  { label: "$100000 and over", min: 100000, max: Infinity },
+];
+const bands = BANDS.map((b) => {
+  const rs = inUsd.filter((r) => usd(r)! >= b.min && usd(r)! < b.max);
+  return { ...b, rs, examples: rs.slice(0, 3).map((r) => ({ name: nameOf(r), href: link(robotHref(r.slug)), price: money(usd(r)!, "USD") })) };
+});
+const bandHref = (b: (typeof BANDS)[number]) => `/robots/?type=humanoid&price_min=${b.min}${Number.isFinite(b.max) ? `&price_max=${b.max}` : ""}`;
+
+// low end against high end: medians of the robots below $20000 and above $50000
+const lowEnd = inUsd.filter((r) => usd(r)! < 20000);
+const highEnd = inUsd.filter((r) => usd(r)! >= 50000);
+const med1 = (rs: typeof inUsd, key: string) => {
+  const v = rs.map((r) => spec(r, key)).filter((x): x is number => x !== undefined);
+  return v.length ? n(median(v)) : "";
+};
+const compare = [
+  { label: "Height (cm)", key: "height_mm" },
+  { label: "Mass (kg)", key: "mass_kg" },
+  { label: "Degrees of freedom", key: "dof" },
+  { label: "Payload (kg)", key: "payload_kg" },
+].map((c) => ({ ...c, low: med1(lowEnd, c.key), high: med1(highEnd, c.key) }));
+
+// what the price notes say, every listing on every humanoid
+const listings = priced.flatMap((r) => r.record!.prices!.map((p) => ({ r, p })));
+const NOTES = [
+  { label: "tax or VAT named", test: (x: (typeof listings)[number]) => /\btax|VAT/i.test(`${x.p.note ?? ""} ${x.p.quote ?? ""}`) },
+  { label: "shipping named", test: (x: (typeof listings)[number]) => /shipping/i.test(`${x.p.note ?? ""} ${x.p.quote ?? ""}`) },
+  { label: "from a reseller", test: (x: (typeof listings)[number]) => isReseller(x.r.record!, x.p) || /reseller/i.test(x.p.note ?? "") },
+  { label: "estimated or reservation", test: (x: (typeof listings)[number]) => /estimat|reserv/i.test(x.p.note ?? "") },
+  { label: "backordered", test: (x: (typeof listings)[number]) => x.p.availability === "backorder" || /backorder/i.test(x.p.note ?? "") },
+  { label: "subscription", test: (x: (typeof listings)[number]) => /subscription/i.test(x.p.note ?? "") },
+].map((k) => {
+  const hits = listings.filter(k.test);
+  const robots = [...new Map(hits.map((h) => [h.r.slug, h.r])).values()];
+  return { label: k.label, count: hits.length, robots: robots.length, example: robots[0] ? { name: nameOf(robots[0]), href: link(robotHref(robots[0].slug)) } : null };
+}).filter((k) => k.count);
+
+// editions: humanoids with more than one price in the same currency, widest spread first
+const spreads = priced
+  .map((r) => {
+    const own = r.record!.prices!.filter((p) => !isReseller(r.record!, p) && !/reseller/i.test(p.note ?? ""));
+    const ps = own.filter((p) => p.currency === own[0]?.currency && p.note);
+    const lo = ps.reduce((a, b) => (b.amount < a.amount ? b : a), ps[0]);
+    const hi = ps.reduce((a, b) => (b.amount > a.amount ? b : a), ps[0]);
+    return { r, count: ps.length, lo, hi, ratio: ps.length > 1 ? hi.amount / lo.amount : 1 };
+  })
+  .filter((x) => x.count > 1 && x.ratio > 1)
+  .sort((a, b) => b.ratio - a.ratio);
+const multi = spreads.length;
+const top = spreads.slice(0, 4).map((x) => ({ ...x, href: link(robotHref(x.r.slug)) }));
+const cheapest = inUsd[0];
+const dearest = inUsd[inUsd.length - 1];
+const cheapHref = cheapest ? link(robotHref(cheapest.slug)) : null;
+const dearHref = dearest ? link(robotHref(dearest.slug)) : null;
+const otherRows = other.map((r) => ({ name: nameOf(r), href: link(robotHref(r.slug)), price: priceText(lowest(r)) }));
+---
+
+<Guide slug="humanoid-robot-cost">
+  <p>Humanoid robot prices now span two orders of magnitude, from small robots sold for teaching to full-size machines priced like industrial equipment. This guide sorts the humanoids on record by their sourced prices, shows what tends to change as the price goes up, and goes through what a listed price leaves out. Every price here comes from a maker's page or a shop listing on record, with its date on the robot's page.</p>
+
+  <h2>Price bands</h2>
+  <p>{priced.length} of the {humanoids.length} humanoids on record have a sourced price, {inUsd.length} of them in US dollars. The table sorts those by their lowest dollar price, the same figure the <a href="/robots/?type=humanoid&sort=price&dir=asc">humanoids table, cheapest first</a> uses. The median is {Number.isNaN(med) ? "not known" : money(med, "USD")}{cheapest && dearest && <>, the lowest is the {cheapHref ? <a href={cheapHref}>{nameOf(cheapest)}</a> : nameOf(cheapest)} at {money(usd(cheapest)!, "USD")} and the highest the {dearHref ? <a href={dearHref}>{nameOf(dearest)}</a> : nameOf(dearest)} at {money(usd(dearest)!, "USD")}</>}.</p>
+  <table>
+    <thead><tr><th>Lowest price</th><th>Humanoids</th><th>Cheapest in the band</th></tr></thead>
+    <tbody>
+      {
+        bands.map((b) => (
+          <tr>
+            <td>{b.rs.length ? <a href={bandHref(b)}>{b.label}</a> : b.label}</td>
+            <td>{b.rs.length}</td>
+            <td>{b.examples.length ? b.examples.map((e, i) => <>{i > 0 && ", "}{e.href ? <a href={e.href}>{e.name}</a> : e.name}{" "}{e.price}</>) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  {otherRows.length > 0 && <p>Priced only in another currency, so left out of the bands rather than converted: {otherRows.map((o, i) => <>{i > 0 && ", "}{o.href ? <a href={o.href}>{o.name}</a> : o.name}{" "}from {o.price}</>)}.</p>}
+
+  <h2>Low-cost against industrial humanoids</h2>
+  <p>The cheapest humanoids are mostly small: built for classrooms, research labs and hobbyists, light enough to carry and to survive falls, with hobby-grade or small <a href="/actuators/">actuators</a> and modest computers. Above them come full-size research platforms, priced for universities and companies writing their own software. At the top are robots aimed at factories and warehouses, where the price buys higher payloads, longer run times, safety certification, service contracts and integration help as much as hardware.</p>
+  <p>Medians of the humanoids on record under $20000 ({lowEnd.length}) and at $50000 or more ({highEnd.length}), where they state the spec:</p>
+  <table>
+    <thead><tr><th>Spec</th><th>Under $20000</th><th>$50000 and over</th></tr></thead>
+    <tbody>
+      {compare.map((c) => <tr><td>{c.label}</td><td>{c.low || <span class="k-z">·</span>}</td><td>{c.high || <span class="k-z">·</span>}</td></tr>)}
+    </tbody>
+  </table>
+  <p>Price tracks size more than anything else, because a bigger robot needs stronger joints, and joint <a href="/learn/torque-density/">torque density</a> is what costs money. Two robots of similar size can still differ widely in price when one includes hands, a developer computer or a support contract and the other does not, which is the subject of the next two sections.</p>
+
+  <h2>Editions change the price</h2>
+  <p>{multi} of the priced humanoids list more than one price from the maker or its own store, usually because it sells several editions. The gap between the cheapest and the dearest edition of the same robot can be large:</p>
+  <table>
+    <thead><tr><th>Robot</th><th>Lowest</th><th>Highest</th></tr></thead>
+    <tbody>
+      {
+        top.map((x) => (
+          <tr>
+            <td>{x.href ? <a href={x.href}>{nameOf(x.r)}</a> : nameOf(x.r)}</td>
+            <td>{priceText(x.lo)} <span class="k-lbl">{noteHead(x.lo)}</span></td>
+            <td>{priceText(x.hi)} <span class="k-lbl">{noteHead(x.hi)}</span></td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>The higher editions usually add a second computer for your own code, extra cameras or lidar, <T t="Dexterous hand">dexterous hands</T> and SDK access. An <T t="EDU edition">EDU edition</T> is often listed as "contact sales" with no price at all. <a href={guideHref("robot-editions")}>Base vs EDU editions</a> goes through what each tier lets you program.</p>
+
+  <h2>What a listed price leaves out</h2>
+  <p>A price on a maker's page is rarely what lands on your invoice. The records keep each listing's own notes, and across the {listings.length} humanoid listings on record they say:</p>
+  <table>
+    <thead><tr><th>The listing</th><th>Listings</th><th>Robots</th><th>For example</th></tr></thead>
+    <tbody>
+      {
+        NOTES.map((k) => (
+          <tr>
+            <td>{k.label}</td>
+            <td>{k.count}</td>
+            <td>{k.robots}</td>
+            <td>{k.example ? (k.example.href ? <a href={k.example.href}>{k.example.name}</a> : k.example.name) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>Tax and shipping.</strong> Some listings exclude both, while many European prices include VAT; the note on each listing says which. Import duty on a crate this size can be a real share of the total.</li>
+    <li><strong><T t="Reseller listing">Reseller listings</T>.</strong> Where no maker price is published, the price comes from a shop that sells it. These can differ a lot from what the maker would quote and sometimes conflict with each other.</li>
+    <li><strong>Estimates and deposits.</strong> A robot on <T t="Preorder">preorder</T> often shows an estimated price and a reservation fee, not a final price.</li>
+    {NOTES.some((k) => k.label === "subscription") && <li><strong>Subscriptions.</strong> Some robots need a monthly plan for their AI features on top of the purchase price, and the listing says so.</li>}
+    <li><strong>The rest of the setup.</strong> Spare batteries, a charging dock, a safety gantry for testing, hands, and the developer computer are often sold separately.</li>
+  </ul>
+  <h2>How the prices here are kept</h2>
+  <p>Each price on the site is a listing: an amount, a currency, who sells it and the date it was read, with the words of the page it came from. A robot with several listings shows the lowest in US dollars, and the robots table filters and sorts on that same figure. Prices in euros, yuan or other currencies are kept as listed and never converted, because exchange rates move and a converted figure would look more exact than it is. Listings go out of date, often within months for robots this new, so treat the date beside each one as part of the price. If you find a newer price, the robot page's edit link shows how to add it.</p>
+  <p>Before you compare two robots on price, check each robot's page for what the listing includes, and ask the maker for a quote with shipping and the options you need. <a href={guideHref("how-to-choose-a-humanoid-robot")}>How to choose a humanoid robot</a> covers the specs worth paying for.</p>
+</Guide>
