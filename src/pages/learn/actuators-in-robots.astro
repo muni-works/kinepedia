@@ -4,6 +4,8 @@
 // lib/systems; torque is the site's headline figure (lib/headline).
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import JointTorqueFigure from "../../components/learn/JointTorqueFigure.astro";
+import PairingMapFigure from "../../components/learn/PairingMapFigure.astro";
 import { actuatorHref, guideHref, vendorHref } from "../../lib/routes";
 import { shortVendor, vendorSlug } from "../../lib/data";
 import { usedIn } from "../../lib/product";
@@ -77,6 +79,7 @@ const bigTable = L("/actuators/?peak_min=50&sort=peak&dir=desc");
 
   <h2>Actuators and the robots they are in</h2>
   <p>The same pairings read the other way. One actuator in many robots usually means a cheap, well-documented unit that open-source and research projects share.</p>
+  <PairingMapFigure />
   <table>
     <thead><tr><th>Actuator</th><th>Robots</th></tr></thead>
     <tbody>
@@ -93,6 +96,7 @@ const bigTable = L("/actuators/?peak_min=50&sort=peak&dir=desc");
   <p>The joints of a legged robot do very different work, and makers choose actuators to match. Hips and knees carry the body's weight and absorb every landing, so they get the largest motors with the most <T t="Peak torque">peak torque</T>. Legged robots favour <a href={guideHref("quasi-direct-drive")}>quasi-direct drive</a> actuators here: a big motor and a low gear ratio, so the joint can be pushed back without damage and its torque can be read from motor current. Ankles need high torque too, but sit far from the body, where every gram swings with the leg, so some designs drive them from motors higher up through rods or cables.</p>
   <p>Further out, loads fall and precision matters more. Shoulders and elbows carry the arm and whatever it holds; wrists carry only the hand and the payload, so they use smaller, lighter units, and a gripper often runs on the smallest motor in the robot. Industrial-style arms tend to put high-ratio <T t="Harmonic drive">harmonic drives</T> in these joints for their lack of play, a trade the guide to <a href={guideHref("gear-types")}>gear types</a> explains. A neck only points the head, so it gets a small servo.</p>
   <p>The records show the same pattern. Grouping each linked actuator by the joints its sources name, and taking the site's headline torque for each (peak torque, or stall torque where no peak is published):</p>
+  <JointTorqueFigure />
   <table>
     <thead><tr><th>Joints named</th><th>Actuators</th><th>Median top torque</th><th>Range</th></tr></thead>
     <tbody>

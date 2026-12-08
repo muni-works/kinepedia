@@ -162,7 +162,7 @@ export const batteryRows = () => {
     .sort((a, b) => (b.h?.value ?? -1) - (a.h?.value ?? -1) || robotName(a.robot).localeCompare(robotName(b.robot)));
 };
 /** runtime claims whose wording or note names what the robot was doing */
-const ACTIVITY = /walk|stand|static|load|idle|stand-by|active|normal use|continuous|operation|autonomy/i;
+const ACTIVITY = /walk|stand|static|load|idle|stand-by|active|normal use|continuous/i;
 export const runtimeConditionsStated = () => claimRows("runtime_h").filter((r) => ACTIVITY.test(`${r.wording} ${r.note ?? ""} ${r.quote ?? ""}`));
 
 // ---------- payload ----------
@@ -207,4 +207,34 @@ export const ABOUT = {
     ]),
   battery: () => uniq(["/robots/", ...batteryRows().map((r) => robotPath(r.robot))]),
   payload: () => uniq(["/robots/", ...claimRows("payload_kg").map((r) => robotPath(r.robot))]),
+};
+
+// ---------- figure helpers ----------
+
+/** a log10 scale from [lo, hi] onto [a, b] */
+export const logScale = (lo: number, hi: number, a: number, b: number) => (v: number) => a + ((Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo))) * (b - a);
+/** a linear scale from [lo, hi] onto [a, b] */
+export const linScale = (lo: number, hi: number, a: number, b: number) => (v: number) => a + ((v - lo) / (hi - lo)) * (b - a);
+/** dots at x positions, stacked into levels where they would overlap (gap in px) */
+export const stack = <T>(items: T[], x: (t: T) => number, gap = 11) => {
+  const placed: { x: number; level: number }[] = [];
+  return items.map((t) => {
+    const at = x(t);
+    let level = 0;
+    while (placed.some((q) => Math.abs(q.x - at) < gap && q.level === level)) level++;
+    placed.push({ x: at, level });
+    return { item: t, x: at, level };
+  });
+};
+/** round tick values for a log axis between lo and hi: 1, 2, 5 × powers of ten */
+export const logTicks = (lo: number, hi: number) => {
+  const out: number[] = [];
+  for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) for (const m of [1, 2, 5]) out.push(m * 10 ** e);
+  return out.filter((v) => v >= lo * 0.999 && v <= hi * 1.001);
+};
+/** the nearest 1, 2, 5 × 10^n at or below lo and at or above hi, for a log axis */
+export const logBounds = (lo: number, hi: number) => {
+  const steps = (e: number) => [1, 2, 5].map((m) => m * 10 ** e);
+  const cands = Array.from({ length: 12 }, (_, i) => steps(i - 4)).flat();
+  return { lo: Math.max(...cands.filter((v) => v <= lo)), hi: Math.min(...cands.filter((v) => v >= hi)) };
 };
