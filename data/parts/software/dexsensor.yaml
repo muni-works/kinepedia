@@ -2,5 +2,16 @@ schema_version: 0
 id: software/dexsensor
 kind: software
 name: "dexsensor"
+maker: "Dexmate"
+about: "dexsensor is Dexmate's sensor software for its Vega robots, installed on the robot's Jetson computers, that launches and configures the cameras and LiDARs. Robots use it to stream camera and LiDAR data so programs using Dexmate's dexcontrol library can read their sensors."
+links:
+  - kind: docs
+    label: "Dexmate"
+    url: "https://platform.dexmate.ai/hub/manual/2a20fec5-c490-4449-ad79-43802a7209c2"
+# no logo or screenshot of its own; this is the maker Dexmate's logo
+photo:
+  src: "/images/parts/software/dexsensor.webp"
+  page: "https://www.dexmate.ai/"
+  kind: logo
 aliases:
   - "dexsensor"
