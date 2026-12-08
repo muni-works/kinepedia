@@ -19,7 +19,7 @@ import { topTorque, torqueDensity } from "../../lib/headline";
 import { roundText } from "../../lib/round";
 import { lowestUsd, money } from "../../lib/price";
 import { ACTUATOR_COLUMNS, ACTUATOR_SORT, actuatorRows } from "../../lib/tables";
-import { compareHref, VENDORS } from "../../lib/routes";
+import { ACTUATORS, actuatorHref, compareHref, ROBOTS, robotHref, VENDORS } from "../../lib/routes";
 import { robotsOf } from "../../lib/robots";
 import { robotTile, type KeySpec } from "../../lib/kit";
 
@@ -168,13 +168,13 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
     )
   }
 
+  <GuidesAbout path={Astro.url.pathname} also={[[...robots.map((r) => robotHref(r.slug)), ...items.map((a) => actuatorHref(a.id))], [...(robots.length ? [ROBOTS] : []), ...(items.length ? [ACTUATORS] : [])]]} />
   <History kind="vendor" id={slug} />
 
   <div class="meta">
     <PageMeta path={`data/vendors/${slug}.yaml`} record={slug} />
   </div>
   <HoverCard />
-  <GuidesAbout path={Astro.url.pathname} />
 </Base>
 
 <style>
