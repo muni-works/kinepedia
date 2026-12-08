@@ -1,6 +1,7 @@
 ---
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import PriceLadder from "../../components/learn/robots/PriceLadder.astro";
 import { humanoids, nameOf, usd, lowest, priceText, isReseller, noteHead, spec, n, linker } from "../../lib/guides/robot-data";
 import { median } from "../../lib/stats";
 import { money } from "../../lib/price";
@@ -82,6 +83,7 @@ const NOTES = [
 
   <h2>Price bands</h2>
   <p>{priced.length} of the {humanoids.length} humanoids on record have a sourced price, {inUsd.length} of them in US dollars. The table sorts those by their lowest dollar price, the same figure the <a href="/robots/?type=humanoid&sort=price&dir=asc">humanoids table, cheapest first</a> uses. The median is {Number.isNaN(med) ? "not known" : money(med, "USD")}{cheapest && dearest && <>, the lowest is the {cheapHref ? <a href={cheapHref}>{nameOf(cheapest)}</a> : nameOf(cheapest)} at {money(usd(cheapest)!, "USD")} and the highest the {dearHref ? <a href={dearHref}>{nameOf(dearest)}</a> : nameOf(dearest)} at {money(usd(dearest)!, "USD")}</>}.</p>
+  <PriceLadder edges={BANDS.map((b) => b.min).filter((m) => m > 0)} />
   <table>
     <thead><tr><th>Lowest price</th><th>Humanoids</th><th>Cheapest in the band</th></tr></thead>
     <tbody>

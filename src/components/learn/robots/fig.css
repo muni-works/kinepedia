@@ -1,0 +1,89 @@
+/* Shared look for the "Buying a robot" guide figures (components/learn/robots). Pilot Light: ink on
+   paper, no rounded corners, categories in fill, outline or hatch, orange only on hover and focus.
+   Every figure renders all its states in HTML; its script only hides, shows and fills the readout. */
+
+.rf {
+  margin: 28px 0 32px;
+}
+.rf-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  font: 400 12px/20px var(--mono);
+  color: var(--label);
+}
+.rf-tools .rf-lab {
+  margin-right: 4px;
+}
+.rf-btn {
+  border: 1px solid var(--hi);
+  background: none;
+  padding: 2px 8px;
+  font: 500 12px/18px var(--mono);
+  color: var(--label);
+  cursor: pointer;
+}
+.rf-btn[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.rf-btn:hover,
+.rf-btn:focus-visible {
+  border-color: var(--sel);
+  color: var(--sel);
+  outline: none;
+}
+.rf-btn[aria-pressed="true"]:hover,
+.rf-btn[aria-pressed="true"]:focus-visible {
+  color: var(--bg);
+  background: var(--sel);
+}
+/* the line under a figure that says what is picked */
+.rf-out {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--text);
+  background: var(--surface);
+  font: 400 13px/20px var(--mono);
+  color: var(--label);
+}
+.rf-out b {
+  color: var(--text);
+  font-weight: 600;
+}
+.rf-out a {
+  color: var(--text);
+}
+.rf-cap {
+  margin-top: 10px;
+  font: 400 13px/20px var(--mono);
+  color: var(--label);
+}
+.rf-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 14px;
+}
+/* a mark that is a button: a dot, a bar, a square */
+.rf-mark {
+  cursor: pointer;
+}
+.rf-mark:focus-visible {
+  outline: 2px solid var(--sel);
+  outline-offset: 1px;
+}
+.rf [hidden] {
+  display: none !important;
+}
+.rf .dim {
+  opacity: 0.18;
+}
+/* hatch for a second category in ink */
+.rf-hatch {
+  background: repeating-linear-gradient(135deg, var(--text) 0 1.5px, transparent 1.5px 5px);
+}

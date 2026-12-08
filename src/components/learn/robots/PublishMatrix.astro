@@ -1,0 +1,158 @@
+---
+// The open-source robots against what each publishes, as the documents on its record say, plus
+// whether its actuators have a price on record. The column buttons keep only the robots that
+// publish that thing. Built from the robot and actuator records.
+import "./fig.css";
+import { openRobots, nameOf, rec, actuatorsOf, actuatorPrice, priceText } from "../../../lib/guides/robot-data";
+import { TYPE_LABEL } from "../../../lib/robots";
+
+type R = (typeof openRobots)[number];
+const docs = (r: R) => rec(r).documents ?? [];
+const COLS: { key: string; label: string; test: (r: R) => boolean }[] = [
+  { key: "code", label: "code", test: (r) => docs(r).some((d) => d.kind === "repository" || d.format === "repository") },
+  { key: "sim", label: "sim model", test: (r) => docs(r).some((d) => d.format === "urdf" || d.format === "mjcf") },
+  { key: "cad", label: "STEP CAD", test: (r) => docs(r).some((d) => d.format === "step") },
+  { key: "paper", label: "paper", test: (r) => docs(r).some((d) => d.kind === "paper") },
+  { key: "manual", label: "manual", test: (r) => docs(r).some((d) => d.kind === "manual") },
+  { key: "priced", label: "priced joints", test: (r) => actuatorsOf(r).some((a) => actuatorPrice(a)) },
+];
+const rows = [...openRobots]
+  .map((r) => {
+    const has = COLS.filter((c) => c.test(r)).map((c) => c.key);
+    const prices = actuatorsOf(r).map(actuatorPrice).filter((p): p is NonNullable<typeof p> => !!p && p.currency === "USD");
+    const cheapest = prices.sort((a, b) => a.amount - b.amount)[0];
+    return { r, has, cheapest };
+  })
+  .sort((a, b) => b.has.length - a.has.length || a.r.name.localeCompare(b.r.name));
+const count = (k: string) => rows.filter((x) => x.has.includes(k)).length;
+---
+
+<figure class="rf pm" data-rf="publish">
+  <div class="grid" role="table" aria-label={`What ${rows.length} open-source robots publish`}>
+    <div class="tr hd" role="row">
+      <span class="nm" role="columnheader">robot</span>
+      {
+        COLS.map((c) => (
+          <button type="button" class="rf-btn col" aria-pressed="false" data-col={c.key} role="columnheader" title={`Keep only robots with ${c.label}`}>
+            <span>{c.label}</span>
+            <span class="n">{count(c.key)}</span>
+          </button>
+        ))
+      }
+    </div>
+    {
+      rows.map((x) => (
+        <div class="tr" role="row" data-has={x.has.join(" ")}>
+          <span class="nm" role="cell">
+            {nameOf(x.r)}
+            <small>{TYPE_LABEL[rec(x.r).type]}</small>
+          </span>
+          {COLS.map((c) => (
+            <span role="cell" class:list={["c", { on: x.has.includes(c.key) }]} aria-label={x.has.includes(c.key) ? "yes" : "no"}>
+              {c.key === "priced" && x.cheapest ? <em>from {priceText(x.cheapest)}</em> : null}
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <figcaption class="rf-cap">A filled square means the record lists that kind of document; "priced joints" means at least one of the robot's actuators has a price on record, and gives the cheapest. A repository can hold CAD, firmware or a parts list too. Tap a column to keep only the robots that have it.</figcaption>
+</figure>
+
+<style>
+  .grid {
+    display: grid;
+    border-top: 1px solid var(--text);
+  }
+  .tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    align-items: center;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .hd {
+    align-items: stretch;
+    border-bottom-color: var(--text);
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 2px;
+    font-size: 11px;
+    line-height: 14px;
+    text-align: center;
+  }
+  .col .n {
+    font-weight: 400;
+    opacity: 0.8;
+  }
+  .nm {
+    font: 400 13px/18px var(--sans);
+    color: var(--text);
+  }
+  .nm small {
+    display: block;
+    font: 400 11px/14px var(--mono);
+    color: var(--label);
+  }
+  .c {
+    height: 22px;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .c.on {
+    background: var(--text);
+    border-color: var(--text);
+  }
+  .c em {
+    font: 500 10px/12px var(--mono);
+    font-style: normal;
+    color: var(--bg);
+  }
+  .tr.out {
+    display: none;
+  }
+  @media (max-width: 560px) {
+    .tr {
+      grid-template-columns: minmax(0, 1.3fr) repeat(6, minmax(0, 1fr));
+      gap: 2px;
+    }
+    .col {
+      font-size: 10px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      flex-direction: row;
+      gap: 4px;
+      padding: 6px 0;
+    }
+    .nm {
+      font-size: 12px;
+    }
+    .c em {
+      font-size: 9px;
+      letter-spacing: -0.3px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rf="publish"]').forEach((fig) => {
+    const btns = [...fig.querySelectorAll<HTMLButtonElement>(".col")];
+    const rows = [...fig.querySelectorAll<HTMLElement>(".tr:not(.hd)")];
+    btns.forEach((b) =>
+      b.addEventListener("click", () => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+        const need = btns.filter((x) => x.getAttribute("aria-pressed") === "true").map((x) => x.dataset.col!);
+        rows.forEach((r) => {
+          const has = (r.dataset.has ?? "").split(" ");
+          r.classList.toggle("out", !need.every((k) => has.includes(k)));
+        });
+      }),
+    );
+  });
+</script>

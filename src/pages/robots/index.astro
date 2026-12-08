@@ -1,6 +1,7 @@
 ---
 // Every robot in the database, on the table-page template (board Robots-v2): title, filter bar,
 // the chart band, then the table. Rows, facets and points come from lib/tables.
+import GuidesAbout from "../../components/learn/GuidesAbout.astro";
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
@@ -29,6 +30,7 @@ const ranges = ROBOT_FACETS.filter((f) => f.kind === "range").map((f) => f.key);
   <div class="tp-table">
     <DataTable id="robots" label="Robots" columns={ROBOT_COLUMNS} rows={rows} sort={ROBOT_SORT} />
   </div>
+  <GuidesAbout path={Astro.url.pathname} />
 </Base>
 
 <style>

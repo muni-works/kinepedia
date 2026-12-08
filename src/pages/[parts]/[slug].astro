@@ -5,6 +5,7 @@
 // source, and where to buy or get it. A part that cannot be bought has the same page; its links
 // go to the repository, docs or download instead of a store. A generic part (a kind, not a
 // product) adds what to look for and the named parts of its kind; a named part links up to its kind.
+import GuidesAbout from "../../components/learn/GuidesAbout.astro";
 import Base from "../../layouts/Base.astro";
 import ProductTop from "../../components/product/ProductTop.astro";
 import Gallery from "../../components/product/Gallery.astro";
@@ -153,6 +154,7 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
     <LinkPanel title={buy ? "Where to buy" : "Where to get it"} rows={rows} />
   </div>
 
+  <GuidesAbout path={Astro.url.pathname} />
   <EditLine path={path} record={p.id} />
 </Base>
 

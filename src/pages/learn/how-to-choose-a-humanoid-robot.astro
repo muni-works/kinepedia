@@ -1,6 +1,7 @@
 ---
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import SpecLineup from "../../components/learn/robots/SpecLineup.astro";
 import { humanoids, nameOf, spec, spread, specNote, n } from "../../lib/guides/robot-data";
 import { robotHref, partHref, guideHref } from "../../lib/routes";
 import { AVAILABILITY_WORD } from "../../lib/robots";
@@ -33,6 +34,7 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
 
 <Guide slug="how-to-choose-a-humanoid-robot">
   <p>A <T t="Humanoid">humanoid</T> is the hardest robot to compare from a spec sheet. Two machines of the same height can differ widely in mass, in the number of joints and in what their arms can lift, and the figures that matter most for real work, like how long it runs and how well its hands grip, are the ones makers state least often. This guide goes through each spec in turn, says what it tells you, and shows the range across the {total} humanoids on record. The <a href="/robots/?type=humanoid">humanoid robots table</a> has every one of them, with prices and sources.</p>
+  <SpecLineup />
 
   <h2>Height and mass</h2>
   <p><T t="Height">Height</T> decides what a humanoid can reach and what spaces it fits. A full-size robot can work at a kitchen counter or a factory shelf built for people; a small one is easier to ship, cheaper to repair when it falls, and safer to stand next to. Of the humanoids on record, {s.height_mm.count} state a height, from {unit("height_mm", s.height_mm.min)} to {unit("height_mm", s.height_mm.max)}, with a median of {unit("height_mm", s.height_mm.median)}.</p>
