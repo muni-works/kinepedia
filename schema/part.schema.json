@@ -4,33 +4,126 @@
   "description": "A chip, sensor, AI model or piece of software that robots carry. The record only gives the part one name; what is known about it is on the robot records that name it.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "id", "kind", "name", "aliases"],
+  "required": [
+    "schema_version",
+    "id",
+    "kind",
+    "name",
+    "aliases"
+  ],
   "properties": {
-    "schema_version": { "const": 0 },
-    "id": { "type": "string", "pattern": "^(chips|sensors|models|software)/[a-z0-9-]+$", "description": "<kind>/<slug>. Must equal the file path under data/parts/." },
-    "kind": { "enum": ["chips", "sensors", "models", "software"] },
-    "name": { "type": "string", "description": "The part's usual name, without its maker. For a generic part, the plain name of the kind." },
-    "maker": { "type": "string", "description": "Who makes it, when a robot's source says." },
-    "about": { "type": "string", "description": "One or two plain sentences: what the part is and what a robot uses it for. For a named product, only what its maker's own page says; for a generic kind, the ordinary meaning of the term." },
-    "generic": { "const": true, "description": "Set when this is a kind of part and not one product: sources say only \"IMU\" or \"depth camera\" without a make or model." },
+    "schema_version": {
+      "const": 0
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(chips|sensors|models|software)/[a-z0-9-]+$",
+      "description": "<kind>/<slug>. Must equal the file path under data/parts/."
+    },
+    "kind": {
+      "enum": [
+        "chips",
+        "sensors",
+        "models",
+        "software"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "description": "The part's usual name, without its maker. For a generic part, the plain name of the kind."
+    },
+    "maker": {
+      "type": "string",
+      "description": "Who makes it, when a robot's source says."
+    },
+    "about": {
+      "type": "string",
+      "description": "One or two plain sentences: what the part is and what a robot uses it for. For a named product, only what its maker's own page says; for a generic kind, the ordinary meaning of the term."
+    },
+    "generic": {
+      "const": true,
+      "description": "Set when this is a kind of part and not one product: sources say only \"IMU\" or \"depth camera\" without a make or model."
+    },
     "links": {
       "type": "array",
-      "description": "Where to buy or get the part: the maker's own store or product page, its repository, docs or download. Maker's own pages only.",
+      "description": "Where to buy or get the part: the maker's own store or product page, its repository, docs or download. A buy link may also go to a reseller, marked reseller: true.",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["kind", "label", "url"],
+        "required": [
+          "kind",
+          "label",
+          "url"
+        ],
         "properties": {
-          "kind": { "enum": ["buy", "page", "repo", "docs", "download"] },
-          "label": { "type": "string", "description": "Who or what the link is, e.g. \"NVIDIA\" or \"GitHub\"." },
-          "url": { "type": "string", "format": "uri" }
+          "kind": {
+            "enum": [
+              "buy",
+              "page",
+              "repo",
+              "docs",
+              "download"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "description": "Who or what the link is, e.g. \"NVIDIA\" or \"GitHub\"."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "reseller": {
+            "const": true,
+            "description": "Set on a buy link that goes to a reseller and not the maker's own store."
+          }
+        }
+      }
+    },
+    "photo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src",
+        "page"
+      ],
+      "description": "One picture of the part, shown on its page.",
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^/images/parts/(chips|sensors|models|software)/[a-z0-9-]+\\.(webp|svg|png)$",
+          "description": "The file under public/."
+        },
+        "page": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "The page the picture came from."
+        },
+        "kind": {
+          "enum": [
+            "photo",
+            "logo",
+            "example"
+          ],
+          "description": "photo (default): the product itself. logo: a project's own logo or screenshot. example: a typical example of a generic kind, not one product."
+        },
+        "credit": {
+          "type": "string",
+          "description": "Who to credit, when it is not simply the site in `page`: the author of a freely licensed photo, or a reseller."
+        },
+        "licence": {
+          "type": "string",
+          "description": "The licence of a freely licensed picture, e.g. CC BY-SA 4.0."
         }
       }
     },
     "aliases": {
       "type": "array",
       "description": "Every label robot sources use for this part, exactly as recorded. scripts/link-parts.ts links a robot entry to this part when its label is one of these.",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "uniqueItems": true
     }
   }

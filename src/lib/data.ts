@@ -79,7 +79,6 @@ const SHORT: Record<string, string> = {
   "Carnegie Mellon University": "CMU",
   "DFKI GmbH": "DFKI",
   "Duke University": "Duke",
-  "Kåre Halvorsen (Zenta)": "Zenta",
   "Nanyang Technological University": "NTU",
   "Nepali student team": "Nepali team",
   "Northern Arizona University": "NAU",
@@ -125,7 +124,8 @@ export type RobotRecord = {
   notes?: string;
 };
 /** a chip, sensor, AI model or piece of software a robot carries, as its source names it */
-export type RobotPart = { part?: string; label: string; maker?: string; where?: string; source: string; quote: string };
+/** an on-board entry: one part, or a choice between parts the buyer makes (options) */
+export type RobotPart = { part?: string; options?: { part: string; label: string }[]; label: string; maker?: string; where?: string; source: string; quote: string };
 export type RobotDocument = {
   kind: "datasheet" | "manual" | "paper" | "repository" | "model";
   title: string;
@@ -167,7 +167,9 @@ export const vendorRecords: Record<string, Vendor> = Object.fromEntries(
 
 /** a chip, sensor, AI model or piece of software, named once; robots point at it from their own lists */
 export type PartKind = "chips" | "sensors" | "models" | "software";
-export type Part = { id: string; kind: PartKind; name: string; maker?: string; about?: string; generic?: true; links?: { kind: "buy" | "page" | "repo" | "docs" | "download"; label: string; url: string }[]; aliases: string[] };
+/** a part's one picture: the product, a project's logo, or a typical example of a generic kind */
+export type PartPhoto = { src: string; page: string; kind?: "photo" | "logo" | "example"; credit?: string; licence?: string };
+export type Part = { id: string; kind: PartKind; name: string; maker?: string; about?: string; generic?: true; links?: { kind: "buy" | "page" | "repo" | "docs" | "download"; label: string; url: string; reseller?: true }[]; photo?: PartPhoto; aliases: string[] };
 const partFiles = import.meta.glob("../../data/parts/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 export const parts: Part[] = Object.values(partFiles)
   .map((raw) => parse(raw) as Part)

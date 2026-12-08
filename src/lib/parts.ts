@@ -33,9 +33,10 @@ export const PART_SORT = { key: "robots", dir: "desc" } as const;
 
 const slugOf = new Map(robots.map((r) => [r.record!.id, r] as const));
 
-/** every use of a part: the robot and the entry that names it */
+/** every use of a part: the robot and the entry that names it, as the part itself or as one
+ * of the options the buyer chooses between */
 export const usesOf = (part: Part) =>
-  robotRecords.flatMap((rec) => ((rec[part.kind] ?? []) as RobotPart[]).filter((e) => e.part === part.id).map((entry) => ({ rec, entry })));
+  robotRecords.flatMap((rec) => ((rec[part.kind] ?? []) as RobotPart[]).filter((e) => e.part === part.id || e.options?.some((o) => o.part === part.id)).map((entry) => ({ rec, entry })));
 
 type Use = { rec: (typeof robotRecords)[number]; entry: RobotPart };
 
@@ -67,7 +68,7 @@ export const partRows = (kind: PartKind): Row[] => {
   const loose = new Map<string, Use[]>();
   for (const rec of robotRecords)
     for (const entry of (rec[kind] ?? []) as RobotPart[]) {
-      if (entry.part) continue;
+      if (entry.part || entry.options) continue;
       const key = entry.label.trim().toLowerCase();
       loose.set(key, [...(loose.get(key) ?? []), { rec, entry }]);
     }

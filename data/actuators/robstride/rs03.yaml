@@ -356,22 +356,4 @@ used_in:
     source_type: maker
     quote: "The motors used are: RobStride03 for Shoulder-Yaw, Shoulder-Pitch, and Elbow-Pitch;"
     retrieved: 2026-11-29
-  - robot: LeRobot Humanoid
-    maker: Virgile Batto / Hugging Face LeRobot
-    kind: open_source
-    where: thigh (4 units)
-    url: https://github.com/Virgileboat/lerobot-humanoid-hardware
-    source_type: maker
-    quote: thigh motor RobStride O3 actuator 4 225.00 900.00
-    retrieved: 2026-11-29
-    note: BOM writes the model as 'RobStride O3' (letter O), read as RS03. Joint-level mapping not given, only subassembly.
-  - robot: Primo
-    maker: Alessio Pagliai (community)
-    kind: open_source
-    where: waist roll and hip yaw (3 units; hip yaw not final)
-    url: https://github.com/AlessioPagliai/primo
-    source_type: maker
-    quote: RS03 ×3 waist roll and hip yaw¹
-    retrieved: 2026-11-29
-    note: 'Footnote: "hip yaw: the CAD currently mounts RS06, the BOM RS03." Design stage, not built.'
 notes: "Vendor names it 'RobStride 03'. Page gives no encoder resolution/type row and no baud rate row (table ends at Communication Method). CONFLICTS (vendor page vs reseller blog openelab.io, both recorded): rated torque 20 N.m vs 21 N.m at 100 rpm; weight 880g ± 20g vs 900 g ±20 g; vendor states IP52 while the reseller says no IP rating is stated for the standard RS03. On the 'T-N under 48V' and 'Max Overload' (operation time in s vs load in N.m) charts on the vendor page: values are graphical only. Manual PDF URL surfaced by web search but not fetched/verified: https://robstride.com/assets/product_manual_robStride03-9c54db7a.pdf . Quotes: the spec table renders label and value as adjacent cells; quotes join them with a single space ('Label Value'). Page is a JS-rendered SPA (read via rendered browser text on 2026-11-29); plain HTTP fetch returns an empty shell. Not in the page's text: backlash, rotor/output inertia, stall torque, peak-torque duration. The page's 'Product Performance Characteristics' section is canvas-rendered charts with no extractable numbers (not recorded as facts). Official manuals are offered through https://www.robstride.com/download (JS-triggered downloads; direct PDF URLs not exposed as links; not downloaded or read). Derived observation (my arithmetic, not vendor): rated torque x rated load speed gives much less than the stated Rated Output Power, so the vendor's rated operating point is not self-consistent/explained."

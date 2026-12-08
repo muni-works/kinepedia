@@ -284,15 +284,6 @@ used_in:
     quote: '15: "RS00", # dof_left_wrist_00 ... 25: "RS00", # dof_right_wrist_00'
     retrieved: 2026-11-29
     note: 'Docs table: "| Robstride RS00 | 2 | 5 Nm | 14 Nm | 0.31 kg | 10:1 |" (https://github.com/kscalelabs/docs/blob/master/docs/robots/k-bot/mechanical.md).'
-  - robot: LeRobot Humanoid
-    maker: Virgile Batto / Hugging Face LeRobot
-    kind: open_source
-    where: torso (2 units)
-    url: https://github.com/Virgileboat/lerobot-humanoid-hardware
-    source_type: maker
-    quote: torso motor RobStride O0 actuator 2 125.00 250.00
-    retrieved: 2026-11-29
-    note: BOM writes 'RobStride O0' (letter O), read as RS00.
   - robot: reBot Arm B601-RS
     maker: Seeed Studio
     kind: commercial
@@ -302,15 +293,6 @@ used_in:
     quote: B601-RS rs RobStride (rs-06 base, rs-00 wrists) Native CAN
     retrieved: 2026-11-29
     note: LeRobot (Hugging Face) integration docs, not Seeed's own page. A reseller blog (openelab.io) also says the B601-RS BOM lists four RS00 and three RS06; not read in full.
-  - robot: Primo
-    maker: Alessio Pagliai (community)
-    kind: open_source
-    where: shoulder yaw and wrists (8 units)
-    url: https://github.com/AlessioPagliai/primo
-    source_type: maker
-    quote: RS00 ×8 shoulder yaw and wrists
-    retrieved: 2026-11-29
-    note: Design stage, not built.
   - robot: Berkeley Humanoid Lite V2 (lite_biped legs)
     maker: Berkeley Humanoids (UC Berkeley)
     kind: open_source

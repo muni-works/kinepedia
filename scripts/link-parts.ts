@@ -25,7 +25,7 @@ let linked = 0;
 const loose: Record<string, Set<string>> = Object.fromEntries(KINDS.map((k) => [k, new Set()]));
 for (const file of yamlFiles(join(root, "data", "robots"))) {
   const text = readFileSync(file, "utf8");
-  const doc = parse(text) as Record<string, { part?: string; label: string }[] | undefined>;
+  const doc = parse(text) as Record<string, { part?: string; options?: unknown[]; label: string }[] | undefined>;
   // entries are written "  - label: …" under their kind's key; walk the lines to add "part:" in place
   const lines = text.split("\n");
   let kind: string | null = null;
@@ -34,12 +34,13 @@ for (const file of yamlFiles(join(root, "data", "robots"))) {
   for (const line of lines) {
     const top = line.match(/^([a-z_]+):/);
     if (top) (kind = (KINDS as readonly string[]).includes(top[1]) ? top[1] : null), (index = -1);
-    const item = kind ? line.match(/^(\s*)- (label|part|maker|where|source|quote):/) : null;
+    // an entry starts at two spaces; deeper "- part:" lines are an entry's options
+    const item = kind ? line.match(/^( {2})- (label|part|maker|where|source|quote):/) : null;
     if (item) {
       index++;
       const entry = doc[kind!]?.[index];
-      const id = entry && !entry.part ? byAlias[kind!].get(key(entry.label)) : undefined;
-      if (entry && !entry.part && !id) loose[kind!].add(entry.label);
+      const id = entry && !entry.part && !entry.options ? byAlias[kind!].get(key(entry.label)) : undefined;
+      if (entry && !entry.part && !entry.options && !id) loose[kind!].add(entry.label);
       if (id) {
         out.push(`${item[1]}- part: ${id}`, `${item[1]}  ${line.slice(item[1].length + 2)}`);
         linked++;

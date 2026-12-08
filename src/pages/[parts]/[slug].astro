@@ -15,7 +15,6 @@ import { parts, shortVendor, type Part } from "../../lib/data";
 import { robotTile } from "../../lib/kit";
 import { PART_KINDS, namedUses, robotsOf } from "../../lib/parts";
 import { partSummary } from "../../lib/summary";
-import images from "../../data/part-images.json";
 import { partHref, partsHref, robotHref } from "../../lib/routes";
 
 export function getStaticPaths() {
@@ -40,7 +39,7 @@ const specs = [
   { label: "Robot makers", value: String(makers.size) },
   { label: "Named as", value: String(new Set(uses.map((u) => u.entry.label.toLowerCase())).size), unit: uses.length === 1 ? "label" : "labels" },
 ];
-const photo = (images as Record<string, { src: string; page: string }>)[p.id];
+const photo = p.photo;
 const path = `data/parts/${p.id}.yaml`;
 // structured data for search: hardware is a product, models and software an application
 const soft = p.kind === "models" || p.kind === "software";

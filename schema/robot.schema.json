@@ -221,7 +221,28 @@
         "properties": {
           "part": {
             "type": "string",
-            "description": "A record id in data/parts when the part is in the database."
+            "description": "A record id in data/parts: the part this entry is. Left out when the entry is a choice (see options)."
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "description": "A choice the buyer makes, as on a product page: the robot comes with one of these parts. Each is a part record and the name the source gives it; the entry's label is the source's whole wording.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "part",
+                "label"
+              ],
+              "properties": {
+                "part": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "label": {
             "type": "string",
@@ -257,7 +278,28 @@
         "properties": {
           "part": {
             "type": "string",
-            "description": "A record id in data/parts when the part is in the database."
+            "description": "A record id in data/parts: the part this entry is. Left out when the entry is a choice (see options)."
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "description": "A choice the buyer makes, as on a product page: the robot comes with one of these parts. Each is a part record and the name the source gives it; the entry's label is the source's whole wording.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "part",
+                "label"
+              ],
+              "properties": {
+                "part": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "label": {
             "type": "string",
@@ -293,7 +335,28 @@
         "properties": {
           "part": {
             "type": "string",
-            "description": "A record id in data/parts when the part is in the database."
+            "description": "A record id in data/parts: the part this entry is. Left out when the entry is a choice (see options)."
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "description": "A choice the buyer makes, as on a product page: the robot comes with one of these parts. Each is a part record and the name the source gives it; the entry's label is the source's whole wording.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "part",
+                "label"
+              ],
+              "properties": {
+                "part": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "label": {
             "type": "string",
@@ -329,7 +392,28 @@
         "properties": {
           "part": {
             "type": "string",
-            "description": "A record id in data/parts when the part is in the database."
+            "description": "A record id in data/parts: the part this entry is. Left out when the entry is a choice (see options)."
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "description": "A choice the buyer makes, as on a product page: the robot comes with one of these parts. Each is a part record and the name the source gives it; the entry's label is the source's whole wording.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "part",
+                "label"
+              ],
+              "properties": {
+                "part": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
           },
           "label": {
             "type": "string",

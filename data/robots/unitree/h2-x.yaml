@@ -88,14 +88,22 @@ chips:
     where: PC1, platform functions
     source: unitree_com
     quote: Basic Computing Power PC1：8-core high-performance CPU PC1：8-core high-performance CPU（Platform Functions）
-  - part: chips/intel-core-i7
-    label: Intel Core i7 Or Orin NX
-    where: H2-X EDU only; PC2, user development, one of two options
+  - label: Intel Core i7 Or Orin NX
+    options:
+      - part: chips/intel-core-i7
+        label: Intel Core i7
+      - part: chips/jetson-orin-nx
+        label: Orin NX
+    where: H2-X EDU only; PC2, user development
     source: unitree_com
     quote: "PC2：Intel Core i7 Or Orin NX （User Development: One of Two Options）"
-  - part: chips/jetson-thor
-    label: Thor T5000 Or Orin AGX
-    where: H2-X EDU only; optional PC3, one of two options
+  - label: Thor T5000 Or Orin AGX
+    options:
+      - part: chips/jetson-thor
+        label: Thor T5000
+      - part: chips/jetson-agx-orin
+        label: Orin AGX
+    where: H2-X EDU only; optional PC3
     source: unitree_com
     quote: "High-Power Computing Module / PC3：Thor T5000 Or Orin AGX （Optional Configuration: One of Two Options）"
 sensors:

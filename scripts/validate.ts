@@ -155,7 +155,7 @@ const robotFiles = process.argv[2] ? [] : (() => {
 })();
 let robotFailures = 0;
 for (const file of robotFiles) {
-  type R = { id: string; sources: Record<string, unknown>; availability: { source: string }; specs?: Record<string, Claim[]>; prices?: { source: string }[]; actuators?: { source: string }[]; chips?: { source: string; part?: string; label: string }[]; sensors?: { source: string; part?: string; label: string }[]; models?: { source: string; part?: string; label: string }[]; software?: { source: string; part?: string; label: string }[] };
+  type R = { id: string; sources: Record<string, unknown>; availability: { source: string }; specs?: Record<string, Claim[]>; prices?: { source: string }[]; actuators?: { source: string }[]; chips?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[]; sensors?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[]; models?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[]; software?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[] };
   const doc = parse(readFileSync(file, "utf8")) as R;
   const errors = validateRobot(doc) ? [] : (validateRobot.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
   if (!errors.length) {
@@ -168,7 +168,7 @@ for (const file of robotFiles) {
     for (const [k, cs] of Object.entries(doc.specs ?? {})) cs.forEach((c, i) => (ref(c.source, `specs.${k}[${i}]`), !c.quote && errors.push(`specs.${k}[${i}]: claimed value needs a quote`)));
     (doc.prices ?? []).forEach((p, i) => ref(p.source, `prices[${i}]`));
     (doc.actuators ?? []).forEach((x, i) => ref(x.source, `actuators[${i}]`));
-    for (const kind of ["chips", "sensors", "models", "software"] as const) (doc[kind] ?? []).forEach((x, i) => (ref(x.source, `${kind}[${i}]`), !x.part ? errors.push(`${kind}[${i}]: "${x.label}" has no part; add a record under data/parts/${kind}/ (generic: true if the source names no make or model) and run scripts/link-parts.ts`) : !(partIds.has(x.part) && x.part.startsWith(`${kind}/`)) && errors.push(`${kind}[${i}]: unknown part "${x.part}"`)));
+    for (const kind of ["chips", "sensors", "models", "software"] as const) (doc[kind] ?? []).forEach((x, i) => (ref(x.source, `${kind}[${i}]`), x.options ? x.options.forEach((o) => !(partIds.has(o.part) && o.part.startsWith(`${kind}/`)) && errors.push(`${kind}[${i}]: unknown part "${o.part}" among the options`)) : !x.part ? errors.push(`${kind}[${i}]: "${x.label}" has no part; add a record under data/parts/${kind}/ (generic: true if the source names no make or model) and run scripts/link-parts.ts`) : !(partIds.has(x.part) && x.part.startsWith(`${kind}/`)) && errors.push(`${kind}[${i}]: unknown part "${x.part}"`)));
     for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
   }
   if (errors.length) {

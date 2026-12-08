@@ -302,13 +302,4 @@ used_in:
     quote: '31: "RS04", # dof_left_hip_pitch_04 ... 34: "RS04", # dof_left_knee_04 ... 41: "RS04", # dof_right_hip_pitch_04 ... 44: "RS04", # dof_right_knee_04'
     retrieved: 2026-11-29
     note: "Maker's own driver repo, ACTUATOR_ID_TO_SERVO_TYPE map. Count corroborated by K-Bot docs table: \"| Robstride RS04 | 4 | 40 Nm | 120 Nm | 1.42 kg | 9:1 |\" (https://github.com/kscalelabs/docs/blob/master/docs/robots/k-bot/mechanical.md). docs.kscale.dev no longer resolves."
-  - robot: Primo
-    maker: Alessio Pagliai (community)
-    kind: open_source
-    where: hips and knees (6 units)
-    url: https://github.com/AlessioPagliai/primo
-    source_type: maker
-    quote: "actuators, all RobStride QDD: RS04 ×6 hips and knees, RS03 ×3 waist roll and hip yaw¹, RS06 ×11 ankles, waist yaw, shoulders, elbows, RS00 ×8 shoulder yaw and wrists, RS05 ×2 neck"
-    retrieved: 2026-11-29
-    note: 'Design stage only: README says "Still in design, not built yet". Small hobby project.'
 notes: "Vendor names it 'RobStride 04'. Back-EMF unit is printed as 'Vrms/rpm' (other models use Vrms/krpm) - likely a vendor typo; recorded verbatim. Quotes: the spec table renders label and value as adjacent cells; quotes join them with a single space ('Label Value'). Page is a JS-rendered SPA (read via rendered browser text on 2026-11-29); plain HTTP fetch returns an empty shell. Not in the page's text: backlash, rotor/output inertia, stall torque, peak-torque duration. The page's 'Product Performance Characteristics' section is canvas-rendered charts with no extractable numbers (not recorded as facts). Official manuals are offered through https://www.robstride.com/download (JS-triggered downloads; direct PDF URLs not exposed as links; not downloaded or read). Derived observation (my arithmetic, not vendor): rated torque x rated load speed gives much less than the stated Rated Output Power, so the vendor's rated operating point is not self-consistent/explained."

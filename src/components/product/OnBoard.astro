@@ -2,7 +2,8 @@
 // What a robot carries besides its actuators: chips, sensors, AI models and software, one
 // framed panel each, in the Datasheet's look. Each row is the part as its source names it, where
 // on the robot (or which edition) it applies, and the number of the source that states it; the
-// quoted words are the row's tooltip. Panels with nothing on record are left out.
+// quoted words are the row's tooltip. An entry with options is a choice the buyer makes: each
+// option links to its part. Panels with nothing on record are left out.
 //   <OnBoard record={rec} />
 import type { RobotRecord, RobotPart } from "../../lib/data";
 import { partHref } from "../../lib/routes";
@@ -33,13 +34,23 @@ const groups = (
             return (
               <div class="k-dr" title={`“${x.quote}”`}>
                 <span>
-                  {x.part ? (
+                  {x.options ? (
+                    x.options.map((o, i) => (
+                      <>
+                        {i > 0 && <small> or </small>}
+                        <a class="k-a" href={partHref(o.part)} style="text-decoration: none">
+                          {o.label}
+                        </a>
+                      </>
+                    ))
+                  ) : x.part ? (
                     <a class="k-a" href={partHref(x.part)} style="text-decoration: none">
                       {x.label}
                     </a>
                   ) : (
                     x.label
                   )}
+                  {x.options && <small class="mk">choose one</small>}
                   {x.maker && <small class="mk"> {x.maker}</small>}
                   {x.where && <small class="wh">{x.where}</small>}
                 </span>

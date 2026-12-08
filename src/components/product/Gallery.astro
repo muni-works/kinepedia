@@ -9,8 +9,9 @@ import { host } from "../../lib/product";
 
 interface Props {
   alt: string;
-  /** an actuator's studio photo (data/images.json) */
-  photo?: { src: string; page: string; shows?: string };
+  /** an actuator's studio photo (data/images.json), or a part's picture (its record's `photo`):
+   * `kind` names what it is, `credit` and `licence` who made it when that is not the site */
+  photo?: { src: string; page: string; shows?: string; kind?: "photo" | "logo" | "example"; credit?: string; licence?: string };
   /** a robot's slug, for its photo in data/robot-images.json */
   robot?: { slug: string; photo?: { src: string; page: string } };
   /** the vendor's 3D model */
@@ -20,7 +21,8 @@ interface Props {
 }
 const { alt, photo, robot, glb, drawing } = Astro.props;
 const shot = photo ?? robot?.photo;
-const credit = shot ? host(shot.page) : null;
+const credit = shot ? [photo?.credit ?? host(shot.page), photo?.licence].filter(Boolean).join(", ") : null;
+const what = photo?.kind === "logo" ? "logo" : photo?.kind === "example" ? "a typical example" : "photo";
 const start3d = !shot && !!glb;
 const views = [shot && "photo", glb && "3d"].filter(Boolean) as string[];
 const thumbs = views.length + (drawing ? 1 : 0) > 1;
@@ -59,7 +61,7 @@ const thumbs = views.length + (drawing ? 1 : 0) > 1;
       <figcaption class="k-lbl">
         {shot && (
           <a class="k-a" href={shot.page} rel="noopener">
-            photo · {credit}
+            {what} · {credit}
           </a>
         )}
         {photo?.shows && <span>shows {photo.shows}</span>}
