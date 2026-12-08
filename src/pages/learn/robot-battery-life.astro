@@ -1,0 +1,110 @@
+---
+// Battery life and runtime claims: what makers state, why the figures rarely compare, and every
+// battery and runtime claim on record. Values, wording, notes and quotes are read from the robot
+// records (lib/systems); the implied draw is worked out here as capacity ÷ runtime.
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import { guideHref } from "../../lib/routes";
+import { batteryRows, claimRows, linker, num, robotName, robotPath, runtimeConditionsStated, spread } from "../../lib/systems";
+
+const L = linker();
+const robotsTable = L("/robots/");
+const rows = batteryRows();
+const runtimes = claimRows("runtime_h");
+const capacities = claimRows("battery_wh");
+const stated = runtimeConditionsStated();
+const both = rows.filter((r) => r.watts !== undefined);
+const draw = spread(both.map((r) => r.watts!));
+const rt = spread(rows.flatMap((r) => (r.h ? [r.h.value] : [])))!;
+const swap = capacities.filter((r) => /swap|replaceable/i.test(r.quote ?? ""));
+const swapRobots = [...new Map(swap.map((r) => [r.robot.slug, r.robot])).values()].map((r) => ({ name: robotName(r), href: L(robotPath(r)) }));
+const quotes = stated.map((r) => ({ name: robotName(r.robot), href: L(robotPath(r.robot)), quote: r.quote }));
+const table = rows.map((r) => ({
+  name: robotName(r.robot),
+  href: L(robotPath(r.robot)),
+  wh: r.wh ? num(r.wh.value) : undefined,
+  h: r.h ? num(r.h.value) : undefined,
+  watts: r.watts !== undefined ? num(Math.round(r.watts)) : undefined,
+  wording: r.h?.wording || r.wh?.wording,
+  note: r.h?.note ?? r.wh?.note,
+}));
+---
+
+<Guide slug="robot-battery-life">
+  <p>How long a robot runs on a charge is one of the first things buyers ask and one of the least comparable numbers on a spec sheet. Two robots that both claim "about two hours" may have been measured standing still and walking briskly. This guide explains what makers state about batteries, why runtime claims rarely line up, and how to read the ones on record.</p>
+
+  <h2>What makers state</h2>
+  <p>Four figures turn up, in roughly this order of how often makers give them:</p>
+  <ul>
+    <li><strong><T t="Run time">Run time</T>.</strong> Also called battery life, endurance or autonomy: hours of operation on one charge. Nearly every humanoid maker states it. It is also the softest of the four.</li>
+    <li><strong><T t="Battery">Battery</T> capacity.</strong> The energy the pack stores, in watt-hours (Wh). Some makers give only amp-hours (Ah), which need the pack voltage to mean anything: watt-hours are volts times amp-hours, so a 15 Ah pack at about 65 V and one at about 25 V hold very different energy.</li>
+    <li><strong>Charge time.</strong> How long a flat pack takes to refill. Fewer makers state it, and the records here do not keep it as a figure yet.</li>
+    <li><strong>Swapping.</strong> Whether the pack comes out. A <T t="Hot-swappable battery">hot-swappable battery</T> can be changed without shutting down, which makes the length of a shift a question of spare packs, not of one charge.</li>
+  </ul>
+  <p>Of the robots on record, {runtimes.length} runtime claims and {capacities.length} capacity claims are kept, each with the maker's wording and a quote. {swapRobots.length > 0 && <>Battery quotes that mention a removable or hot-swappable pack: {swapRobots.map((r, i) => (<>{i > 0 && ", "}{r.href ? <a href={r.href}>{r.name}</a> : r.name}</>))}.</>}</p>
+
+  <h2>Why runtime figures rarely compare</h2>
+  <p>Like an actuator's torque, a robot's runtime is not one number but a point on a curve, and the maker picks the point. The guide to <a href={guideHref("torque-ratings")}>peak, rated and stall torque</a> makes the same argument for motors. For batteries the main variables are:</p>
+  <ul>
+    <li><strong>What the robot was doing.</strong> Standing still draws a fraction of what walking does, and an arm holding a load draws more than one at rest. Several makers give two figures, standing and walking, and they can differ by a factor of two or more.</li>
+    <li><strong>How fast and how loaded.</strong> A walking figure at a slow pace says little about a fast one. Few makers say what speed or what payload they assumed.</li>
+    <li><strong>How it is phrased.</strong> "Up to", "about", "more than" and ranges such as "2 to 3 hours" are all common. A range usually spans activities or versions, and "up to" is the best case.</li>
+    <li><strong>Which pack and which version.</strong> Education, developer and pro versions of one robot often carry different batteries, and the headline may belong to the biggest.</li>
+  </ul>
+  <p>Of the {runtimes.length} runtime claims on record, {stated.length} name what the robot was doing or under what load. The rest give a bare number. In the makers' own words, the claims that state conditions:</p>
+  <ul>
+    {quotes.map((q) => (
+      <li>{q.href ? <a href={q.href}>{q.name}</a> : q.name}: "{q.quote}"</li>
+    ))}
+  </ul>
+
+  <h2>Capacity is the firmer number</h2>
+  <p>Watt-hours are a property of the pack, not of a test, so capacity compares across makers in a way runtime does not. Dividing capacity by the stated runtime gives the average power the maker's figure implies. It is a rough check, not a measurement: it ignores the reserve a battery keeps back and assumes the runtime was measured on the full pack. Still, it shows at a glance whether a runtime claim is a walking figure or a standing one.</p>
+  {draw && <p>For the {draw.n} robots on record with both figures, the implied average draw runs from {num(Math.round(draw.min))} W to {num(Math.round(draw.max))} W, median {num(Math.round(draw.median))} W. A claim that implies far less than its peers was probably measured standing still.</p>}
+
+  <h2>Every battery and runtime claim on record</h2>
+  <p>One value per robot for each figure, by the site's usual rule, longest runtime first. The line under each robot is the maker's own label for the figure, then the note the record keeps on its conditions. Draw is capacity divided by runtime, worked out here. The <a href={robotsTable}>robots table</a> has these beside price and mass.</p>
+  <table>
+    <thead><tr><th>Robot</th><th>Battery</th><th>Run time</th><th>Draw</th></tr></thead>
+    <tbody>
+      {table.map((r) => (
+        <tr>
+          <td>
+            {r.href ? <a href={r.href}>{r.name}</a> : r.name}
+            {(r.wording || r.note) && <span class="said">{r.wording && `"${r.wording}"`}{r.wording && r.note && " · "}{r.note}</span>}
+          </td>
+          <td>{r.wh ? `${r.wh} Wh` : <span class="k-z">·</span>}</td>
+          <td>{r.h ? `${r.h} h` : <span class="k-z">·</span>}</td>
+          <td>{r.watts ? `${r.watts} W` : <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>Across the {rt.n} robots with a runtime, the stated figures run from {num(rt.min)} to {num(rt.max)} hours, median {num(rt.median)}. Read the long ones with the questions below in mind: a wheeled base, a robot that mostly stands, or an "up to" claim each stretch the number.</p>
+
+  <h2>How to read a runtime claim</h2>
+  <ul>
+    <li>Find the activity. If the claim does not say walking, standing or working, assume the most flattering one.</li>
+    <li>Check the capacity, and divide. A figure that implies a very low draw is a standing or idle figure.</li>
+    <li>Look for "up to" and ranges, and take the low end for planning.</li>
+    <li>Check which version the figure belongs to, and whether the pack swaps.</li>
+    <li>Expect less in practice: batteries lose capacity with age and in the cold, and a robot doing real work with a payload draws more than one demonstrating a walk.</li>
+  </ul>
+  <p>Payload and runtime pull against each other, since carrying a load costs power. The guide to <a href={guideHref("robot-payload")}>robot payload and reach</a> covers how load ratings are stated, with the same caution about conditions.</p>
+</Guide>
+
+<style>
+  td {
+    overflow-wrap: anywhere;
+  }
+  td + td {
+    white-space: nowrap;
+  }
+  .said {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 17px;
+    color: var(--label);
+  }
+</style>
