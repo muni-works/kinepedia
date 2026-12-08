@@ -4,6 +4,20 @@ kind: sensors
 name: "LiDAR"
 about: "LiDAR measures distance by timing laser pulses as they bounce off surfaces. A robot uses it to map its surroundings and avoid obstacles."
 generic: true
+guide: "Compare 2D and 3D: a 2D lidar scans one flat plane, a 3D lidar builds a full point cloud. Then check the range, the field of view and how it copes with sunlight, glass and dark surfaces. Lidar gives distance only, not colour, so robots usually pair it with cameras."
+includes:
+  - sensors/hesai-jt128
+  - sensors/lakibeam-1
+  - sensors/livox-mid-360
+  - sensors/livox-mid-360s
+  - sensors/rplidar-s2
+  - sensors/unitree-l2
+photo:
+  src: "/images/parts/sensors/lidar.webp"
+  page: "https://commons.wikimedia.org/wiki/File:LDS02RR_LIDAR_sensor.jpg"
+  kind: "example"
+  credit: "Bunyk"
+  licence: "CC BY 4.0"
 aliases:
   - "2 LiDAR sensors"
   - "LiDAR"

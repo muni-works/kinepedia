@@ -4,6 +4,13 @@ kind: sensors
 name: "Encoder"
 about: "An encoder measures the angle or speed of a shaft. A robot uses encoders to know where each joint is."
 generic: true
+guide: "Compare absolute and incremental encoders: an absolute one knows the angle at power-on, an incremental one counts steps from where it started. Check how it senses, magnetic or optical, and its [[Encoder resolution|resolution]]. Check also whether it is on the motor or on the joint's output after the gearbox, which decides whether gearbox play shows up in the reading."
+photo:
+  src: "/images/parts/sensors/encoder.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Rotary_encoder.jpg"
+  kind: "example"
+  credit: "Joao Paulo Chagas"
+  licence: "CC BY 4.0"
 aliases:
   - "12-bit absolute encoders"
   - "12-bit rotary encoder"

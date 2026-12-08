@@ -4,6 +4,22 @@ kind: sensors
 name: "Stereo camera"
 about: "A stereo camera is two cameras side by side, like a pair of eyes. Comparing the two images lets a robot work out depth."
 generic: true
+guide: "Compare the distance between the two lenses: a wider gap judges depth farther away, a narrow one works close up. Check the field of view, whether the lenses are fisheye, the shutter type and whether depth is worked out in the camera or on the robot's computer. Unlike a projected-light depth camera, a stereo camera works in sunlight but struggles on blank surfaces."
+includes:
+  - sensors/gemini-305
+  - sensors/gemini-336
+  - sensors/realsense-d405
+  - sensors/realsense-d435
+  - sensors/realsense-d435i
+  - sensors/ultra-wide-field-of-view-binocular-camera-x2
+  - sensors/zed-mini
+  - sensors/zed-x
+photo:
+  src: "/images/parts/sensors/stereo-camera.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Minoru-3d-screen.jpg"
+  kind: "example"
+  credit: "Americasroof"
+  licence: "CC BY-SA 3.0"
 aliases:
   - "binocular camera"
   - "Binocular Camera"

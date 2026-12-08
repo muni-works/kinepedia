@@ -4,6 +4,13 @@ kind: sensors
 name: "Torque sensor"
 about: "A torque sensor measures the twisting force at a joint. A robot uses it to control how hard a joint pushes and to react safely to contact."
 generic: true
+guide: "Check whether the torque is measured or estimated: a sensor in the joint measures it directly, while many robots [[Proprioceptive actuation|estimate it from motor current]]. Compare which joints have one, all or only some, and whether it sits in the [[Actuator|actuator]] after the gearbox, where it sees the torque that reaches the limb."
+photo:
+  src: "/images/parts/sensors/torque-sensor.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Dynamic_torque_sensor.png"
+  kind: "example"
+  credit: "Hassaan72"
+  licence: "CC0"
 aliases:
   - "Torque Sensing"
   - "Torque sensors"

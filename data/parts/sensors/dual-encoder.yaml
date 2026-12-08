@@ -4,6 +4,13 @@ kind: sensors
 name: "Dual encoder"
 about: "A dual encoder is a pair of position sensors on one joint, usually one on the motor and one on the output after the gearbox. With both, a robot knows the joint's true angle from power-on and can sense gearbox flex."
 generic: true
+guide: "Check where the [[Dual encoder|two encoders]] sit: one on the motor and one after the gearbox is the usual pair. With an absolute encoder on the output, a joint knows its angle at power-on without moving to a home position. Compare the [[Encoder resolution|resolution]] of each and whether the maker uses the difference between them to sense load."
+photo:
+  src: "/images/parts/sensors/dual-encoder.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Encoder.jpg"
+  kind: "example"
+  credit: "Rrudzik"
+  licence: "CC BY-SA 4.0"
 aliases:
   - "Dual + single encoder"
   - "Dual encoder"

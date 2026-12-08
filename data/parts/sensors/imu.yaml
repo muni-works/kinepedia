@@ -4,6 +4,17 @@ kind: sensors
 name: "IMU"
 about: "An inertial measurement unit (IMU) combines accelerometers and gyroscopes to measure how a body is tilting, turning and accelerating. A robot uses it to keep its balance and to estimate its own motion."
 generic: true
+guide: "Compare the axes: a six-axis IMU has an accelerometer and a gyroscope, a nine-axis one adds a magnetometer, a compass that gives a heading but can be thrown off by motors and steel. Check where it is mounted, usually in the torso or pelvis, and whether it does its own sensor fusion and reports orientation (an AHRS) or only raw readings. Many robots carry more than one."
+includes:
+  - sensors/hiwonder-imu
+  - sensors/jy901s
+  - sensors/mpu9250
+photo:
+  src: "/images/parts/sensors/imu.webp"
+  page: "https://commons.wikimedia.org/wiki/File:SparkFun_9DoF-Sensor-Stick_Acc%2BGyro%2BMag_13944-01.jpg"
+  kind: "example"
+  credit: "SparkFun"
+  licence: "CC BY 2.0"
 aliases:
   - "6-axis imu"
   - "6-axis IMU"
