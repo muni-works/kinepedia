@@ -6,6 +6,7 @@
 import KeySpecs from "../kit/KeySpecs.astro";
 import type { KeySpec } from "../../lib/kit";
 import type { Version } from "../../lib/product";
+import { DISCLOSURE, storeRel } from "../../lib/affiliate";
 
 interface Props {
   vendor: { name: string; href?: string };
@@ -15,7 +16,8 @@ interface Props {
   chips: { label: string; live?: boolean; title?: string; href?: string }[];
   price: { amount: string; note: string } | null;
   versions: Version[];
-  store: { label: string; href: string } | null;
+  /** sponsored: the store pays us for referrals (lib/affiliate), so the link says so */
+  store: { label: string; href: string; sponsored?: boolean } | null;
   compare: { label: string; href: string };
   specs: KeySpec[];
   /** a sentence or two saying what this is, under the chips */
@@ -75,13 +77,20 @@ const { vendor, title, variant, chips, price, versions, store, compare, specs, s
     <div class="buttons">
       {
         store && (
-          <a class="k-btn k-ink buy" href={store.href} rel="noopener nofollow">
+          <a class="k-btn k-ink buy" href={store.href} rel={storeRel(!!store.sponsored)}>
             {store.label}
           </a>
         )
       }
       <a class="k-btn" href={compare.href}>{compare.label}</a>
     </div>
+    {
+      store?.sponsored && (
+        <p class="paid k-lbl">
+          Paid link: we earn a commission if you buy through it. <a href={DISCLOSURE}>How affiliate links work here</a>
+        </p>
+      )
+    }
     <div class="specs"><KeySpecs items={specs} /></div>
   </div>
 </section>
@@ -195,6 +204,12 @@ const { vendor, title, variant, chips, price, versions, store, compare, specs, s
   }
   .buttons .buy {
     flex: 1;
+  }
+  .paid {
+    margin: 6px 0 0;
+  }
+  .paid a {
+    color: inherit;
   }
   .specs {
     margin-top: 20px;
