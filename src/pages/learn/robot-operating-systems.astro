@@ -1,0 +1,125 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import { robots, type Robot } from "../../lib/robots";
+import { parts } from "../../lib/data";
+import { partsHref } from "../../lib/routes";
+import { partById, usesOf } from "../../lib/parts";
+import { partRowsOf, robotsNaming, linker, countOf, robotName } from "../../lib/guides/software-parts";
+
+const L = linker();
+// which layer each piece of software is, in this guide's words; names and robots come from the records
+const ROLES = [
+  { role: "Linux and its distributions", ids: ["software/ubuntu", "software/linux", "software/jetson-linux", "software/open-nao"] },
+  { role: "Software stack on Linux", ids: ["software/jetpack", "software/pal-os"] },
+  { role: "Real-time Linux and control", ids: ["software/preempt-rt", "software/orocos"] },
+  { role: "Microcontroller RTOS and firmware", ids: ["software/freertos", "software/k-scale-os", "software/cm740-firmware", "software/exocode-ino", "software/arduino"] },
+  { role: "Maker's own robot system", ids: ["software/naoqi", "software/cosa", "software/nebula-system", "software/darwin-op-open-source-software"] },
+];
+const groups = ROLES.map((g) => ({ ...g, rows: partRowsOf(g.ids) })).filter((g) => g.rows.length);
+const linux = robotsNaming(ROLES[0].ids.concat(ROLES[1].ids, ["software/preempt-rt"]));
+
+// Ubuntu releases as the robots' own sources write them ("Ubuntu 22.04", "Ubuntu LTS")
+const ubuntu = partById.get("software/ubuntu");
+const releases = new Map<string, Map<string, Robot>>();
+for (const { rec, entry } of ubuntu ? usesOf(ubuntu) : []) {
+  const v = /\b(\d{2}\.\d{2})\b/.exec(entry.label)?.[1] ?? (/\bLTS\b/i.test(entry.label) ? "LTS, release not given" : "release not given");
+  const r = robots.find((x) => x.record?.id === rec.id);
+  if (r) releases.set(v, (releases.get(v) ?? new Map()).set(r.slug, r));
+}
+// numbered releases newest first, then the ones the sources leave unnumbered
+const releaseRows = [...releases.entries()].sort((a, b) => (/^\d/.test(b[0]) ? 1 : 0) - (/^\d/.test(a[0]) ? 1 : 0) || b[0].localeCompare(a[0]));
+// robots carrying an NVIDIA Jetson module, from the chip records
+const jetson = robotsNaming(parts.filter((p) => p.kind === "chips" && /jetson/i.test(p.id)).map((p) => p.id));
+// JetPack versions, as labelled
+const jetpack = partById.get("software/jetpack");
+const jpUses = jetpack ? usesOf(jetpack).map(({ rec, entry }) => ({ r: robots.find((x) => x.record?.id === rec.id), label: entry.label })).filter((u) => u.r) : [];
+---
+
+<Guide slug="robot-operating-systems">
+  <p>A robot does not run one operating system. A humanoid or a research arm usually has a main computer running Linux, sometimes a second one for perception or AI, and a microcontroller in every actuator and sensor board running firmware with no operating system at all, or a very small one. Each layer has its own job and its own timing. This guide goes through them from the top down and shows what the makers on record name for each.</p>
+
+  <h2>The layers</h2>
+  <ul>
+    <li><strong>Main computer.</strong> A general-purpose OS, almost always Linux, running the robot's high-level software: planning, perception, <a href="/learn/ros-2-dds-and-sdks/">ROS 2 or the maker's SDK</a>, and any AI models. It can afford to be late by a few milliseconds now and then.</li>
+    <li><strong>Real-time control.</strong> The loops that balance a legged robot or servo an arm, often at hundreds to thousands of updates a second. They run on a <T t="Real-time kernel">real-time kernel</T>, on a separate controller, or both, because a late command can mean a fall.</li>
+    <li><strong>Microcontrollers.</strong> The <T t="Firmware">firmware</T> in each actuator's driver and each sensor board, running the motor current loop or reading the IMU. Tens of thousands of updates a second, on a chip with no room for Linux.</li>
+  </ul>
+  <p>The chips behind each layer are in the <a href="/chips/">table of chips robots carry</a>.</p>
+
+  <h2>Linux and Ubuntu</h2>
+  <p>Linux runs the main computer because everything robots need already runs on it: camera and lidar drivers, GPU libraries, Python, and ROS, whose releases are built for particular <Fragment set:html={L.id("software/ubuntu")} /> long-term support (LTS) versions. That pairing is why the Ubuntu version matters: a ROS 2 release is supported on one Ubuntu LTS, and a robot shipped on an older Ubuntu limits which ROS 2 you can install without upgrading it. {linux.length} robots on record name Linux, a Linux distribution or a stack built on it. The Ubuntu releases their sources name:</p>
+  <div class="sw">
+    <table>
+      <thead><tr><th>Ubuntu</th><th>Robots</th></tr></thead>
+      <tbody>
+        {
+          releaseRows.map(([v, rs]) => (
+            <tr>
+              <td>{v}</td>
+              <td><Fragment set:html={L.robots([...rs.values()].sort((a, b) => robotName(a).localeCompare(robotName(b))))} /></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>NVIDIA Jetson computers</h2>
+  <p>{jetson.length} robots on record carry an <a href={partsHref("chips", "Jetson")}>NVIDIA Jetson module</a> as their main or AI computer. Jetson modules run <Fragment set:html={L.id("software/jetson-linux")} />, NVIDIA's Ubuntu-based Linux, which ships as part of <Fragment set:html={L.id("software/jetpack")} />, the software stack that adds NVIDIA's AI libraries and tools. The JetPack version decides which CUDA and AI libraries you get, so it matters when you install a model. As the robots' sources write it: {jpUses.map((u, i) => <>{i ? "; " : ""}<Fragment set:html={L.robot(u.r!)} /> ({u.label})</>)}.</p>
+
+  <h2>Real-time kernels</h2>
+  <p>Standard Linux schedules for throughput, not deadlines: a control loop can be held up by disk writes or a busy network. <Fragment set:html={L.id("software/preempt-rt")} /> is the Real-Time Linux project's work on making the kernel preemptible, so time-critical tasks run alongside everything else and still meet their deadlines; {countOf("software/preempt-rt")} robots on record name it. Frameworks such as <Fragment set:html={L.id("software/orocos")} /> run control loops with strict timing on top, alongside ROS.</p>
+  <p>The alternative is to keep Linux out of the hard real-time path entirely: the main computer sends targets over a bus such as CAN or EtherCAT (see <a href="/learn/communication-buses/">choosing a bus</a>) to controllers that run the fast loops themselves.</p>
+
+  <h2>Microcontrollers and firmware</h2>
+  <p>Below Linux, small chips run firmware. Some run bare loops written for the board; others use a <T t="Real-time operating system (RTOS)">real-time operating system</T>, a small kernel that runs tasks on a strict schedule. <Fragment set:html={L.id("software/freertos")} /> is one, named by {countOf("software/freertos")} robots on record for the firmware on their control boards. <Fragment set:html={L.id("software/k-scale-os")} /> is K-Scale Labs' open-source firmware framework, written in Rust. Hobby and research robots often use <Fragment set:html={L.id("software/arduino")} /> boards and tools. Firmware is usually updated by flashing, and on actuators it is often closed; whether the maker publishes updates, and how, is worth checking before you buy.</p>
+
+  <h2>Makers' own systems</h2>
+  <p>When a maker calls something the robot's "OS", it is usually a software platform on top of Linux rather than a kernel: <Fragment set:html={L.id("software/naoqi")} /> runs the NAO's motors, sensors and speech and gives programs a way to command them, on an embedded Linux; <Fragment set:html={L.id("software/pal-os")} /> is layered on Ubuntu and ROS 2; <Fragment set:html={L.id("software/cosa")} /> is LimX Dynamics' system for joining reasoning with whole-body motion. These decide what you can program and how, so read them as part of the SDK question, not the OS one.</p>
+
+  <h2>What each robot names</h2>
+  <p>Operating systems, real-time software and firmware each robot's own sources name, by layer. The full list is the <a href="/software/">robot software table</a>.</p>
+  <div class="sw">
+    <table class="parts">
+      <thead><tr><th>Software</th><th>Robots</th><th>Named by</th></tr></thead>
+      {
+        groups.map((g) => (
+          <tbody>
+            <tr class="grp"><th colspan="3">{g.role}</th></tr>
+            {g.rows.map(({ part, robots: rs }) => (
+              <tr>
+                <td><Fragment set:html={L.part(part)} /></td>
+                <td>{rs.length}</td>
+                <td><Fragment set:html={L.robots(rs)} /></td>
+              </tr>
+            ))}
+          </tbody>
+        ))
+      }
+    </table>
+  </div>
+</Guide>
+
+<style>
+  .sw {
+    overflow-wrap: break-word;
+  }
+  .sw :global(table.parts) {
+    table-layout: fixed;
+  }
+  .sw :global(table.parts thead th:first-child) {
+    width: 34%;
+  }
+  .sw :global(table.parts thead th:nth-child(2)) {
+    width: 4.5em;
+  }
+  .sw :global(table.parts td) {
+    overflow-wrap: anywhere;
+  }
+  .sw :global(tr.grp th) {
+    padding-top: 18px;
+    color: var(--text);
+    border-bottom-color: var(--line);
+  }
+</style>
