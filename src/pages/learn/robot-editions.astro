@@ -57,7 +57,7 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
   <p>For demos, front-desk work or learning what a robot can do, that is enough. For anything you would publish a paper about, it usually is not.</p>
 
   <h2>What the higher editions add</h2>
-  <p>Higher editions tend to add three things. The first is a second computer, often an NVIDIA Jetson module, set aside for your code: the maker keeps the first one for balance and safety, so a crash in your program does not drop the robot. The second is more sensors, such as depth cameras, lidar or wrist cameras, often with mounts and drivers already done. The third is software access: the low-level SDK, ROS support, simulation models and training code that let you replace the maker's behaviours with your own.</p>
+  <p>Higher editions tend to add three things. The first is a second computer, often an NVIDIA Jetson module, set aside for your code: the maker keeps the first one for balance and safety, so a crash in your program does not drop the robot. The second is more sensors, such as depth cameras, lidar or wrist cameras, often with mounts and drivers already done. The third is software access: the low-level <T t="SDK">SDK</T>, ROS support, simulation models and training code that let you replace the maker's behaviours with your own.</p>
   <p>Some parts are a <T t="Buyer option">buyer option</T> rather than tied to an edition: the buyer picks one of two computers, or adds a compute backpack. The records keep both kinds. An entry whose place names an edition is marked that way on the robot's page, and a buyer option lists each choice.</p>
 
   <h2>The Unitree line</h2>
@@ -120,7 +120,7 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
 
   <h2>Which edition to buy</h2>
   <ul>
-    <li><strong>You want to run your own control or AI code on the robot:</strong> buy the edition with a development computer and low-level SDK access. Nothing else can be added later without the maker.</li>
+    <li><strong>You want to run your own control or AI code on the robot:</strong> buy the edition with a development computer and low-level SDK access. Nothing else can be added later without the maker. <a href={guideHref("ros-2-dds-and-sdks")}>ROS 2, DDS and robot SDKs</a> explains what that access looks like.</li>
     <li><strong>You only need the robot to do what the maker shows:</strong> the base edition is enough, and often a fraction of the price. <a href={guideHref("humanoid-robot-cost")}>What a humanoid robot costs</a> shows how wide the gap can be.</li>
     <li><strong>You are not sure:</strong> ask the maker in writing what the base edition's SDK allows, whether an upgrade is possible, and what the EDU price includes. A quote of "contact sales" often hides hands, extra batteries or a support plan.</li>
   </ul>
