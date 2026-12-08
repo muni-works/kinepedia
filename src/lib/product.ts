@@ -2,7 +2,7 @@
 // records: the price block and store link, the version picker, the source list, downloads, the
 // joint actuators of a robot and the neighbour tables. The pages only lay these out.
 import type { Actuator, Price, RobotRecord, Source } from "./data";
-import { actuators, shortVendor } from "./data";
+import { actuators, shortVendor, vendorRecords } from "./data";
 import { robots, type Robot } from "./robots";
 import { headline, torqueDensity, fmt } from "./headline";
 import { lowestPrice, lowestUsd, money } from "./price";
@@ -39,8 +39,22 @@ export const priceBlock = (rec: Priced) => {
 /** where a person shops: a store's product page, not the product JSON (.js, .json) a price is quoted from */
 export const shopHref = (url: string) => url.replace(/(\/products\/[^/?#]+)\.js(on)?(?=$|[?#])/, "$1");
 
-export const storeLink = (rec: Priced, vendor: string) => {
-  const own = lowestPrice((rec.prices ?? []).filter((p) => rec.sources[p.source]?.type === "vendor"));
+/** the name a site goes by, without subdomain or suffix: shop.unitree.com, e-shop.robotis.co.jp and myactuator.us give unitree, robotis, myactuator */
+const siteName = (url: string) => {
+  const labels = host(url).split(".");
+  const suffix = labels.length > 2 && /^(co|com|net|org|ac)$/.test(labels.at(-2)!) ? 2 : 1;
+  return labels.at(-1 - suffix) ?? "";
+};
+
+/** a vendor-typed source is the vendor's own store only when it sits on one of the vendor's own sites (data/vendors links);
+ *  a press release or a blog is the vendor's word but not a place to buy. With no vendor record on file, any vendor source counts. */
+const onVendorSite = (rec: Priced & { id?: string }, url: string) => {
+  const sites = vendorRecords[rec.id?.split("/")[0] ?? ""]?.links?.map((l) => siteName(l.url));
+  return !sites?.length || sites.includes(siteName(url));
+};
+
+export const storeLink = (rec: Priced & { id?: string }, vendor: string) => {
+  const own = lowestPrice((rec.prices ?? []).filter((p) => rec.sources[p.source]?.type === "vendor" && onVendorSite(rec, rec.sources[p.source].url)));
   return own ? { label: `Buy at the ${shortVendor(vendor)} store ↗`, href: shopHref(rec.sources[own.source].url) } : null;
 };
 

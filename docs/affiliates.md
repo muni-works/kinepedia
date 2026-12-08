@@ -271,7 +271,7 @@ Keep records clean and add tags at build time:
 
 ## Follow-ups found (not fixed here)
 
-- **Mislabelled store buttons** (checked in `dist/`). Several reseller sources are typed `type: vendor`: aifitlab.com, generationrobots.com, knoxlabs.com, top3dshop.com, robotlab.com and maverickdrone.com. `storeLink` therefore labels them "Buy at the ‹maker› store":
+- **Mislabelled store buttons: fixed 2026-12-08.** Reseller sources were retyped `reseller`, and `storeLink` now requires the link to be on one of the maker's own sites (from `data/vendors`). 18 wrong buttons are gone, and no real maker-store button changed. What was wrong (checked in `dist/`): Several reseller sources are typed `type: vendor`: aifitlab.com, generationrobots.com, knoxlabs.com, top3dshop.com, robotlab.com and maverickdrone.com. `storeLink` therefore labels them "Buy at the ‹maker› store":
   - "Buy at the NOETIX store" → aifitlab.com
   - "Buy at the Booster store" → generationrobots.com
   - "Buy at the LimX Dynamics store" → knoxlabs.com
