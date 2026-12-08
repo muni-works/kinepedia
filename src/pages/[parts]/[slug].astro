@@ -35,12 +35,14 @@ const summary = partSummary(p, robots.map((r) => `${shortVendor(r.record!.vendor
 // where to buy it, or for what is not sold, where to get it
 const LINK: Record<string, string> = { buy: "store", page: "product page", repo: "repository", docs: "docs", download: "download" };
 const links = p.links ?? [];
-const buy = links.find((l) => l.kind === "buy");
+// the maker's own store first; a reseller (reseller: true) only when the maker doesn't sell it
+const buy = links.find((l) => l.kind === "buy" && !l.reseller) ?? links.find((l) => l.kind === "buy");
 const first = buy ?? links[0];
 // a buy link is tagged when its store pays us (lib/affiliate); the record keeps the clean URL
 const out = (l: { kind: string; url: string }) => (l.kind === "buy" ? affiliateLink(l.url) : { href: l.url, sponsored: false });
-const store = first ? { label: buy ? `Buy at ${buy.label} ↗` : `${first.label} ${LINK[first.kind]} ↗`, ...out(first) } : null;
-const rows = links.map((l) => ({ title: l.label, value: `${LINK[l.kind]} ↗`, ...out(l) }));
+const kindOf = (l: { kind: string; reseller?: true }) => (l.reseller ? "reseller" : LINK[l.kind]);
+const store = first ? { label: buy ? `Buy at ${buy.label}${buy.reseller ? " (reseller)" : ""} ↗` : `${first.label} ${LINK[first.kind]} ↗`, ...out(first) } : null;
+const rows = links.map((l) => ({ title: l.label, value: `${kindOf(l)} ↗`, ...out(l) }));
 const specs = [
   { label: "Robots", value: String(robots.length) },
   { label: "Robot makers", value: String(makers.size) },

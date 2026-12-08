@@ -87,6 +87,12 @@ const fact = (key: "headquarters" | "founded") => record?.facts?.[key]?.[0]?.val
 // the registered company name, preferring the maker's own wording over a third party's
 const legal = record?.facts?.legal_name;
 const legalName = (legal?.find((c) => c.source_type === "vendor") ?? legal?.[0])?.value ?? null;
+// company lines under the facts block: registered name, parent organization, product lines
+const lines = [
+  { label: "Legal name", value: legalName },
+  { label: "Part of", value: record?.facts?.parent?.[0]?.value ?? null },
+  { label: "Product lines", value: [...new Set((record?.facts?.product_lines ?? []).map((c) => c.value))].join(" · ") || null },
+].filter((l): l is { label: string; value: string } => !!l.value);
 const range = (xs: number[], f: (n: number) => string) => {
   if (!xs.length) return null;
   const [lo, hi] = [Math.min(...xs), Math.max(...xs)];
@@ -126,7 +132,18 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
 
   <div class="facts">
     <KeySpecs items={facts} />
-    {legalName && <p class="legal">Legal name <span>{legalName}</span></p>}
+    {
+      lines.length > 0 && (
+        <dl class="lines">
+          {lines.map((l) => (
+            <div>
+              <dt>{l.label}</dt>
+              <dd>{l.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
   </div>
 
   {
@@ -182,13 +199,24 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
   .facts :global(.k-specs > :first-child .k-specs-x) {
     font-size: 15px;
   }
-  .legal {
-    margin: 10px 0 0;
+  .lines {
+    margin: 12px 0 0;
+    display: grid;
+    gap: 4px;
+  }
+  .lines div {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .lines dt {
+    flex: none;
+    width: 96px;
     font: 500 11px/14px var(--mono);
     color: var(--label);
   }
-  .legal span {
-    margin-left: 8px;
+  .lines dd {
+    margin: 0;
     font: 400 13px/18px var(--sans);
     color: var(--text);
   }
