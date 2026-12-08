@@ -12,6 +12,12 @@ const inUsd = priced.filter((r) => usd(r) !== undefined).sort((a, b) => usd(a)! 
 const other = priced.filter((r) => usd(r) === undefined);
 const med = inUsd.length ? median(inUsd.map((r) => usd(r)!)) : NaN;
 
+const cheapest = inUsd[0];
+const dearest = inUsd[inUsd.length - 1];
+const cheapHref = cheapest ? link(robotHref(cheapest.slug)) : null;
+const dearHref = dearest ? link(robotHref(dearest.slug)) : null;
+const ratio = cheapest && dearest ? Math.round(usd(dearest)! / usd(cheapest)!) : 0;
+
 // price bands on the lowest dollar price, the same figure the robots table filters on
 const BANDS = [
   { label: "under $10000", min: 0, max: 10000 },
@@ -24,7 +30,8 @@ const bands = BANDS.map((b) => {
   const rs = inUsd.filter((r) => usd(r)! >= b.min && usd(r)! < b.max);
   return { ...b, rs, examples: rs.slice(0, 3).map((r) => ({ name: nameOf(r), href: link(robotHref(r.slug)), price: money(usd(r)!, "USD") })) };
 });
-const bandHref = (b: (typeof BANDS)[number]) => `/robots/?type=humanoid&price_min=${b.min}${Number.isFinite(b.max) ? `&price_max=${b.max}` : ""}`;
+const otherRows = other.map((r) => ({ name: nameOf(r), href: link(robotHref(r.slug)), price: priceText(lowest(r)) }));
+const bandHref = (b: (typeof BANDS)[number]) => `/robots/?type=humanoid&price_min=${b.min}${Number.isFinite(b.max) ? `&price_max=${b.max - 0.01}` : ""}`;
 
 // low end against high end: medians of the robots below $20000 and above $50000
 const lowEnd = inUsd.filter((r) => usd(r)! < 20000);
@@ -40,21 +47,6 @@ const compare = [
   { label: "Payload (kg)", key: "payload_kg" },
 ].map((c) => ({ ...c, low: med1(lowEnd, c.key), high: med1(highEnd, c.key) }));
 
-// what the price notes say, every listing on every humanoid
-const listings = priced.flatMap((r) => r.record!.prices!.map((p) => ({ r, p })));
-const NOTES = [
-  { label: "tax or VAT named", test: (x: (typeof listings)[number]) => /\btax|VAT/i.test(`${x.p.note ?? ""} ${x.p.quote ?? ""}`) },
-  { label: "shipping named", test: (x: (typeof listings)[number]) => /shipping/i.test(`${x.p.note ?? ""} ${x.p.quote ?? ""}`) },
-  { label: "from a reseller", test: (x: (typeof listings)[number]) => isReseller(x.r.record!, x.p) || /reseller/i.test(x.p.note ?? "") },
-  { label: "estimated or reservation", test: (x: (typeof listings)[number]) => /estimat|reserv/i.test(x.p.note ?? "") },
-  { label: "backordered", test: (x: (typeof listings)[number]) => x.p.availability === "backorder" || /backorder/i.test(x.p.note ?? "") },
-  { label: "subscription", test: (x: (typeof listings)[number]) => /subscription/i.test(x.p.note ?? "") },
-].map((k) => {
-  const hits = listings.filter(k.test);
-  const robots = [...new Map(hits.map((h) => [h.r.slug, h.r])).values()];
-  return { label: k.label, count: hits.length, robots: robots.length, example: robots[0] ? { name: nameOf(robots[0]), href: link(robotHref(robots[0].slug)) } : null };
-}).filter((k) => k.count);
-
 // editions: humanoids with more than one price in the same currency, widest spread first
 const spreads = priced
   .map((r) => {
@@ -68,15 +60,25 @@ const spreads = priced
   .sort((a, b) => b.ratio - a.ratio);
 const multi = spreads.length;
 const top = spreads.slice(0, 4).map((x) => ({ ...x, href: link(robotHref(x.r.slug)) }));
-const cheapest = inUsd[0];
-const dearest = inUsd[inUsd.length - 1];
-const cheapHref = cheapest ? link(robotHref(cheapest.slug)) : null;
-const dearHref = dearest ? link(robotHref(dearest.slug)) : null;
-const otherRows = other.map((r) => ({ name: nameOf(r), href: link(robotHref(r.slug)), price: priceText(lowest(r)) }));
+// what the price notes say, every listing on every humanoid
+const listings = priced.flatMap((r) => r.record!.prices!.map((p) => ({ r, p })));
+const NOTES = [
+  { label: "tax or VAT named", test: (x: (typeof listings)[number]) => /\btax\b|\bVAT\b/i.test(`${x.p.note ?? ""} ${x.p.quote ?? ""}`) },
+  { label: "shipping named", test: (x: (typeof listings)[number]) => /\bshipping\b/i.test(`${x.p.note ?? ""} ${x.p.quote ?? ""}`) },
+  { label: "from a reseller", test: (x: (typeof listings)[number]) => isReseller(x.r.record!, x.p) || /reseller/i.test(x.p.note ?? "") },
+  { label: "estimated or reservation", test: (x: (typeof listings)[number]) => /estimat|reserv/i.test(x.p.note ?? "") },
+  { label: "backordered", test: (x: (typeof listings)[number]) => x.p.availability === "backorder" || /backorder/i.test(x.p.note ?? "") },
+  { label: "subscription", test: (x: (typeof listings)[number]) => /subscription/i.test(x.p.note ?? "") },
+].map((k) => {
+  const hits = listings.filter(k.test);
+  const robots = [...new Map(hits.map((h) => [h.r.slug, h.r])).values()];
+  return { label: k.label, count: hits.length, robots: robots.length, example: robots[0] ? { name: nameOf(robots[0]), href: link(robotHref(robots[0].slug)) } : null };
+}).filter((k) => k.count);
+
 ---
 
 <Guide slug="humanoid-robot-cost">
-  <p>Humanoid robot prices now span two orders of magnitude, from small robots sold for teaching to full-size machines priced like industrial equipment. This guide sorts the humanoids on record by their sourced prices, shows what tends to change as the price goes up, and goes through what a listed price leaves out. Every price here comes from a maker's page or a shop listing on record, with its date on the robot's page.</p>
+  <p>Humanoid robot prices run from small robots sold for teaching to full-size machines priced like industrial equipment{ratio > 1 && <>: the dearest humanoid with a dollar price on record costs about {ratio} times the cheapest</>}. This guide sorts the humanoids on record by their sourced prices, shows what tends to change as the price goes up, and goes through what a listed price leaves out. Every price here comes from a maker's page or a shop listing on record, with its date on the robot's page.</p>
 
   <h2>Price bands</h2>
   <p>{priced.length} of the {humanoids.length} humanoids on record have a sourced price, {inUsd.length} of them in US dollars. The table sorts those by their lowest dollar price, the same figure the <a href="/robots/?type=humanoid&sort=price&dir=asc">humanoids table, cheapest first</a> uses. The median is {Number.isNaN(med) ? "not known" : money(med, "USD")}{cheapest && dearest && <>, the lowest is the {cheapHref ? <a href={cheapHref}>{nameOf(cheapest)}</a> : nameOf(cheapest)} at {money(usd(cheapest)!, "USD")} and the highest the {dearHref ? <a href={dearHref}>{nameOf(dearest)}</a> : nameOf(dearest)} at {money(usd(dearest)!, "USD")}</>}.</p>

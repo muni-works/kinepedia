@@ -2,7 +2,7 @@
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
 import { robots } from "../../lib/robots";
-import { unitreeRobots, nameOf, rec, usd, lowest, priceText, eduEntries, eduPrices, eduContactSales, editionEntries, optionEntries, linker, noteHead, type Entry } from "../../lib/guides/robot-data";
+import { unitreeRobots, nameOf, rec, usd, lowest, priceText, entries, eduEntries, eduPrices, eduContactSales, editionEntries, optionEntries, linker, noteHead, type Entry } from "../../lib/guides/robot-data";
 import { money } from "../../lib/price";
 import { partById } from "../../lib/parts";
 import { robotHref, partHref, vendorHref, guideHref } from "../../lib/routes";
@@ -42,6 +42,9 @@ const otherList = others.slice(0, 6).map((r) => ({ name: nameOf(r), href: link(r
 const otherVendors = new Set(others.map((r) => shortVendor(rec(r).vendor))).size;
 const eduPriced = robots.filter((r) => eduPrices(r).length).length;
 const allOptions = robots.filter((r) => optionEntries(r).length).length;
+// what the Unitree records say about ROS 2: on how many robots it is tied to the EDU edition
+const rosOn = unitreeRobots.filter((r) => entries(r).some((e) => e.entry.part === "software/ros-2"));
+const rosEdu = rosOn.filter((r) => entries(r).some((e) => e.entry.part === "software/ros-2" && /\bEDU\b/.test(e.entry.where ?? ""))).length;
 const ros = partById.get("software/ros-2") ? link(partHref("software/ros-2")) : null;
 const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : many}`;
 ---
@@ -89,7 +92,7 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
       </>
     ))
   }
-  <p>{pc2 > 0 && <>On {word(pc2, "robot", "robots")} the sources name a development computer, PC2, that comes only with the EDU edition. </>}The pattern is the one described above: a computer for your own code, room for a further computer for heavy AI work, and the extra sensors that go with it. {ros && <>Where the records name <a href={ros}>ROS 2</a> for a Unitree robot, the place given is the EDU version.</>}</p>
+  <p>{pc2 > 0 && <>On {word(pc2, "robot", "robots")} the sources name a development computer, PC2, that comes only with the EDU edition. </>}The pattern is the one described above: a computer for your own code, room for a further computer for heavy AI work, and the extra sensors that go with it. {rosOn.length > 0 && <>{rosEdu} of the {rosOn.length} Unitree robots whose records name {ros ? <a href={ros}>ROS 2</a> : "ROS 2"} tie it to the EDU version.</>}</p>
 
   {
     optionRobots.length > 0 && (
