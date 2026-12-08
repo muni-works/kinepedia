@@ -1,0 +1,188 @@
+// The change log's two pure halves, shared by `npm run history` and its one-off backfill:
+//   facts(kind, doc)      a record's sourced facts as { path: { v, u } } (value, source url)
+//   diff(before, after)   the events that turn one snapshot into the other
+// Only sourced facts count: specs, attributes, transmission, prices and stock, availability,
+// actuator lists, on-board entries, used_in, vendor facts. Photos, links, aliases, notes,
+// `about`, quote wording and `retrieved` dates are left out, so editing them is not an event.
+//
+// Paths never hold an array index (an insert would make every later entry "change"). Lists
+// that are sets (actuators, on-board entries, used_in, product lines) are keyed by identity and
+// only ever get added or removed. A spec with several claims is one path whose value and url are
+// arrays in file order.
+
+export type Kind = "robot" | "actuator" | "vendor";
+export type Scalar = string | number;
+export type Value = Scalar | Scalar[];
+export type Url = string | string[];
+export type Fact = { v: Value; u: Url };
+export type Facts = Record<string, Fact>;
+/** "<kind>:<id>" → facts */
+export type Snapshot = Record<string, Facts>;
+
+export type EventType = "added" | "changed" | "removed" | "record-added" | "record-removed";
+export type HistoryEvent = {
+  date: string;
+  kind: Kind;
+  id: string;
+  type: EventType;
+  /** the fact's path; absent on record events */
+  path?: string;
+  old?: Value;
+  new?: Value;
+  old_url?: Url;
+  new_url?: Url;
+};
+
+type Doc = Record<string, any>;
+
+const one = <T>(xs: T[]): T | T[] => (xs.length === 1 ? xs[0] : xs);
+const clean = (v: unknown): Scalar | undefined => (typeof v === "number" || (typeof v === "string" && v.trim() !== "") ? (typeof v === "string" ? v.trim() : v) : undefined);
+
+/** several (value, url) pairs as one fact; nothing if none has a value */
+const fact = (pairs: { v: unknown; u: unknown }[]): Fact | undefined => {
+  const ok = pairs.map((p) => ({ v: clean(p.v), u: typeof p.u === "string" ? p.u : "" })).filter((p) => p.v !== undefined) as { v: Scalar; u: string }[];
+  if (!ok.length) return undefined;
+  const urls = ok.map((p) => p.u);
+  return { v: one(ok.map((p) => p.v)), u: urls.every((u) => u === urls[0]) ? urls[0] : urls };
+};
+
+/** add facts for a list that is a set: keyed by identity, a second entry with the same key gets "~<label>" */
+const setOf = (out: Facts, group: string, items: { key: string; label: string; u: string }[]) => {
+  for (const it of items) {
+    let k = `${group}[${it.key}]`;
+    if (out[k]) k = `${group}[${it.key}~${it.label}]`;
+    for (let n = 2; out[k]; n++) k = `${group}[${it.key}~${it.label}~${n}]`;
+    out[k] = { v: it.label, u: it.u };
+  }
+};
+
+const money = (p: Doc) => (typeof p.amount === "number" && p.currency ? `${p.amount} ${p.currency}` : undefined);
+
+/** prices, grouped by the page they come from: prices[<url>] and stock[<url>] */
+const prices = (out: Facts, list: Doc[] | undefined, url: (p: Doc) => string | undefined) => {
+  const byUrl = new Map<string, Doc[]>();
+  for (const p of list ?? []) {
+    const u = url(p);
+    if (!u) continue;
+    byUrl.set(u, [...(byUrl.get(u) ?? []), p]);
+  }
+  for (const [u, ps] of byUrl) {
+    const f = fact(ps.map((p) => ({ v: money(p), u })));
+    if (f) out[`prices[${u}]`] = f;
+    if (ps.some((p) => p.availability)) {
+      const s = fact(ps.map((p) => ({ v: p.availability ?? "unknown", u })));
+      if (s) out[`stock[${u}]`] = s;
+    }
+  }
+};
+
+/** a record's sourced facts. Tolerant of old shapes: anything it can't read is skipped. */
+export const facts = (kind: Kind, doc: Doc): Facts => {
+  const out: Facts = {};
+  if (!doc || typeof doc !== "object") return out;
+  const src = (k: unknown) => (typeof k === "string" ? doc.sources?.[k]?.url : undefined) as string | undefined;
+  const put = (path: string, f: Fact | undefined) => f && (out[path] = f);
+
+  if (kind === "vendor") {
+    for (const [k, list] of Object.entries((doc.facts ?? {}) as Record<string, Doc[]>)) {
+      if (!Array.isArray(list)) continue;
+      if (k === "product_lines") setOf(out, "facts.product_lines", list.filter((c) => clean(c.value) !== undefined).map((c) => ({ key: String(c.value).trim(), label: String(c.value).trim(), u: c.url ?? "" })));
+      else put(`facts.${k}`, fact(list.map((c) => ({ v: c.value, u: c.url }))));
+    }
+    return out;
+  }
+
+  for (const group of ["specs", "attributes"])
+    for (const [k, list] of Object.entries((doc[group] ?? {}) as Record<string, Doc[]>))
+      if (Array.isArray(list)) put(`${group}.${k}`, fact(list.map((c) => ({ v: c.value, u: src(c.source) }))));
+  prices(out, doc.prices, (p) => src(p.source));
+
+  if (kind === "actuator") {
+    if (doc.transmission?.type) put("transmission", fact([{ v: doc.transmission.type, u: src(doc.transmission.source) }]));
+    if (Array.isArray(doc.used_in)) setOf(out, "used_in", doc.used_in.filter((u: Doc) => clean(u.robot) !== undefined).map((u: Doc) => ({ key: String(u.robot).trim(), label: String(u.robot).trim(), u: u.url ?? "" })));
+    return out;
+  }
+
+  // robot
+  if (doc.availability?.status) put("availability", fact([{ v: doc.availability.status, u: src(doc.availability.source) }]));
+  if (Array.isArray(doc.actuators))
+    setOf(out, "actuators", doc.actuators.filter((a: Doc) => a.actuator || a.label).map((a: Doc) => ({ key: a.actuator ?? a.label, label: a.label ?? a.actuator, u: src(a.source) ?? "" })));
+  for (const group of ["chips", "sensors", "models", "software"])
+    if (Array.isArray(doc[group]))
+      setOf(
+        out,
+        group,
+        doc[group]
+          .filter((x: Doc) => x.part || x.options || x.label)
+          .map((x: Doc) => ({ key: x.part ?? (Array.isArray(x.options) ? x.options.map((o: Doc) => o.part).join("+") : x.label), label: x.label ?? x.part, u: src(x.source) ?? "" })),
+      );
+  return out;
+};
+
+export const recordKey = (kind: Kind, id: string) => `${kind}:${id}`;
+export const splitKey = (key: string) => {
+  const i = key.indexOf(":");
+  return { kind: key.slice(0, i) as Kind, id: key.slice(i + 1) };
+};
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/** events from one snapshot to the next, in a stable order (record key, then path) */
+export const diff = (before: Snapshot, after: Snapshot, date: string): HistoryEvent[] => {
+  const events: HistoryEvent[] = [];
+  const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])].sort();
+  for (const key of keys) {
+    const { kind, id } = splitKey(key);
+    const a = before[key];
+    const b = after[key];
+    if (!a) {
+      events.push({ date, kind, id, type: "record-added" });
+      continue;
+    }
+    if (!b) {
+      events.push({ date, kind, id, type: "record-removed" });
+      continue;
+    }
+    const paths = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();
+    // a keyed entry whose key moved but whose value didn't (an on-board entry linked to a part
+    // record, a price whose page moved) is not a removal plus an addition: with the same url it
+    // is nothing, with a new url it is one change of source
+    const group = (p: string) => p.slice(0, p.indexOf("["));
+    const gone = paths.filter((p) => p.includes("[") && a[p] && !b[p]);
+    const moved = new Map<string, string>(); // new path → old path
+    for (const p of paths.filter((p) => p.includes("[") && b[p] && !a[p])) {
+      const i = gone.findIndex((q) => group(q) === group(p) && same(a[q].v, b[p].v));
+      if (i < 0) continue;
+      moved.set(p, gone[i]);
+      gone.splice(i, 1);
+    }
+    const movedFrom = new Set(moved.values());
+    for (const path of paths) {
+      const x = a[path];
+      const y = b[path];
+      if (!x && moved.has(path)) {
+        const o = a[moved.get(path)!];
+        if (!same(o.u, y.u)) events.push({ date, kind, id, type: "changed", path, old: o.v, new: y.v, old_url: o.u, new_url: y.u });
+      } else if (!x) events.push({ date, kind, id, type: "added", path, new: y.v, new_url: y.u });
+      else if (!y) movedFrom.has(path) || events.push({ date, kind, id, type: "removed", path, old: x.v, old_url: x.u });
+      else if (!same(x, y)) events.push({ date, kind, id, type: "changed", path, old: x.v, new: y.v, old_url: x.u, new_url: y.u });
+    }
+  }
+  return events;
+};
+
+/** which kind a data file is, and its record id, from its path under data/ */
+export const fileRecord = (path: string, doc: Doc): { kind: Kind; id: string } | undefined => {
+  const m = path.match(/^data\/(robots|actuators|vendors)\/(.+)\.yaml$/);
+  if (!m) return undefined;
+  if (m[1] === "vendors") return { kind: "vendor", id: typeof doc?.slug === "string" ? doc.slug : m[2] };
+  return { kind: m[1] === "robots" ? "robot" : "actuator", id: typeof doc?.id === "string" ? doc.id : m[2] };
+};
+
+/** a snapshot with sorted keys, so writing it twice gives the same bytes */
+export const sortSnapshot = (s: Snapshot): Snapshot =>
+  Object.fromEntries(
+    Object.keys(s)
+      .sort()
+      .map((k) => [k, Object.fromEntries(Object.keys(s[k]).sort().map((p) => [p, s[k][p]]))]),
+  );

@@ -1,0 +1,98 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import MaybeLink from "../../components/learn/MaybeLink.astro";
+import { parts } from "../../lib/data";
+import { part, uses, robotsWith, robotName, placeOf, once, partHref, robotHref } from "../../lib/onboard";
+import { guideHref } from "../../lib/routes";
+
+const a = once();
+const has = (id: string) => parts.some((p) => p.id === id);
+// the depth cameras on record, by family
+const FAMILIES = [
+  { name: "RealSense", ids: ["sensors/realsense-d405", "sensors/realsense-d435", "sensors/realsense-d435i"] },
+  { name: "Orbbec", ids: ["sensors/gemini-2", "sensors/gemini-305", "sensors/gemini-336", "sensors/orbbec-astra-pro"] },
+  { name: "ZED", ids: ["sensors/zed-mini", "sensors/zed-x"] },
+  { name: "OAK", ids: ["sensors/oak-ffc-tof-33d"] },
+].map((f) => ({ ...f, ids: f.ids.filter(has) }));
+const fam = (name: string) => FAMILIES.find((f) => f.name === name)!;
+const NAMED = FAMILIES.flatMap((f) => f.ids);
+const GENERIC = ["sensors/depth-camera", "sensors/stereo-camera"];
+const named = robotsWith(NAMED);
+const genericOnly = robotsWith(GENERIC).filter((r) => !named.includes(r));
+const rows = NAMED.map((id) => ({ id, p: part(id), uses: uses(id) })).filter((r) => r.uses.length);
+const atWrist = rows.flatMap((r) => r.uses).filter((u) => placeOf(u.where) === "hands and wrists").length;
+const allUses = rows.flatMap((r) => r.uses).length;
+const top = [...FAMILIES].sort((x, y) => robotsWith(y.ids).length - robotsWith(x.ids).length)[0];
+---
+
+<Guide slug="depth-cameras">
+  <p>A <T t="Depth camera">depth camera</T> gives a robot the distance to everything in view, pixel by pixel, usually alongside a colour image. It is the sensor most robots use to grasp objects and to see the ground right in front of them. {named.length} robots on record name the make and model of their depth camera; {genericOnly.length} more list a <MaybeLink href={a(partHref("sensors/depth-camera"))}>depth camera</MaybeLink> or <MaybeLink href={a(partHref("sensors/stereo-camera"))}>stereo camera</MaybeLink> without saying which. Four families cover the named ones.</p>
+
+  <h2>Three ways to measure depth</h2>
+  <p><strong>Stereo.</strong> Two cameras a short distance apart see each point at slightly different places; the shift gives the distance. A <T t="Stereo camera">stereo camera</T> that only looks is called passive and works well outdoors, where sunlight drowns out anything a camera projects, but it fails on blank surfaces with nothing to match. Most depth cameras in robots are active stereo: they add an infrared projector that sprinkles dots on the scene, giving the two cameras texture even on a white wall.</p>
+  <p><strong>Structured light.</strong> One camera and a projector. The projector throws a known pattern, and the way the pattern bends over surfaces gives their shape. <T t="Structured light">Structured light</T> is accurate at short range indoors and weak in sunlight.</p>
+  <p><strong>Time of flight.</strong> The camera sends out a pulse or wave of infrared light and measures, for every pixel, how long it takes to come back. <T t="Time of flight">Time-of-flight</T> cameras need no texture and have a simple build, but they have lower resolution, and shiny or very dark surfaces and other ToF cameras nearby can confuse them.</p>
+  <p>The width between a stereo camera's two lenses sets its useful range. A wide pair sees far but can't focus its two views on something very close, so cameras built for a wrist use a narrow pair and a short minimum distance.</p>
+
+  <h2>RealSense</h2>
+  <p>{robotsWith(fam("RealSense").ids).length} robots on record carry a RealSense camera. The models, in their part records' words:</p>
+  <ul class="records">
+    {fam("RealSense").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>: {part(id).about}</li>)}
+  </ul>
+
+  <h2>Orbbec</h2>
+  <p>{robotsWith(fam("Orbbec").ids).length} robots on record carry an Orbbec camera. The models, in their part records' words:</p>
+  <ul class="records">
+    {fam("Orbbec").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>: {part(id).about}</li>)}
+  </ul>
+
+  <h2>ZED</h2>
+  <p>ZED cameras are made by Stereolabs; {robotsWith(fam("ZED").ids).length} robots on record carry one. The models:</p>
+  <ul class="records">
+    {fam("ZED").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>: {part(id).about}</li>)}
+  </ul>
+
+  <h2>OAK</h2>
+  <p>OAK boards and cameras are made by Luxonis. The <a href="/sensors/?maker=Luxonis">Luxonis sensors on record</a> include a wide colour camera too; the one that measures depth is a time-of-flight board:</p>
+  <ul class="records">
+    {fam("OAK").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>: {part(id).about}</li>)}
+  </ul>
+
+  <h2>Where robots carry them</h2>
+  <p>A depth camera's place decides what it is for. In the head, it looks where the robot is looking: at a person, a shelf, a door handle. Many humanoids tilt the head camera down so it also sees the floor a step or two ahead, which a walking controller needs to place its feet on stairs and uneven ground. A camera in the chest or waist does that job full time, pointed at the ground in front of the feet, and leaves the head free to look around.</p>
+  <p>On the wrist, the camera rides with the hand. As the hand closes in on an object, the head's view of it is blocked by the hand itself, while the wrist camera keeps the object in sight to the last centimetre. That is why wrist cameras need a short minimum range, and why arms used for learning from demonstration almost always carry one: a policy trained on a wrist view learns how the object looks just before contact. Robots that do both, walking and grasping, end up with several depth cameras, each in a different place and often of a different model.</p>
+
+  <h2>Which robots carry which</h2>
+  <p>Each named depth camera and the robots whose sources name it, with the place or edition in grey. The family with the most robots on record is {top.name}, in {robotsWith(top.ids).length}. Of the {allUses} entries, {atWrist} put the camera on a wrist, hand or gripper.</p>
+  <table>
+    <thead><tr><th>Camera</th><th>Robots</th></tr></thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <td><MaybeLink href={a(partHref(r.id))}>{r.p.name}</MaybeLink></td>
+            <td>
+              {r.uses.map((u, i) => (
+                <>
+                  {i > 0 && <br />}
+                  <MaybeLink href={a(robotHref(u.robot.slug))}>{robotName(u.robot)}</MaybeLink>
+                  {u.where && <span class="meta"> · {u.where}</span>}
+                </>
+              ))}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2>How to choose a depth camera</h2>
+  <ul>
+    <li><strong>Range.</strong> For a wrist, pick a short minimum distance, or the camera goes blind just as the hand reaches the object. For the head or chest, pick one that sees several metres.</li>
+    <li><strong>Light.</strong> Robots that work outdoors need stereo; projected patterns and time of flight wash out in sunlight.</li>
+    <li><strong>Motion.</strong> A global shutter avoids smeared images when the camera moves fast, which matters on a walking robot's head. Some cameras also carry an <T t="IMU">IMU</T> of their own, which helps track the camera's motion.</li>
+    <li><strong>Software.</strong> Check driver support for the robot's computer and ROS version before the specs. A camera with a good driver beats a better camera with none.</li>
+  </ul>
+  <p>Depth cameras top out at a few metres. For mapping a building, robots add lidar; <a href={guideHref("how-robots-see")}>how robots see</a> puts the two side by side.</p>
+</Guide>

@@ -1,0 +1,12 @@
+---
+// A link that may already have been given on the page: with an href it is a link, without one
+// plain text. Pair it with lib/onboard's once(), evaluated in the page's own template so the
+// first mention in reading order is the one that links:
+//   const a = once();   …   <MaybeLink href={a(robotHref(r.slug))}>{robotName(r)}</MaybeLink>
+interface Props {
+  href?: string;
+}
+const { href } = Astro.props;
+---
+
+{href ? <a href={href}><slot /></a> : <slot />}

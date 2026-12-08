@@ -3,6 +3,8 @@
 // record with the maker's wording and the record's note on its conditions (lib/systems).
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import LeverFigure from "../../components/learn/LeverFigure.astro";
+import PayloadFigure from "../../components/learn/PayloadFigure.astro";
 import { guideHref } from "../../lib/routes";
 import { claimRows, linker, num, payloadBases, payloadRows, PAYLOAD_BASES, reachQuotes, robotName, robotPath, type SpecRow } from "../../lib/systems";
 
@@ -35,6 +37,7 @@ const otherRows = rows.filter((r) => r.robot.record!.type !== "arm").map(shape);
   <h2>What a payload rating measures</h2>
   <p>For an arm, payload is the mass it can carry at the end of the arm, at the tool flange or the wrist, while still moving with its stated speed and accuracy. Some makers count the <T t="End effector">end effector</T> as part of it and some do not, so a heavy gripper can use up much of a small arm's rating.</p>
   <p>The limit is almost always torque at one joint. A load held out from the body pulls on every joint behind it, and the pull grows with distance. Torque is weight times lever arm. Two kilograms held half a metre out is about 10 N·m on the shoulder, and the same load at a full metre is about 20 N·m, before counting the weight of the arm itself. So the shoulder, the joint furthest from the load, usually sets the rating, and the rating only holds at the distance the maker assumed.</p>
+  <LeverFigure />
 
   <h2>Continuous or peak</h2>
   <p>Actuators have a <T t="Rated torque">rated torque</T> they can hold all day and a higher <T t="Peak torque">peak torque</T> they can give for a few seconds, a difference the guide to <a href={guideHref("torque-ratings")}>peak, rated and stall torque</a> explains. Payload ratings split the same way. A rated, nominal or continuous payload is what the arm can work with indefinitely; a maximum or peak payload is what it can lift briefly without damage. The two can differ by a factor of two.</p>
@@ -60,6 +63,7 @@ const otherRows = rows.filter((r) => r.robot.record!.type !== "arm").map(shape);
 
   <h2>Every payload claim on record</h2>
   <p>Each row is one claim. The line under the robot is the maker's own label for the figure, then the note the record keeps on its conditions; the last column is how the wording reads against the cases above.</p>
+  <PayloadFigure />
   <h3>Arms</h3>
   <p>Ranked on the <a href={armTable}>arms table by payload</a> too.</p>
   <table>

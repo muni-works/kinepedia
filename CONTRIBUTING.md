@@ -54,7 +54,8 @@ What each field means: [docs/fields.md](docs/fields.md). The schema:
 ## What CI checks on a pull request
 
 - Every record matches its schema and every `source` key exists (`npm run validate`).
-- The site builds (`npm run build`).
+- The site builds (`npm run build`), and the change log in `data/history/` is in order: run
+  `npm run history` after your data change and commit what it writes ([docs/history.md](docs/history.md)).
 - Every claim you added or changed has its quote on the page it cites
   (`node scripts/check-claims.mjs`). Pages that block scripts or are images produce a
   warning for a reviewer instead of a failure.

@@ -322,3 +322,8 @@ keyed by the vendor's sourced headquarters value; the land outline is `src/data/
 - **Width**: body stays 1240px with the old gutter (not the boards' 1120px) so the home hero
   does not move.
 - `HoverCard` works with DataTable: give a name cell `card: a.id`.
+- **Changes** (`/changes/`, `src/lib/changes.ts`, docs/history.md): the change log on the
+  table-page template (FilterBar + UrlFilters + DataTable), linked from the footer's Data column,
+  not the masthead (already eight items). Robot, actuator and vendor pages end with a History
+  block (`components/product/History.astro`: Section + DataTable), drawn only when the record has
+  events beyond being added.

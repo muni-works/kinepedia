@@ -1,0 +1,25 @@
+---
+// How the DOF claims on record treat hands: counts per case (lib/systems handBasis).
+import { dofHandRows, handBasis, HAND_BASES } from "../../lib/systems";
+
+const rows = dofHandRows();
+const counts = HAND_BASES.map((b) => ({ k: b, n: rows.filter((r) => handBasis(r) === b).length }));
+const max = Math.max(...counts.map((c) => c.n));
+const W = 640;
+const x0 = 200;
+const x = (n: number) => x0 + (n / max) * (W - x0 - 60);
+---
+
+<figure class="fig">
+  <svg viewBox={`0 0 ${W} ${16 + counts.length * 36}`} role="img" aria-label={`Of ${rows.length} DOF claims that mention hands: ${counts.map((c) => `${c.n} ${c.k}`).join(", ")}`}>
+    {counts.map((c, i) => (
+      <g transform={`translate(0 ${8 + i * 36})`}>
+        <text x={x0 - 12} y="17" text-anchor="end" class="strong">{c.k}</text>
+        <rect class="grid" x={x0} y="2" width={W - x0 - 60} height="22" />
+        <rect class="fill" x={x0} y="2" width={x(c.n) - x0} height="22" style="fill-opacity: 0.75" />
+        <text x={x(c.n) + 8} y="17">{c.n}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>How the {rows.length} DOF claims on record that mention hands or grippers treat them.</figcaption>
+</figure>

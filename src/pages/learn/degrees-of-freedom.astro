@@ -3,6 +3,8 @@
 // Every count, note and quote is read from the robot records (lib/systems).
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import ArmChainFigure from "../../components/learn/ArmChainFigure.astro";
+import DofStripFigure from "../../components/learn/DofStripFigure.astro";
 import { guideHref } from "../../lib/routes";
 import { dofRows, dofSplits, dofHandRows, handBasis, HAND_BASES, linker, num, robotName, robotPath, spread } from "../../lib/systems";
 
@@ -33,6 +35,7 @@ const names = (rs: typeof hum) => rs.map((r) => robotName(r.robot)).join(", ");
 
   <h2>Six or seven for an arm</h2>
   <p>An arm is a <T t="Kinematic chain">kinematic chain</T>: a base, a run of joints, and a tool at the tip. To put that tool anywhere within <T t="Reach">reach</T> at any angle, the chain needs six degrees of freedom, the same six a free object has. Roughly, three joints place the wrist and three orient the tool. With fewer than six, some positions or angles are out of reach.</p>
+  <ArmChainFigure />
   <p>A seventh joint makes the arm redundant. The elbow can then swing while the hand stays still, which helps an arm reach around obstacles and avoid awkward poses. A human arm has seven from shoulder to wrist, which is why humanoid arms often do too. Of the {armSpread.n} arms on record with a count, {armCount(6)} state six and {armCount(7)} seven. Some makers add the gripper to the count, so a "7 DOF" arm can be six joints and a gripper; the notes say which. The <a href={armTable}>arms table</a> has the rest of their specs.</p>
   <table>
     <thead><tr><th>Arm</th><th>DOF</th><th>As recorded</th></tr></thead>
@@ -56,6 +59,7 @@ const names = (rs: typeof hum) => rs.map((r) => robotName(r.robot)).join(", ");
     ))}
   </ul>
   <p>Across the {hs.n} humanoids on record with a count, the median is {num(hs.median)} degrees of freedom, from {hs.min} ({names(lowest)}) to {hs.max} ({names(highest)}). Extremes like these are usually about what was counted, such as a legs-only version or hands included, so check the note beside each count in the table below.</p>
+  <DofStripFigure />
 
   <h2>Why hands change the number so much</h2>
   <p>A human hand has more than twenty degrees of freedom. A robot <T t="Dexterous hand">dexterous hand</T> copies some of that with several jointed fingers and a thumb, and can add a dozen or more joints per hand. Two of them can nearly double a humanoid's count. A <T t="Gripper">gripper</T>, by contrast, usually adds one. So makers can sell the same body with very different totals, and they report hands in different ways.</p>

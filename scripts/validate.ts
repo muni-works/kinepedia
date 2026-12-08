@@ -179,4 +179,48 @@ for (const file of robotFiles) {
 }
 if (robotFiles.length) console.log(`${robotFiles.length - robotFailures}/${robotFiles.length} robot files valid`);
 
-if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0) process.exit(1);
+// the change log (scripts/history.ts): every line well-formed, dates in order, each id a record
+// on file unless the log also says it was removed
+const historyDir = join(root, "data", "history");
+const validateEvent = ajv.compile(JSON.parse(readFileSync(join(root, "schema", "history-event.schema.json"), "utf8")));
+const historyFiles = process.argv[2] ? [] : (() => {
+  try {
+    return readdirSync(historyDir).filter((f) => /^\d{4}\.jsonl$/.test(f)).sort();
+  } catch {
+    return [];
+  }
+})();
+const ids = {
+  robot: new Set(robotFiles.map((f) => relative(robotDir, f).replace(/\.yaml$/, ""))),
+  actuator: new Set(files.map((f) => relative(dataDir, f).replace(/\.yaml$/, ""))),
+  vendor: new Set(vendorFiles.map((f) => relative(vendorDir, f).replace(/\.yaml$/, ""))),
+} as Record<string, Set<string>>;
+type Ev = { date: string; kind: string; id: string; type: string };
+const events: { at: string; e: Ev }[] = [];
+let historyErrors = 0;
+const historyError = (at: string, msg: string) => (historyErrors++, console.error(`✗ ${at}: ${msg}`));
+for (const f of historyFiles) {
+  readFileSync(join(historyDir, f), "utf8").split("\n").forEach((l, i) => {
+    if (!l) return;
+    const at = `data/history/${f}:${i + 1}`;
+    let e: Ev;
+    try {
+      e = JSON.parse(l);
+    } catch (err) {
+      return historyError(at, `not JSON (${(err as Error).message})`);
+    }
+    if (!validateEvent(e)) return historyError(at, (validateEvent.errors ?? []).map((x) => `${x.instancePath || "/"} ${x.message}`).join("; "));
+    if (!e.date.startsWith(f.slice(0, 4))) historyError(at, `date ${e.date} is not in ${f}`);
+    events.push({ at, e });
+  });
+}
+const removedAfter = new Map<string, number>();
+events.forEach(({ e }, i) => e.type === "record-removed" && removedAfter.set(`${e.kind}:${e.id}`, i));
+events.forEach(({ at, e }, i) => {
+  if (i && e.date < events[i - 1].e.date) historyError(at, `date ${e.date} is before the line above (${events[i - 1].e.date})`);
+  const k = `${e.kind}:${e.id}`;
+  if (!ids[e.kind].has(e.id) && !((removedAfter.get(k) ?? -1) >= i)) historyError(at, `${k} is not on record and the log never removes it; run npm run history`);
+});
+if (historyFiles.length) console.log(`${events.length - historyErrors}/${events.length} change log events valid`);
+
+if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || historyErrors > 0) process.exit(1);
