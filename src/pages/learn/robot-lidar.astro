@@ -20,6 +20,7 @@ const plane = robotsWith([...PLANE, "sensors/laser-range-finder"]);
 const types = [...new Set(carriers.map((r) => r.record!.type))].map((t) => ({ t, n: carriers.filter((r) => r.record!.type === t).length })).sort((x, y) => y.n - x.n);
 const volUses = [...VOLUME, "sensors/lidar-3d"].flatMap((id) => uses(id));
 const inHead = volUses.filter((u) => placeOf(u.where) === "head").length;
+const volBase = volUses.filter((u) => placeOf(u.where) === "base").length;
 const planeUses = [...PLANE, "sensors/laser-range-finder"].flatMap((id) => uses(id));
 const onBase = planeUses.filter((u) => placeOf(u.where) === "base").length;
 const rows = ALL.map((id) => ({ id, p: part(id), uses: uses(id) })).filter((r) => r.uses.length);
@@ -34,20 +35,20 @@ const rows = ALL.map((id) => ({ id, p: part(id), uses: uses(id) })).filter((r) =
 
   <h2>2D and 3D lidar</h2>
   <p>A 2D lidar sweeps a single beam round in a flat circle, usually a hand's width above the floor. It gives one slice of the room, which is all a wheeled robot needs to map walls and avoid furniture, and it is small and cheap. Of the {planeUses.length} entries on record for flat scanners, {onBase} are on the robot's base or platform.</p>
-  <p>A 3D lidar uses many beams, or a scanning pattern, to cover a volume: a full circle around and a band above and below. That is what a walking robot needs, because what matters to a foot is not only walls but steps, kerbs, slopes and holes. A 3D unit is larger, costs more and makes far more data to process. {vol.length} robots on record carry 3D lidar, against {plane.length} with a flat scanner.</p>
+  <p>A 3D lidar uses many beams, or a scanning pattern, to cover a volume: a full circle around and a band above and below. That is what a walking robot needs, because what matters to a foot is not only walls but steps, kerbs, slopes and holes. A 3D unit is larger, costs more and makes far more data to process. Older 3D lidars spin a stack of lasers, one per ring of points; many newer ones used on robots scan in a pattern that fills in the gaps over a fraction of a second, so a still robot sees an ever denser picture. Either way the robot's software has to make sense of a moving cloud of points, which is work for its perception computer rather than its motion controller. {vol.length} robots on record carry 3D lidar, against {plane.length} with a flat scanner.</p>
 
   <h2>Where legged robots carry it</h2>
-  <p>A 3D lidar needs a clear view, and the highest point of a humanoid is its head, so that is where most go: {inHead} of the {volUses.length} 3D lidar entries on record are in the head. Wheeled humanoids put them on the chassis, often one front and one back. Some newer lidars cover a dome rather than a band, so one unit can see the ground close around the feet as well as the room.</p>
+  <p>A 3D lidar needs a clear view, and the highest point of a humanoid is its head, so that is where walking robots put it. Wheeled humanoids put them on the chassis instead, often one front and one back. Of the {volUses.length} 3D lidar entries on record, {inHead} are in the head and {volBase} on a chassis or base; the rest give another place or none. Some newer lidars cover a dome rather than a band, so one unit can see the ground close around the feet as well as the room.</p>
   <p>A walking robot's body pitches and rolls with every step, so each lidar point has to be corrected for how the sensor was moving when it was taken. That needs a good <T t="IMU">IMU</T>, and several lidars build one in; <a href={guideHref("imu")}>what an IMU does</a> explains why.</p>
   <p>By robot type, the lidar carriers on record are {types.map((x, i) => `${i > 0 ? (i === types.length - 1 ? " and " : ", ") : ""}${x.n} ${TYPE_LABEL[x.t] ?? x.t}${x.n === 1 ? "" : "s"}`).join("")}.</p>
 
   <h2>The lidars on record</h2>
   <p>In their part records' words, those that scan a volume:</p>
-  <ul>
+  <ul class="records">
     {VOLUME.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>{part(id).maker && <> (<MaybeLink href={makerHref(part(id).maker) && a(makerHref(part(id).maker)!)}>{part(id).maker}</MaybeLink>)</>}: {part(id).about}</li>)}
   </ul>
   <p>And the flat scanners:</p>
-  <ul>
+  <ul class="records">
     {PLANE.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>{part(id).maker && <> (<MaybeLink href={makerHref(part(id).maker) && a(makerHref(part(id).maker)!)}>{part(id).maker}</MaybeLink>)</>}: {part(id).about}</li>)}
   </ul>
   <p>Many makers name only a <MaybeLink href={a(partHref("sensors/lidar-3d"))}>3D lidar</MaybeLink>, a plain <MaybeLink href={a(partHref("sensors/lidar"))}>lidar</MaybeLink> or a <MaybeLink href={a(partHref("sensors/laser-range-finder"))}>laser range finder</MaybeLink> without the model.</p>
@@ -74,6 +75,9 @@ const rows = ALL.map((id) => ({ id, p: part(id), uses: uses(id) })).filter((r) =
       }
     </tbody>
   </table>
+
+  <h2>Lidar or cameras alone?</h2>
+  <p>Some robots do without lidar and map with cameras only, using stereo or depth images and the IMU to track their motion. It saves cost, weight and power, and camera mapping has improved a lot, but it is less reliable in the dark, in long featureless corridors and in bright sun. A robot that has to navigate a building on its own, every time, usually carries lidar; a robot that mostly works at a table in front of it often doesn't.</p>
 
   <h2>What to check</h2>
   <ul>

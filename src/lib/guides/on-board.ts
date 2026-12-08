@@ -1,34 +1,19 @@
 // Learn guides: what is on board. Each guide's page is src/pages/learn/<slug>.astro.
 import type { Guide } from "./types";
+import { parts } from "../data";
+import { partHref } from "../routes";
+
+// every chip on record: the compute guide's table names each one
+const CHIPS = parts.filter((p) => p.kind === "chips").map((p) => partHref(p.id));
 
 export const ON_BOARD_GUIDES: Guide[] = [
   {
     category: "on-board",
     slug: "robot-computers",
     title: "What computer is inside a robot?",
-    description: "Application processors, Jetson GPU modules and microcontrollers: why most robots carry two or three computers, x86 versus Jetson, and who carries which.",
+    description: "Application processors, Jetson GPU modules and microcontrollers: why many robots carry two or three computers, x86 versus Jetson, and who carries which.",
     topics: [],
-    about: [
-      "/chips/",
-      "/chips/cpu/",
-      "/chips/ai-compute-module/",
-      "/chips/intel-core-i5/",
-      "/chips/intel-core-i7/",
-      "/chips/intel-core-i9/",
-      "/chips/intel-n97/",
-      "/chips/intel-nuc/",
-      "/chips/rk3588/",
-      "/chips/rk3576/",
-      "/chips/stm32f103re/",
-      "/chips/stm32f427/",
-      "/chips/teensy-4-1/",
-      "/chips/opencr/",
-      "/chips/openrb-150/",
-      "/chips/jetson/",
-      "/chips/bedrock-v3000/",
-      "/chips/up-xtreme-i12/",
-      "/robots/",
-    ],
+    about: ["/chips/", "/robots/", ...CHIPS],
   },
   {
     category: "on-board",
@@ -44,7 +29,7 @@ export const ON_BOARD_GUIDES: Guide[] = [
     title: "How do robots see? Cameras, stereo, depth and lidar",
     description: "What colour cameras, stereo pairs, depth cameras and lidar each tell a robot, and where makers mount them, counted from the robots' own sources on record.",
     topics: [],
-    about: ["/sensors/", "/sensors/camera/", "/sensors/rgb-camera/", "/sensors/stereo-camera/", "/sensors/depth-camera/", "/sensors/lidar/", "/sensors/lidar-3d/", "/sensors/ultrasonic-sensor/"],
+    about: ["/sensors/", "/sensors/camera/", "/sensors/rgb-camera/", "/sensors/stereo-camera/", "/sensors/depth-camera/", "/sensors/lidar/", "/sensors/lidar-3d/", "/sensors/dc-v93/", "/sensors/rgb-usb-camera-100-720p/", "/sensors/logitech-c905/", "/sensors/logitech-c920/", "/sensors/logitech-c922x/", "/sensors/ov5640/", "/sensors/arducam-b0495/", "/sensors/arducam-imx296/", "/sensors/tier-iv-c1-camera/", "/sensors/shf3l-camera/", "/sensors/oak-1-w/", "/sensors/ultra-wide-field-of-view-binocular-camera-x2/"],
   },
   {
     category: "on-board",
@@ -53,6 +38,7 @@ export const ON_BOARD_GUIDES: Guide[] = [
     description: "Stereo, structured light and time of flight explained, and the RealSense, Orbbec, ZED and OAK depth cameras on record with the robots that carry each one.",
     topics: [],
     about: [
+      "/sensors/",
       "/sensors/depth-camera/",
       "/sensors/stereo-camera/",
       "/sensors/realsense-d405/",
@@ -104,6 +90,12 @@ export const ON_BOARD_GUIDES: Guide[] = [
       "/sensors/lis331dlh/",
       "/chips/cm-730/",
       "/chips/cm740/",
+      "/chips/arduino-nano-33-ble/",
+      "/sensors/realsense-d435i/",
+      "/sensors/gemini-2/",
+      "/sensors/zed-mini/",
+      "/sensors/zed-x/",
+      "/sensors/unitree-l2/",
     ],
   },
   {

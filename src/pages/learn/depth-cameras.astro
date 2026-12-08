@@ -37,27 +37,31 @@ const top = [...FAMILIES].sort((x, y) => robotsWith(y.ids).length - robotsWith(x
 
   <h2>RealSense</h2>
   <p>{robotsWith(fam("RealSense").ids).length} robots on record carry a RealSense camera. The models, in their part records' words:</p>
-  <ul>
+  <ul class="records">
     {fam("RealSense").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>: {part(id).about}</li>)}
   </ul>
 
   <h2>Orbbec</h2>
   <p>{robotsWith(fam("Orbbec").ids).length} robots on record carry an Orbbec camera. The models, in their part records' words:</p>
-  <ul>
+  <ul class="records">
     {fam("Orbbec").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>: {part(id).about}</li>)}
   </ul>
 
   <h2>ZED</h2>
   <p>ZED cameras are made by Stereolabs; {robotsWith(fam("ZED").ids).length} robots on record carry one. The models:</p>
-  <ul>
+  <ul class="records">
     {fam("ZED").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>: {part(id).about}</li>)}
   </ul>
 
   <h2>OAK</h2>
   <p>OAK boards and cameras are made by Luxonis. The <a href="/sensors/?maker=Luxonis">Luxonis sensors on record</a> include a wide colour camera too; the one that measures depth is a time-of-flight board:</p>
-  <ul>
+  <ul class="records">
     {fam("OAK").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>: {part(id).about}</li>)}
   </ul>
+
+  <h2>Where robots carry them</h2>
+  <p>A depth camera's place decides what it is for. In the head, it looks where the robot is looking: at a person, a shelf, a door handle. Many humanoids tilt the head camera down so it also sees the floor a step or two ahead, which a walking controller needs to place its feet on stairs and uneven ground. A camera in the chest or waist does that job full time, pointed at the ground in front of the feet, and leaves the head free to look around.</p>
+  <p>On the wrist, the camera rides with the hand. As the hand closes in on an object, the head's view of it is blocked by the hand itself, while the wrist camera keeps the object in sight to the last centimetre. That is why wrist cameras need a short minimum range, and why arms used for learning from demonstration almost always carry one: a policy trained on a wrist view learns how the object looks just before contact. Robots that do both, walking and grasping, end up with several depth cameras, each in a different place and often of a different model.</p>
 
   <h2>Which robots carry which</h2>
   <p>Each named depth camera and the robots whose sources name it, with the place or edition in grey. The family with the most robots on record is {top.name}, in {robotsWith(top.ids).length}. Of the {allUses} entries, {atWrist} put the camera on a wrist, hand or gripper.</p>

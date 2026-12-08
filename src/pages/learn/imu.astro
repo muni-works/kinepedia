@@ -13,7 +13,7 @@ const GENERIC = "sensors/imu";
 // IMUs and inertial sensor chips named by model, then the generic parts for one half of an IMU
 const NAMED = ["sensors/hiwonder-imu", "sensors/jy901s", "sensors/mpu9250", "sensors/l3g4200d", "sensors/lis331dlh", "sensors/accelerometer", "sensors/gyroscope"].filter(has);
 // other parts whose own records say they carry inertial sensors
-const INSIDE = parts.filter((p) => p.id !== GENERIC && !NAMED.includes(p.id) && /\bIMU\b|inertial measurement|gyroscope/i.test(p.about ?? "") && uses(p.id).length);
+const INSIDE = parts.filter((p) => (p.kind === "chips" || p.kind === "sensors") && p.id !== GENERIC && !NAMED.includes(p.id) && /\bIMU\b|inertial measurement|gyroscope/i.test(p.about ?? "") && uses(p.id).length);
 const generic = uses(GENERIC);
 const by = PLACES.map((p) => ({ place: p, n: generic.filter((u) => placeOf(u.where) === p).length })).filter((x) => x.n);
 const n = (p: Place) => by.find((x) => x.place === p)?.n ?? 0;

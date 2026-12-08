@@ -24,8 +24,9 @@ const GROUPS = [
 const all = GROUPS.flatMap((g) => g.ids);
 const any = robotsWith(all);
 const ftUses = uses(FT);
-const ftHands = ftUses.filter((u) => placeOf(u.where) === "hands and wrists").length;
-const ftLegs = ftUses.filter((u) => placeOf(u.where) === "legs and joints").length;
+// one entry can name both ("both ankles and wrists"), so each place is tested on its own
+const ftHands = ftUses.filter((u) => /wrist|hand|end effector|tool flange|腕部/i.test(u.where ?? "")).length;
+const ftLegs = ftUses.filter((u) => /ankle|feet|foot|leg/i.test(u.where ?? "")).length;
 const tactileUses = TACTILE.flatMap((id) => uses(id));
 const tactileHands = tactileUses.filter((u) => placeOf(u.where) === "hands and wrists").length;
 const tactileHead = tactileUses.filter((u) => placeOf(u.where) === "head").length;
@@ -37,7 +38,7 @@ const rowsOf = (ids: string[]) => ids.flatMap((id) => uses(id).map((u) => ({ ...
 
   <h2>Force-torque sensors in wrists and ankles</h2>
   <p>A <T t="Force-torque sensor">force-torque sensor</T> is a stiff metal disc with strain gauges inside, bolted between two parts of the robot. It measures every push and twist passing through it: forces along three axes and torques about three, six numbers in all. Mounted between the wrist and the hand, it tells the robot the weight of what it is holding and how hard it is pressing on a table, which lets an arm wipe a surface, insert a peg or hand something to a person without crushing it. Mounted at the ankle, it shows where the robot's weight sits over each foot, which is what balance controllers want.</p>
-  <p>They are precise, but expensive and easily overloaded, so they appear mostly on research humanoids and on arms. On record, {ftHands} entries for a <MaybeLink href={a(partHref(FT))}>force-torque sensor</MaybeLink> are at a wrist, hand or tool flange, and {ftLegs} in the feet, ankles or legs.</p>
+  <p>They are precise, but expensive and easily overloaded, so they appear mostly on research humanoids and on arms. On record, {ftHands} entries for a <MaybeLink href={a(partHref(FT))}>force-torque sensor</MaybeLink> place one at a wrist, hand or tool flange, and {ftLegs} in the feet, ankles or legs.</p>
 
   <h2>Torque sensors in the joints</h2>
   <p>A <MaybeLink href={a(partHref(JOINT))}>torque sensor</MaybeLink> inside a joint measures the twist at that one joint. With one in every joint a robot can feel a push anywhere along its arm or leg, not only at the end, and can be made gentle enough to work beside people. The other way to get joint torque is to estimate it from motor current, called <T t="Proprioceptive actuation">proprioceptive actuation</T>. That works well when the gearbox has a low ratio and little friction, which is one reason legged robots favour <a href={guideHref("quasi-direct-drive")}>quasi-direct drive actuators</a>, and it is cheaper than a sensor in every joint. High-ratio gearboxes hide too much of the torque in friction, so robots built on them need real sensors to feel contact.</p>
