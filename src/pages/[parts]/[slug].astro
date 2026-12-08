@@ -16,6 +16,7 @@ import { robotTile } from "../../lib/kit";
 import { PART_KINDS, namedUses, robotsOf } from "../../lib/parts";
 import { partSummary } from "../../lib/summary";
 import { partHref, partsHref, robotHref } from "../../lib/routes";
+import { affiliateLink } from "../../lib/affiliate";
 
 export function getStaticPaths() {
   return parts.map((p) => ({ params: { parts: p.kind, slug: p.id.split("/")[1] }, props: { p } }));
@@ -32,8 +33,10 @@ const LINK: Record<string, string> = { buy: "store", page: "product page", repo:
 const links = p.links ?? [];
 const buy = links.find((l) => l.kind === "buy");
 const first = buy ?? links[0];
-const store = first ? { label: buy ? `Buy at ${buy.label} ↗` : `${first.label} ${LINK[first.kind]} ↗`, href: first.url } : null;
-const rows = links.map((l) => ({ title: l.label, href: l.url, value: `${LINK[l.kind]} ↗` }));
+// a buy link is tagged when its store pays us (lib/affiliate); the record keeps the clean URL
+const out = (l: { kind: string; url: string }) => (l.kind === "buy" ? affiliateLink(l.url) : { href: l.url, sponsored: false });
+const store = first ? { label: buy ? `Buy at ${buy.label} ↗` : `${first.label} ${LINK[first.kind]} ↗`, ...out(first) } : null;
+const rows = links.map((l) => ({ title: l.label, value: `${LINK[l.kind]} ↗`, ...out(l) }));
 const specs = [
   { label: "Robots", value: String(robots.length) },
   { label: "Robot makers", value: String(makers.size) },
