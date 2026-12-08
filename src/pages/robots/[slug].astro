@@ -18,6 +18,7 @@ import { jointActuators, listings, nearestInPrice, plateCallouts, plateOf, price
 import ProductTop from "../../components/product/ProductTop.astro";
 import Gallery from "../../components/product/Gallery.astro";
 import LinkPanel from "../../components/product/LinkPanel.astro";
+import GuidesPanel from "../../components/product/GuidesPanel.astro";
 import Sources from "../../components/product/Sources.astro";
 import History from "../../components/product/History.astro";
 import EditLine from "../../components/product/EditLine.astro";
@@ -187,6 +188,7 @@ const robotLd = {
     }
     <LinkPanel title="Where to buy" rows={sellers} />
     <LinkPanel title="Downloads" rows={downloads} />
+    <GuidesPanel path={robotHref(robot.slug)} />
   </Datasheet>
   {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && !rec.actuators?.length && !onBoard && <p class="k-lbl">No specs on record yet.</p>}
 
