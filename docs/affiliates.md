@@ -8,7 +8,7 @@ A note on the quotes: most program pages were read by fetch agents whose quotes 
 
 1. **Seeed Studio:** 3% base commission, 45-day cookie. It sells our two reBot arms, 6 Damiao and RobStride actuator listings, reSpeaker, and Jetson kits; NVIDIA lists Seeed as a Jetson partner. Join first.
 2. **OpenELAB:** 5% commission, and it explicitly accepts robotics publishers. It already holds 20 of our 73 actuators (CubeMars, Damiao, MyActuator, RobStride, Steadywin, Feetech), more than any other store.
-3. **Amazon Associates:** 2.5–4% commission, a 24-hour cookie, and the strictest terms. It covers parts only (Jetson, webcams, perhaps cameras); no robots or actuators. Apply only once the site has traffic, because Amazon closes accounts that make fewer than 3 sales in 180 days.
+3. **Amazon Associates:** 2.5–4% commission, a 24-hour cookie, and the strictest terms. It covers parts only; no robots or actuators. Only one item is confirmed: NVIDIA lists amazon.com as a seller of the Jetson Orin Nano Super. Amazon pages couldn't be read for this research, so this rank depends on checking which of our parts Amazon sells. Apply only once the site has traffic, because Amazon closes accounts that make fewer than 3 sales in 180 days.
 4. **Logitech (on Impact):** 4–10% commission, 30-day cookie. It covers only our 2 Logitech buy links, but joining Impact is free and it is the cheapest way to join a network.
 5. **SparkFun / DFRobot:** small add-ons for Teensy, RPLIDAR and Jetson. SparkFun only pays on its own-brand products.
 
@@ -64,7 +64,7 @@ Prices run from €444 (ROBOTIS OMX-AI) to about $206,000; most are $4,000–$10
 | | robosavvy.co.uk | 2 |
 | | robotshop.com | 1 |
 
-Prices: $26 (Feetech STS3215) to about $1,350 (MyActuator EPS-RH). Most are $120–$900.
+USD listings (92) run from $23.90 (ROBOTIS XL330) to $4,200 (Westwood Kodiak Bear); median $368, middle half $186–$780.
 
 ### Parts: 200 records, 64 named chips and sensors
 
@@ -94,7 +94,7 @@ Checked for a footer or page offering an affiliate, referral or ambassador progr
 | Maker | Affiliate program? | Evidence (read 2026-12-08) |
 |---|---|---|
 | Unitree | No | `shop.unitree.com/pages/affiliate` is 404; the footer has only ["Become A Distributor"](https://shop.unitree.com/pages/become-a-distributor). A third-party directory lists a Sovrn listing with no terms: unconfirmed. |
-| ROBOTIS | No (closed) | Its old program pages are 404: [robotis.us/robotis-affiliate-program/](https://robotis.us/robotis-affiliate-program/) and robotis.us/pages.php?pageid=26. The 8%/ShareASale figure seen in search results is unconfirmed and probably ended when ShareASale closed. [Power User program](https://www.robotis.us/pages/power-user-program) is co-promotion, not commission. |
+| ROBOTIS | No (closed) | Its old program pages are 404: [robotis.us/robotis-affiliate-program/](https://robotis.us/robotis-affiliate-program/) and robotis.us/pages.php?pageid=26. The 8%/ShareASale figure seen in search results is unconfirmed; the program appears closed. [Power User program](https://www.robotis.us/pages/power-user-program) is co-promotion, not commission. |
 | Trossen Robotics | No | Footer; [distributors](https://www.trossenrobotics.com/distributors) page only. |
 | Pollen Robotics / Hugging Face | No | pollen-robotics.com and store footers. |
 | AGIBOT | No | store.agibot.com footer. |
@@ -154,13 +154,15 @@ Checked footers and searched each site (2026-12-08). Dealer claims are quoted fr
 | RobotLAB | none | "Authorized partner for the world's leading service-robot makers" |
 | Foxtech, Pakronics, Top3DShop, Stemfinity, Maverick Drone | none | unconfirmed |
 | DigiKey, Adafruit | none (footers read) | — |
-| Mouser, Arrow | none found; homepages timed out, so footers not read | Arrow is NVIDIA's listed Jetson distributor |
-| Micro Center | none found on its own site. A community forum rep wrote that they "believe we do not offer an affiliate program". | — |
+| Arrow | none: no affiliate link on its homepage or footer (read in browser) | NVIDIA's listed Jetson distributor |
+| Mouser | none found in search; its homepage is behind a bot check (DataDome) in the browser too | — |
+| Robostore (robostore.com) | none found | calls itself the official US Unitree distributor (search snippet only: unconfirmed). Sells Livox Mid-360. |
+| Micro Center | none: no affiliate link among its 41 footer links (homepage read in browser). A forum reply says it has none (search snippet only). | — |
 
 **Unconfirmed, couldn't read the program's own page:**
 - **RobotShop:** 403, and a Cloudflare bot check in the browser, which we did not try to get past.
-- **B&H:** own page 403. Third-party sites say it runs on Impact.
-- **PartnerStack:** refused the connection. It is a SaaS-referral network and irrelevant to hardware anyway.
+- **B&H:** own page 403, and a Cloudflare bot check in the browser too. Third-party sites say it runs on Impact.
+- **PartnerStack:** refused the connection, and the browser was denied the site. It is a software-referral network, so it doesn't matter for hardware.
 
 ### 2d. Networks
 
@@ -222,7 +224,6 @@ Whether a store is approved shouldn't depend on whether it pays us. The criteria
 | Amazon | NVIDIA-listed Jetson partner; parts only | yes, 2.5–4% |
 | RobotShop | on Slamtec's buy page | unconfirmed |
 | DigiKey | Orbbec distributor (unconfirmed, from Orbbec news in search) | no |
-| Raspberry Pi Approved Resellers | per [raspberrypi.com/resellers](https://www.raspberrypi.com/resellers/) | varies |
 
 Not yet: AIFitLab, Foxtech, Top3DShop, Stemfinity and Maverick Drone, until their own pages state dealer status. We can keep citing their prices as sources; the question is only whether to give them a buy button.
 
@@ -252,7 +253,7 @@ Per-sale arithmetic from the stated rates. This is not a forecast; we have no tr
 | Part (Amazon) | Jetson Orin Nano Super, $399 list at NVIDIA | × 2.5–4% (category unconfirmed) | ~$10–16, and only if bought within 24 h |
 | Part (Logitech) | C920 | × 4–10% | a few dollars |
 
-The realistic picture: actuator pages and the cheaper arm and part pages might earn something; robot pages, which are most of the catalog's attention, earn nothing. Expect pocket change until traffic is in the tens of thousands a month. If the goal is revenue, affiliate links alone won't get there; their main value is that the "Buy" button is a service to readers anyway.
+The realistic picture: actuator pages and the cheaper arm and part pages might earn something; robot pages, which are most of the catalog's attention, earn nothing. Expect pocket change at small traffic. If the goal is revenue, affiliate links alone won't get there; their main value is that the "Buy" button is a service to readers anyway.
 
 ---
 
@@ -270,5 +271,14 @@ Keep records clean and add tags at build time:
 
 ## Follow-ups found (not fixed here)
 
-- **Mislabelled store buttons.** Several reseller sources are typed `type: vendor`: aifitlab.com, generationrobots.com, knoxlabs.com, top3dshop.com, robotlab.com and maverickdrone.com. `storeLink` therefore labels them "Buy at the ‹maker› store". Examples: NOETIX Bumi → aifitlab.com; Booster K1 → generationrobots.com. These sources should be typed as resellers (or `storeLink` should check that the host is the maker's), so the button text is true. This matters before any affiliate tags go on.
+- **Mislabelled store buttons** (checked in `dist/`). Several reseller sources are typed `type: vendor`: aifitlab.com, generationrobots.com, knoxlabs.com, top3dshop.com, robotlab.com and maverickdrone.com. `storeLink` therefore labels them "Buy at the ‹maker› store":
+  - "Buy at the NOETIX store" → aifitlab.com
+  - "Buy at the Booster store" → generationrobots.com
+  - "Buy at the LimX Dynamics store" → knoxlabs.com
+  - "Buy at the Unitree store" (H1) → top3dshop.com
+
+  Worse, three press-article sources typed `vendor` also get a store button:
+  - "Buy at the Kepler store" → a prnewswire.com release
+  - "Buy at the Pollen store" (Reachy 2) → a huggingface.co blog post
+  - "Buy at the Rainbow store" → a roboticstomorrow.com article These sources should be typed as resellers (or `storeLink` should check that the host is the maker's), so the button text is true. This matters before any affiliate tags go on.
 - Robot and actuator records have no way to mark a reseller (`reseller: true` exists only on part `links`). If resellers get buy buttons there, `prices[]` or `sources` need a matching flag.
