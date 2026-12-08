@@ -4,6 +4,7 @@
 // or get it, key figures), then the robots that carry it, what each maker calls it with the
 // source, and where to buy or get it. A part that cannot be bought has the same page; its links
 // go to the repository, docs or download instead of a store.
+import GuidesAbout from "../../components/learn/GuidesAbout.astro";
 import Base from "../../layouts/Base.astro";
 import ProductTop from "../../components/product/ProductTop.astro";
 import Gallery from "../../components/product/Gallery.astro";
@@ -115,5 +116,6 @@ const title = `${p.maker && !p.name.includes(p.maker) ? `${p.maker} ` : ""}${p.n
     <LinkPanel title={buy ? "Where to buy" : "Where to get it"} rows={rows} />
   </div>
 
+  <GuidesAbout path={Astro.url.pathname} />
   <EditLine path={path} record={p.id} />
 </Base>

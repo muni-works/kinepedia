@@ -2,6 +2,7 @@
 // The four part tables (/chips/, /sensors/, /models/, /software/) on the table-page template:
 // title, filter bar, one table. A row is a part record, or a label no record claims yet; "Used in" lists the robots whose own
 // sources name it, each linking to that robot's On board section.
+import GuidesAbout from "../../components/learn/GuidesAbout.astro";
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
@@ -28,6 +29,7 @@ const rows = partRows(k.kind);
     <DataTable id="parts" label={k.title} columns={PART_COLUMNS(k.title)} rows={rows} sort={PART_SORT} />
   </div>
 
+  <GuidesAbout path={Astro.url.pathname} />
 </Base>
 
 <style>

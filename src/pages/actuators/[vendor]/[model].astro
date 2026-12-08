@@ -4,6 +4,7 @@
 // spec, the headline value, with its source number), the actuators closest in torque density,
 // the sources the numbers point to, and the edit line.
 import { actuatorHref, compareHref, vendorHref, ACTUATORS } from "../../../lib/routes";
+import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
 import Base from "../../../layouts/Base.astro";
 import { actuators, shortVendor, vendorSlug, type Actuator } from "../../../lib/data";
 import { headline, topTorque, torqueDensity, fmt } from "../../../lib/headline";
@@ -183,6 +184,7 @@ const path = `data/actuators/${a.id}.yaml`;
     )
   }
 
+  <GuidesAbout path={Astro.url.pathname} />
   <Sources items={sourceList(a.sources)} />
   <EditLine path={path} record={a.id} />
   <HoverCard />

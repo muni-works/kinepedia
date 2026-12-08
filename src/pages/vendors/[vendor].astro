@@ -3,6 +3,7 @@
 // year), then its robots as tiles and its actuators in the actuators table's look. A vendor may
 // make actuators, robots or both (Unitree sells both); many robot makers have no vendor record
 // yet, so every part of the page is optional and a fact not on record is the muted dot.
+import GuidesAbout from "../../components/learn/GuidesAbout.astro";
 import Base from "../../layouts/Base.astro";
 import { vendorSummary } from "../../lib/summary";
 import PageTitle from "../../components/kit/PageTitle.astro";
@@ -153,6 +154,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
     <PageMeta path={`data/vendors/${slug}.yaml`} record={slug} />
   </div>
   <HoverCard />
+  <GuidesAbout path={Astro.url.pathname} />
 </Base>
 
 <style>
