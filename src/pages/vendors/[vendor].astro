@@ -12,6 +12,7 @@ import Cards from "../../components/kit/Cards.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import HoverCard from "../../components/HoverCard.astro";
 import PageMeta from "../../components/PageMeta.astro";
+import History from "../../components/product/History.astro";
 import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "../../lib/data";
 import { topTorque, torqueDensity } from "../../lib/headline";
 import { roundText } from "../../lib/round";
@@ -82,6 +83,9 @@ const links = KIND_ORDER.flatMap((kind) => {
 
 // the facts block: two facts from the vendor record, four worked out from the product records
 const fact = (key: "headquarters" | "founded") => record?.facts?.[key]?.[0]?.value ?? null;
+// the registered company name, preferring the maker's own wording over a third party's
+const legal = record?.facts?.legal_name;
+const legalName = (legal?.find((c) => c.source_type === "vendor") ?? legal?.[0])?.value ?? null;
 const range = (xs: number[], f: (n: number) => string) => {
   if (!xs.length) return null;
   const [lo, hi] = [Math.min(...xs), Math.max(...xs)];
@@ -121,6 +125,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
 
   <div class="facts">
     <KeySpecs items={facts} />
+    {legalName && <p class="legal">Legal name <span>{legalName}</span></p>}
   </div>
 
   {
@@ -144,6 +149,8 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
       </>
     )
   }
+
+  <History kind="vendor" id={slug} />
 
   <div class="meta">
     <PageMeta path={`data/vendors/${slug}.yaml`} record={slug} />
@@ -172,6 +179,16 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
   /* a headquarters is words, not a figure: keep it from towering over the numbers */
   .facts :global(.k-specs > :first-child .k-specs-x) {
     font-size: 15px;
+  }
+  .legal {
+    margin: 10px 0 0;
+    font: 500 11px/14px var(--mono);
+    color: var(--label);
+  }
+  .legal span {
+    margin-left: 8px;
+    font: 400 13px/18px var(--sans);
+    color: var(--text);
   }
   .tiles {
     margin-top: 16px;

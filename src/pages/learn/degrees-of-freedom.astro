@@ -1,0 +1,98 @@
+---
+// What a degree of freedom is, how a humanoid's count splits, and every DOF claim on record.
+// Every count, note and quote is read from the robot records (lib/systems).
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import ArmChainFigure from "../../components/learn/ArmChainFigure.astro";
+import DofStripFigure from "../../components/learn/DofStripFigure.astro";
+import { guideHref } from "../../lib/routes";
+import { dofRows, dofSplits, dofHandRows, handBasis, HAND_BASES, linker, num, robotName, robotPath, spread } from "../../lib/systems";
+
+const L = linker();
+const humanoidTable = L("/robots/?type=humanoid&sort=dof&dir=desc");
+const arms = dofRows("arm");
+const armSpread = spread(arms.map((r) => r.value))!;
+const armCount = (n: number) => arms.filter((r) => r.value === n).length;
+const armRows = arms.map((r) => ({ name: robotName(r.robot), href: L(robotPath(r.robot)), value: num(r.value), note: r.note }));
+const armTable = L("/robots/?type=arm&sort=dof&dir=desc");
+const splits = dofSplits().map((r) => ({ name: robotName(r.robot), href: L(robotPath(r.robot)), quote: r.quote }));
+const hum = dofRows("humanoid");
+const hs = spread(hum.map((r) => r.value))!;
+const lowest = hum.filter((r) => r.value === hs.min);
+const highest = hum.filter((r) => r.value === hs.max);
+const hands = dofHandRows();
+const basis = Object.fromEntries(HAND_BASES.map((b) => [b, hands.filter((r) => handBasis(r) === b).length])) as Record<(typeof HAND_BASES)[number], number>;
+const humRows = hum.map((r) => ({ name: robotName(r.robot), href: L(robotPath(r.robot)), value: num(r.value), note: r.note }));
+const names = (rs: typeof hum) => rs.map((r) => robotName(r.robot)).join(", ");
+---
+
+<Guide slug="degrees-of-freedom">
+  <p>Nearly every robot spec sheet gives a count of degrees of freedom, usually shortened to DOF, and it says more about what a body can do than any other single number. It is also easy to misread, because makers do not all count the same things. This guide explains what is being counted, how the count splits across a humanoid's body, and why hands move it so much. The <a href={humanoidTable}>humanoids table, sorted by DOF</a>, has the counts side by side.</p>
+
+  <h2>What a degree of freedom is</h2>
+  <p>A degree of freedom is one independent way something can move. A free object in space has six: it can slide forward, sideways and up, and it can roll, pitch and yaw. A robot gets its movement from <T t="Joint">joints</T>, and almost every robot joint turns about a single axis, driven by its own <T t="Actuator">actuator</T>. So for a robot the <T t="Degrees of freedom">degrees of freedom</T> are, in practice, the number of joints that can move on their own.</p>
+  <p>That means a count follows axes, not the joints you can see. A shoulder that can lift, swing and twist is three degrees of freedom even though it looks like one joint. A knee is one. Some joints are moved by two motors working together through a linkage, such as a parallel ankle, so the motor count and the DOF can differ. Makers sometimes say "active" DOF to separate joints with their own motor from passive ones that only follow a spring or a linkage.</p>
+
+  <h2>Six or seven for an arm</h2>
+  <p>An arm is a <T t="Kinematic chain">kinematic chain</T>: a base, a run of joints, and a tool at the tip. To put that tool anywhere within <T t="Reach">reach</T> at any angle, the chain needs six degrees of freedom, the same six a free object has. Roughly, three joints place the wrist and three orient the tool. With fewer than six, some positions or angles are out of reach.</p>
+  <ArmChainFigure />
+  <p>A seventh joint makes the arm redundant. The elbow can then swing while the hand stays still, which helps an arm reach around obstacles and avoid awkward poses. A human arm has seven from shoulder to wrist, which is why humanoid arms often do too. Of the {armSpread.n} arms on record with a count, {armCount(6)} state six and {armCount(7)} seven. Some makers add the gripper to the count, so a "7 DOF" arm can be six joints and a gripper; the notes say which. The <a href={armTable}>arms table</a> has the rest of their specs.</p>
+  <table>
+    <thead><tr><th>Arm</th><th>DOF</th><th>As recorded</th></tr></thead>
+    <tbody>
+      {armRows.map((r) => (
+        <tr>
+          <td>{r.href ? <a href={r.href}>{r.name}</a> : r.name}</td>
+          <td>{r.value}</td>
+          <td>{r.note ?? <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>How a humanoid's count splits</h2>
+  <p>A humanoid is several chains on one trunk: two legs, two arms, a waist, a neck, and sometimes hands. A leg usually gets six degrees of freedom, three at the hip, one at the knee and two at the ankle, which is again the six needed to put a foot down anywhere at any angle. Arms get fewer on small robots and up to seven on larger ones. A waist adds one to three, so the robot can turn and bend without moving its feet, and a neck one to three to point the cameras.</p>
+  <p>Where a maker breaks the total down by body part, the quote on record shows the split in their own words:</p>
+  <ul>
+    {splits.map((s) => (
+      <li>{s.href ? <a href={s.href}>{s.name}</a> : s.name}: "{s.quote}"</li>
+    ))}
+  </ul>
+  <p>Across the {hs.n} humanoids on record with a count, the median is {num(hs.median)} degrees of freedom, from {hs.min} ({names(lowest)}) to {hs.max} ({names(highest)}). Extremes like these are usually about what was counted, such as a legs-only version or hands included, so check the note beside each count in the table below.</p>
+  <DofStripFigure />
+
+  <h2>Why hands change the number so much</h2>
+  <p>A human hand has more than twenty degrees of freedom. A robot <T t="Dexterous hand">dexterous hand</T> copies some of that with several jointed fingers and a thumb, and can add a dozen or more joints per hand. Two of them can nearly double a humanoid's count. A <T t="Gripper">gripper</T>, by contrast, usually adds one. So makers can sell the same body with very different totals, and they report hands in different ways.</p>
+  <p>Of the {hands.length} DOF claims on record that say how hands or grippers are handled, {basis["hands counted"]} include hands in the total, {basis["gripper counted"]} include a gripper, {basis["hands left out"]} leave hands or <T t="End effector">end effectors</T> out, and {basis["hands in other versions"]} give the hand joints only for other versions of the robot. The guide to <a href={guideHref("robot-hands")}>dexterous hands and grippers</a> lists them.</p>
+
+  <h2>Every humanoid count on record</h2>
+  <p>One count per robot, the maker's own figure, with the note the record keeps on what it covers. A dot means the source states the total with no qualification.</p>
+  <table>
+    <thead><tr><th>Humanoid</th><th>DOF</th><th>As recorded</th></tr></thead>
+    <tbody>
+      {humRows.map((r) => (
+        <tr>
+          <td>{r.href ? <a href={r.href}>{r.name}</a> : r.name}</td>
+          <td>{r.value}</td>
+          <td>{r.note ?? <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Comparing two counts</h2>
+  <p>Before setting two numbers against each other, check four things:</p>
+  <ul>
+    <li><strong>What is in the total.</strong> Hands, grippers, a mobile base, a lift column or a head can each be in or out.</li>
+    <li><strong>Which version.</strong> Education and developer versions often add wrist, waist or hand joints to the same body, and the spec sheet may give a range.</li>
+    <li><strong>Active or passive.</strong> A finger that curls with a linkage moves, but it is not a joint the controller can set on its own.</li>
+    <li><strong>Where the joints are.</strong> Three wrist joints matter more for handling objects than an extra joint in the neck.</li>
+  </ul>
+  <p>A higher count is not better by itself. Every joint adds an actuator's mass, cost and wiring, another part that can fail, and another axis for the control software to coordinate. What matters is whether the joints are where the task needs them. To see what drives each joint, read <a href={guideHref("actuators-in-robots")}>which actuators are in which robots</a>; for what an arm can lift once it gets there, see <a href={guideHref("robot-payload")}>robot payload and reach</a>.</p>
+</Guide>
+
+<style>
+  td {
+    overflow-wrap: anywhere;
+  }
+</style>

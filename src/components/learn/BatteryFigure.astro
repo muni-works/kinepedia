@@ -1,0 +1,58 @@
+---
+// Battery capacity against stated runtime for the robots on record with both, over lines of
+// constant average draw (capacity ÷ runtime). Points are lib/systems batteryRows.
+import { batteryRows, linScale, num, robotName, robotPath } from "../../lib/systems";
+
+const pts = batteryRows().filter((r) => r.wh && r.h).map((r) => ({ robot: r.robot, wh: r.wh!.value, h: r.h!.value, w: r.watts! }));
+const W = 640;
+const H = 320;
+const M = { l: 56, r: 24, t: 34, b: 48 };
+const maxWh = Math.ceil(Math.max(...pts.map((p) => p.wh)) / 500) * 500;
+const maxH = Math.ceil(Math.max(...pts.map((p) => p.h)) / 2) * 2;
+const sx = linScale(0, maxWh, M.l, W - M.r);
+const sy = linScale(0, maxH, H - M.b, M.t);
+const DRAWS = [50, 100, 200, 400, 800];
+// a constant-draw line from the origin to where it leaves the plot
+const draw = (w: number) => {
+  const end = Math.min(maxWh, w * maxH);
+  return { x2: sx(end), y2: sy(end / w), lx: sx(end), ly: sy(end / w) };
+};
+const xt = Array.from({ length: maxWh / 500 + 1 }, (_, i) => i * 500);
+const yt = Array.from({ length: maxH / 2 + 1 }, (_, i) => i * 2);
+---
+
+<figure class="fig">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Battery capacity against runtime for ${pts.length} robots: ${pts.map((p) => `${robotName(p.robot)} ${num(p.wh)} Wh, ${num(p.h)} h`).join("; ")}`}>
+    {xt.map((v) => (
+      <g>
+        <line class="grid" x1={sx(v)} x2={sx(v)} y1={M.t} y2={H - M.b} />
+        <text x={sx(v)} y={H - M.b + 18} text-anchor="middle">{v}</text>
+      </g>
+    ))}
+    {yt.map((v) => (
+      <g>
+        <line class="grid" x1={M.l} x2={W - M.r} y1={sy(v)} y2={sy(v)} />
+        <text x={M.l - 8} y={sy(v) + 4} text-anchor="end">{v}</text>
+      </g>
+    ))}
+    <text x={W - M.r} y={H - 8} text-anchor="end">battery capacity, Wh →</text>
+    <text x={M.l} y={M.t - 16}>↑ runtime, h</text>
+    {DRAWS.map((w) => {
+      const d = draw(w);
+      return (
+        <g>
+          <line class="faint dash" x1={sx(0)} y1={sy(0)} x2={d.x2} y2={d.y2} />
+          <text x={d.lx + (d.ly <= M.t + 1 ? 4 : -4)} y={d.ly + (d.ly <= M.t + 1 ? 10 : -6)} text-anchor={d.ly <= M.t + 1 ? "start" : "end"}>{w} W</text>
+        </g>
+      );
+    })}
+    {pts.map((p) => (
+      <a href={robotPath(p.robot)} aria-label={`${robotName(p.robot)}: ${num(p.wh)} Wh, ${num(p.h)} h, about ${Math.round(p.w)} W`}>
+        <title>{robotName(p.robot)}: {num(p.wh)} Wh, {num(p.h)} h</title>
+        <circle class="dot hi" cx={sx(p.wh)} cy={sy(p.h)} r="6" />
+        <text x={sx(p.wh) + (sx(p.wh) > W * 0.65 ? -9 : 9)} y={sy(p.h) + 4} text-anchor={sx(p.wh) > W * 0.65 ? "end" : "start"}>{robotName(p.robot)}</text>
+      </a>
+    ))}
+  </svg>
+  <figcaption>Each dot is a robot with both figures on record. Dashed lines mark constant average draw: a dot below a line implies more power than that line. Hover or tap a dot for its page.</figcaption>
+</figure>

@@ -1,0 +1,141 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import StackFigure from "../../components/learn/StackFigure.astro";
+import { robots, TYPE_LABEL } from "../../lib/robots";
+import { partRowsOf, robotsNaming, linker, countOf } from "../../lib/guides/software-parts";
+
+const L = linker();
+// which software belongs to which layer is this guide's call; names and robots come from the records
+const ROLES = [
+  { role: "Robot software framework", ids: ["software/ros-2", "software/ros"] },
+  { role: "DDS, the transport under ROS 2", ids: ["software/dds", "software/cyclone-dds", "software/fast-dds"] },
+  { role: "Other messaging", ids: ["software/grpc", "software/network-protocols", "software/dora-rs"] },
+  {
+    role: "Maker's SDK or motor library",
+    ids: ["software/sdk", "software/unitree-sdk2", "software/dynamixel-sdk", "software/rby1-sdk", "software/limx-luna-sdk", "software/reachy-sdk", "software/pal-sdk", "software/i2rt-python-api", "software/magicbot-z1-sdk", "software/openarm-can", "software/damiao-python-library", "software/motorbridge"],
+  },
+  { role: "ROS packages and control frameworks", ids: ["software/ros2-control", "software/ros-control", "software/moveit", "software/moveit-2", "software/nav2", "software/openarm-ros2", "software/rby1-ros2", "software/engineai-ros", "software/interbotix-software", "software/rviz2", "software/orocos"] },
+];
+const groups = ROLES.map((g) => ({ ...g, rows: partRowsOf(g.ids) })).filter((g) => g.rows.length);
+
+const ros = robotsNaming(["software/ros-2", "software/ros"]);
+const ros2 = robotsNaming(["software/ros-2"]);
+const dds = robotsNaming(["software/dds", "software/cyclone-dds", "software/fast-dds"]);
+const sdk = robotsNaming(ROLES[3].ids);
+const listed = robots.filter((r) => (r.record?.software ?? []).length > 0);
+const both = sdk.filter((r) => ros.some((x) => x.slug === r.slug));
+
+const types = ["humanoid", "quadruped", "arm", "mobile_manipulator"].map((t) => {
+  const all = robots.filter((r) => r.record?.type === t);
+  const has = (set: typeof ros) => all.filter((r) => set.some((x) => x.slug === r.slug)).length;
+  return { t, all: all.length, ros: has(ros), dds: has(dds), sdk: has(sdk) };
+}).filter((x) => x.all);
+const share = (k: "ros" | "sdk") => [...types].sort((a, b) => b[k] / b.all - a[k] / a.all)[0];
+const topRos = share("ros");
+const topSdk = share("sdk");
+const pct = (n: number, d: number) => `${Math.round((100 * n) / d)}%`;
+---
+
+<Guide slug="ros-2-dds-and-sdks">
+  <p>A robot's joints, sensors and computers are separate programs, often on separate boards, and your own code is one more. Something has to carry messages between them: joint commands out, sensor readings back, many times a second. That something is <T t="Middleware">middleware</T>, and on most research and developer robots it is either <Fragment set:html={L.id("software/ros-2", "ROS 2")} />, the maker's own <T t="SDK">SDK</T>, or both.</p>
+  <StackFigure
+    layers={[
+      { label: "ROS packages", note: "planning, navigation, control", ids: ROLES[4].ids },
+      { label: "ROS 2 or ROS", note: "the framework", ids: ROLES[0].ids },
+      { label: "Maker's SDK", note: "this robot's own library", ids: ROLES[3].ids },
+      { label: "DDS and messaging", note: "the transport", ids: [...ROLES[1].ids, ...ROLES[2].ids] },
+    ]}
+    caption="The layers between your code and a robot's joints. Pick a robot to see what its own sources name at each layer; a dashed layer means its sources name nothing there, not that it has none."
+  />
+
+  <h2>What middleware does</h2>
+  <p>Middleware sits between the programs on a robot and the network that joins them. Each program publishes what it knows (an IMU's orientation, a camera frame, a joint's position) on a named topic, and any program that cares subscribes to it. Neither side needs to know where the other runs. This <T t="Publish-subscribe">publish-subscribe</T> pattern is why you can swap a simulator for the real robot, or move a planner from the onboard computer to a laptop, without rewriting the code around it.</p>
+  <p>Good middleware also handles the dull, hard parts: finding other programs on the network, serialising messages, dropping stale data instead of queueing it, and keeping time-critical traffic from waiting behind a video stream.</p>
+
+  <h2>ROS 2 and ROS</h2>
+  <p><T t="ROS 2">ROS 2</T>, the Robot Operating System, is not an operating system. It is a set of libraries, message definitions and tools that run on top of Linux (see <a href="/learn/robot-operating-systems/">what operating system a robot runs</a>). Its value is the ecosystem: drivers for common sensors, <Fragment set:html={L.id("software/moveit-2")} /> for arm motion planning, <Fragment set:html={L.id("software/nav2")} /> for mobile navigation, <Fragment set:html={L.id("software/ros2-control")} /> for wiring hardware into control loops, and <Fragment set:html={L.id("software/rviz2", "RViz")} /> for seeing what the robot sees.</p>
+  <p>The original <Fragment set:html={L.id("software/ros", "ROS")} />, now called ROS 1, has reached end of life, but older robots and research code still use it. When a maker says "ROS" without a number, check which they mean; the two are not compatible without a bridge. Of the {robots.length} robots on record, {ros2.length} name ROS 2 and {ros.length} name ROS of either version.</p>
+
+  <h2>DDS: the transport underneath</h2>
+  <p>ROS 1 had its own message transport. ROS 2 hands that job to <T t="DDS">DDS</T>, the Data Distribution Service, an industrial standard for publish-subscribe that already handled discovery, reliability settings and real-time delivery. ROS 2 can run on several DDS implementations; the ones the records name are <Fragment set:html={L.id("software/cyclone-dds")} /> ({countOf("software/cyclone-dds")} robots) and <Fragment set:html={L.id("software/fast-dds")} /> ({countOf("software/fast-dds")}).</p>
+  <p>Some makers skip ROS and talk DDS directly. That gives the same wire format, so a ROS 2 program can often read the robot's topics, while keeping the maker's own message types and avoiding a ROS install on the robot. When a robot lists a DDS version, match it on your computer: mismatched DDS versions are a common reason a robot is "not found" on the network.</p>
+
+  <h2>What a maker's SDK adds</h2>
+  <p>A maker's SDK is the library you link against to command one particular robot. It knows the joint order, the units, the safety limits and the modes (damping, position, torque) the robot's firmware accepts. Some SDKs are thin wrappers over DDS or ROS 2 topics; others speak their own protocol over CAN, WebSocket or a serial link. <Fragment set:html={L.id("software/unitree-sdk2")} />, the <Fragment set:html={L.id("software/dynamixel-sdk", "DYNAMIXEL SDK")} /> and <Fragment set:html={L.id("software/rby1-sdk")} /> are examples on record.</p>
+  <p>An SDK is usually the fastest way to get a robot moving and the only way to reach its lowest-level modes. ROS 2 is the way to reuse other people's work: planners, perception, datasets. {both.length} robots on record name both a maker's SDK and a version of ROS, which is the common pattern: SDK for the joints, ROS for everything above them. {countOf("software/sdk")} robots' makers name an SDK without giving it a name; those robots are gathered on the <Fragment set:html={L.id("software/sdk", "maker's SDK")} /> page.</p>
+
+  <h2>Which robots ship with which</h2>
+  <p>Software each robot's own sources name, grouped by layer. The count is robots on record; a robot can appear in several rows. Every part links to its page, with the makers' own wording and sources. The full list is the <a href="/software/">robot software table</a>.</p>
+  <div class="sw">
+    <table class="parts">
+      <thead><tr><th>Software</th><th>Robots</th><th>Named by</th></tr></thead>
+      {
+        groups.map((g) => (
+          <tbody>
+            <tr class="grp"><th colspan="3">{g.role}</th></tr>
+            {g.rows.map(({ part, robots: rs }) => (
+              <tr>
+                <td><Fragment set:html={L.part(part)} /></td>
+                <td>{rs.length}</td>
+                <td><Fragment set:html={L.robots(rs)} /></td>
+              </tr>
+            ))}
+          </tbody>
+        ))
+      }
+    </table>
+  </div>
+
+  <h2>By robot type</h2>
+  <p>Of the {robots.length} robots on record, {listed.length} have any software named in their sources. By type, how many name a version of ROS, a DDS, or a maker's SDK:</p>
+  <div class="sw">
+    <table>
+      <thead><tr><th>Type</th><th>Robots</th><th>ROS</th><th>DDS</th><th>SDK</th></tr></thead>
+      <tbody>
+        {
+          types.map((x) => (
+            <tr>
+              <td><a href={`/robots/?type=${x.t}`}>{TYPE_LABEL[x.t]}s</a></td>
+              <td>{x.all}</td>
+              <td>{x.ros}</td>
+              <td>{x.dds}</td>
+              <td>{x.sdk}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>On record, {TYPE_LABEL[topRos.t]}s are the type most often shipped with ROS ({pct(topRos.ros, topRos.all)} of them), and {TYPE_LABEL[topSdk.t]}s the type most often shipped with a maker's SDK ({pct(topSdk.sdk, topSdk.all)}). In general, motion planning, where ROS is strongest, is most of what you do with an arm, while a legged robot's walking and balance run on the robot itself and the SDK is how you reach them. A low count means the makers did not say, not that the software is absent.</p>
+
+  <h2>How to choose</h2>
+  <ul>
+    <li><strong>If you will write your own control</strong>, read the SDK's documentation before buying: which modes it exposes, at what rate, and in which language.</li>
+    <li><strong>If you want existing tools</strong>, check for ROS 2 packages: a description file for RViz, a ros2_control driver, a MoveIt setup. A robot that only names ROS 1 will need a bridge or a port.</li>
+    <li><strong>If you will train policies</strong>, check whether the same interface works in simulation; see <a href="/learn/sim-to-real/">sim to real</a> and <a href="/learn/teleoperation-and-data-collection/">teleoperation and data collection</a>.</li>
+  </ul>
+</Guide>
+
+<style>
+  .sw {
+    overflow-wrap: break-word;
+  }
+  .sw :global(table.parts) {
+    table-layout: fixed;
+  }
+  .sw :global(table.parts thead th:first-child) {
+    width: 34%;
+  }
+  .sw :global(table.parts thead th:nth-child(2)) {
+    width: 4.5em;
+  }
+  .sw :global(table.parts td) {
+    overflow-wrap: anywhere;
+  }
+  .sw :global(tr.grp th) {
+    padding-top: 18px;
+    color: var(--text);
+    border-bottom-color: var(--line);
+  }
+</style>

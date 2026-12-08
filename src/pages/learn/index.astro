@@ -4,7 +4,7 @@
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import RailList from "../../components/learn/RailList.astro";
-import { GUIDES } from "../../lib/guides";
+import { GUIDES, GUIDE_CATEGORIES } from "../../lib/guides";
 import { published } from "../../lib/topics";
 import { actuators, shortVendor } from "../../lib/data";
 import { headline, topTorque } from "../../lib/headline";
@@ -38,12 +38,19 @@ const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
   <section class="page">
     <nav class="guides" aria-label="Guides">
       {
-        GUIDES.map((g) => (
-          <a href={guideHref(g.slug)}>
-            <span class="t">{g.title}</span>
-            <span class="d">{g.description}</span>
-          </a>
-        ))
+        GUIDE_CATEGORIES.map((c) => ({ ...c, guides: GUIDES.filter((g) => g.category === c.key) }))
+          .filter((c) => c.guides.length)
+          .map((c) => (
+            <>
+              <h2 class="k-lbl cat">{c.title}</h2>
+              {c.guides.map((g) => (
+                <a href={guideHref(g.slug)}>
+                  <span class="t">{g.title}</span>
+                  <span class="d">{g.description}</span>
+                </a>
+              ))}
+            </>
+          ))
       }
     </nav>
 
@@ -128,8 +135,13 @@ const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
     margin-top: 36px;
     align-items: start;
   }
-  .guides {
-    border-top: 1px solid var(--text);
+  .guides .cat {
+    margin: 28px 0 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--text);
+  }
+  .guides .cat:first-child {
+    margin-top: 0;
   }
   .guides a {
     display: block;

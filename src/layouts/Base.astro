@@ -1,6 +1,7 @@
 ---
 import { SITE } from "../lib/site";
-import { ACTUATORS, VENDORS, ROBOTS, COMPARE, LEARN, GLOSSARY, HOME, FIND_INDEX, partsHref } from "../lib/routes";
+import { DISCLOSURE } from "../lib/affiliate";
+import { ACTUATORS, VENDORS, CHANGES, ROBOTS, COMPARE, LEARN, GLOSSARY, HOME, FIND_INDEX, partsHref } from "../lib/routes";
 // Styled with Pilot Light (web register): paper ground, IBM Plex, no rounded corners,
 // one orange (--sel) used only for focus rings, sentence case, no needless rules.
 import "@fontsource/ibm-plex-sans/latin-400.css";
@@ -123,6 +124,7 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
         <a href={partsHref("models")}>Models</a>
         <a href={partsHref("software")}>Software</a>
         <a href={VENDORS}>Vendors</a>
+        <a href={CHANGES}>Changes</a>
       </div>
       <div>
         <div class="k-foot-k">Learn</div>
@@ -136,6 +138,7 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
         <a href={ISSUES} rel="noopener">Report a problem ↗</a>
         <a href={fileUrl("CONTRIBUTING.md")} rel="noopener">How to contribute ↗</a>
         <a href={LICENSE_URL} rel="license noopener">Data CC BY-SA 4.0 · code MIT</a>
+        <a href={DISCLOSURE}>Affiliate links</a>
       </div>
     </footer>
     <div class="tip" role="tooltip" hidden></div>
