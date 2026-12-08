@@ -15,6 +15,8 @@ interface Props {
   path: string;
   /** tiers of related pages whose guides follow the page's own: [products, tables] on a vendor page */
   also?: string[][];
+  /** take the `also` tiers in turn, one guide from each, instead of one tier after another */
+  mix?: boolean;
   /** most tiles to show; the Learn page has the rest */
   max?: number;
 }
@@ -25,7 +27,9 @@ const ranked = (paths: string[]) =>
     .map((g) => ({ ...g, guide: GUIDES.find((x) => x.title === g.label)! }))
     .sort((x, y) => (x.guide.about?.length ?? 0) - (y.guide.about?.length ?? 0));
 const tiers = [[path], ...(Astro.props.also ?? [])].map(ranked);
-const items = [...new Map(tiers.flat().map((g) => [g.href, g])).values()]
+const alternate = <T,>(lists: T[][]) => Array.from({ length: Math.max(0, ...lists.map((l) => l.length)) }, (_, i) => lists.map((l) => l[i]).filter((x) => x !== undefined)).flat();
+const ordered = Astro.props.mix ? [...tiers[0], ...alternate(tiers.slice(1))] : tiers.flat();
+const items = [...new Map(ordered.map((g) => [g.href, g])).values()]
   .slice(0, Astro.props.max ?? 4)
   .map((g) => ({ label: g.label, href: g.href, description: g.guide.description }));
 ---
