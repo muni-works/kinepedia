@@ -18,8 +18,10 @@ interface Props {
   glb?: string;
   /** where the robot's drawing is on the page, e.g. "#inside" */
   drawing?: string;
+  /** what the empty frame says, when there is nothing to show */
+  none?: string;
 }
-const { alt, photo, robot, glb, drawing } = Astro.props;
+const { alt, photo, robot, glb, drawing, none = "no photo published" } = Astro.props;
 const shot = photo ?? robot?.photo;
 const credit = shot ? [photo?.credit ?? host(shot.page), photo?.licence].filter(Boolean).join(", ") : null;
 const what = photo?.kind === "logo" ? "logo" : photo?.kind === "example" ? "a typical example" : "photo";
@@ -32,7 +34,7 @@ const thumbs = views.length + (drawing ? 1 : 0) > 1;
   <div class:list={["frame", { empty: !shot && !glb }]} data-view={start3d ? "3d" : "photo"}>
     {robot?.photo && <div class="view photo"><RobotPhoto slug={robot.slug} alt={alt} /></div>}
     {photo && <img class="view photo studio" src={photo.src} alt={alt} decoding="async" width="1200" height="1200" />}
-    {!shot && !glb && <p class="none">no photo published</p>}
+    {!shot && !glb && <p class="none">{none}</p>}
     {glb && <div class="view stage" role="img" aria-label={`3D model: ${alt}`} />}
   </div>
   {

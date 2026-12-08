@@ -119,10 +119,11 @@ const partFiles = process.argv[2] ? [] : (() => {
   }
 })();
 const partIds = new Set<string>();
+const partDocs: { file: string; doc: { id: string; kind: string; generic?: true; guide?: string; includes?: string[] } }[] = [];
 const aliasOwner = new Map<string, string>();
 let partFailures = 0;
 for (const file of partFiles) {
-  const doc = parse(readFileSync(file, "utf8")) as { id: string; kind: string; aliases: string[] };
+  const doc = parse(readFileSync(file, "utf8")) as { id: string; kind: string; aliases: string[]; generic?: true; guide?: string; includes?: string[] };
   const errors = validatePart(doc) ? [] : (validatePart.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}`);
   if (!errors.length) {
     const expected = relative(partDir, file).replace(/\.yaml$/, "");
@@ -133,8 +134,22 @@ for (const file of partFiles) {
       if (aliasOwner.has(k) && aliasOwner.get(k) !== doc.id) errors.push(`alias "${a}" is also claimed by ${aliasOwner.get(k)}`);
       aliasOwner.set(k, doc.id);
     }
+    if (!doc.generic && (doc.guide || doc.includes)) errors.push("guide and includes are only for generic records");
     partIds.add(doc.id);
+    partDocs.push({ file, doc });
   }
+  if (errors.length) {
+    partFailures++;
+    console.error(`✗ ${relative(root, file)}`);
+    for (const error of errors) console.error(`    ${error}`);
+  }
+}
+// a generic kind's includes: each a named part of the same kind that exists
+const generics = new Set(partDocs.filter((p) => p.doc.generic).map((p) => p.doc.id));
+for (const { file, doc } of partDocs) {
+  const errors = (doc.includes ?? []).flatMap((id) =>
+    !partIds.has(id) ? [`includes unknown part "${id}"`] : !id.startsWith(`${doc.kind}/`) ? [`includes "${id}", not a ${doc.kind} part`] : generics.has(id) ? [`includes "${id}", which is generic`] : [],
+  );
   if (errors.length) {
     partFailures++;
     console.error(`✗ ${relative(root, file)}`);

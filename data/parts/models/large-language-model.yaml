@@ -4,6 +4,15 @@ kind: models
 name: "Large language model"
 about: "A large language model (LLM) is a neural network trained on text that can hold a conversation and follow instructions. A robot uses one to talk with people and decide what to do; makers often do not say which model."
 generic: true
+guide: "Ask first whether the model runs on the robot or in the cloud: a cloud model needs a network connection and sends what the robot hears to a server. Check whether it takes images as well as text, which languages it handles, and whether the maker names the model and lets you swap it. A language model decides what to say or do; other models turn speech into text and back."
+includes:
+  - models/spark-4-0-ultra
+photo:
+  src: "/images/parts/models/large-language-model.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png"
+  kind: "example"
+  credit: "dvgodoy"
+  licence: "CC BY 4.0"
 aliases:
   - "Built-in LLM"
   - "GPT model"

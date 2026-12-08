@@ -2,8 +2,26 @@ schema_version: 0
 id: sensors/camera
 kind: sensors
 name: "Camera"
-about: "A camera gives a robot images of its surroundings. Makers often list one by where it sits, such as the wrist or chest, without naming the model."
+about: "A camera gives a robot images of its surroundings. Makers often list one by where it sits, such as the head, chest or wrist, without naming the model."
 generic: true
+guide: "Compare where it is mounted, how wide it sees and whether it gives colour only or depth as well. Check the shutter: a global shutter freezes motion, a rolling shutter can smear a moving arm. Check also how it connects, by USB or a dedicated camera link, which limits cable length and how many cameras one computer can take."
+includes:
+  - sensors/arducam-b0495
+  - sensors/arducam-imx296
+  - sensors/dc-v93
+  - sensors/logitech-c905
+  - sensors/logitech-c920
+  - sensors/logitech-c922x
+  - sensors/oak-1-w
+  - sensors/rgb-usb-camera-100-720p
+  - sensors/shf3l-camera
+  - sensors/tier-iv-c1-camera
+photo:
+  src: "/images/parts/sensors/camera.webp"
+  page: "https://commons.wikimedia.org/wiki/File:USB_webcam_for_PC.jpg"
+  kind: "example"
+  credit: "WrS.tm.pl"
+  licence: "CC0"
 aliases:
   - "Arducam"
   - "chest wide-angle camera"

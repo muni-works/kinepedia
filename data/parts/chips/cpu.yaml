@@ -4,6 +4,22 @@ kind: chips
 name: "CPU"
 about: "The CPU is the robot's main processor: it runs the operating system and the control software. Makers often give only its core count without naming the chip."
 generic: true
+guide: "Compare the instruction set first, x86 or ARM, since it decides which software runs without rebuilding. Then core count, whether it is a desktop, laptop or embedded part, and whether a GPU or neural processor sits on the same chip. A core count alone says little: a few fast cores can outrun many slow ones."
+includes:
+  - chips/amd-e-450
+  - chips/intel-atom-e3845
+  - chips/intel-core-i5
+  - chips/intel-core-i7
+  - chips/intel-core-i9
+  - chips/intel-n97
+  - chips/rk3576
+  - chips/rk3588
+photo:
+  src: "/images/parts/chips/cpu.webp"
+  page: "https://commons.wikimedia.org/wiki/File:4th_Generation_Intel%C2%AE_Core%E2%84%A2_Processor_U_Series_02.jpg"
+  kind: "example"
+  credit: "Intel in Deutschland"
+  licence: "CC BY-SA 2.0"
 aliases:
   - "16-core high-performance CPU"
   - "8 CORE High Performance CPU"

@@ -2,8 +2,18 @@ schema_version: 0
 id: sensors/laser-range-finder
 kind: sensors
 name: "Laser range finder"
-about: "A laser range finder measures the distance to surfaces in a flat sweep around it. A wheeled robot uses it to map rooms and avoid obstacles."
+about: "A laser range finder, or laser scanner, measures the distance to surfaces in a flat sweep around it. A wheeled robot uses it to map rooms and avoid obstacles."
 generic: true
+guide: "A laser range finder scans in one flat plane, so it misses anything above or below that plane, such as a table top. Compare its range, the angle it covers and how fast it sweeps. Check where it is mounted, usually low on a wheeled base, and whether it is rated as safety equipment."
+includes:
+  - sensors/lakibeam-1
+  - sensors/sick-571
+photo:
+  src: "/images/parts/sensors/laser-range-finder.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Sick_laserscanner.jpg"
+  kind: "example"
+  credit: "Björn Heller"
+  licence: "CC BY-SA 3.0 de"
 aliases:
   - "Laser Range Finder 10 m"
   - "Laser Range Finder 25m"
