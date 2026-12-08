@@ -1,0 +1,39 @@
+---
+// A six-joint arm as a chain: three joints place the wrist, three orient the tool. Illustration
+// of the idea, not any one arm.
+const J = [
+  { x: 96, y: 196, n: 1, label: "waist" },
+  { x: 96, y: 150, n: 2, label: "shoulder" },
+  { x: 268, y: 78, n: 3, label: "elbow" },
+  { x: 430, y: 118, n: 4, label: "" },
+  { x: 470, y: 128, n: 5, label: "" },
+  { x: 510, y: 138, n: 6, label: "" },
+];
+const path = J.map((j, i) => `${i ? "L" : "M"}${j.x} ${j.y}`).join(" ");
+---
+
+<figure class="fig">
+  <svg viewBox="0 0 640 270" role="img" aria-label="A six-joint arm: joints one to three place the wrist, joints four to six orient the tool">
+    <line class="faint" x1="40" y1="236" x2="200" y2="236" />
+    <rect class="ink" x="66" y="204" width="60" height="32" style="fill: var(--raised)" />
+    <path class="ink" d={path} style="stroke-width: 10; stroke: var(--line-hi); stroke-linejoin: round" />
+    <path class="thin" d={path} />
+    <!-- tool: a two-finger gripper -->
+    <path class="ink" d="M510 138 L548 148 M548 140 L572 146 M548 156 L572 162 M548 140 L548 156" />
+    {J.map((j) => (
+      <g>
+        <circle class="ink paper" cx={j.x} cy={j.y} r="13" />
+        <text x={j.x} y={j.y + 4} text-anchor="middle" class="strong">{j.n}</text>
+        {j.label && <text x={j.x + (j.n === 3 ? 0 : -20)} y={j.n === 3 ? j.y - 22 : j.y + 4} text-anchor={j.n === 3 ? "middle" : "end"}>{j.label}</text>}
+      </g>
+    ))}
+    <text x="470" y="160" text-anchor="middle">wrist</text>
+    <text x="586" y="158">tool</text>
+    <!-- what each half does -->
+    <path class="thin" d="M60 28 L60 20 L300 20 L300 28" />
+    <text x="180" y="12" text-anchor="middle" class="strong">joints 1 to 3 place the wrist</text>
+    <path class="thin" d="M410 70 L410 62 L530 62 L530 70" />
+    <text x="470" y="54" text-anchor="middle" class="strong">joints 4 to 6 orient the tool</text>
+  </svg>
+  <figcaption>Six joints reach any position at any angle within reach: three to put the wrist there, three to point the tool. Illustration, not to scale.</figcaption>
+</figure>

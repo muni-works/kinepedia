@@ -4,6 +4,13 @@ kind: models
 name: "Learned control policy"
 about: "A learned control policy is a neural network, usually trained in simulation with reinforcement learning, that turns the robot's sensor readings into joint commands. It is how many legged robots walk and balance."
 generic: true
+guide: "Compare how the policy was trained, in simulation with reinforcement learning or from recorded motion, and what it controls: walking only, or the whole body. Check which sensors it reads, whether it needs vision to handle stairs and rough ground, and whether the maker lets you train and load your own. A policy file is tied to one robot's body; it does not carry over to another."
+photo:
+  src: "/images/parts/models/locomotion-policy.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Reinforcement_learning_diagram.svg"
+  kind: "example"
+  credit: "Megajuice"
+  licence: "CC0"
 aliases:
   - "kneehard_model_2999.pt"
   - "ONNX 模型"

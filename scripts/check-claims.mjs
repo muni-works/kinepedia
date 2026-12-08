@@ -5,8 +5,10 @@
 //   - page can't be fetched (403, JS-only, image source) → warning, for a reviewer to look at
 //
 // Run: node scripts/check-claims.mjs [--base origin/main]
+//      node scripts/check-claims.mjs --all    every claim in every record, for drift (the weekly
+//                                             drift workflow); needs no git history
 import { execFileSync } from "node:child_process";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
 import { pageText, found } from "../research/verify.mjs";
@@ -20,9 +22,14 @@ const gh = !!process.env.GITHUB_ACTIONS;
 const git = (args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" });
 // in CI compare the PR's commits; locally include uncommitted edits too
 const range = gh ? [`${base}...HEAD`] : [base];
-const changed = git(["diff", "--name-only", "--diff-filter=AM", ...range, "--", "data"])
-  .split("\n")
-  .filter((f) => f.endsWith(".yaml"));
+const all = process.argv.includes("--all");
+const yamlUnder = (dir) =>
+  readdirSync(join(repo, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? yamlUnder(join(dir, e.name)) : e.name.endsWith(".yaml") ? [join(dir, e.name)] : []));
+const changed = all
+  ? ["data/robots", "data/actuators", "data/vendors"].flatMap(yamlUnder).sort()
+  : git(["diff", "--name-only", "--diff-filter=AM", ...range, "--", "data"])
+      .split("\n")
+      .filter((f) => f.endsWith(".yaml"));
 const rendered = JSON.parse(readFileSync(join(repo, "research/rendered-checks.json"), "utf8")).checks;
 
 // every (url, quote) pair in a record, with what it backs and whether the source is an image
@@ -52,7 +59,7 @@ const report = (level, file, msg) => {
 for (const file of changed) {
   const now = parse(readFileSync(join(repo, file), "utf8"));
   let before = null;
-  try {
+  if (!all) try {
     before = parse(git(["show", `${base}:${file}`]));
   } catch {
     // new file
@@ -80,5 +87,5 @@ for (const file of changed) {
   }
 }
 
-console.log(`${changed.length} changed record(s), ${checked} new or edited claim(s), ${errors} error(s), ${warnings} warning(s)`);
+console.log(`${changed.length} ${all ? "" : "changed "}record(s), ${checked} new or edited claim(s), ${errors} error(s), ${warnings} warning(s)`);
 if (errors) process.exit(1);

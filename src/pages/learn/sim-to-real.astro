@@ -1,6 +1,8 @@
 ---
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import PartMatrix from "../../components/learn/PartMatrix.astro";
+import RandomizationFigure from "../../components/learn/RandomizationFigure.astro";
 import { robots } from "../../lib/robots";
 import { partRowsOf, robotsNaming, linker, countOf } from "../../lib/guides/software-parts";
 import { partById } from "../../lib/parts";
@@ -64,10 +66,23 @@ const either = robots.filter((r) => mjcf.includes(r) || urdf.includes(r));
     </table>
   </div>
 
+  <PartMatrix
+    columns={[
+      { label: "MuJoCo", ids: ["software/mujoco"] },
+      { label: "Isaac Sim", ids: ["software/isaac-sim"] },
+      { label: "Isaac Lab or Gym", ids: ["software/isaac-lab", "software/isaac-gym"] },
+      { label: "Gazebo", ids: ["software/gazebo"] },
+      { label: "Maker's own code", ids: ROLES[2].ids },
+      { label: "Dynamics library", ids: ROLES[3].ids },
+    ]}
+    caption="Each robot whose sources name a simulator or training code, and which. The same records as the table above, by robot. Hover a square for the names."
+  />
+
   <h2>The reality gap</h2>
   <p>No simulator is the real robot. Motors have friction, backlash and heat the model leaves out; the bus adds delay; the floor is never quite the friction the simulator assumed; sensors are noisy. A policy that exploits a simulator's tidy physics falls over on hardware.</p>
   <p>The gap is widest where the simulator is least sure: contact. Feet slipping, fingers rolling an object, a gripper pinching cloth. Walking tends to cross over more readily because its contacts are simple and repeated; dexterous manipulation is harder, which is one reason manipulation skills are more often learned from real demonstrations instead (see <a href="/learn/teleoperation-and-data-collection/">teleoperation and data collection</a>).</p>
   <p>The main tools against this are <T t="Domain randomization">domain randomization</T>, training across many slightly different simulated robots (heavier, lighter, laggier, slippier) so the policy cannot depend on any one of them, and better models of the actuators themselves, often fitted from measurements of the real motor. Both depend on knowing the hardware: actuator torque limits, gear ratios and masses, which is why <a href="/learn/torque-ratings/">peak, rated and stall torque</a> matter to people who never touch a datasheet.</p>
+  <RandomizationFigure />
 
   <h2>Before you train</h2>
   <p>A robot needs a model file for any simulator: URDF, the format of the ROS world, or MJCF, MuJoCo's own. {urdf.length} robots on record publish a URDF and {mjcf.length} an MJCF model ({either.length} at least one), listed with each robot's documents. Check that the model has real masses and joint limits, not placeholders, and that the maker's SDK or <a href="/learn/ros-2-dds-and-sdks/">ROS 2 interface</a> exposes the control mode the policy will use, usually joint position targets with set stiffness, at a high enough rate.</p>

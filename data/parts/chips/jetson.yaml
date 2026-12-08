@@ -3,8 +3,22 @@ id: chips/jetson
 kind: chips
 name: "Jetson"
 maker: "NVIDIA"
-about: "Jetson is NVIDIA's family of small computers with a built-in GPU for running AI on a robot. This entry is for robots whose makers say only \"Jetson\" without the model."
+about: "Jetson is NVIDIA's family of small computers with a built-in GPU, made for running AI on a robot. This entry is for robots whose makers say only \"Jetson\" without the model."
 generic: true
+guide: "The family spans several generations and sizes, from small modules for simple vision to large ones that run big models on board, so the model matters more than the name. When a maker gives only \"Jetson\", look for the generation, the memory size and the AI speed it quotes. Check also which software release it runs, since the newer libraries need the newer modules."
+includes:
+  - chips/jetson-agx-orin
+  - chips/jetson-nano
+  - chips/jetson-orin
+  - chips/jetson-orin-nano
+  - chips/jetson-orin-nx
+  - chips/jetson-thor
+photo:
+  src: "/images/parts/chips/jetson.webp"
+  page: "https://commons.wikimedia.org/wiki/File:NVidia_Jetson_Orin_AGX.png"
+  kind: "example"
+  credit: "Auledas"
+  licence: "CC BY 4.0"
 aliases:
   - "NVIDIA Jetson"
   - "NVIDIA Jetson GPU"

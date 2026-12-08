@@ -1,6 +1,7 @@
 ---
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import LeaderFollowerFigure from "../../components/learn/LeaderFollowerFigure.astro";
 import { robots, TYPE_LABEL, type Robot } from "../../lib/robots";
 import { partRowsOf, robotsNaming, linker, countOf, robotName } from "../../lib/guides/software-parts";
 
@@ -53,6 +54,7 @@ const aloha = robots.find((r) => r.slug === "stanford-university-aloha");
 
   <h2>Leader-follower arms</h2>
   <p>In a <T t="Leader-follower arm">leader-follower</T> setup, the operator holds a small leader arm with the same joints as the robot's follower arm. Each leader joint has a position sensor, often a cheap servo used only as an encoder, and the follower copies the leader's joint angles many times a second. No inverse kinematics, no tracking cameras: the operator's hand moves the leader, and the follower goes to the same pose.</p>
+  <LeaderFollowerFigure />
   <p>It is cheap, low-latency and intuitive, and with two pairs the operator can work with both hands. <Fragment set:html={aloha ? L.robot(aloha) : "A bimanual rig"} /> is one on record, which its record describes as a bimanual teleoperation and data-collection rig. The cost is that the leader is tied to one arm design and carries no sense of touch back to the operator unless the follower's motor currents are fed back.</p>
 
   <h2>VR and other interfaces</h2>

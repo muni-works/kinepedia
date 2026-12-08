@@ -4,6 +4,18 @@ kind: sensors
 name: "RGB camera"
 about: "An RGB camera captures ordinary colour images. A robot uses it to recognise objects, people and scenes."
 generic: true
+guide: "RGB means an ordinary colour camera, as opposed to a depth or infrared one. Compare its field of view, shutter type and frame rate, and where it is mounted. A robot that lists RGB cameras separately from depth cameras usually uses the colour images for recognising things and the depth images for distance."
+includes:
+  - sensors/arducam-imx296
+  - sensors/logitech-c922x
+  - sensors/rgb-usb-camera-100-720p
+  - sensors/tier-iv-c1-camera
+photo:
+  src: "/images/parts/sensors/rgb-camera.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Webcam_01.jpg"
+  kind: "example"
+  credit: "Pmwiki1"
+  licence: "CC0"
 aliases:
   - "RGB"
   - "RGB Camera"

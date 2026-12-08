@@ -1,6 +1,8 @@
 ---
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import StackFigure from "../../components/learn/StackFigure.astro";
+import RateLadderFigure from "../../components/learn/RateLadderFigure.astro";
 import { robots, type Robot } from "../../lib/robots";
 import { parts } from "../../lib/data";
 import { partsHref } from "../../lib/routes";
@@ -45,6 +47,7 @@ const jpUses = jetpack ? usesOf(jetpack).map(({ rec, entry }) => ({ r: robots.fi
     <li><strong>Real-time control.</strong> The loops that balance a legged robot or servo an arm, often at hundreds to thousands of updates a second. They run on a <T t="Real-time kernel">real-time kernel</T>, on a separate controller, or both, because a late command can mean a fall.</li>
     <li><strong>Microcontrollers.</strong> The <T t="Firmware">firmware</T> in each actuator's driver and each sensor board, running the motor current loop or reading the IMU. Tens of thousands of updates a second, on a chip with no room for Linux.</li>
   </ul>
+  <RateLadderFigure />
   <p>The chips behind each layer are in the <a href="/chips/">table of chips robots carry</a>.</p>
 
   <h2>Linux and Ubuntu</h2>
@@ -80,6 +83,10 @@ const jpUses = jetpack ? usesOf(jetpack).map(({ rec, entry }) => ({ r: robots.fi
 
   <h2>What each robot names</h2>
   <p>Operating systems, real-time software and firmware each robot's own sources name, by layer. The full list is the <a href="/software/">robot software table</a>.</p>
+  <StackFigure
+    layers={[4, 1, 0, 2, 3].map((i) => ({ label: ROLES[i].role, ids: ROLES[i].ids }))}
+    caption="A robot's software from the maker's own system down to firmware. Pick a robot to see what its own sources name at each layer; a dashed layer means its sources name nothing there, not that it has none."
+  />
   <div class="sw">
     <table class="parts">
       <thead><tr><th>Software</th><th>Robots</th><th>Named by</th></tr></thead>

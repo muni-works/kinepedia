@@ -4,6 +4,15 @@ kind: sensors
 name: "Accelerometer"
 about: "An accelerometer measures acceleration along one or more axes, including the pull of gravity. A robot uses it to sense tilt, impacts and vibration."
 generic: true
+guide: "Compare the number of axes, the range it can measure before it saturates, and how much noise it adds. On its own an accelerometer gives tilt only while the body is still; for motion it is paired with a gyroscope in an IMU. Check where it is mounted, since a sensor far from the body's centre also feels rotation."
+includes:
+  - sensors/lis331dlh
+photo:
+  src: "/images/parts/sensors/accelerometer.webp"
+  page: "https://commons.wikimedia.org/wiki/File:SparkFun_Triple-Axis-Accelerometer-Breakout_ADXL337_12786-01.jpg"
+  kind: "example"
+  credit: "SparkFun"
+  licence: "CC BY 2.0"
 aliases:
   - "3-axis accelerometer"
   - "accelerometer"

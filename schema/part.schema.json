@@ -44,6 +44,19 @@
       "const": true,
       "description": "Set when this is a kind of part and not one product: sources say only \"IMU\" or \"depth camera\" without a make or model."
     },
+    "guide": {
+      "type": "string",
+      "description": "Generic kinds only: two to four plain sentences, the site's own words, on what tells one of this kind from another and what to check when comparing robots. No product names, no figures. [[Term]] or [[Term|words]] links a glossary term (lib/glossary); the build fails if the term is missing."
+    },
+    "includes": {
+      "type": "array",
+      "description": "Generic kinds only: ids of named (not generic) parts of the same kind in this database that are an instance of this kind, judged from each part's own about and name.",
+      "items": {
+        "type": "string",
+        "pattern": "^(chips|sensors|models|software)/[a-z0-9-]+$"
+      },
+      "uniqueItems": true
+    },
     "links": {
       "type": "array",
       "description": "Where to buy or get the part: the maker's own store or product page, its repository, docs or download. A buy link may also go to a reseller, marked reseller: true.",

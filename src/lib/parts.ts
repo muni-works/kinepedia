@@ -94,3 +94,15 @@ export const namedUses = (part: Part) =>
     .filter((u) => u.robot)
     .sort((a, b) => a.robot!.name.localeCompare(b.robot!.name));
 export const partById = new Map(parts.map((p) => [p.id, p] as const));
+
+/** a generic kind's named parts (its record's `includes`), as rows for the kind's own table look */
+export const NAMED_COLUMNS = (title: string): Column[] => PART_COLUMNS(title).filter((c) => c.key !== "named").map(({ sort, ...c }) => c);
+export const namedRows = (kind: Part): Row[] =>
+  (kind.includes ?? [])
+    .map((id) => partById.get(id))
+    .filter((p): p is Part => !!p)
+    .map((p) => rowOf(p.id, p.name, p.maker, usesOf(p), false, partHref(p.id)));
+/** the generic kinds whose `includes` name this part, for its "A kind of" line */
+export const kindsOf = (part: Part) => parts.filter((g) => g.generic && g.includes?.includes(part.id));
+/** a guide's text without its [[Term|words]] markers, for meta descriptions */
+export const guidePlain = (s: string) => s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, w) => w ?? t);

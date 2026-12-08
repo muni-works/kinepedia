@@ -4,5 +4,12 @@ kind: sensors
 name: "GPS"
 about: "A GPS receiver works out its position on Earth from satellite signals. A robot uses it to know where it is outdoors."
 generic: true
+guide: "Plain GPS places a robot within a few metres, enough to find a field but not a path. Check whether the receiver uses several satellite systems and correction methods such as RTK, which narrow the error, and whether it is paired with an IMU for the moments it loses the sky. It does not work indoors."
+photo:
+  src: "/images/parts/sensors/gps.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Adafruit_GPS_Module_Breakout.jpg"
+  kind: "example"
+  credit: "oomlout"
+  licence: "CC BY-SA 2.0"
 aliases:
   - "GPS"

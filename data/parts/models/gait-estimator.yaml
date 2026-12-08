@@ -4,6 +4,13 @@ kind: models
 name: "Gait estimator"
 about: "A gait estimator is a small neural network that reads an exoskeleton's sensors and works out where the wearer is in their stride, or what terrain they are on, so the motors can assist at the right moment."
 generic: true
+guide: "Compare what it estimates: the phase of the stride, the walking speed, or the slope and stairs ahead. Check which sensors it reads, such as joint angles, an IMU or foot pressure, and whether it has to be tuned to each wearer. A gait estimator runs on the exoskeleton's own small computer, so it is kept small enough to answer within each step."
+photo:
+  src: "/images/parts/models/gait-estimator.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Stance_and_Swing_Phase.png"
+  kind: "example"
+  credit: "Jenna Fair"
+  licence: "CC BY-SA 3.0"
 aliases:
   - "gait phase estimator (CNN)"
   - "LSTM-based gait-state classifier"

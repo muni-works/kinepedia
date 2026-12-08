@@ -4,6 +4,21 @@ kind: chips
 name: "AI compute module"
 about: "An AI compute module is the processor that runs a robot's neural networks, for vision, speech and learned movement. Makers often give only its speed in TOPS (trillions of operations per second) without naming the chip."
 generic: true
+guide: "Compare what the module is built for: a general-purpose GPU, a dedicated neural processor or an add-on accelerator beside the main computer. A speed figure in TOPS depends on the number format it was measured in, so two makers' figures may not compare directly. Check also whether it shares memory with the main processor and how much power and cooling it needs on a battery-powered robot."
+includes:
+  - chips/coral-g950-01456-01
+  - chips/jetson-agx-orin
+  - chips/jetson-nano
+  - chips/jetson-orin
+  - chips/jetson-orin-nano
+  - chips/jetson-orin-nx
+  - chips/jetson-thor
+photo:
+  src: "/images/parts/chips/ai-compute-module.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_Hailo_AI_Accelerator_Module.jpg"
+  kind: "example"
+  credit: "RetroEditor"
+  licence: "CC BY 4.0"
 aliases:
   - "100 TOPS GPU Computing Power"
   - "2070 TOPS chip"

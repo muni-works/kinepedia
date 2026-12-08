@@ -2,7 +2,17 @@ schema_version: 0
 id: software/dds
 kind: software
 name: "DDS"
-about: "The Data Distribution Service (DDS) is a middleware protocol and API standard from the Object Management Group for publish-subscribe communication in real-time and embedded systems. It lets the components of a system share data with each other."
+about: "DDS (Data Distribution Service) is a standard way for programs to publish and subscribe to streams of data over a network. ROS 2 is built on it, and a robot uses it to pass sensor readings and commands between its programs and computers."
 generic: true
+guide: "DDS is a standard with several implementations, open-source and commercial, which differ in setup and performance. Check which implementation a robot uses, whether its SDK talks DDS directly or through ROS 2, and whether you can reach it from your own computer over the robot's network."
+includes:
+  - software/cyclone-dds
+  - software/fast-dds
+photo:
+  src: "/images/parts/software/dds.webp"
+  page: "https://commons.wikimedia.org/wiki/File:DDS_pub_sub.svg"
+  kind: "example"
+  credit: "Mathieu.clabaut"
+  licence: "CC BY-SA 4.0"
 aliases:
   - "DDS"

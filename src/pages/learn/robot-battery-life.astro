@@ -4,6 +4,8 @@
 // records (lib/systems); the implied draw is worked out here as capacity ÷ runtime.
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import RuntimeStripFigure from "../../components/learn/RuntimeStripFigure.astro";
+import BatteryFigure from "../../components/learn/BatteryFigure.astro";
 import { guideHref } from "../../lib/routes";
 import { batteryRows, claimRows, linker, num, robotName, robotPath, runtimeConditionsStated, spread } from "../../lib/systems";
 
@@ -51,7 +53,9 @@ const table = rows.map((r) => ({
     <li><strong>How it is phrased.</strong> "Up to", "about", "more than" and ranges such as "2 to 3 hours" are all common. A range usually spans activities or versions, and "up to" is the best case.</li>
     <li><strong>Which pack and which version.</strong> Education, developer and pro versions of one robot often carry different batteries, and the headline may belong to the biggest.</li>
   </ul>
-  <p>Of the {runtimes.length} runtime claims on record, {stated.length} name what the robot was doing or under what load. The rest give a bare number. In the makers' own words, the claims that state conditions:</p>
+  <p>Of the {runtimes.length} runtime claims on record, {stated.length} name what the robot was doing or under what load. The rest give a bare number.</p>
+  <RuntimeStripFigure />
+  <p>In the makers' own words, the claims that state conditions:</p>
   <ul>
     {quotes.map((q) => (
       <li>{q.href ? <a href={q.href}>{q.name}</a> : q.name}: "{q.quote}"</li>
@@ -61,6 +65,7 @@ const table = rows.map((r) => ({
   <h2>Capacity compares better</h2>
   <p>Watt-hours describe the pack itself, so capacity compares across makers in a way runtime does not. Dividing capacity by the stated runtime gives the average power the maker's figure implies. It is a rough check, not a measurement: it ignores the reserve a battery keeps back and assumes the runtime was measured on the full pack. It does show whether a runtime claim is a walking figure or a standing one.</p>
   {draw && <p>For the {draw.n} robots on record with both figures, the implied average draw runs from {num(Math.round(draw.min))} W to {num(Math.round(draw.max))} W, median {num(Math.round(draw.median))} W. A claim that implies far less than its peers was probably measured standing still.</p>}
+  <BatteryFigure />
 
   <h2>Every battery and runtime claim on record</h2>
   <p>One value per robot for each figure, by the site's usual rule, longest runtime first. The line under each robot is the maker's own label for the figure, then the note the record keeps on its conditions. Draw is capacity divided by runtime, worked out here. The <a href={robotsTable}>robots table</a> has these beside price and mass.</p>

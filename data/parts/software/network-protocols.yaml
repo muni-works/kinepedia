@@ -4,5 +4,16 @@ kind: software
 name: "Network protocols"
 about: "Network protocols are the ways programs on and off the robot exchange messages, such as DDS, gRPC, LCM, UDP and ZeroMQ."
 generic: true
+guide: "Compare which protocols the robot offers and at which level: low-level joint control usually needs a fast, simple protocol, while high-level commands can use slower ones. Check whether there are libraries for the language you use and whether the messages are documented."
+includes:
+  - software/cyclone-dds
+  - software/fast-dds
+  - software/grpc
+photo:
+  src: "/images/parts/software/network-protocols.webp"
+  page: "https://commons.wikimedia.org/wiki/File:IP_stack_connections.drawio.png"
+  kind: "example"
+  credit: "Kbrose"
+  licence: "CC BY-SA 3.0"
 aliases:
   - "LCM/GRPC/UDP/ZMQ"

@@ -2,8 +2,19 @@ schema_version: 0
 id: software/linux
 kind: software
 name: "Linux"
-about: "Linux is a clone of the operating system Unix, written from scratch by Linus Torvalds with help from developers across the internet. It has multitasking, virtual memory, shared libraries and networking."
+about: "Linux is an operating system kernel and the family of free operating systems built on it. Most robots with a full onboard computer run it, with the control and AI software on top."
 generic: true
+guide: "\"Linux\" names a family, so check which distribution and version the robot runs, since that decides which software installs without work. Check whether it has a real-time kernel for control, whether you get full access to it, and how the maker ships updates."
+includes:
+  - software/jetson-linux
+  - software/open-nao
+  - software/ubuntu
+photo:
+  src: "/images/parts/software/linux.webp"
+  page: "https://commons.wikimedia.org/wiki/File:Linux_kernel_diagram.svg"
+  kind: "example"
+  credit: "Kuzux"
+  licence: "CC BY-SA 2.5"
 aliases:
   - "Linux"
   - "Linux (64-bit)"

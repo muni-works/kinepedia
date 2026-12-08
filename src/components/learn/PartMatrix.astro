@@ -1,0 +1,140 @@
+---
+// Robots against groups of parts: one row per robot that names any of them, one column per
+// group, a filled square where the robot's own sources name a part in that group (hover for
+// which). Columns are the guide's editorial grouping; every mark comes from the records.
+// Robot names are plain: put it after a table that links them (one link per page per article).
+//   <PartMatrix columns={[{ label: "MuJoCo", ids: ["software/mujoco"] }]} caption="…" />
+import { partById, robotsOf } from "../../lib/parts";
+import { robotName } from "../../lib/guides/software-parts";
+import type { Robot } from "../../lib/robots";
+import { TYPE_LABEL } from "../../lib/robots";
+
+interface Props {
+  columns: { label: string; ids: string[] }[];
+  caption: string;
+}
+const { columns, caption } = Astro.props;
+const cells = columns.map((c) => {
+  const m = new Map<string, string[]>();
+  for (const id of c.ids) {
+    const p = partById.get(id);
+    if (!p) continue;
+    for (const r of robotsOf(p)) m.set(r.slug, [...(m.get(r.slug) ?? []), p.name]);
+  }
+  return m;
+});
+const seen = new Map<string, Robot>();
+for (const c of columns)
+  for (const id of c.ids) {
+    const p = partById.get(id);
+    if (p) for (const r of robotsOf(p)) seen.set(r.slug, r);
+  }
+// most marks first, then by name
+const rows = [...seen.values()]
+  .map((r) => ({ r, n: cells.filter((m) => m.has(r.slug)).length }))
+  .sort((a, b) => b.n - a.n || robotName(a.r).localeCompare(robotName(b.r)));
+const totals = cells.map((m) => m.size);
+---
+
+<figure class="fig matrix">
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="rob">Robot</th>
+          {columns.map((c) => <th class="col"><span>{c.label}</span></th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map(({ r }) => (
+            <tr>
+              <td class="rob">
+                {robotName(r)}
+                <span class="ty">{TYPE_LABEL[r.record?.type ?? "other"]}</span>
+              </td>
+              {cells.map((m, i) => {
+                const names = m.get(r.slug);
+                return <td class="c">{names ? <span class="on" title={`${columns[i].label}: ${names.join(", ")}`} aria-label={names.join(", ")} /> : <span class="off" aria-hidden="true" />}</td>;
+              })}
+            </tr>
+          ))
+        }
+        <tr class="tot">
+          <td class="rob">Robots</td>
+          {totals.map((t) => <td class="c">{t}</td>)}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 !important;
+    font: 400 13px/18px var(--mono) !important;
+  }
+  th,
+  td {
+    padding: 4px 6px 4px 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+  }
+  th.col {
+    vertical-align: bottom;
+    height: 110px;
+    width: 34px;
+    padding: 0 !important;
+  }
+  th.col span {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    font: 600 12px/18px var(--mono);
+    color: var(--text);
+    padding: 0 8px 6px;
+  }
+  td.rob {
+    font-family: var(--sans);
+    font-size: 14px;
+  }
+  .ty {
+    margin-left: 6px;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+  td.c {
+    text-align: center !important;
+    padding: 4px 0 !important;
+  }
+  .on,
+  .off {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+  }
+  .on {
+    background: var(--text);
+  }
+  .off {
+    width: 4px;
+    height: 4px;
+    background: var(--line-hi);
+  }
+  tr:hover td {
+    background: var(--raised);
+  }
+  .tot td {
+    font: 600 12px/18px var(--mono);
+    color: var(--label);
+    border-bottom: none !important;
+    border-top: 1px solid var(--text);
+  }
+</style>

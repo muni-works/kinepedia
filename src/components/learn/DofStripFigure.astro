@@ -1,0 +1,81 @@
+---
+// Every humanoid's stated DOF as a dot on one axis, stacked where they overlap, shaded by what
+// the claim says about hands (lib/systems). Dots link to the robot pages.
+import { dofRows, dofHandRows, handBasis, linScale, num, robotName, robotPath, spread, stack } from "../../lib/systems";
+
+const rows = dofRows("humanoid").sort((a, b) => a.value - b.value);
+const basis = new Map(dofHandRows().map((r) => [r.robot.slug, handBasis(r)]));
+const s = spread(rows.map((r) => r.value))!;
+const W = 640;
+const max = Math.ceil(s.max / 10) * 10;
+const sx = linScale(0, max, 24, W - 24);
+const dots = stack(rows, (r) => sx(r.value), 11);
+const top = Math.max(...dots.map((d) => d.level));
+const base = 60 + top * 12 + 12;
+const H = base + 74;
+const kind = (slug: string) => {
+  const b = basis.get(slug);
+  return b === "hands counted" ? "on" : b === "hands left out" ? "off" : b === "gripper counted" ? "grip" : "plain";
+};
+const ends = [dots[0], dots[dots.length - 1]];
+const ticks = Array.from({ length: max / 10 + 1 }, (_, i) => i * 10);
+---
+
+<figure class="fig dofstrip">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Degrees of freedom of ${s.n} humanoids, ${s.min} to ${s.max}, median ${num(s.median)}`}>
+    <line class="ink" x1="24" x2={W - 24} y1={base} y2={base} />
+    {ticks.map((v) => (
+      <g>
+        <line class="thin" x1={sx(v)} x2={sx(v)} y1={base} y2={base + 5} />
+        <text x={sx(v)} y={base + 20} text-anchor="middle">{v}</text>
+      </g>
+    ))}
+    <text x={W - 24} y={base + 38} text-anchor="end">DOF →</text>
+    <line class="thin dash" x1={sx(s.median)} x2={sx(s.median)} y1="4" y2={base} />
+    <text x={sx(s.median) + 6} y="12">median {num(s.median)}</text>
+    {dots.map((d) => (
+      <a href={robotPath(d.item.robot)} aria-label={`${robotName(d.item.robot)}: ${num(d.item.value)} DOF`}>
+        <title>{robotName(d.item.robot)}: {num(d.item.value)} DOF</title>
+        <circle class:list={["pt", kind(d.item.robot.slug)]} cx={d.x} cy={base - 8 - d.level * 12} r="5.5" />
+      </a>
+    ))}
+    {ends.map((d, i) => (
+      <g>
+        <text x={d.x + (i ? 4 : -4)} y="32" text-anchor={i ? "end" : "start"} class="strong">{robotName(d.item.robot)}</text>
+        <line class="thin" x1={d.x} x2={d.x} y1="37" y2={base - 15 - d.level * 12} />
+      </g>
+    ))}
+    <g transform={`translate(24 ${base + 58})`}>
+      <circle class="pt on" cx="5" cy="-4" r="5" /><text x="16" y="0">hands counted</text>
+      <circle class="pt grip" cx="135" cy="-4" r="5" /><text x="146" y="0">gripper counted</text>
+      <circle class="pt off" cx="275" cy="-4" r="5" /><text x="286" y="0">hands left out</text>
+      <circle class="pt plain" cx="410" cy="-4" r="5" /><text x="421" y="0">not stated or other versions</text>
+    </g>
+  </svg>
+  <figcaption>The stated DOF of {s.n} humanoids, one dot each, shaded by what the claim says about hands. Hover a dot for its name.</figcaption>
+</figure>
+
+<style>
+  .dofstrip .pt {
+    stroke: var(--text);
+    stroke-width: 1.2;
+  }
+  .dofstrip .on {
+    fill: var(--text);
+  }
+  .dofstrip .grip {
+    fill: var(--line-hi);
+  }
+  .dofstrip .off {
+    fill: var(--surface);
+  }
+  .dofstrip .plain {
+    fill: var(--line);
+    stroke: var(--line-hi);
+  }
+  .dofstrip a:hover .pt,
+  .dofstrip a:focus-visible .pt {
+    fill: var(--sel);
+    stroke: var(--sel);
+  }
+</style>
