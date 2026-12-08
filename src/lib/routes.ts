@@ -31,6 +31,9 @@ export const ACTUATORS = "/actuators/";
 export const VENDORS = "/vendors/";
 export const ROBOTS = "/robots/";
 export const COMPARE = "/compare/";
+/** the change log table; its Atom feed is CHANGES_FEED */
+export const CHANGES = "/changes/";
+export const CHANGES_FEED = "/changes.xml";
 export const LEARN = "/learn/";
 /** the four part tables: /chips/, /sensors/, /models/, /software/ */
 export const partsHref = (kind: string, q?: string) => `/${kind}/${q ? `?q=${encodeURIComponent(q)}` : ""}`;

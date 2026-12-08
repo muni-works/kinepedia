@@ -17,7 +17,8 @@ data/vendors/<vendor>.yaml             one file per vendor
 schema/                                JSON Schemas for both
 docs/fields.md                         what each field means
 scripts/validate.ts                    schema and reference checks
-scripts/check-claims.mjs               checks new or changed quotes against their pages
+scripts/check-claims.mjs               checks new or changed quotes against their pages (--all: every quote)
+scripts/history.ts                     the change log, data/history/ (docs/history.md)
 src/                                   the site (Astro, static)
 public/models/<vendor>/<model>.glb     hosted 3D models (meshopt-compressed)
 
@@ -57,6 +58,12 @@ npm run build
 ```
 
 `build` runs the validator first, then writes the static site to `dist/`.
+
+After any data change, before you commit, log what changed (see [docs/history.md](docs/history.md)):
+
+```bash
+npm run history
+```
 
 ## 3D models
 
