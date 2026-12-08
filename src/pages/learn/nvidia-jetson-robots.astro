@@ -1,0 +1,93 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import MaybeLink from "../../components/learn/MaybeLink.astro";
+import { part, uses, robotsWith, robotName, once, partHref, robotHref } from "../../lib/onboard";
+import { guideHref } from "../../lib/routes";
+import { robots } from "../../lib/robots";
+
+const a = once();
+// the Jetson part records, smallest tier to largest, then the entries that don't say which tier
+const TIERS = ["chips/jetson-nano", "chips/jetson-orin-nano", "chips/jetson-orin-nx", "chips/jetson-agx-orin", "chips/jetson-thor"];
+const UNSAID = ["chips/jetson-orin", "chips/jetson"];
+const ALL = [...TIERS, ...UNSAID];
+const rows = ALL.map((id) => ({ id, p: part(id), uses: uses(id) })).filter((r) => r.uses.length);
+const entries = rows.flatMap((r) => r.uses);
+// an entry tied to an edition, an upgrade or an option, in its source's own words
+const tied = (w?: string) => !!w && /option|edu|pro\b|pro |only|upgrade|edition|版|accessory|backpack|development|PC[2-4]/i.test(w);
+const tiedCount = entries.filter((u) => u.option || tied(u.where)).length;
+const carriers = robotsWith(ALL);
+const count = (id: string) => robotsWith([id]).length;
+const most = [...TIERS].sort((x, y) => count(y) - count(x))[0];
+const thorRobots = robotsWith(["chips/jetson-thor"]);
+---
+
+<Guide slug="nvidia-jetson-robots">
+  <p>NVIDIA's Jetson modules are the AI computer in {carriers.length} of the {robots.length} robots on record, as standard or as an option. The range runs from small modules for education robots to Thor, the module NVIDIA aims at humanoids running large models. This guide explains what the tiers are for and which robots carry each, counted from the robots' own sources.</p>
+
+  <h2>What a Jetson is</h2>
+  <p>A Jetson is a <T t="System on module">system on module</T>: an ARM processor, an NVIDIA <T t="GPU">GPU</T>, memory and storage on one small card. It plugs into a carrier board that the robot maker designs, with the connectors the robot needs for cameras, network and power. NVIDIA's own software stack, the same across the range, runs vision and language models on the GPU, so code written on one tier mostly carries to another.</p>
+  <p>In most robots the Jetson is not the computer that keeps the robot standing. That is a separate motion controller, and the Jetson sits beside it for perception and AI work, often as the development computer the buyer programs. <a href={guideHref("robot-computers")}>What computer is inside a robot</a> explains the split.</p>
+
+  <h2>The tiers, smallest to largest</h2>
+  <p>Each tier trades size, power draw and cost against how large a model it can run and how many camera streams it can take. NVIDIA rates each module in <T t="TOPS">TOPS</T>, and each part record quotes the figure its sources give. Treat these as rough: they are peak figures for neural network work, measured the maker's way.</p>
+
+  <h3>Jetson Nano</h3>
+  <p>The original small Jetson, from before the Orin generation. It still appears in research robots and in jobs such as streaming cameras.</p>
+  <div class="data"><span class="label">From the <MaybeLink href={a(partHref("chips/jetson-nano"))}>Jetson Nano</MaybeLink> record</span>{part("chips/jetson-nano").about}</div>
+
+  <h3>Jetson Orin Nano</h3>
+  <p>The entry Orin module: enough for object detection, a camera or two and small models. Robot makers fit it to education editions, where the buyer wants an AI computer to learn on without the cost of a larger one.</p>
+  <div class="data"><span class="label">From the <MaybeLink href={a(partHref("chips/jetson-orin-nano"))}>Jetson Orin Nano</MaybeLink> record</span>{part("chips/jetson-orin-nano").about}</div>
+
+  <h3>Jetson Orin NX</h3>
+  <p>The same small size with a larger GPU. It is the usual choice for a humanoid's development computer: enough for several cameras, mapping and mid-sized models, at a power draw a small robot's battery can carry.</p>
+  <div class="data"><span class="label">From the <MaybeLink href={a(partHref("chips/jetson-orin-nx"))}>Jetson Orin NX</MaybeLink> record</span>{part("chips/jetson-orin-nx").about}</div>
+
+  <h3>Jetson AGX Orin</h3>
+  <p>The largest Orin, on a bigger board with more memory. Makers fit it where the robot runs many sensors at once or larger models, and to the pro and research editions of their robots.</p>
+  <div class="data"><span class="label">From the <MaybeLink href={a(partHref("chips/jetson-agx-orin"))}>Jetson AGX Orin</MaybeLink> record</span>{part("chips/jetson-agx-orin").about}</div>
+
+  <h3>Jetson Thor</h3>
+  <p>The newest generation, made for running generative models on the robot itself: vision language action models that take camera images and an instruction and output motions. It is larger and draws more power than the Orin modules, and in smaller humanoids it often comes as an add-on rather than built in.</p>
+  <div class="data"><span class="label">From the <MaybeLink href={a(partHref("chips/jetson-thor"))}>Jetson Thor</MaybeLink> record</span>{part("chips/jetson-thor").about}</div>
+
+  <h2>Which robots carry which</h2>
+  <p>Each robot's Jetson entries as its sources give them, with the edition or role in grey. Some makers name only the family: they are under <MaybeLink href={a(partHref("chips/jetson-orin"))}>Jetson Orin</MaybeLink> or plain <MaybeLink href={a(partHref("chips/jetson"))}>Jetson</MaybeLink>. A robot that offers a choice of modules appears under each.</p>
+  <table>
+    <thead><tr><th>Module</th><th>Robots</th><th>Carried by</th></tr></thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <td><MaybeLink href={a(partHref(r.id))}>{r.p.name}</MaybeLink></td>
+            <td>{count(r.id)}</td>
+            <td>
+              {r.uses.map((u, i) => (
+                <>
+                  {i > 0 && <br />}
+                  <MaybeLink href={a(robotHref(u.robot.slug))}>{robotName(u.robot)}</MaybeLink>
+                  {u.where && <span class="meta"> · {u.where}</span>}
+                </>
+              ))}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>The most common tier on record is {part(most).name}, in {count(most)} robots. {thorRobots.length} robots already list Thor.</p>
+
+  <h2>Standard or an option</h2>
+  <p>Read a robot's Jetson entry closely. Of the {entries.length} Jetson entries on record, {tiedCount} are tied to an edition, an upgrade or an option in the source's own words: "EDU only", "Pro edition", "optional", a backpack accessory. The base model of the same robot often has no GPU computer at all, only the motion controller, and can walk and run the maker's own demos but not your models. If you plan to run your own perception or learning code on the robot, check which edition carries the module, and whether it is one you can program or one the maker reserves for its own software.</p>
+  <p>Some makers skip NVIDIA. ARM processors such as the RK3588 have a small neural processor built in, enough for light models; others give only a TOPS figure. The <a href="/chips/?maker=NVIDIA">NVIDIA chips on record</a> sit in the same table as every other processor.</p>
+
+  <h2>Choosing a tier</h2>
+  <ul>
+    <li><strong>Learning and teaching.</strong> Orin Nano is enough to run detection models and learn the tools.</li>
+    <li><strong>Mapping, several cameras, mid-sized models.</strong> Orin NX is the usual development computer on small humanoids.</li>
+    <li><strong>Many sensors or larger models at once.</strong> AGX Orin, if the robot has the room and battery for it.</li>
+    <li><strong>Running vision language action models on the robot.</strong> Thor, which is what the newest humanoids are adding.</li>
+  </ul>
+  <p>The model matters more than the module: a policy trained to run on an Orin NX does not need a Thor. What runs on each is covered with the cameras that feed it in <a href={guideHref("how-robots-see")}>how robots see</a>.</p>
+</Guide>

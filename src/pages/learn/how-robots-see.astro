@@ -1,0 +1,94 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import MaybeLink from "../../components/learn/MaybeLink.astro";
+import { robots } from "../../lib/robots";
+import { parts } from "../../lib/data";
+import { uses, robotsWith, robotName, placeOf, PLACES, once, partHref, robotHref, type Place } from "../../lib/onboard";
+import { guideHref } from "../../lib/routes";
+
+const a = once();
+const has = (id: string) => parts.some((p) => p.id === id);
+// the vision sensors on record, sorted into kinds by what their part records say they are
+const KINDS = [
+  {
+    key: "colour",
+    label: "Colour camera",
+    page: "sensors/camera",
+    ids: ["sensors/camera", "sensors/rgb-camera", "sensors/logitech-c905", "sensors/logitech-c920", "sensors/logitech-c922x", "sensors/ov5640", "sensors/arducam-b0495", "sensors/arducam-imx296", "sensors/dc-v93", "sensors/tier-iv-c1-camera", "sensors/shf3l-camera", "sensors/rgb-usb-camera-100-720p", "sensors/oak-1-w"],
+  },
+  { key: "stereo", label: "Stereo camera", page: "sensors/stereo-camera", ids: ["sensors/stereo-camera", "sensors/ultra-wide-field-of-view-binocular-camera-x2", "sensors/zed-mini", "sensors/zed-x"] },
+  {
+    key: "depth",
+    label: "Depth camera",
+    page: "sensors/depth-camera",
+    ids: ["sensors/depth-camera", "sensors/realsense-d405", "sensors/realsense-d435", "sensors/realsense-d435i", "sensors/gemini-2", "sensors/gemini-305", "sensors/gemini-336", "sensors/orbbec-astra-pro", "sensors/oak-ffc-tof-33d"],
+  },
+  {
+    key: "lidar",
+    label: "Lidar",
+    page: "sensors/lidar",
+    ids: ["sensors/lidar", "sensors/lidar-3d", "sensors/livox-mid-360", "sensors/livox-mid-360s", "sensors/hesai-jt128", "sensors/unitree-l2", "sensors/rplidar-s2", "sensors/lakibeam-1", "sensors/sick-571", "sensors/laser-range-finder"],
+  },
+].map((k) => ({ ...k, ids: k.ids.filter(has) }));
+const kind = (key: string) => KINDS.find((k) => k.key === key)!;
+const table = KINDS.map((k) => {
+  const all = k.ids.flatMap((id) => uses(id));
+  const by = Object.fromEntries(PLACES.map((p) => [p, all.filter((u) => placeOf(u.where) === p).length])) as Record<Place, number>;
+  return { ...k, robots: robotsWith(k.ids).length, entries: all.length, by };
+});
+const cols = PLACES.filter((p) => table.some((r) => r.by[p]));
+const pct = (k: string, p: Place) => {
+  const r = table.find((x) => x.key === k)!;
+  return r.entries ? Math.round((100 * r.by[p]) / r.entries) : 0;
+};
+const withAny = robotsWith(KINDS.flatMap((k) => k.ids));
+const withLidar = new Set(robotsWith(kind("lidar").ids).map((r) => r.slug));
+const with3d = robotsWith([...kind("stereo").ids, ...kind("depth").ids]).filter((r) => withLidar.has(r.slug));
+---
+
+<Guide slug="how-robots-see">
+  <p>A robot sees with a mix of sensors, each answering a different question. A colour camera says what things are. A stereo pair or a depth camera says how far away they are. Lidar measures the room around the robot precisely enough to map it. Of the {robots.length} robots on record, {withAny.length} name at least one of these in their sources, and most name more than one kind.</p>
+
+  <h2>Colour cameras: what things are</h2>
+  <p>An ordinary <MaybeLink href={a(partHref("sensors/camera"))}>camera</MaybeLink>, often listed as an <MaybeLink href={a(partHref("sensors/rgb-camera"))}>RGB camera</MaybeLink>, gives a flat colour image. It is what vision models are trained on, so it is what a robot uses to recognise objects, read labels, find faces and follow a person. It is cheap and small, and a robot can carry several. What it cannot give on its own is distance: a large box far away and a small box close up look the same.</p>
+  <p>Arms built for learning from demonstration lean on colour cameras most, usually one on each wrist and one or two looking at the table. Learned policies are trained on those images, so the camera's placement becomes part of the robot's skill.</p>
+
+  <h2>Stereo cameras: depth from two eyes</h2>
+  <p>A <T t="Stereo camera">stereo camera</T> is two cameras a few centimetres apart. A point in front of it lands at slightly different places in the two images, and the shift gives its distance, larger for close points and smaller for far ones. The result is a colour image with depth for much of it. Stereo works outdoors in sunlight and has no range limit beyond what the cameras can resolve, but it struggles on blank walls and dark scenes, where there is nothing to match between the two images.</p>
+  <p>Many humanoids put a stereo pair in the head, where the eyes would be. Makers list it as a <MaybeLink href={a(partHref("sensors/stereo-camera"))}>stereo or binocular camera</MaybeLink>, usually without naming the model.</p>
+
+  <h2>Depth cameras: distance for every pixel</h2>
+  <p>A <T t="Depth camera">depth camera</T> gives a distance for every pixel, usually with a colour image alongside. Most add their own light to make the job easier: a projected pattern of infrared dots that gives a stereo pair something to match, or a pulse of light timed on its way back. Depth cameras are the workhorse for grasping and for seeing the ground just ahead of the feet, at ranges from a few centimetres to a few metres. <a href={guideHref("depth-cameras")}>The depth camera guide</a> compares the RealSense, Orbbec, ZED and OAK models on record.</p>
+
+  <h2>Lidar: measuring the room</h2>
+  <p><T t="Lidar">Lidar</T> times laser pulses as they bounce off surfaces and sweeps them around the robot. It gives far fewer points than a camera has pixels, but each is an accurate distance, out to tens of metres, in any light. That makes it the sensor for building a map and knowing where the robot is in it. On wheeled robots a flat 2D scanner low on the base is the norm; walking robots need to see steps and slopes, so they carry 3D lidar, often in the head. <a href={guideHref("robot-lidar")}>Lidar on humanoid and legged robots</a> covers the models on record. {with3d.length} robots on record carry both lidar and a stereo or depth camera.</p>
+
+  <h2>Where each sensor sits</h2>
+  <p>Every entry on record for each kind of vision sensor, sorted by where the robot's source says it is mounted. A robot with two cameras in different places counts twice; "not stated" means the source names the sensor but not its place.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Kind</th>
+        <th>Robots</th>
+        {cols.map((c) => <th>{c}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        table.map((r) => (
+          <tr>
+            <td><MaybeLink href={a(partHref(r.page))}>{r.label}</MaybeLink></td>
+            <td>{r.robots}</td>
+            {cols.map((c) => <td>{r.by[c] || <span class="k-z">·</span>}</td>)}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>The pattern follows the job. The head is the highest point and turns with the robot's attention, so {pct("stereo", "head")}% of stereo entries are there. Hands and wrists get cameras because grasping needs a close view that the head cannot give once the hand is in the way: {pct("depth", "hands and wrists")}% of depth camera entries and {pct("colour", "hands and wrists")}% of colour camera entries are at the wrist or hand. Chest and waist cameras look down at the ground and the feet. Lidar sits in the head on walking robots and on the base of wheeled ones.</p>
+
+  <h2>Why robots carry several</h2>
+  <p>No single sensor covers every case. Cameras are rich but need light and texture; depth cameras are short-ranged and some are blinded by sunlight; lidar is precise but sparse and says nothing about colour. Robots combine them, matching a detected object in the colour image with its distance from the depth camera, and checking the robot's position on the lidar map. All of this also needs the robot to know how its own head is moving, which comes from the <T t="IMU">IMU</T>; <a href={guideHref("imu")}>what an IMU does</a> explains that part.</p>
+  <p>When comparing robots, look past the count of cameras to where they are and what kind they are. A robot meant to pick things up needs a close view of its hands; one meant to walk through buildings needs a wide view of the floor and a map. The <a href="/sensors/?named=generic">generic sensor entries</a> show which robots list each kind without naming the model.</p>
+</Guide>

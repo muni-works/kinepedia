@@ -1,0 +1,93 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import MaybeLink from "../../components/learn/MaybeLink.astro";
+import { parts } from "../../lib/data";
+import { robots } from "../../lib/robots";
+import { part, uses, robotsWith, robotName, placeOf, PLACES, makerHref, once, partHref, robotHref, type Place } from "../../lib/onboard";
+import { guideHref } from "../../lib/routes";
+
+const a = once();
+const has = (id: string) => parts.some((p) => p.id === id);
+const GENERIC = "sensors/imu";
+// IMUs and inertial sensor chips named by model, then the generic parts for one half of an IMU
+const NAMED = ["sensors/hiwonder-imu", "sensors/jy901s", "sensors/mpu9250", "sensors/l3g4200d", "sensors/lis331dlh", "sensors/accelerometer", "sensors/gyroscope"].filter(has);
+// other parts whose own records say they carry inertial sensors
+const INSIDE = parts.filter((p) => p.id !== GENERIC && !NAMED.includes(p.id) && /\bIMU\b|inertial measurement|gyroscope/i.test(p.about ?? "") && uses(p.id).length);
+const generic = uses(GENERIC);
+const by = PLACES.map((p) => ({ place: p, n: generic.filter((u) => placeOf(u.where) === p).length })).filter((x) => x.n);
+const n = (p: Place) => by.find((x) => x.place === p)?.n ?? 0;
+const any = robotsWith([GENERIC, ...NAMED, ...INSIDE.map((p) => p.id)]);
+const legged = robots.filter((r) => ["humanoid", "quadruped"].includes(r.record!.type));
+const leggedWith = legged.filter((r) => any.includes(r));
+const rows = NAMED.map((id) => ({ id, p: part(id), uses: uses(id) })).filter((r) => r.uses.length);
+---
+
+<Guide slug="imu">
+  <p>Every walking robot carries an <T t="IMU">IMU</T>, an inertial measurement unit: a small chip that feels how the body is accelerating and turning. It is how the robot knows which way is down, and without it a humanoid or a quadruped cannot balance at all. Sources often leave it out of the spec sheet: {leggedWith.length} of the {legged.length} humanoids and quadrupeds on record name one, though any robot that balances on legs needs one.</p>
+
+  <h2>What an IMU measures</h2>
+  <p>An IMU combines two kinds of sensor, each measuring along three axes. An <MaybeLink href={a(partHref("sensors/accelerometer"))}>accelerometer</MaybeLink> measures acceleration, and because gravity feels the same as accelerating upward, a still accelerometer points straight at the ground. A <MaybeLink href={a(partHref("sensors/gyroscope"))}>gyroscope</MaybeLink> measures how fast the body is rotating about each axis. Together they make a six-axis IMU. A nine-axis IMU adds a magnetometer, a compass, which helps with heading but is easily upset by the motors and steel inside a robot.</p>
+  <p>Neither half is enough alone. The gyroscope is smooth and fast but drifts: add up its rotation rates for a minute and small errors become a tilt of several degrees. The accelerometer never drifts on average, since gravity doesn't move, but every footstep and shove shakes it. Software blends the two, trusting the gyroscope from moment to moment and the accelerometer over seconds, into one steady estimate of the body's tilt.</p>
+
+  <h2>Why balance needs it</h2>
+  <p>Balancing is a loop. Hundreds of times a second the controller asks how the body is tilting and how fast, compares that with where it should be, and changes the joint torques to correct it. The IMU answers the first question. Joint encoders say how the legs are bent relative to the body, but not how the body sits relative to the world; only the IMU ties the robot to gravity.</p>
+  <p>The same reading feeds state estimation: working out where the body is and how fast it is moving, by combining the IMU with leg angles and which feet are on the ground. Learned walking policies take the IMU's readings as some of their main inputs. A bad IMU, or one mounted loosely, shows up as a robot that wobbles or drifts as it walks. The reading is usually taken by a <T t="Microcontroller">microcontroller</T> or the motion computer, never by the AI computer; <a href={guideHref("robot-computers")}>what computer is inside a robot</a> covers why.</p>
+
+  <h2>Where it sits</h2>
+  <p>The main IMU goes in the torso or pelvis, near the centre of mass and on the stiffest part of the frame, so it feels the body's motion and not the wobble of a limb. Robots often carry more than one: cameras and lidars build in their own so each can correct its images for motion, and wheeled bases may have one per wheel. The robots on record that list an <MaybeLink href={a(partHref(GENERIC))}>IMU</MaybeLink> without naming it give these places:</p>
+  <table>
+    <thead><tr><th>Where</th><th>Entries</th></tr></thead>
+    <tbody>
+      {by.map((x) => <tr><td>{x.place}</td><td>{x.n}</td></tr>)}
+    </tbody>
+  </table>
+  <p>Most sources, {n("not stated")} of {generic.length}, say only that the robot has an IMU.</p>
+
+  <h2>Named IMUs on record</h2>
+  <p>Large commercial robots seldom name the chip. Open and research robots do, and the parts they name show the range, from hobby modules to chips soldered to a controller board.</p>
+  <table>
+    <thead><tr><th>Sensor</th><th>Maker</th><th>Robots</th></tr></thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <td><MaybeLink href={a(partHref(r.id))}>{r.p.name}</MaybeLink></td>
+            <td>{r.p.maker ? <MaybeLink href={makerHref(r.p.maker) && a(makerHref(r.p.maker)!)}>{r.p.maker}</MaybeLink> : <span class="k-z">·</span>}</td>
+            <td>
+              {r.uses.map((u, i) => (
+                <>
+                  {i > 0 && <br />}
+                  <MaybeLink href={a(robotHref(u.robot.slug))}>{robotName(u.robot)}</MaybeLink>
+                  {u.where && <span class="meta"> · {u.where}</span>}
+                </>
+              ))}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2>IMUs inside other parts</h2>
+  <p>These parts on record carry inertial sensors of their own, by their part records' descriptions. A robot that carries one has a second IMU whether or not its spec sheet says so:</p>
+  <ul>
+    {
+      INSIDE.map((p) => (
+        <li>
+          <MaybeLink href={a(partHref(p.id))}>{p.name}</MaybeLink>, in{" "}
+          {robotsWith([p.id]).map((r, i, all) => (
+            <>
+              {i > 0 && (i === all.length - 1 ? " and " : ", ")}
+              <MaybeLink href={a(robotHref(r.slug))}>{robotName(r)}</MaybeLink>
+            </>
+          ))}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>What makes a good one</h2>
+  <p>IMUs differ in noise, in how fast their gyroscope drifts, in how much temperature shifts their readings, and in how fast they can be read. Cheap chips are fine for a small robot that corrects itself every step; a large humanoid or a robot that must hold still for a long time benefits from a better one, and from careful mounting that keeps motor vibration out. Robot makers rarely publish these figures, so the IMU is one part of a robot that is hard to compare from the outside.</p>
+  <p>The IMU tells the robot how its body moves; the feet tell it when it has touched the ground. <a href={guideHref("force-torque-tactile-sensors")}>Force, torque and tactile sensors</a> covers that half.</p>
+</Guide>

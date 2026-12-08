@@ -1,0 +1,134 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import MaybeLink from "../../components/learn/MaybeLink.astro";
+import { robots } from "../../lib/robots";
+import { parts } from "../../lib/data";
+import { TYPE_LABEL } from "../../lib/robots";
+import { part, uses, robotsWith, robotName, entriesOf, makerHref, once, partHref, robotHref } from "../../lib/onboard";
+import { guideHref, partsHref } from "../../lib/routes";
+
+const a = once();
+// every robot that names at least one computer, and what it names
+const carrying = robots
+  .map((r) => ({ r, entries: entriesOf(r, "chips") }))
+  .filter((x) => x.entries.length)
+  .sort((x, y) => robotName(x.r).localeCompare(robotName(y.r)));
+const several = carrying.filter((x) => x.entries.length >= 2);
+
+// chip families, as the part records name them
+const chips = parts.filter((p) => p.kind === "chips" && uses(p.id).length);
+const ids = (re: RegExp) => chips.filter((p) => re.test(p.id)).map((p) => p.id);
+const JETSON = ids(/^chips\/jetson/);
+const INTEL = chips.filter((p) => p.maker === "Intel").map((p) => p.id);
+const ROCKCHIP = chips.filter((p) => p.maker === "Rockchip").map((p) => p.id);
+// boards whose part records describe them as microcontrollers or controller boards for servos and sensors
+const MCU = ["chips/stm32f103re", "chips/stm32f427", "chips/teensy-4-1", "chips/arduino-nano-33-ble", "chips/opencr", "chips/openrb-150", "chips/cm-730", "chips/cm740"].filter((id) => chips.some((p) => p.id === id));
+const n = (list: string[]) => robotsWith(list).length;
+const jetsonAndX86 = robotsWith(JETSON).filter((r) => robotsWith(INTEL).includes(r)).length;
+
+// by maker: the chips each maker has on record and how many robots carry any of them
+const makers = [...new Set(chips.filter((p) => !p.generic).map((p) => p.maker ?? ""))]
+  .filter(Boolean)
+  .map((m) => ({ maker: m, ids: chips.filter((p) => !p.generic && p.maker === m).map((p) => p.id) }))
+  .map((x) => ({ ...x, robots: n(x.ids) }))
+  .sort((x, y) => y.robots - x.robots || x.maker.localeCompare(y.maker));
+const generic = chips.filter((p) => p.generic).map((p) => p.id);
+const top = [...chips].filter((p) => !p.generic).sort((x, y) => n([y.id]) - n([x.id]))[0];
+---
+
+<Guide slug="robot-computers">
+  <p>A robot is rarely one computer. Most carry a small team: a main processor that runs the operating system and the robot's software, a GPU module that runs neural networks, and one or more microcontrollers that do the fast, timed work close to the motors and sensors. Each is good at a different job, and the split is one of the first things to understand when reading a robot's spec sheet.</p>
+  <p>Of the {robots.length} robots on record, {carrying.length} name at least one computer in their sources, and {several.length} name two or more. The <a href={partsHref("chips")}>chips table</a> lists every processor and module on record; this guide explains what each kind is for.</p>
+
+  <h2>The main computer: an application processor</h2>
+  <p>An <T t="Application processor">application processor</T> is a chip that runs a full operating system, usually Linux, with ROS or the maker's own software on top. It handles everything that needs an operating system: networking, logging, the developer's own programs, and the planning that decides where to walk or what to pick up. Makers often list it only as a <MaybeLink href={a(partHref("chips/cpu"))}>CPU</MaybeLink> with a core count and no chip name.</p>
+  <p>Two families dominate. One is the x86 processor from a PC: an <MaybeLink href={a(partHref("chips/intel-core-i7"))}>Intel Core i7</MaybeLink> or <MaybeLink href={a(partHref("chips/intel-core-i5"))}>Core i5</MaybeLink> on a small PC board, sometimes a whole mini PC such as an <MaybeLink href={a(partHref("chips/intel-nuc"))}>Intel NUC</MaybeLink> bolted into the torso. The other is an ARM chip made for embedded devices, such as Rockchip's <MaybeLink href={a(partHref("chips/rk3588"))}>RK3588</MaybeLink>, which is cheaper, uses less power and has a small neural processor of its own. On record, {n(INTEL)} robots carry an Intel processor and {n(ROCKCHIP)} a Rockchip one.</p>
+
+  <h2>GPU modules: where the neural networks run</h2>
+  <p>Vision models, speech models and learned walking or grasping policies are neural networks, and neural networks run fastest on a <T t="GPU">GPU</T>: many small cores doing the same sum in parallel. In robots this usually means an NVIDIA <MaybeLink href={a(partHref("chips/jetson"))}>Jetson</MaybeLink>, a <T t="System on module">system on module</T> that puts an ARM processor, a GPU and memory on one card. {n(JETSON)} robots on record carry a Jetson of some kind, standard or as an option. Some makers give only a speed in <T t="TOPS">TOPS</T> and call it an <MaybeLink href={a(partHref("chips/ai-compute-module"))}>AI compute module</MaybeLink> without naming the chip.</p>
+  <p>The Jetson range has several tiers, and robot makers often sell the same body with a different one depending on the edition. <a href={guideHref("nvidia-jetson-robots")}>The Jetson guide</a> goes through the tiers and which robots carry each.</p>
+
+  <h2>Microcontrollers: the small, fast jobs</h2>
+  <p>A <T t="Microcontroller">microcontroller</T> runs a single program with no operating system in the way, so it can do the same thing at exactly the same moment every millisecond. That is what balance and motor control need. Robots use them to read the <T t="IMU">IMU</T> and foot sensors, to send commands to every joint over CAN or EtherCAT, and to stop the motors if the main computer goes quiet. Most legged robots also have a microcontroller inside every actuator, running the motor itself; those are part of the actuator, not the robot's computers, and the <a href={guideHref("communication-buses")}>guide to actuator buses</a> covers how they are reached.</p>
+  <p>Large commercial robots seldom name these chips. Open and research robots do: on record, {n(MCU)} robots name a microcontroller or controller board, such as STMicroelectronics' <MaybeLink href={a(partHref("chips/stm32f427"))}>STM32F427</MaybeLink>, the <MaybeLink href={a(partHref("chips/teensy-4-1"))}>Teensy 4.1</MaybeLink> or Robotis's <MaybeLink href={a(partHref("chips/opencr"))}>OpenCR</MaybeLink>.</p>
+
+  <h2>Why many robots carry two or three computers</h2>
+  <p>The jobs pull in different directions. The motion controller must answer within a millisecond or two, every time, and must never be slowed down by a developer's program or a big model loading. The perception and AI computer needs a GPU and lots of memory and draws far more power. The developer wants a computer they can change freely without risking the robot's balance. Putting these on separate computers keeps a crash or a slow job on one from reaching the others.</p>
+  <p>So a common pattern is a motion control computer that the maker locks down, a development computer the buyer can program, and sometimes a third for AI. Makers number them PC1, PC2 and so on, and the cheaper editions of a robot often ship with the motion computer alone; the development or AI computer is what the education, research or pro edition adds. The table at the end shows each robot's computers with the role or edition its source gives.</p>
+
+  <h2>x86 or Jetson?</h2>
+  <p>An x86 PC runs ordinary desktop Linux and any software built for it, has fast single cores for planning and control code, and can be swapped for a newer board. It has no GPU worth the name in a small package, so AI work needs something added. A Jetson brings the GPU and NVIDIA's software stack for running models, at lower power, but it is an ARM computer, and some software has to be rebuilt for it. Many robots carry both: {jetsonAndX86} robots on record carry an Intel processor and a Jetson together. The most common named chip on record is {top.maker} {top.name}, in {n([top.id])} robots.</p>
+  <table>
+    <thead><tr><th>Maker</th><th>Chips on record</th><th>Robots</th></tr></thead>
+    <tbody>
+      {
+        makers.map((m) => (
+          <tr>
+            <td><MaybeLink href={makerHref(m.maker) && a(makerHref(m.maker)!)}>{m.maker}</MaybeLink></td>
+            <td>
+              {m.ids.map((id, i) => (
+                <>
+                  {i > 0 && ", "}
+                  <MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>
+                </>
+              ))}
+            </td>
+            <td>{m.robots}</td>
+          </tr>
+        ))
+      }
+      <tr>
+        <td>not named</td>
+        <td>
+          {generic.map((id, i) => (
+            <>
+              {i > 0 && ", "}
+              <MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>
+            </>
+          ))}
+        </td>
+        <td>{n(generic)}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Counted from the robots' own sources; a robot that offers a chip as an option counts for it. Generic entries are robots whose makers say only what kind of chip it is.</p>
+
+  <h2>Which computers the robots on record carry</h2>
+  <p>Every robot on record that names a computer, with the role or edition its source gives in grey. Only part of the <a href="/robots/?type=humanoid">humanoid table</a> and the other robot types appear, because many makers name no computer at all.</p>
+  <table>
+    <thead><tr><th>Robot</th><th>Type</th><th>Computers</th></tr></thead>
+    <tbody>
+      {
+        carrying.map(({ r, entries }) => (
+          <tr>
+            <td><MaybeLink href={a(robotHref(r.slug))}>{robotName(r)}</MaybeLink></td>
+            <td>{TYPE_LABEL[r.record!.type] ?? r.record!.type}</td>
+            <td>
+              {entries.map(({ entry, part: p }, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {p ? (
+                    <MaybeLink href={a(partHref(p.id))}>{p.name}</MaybeLink>
+                  ) : entry.options ? (
+                    <>
+                      {entry.options.map((o, j) => (
+                        <>
+                          {j > 0 && " or "}
+                          <MaybeLink href={a(partHref(o.part))}>{part(o.part).name}</MaybeLink>
+                        </>
+                      ))}
+                    </>
+                  ) : (
+                    entry.label
+                  )}
+                  {entry.where && <span class="meta"> · {entry.where}</span>}
+                </>
+              ))}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</Guide>
