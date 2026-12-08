@@ -1,0 +1,97 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import { robots } from "../../lib/robots";
+import { partRowsOf, robotsNaming, linker, countOf } from "../../lib/guides/software-parts";
+import { partById } from "../../lib/parts";
+
+const L = linker();
+// which layer each piece of software is, in this guide's words; names and robots come from the records
+const ROLES = [
+  { role: "Simulator or physics engine", ids: ["software/mujoco", "software/isaac-sim", "software/gazebo"] },
+  { role: "Robot learning framework", ids: ["software/isaac-lab", "software/isaac-gym"] },
+  { role: "Maker's training and simulation code", ids: ["software/unitree-rl-mjlab", "software/unitree-rl-gym", "software/unitree-rl-lab", "software/unitree-sim-isaaclab", "software/booster-train", "software/openarm-mujoco", "software/booster-studio"] },
+  { role: "Kinematics and dynamics", ids: ["software/pinocchio", "software/scikit-robot"] },
+];
+const maker = (id: string) => partById.get(id)?.maker ?? "its maker";
+const unitreeRepos = partRowsOf(ROLES[2].ids).filter((r) => r.part.maker === "Unitree");
+const groups = ROLES.map((g) => ({ ...g, rows: partRowsOf(g.ids) })).filter((g) => g.rows.length);
+const anySim = robotsNaming(ROLES.slice(0, 3).flatMap((g) => g.ids));
+const docs = (fmt: string) => robots.filter((r) => (r.record?.documents ?? []).some((d) => d.format === fmt));
+const mjcf = docs("mjcf");
+const urdf = docs("urdf");
+const either = robots.filter((r) => mjcf.includes(r) || urdf.includes(r));
+---
+
+<Guide slug="sim-to-real">
+  <p>Many robot skills, walking above all, are learned in a simulator before they run on hardware. A simulated robot can fall a million times overnight on a rack of GPUs; a real one falls once and needs repairs. <T t="Sim to real">Sim to real</T> is the name for that workflow and for its hard part: getting what was learned in software to work on a physical machine.</p>
+
+  <h2>What simulation is for</h2>
+  <p>A <T t="Physics simulator">physics simulator</T> models the robot's links, joints, motors and contacts with the ground and objects, plus its sensors. Robot makers and owners use one for four things:</p>
+  <ul>
+    <li><strong>Testing code</strong> without risking the robot: a new gait, a motion plan, a safety stop.</li>
+    <li><strong>Training policies</strong> with <T t="Reinforcement learning">reinforcement learning</T>, where a network learns by trial and error against a reward. This is how most learned walking controllers, the <Fragment set:html={L.id("models/locomotion-policy", "learned control policies")} /> on record, are made.</li>
+    <li><strong>Making data</strong>: rendered images with perfect labels for training perception.</li>
+    <li><strong>Matching the real robot</strong>: a simulated copy that speaks the same interface as the hardware, so the same program runs on either.</li>
+  </ul>
+
+  <h2>The simulators on record</h2>
+  <p><Fragment set:html={L.id("software/mujoco")} /> (Multi-Joint dynamics with Contact) is a general-purpose physics engine maintained by {maker("software/mujoco")}, used in robotics research to simulate jointed bodies in contact with their surroundings; {countOf("software/mujoco")} robots on record name it. <Fragment set:html={L.id("software/isaac-sim")} /> is {maker("software/isaac-sim")}'s simulation application built on Omniverse, used to test and train robots in virtual scenes and to generate synthetic data; {countOf("software/isaac-sim")} robots name it. <Fragment set:html={L.id("software/gazebo")} /> is an open-source robotics simulator with physics, rendering and sensor models for trying out designs and control strategies; {countOf("software/gazebo")} robots name it.</p>
+  <p>A simulator alone does not train anything. <Fragment set:html={L.id("software/isaac-lab")} /> is {maker("software/isaac-lab")}'s open-source framework for training robot policies in simulation, with reinforcement and imitation learning. It takes over from <Fragment set:html={L.id("software/isaac-gym")} />, which is no longer supported. On the MuJoCo side, <Fragment set:html={L.id("software/unitree-rl-mjlab")} /> trains with mjlab, using MuJoCo as its physics backend.</p>
+
+  <h2>Makers' own training code</h2>
+  <p>Some makers publish ready-made training code for their robots: the robot's model, reward functions for walking or tracking motion, and scripts to deploy the trained policy. It saves building the training setup from scratch. Robots from <Fragment set:html={L.vendor("unitree")} /> name {unitreeRepos.length} of Unitree's in their sources, and <Fragment set:html={L.vendor("booster")} /> publishes <Fragment set:html={L.id("software/booster-train")} /> on Isaac Lab. A common pattern, used by <Fragment set:html={L.id("software/unitree-rl-gym")} />, is to train in one simulator and check the policy in another before trusting it on hardware: a policy that only works in the simulator it was trained in has probably learned that simulator's quirks.</p>
+
+  <h2>Which makers name which</h2>
+  <p>Simulators and training code each robot's own sources name. {anySim.length} of the {robots.length} robots on record name a simulator, a learning framework or the maker's own training code. The full list is the <a href="/software/">robot software table</a>.</p>
+  <div class="sw">
+    <table class="parts">
+      <thead><tr><th>Software</th><th>Robots</th><th>Named by</th></tr></thead>
+      {
+        groups.map((g) => (
+          <tbody>
+            <tr class="grp"><th colspan="3">{g.role}</th></tr>
+            {g.rows.map(({ part, robots: rs }) => (
+              <tr>
+                <td><Fragment set:html={L.part(part)} /></td>
+                <td>{rs.length}</td>
+                <td><Fragment set:html={L.robots(rs)} /></td>
+              </tr>
+            ))}
+          </tbody>
+        ))
+      }
+    </table>
+  </div>
+
+  <h2>The reality gap</h2>
+  <p>No simulator is the real robot. Motors have friction, backlash and heat the model leaves out; the bus adds delay; the floor is never quite the friction the simulator assumed; sensors are noisy. A policy that exploits a simulator's tidy physics falls over on hardware.</p>
+  <p>The gap is widest where the simulator is least sure: contact. Feet slipping, fingers rolling an object, a gripper pinching cloth. Walking tends to cross over more readily because its contacts are simple and repeated; dexterous manipulation is harder, which is one reason manipulation skills are more often learned from real demonstrations instead (see <a href="/learn/teleoperation-and-data-collection/">teleoperation and data collection</a>).</p>
+  <p>The main tools against this are <T t="Domain randomization">domain randomization</T>, training across many slightly different simulated robots (heavier, lighter, laggier, slippier) so the policy cannot depend on any one of them, and better models of the actuators themselves, often fitted from measurements of the real motor. Both depend on knowing the hardware: actuator torque limits, gear ratios and masses, which is why <a href="/learn/torque-ratings/">peak, rated and stall torque</a> matter to people who never touch a datasheet.</p>
+
+  <h2>Before you train</h2>
+  <p>A robot needs a model file for any simulator: URDF, the format of the ROS world, or MJCF, MuJoCo's own. {urdf.length} robots on record publish a URDF and {mjcf.length} an MJCF model ({either.length} at least one), listed with each robot's documents. Check that the model has real masses and joint limits, not placeholders, and that the maker's SDK or <a href="/learn/ros-2-dds-and-sdks/">ROS 2 interface</a> exposes the control mode the policy will use, usually joint position targets with set stiffness, at a high enough rate.</p>
+</Guide>
+
+<style>
+  .sw {
+    overflow-wrap: break-word;
+  }
+  .sw :global(table.parts) {
+    table-layout: fixed;
+  }
+  .sw :global(table.parts thead th:first-child) {
+    width: 34%;
+  }
+  .sw :global(table.parts thead th:nth-child(2)) {
+    width: 4.5em;
+  }
+  .sw :global(table.parts td) {
+    overflow-wrap: anywhere;
+  }
+  .sw :global(tr.grp th) {
+    padding-top: 18px;
+    color: var(--text);
+    border-bottom-color: var(--line);
+  }
+</style>
