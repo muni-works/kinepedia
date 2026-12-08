@@ -1,6 +1,7 @@
 ---
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import ActionChunkFigure from "../../components/learn/ActionChunkFigure.astro";
 import { parts } from "../../lib/data";
 import { robots } from "../../lib/robots";
 import { partRowsOf, robotsNaming, linker } from "../../lib/guides/software-parts";
@@ -32,6 +33,7 @@ const own = robotsNaming(ROLES[2].ids);
   <h2>What the term means</h2>
   <p>The three words are the model's inputs and output. <strong>Vision</strong>: one or more camera images, encoded the way an image model encodes them. <strong>Language</strong>: the instruction, read by a language model backbone, often one first trained on text and images from the web. <strong>Action</strong>: what comes out is not text but motor commands: joint positions, end-effector poses or gripper states, usually a short chunk of them at a time, which a lower-level controller then tracks.</p>
   <p>The split between the model and the controller under it is a matter of speed. A large network might produce a new set of actions a few times a second, while a joint needs a fresh command hundreds of times a second to move smoothly and stay stable. So a VLA predicts a short trajectory, the controller interpolates and tracks it, and the model looks again before the chunk runs out. Balance and contact forces stay with the fast controller.</p>
+  <ActionChunkFigure />
   <p>Most VLAs are built as <T t="Foundation model">foundation models</T>: trained once on a large mix of robot demonstrations, then fine-tuned with a smaller set recorded on the target robot and task. That fine-tuning data comes from people driving the robot, which is why <a href="/learn/teleoperation-and-data-collection/">teleoperation and data collection</a> matter as much as the model.</p>
 
   <h2>How it differs from a language model</h2>
