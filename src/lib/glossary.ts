@@ -10,10 +10,17 @@ import { headline, torqueDensity, QDD_NOTE } from "./headline";
 import { SPECS, SPEC_GROUPS, ATTRIBUTES, INTERFACES } from "./specs";
 import { ROBOT_SPECS } from "./kit";
 import { median } from "./stats";
+import { ROBOT_TERMS } from "./terms/robots";
+import { ON_BOARD_TERMS } from "./terms/on-board";
+import { SOFTWARE_TERMS } from "./terms/software";
+import { SYSTEMS_TERMS } from "./terms/systems";
 
-export type TopicKey = "basics" | "drives" | "torque" | "control" | "specs";
+export type TopicKey = "basics" | "robots" | "onboard" | "software" | "drives" | "torque" | "control" | "specs";
 export const TERM_TOPICS: { key: TopicKey; title: string }[] = [
   { key: "basics", title: "Basics" },
+  { key: "robots", title: "Robots" },
+  { key: "onboard", title: "Chips and sensors" },
+  { key: "software", title: "Software and models" },
   { key: "drives", title: "Drives and gearing" },
   { key: "torque", title: "Torque" },
   { key: "control", title: "Control and sensing" },
@@ -155,7 +162,7 @@ const robotTerms: Omit<Term, "slug">[] = Object.entries(ROBOT_SPECS)
     stat: { kind: "robot", key },
   }));
 
-const ALL = [...CONCEPTS, ...specTerms, ...attributeTerms, ...busTerms, ...robotTerms].map((t) => ({ ...t, slug: slugify(t.term) }));
+const ALL = [...CONCEPTS, ...ROBOT_TERMS, ...ON_BOARD_TERMS, ...SOFTWARE_TERMS, ...SYSTEMS_TERMS, ...specTerms, ...attributeTerms, ...busTerms, ...robotTerms].map((t) => ({ ...t, slug: slugify(t.term) }));
 const order = TERM_TOPICS.map((t) => t.key);
 /** every term, in glossary order: by topic, concepts before specs */
 export const TERMS: Term[] = ALL.sort((a, b) => order.indexOf(a.topic) - order.indexOf(b.topic));
