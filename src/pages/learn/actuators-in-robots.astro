@@ -1,0 +1,120 @@
+---
+// Which actuators are in which robots: every pairing the sources make, from robot records'
+// actuators and actuator records' used_in, and what sits at which joint. All rows come from
+// lib/systems; torque is the site's headline figure (lib/headline).
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import { actuatorHref, guideHref, vendorHref } from "../../lib/routes";
+import { shortVendor, vendorSlug } from "../../lib/data";
+import { usedIn } from "../../lib/product";
+import { actuatorName, actuatorsInRobots, jointGroups, linker, num, pairings, robotPath, robotsWithActuators, type JointRow } from "../../lib/systems";
+
+const L = linker();
+const pairs = pairings();
+const withPage = robotsWithActuators();
+const linked = actuatorsInRobots();
+const labelOnly = pairs.filter((p) => p.robot && !p.actuator);
+const noPage = [...new Set(pairs.filter((p) => !p.robot).map((p) => p.robotLabel))];
+
+// actuator makers by how many robots name one of their actuators
+const makers = [
+  ...linked
+    .reduce((m, a) => {
+      const slug = vendorSlug(a);
+      const e = m.get(slug) ?? { slug, name: shortVendor(a.vendor), robots: new Set<string>() };
+      for (const u of usedIn(a)) e.robots.add(u.robot);
+      return m.set(slug, e);
+    }, new Map<string, { slug: string; name: string; robots: Set<string> }>())
+    .values(),
+].sort((a, b) => b.robots.size - a.robots.size || a.name.localeCompare(b.name));
+const topMakers = makers.slice(0, 3).map((m) => ({ ...m, href: L(vendorHref(m.slug)) }));
+const robotsTable = L("/robots/");
+
+// table by robot, grouped in the order lib/systems gives
+const groups = [...pairs.reduce((m, p) => m.set(p.robotLabel, [...(m.get(p.robotLabel) ?? []), p]), new Map<string, JointRow[]>()).entries()];
+const byRobot = groups.flatMap(([label, rows]) =>
+  rows.map((p, i) => ({
+    robot: i === 0 ? label : "",
+    robotHref: i === 0 && p.robot ? L(robotPath(p.robot)) : undefined,
+    actuator: p.label,
+    actuatorHref: p.actuator ? L(actuatorHref(p.actuator.id)) : undefined,
+    where: p.where,
+  })),
+);
+// table by actuator: every robot its sources tie to it
+const byActuator = linked
+  .map((a) => ({ name: actuatorName(a), href: L(actuatorHref(a.id)), robots: usedIn(a).map((u) => u.robot) }))
+  .sort((a, b) => b.robots.length - a.robots.length || a.name.localeCompare(b.name));
+const regions = jointGroups();
+const bigTable = L("/actuators/?peak_min=50&sort=peak&dir=desc");
+---
+
+<Guide slug="actuators-in-robots">
+  <p>Robot makers rarely publish a parts list, but many do name the motors in their joints: on a spec sheet, in a simulation model, in a build guide or in an open-source repository. Actuator makers, in turn, name the robots their units go into. This page joins the two directions, so you can start from a robot and see its <T t="Actuator">actuators</T>, or start from an actuator and see who builds with it.</p>
+  <p>Right now the records tie {withPage.length} robots with pages to at least one actuator, and {linked.length} actuators with pages to at least one robot, across {pairs.length} pairings. The actuator makers named most often are {topMakers.map((m, i) => (<>{i > 0 && (i === topMakers.length - 1 ? " and " : ", ")}{m.href ? <a href={m.href}>{m.name}</a> : m.name} ({m.robots.size} robots)</>))}. The <a href={robotsTable}>robots table</a> can be filtered by actuator maker.</p>
+
+  <h2>Why some robots name their actuators and others don't</h2>
+  <p>Open-source robots publish a full bill of materials because the builder has to buy every part, so their actuators are named down to the model and often the joint. Research robots name theirs in papers, for the same reason: another lab should be able to rebuild the result. Commercial makers vary. Some sell their own joint modules and are happy to say which ones go where; others build motors in-house and describe them only by family name or by a peak torque figure. Simulation models are a useful middle ground: a maker that publishes a model of its robot for researchers to train policies on often has to state which motor sits at each joint, with its limits.</p>
+
+  <h2>How a pairing gets on record</h2>
+  <p>Every row below comes from a source that says, in so many words, that this actuator is in this robot, with a quote kept on the record. Nothing is inferred from photos or from a motor's size. That has two consequences worth knowing.</p>
+  <p>First, a maker often names a family or an in-house motor rather than a model you can buy. {labelOnly.length} of the robot-side entries name an actuator with no record of its own here, so they appear without a link. Second, the joint is only as specific as the source. A simulation config can say exactly which motor sits at the knee; a product page may say only "whole-body joints". Where the source names no joint, the cell is a dot.</p>
+
+  <h2>Robots and the actuators their makers name</h2>
+  <table>
+    <thead><tr><th>Robot</th><th>Actuator</th><th>Where, as the source says</th></tr></thead>
+    <tbody>
+      {byRobot.map((r) => (
+        <tr>
+          <td>{r.robotHref ? <a href={r.robotHref}>{r.robot}</a> : r.robot}</td>
+          <td>{r.actuatorHref ? <a href={r.actuatorHref}>{r.actuator}</a> : r.actuator}</td>
+          <td>{r.where ?? <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {noPage.length > 0 && <p>Rows for {noPage.join(", ")} come from an actuator's own record; {noPage.length === 1 ? "that robot has" : "those robots have"} no page here yet.</p>}
+
+  <h2>Actuators and the robots they are in</h2>
+  <p>The same pairings read the other way. One actuator in many robots usually means a cheap, well-documented unit that open-source and research projects share.</p>
+  <table>
+    <thead><tr><th>Actuator</th><th>Robots</th></tr></thead>
+    <tbody>
+      {byActuator.map((a) => (
+        <tr>
+          <td>{a.href ? <a href={a.href}>{a.name}</a> : a.name}</td>
+          <td>{a.robots.join(", ")}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>What sits at which joint</h2>
+  <p>The joints of a legged robot do very different work, and makers choose actuators to match. Hips and knees carry the body's weight and absorb every landing, so they get the largest motors with the most <T t="Peak torque">peak torque</T>. Legged robots favour <a href={guideHref("quasi-direct-drive")}>quasi-direct drive</a> actuators here: a big motor and a low gear ratio, so the joint can be pushed back without damage and its torque can be read from motor current. Ankles need high torque too, but sit far from the body, where every gram swings with the leg, so some designs drive them from motors higher up through rods or cables.</p>
+  <p>Further out, loads fall and precision matters more. Shoulders and elbows carry the arm and whatever it holds; wrists carry only the hand and the payload, so they use smaller, lighter units, and a gripper often runs on the smallest motor in the robot. Industrial-style arms tend to put high-ratio <T t="Harmonic drive">harmonic drives</T> in these joints for their lack of play, a trade the guide to <a href={guideHref("gear-types")}>gear types</a> explains. Necks only point a head, so they get small servos.</p>
+  <p>The records bear this out. Grouping each linked actuator by the joints its sources name, and taking the site's headline torque for each (peak torque, or stall torque where no peak is published):</p>
+  <table>
+    <thead><tr><th>Joints named</th><th>Actuators</th><th>Median top torque</th><th>Range</th></tr></thead>
+    <tbody>
+      {regions.map((g) => (
+        <tr>
+          <td>{g.title}</td>
+          <td>{g.actuators.length}</td>
+          <td>{g.torque ? `${num(g.torque.median)} N·m` : <span class="k-z">·</span>}</td>
+          <td>{g.torque ? (g.torque.n > 1 ? `${num(g.torque.min)} to ${num(g.torque.max)} N·m` : `one actuator`) : <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>The groups are small and follow the sources' own words, so an actuator a source places at "hip and elbow" counts in both. Treat the medians as a sketch of the pattern, not a sizing rule. For sizing a joint from its load, the guide to <a href={guideHref("choosing-an-actuator")}>choosing an actuator</a> walks through the arithmetic, and the <a href={bigTable}>actuators with 50 N·m or more of peak torque</a> are the usual pool for hips and knees.</p>
+
+  <h2>Reading a robot's actuator list</h2>
+  <p>A few cautions before drawing conclusions from the tables. A robot's actuators can change between versions without a new model name. A simulation config shows what the maker modelled, which is usually but not always what ships. And an actuator named for one robot in a research paper may have been swapped since. Each robot's page shows the source behind each row under "Inside", and each actuator's page lists every robot its sources name, so the trail is always one click away.</p>
+  <p>The joint count itself is covered in <a href={guideHref("degrees-of-freedom")}>what degrees of freedom are</a>, which explains why two robots of the same height can need very different numbers of actuators.</p>
+</Guide>
+
+<style>
+  td {
+    overflow-wrap: anywhere;
+  }
+</style>
