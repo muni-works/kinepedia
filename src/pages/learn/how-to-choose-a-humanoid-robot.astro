@@ -1,0 +1,97 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import { humanoids, nameOf, spec, spread, specNote, n } from "../../lib/guides/robot-data";
+import { robotHref, partHref, guideHref } from "../../lib/routes";
+import { AVAILABILITY_WORD } from "../../lib/robots";
+
+const KEYS = ["height_mm", "mass_kg", "dof", "payload_kg", "runtime_h", "battery_wh", "walking_speed_m_s"] as const;
+const TERM: Record<string, { t: string; unit: string }> = {
+  height_mm: { t: "Height", unit: "cm" },
+  mass_kg: { t: "Mass", unit: "kg" },
+  dof: { t: "Degrees of freedom", unit: "" },
+  payload_kg: { t: "Payload", unit: "kg" },
+  runtime_h: { t: "Run time", unit: "h" },
+  battery_wh: { t: "Battery", unit: "Wh" },
+  walking_speed_m_s: { t: "Walking speed", unit: "m/s" },
+};
+const s = Object.fromEntries(KEYS.map((k) => [k, spread(humanoids, k)]));
+const total = humanoids.length;
+
+// the table: humanoids that state at least two of height, mass, joints and payload, tallest first
+const rows = humanoids
+  .map((r) => ({ r, h: spec(r, "height_mm"), m: spec(r, "mass_kg"), d: spec(r, "dof"), p: spec(r, "payload_kg") }))
+  .filter((x) => [x.h, x.m, x.d, x.p].filter((v) => v !== undefined).length >= 2)
+  .sort((a, b) => (b.h ?? 0) - (a.h ?? 0));
+
+const noted = (key: string) => humanoids.filter((r) => spec(r, key) !== undefined && specNote(r, key)).length;
+const payloadNoted = noted("payload_kg");
+const runtimeNoted = noted("runtime_h");
+const unit = (k: string, v: number) => `${n(v)}${TERM[k].unit ? ` ${TERM[k].unit}` : ""}`;
+const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : many}`;
+---
+
+<Guide slug="how-to-choose-a-humanoid-robot">
+  <p>A <T t="Humanoid">humanoid</T> is the hardest robot to compare from a spec sheet. Two machines of the same height can differ widely in mass, in the number of joints and in what their arms can lift, and the figures that matter most for real work, like how long it runs and how well its hands grip, are the ones makers state least often. This guide goes through each spec in turn, says what it tells you, and shows the range across the {total} humanoids on record. The <a href="/robots/?type=humanoid">humanoid robots table</a> has every one of them, with prices and sources.</p>
+
+  <h2>Height and mass</h2>
+  <p><T t="Height">Height</T> decides what a humanoid can reach and what spaces it fits. A full-size robot can work at a kitchen counter or a factory shelf built for people; a small one is easier to ship, cheaper to repair when it falls, and safer to stand next to. Of the humanoids on record, {s.height_mm.count} state a height, from {unit("height_mm", s.height_mm.min)} to {unit("height_mm", s.height_mm.max)}, with a median of {unit("height_mm", s.height_mm.median)}.</p>
+  <p><T t="Mass">Mass</T> is the other half of the same question. A heavier robot carries bigger motors and batteries, but it needs a sturdier stand or gantry when you test it, more care when it falls, and two people to lift it. {s.mass_kg.count} humanoids state a mass, from {unit("mass_kg", s.mass_kg.min)} to {unit("mass_kg", s.mass_kg.max)}. Check whether the figure includes the battery and the hands: makers word it differently, and the robot's page quotes the exact wording.</p>
+
+  <h2>Degrees of freedom</h2>
+  <p>Each joint that can move on its own is one <T t="Degrees of freedom">degree of freedom</T>. More joints let a robot move more like a person: a waist joint lets it bend to pick something up, wrist joints let it turn a handle, and fingers count too, which is why the totals vary so much. Across {s.dof.count} humanoids the count runs from {n(s.dof.min)} to {n(s.dof.max)}, median {n(s.dof.median)}. Ask for the count without hands as well as with them, since a pair of jointed hands can add more than the rest of the body. Every joint is also an <a href="/actuators/">actuator</a> that can wear or fail, so more is not always better if your task only needs walking.</p>
+
+  <h2>Payload</h2>
+  <p><T t="Payload">Payload</T> is what the robot can carry, and it is the spec most often stated in ways that do not compare. Some makers give the most one arm can lift for a moment, some the steady load for both arms, and some the load the whole robot can walk with. Of the {s.payload_kg.count} humanoids that state a payload, {word(payloadNoted, "carries", "carry")} a note on how it was measured, such as peak against rated or per arm. The range is {unit("payload_kg", s.payload_kg.min)} to {unit("payload_kg", s.payload_kg.max)}. If your task is lifting, ask the maker for the rated load at full reach, not the peak. <a href={guideHref("robot-payload")}>What robot payload means</a> goes further into how it is measured.</p>
+
+  <h2>Battery and run time</h2>
+  <p><T t="Run time">Run time</T> is the spec buyers ask about most and makers state least: {s.runtime_h.count} of {total} humanoids give one, from {unit("runtime_h", s.runtime_h.min)} to {unit("runtime_h", s.runtime_h.max)}. {runtimeNoted > 0 && <>{word(runtimeNoted, "of those figures says", "of those figures say")} under what conditions, often walking against standing still, and the robot's page gives that note beside the figure. </>}<T t="Battery">Battery</T> capacity in watt-hours is stated for {s.battery_wh.count}, from {unit("battery_wh", s.battery_wh.min)} to {unit("battery_wh", s.battery_wh.max)}. A <T t="Hot-swappable battery">swappable battery</T> matters as much as a big one if the robot has to work a full shift. <T t="Walking speed">Walking speed</T> ({s.walking_speed_m_s.count} stated, up to {unit("walking_speed_m_s", s.walking_speed_m_s.max)}) is usually measured on flat floor with no load.</p>
+
+  <h2>Hands</h2>
+  <p>Most of what a humanoid is for happens at the end of its arms. A simple two-finger gripper is robust and easy to program; a <T t="Dexterous hand">dexterous hand</T> with jointed fingers can handle tools and odd shapes but costs more, breaks more easily and needs far more training data to use well. Many makers sell hands as an option or only in a higher edition, so the base price often buys a robot with no hands at all, or with blunt end caps. Check what is in the box, how many joints each hand has, and whether the fingertips carry a <a href={partHref("sensors/tactile-sensor")}>tactile sensor</a>, which tells the robot how hard it is gripping. <a href={guideHref("robot-hands")}>Robot hands and grippers</a> compares the kinds in more detail.</p>
+
+  <h2>The humanoids on record</h2>
+  <p>Humanoids that state at least two of height, mass, joints and payload, tallest first. A dot means the maker does not state it; the robot's page has every figure with its source.</p>
+  <table>
+    <thead><tr><th>Robot</th><th>Height cm</th><th>Mass kg</th><th>DOF</th><th>Payload kg</th></tr></thead>
+    <tbody>
+      {
+        rows.map((x) => (
+          <tr>
+            <td><a href={robotHref(x.r.slug)}>{nameOf(x.r)}</a> <span class="k-lbl">{AVAILABILITY_WORD[x.r.record!.availability.status]}</span></td>
+            <td>{x.h !== undefined ? n(x.h) : <span class="k-z">·</span>}</td>
+            <td>{x.m !== undefined ? n(x.m) : <span class="k-z">·</span>}</td>
+            <td>{x.d !== undefined ? n(x.d) : <span class="k-z">·</span>}</td>
+            <td>{x.p !== undefined ? n(x.p) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>Across all {total} humanoids, how many state each spec:</p>
+  <table>
+    <thead><tr><th>Spec</th><th>Stated</th><th>Lowest</th><th>Median</th><th>Highest</th></tr></thead>
+    <tbody>
+      {
+        KEYS.map((k) => (
+          <tr>
+            <td>{TERM[k].t}{TERM[k].unit && ` (${TERM[k].unit})`}</td>
+            <td>{s[k].count}</td>
+            <td>{s[k].count ? n(s[k].min) : <span class="k-z">·</span>}</td>
+            <td>{s[k].count ? n(s[k].median) : <span class="k-z">·</span>}</td>
+            <td>{s[k].count ? n(s[k].max) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2>What to check before you buy</h2>
+  <ul>
+    <li><strong>What you can program.</strong> Many humanoids ship in a base edition that runs the maker's own behaviours and an <T t="EDU edition">EDU edition</T> that adds a computer and SDK access for your own code. See <a href={guideHref("robot-editions")}>base vs EDU editions</a>.</li>
+    <li><strong>What the price covers.</strong> Tax, shipping, hands, extra batteries and the developer computer are often extra. <a href={guideHref("humanoid-robot-cost")}>What a humanoid robot costs</a> goes through the price notes on record.</li>
+    <li><strong>Whether you can get one.</strong> A robot that is on <T t="Preorder">preorder</T> may change before it ships, and one on sale can still be backordered. See <a href={guideHref("robot-availability")}>robot availability explained</a>.</li>
+    <li><strong>Support and parts.</strong> Ask who repairs it, how long spare actuators take to arrive, and whether a robot model (URDF or MJCF) is published for simulation; the robot's page lists the files on record.</li>
+    <li><strong>Where it will work.</strong> Floor, stairs, outdoor ground and the space around it limit which robot fits more than any single spec does.</li>
+  </ul>
+</Guide>

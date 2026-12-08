@@ -3,6 +3,7 @@
 // joint actuators of a robot and the neighbour tables. The pages only lay these out.
 import type { Actuator, Price, RobotRecord, Source } from "./data";
 import { actuators, shortVendor, vendorRecords } from "./data";
+import { affiliateLink } from "./affiliate";
 import { robots, type Robot } from "./robots";
 import { headline, torqueDensity, fmt } from "./headline";
 import { lowestPrice, lowestUsd, money } from "./price";
@@ -55,14 +56,20 @@ const onVendorSite = (rec: Priced & { id?: string }, url: string) => {
 
 export const storeLink = (rec: Priced & { id?: string }, vendor: string) => {
   const own = lowestPrice((rec.prices ?? []).filter((p) => rec.sources[p.source]?.type === "vendor" && onVendorSite(rec, rec.sources[p.source].url)));
-  return own ? { label: `Buy at the ${shortVendor(vendor)} store ↗`, href: shopHref(rec.sources[own.source].url) } : null;
+  return own ? { label: `Buy at the ${shortVendor(vendor)} store ↗`, ...affiliateLink(shopHref(rec.sources[own.source].url)) } : null;
+};
+
+/** where a listing's link goes: the store's product page, tagged when the store pays us (lib/affiliate) */
+const outLink = (url: string) => {
+  const { href, sponsored } = affiliateLink(shopHref(url));
+  return { url: href, sponsored };
 };
 
 /** every listing, in stock first, then dollars, then by price; each with its source number */
 export const listings = (rec: Priced) => {
   const numbers = sourceNumbers(rec.sources);
   return (rec.prices ?? [])
-    .map((p) => ({ ...p, url: shopHref(rec.sources[p.source].url), seller: p.seller ?? host(rec.sources[p.source].url), n: numbers.get(p.source) }))
+    .map((p) => ({ ...p, ...outLink(rec.sources[p.source].url), seller: p.seller ?? host(rec.sources[p.source].url), n: numbers.get(p.source) }))
     .sort(
       (x, y) =>
         Number(x.availability !== undefined && x.availability !== "in_stock") - Number(y.availability !== undefined && y.availability !== "in_stock") ||

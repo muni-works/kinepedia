@@ -67,6 +67,7 @@ const sellers = listings(rec).map((l) => ({
   meta: [l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
   source: l.n,
+  sponsored: l.sponsored,
 }));
 const downloads = robotDownloads(rec);
 const onBoard = [rec.chips, rec.sensors, rec.models, rec.software].some((l) => l?.length);

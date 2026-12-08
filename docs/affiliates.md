@@ -257,7 +257,9 @@ The realistic picture: actuator pages and the cheaper arm and part pages might e
 
 ---
 
-## 5. Implementation note (describe only, not built)
+## 5. Implementation note (built 2026-12-08, map still empty)
+
+Built as described below, in `src/lib/affiliate.ts` (`AFFILIATES`, `affiliateLink`, `storeRel`), with the disclosure page at `/about/affiliate-links/` (`src/pages/about/affiliate-links.astro`). That page lists stores straight from `AFFILIATES`, so it can't disagree with the links. The map is TypeScript, not YAML. Until a program approves us it is empty, and no link on the site is tagged. Original plan:
 
 Keep records clean and add tags at build time:
 

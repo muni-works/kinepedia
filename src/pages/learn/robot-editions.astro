@@ -1,0 +1,128 @@
+---
+import Guide from "../../components/Guide.astro";
+import T from "../../components/learn/T.astro";
+import { robots } from "../../lib/robots";
+import { unitreeRobots, nameOf, rec, usd, lowest, priceText, entries, eduEntries, eduPrices, eduContactSales, editionEntries, optionEntries, linker, noteHead, type Entry } from "../../lib/guides/robot-data";
+import { money } from "../../lib/price";
+import { partById } from "../../lib/parts";
+import { robotHref, partHref, vendorHref, guideHref } from "../../lib/routes";
+import { shortVendor } from "../../lib/data";
+
+const link = linker();
+const unitreeHref = link(vendorHref("unitree"))!;
+const KIND: Record<string, string> = { chips: "computer", sensors: "sensor", models: "model", software: "software" };
+
+// a part named in an entry, linked the first time it appears on the page
+const partLink = (id: string, label: string) => {
+  const p = partById.get(id);
+  return { text: label, href: p ? link(partHref(id)) : null };
+};
+const entryParts = (e: Entry) =>
+  e.entry.options?.length ? e.entry.options.map((o) => partLink(o.part, o.label)) : [e.entry.part ? partLink(e.entry.part, e.entry.label) : { text: e.entry.label, href: null }];
+
+// the Unitree line, cheapest first
+const line = [...unitreeRobots]
+  .sort((a, b) => (usd(a) ?? Infinity) - (usd(b) ?? Infinity))
+  .map((r) => {
+    const edu = eduPrices(r)[0];
+    const eduWords = eduContactSales(r);
+    return { r, href: link(robotHref(r.slug)), base: lowest(r), edu, eduWords, eduOnly: eduEntries(r), options: optionEntries(r) };
+  });
+const withEdu = line.filter((x) => x.eduOnly.length);
+const contactSales = line.filter((x) => !x.edu && x.eduWords).length;
+const pc2 = withEdu.filter((x) => x.eduOnly.some((e) => /PC ?2/.test(e.entry.where ?? ""))).length;
+
+// the robots whose EDU entries are listed in detail: those with the most EDU-only entries
+const detail = [...withEdu].sort((a, b) => b.eduOnly.length - a.eduOnly.length).slice(0, 3).map((x) => ({ ...x, items: x.eduOnly.map((e) => ({ kind: KIND[e.kind], where: e.entry.where!, parts: entryParts(e) })) }));
+const optionRobots = line.filter((x) => x.options.length).map((x) => ({ ...x, items: x.options.map((e) => ({ where: e.entry.where ?? "", parts: entryParts(e) })) }));
+
+// beyond Unitree: robots whose on-board entries name an edition
+const others = robots.filter((r) => r.vendor !== "unitree" && editionEntries(r).length);
+const otherList = others.slice(0, 6).map((r) => ({ name: nameOf(r), href: link(robotHref(r.slug)), where: editionEntries(r)[0].entry.where! }));
+const otherVendors = new Set(others.map((r) => shortVendor(rec(r).vendor))).size;
+const eduPriced = robots.filter((r) => eduPrices(r).length).length;
+const allOptions = robots.filter((r) => optionEntries(r).length).length;
+// what the Unitree records say about ROS 2: on how many robots it is tied to the EDU edition
+const rosOn = unitreeRobots.filter((r) => entries(r).some((e) => e.entry.part === "software/ros-2"));
+const rosEdu = rosOn.filter((r) => entries(r).some((e) => e.entry.part === "software/ros-2" && /\bEDU\b/.test(e.entry.where ?? ""))).length;
+const ros = partById.get("software/ros-2") ? link(partHref("software/ros-2")) : null;
+const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : many}`;
+---
+
+<Guide slug="robot-editions">
+  <p>Many robots are sold in two or more editions that look the same from the outside. The cheaper one runs the maker's own walking, talking and app features; the dearer one, usually called the <T t="EDU edition">EDU edition</T>, developer or Pro edition, adds what you need to write your own code. If you plan to do research, teach robotics or build an application, the edition matters more than almost any spec. This guide explains the difference, using the <a href={unitreeHref}>Unitree</a> line on record as the worked example.</p>
+
+  <h2>What a base edition lets you do</h2>
+  <p>A base edition is a finished product. It walks, balances, responds to a remote or an app, and runs whatever behaviours the maker ships. You can usually trigger those behaviours and read some status over the maker's app or a high-level interface, but the joints are driven by the maker's own controller on a computer you cannot log in to. That means no custom walking policy, no new sensors wired into the robot's computer, and no access to the low-level motor commands.</p>
+  <p>For demos, front-desk work or learning what a robot can do, that is enough. For anything you would publish a paper about, it usually is not.</p>
+
+  <h2>What the higher editions add</h2>
+  <p>Higher editions tend to add three things. The first is a second computer, often an NVIDIA Jetson module, set aside for your code: the maker keeps the first one for balance and safety, so a crash in your program does not drop the robot. The second is more sensors, such as depth cameras, lidar or wrist cameras, often with mounts and drivers already done. The third is software access: the low-level <T t="SDK">SDK</T>, ROS support, simulation models and training code that let you replace the maker's behaviours with your own.</p>
+  <p>Some parts are a <T t="Buyer option">buyer option</T> rather than tied to an edition: the buyer picks one of two computers, or adds a compute backpack. The records keep both kinds. An entry whose place names an edition is marked that way on the robot's page, and a buyer option lists each choice.</p>
+
+  <h2>The Unitree line</h2>
+  <p>{word(line.filter((x) => x.base).length, "Unitree robot on record has", "Unitree robots on record have")} a price, and {contactSales} of them list the EDU edition as "contact sales" rather than a price. "EDU-only entries" counts the computers, sensors and software that the robot's own sources tie to the EDU edition.</p>
+  <table>
+    <thead><tr><th>Robot</th><th>Lowest price</th><th>EDU price</th><th>EDU-only entries</th></tr></thead>
+    <tbody>
+      {
+        line.map((x) => (
+          <tr>
+            <td>{x.href ? <a href={x.href}>{nameOf(x.r)}</a> : nameOf(x.r)}</td>
+            <td>{x.base ? priceText(x.base) : <span class="k-z">·</span>}</td>
+            <td>{x.edu ? money(x.edu.amount, x.edu.currency) : x.eduWords ? "contact sales" : <span class="k-z">·</span>}</td>
+            <td>{x.eduOnly.length || <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>{withEdu.length} of the {line.length} Unitree robots on record name parts that come only with the EDU edition. What the sources say each one adds:</p>
+  {
+    detail.map((x) => (
+      <>
+        <h3>{nameOf(x.r)}</h3>
+        <ul>
+          {x.items.map((i) => (
+            <li>
+              {i.kind}: {i.parts.map((p, k) => <>{k > 0 && " or "}{p.href ? <a href={p.href}>{p.text}</a> : p.text}</>)} <span class="k-lbl">{i.where}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+  <p>{pc2 > 0 && <>On {word(pc2, "robot", "robots")} the sources name a development computer, PC2, that comes only with the EDU edition. </>}The pattern is the one described above: a computer for your own code, room for a further computer for heavy AI work, and the extra sensors that go with it. {rosOn.length > 0 && <>{rosEdu} of the {rosOn.length} Unitree robots whose records name {ros ? <a href={ros}>ROS 2</a> : "ROS 2"} tie it to the EDU version.</>}</p>
+
+  {
+    optionRobots.length > 0 && (
+      <>
+        <h2>Buyer options</h2>
+        <p>Some entries are a choice rather than a fixed part. On the Unitree robots on record:</p>
+        <ul>
+          {optionRobots.flatMap((x) =>
+            x.items.map((i) => (
+              <li>
+                {nameOf(x.r)}: {i.parts.map((p, k) => <>{k > 0 && " or "}{p.href ? <a href={p.href}>{p.text}</a> : p.text}</>)} <span class="k-lbl">{i.where}</span>
+              </li>
+            )),
+          )}
+        </ul>
+        <p>Across every robot on record, {word(allOptions, "robot has", "robots have")} at least one buyer option. The choice usually trades price against compute: a newer GPU module runs bigger models on the robot, an older or x86 one is cheaper and easier to develop for.</p>
+      </>
+    )
+  }
+
+  <h2>Other makers</h2>
+  <p>Unitree is not alone. {word(others.length, "other robot", "other robots")} from {otherVendors} {otherVendors === 1 ? "maker" : "makers"} have on-board entries tied to a named edition, and {word(eduPriced, "robot lists", "robots list")} a price for an EDU edition. For example:</p>
+  <ul>{otherList.map((o) => <li>{o.href ? <a href={o.href}>{o.name}</a> : o.name} <span class="k-lbl">{o.where}</span></li>)}</ul>
+  <p>The names vary: Education, Developer, Pro, Open Source or Max edition can all mean the tier with the extra computer, and the same word can mean different things at different makers. Read the robot's on-board list, not the edition name.</p>
+
+  <h2>Which edition to buy</h2>
+  <ul>
+    <li><strong>You want to run your own control or AI code on the robot:</strong> buy the edition with a development computer and low-level SDK access. Nothing else can be added later without the maker. <a href={guideHref("ros-2-dds-and-sdks")}>ROS 2, DDS and robot SDKs</a> explains what that access looks like.</li>
+    <li><strong>You only need the robot to do what the maker shows:</strong> the base edition is enough, and often a fraction of the price. <a href={guideHref("humanoid-robot-cost")}>What a humanoid robot costs</a> shows how wide the gap can be.</li>
+    <li><strong>You are not sure:</strong> ask the maker in writing what the base edition's SDK allows, whether an upgrade is possible, and what the EDU price includes. A quote of "contact sales" often hides hands, extra batteries or a support plan.</li>
+  </ul>
+  <p>For the rest of the buying decision, see <a href={guideHref("how-to-choose-a-humanoid-robot")}>how to choose a humanoid robot</a>.</p>
+</Guide>
