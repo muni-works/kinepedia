@@ -151,7 +151,7 @@ const robotFiles = process.argv[2] ? [] : (() => {
 })();
 let robotFailures = 0;
 for (const file of robotFiles) {
-  type R = { id: string; sources: Record<string, unknown>; availability: { source: string }; specs?: Record<string, Claim[]>; prices?: { source: string }[]; actuators?: { source: string }[]; chips?: { source: string; part?: string }[]; sensors?: { source: string; part?: string }[]; models?: { source: string; part?: string }[]; software?: { source: string; part?: string }[] };
+  type R = { id: string; sources: Record<string, unknown>; availability: { source: string }; specs?: Record<string, Claim[]>; prices?: { source: string }[]; actuators?: { source: string }[]; chips?: { source: string; part?: string; label: string }[]; sensors?: { source: string; part?: string; label: string }[]; models?: { source: string; part?: string; label: string }[]; software?: { source: string; part?: string; label: string }[] };
   const doc = parse(readFileSync(file, "utf8")) as R;
   const errors = validateRobot(doc) ? [] : (validateRobot.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
   if (!errors.length) {

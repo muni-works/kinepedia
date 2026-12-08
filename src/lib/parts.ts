@@ -50,10 +50,13 @@ const rowOf = (id: string, name: string, maker: string | undefined, uses: Use[],
     byRobot.set(rec.id, { text: r.name, href: `${robotHref(r.slug)}#on-board`, title: prev ? `${prev.title}; ${note}` : note });
   }
   const links = [...byRobot.values()].sort((a, b) => a.text.localeCompare(b.text));
+  // a part in many robots lists the first few; the rest are on its own page
+  const MAX = 6;
+  const shown = href && links.length > MAX ? [...links.slice(0, MAX), { text: `${links.length - MAX} more`, href: `${href}#used-in`, title: links.slice(MAX).map((l) => l.text).join(", ") }] : links;
   return {
     id,
     name,
-    cells: { name: href ? { text: name, href } : name, maker: maker ?? null, named: generic ? { chips: ["generic"] } : null, robots: links.length || null, used: links.length ? { links } : null },
+    cells: { name: href ? { text: name, href } : name, maker: maker ?? null, named: generic ? { chips: ["generic"] } : null, robots: links.length || null, used: links.length ? { links: shown } : null },
     data: { name: [name, maker, ...links.map((l) => l.text)].filter(Boolean).join(" "), maker: maker ?? "", named: generic ? "generic" : "named", robots: links.length },
   };
 };

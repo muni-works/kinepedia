@@ -204,7 +204,7 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
             index = d.map((e) => ({ ...e, q: `${e.t} ${e.s}`.toLowerCase() }));
             render();
           }));
-      const KIND: Record<string, number> = { actuator: 0, robot: 1, vendor: 2 };
+      const KIND: Record<string, number> = { actuator: 0, robot: 1, vendor: 2, part: 3 };
       const matches = (q: string) => {
         const words = q.toLowerCase().split(/\s+/).filter(Boolean);
         if (!words.length || !index) return [];

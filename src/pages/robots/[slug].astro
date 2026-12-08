@@ -105,6 +105,20 @@ const typeWord = rec.type === "other" ? null : `${TYPE_LABEL[rec.type]}s`;
 
 const description = robotSummary(rec, robot.name, joints.length);
 const path = `data/robots/${rec.id}.yaml`;
+// structured data for search: the robot, its maker and, where listed, its dollar price range
+const usd = (rec.prices ?? []).filter((p) => p.currency === "USD");
+const robotLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: robot.name,
+  description,
+  brand: { "@type": "Brand", name: rec.vendor },
+  ...(photo && { image: new URL(photo.src, Astro.site).href }),
+  url: new URL(robotHref(robot.slug), Astro.site).href,
+  ...(usd.length && {
+    offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...usd.map((p) => p.amount)), highPrice: Math.max(...usd.map((p) => p.amount)), offerCount: usd.length },
+  }),
+};
 ---
 
 <Base
@@ -115,6 +129,8 @@ const path = `data/robots/${rec.id}.yaml`;
   description={description}
   image={photo?.src}
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(robotLd)} />
+
   <ProductTop
     vendor={{ name: rec.vendor, href: vendorHref(robot.vendor!) }}
     title={rec.model}

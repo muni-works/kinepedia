@@ -16,7 +16,7 @@ import { robotTile } from "../../lib/kit";
 import { PART_KINDS, namedUses, robotsOf } from "../../lib/parts";
 import { partSummary } from "../../lib/summary";
 import images from "../../data/part-images.json";
-import { partsHref, robotHref } from "../../lib/routes";
+import { partHref, partsHref, robotHref } from "../../lib/routes";
 
 export function getStaticPaths() {
   return parts.map((p) => ({ params: { parts: p.kind, slug: p.id.split("/")[1] }, props: { p } }));
@@ -42,10 +42,24 @@ const specs = [
 ];
 const photo = (images as Record<string, { src: string; page: string }>)[p.id];
 const path = `data/parts/${p.id}.yaml`;
+// structured data for search: hardware is a product, models and software an application
+const soft = p.kind === "models" || p.kind === "software";
+const partLd = {
+  "@context": "https://schema.org",
+  "@type": soft ? "SoftwareApplication" : "Product",
+  name: p.name,
+  description: summary,
+  ...(p.maker && (soft ? { author: { "@type": "Organization", name: p.maker } } : { brand: { "@type": "Brand", name: p.maker } })),
+  ...(photo && { image: new URL(photo.src, Astro.site).href }),
+  url: new URL(partHref(p.id), Astro.site).href,
+  ...(links.length && { sameAs: links.map((l) => l.url) }),
+};
 const title = `${p.maker && !p.name.includes(p.maker) ? `${p.maker} ` : ""}${p.name}: robots that ${p.kind === "models" || p.kind === "software" ? "run" : "carry"} it`;
 ---
 
 <Base section={p.kind} edit={path} crumbs={[{ label: k.title, href: partsHref(p.kind) }, p.name]} title={title} description={summary} image={photo?.src}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(partLd)} />
+
   <ProductTop
     vendor={{ name: p.maker ?? (p.generic ? "No one maker" : k.title) }}
     title={p.name}
