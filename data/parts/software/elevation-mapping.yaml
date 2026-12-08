@@ -2,5 +2,16 @@ schema_version: 0
 id: software/elevation-mapping
 kind: software
 name: "elevation mapping"
+about: "Elevation mapping builds a height map of the ground around a robot from depth sensor data; the implementation cited here is Elevation Mapping CuPy, a GPU-accelerated package for ROS. Robots use it to perceive the shape of the surrounding terrain from LiDAR and camera data, for walking and navigation."
+links:
+  - kind: repo
+    label: "GitHub"
+    url: "https://github.com/leggedrobotics/elevation_mapping_cupy"
+  - kind: page
+    label: "arXiv"
+    url: "https://arxiv.org/abs/2204.12876"
+  - kind: docs
+    label: "Elevation Mapping CuPy"
+    url: "https://leggedrobotics.github.io/elevation_mapping_cupy/"
 aliases:
   - "elevation mapping"

@@ -2,5 +2,10 @@ schema_version: 0
 id: software/socketcan
 kind: software
 name: "SocketCAN"
+about: "SocketCAN is the Linux kernel's implementation of CAN bus, the wiring standard most robot motors talk over, presenting CAN adapters to programs as ordinary network interfaces. Robots use it to send commands to motors and read their feedback from a Linux computer through a USB-to-CAN adapter."
+links:
+  - kind: docs
+    label: "Linux kernel"
+    url: "https://docs.kernel.org/networking/can.html"
 aliases:
   - "SocketCAN"

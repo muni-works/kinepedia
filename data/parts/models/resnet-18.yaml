@@ -2,5 +2,16 @@ schema_version: 0
 id: models/resnet-18
 kind: models
 name: "ResNet-18"
+about: "ResNet-18 is the lightest of the residual networks (ResNets), image recognition neural networks from the paper Deep Residual Learning for Image Recognition whose layers learn residual functions so that deep networks are easier to train. Robots use it to extract features from camera images, as the pre-trained encoder of an object detection network."
+links:
+  - kind: page
+    label: "arXiv"
+    url: "https://arxiv.org/abs/1512.03385"
+  - kind: repo
+    label: "GitHub"
+    url: "https://github.com/KaimingHe/deep-residual-networks"
+  - kind: docs
+    label: "PyTorch"
+    url: "https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html"
 aliases:
   - "ResNet-18"
