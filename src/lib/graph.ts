@@ -3,7 +3,7 @@
 // parts are not entered twice: a component names them (`parts`) and they are read off the robot
 // record here. docs/graph.md says what goes in and how an edge is graded.
 import { parse } from "yaml";
-import type { RobotRecord, RobotPart } from "./data";
+import { actuators as actuatorRecords, vendorSlug, type RobotRecord, type RobotPart } from "./data";
 import { partById } from "./parts";
 import { places } from "./places";
 import { actuatorHref, partHref, vendorHref } from "./routes";
@@ -191,19 +191,32 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
     if (had) had.grade = strongest(had.grade, grade);
     else l.to.push({ part, grade });
   };
-  // the parts the robot record names, each a name on the left
+  // the parts the robot record names, each a name on the left; a generic part ("CPU") names no
+  // product or company, so it stays in its row's card and is not drawn as a name
+  const named = (ids: string[]) => ids.filter((id) => !partById.get(id)?.generic);
   for (const n of components)
-    for (const e of fromRecord(n.parts ?? [])) {
+    for (const e of fromRecord(named(n.parts ?? []))) {
       const id = `part-${n.id}-${e.name}`;
       if (!left.has(id)) left.set(id, { id, label: e.name!, href: e.href, to: [] });
       join(left.get(id)!, n.id, e.grade === "reported" ? "documented" : e.grade);
+    }
+  // the joint actuators: each actuator record's vendor, on the maker's node when it is the same company
+  if (actuators)
+    for (const x of rec.actuators ?? []) {
+      const a = x.actuator ? actuatorRecords.find((r) => r.id === x.actuator) : undefined;
+      if (!a) continue;
+      const slug = vendorSlug(a);
+      const org = g.nodes.find((n) => n.kind === "org" && n.vendor === slug);
+      const id = org?.id ?? `vendor-${slug}`;
+      if (!left.has(id)) left.set(id, { id, label: org ? (org.gloss ?? org.name) : a.vendor, href: vendorHref(slug), to: [] });
+      join(left.get(id)!, actuators.id, rec.sources[x.source]?.type === "vendor" ? "stated" : "documented");
     }
   for (const e of g.edges) {
     if (!partY.has(e.from)) continue;
     const grade = gradeOf(g.sources[e.source].type);
     if (e.relation === "bought_in") {
       // a part with a named seller needs no stub
-      if (g.edges.some((x) => x.from === e.from && x.relation === "supplied_by") || node.get(e.from)?.parts?.length) continue;
+      if (g.edges.some((x) => x.from === e.from && x.relation === "supplied_by") || named(node.get(e.from)?.parts ?? []).length) continue;
       const id = `unnamed-${e.from}`;
       if (!left.has(id)) left.set(id, { id, label: "bought, seller not named", to: [] });
       join(left.get(id)!, e.from, grade);
@@ -216,10 +229,24 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
   }
   // order the left column by where its parts sit, so links cross as little as they can
   const mean = (l: Left) => l.to.reduce((s, t) => s + partY.get(t.part)!, 0) / l.to.length;
-  const lefts = [...left.values()].sort((a, b) => mean(a) - mean(b));
-  const leftStep = Math.max(22, (partsH - 20) / Math.max(1, lefts.length - 1));
-  const leftY = new Map(lefts.map((l, i) => [l.id, 20 + i * leftStep] as const));
-  const h = Math.max(partsH, 20 + (lefts.length - 1) * leftStep) + 20;
+  const lefts = [...left.values()].sort((a, b) => mean(a) - mean(b) || partY.get(a.to[0].part)! - partY.get(b.to[0].part)!);
+  // each name sits as near its parts' middle as it can while staying STEP from the next: least
+  // squares under that gap, which is a monotone fit of (mean - i·STEP), pooled block by block
+  const STEP = 24;
+  const bottom = Math.max(partsH - ROW, 20 + (lefts.length - 1) * STEP);
+  const blocks: { sum: number; n: number }[] = [];
+  lefts.forEach((l, i) => {
+    blocks.push({ sum: mean(l) - i * STEP, n: 1 });
+    while (blocks.length > 1 && blocks.at(-2)!.sum / blocks.at(-2)!.n > blocks.at(-1)!.sum / blocks.at(-1)!.n) {
+      const b = blocks.pop()!;
+      blocks.at(-1)!.sum += b.sum;
+      blocks.at(-1)!.n += b.n;
+    }
+  });
+  const hi = bottom - (lefts.length - 1) * STEP;
+  const ys = blocks.flatMap((b) => Array(b.n).fill(Math.min(hi, Math.max(20, b.sum / b.n)))).map((z, i) => z + i * STEP);
+  const leftY = new Map(lefts.map((l, i) => [l.id, ys[i]] as const));
+  const h = Math.max(partsH - ROW, bottom) + 40;
   const curve = (x1: number, y1: number, x2: number, y2: number) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
   const links: FigureLink[] = lefts.flatMap((l) => l.to.map((t) => ({ from: l.id, to: t.part, grade: t.grade, d: curve(X.org + 8, leftY.get(l.id)!, X.partL, partY.get(t.part)!) })));
   const robotY = partsH / 2;
