@@ -100,7 +100,7 @@ const pageOf = async (url) => {
   return { raw: text.replace(/\s+/g, " "), norm: norm(text) };
 };
 
-const NOT_READY = /pre-?order|back-?order|restock|coming soon|sold out|out of stock/i;
+const NOT_READY = /pre-?order|back-?order|restock|coming soon|sold out|out of stock|売り切れ|在庫切れ|予約|入荷待ち/i;
 
 const results = {
   held: [],

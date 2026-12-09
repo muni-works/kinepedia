@@ -30,14 +30,19 @@ next step (below).
 
 ## Price re-check: `npm run fetch:prices`
 
-`scripts/fetch/prices.mjs` re-reads every robot and actuator listing on a Shopify store (about 90
-of 194 today) and updates its `amount`, `availability` and the source's `retrieved` date. The
+`scripts/fetch/prices.mjs` re-reads every robot and actuator listing on a Shopify store (about 70
+of 194 read cleanly today) and updates its `amount`, `availability` and the source's `retrieved` date. The
 other listings (WooCommerce, Magento, press releases) stay hand-checked.
 
 A listing changes only when:
 
 - the store answered, and its currency is the listing's currency (nothing is converted, and a
   store that converted its prices for the request is skipped)
+- the store doesn't price by the visitor's country. Each store is asked for one product's
+  prices as `?country=US` and `?country=DE`; if they differ there is no one price to record and
+  the store is skipped. OpenELAB does this (AK10-9: 875.95 € DE, 883.31 € FR, 959.38 € US), so
+  its listings stay hand-checked; a first run that didn't know this logged market differences
+  as price changes and was reverted before it was pushed.
 - exactly one variant is the listing's: by `?variant=` in the url, else the variant title in the
   quote, else the variant the record's `includes` names, else the only variant, else the one at
   the recorded price, else the one within 25% of it (flagged for a reviewer)
@@ -45,9 +50,11 @@ A listing changes only when:
   so the claim check still passes
 
 Several listings on one page that land on one variant (quantity tiers, bundles) keep their
-prices; only their stock updates. Stock: available becomes `in_stock` unless the record says
-`preorder` or `backorder` (Shopify can't tell those apart); not available becomes `out_of_stock`
-unless it says `discontinued`.
+prices; only their stock updates. Stock: Shopify's "available" is also true for pre-orders, so
+available becomes `in_stock` only when the cited page's visible text doesn't say pre-order,
+backorder, restock or sold out (English or Japanese), and never over a recorded `preorder` or
+`backorder`; not available becomes `out_of_stock` unless the record says `discontinued`. A
+source's `retrieved` date moves only when its quote is on the cited page that day.
 
 ```bash
 npm run fetch:prices -- --dry               # read and report, write nothing
@@ -63,6 +70,8 @@ means the record's free-text note may now be stale.
 
 Mondays 05:37 UTC, and by hand from the Actions tab. It runs the re-check, `npm run history`
 and `npm run validate`, then opens a pull request with the edits, with the report as its body.
+A run that only moved read dates opens nothing; the dates ride along with the next real change.
+It hasn't run in CI yet.
 
 Setup, once, in the repo settings:
 

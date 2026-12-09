@@ -11,11 +11,11 @@ sources:
   mjbots_com:
     url: https://mjbots.com/products/qdd100-beta-3
     type: vendor
-    retrieved: 2026-11-29
+    retrieved: 2026-12-09
   mjbots_com_2:
     url: https://mjbots.com/products/qdd100-beta-3-developer-kit
     type: vendor
-    retrieved: 2026-11-29
+    retrieved: 2026-12-09
   mjbots_com_3:
     url: https://mjbots.com/products/m05-6x-planetary-gearset
     type: vendor
@@ -135,24 +135,29 @@ prices:
     source: mjbots_com
     quote: Regular price $879.00 USD Sold out
     note: single unit; sold out
+    availability: out_of_stock
   - amount: 849
     currency: USD
     source: mjbots_com
     quote: 10 - 49 $849.00
     note: quantity 10-49
+    availability: out_of_stock
   - amount: 834
     currency: USD
     source: mjbots_com
     quote: 50 - 99 $834.00
     note: quantity 50-99
+    availability: out_of_stock
   - amount: 819
     currency: USD
     source: mjbots_com
     quote: 100 - $819.00
     note: quantity 100+
+    availability: out_of_stock
   - amount: 999
     currency: USD
     source: mjbots_com_2
     quote: qdd100 beta 3 developer kit Regular price $999.00 USD
     note: developer kit (servo + 24V PSU, mjcanfd-usb-1x, cables, stand); out of stock
+    availability: out_of_stock
 notes: "Status: page reads 'NOT CURRENTLY STOCKED, MINIMUM ORDER QTY 50, CONTACT info@mjbots.com' and 'Sold out'. It is still mjbots' only complete servo/actuator product. Gear ratio and planetary transmission come only from the M0.5 6x gearset page ('like used in the qdd100'); the qdd100 page itself states neither. The qdd100 page gives no encoder resolution, torque constant or rated current. Its 'Reference documentation' link goes to the generic moteus docs (github.com/mjbots/moteus/blob/main/docs/reference.md), which I did not use. 2D/3D CAD files are on Google Drive and were not fetched. Developer-kit page (https://mjbots.com/products/qdd100-beta-3-developer-kit) repeats identical specs. Pages were read through the browser pane because mjbots.com returned 403/429 to direct fetches."
