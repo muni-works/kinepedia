@@ -49,7 +49,7 @@ const claimsOf = (doc) => {
   for (const u of doc.used_in ?? []) out.push({ where: `used_in (${u.robot})`, url: u.url, quote: u.quote });
   for (const [field, list] of Object.entries(doc.facts ?? {})) for (const c of list) out.push({ where: `facts.${field}`, url: c.url, quote: c.quote });
   // a graph file's edges (an edge moved to other ends with the same page and quote isn't re-fetched)
-  for (const e of doc.edges ?? []) if (e.quote && src(e.source)) out.push({ where: `edges (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""})`, url: src(e.source).url, quote: e.quote, graph: true, image: src(e.source).extraction === "image" });
+  for (const e of doc.edges ?? []) for (const quote of [e.quote, ...(e.more ?? []).map((m) => m.quote)]) if (quote && src(e.source)) out.push({ where: `edges (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""})`, url: src(e.source).url, quote, graph: true, image: src(e.source).extraction === "image" });
   return out;
 };
 const key = (c) => `${c.url}\n${c.quote}`;

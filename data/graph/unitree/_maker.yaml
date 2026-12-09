@@ -96,6 +96,14 @@ nodes:
     name: Guanshan plant, Binjiang
     place: Hangzhou, China
     use: production, testing and storage
+  - id: boke
+    kind: org
+    name: 深圳市博科供应链管理有限公司
+    gloss: Shenzhen Boke Supply Chain Management
+  - id: pinli
+    kind: org
+    name: 北京品立科技有限责任公司
+    gloss: Beijing Pinli Technology
 edges:
   - from: joint-motor
     relation: designed_by
@@ -183,6 +191,10 @@ edges:
     at: p. 8-1-1-160
     quote: 上海曜励电子科技有限公司 ... 主要业务：代理销售电子产品 ... 合作背景：作为某国际品牌进行合作 ... 代理商 ... 核心板
     note: the filing does not name the brand
+    more:
+      - period: "2023"
+        at: p. 8-1-1-160
+        quote: 上海曜励电子科技 ... 同上 ... 267.12
     applies_to:
       - unitree/g1
       - unitree/h1
@@ -217,14 +229,20 @@ edges:
     source: sse_reply_1
     at: p. 8-1-1-138
     quote: 杭州锐锋电子科技有限公司 ... 351.47 ... 贴片、线材定制
-    note: quoted from the January to September 2025 table; listed for 2023 and 2024 too
+    more:
+      - period: "2024"
+        at: p. 8-1-1-138
+        quote: 杭州锐锋电子科技有限公司 ... 157.34 ... 贴片、线材定制
+      - period: "2023"
+        at: p. 8-1-1-138
+        quote: 杭州锐锋电子科技有限公司 ... 68.88 ... 贴片、线材定制
     applies_to:
       - unitree/g1
       - unitree/h1
   - from: lidar
     relation: bought_in
     says: the G1 and H1 series carry bought lidars of several models
-    scope: model
+    scope: series
     source: sse_reply_2
     at: p. 8-1-2-11
     quote: G1、H1 系列人形机器人等产品 ... 采取了外购不同型号激光雷达的方案
@@ -245,7 +263,7 @@ edges:
   - from: depth-camera
     relation: bought_in
     says: the H1 and G1 series mainly carry bought cameras
-    scope: model
+    scope: series
     source: sse_reply_2
     at: p. 8-1-2-11
     quote: H1 与 G1 系列人形机器人，公司主要采用外购相机的方案
@@ -272,6 +290,19 @@ edges:
     at: p. 8-1-1-134
     quote: 公司外购光学相机主要供应商为上海曜励电子科技有限公司，其主要代理某国际专业品牌深度相机
     note: the filing does not name the brand
+    more:
+      - period: "January to September 2025"
+        at: p. 8-1-1-158
+        quote: 上海曜励电子科技 ... 相机 ... 1,526.19
+      - period: "2024"
+        at: p. 8-1-1-159
+        quote: 上海曜励电子科技 ... 同上 ... 591.34
+      - period: "2023"
+        at: p. 8-1-1-159
+        quote: 上海曜励电子科技 ... 同上 ... 160.29
+      - period: "2022"
+        at: p. 8-1-1-159
+        quote: 上海曜励电子科技 ... 同上 ... 110.48
     applies_to:
       - unitree/g1
       - unitree/h1
@@ -306,6 +337,16 @@ edges:
     source: sse_reply_1
     at: p. 8-1-1-157
     quote: 宁波一创金属科技有限公司 ... 主要业务：金属产品的锻造及加工 ... 转轴、连杆、行星架等结构件
+    more:
+      - period: "2024"
+        at: p. 8-1-1-157
+        quote: 宁波一创金属科技 ... 同上 ... 767.11
+      - period: "2023"
+        at: p. 8-1-1-158
+        quote: 宁波一创金属科技 ... 同上 ... 189.29
+      - period: "2022"
+        at: p. 8-1-1-158
+        quote: 宁波一创金属科技 ... 同上 ... 226.59
     applies_to:
       - unitree/g1
       - unitree/h1
@@ -365,6 +406,10 @@ edges:
     source: sse_reply_1
     at: p. 8-1-1-133
     quote: 公司外购灵巧手的主要供应商为北京因时机器人科技有限公司
+    more:
+      - period: "2024 and January to September 2025"
+        at: p. 8-1-1-133
+        quote: 因时机器人 ... 1,720.00 ... 297.70
     applies_to:
       - unitree/g1
       - unitree/h1
@@ -403,4 +448,28 @@ edges:
     quote: 公司现有生产经营场地均为租赁取得 ... 杭州市滨江区长河街道 365 号冠山 ... 数智产业园 1、2、5、6、7 号楼 ... 生产检测、仓储 ... 公司主要生产经营场所仅为上表列示的两处场地
     applies_to:
       - unitree/g1
+      - unitree/h1
+  - from: boke
+    relation: supplies
+    to: maker
+    says: modules, as a distributor of an international brand's products
+    scope: company
+    period: "2023"
+    source: sse_reply_1
+    at: p. 8-1-1-160
+    quote: 深圳市博科供应链管理有限公司 ... 主要业务：电子制造业的专业供应链 ... 合作背景：某国际品牌产品代理商 ... 代理商 ... 模块
+    note: the filing names neither the brand nor what the modules go into
+    applies_to:
+      - unitree/h1
+  - from: pinli
+    relation: supplies
+    to: maker
+    says: modules and development boards, as a distributor of an international brand's products
+    scope: company
+    period: "2023"
+    source: sse_reply_1
+    at: p. 8-1-1-160
+    quote: 北京品立科技有限责任公司 ... 主要业务：代理销售国际品牌产品 ... 合作背景：某国际品牌产品代理商 ... 代理商 ... 模块、开发板
+    note: the filing names neither the brand nor what they go into
+    applies_to:
       - unitree/h1

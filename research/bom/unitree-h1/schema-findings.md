@@ -10,7 +10,7 @@ renders with them as they are. Everything below is friction, not breakage.
 explicit `applies_to` list per edge in place of the machine-readable period proposed below
 (`docs/graph.md`, "A maker's shared file"). The three G1 drifts listed here are fixed with it: the
 two prospectus edges are out of the G1 graph, table cells are joined with ` ... `, and Realman and
-the humanoid-camera line are entered for the G1 too. Findings 2 to 5 are still open.
+the humanoid-camera line are entered for the G1 too. Findings 2 to 5 were settled the same day; each says how below.
 
 Of the H1's 36 edges, 27 come from R1/R2 and 25 of those are `scope: company` or `line`. 23 match
 an edge in g1.yaml on component, relation, target, source and scope. With them come 2 duplicated
@@ -48,6 +48,9 @@ schema, validator and loader, not just a data file.
 
 ## 2. `scope` has no level for a named series
 
+**Settled:** `scope: series`, only in the maker's shared file; the page prints the models the
+edge is entered for ("the G1 and H1 series").
+
 R2 says "G1、H1 系列人形机器人" and "H1 与 G1 系列人形机器人". "H1 系列" is the H1 and the H1-2
 (R1 p. 8-1-1-176 calls the H1-2 "H1 的强化版产品"). These are entered as `scope: model`, which
 the page prints with no qualifier. Neither `model` (this robot) nor `line` (every humanoid) is
@@ -57,12 +60,20 @@ above. Same issue in g1.yaml.
 
 ## 3. One quote per edge cannot show a supplier across years
 
+**Settled:** an edge takes `more`, further rows each with `period`, `at` and `quote`, all checked
+against the saved text. Ruifeng, Yichuang, Yaoli (core boards and cameras) and Yinshi carry their
+other years' rows.
+
 Ruifeng is in the 2023, 2024 and 2025 rows; Yichuang in 2022 to 2025. An edge holds one quote, so
 `period` ("2023 to September 2025") claims more than the quoted row shows, and a `note` says the
 rest. Either allow `quote` to be a list (one per row, each with its `at`), or narrow `period` to
 the quoted row and accept one edge per year. Precedent in g1.yaml is the wide period.
 
 ## 4. Purchase categories that name no part of the robot
+
+**Settled:** relation `supplies` (org to `maker`), only in the maker's shared file. The two 2023
+distributors are entered for the H1 and listed under "Also supplying Unitree", apart from any
+component.
 
 R1 lists 2023 distributors of "模块" (modules) and "模块、开发板" (modules, development boards).
 They fall in the H1's period, but no component fits without inference. The schema has nowhere to
@@ -71,6 +82,12 @@ component `unknown` or an org-to-maker edge `supplies`) would let them be shown 
 instead of only in notes.
 
 ## 5. Smaller points
+
+**Settled:** `at` may be a web page's heading; `column` records a comparison table's column (no
+edge needs it yet: the one quote taken from unitree.com/h1/ is not from its comparison table);
+the loader already keeps generic parts out of the figure's names, so the encoder and IMU now
+point at the record's parts and the repeated encoder edges are gone from both files; and a
+`contains` edge that repeats the record's quote now fails validation.
 
 - **No `at` for maker pages.** Section names ("M107 Joint Motor", "Robot Specifications") would
   help on long doc pages; `at` says "page number as printed", which a web page does not have.

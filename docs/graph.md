@@ -18,14 +18,24 @@ per robot at `data/graph/<vendor>/<model>.yaml`, checked against `schema/graph.s
   Never read a place off a company's name. New place keys come from `scripts/places.ts`.
 - `edges`: `contains` (robot to component), `designed_by`, `supplied_by`, `processed_by`
   (component to org), `bought_in` (a component bought from a seller the source does not name; no
-  `to`), `made_at` (robot to facility), `alternate_for` (component to component).
+  `to`), `made_at` (robot to facility), `alternate_for` (component to component), and, in a
+  maker's shared file only, `supplies` (org to `maker`): a company a source lists as a supplier,
+  naming what it sells ("modules") but no part of a robot. The page lists these apart, under
+  "Also supplying", and never draws them into a component.
 
 Every edge has the source, a word-for-word `quote` in the source's language, `says` (what the
 quote says in plain English, and no more), a `scope` and, where the source covers a span of
-time, a `period`.
+time, a `period`. `at` says where the quote is: the page number as printed, or on a web page the
+heading it sits under; `column` says which column of a table that compares versions it was read
+from. Where a source lists the same thing period by period (a supplier in each year's table),
+the further rows go in `more`, each with its `period`, `at` and `quote`, so `period` claims no
+more than the rows quoted. Each is checked like `quote`.
 
 The robot's actuators and on-board parts are not entered again. A component lists the part ids
 it stands for (`parts`), and the page reads them from the robot record with their own sources.
+A part with a maker or product name (Mid-360) is drawn as a name in the figure; a generic one
+("IMU", "dual encoder") only fills its row. A `contains` edge that repeats the record's own
+quote for such a part fails validation.
 
 ## Grades
 
@@ -37,7 +47,9 @@ it stands for (`parts`), and the page reads them from the robot record with thei
 ## Scope
 
 A filing often speaks for the whole company. `scope` says what the source is about: `model`
-(this robot, by name), `line` (every robot of its type from the maker) or `company`. The page
+(this robot, by name), `series` (several models the source names, such as "G1、H1 系列"; only in
+a maker's shared file, where `applies_to` lists them and the page prints "the G1 and H1
+series"), `line` (every robot of its type from the maker) or `company`. The page
 prints the wider scopes beside the line, so "supplies Unitree" is never read as "is in the G1".
 
 ## A maker's shared file
@@ -53,7 +65,7 @@ each robot's file:
   rule below on periods: a supplier listed only for 2023 is entered for the H1 (on sale from
   2023) and not the G1 (2024). One edge has one quote, so the quote must hold for every robot
   listed; if no one row does, enter two edges;
-- an edge whose source names several robots ("G1、H1 系列") goes here too, as `scope: model` with
+- an edge whose source names several robots ("G1、H1 系列") goes here too, as `scope: series` with
   those robots listed;
 - a robot's own file keeps what is said of that model, and names the maker's orgs by id (a hand
   supplier named on the robot's own page is still the node in the maker's file).

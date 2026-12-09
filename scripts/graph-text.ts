@@ -31,7 +31,7 @@ const root = resolve(import.meta.dirname, "..");
 const graphDir = join(root, "data", "graph");
 
 type Source = { url: string; retrieved?: string; extraction?: "text" | "image" };
-type Edge = { from: string; relation: string; to?: string; source: string; quote: string; at?: string; note?: string };
+type Edge = { from: string; relation: string; to?: string; source: string; quote: string; at?: string; note?: string; more?: { quote: string }[] };
 type Graph = { robot?: string; sources: Record<string, Source>; edges: Edge[] };
 export type Saved = { header: Record<string, string>; sections: { how: string; text: string }[] };
 
@@ -120,8 +120,9 @@ export const checkGraphText = (graphFile: string, doc: Graph): string[] => {
       errors.push(`edges[${i}] (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""}): "${e.source}" is read from photos, so the edge needs \`at\` (the page) and a \`note\` saying what was read`);
     const s = saved.get(e.source);
     if (!s) return;
-    if (!s.sections.some((sec) => quoted(e.quote, sec.text)))
-      errors.push(`edges[${i}] (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""}): quote not in the saved text of "${e.source}" (${rel(join(dir, `${e.source}.txt`))}): ${e.quote}`);
+    for (const q of [e.quote, ...(e.more ?? []).map((m) => m.quote)])
+      if (!s.sections.some((sec) => quoted(q, sec.text)))
+        errors.push(`edges[${i}] (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""}): quote not in the saved text of "${e.source}" (${rel(join(dir, `${e.source}.txt`))}): ${q}`);
   });
   return errors;
 };

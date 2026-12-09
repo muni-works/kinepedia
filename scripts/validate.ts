@@ -218,10 +218,11 @@ const ENDS: Record<string, [string, string | null]> = {
   bought_in: ["component", null],
   made_at: ["robot", "facility"],
   alternate_for: ["component", "component"],
+  supplies: ["org", "maker"],
 };
 let graphFailures = 0;
 type GNode = { id: string; kind: string; parts?: string[]; vendor?: string; place?: string; place_source?: unknown; group?: string };
-type GEdge = { from: string; relation: string; to?: string; source: string; grade?: string; quote: string; applies_to?: string[] };
+type GEdge = { from: string; relation: string; to?: string; source: string; scope?: string; grade?: string; quote: string; applies_to?: string[] };
 type G = { robot?: string; vendor?: string; sources: Record<string, { url: string; retrieved?: string }>; nodes: GNode[]; edges: GEdge[] };
 const readGraph = (file: string) => {
   const doc = parse(readFileSync(file, "utf8")) as G;
@@ -270,11 +271,12 @@ for (const { file, doc, errors, ok } of graphDocs) {
     doc.edges.forEach((e, i) => {
       const at = `edges[${i}] (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""})`;
       if (!e.applies_to) return void errors.push(`${at}: an edge in a maker's shared file needs applies_to`);
-      if (e.to && !seen.has(e.to)) errors.push(`${at}: "${e.to}" is not a node of this file`);
+      if (e.to && e.to !== "maker" && !seen.has(e.to)) errors.push(`${at}: "${e.to}" is not a node of this file`);
+      if (e.relation === "supplies" && !seen.has(e.from)) errors.push(`${at}: "${e.from}" is not a node of this file`);
       for (const r of e.applies_to) {
         const robot = graphDocs.find((g) => g.doc.robot === r && dirname(g.file) === dirname(file));
         if (!robot) errors.push(`${at}: applies_to "${r}" has no graph file beside this one`);
-        else if (e.from !== "robot" && !robot.doc.nodes.some((n) => n.id === e.from && n.kind === "component")) errors.push(`${at}: ${r} has no component "${e.from}"`);
+        else if (e.from !== "robot" && e.relation !== "supplies" && !robot.doc.nodes.some((n) => n.id === e.from && n.kind === "component")) errors.push(`${at}: ${r} has no component "${e.from}"`);
       }
     });
     errors.push(...sourceErrors(doc), ...checkGraphText(file, doc));
@@ -286,12 +288,23 @@ for (const { file, doc, errors, ok } of graphDocs) {
     const robot = robotFiles.includes(robotFile) ? (parse(readFileSync(robotFile, "utf8")) as Record<string, { part?: string }[] | undefined>) : null;
     if (!robot) errors.push(`robot "${doc.robot}" has no record`);
     const onBoard = new Set(["chips", "sensors", "models", "software"].flatMap((k) => (robot?.[k] ?? []).map((x) => x.part)));
-    for (const [i, e] of doc.edges.entries()) if (e.applies_to) errors.push(`edges[${i}]: applies_to belongs in a maker's shared file`);
+    for (const [i, e] of doc.edges.entries()) {
+      if (e.applies_to) errors.push(`edges[${i}]: applies_to belongs in a maker's shared file`);
+      if (e.scope === "series") errors.push(`edges[${i}]: a series edge names several robots, so it belongs in a maker's shared file`);
+      if (e.relation === "supplies") errors.push(`edges[${i}]: supplies belongs in a maker's shared file`);
+    }
+    // a component that points at the record's parts doesn't repeat the record's sentence as an edge
+    const squash = (q: string) => q.replace(/\s+/g, "");
+    const recordQuotes = new Map<string, Set<string>>();
+    for (const k of ["chips", "sensors", "models", "software"]) for (const x of (robot?.[k] ?? []) as { part?: string; quote?: string }[]) if (x.part && x.quote) recordQuotes.set(x.part, new Set([...(recordQuotes.get(x.part) ?? []), squash(x.quote)]));
+    for (const n of doc.nodes)
+      for (const [i, e] of doc.edges.entries())
+        if (e.relation === "contains" && e.to === n.id && (n.parts ?? []).some((p) => recordQuotes.get(p)?.has(squash(e.quote)))) errors.push(`edges[${i}] (robot contains ${n.id}): the record already says this of a part "${n.id}" points at; drop the edge`);
     // the robot's whole graph: its own file with the maker's edges entered for it
     const maker = makerIn(file);
     const whole = withMaker(doc, maker?.ok ? maker.doc : undefined);
     const makerNodes = new Set(maker?.ok ? maker.doc.nodes.map((n) => n.id) : []);
-    const kind = new Map<string, string>([["robot", "robot"]]);
+    const kind = new Map<string, string>([["robot", "robot"], ["maker", "maker"]]);
     for (const n of maker?.ok ? maker.doc.nodes : []) kind.set(n.id, n.kind);
     for (const n of doc.nodes) {
       if (kind.has(n.id)) errors.push(makerNodes.has(n.id) ? `node "${n.id}" is already in the maker's shared file` : `node "${n.id}" is defined twice`);

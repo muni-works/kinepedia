@@ -4,7 +4,7 @@
 // record here. docs/graph.md says what goes in and how an edge is graded.
 import { parse } from "yaml";
 import { isMakerFile, withMaker } from "./graph-merge";
-import { actuators as actuatorRecords, vendorSlug, type RobotRecord, type RobotPart } from "./data";
+import { actuators as actuatorRecords, robotRecords, vendorSlug, type RobotRecord, type RobotPart } from "./data";
 import { partById } from "./parts";
 import { places } from "./places";
 import { actuatorHref, partHref, vendorHref } from "./routes";
@@ -22,9 +22,9 @@ export type GraphNode = {
   place?: string;
   use?: string;
 };
-export type Relation = "contains" | "designed_by" | "supplied_by" | "processed_by" | "bought_in" | "made_at" | "alternate_for";
-export type Scope = "model" | "line" | "company";
-export type GraphEdge = { from: string; relation: Relation; to?: string; says: string; scope: Scope; period?: string; grade?: "inferred"; source: string; at?: string; quote: string; note?: string };
+export type Relation = "contains" | "designed_by" | "supplied_by" | "processed_by" | "bought_in" | "made_at" | "alternate_for" | "supplies";
+export type Scope = "model" | "series" | "line" | "company";
+export type GraphEdge = { from: string; relation: Relation; to?: string; says: string; scope: Scope; period?: string; grade?: "inferred"; source: string; at?: string; column?: string; quote: string; more?: { period?: string; at?: string; quote: string }[]; note?: string; series?: string[] };
 export type Graph = { robot: string; sources: Record<string, GraphSource>; nodes: GraphNode[]; edges: GraphEdge[] };
 
 type Group = "joints" | "power" | "computing" | "sensing" | "body";
@@ -74,6 +74,8 @@ export type FigureLink = { from: string; to: string; grade: Grade | "in"; d: str
 export type GraphView = {
   groups: { label: string; rows: ComponentRow[] }[];
   built: (Entry & { place?: string })[];
+  /** companies a source lists as supplying the maker, where it names what they sell but no part of a robot */
+  others: Entry[];
   sources: { letter: string; title: string; href: string; meta: string }[];
   figure: { w: number; h: number; robotY: number; orgs: FigureNode[]; parts: (FigureNode & { group?: string })[]; links: FigureLink[]; unnamed: FigureNode[] };
   counts: { named: number; components: number };
@@ -86,7 +88,18 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
   if (!g) return null;
   const node = new Map(g.nodes.map((n) => [n.id, n] as const));
   const letters = new Map(Object.keys(g.sources).map((k, i) => [k, letter(i)] as const));
-  const scopeText = (s: Scope) => (s === "model" ? undefined : s === "line" ? `all ${vendorName} ${rec.type.replace("_", " ")}s` : `${vendorName}, all products`);
+  // "the G1 and H1 series": the models a series edge names, as their records call them
+  const seriesText = (ids: string[]) => {
+    const names = ids.map((id) => robotRecords.find((r) => r.id === id)?.model ?? id).sort();
+    return `the ${names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0]} series`;
+  };
+  const scopeText = (e: GraphEdge) =>
+    e.scope === "model" ? undefined : e.scope === "series" ? seriesText(e.series ?? [rec.id]) : e.scope === "line" ? `all ${vendorName} ${rec.type.replace("_", " ")}s` : `${vendorName}, all products`;
+  // every row quoted, each with where it is: "… (p. 8-1-1-138) / 2024: … (p. 8-1-1-138)"
+  const quoteText = (e: GraphEdge) =>
+    [{ period: undefined, at: [e.at, e.column && `column “${e.column}”`].filter(Boolean).join(", "), quote: e.quote }, ...(e.more ?? [])]
+      .map((q) => `${q.period ? `${q.period}: ` : ""}${q.quote}${q.at ? ` (${q.at})` : ""}`)
+      .join(" / ");
 
   const entry = (e: GraphEdge): Entry => {
     const to = e.to ? node.get(e.to) : undefined;
@@ -96,11 +109,11 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
       gloss: named?.gloss,
       says: e.says,
       grade: gradeOf(g.sources[e.source].type),
-      scope: scopeText(e.scope),
+      scope: scopeText(e),
       period: e.period,
       ref: letters.get(e.source)!,
       refHref: `#chain-source-${letters.get(e.source)}`,
-      quote: e.at ? `${e.quote} (${e.at})` : e.quote,
+      quote: quoteText(e),
       note: e.note,
     };
   };
@@ -159,6 +172,13 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
       const f = node.get(e.to!)!;
       const p = f.place ? places[f.place] : undefined;
       return { ...entry(e), place: p ? `${p.name}, ${p.country}` : undefined };
+    });
+
+  const others = g.edges
+    .filter((e) => e.relation === "supplies")
+    .map((e) => {
+      const o = node.get(e.from)!;
+      return { ...entry(e), name: o.name, gloss: o.gloss };
     });
 
   const sources = Object.entries(g.sources).map(([k, s]) => ({
@@ -260,6 +280,7 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
   return {
     groups,
     built,
+    others,
     sources,
     figure: { w: W, h, robotY, orgs: lefts.filter((l) => !l.id.startsWith("unnamed-")).map(figNode), unnamed: lefts.filter((l) => l.id.startsWith("unnamed-")).map(figNode), parts, links },
     counts: { named: lefts.filter((l) => !l.id.startsWith("unnamed-")).length, components: components.length },

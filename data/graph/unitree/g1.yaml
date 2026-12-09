@@ -73,6 +73,7 @@ nodes:
     kind: component
     group: joints
     name: Joint encoder
+    parts: [ sensors/dual-encoder ]
   - id: driver
     kind: component
     group: joints
@@ -122,6 +123,7 @@ nodes:
     kind: component
     group: sensing
     name: Inertial measurement unit
+    parts: [ sensors/imu ]
 
   # body
   - id: structure
@@ -185,13 +187,6 @@ edges:
     source: unitree_about_g1
     quote: The G1 joint adopts Unitree self-developed motor
 
-  - from: robot
-    relation: contains
-    to: encoder
-    says: two encoders on each joint
-    scope: model
-    source: unitree_g1_page
-    quote: Joint Encoder ... Dual encoder
 
   - from: robot
     relation: contains

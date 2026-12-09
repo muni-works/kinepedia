@@ -73,17 +73,29 @@
         "properties": {
           "from": { "description": "A node id, or \"robot\" for the robot itself.", "type": "string" },
           "relation": {
-            "description": "contains: robot to component. designed_by, supplied_by, processed_by: component to org. bought_in: a component bought as a finished part from a seller the source does not name (no `to`). made_at: robot to facility. alternate_for: component to component.",
-            "enum": ["contains", "designed_by", "supplied_by", "processed_by", "bought_in", "made_at", "alternate_for"]
+            "description": "contains: robot to component. designed_by, supplied_by, processed_by: component to org. bought_in: a component bought as a finished part from a seller the source does not name (no `to`). made_at: robot to facility. alternate_for: component to component. supplies: org to \"maker\", for a supplier whose source names what it sells but not a part of any robot; only in a maker's shared file.",
+            "enum": ["contains", "designed_by", "supplied_by", "processed_by", "bought_in", "made_at", "alternate_for", "supplies"]
           },
-          "to": { "type": "string" },
+          "to": { "description": "A node id; \"maker\" for a `supplies` edge.", "type": "string" },
           "says": { "description": "What the quote says, in plain English and no more than it says.", "type": "string", "minLength": 1 },
-          "scope": { "description": "What the source is speaking about: this model, the maker's line of this type of robot, or the whole company.", "enum": ["model", "line", "company"] },
+          "scope": { "description": "What the source is speaking about: this model, several models it names (series: only in a maker's shared file, where applies_to lists them), the maker's line of this type of robot, or the whole company.", "enum": ["model", "series", "line", "company"] },
           "period": { "description": "The time the source covers, when it covers one.", "type": "string" },
           "grade": { "description": "Only to mark an edge inferred (reasoned from sources, stated by none). Stated and documented follow from the source type. Inferred edges are not published under data/.", "enum": ["inferred"] },
           "source": { "type": "string" },
-          "at": { "description": "Where in the source: a page number as printed.", "type": "string" },
+          "at": { "description": "Where in the source: a page number as printed, or on a web page the heading the quote sits under.", "type": "string" },
+          "column": { "description": "For a quote from a table that compares versions: the column it was read from, as headed.", "type": "string" },
           "quote": { "description": "Word for word, in the source's language. Separate cells of one table row with \" ... \".", "type": "string", "minLength": 1 },
+          "more": {
+            "description": "Further rows of the same source that say the same thing for another period (a supplier listed year by year). Each is checked like `quote`; together with it they should cover `period`.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["quote"],
+              "properties": { "period": { "type": "string" }, "at": { "type": "string" }, "quote": { "type": "string", "minLength": 1 } }
+            }
+          },
           "note": { "type": "string" },
           "applies_to": { "description": "Only in a maker's shared file, and required there: the robots this edge is entered for. Each has a graph file of its own with the component the edge starts from, and the quote must hold for every one of them.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" } }
         }

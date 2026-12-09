@@ -129,7 +129,7 @@ export const facts = (kind: Kind, doc: Doc): Facts => {
 export const graphFacts = (doc: Doc): Facts => {
   const out: Facts = {};
   if (!doc || !Array.isArray(doc.edges)) return out;
-  const name = new Map<string, string>([["robot", "Robot"]]);
+  const name = new Map<string, string>([["robot", "Robot"], ["maker", "the maker"]]);
   for (const n of Array.isArray(doc.nodes) ? doc.nodes : []) if (n?.id) name.set(n.id, n.name ?? n.id);
   const groups = new Map<string, { v: unknown; u: unknown }[]>();
   for (const e of doc.edges as Doc[]) {
