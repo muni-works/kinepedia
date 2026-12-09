@@ -2,6 +2,7 @@
 // Every vendor, on the table-page template (board Vendors-v2): title, filter bar, then one table.
 // Between the filter bar and the table is the map band ("Where they are", board Kit-Map-v2):
 // vendors with a sourced headquarters, by city; a dot or a country filters the table.
+import GuidesAbout from "../../components/learn/GuidesAbout.astro";
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
@@ -9,6 +10,7 @@ import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
 import PlaceMap from "../../components/kit/PlaceMap.astro";
 import { vendorMap } from "../../lib/places";
+import { ACTUATORS, ROBOTS } from "../../lib/routes";
 import { VENDOR_COLUMNS, VENDOR_FACETS, VENDOR_SORT, VENDOR_SORTS, vendorRows } from "../../lib/tables";
 
 const rows = vendorRows();
@@ -36,6 +38,8 @@ const map = vendorMap();
   <div class="tp-table">
     <DataTable id="vendors" label="Vendors" columns={VENDOR_COLUMNS} rows={rows} sort={VENDOR_SORT} />
   </div>
+  <!-- no guide is about vendors as such yet: the guides about the tables their products sit in -->
+  <GuidesAbout path={Astro.url.pathname} also={[[ACTUATORS], [ROBOTS]]} mix />
 </Base>
 
 <style>

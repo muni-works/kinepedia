@@ -1,0 +1,82 @@
+---
+// The Learn guides that explain this page (each guide's `about` list, lib/links guidesAbout),
+// as a section of tiles: the guide's title and its one-line description. Nothing renders when no
+// guide names the page.
+//   <GuidesAbout path={Astro.url.pathname} />
+// `also` adds the guides about related pages, tier by tier after the page's own: a vendor page passes
+// its products, then the tables they sit in.
+import Section from "../kit/Section.astro";
+import { GUIDES } from "../../lib/guides";
+import { guidesAbout } from "../../lib/links";
+import { LEARN } from "../../lib/routes";
+
+interface Props {
+  /** the page's site path, "/robots/unitree-g1/" */
+  path: string;
+  /** tiers of related pages whose guides follow the page's own: [products, tables] on a vendor page */
+  also?: string[][];
+  /** take the `also` tiers in turn, one guide from each, instead of one tier after another */
+  mix?: boolean;
+  /** most tiles to show; the Learn page has the rest */
+  max?: number;
+}
+const path = Astro.props.path.endsWith("/") ? Astro.props.path : `${Astro.props.path}/`;
+// most specific first: a guide that names few pages says more about each than one that names every robot
+const ranked = (paths: string[]) =>
+  [...new Map(paths.flatMap(guidesAbout).map((g) => [g.href, g])).values()]
+    .map((g) => ({ ...g, guide: GUIDES.find((x) => x.title === g.label)! }))
+    .sort((x, y) => (x.guide.about?.length ?? 0) - (y.guide.about?.length ?? 0));
+const tiers = [[path], ...(Astro.props.also ?? [])].map(ranked);
+const alternate = <T,>(lists: T[][]) => Array.from({ length: Math.max(0, ...lists.map((l) => l.length)) }, (_, i) => lists.map((l) => l[i]).filter((x) => x !== undefined)).flat();
+const ordered = Astro.props.mix ? [...tiers[0], ...alternate(tiers.slice(1))] : tiers.flat();
+const items = [...new Map(ordered.map((g) => [g.href, g])).values()]
+  .slice(0, Astro.props.max ?? 4)
+  .map((g) => ({ label: g.label, href: g.href, description: g.guide.description }));
+---
+
+{
+  items.length > 0 && (
+    <>
+      <Section title="Learn more" id="guides" note="guides that explain this page" link={{ label: "All guides →", href: LEARN }} />
+      <div class="ga">
+        {items.map((g) => (
+          <a href={g.href}>
+            <span class="t">{g.label}</span>
+            <span class="d">{g.description}</span>
+          </a>
+        ))}
+      </div>
+    </>
+  )
+}
+
+<style>
+  .ga {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    margin-top: 20px;
+    border: 1px solid var(--text);
+    background: var(--text);
+  }
+  .ga a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .ga .t {
+    font: 400 18px/24px var(--serif);
+  }
+  .ga .d {
+    font: 400 13px/20px var(--sans);
+    color: var(--label);
+  }
+  .ga a:hover .t,
+  .ga a:focus-visible .t {
+    color: var(--sel);
+  }
+</style>

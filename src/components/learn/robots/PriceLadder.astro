@@ -1,0 +1,185 @@
+---
+// Every humanoid with a dollar price, one row each, on a log price axis with the guide's price
+// bands behind. A row's line runs from its lowest to its highest dollar listing; solid dots are
+// the maker's own listings, hollow ones resellers'. Tap a dot for the listing and its note.
+// Built from the robot records; prices in other currencies are left off and counted.
+import "./fig.css";
+import { humanoids, nameOf, rec, isReseller, noteHead } from "../../../lib/guides/robot-data";
+import { money } from "../../../lib/price";
+
+interface Props {
+  /** band edges in dollars, as the guide's table uses */
+  edges: number[];
+}
+const { edges } = Astro.props;
+
+const rows = humanoids
+  .map((r) => {
+    const ps = (rec(r).prices ?? []).filter((p) => p.currency === "USD").sort((a, b) => a.amount - b.amount);
+    return { r, ps };
+  })
+  .filter((x) => x.ps.length)
+  .sort((a, b) => a.ps[0].amount - b.ps[0].amount);
+const left = humanoids.filter((r) => rec(r).prices?.length && !(rec(r).prices ?? []).some((p) => p.currency === "USD")).length;
+const all = rows.flatMap((x) => x.ps.map((p) => p.amount));
+// the axis: the 1-2-5 steps just outside the lowest and highest price
+const steps: number[] = [];
+for (let e = 1; e <= 1e8; e *= 10) for (const m of [1, 2, 5]) steps.push(e * m);
+const lo = [...steps].reverse().find((t) => t <= Math.min(...all)) ?? 1;
+const hi = steps.find((t) => t >= Math.max(...all)) ?? 1e8;
+const at = (v: number) => ((Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo))) * 100;
+const ticks = steps.filter((t) => t >= lo && t <= hi);
+const short = (v: number) => (v >= 1000 ? `$${v / 1000}k` : `$${v}`);
+const inner = edges.filter((e) => e > lo && e < hi);
+const multi = rows.filter((x) => x.ps.length > 1).length;
+---
+
+<figure class="rf pl" data-rf="price">
+  <div class="rf-tools" role="group" aria-label="Which listings to show">
+    <span class="rf-lab">show</span>
+    <button type="button" class="rf-btn" aria-pressed="true" data-mode="all">every listing</button>
+    <button type="button" class="rf-btn" aria-pressed="false" data-mode="low">lowest only</button>
+  </div>
+  <div class="chart" role="img" aria-label={`${rows.length} humanoids with dollar prices, from ${money(all.length ? Math.min(...all) : 0, "USD")} to ${money(all.length ? Math.max(...all) : 0, "USD")}, on a log scale`}>
+    {
+      rows.map((x) => (
+        <div class="row">
+          <span class="nm">{nameOf(x.r)}</span>
+          <span class="track">
+            {inner.map((e) => <i class="edge" style={`left:${at(e)}%`} />)}
+            {x.ps.length > 1 && <i class="span" style={`left:${at(x.ps[0].amount)}%;width:${at(x.ps[x.ps.length - 1].amount) - at(x.ps[0].amount)}%`} />}
+            {x.ps.map((p, i) => (
+              <button
+                type="button"
+                class:list={["rf-mark", "dot", { resell: isReseller(rec(x.r), p) || /reseller/i.test(p.note ?? ""), more: i > 0 }]}
+                style={`left:${at(p.amount)}%`}
+                data-name={nameOf(x.r)}
+                data-price={money(p.amount, p.currency)}
+                data-note={noteHead(p)}
+                data-who={isReseller(rec(x.r), p) || /reseller/i.test(p.note ?? "") ? "reseller listing" : "maker or its own store"}
+                aria-label={`${nameOf(x.r)} ${money(p.amount, p.currency)}`}
+              />
+            ))}
+          </span>
+        </div>
+      ))
+    }
+    <div class="row axis" aria-hidden="true">
+      <span class="nm" />
+      <span class="track">
+        {ticks.map((t) => <span class="tick" style={`left:${at(t)}%`}>{short(t)}</span>)}
+      </span>
+    </div>
+  </div>
+  <div class="rf-out" aria-live="polite">Tap or hover a mark for the listing.</div>
+  <figcaption class="rf-cap">
+    {rows.length} humanoids with a dollar price, cheapest first, on a log scale; the thin lines are the guide's price bands. Solid marks are the maker's own listings, hollow marks resellers'. {multi} have more than one listing.{left > 0 && ` ${left} priced only in other currencies are left off rather than converted.`}
+  </figcaption>
+</figure>
+
+<style>
+  .chart {
+    display: grid;
+    gap: 2px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    min-height: 20px;
+  }
+  .nm {
+    font: 400 12px/16px var(--mono);
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right;
+  }
+  .track {
+    position: relative;
+    height: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px dashed var(--hi);
+  }
+  .span {
+    position: absolute;
+    top: 9px;
+    height: 2px;
+    background: var(--text);
+  }
+  .dot {
+    position: absolute;
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    padding: 0;
+    border: 1.5px solid var(--text);
+    background: var(--text);
+  }
+  .dot.resell {
+    background: var(--bg);
+  }
+  .dot:hover,
+  .dot.pick {
+    background: var(--sel);
+    border-color: var(--sel);
+  }
+  .low .more,
+  .low .span {
+    display: none;
+  }
+  .axis .track {
+    border: 0;
+    border-top: 1px solid var(--text);
+  }
+  .tick {
+    position: absolute;
+    top: 4px;
+    transform: translateX(-50%);
+    font: 400 11px/14px var(--mono);
+    color: var(--label);
+  }
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+      gap: 6px;
+    }
+    .nm {
+      font-size: 11px;
+    }
+    .tick {
+      font-size: 10px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rf="price"]').forEach((fig) => {
+    const out = fig.querySelector<HTMLElement>(".rf-out")!;
+    const dots = [...fig.querySelectorAll<HTMLButtonElement>(".dot")];
+    const show = (d: HTMLButtonElement) => {
+      dots.forEach((x) => x.classList.toggle("pick", x === d));
+      const s = d.dataset;
+      out.innerHTML = "";
+      const b = document.createElement("b");
+      b.textContent = `${s.name} ${s.price}`;
+      out.append(b, ` · ${s.who}${s.note ? ` · ${s.note}` : ""}`);
+    };
+    dots.forEach((d) => ["click", "mouseenter", "focus"].forEach((ev) => d.addEventListener(ev, () => show(d))));
+    const btns = [...fig.querySelectorAll<HTMLButtonElement>(".rf-tools .rf-btn")];
+    btns.forEach((b) =>
+      b.addEventListener("click", () => {
+        btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        fig.querySelector(".chart")!.classList.toggle("low", b.dataset.mode === "low");
+      }),
+    );
+  });
+</script>

@@ -1,0 +1,147 @@
+---
+// Every robot on record as one square, grouped by availability status, its type drawn inside.
+// The type buttons pick out one type; a square, tapped or focused, shows the robot and the words of
+// the source that set its status. Built from the robot records; the script only dims and fills.
+import "./fig.css";
+import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_LABEL } from "../../../lib/robots";
+import { STATUSES, byStatus, nameOf, rec } from "../../../lib/guides/robot-data";
+import { robotHref } from "../../../lib/routes";
+
+const groups = STATUSES.map((s) => ({ s, label: AVAILABILITY_LABEL[s], rs: byStatus(s) })).filter((g) => g.rs.length);
+const types = [...new Set(robots.map((r) => rec(r).type))]
+  .map((t) => ({ t, label: TYPE_LABEL[t], n: robots.filter((r) => rec(r).type === t).length }))
+  .sort((a, b) => b.n - a.n);
+const clip = (q: string) => (q.length > 140 ? `${q.slice(0, 137).replace(/\s+\S*$/, "")}…` : q);
+---
+
+<figure class="rf sw" data-rf="status">
+  <div class="rf-tools" role="group" aria-label="Pick out a type">
+    <span class="rf-lab">type</span>
+    <button type="button" class="rf-btn" aria-pressed="true" data-type="">all {robots.length}</button>
+    {types.map((t) => <button type="button" class="rf-btn" aria-pressed="false" data-type={t.t}>{t.label} {t.n}</button>)}
+  </div>
+  <div class="groups">
+    {
+      groups.map((g) => (
+        <div class="group">
+          <div class="head">
+            <span>{g.label}</span>
+            <span>{g.rs.length}</span>
+          </div>
+          <div class="cells">
+            {g.rs.map((r) => (
+              <button
+                type="button"
+                class:list={["rf-mark", "cell", g.s]}
+                data-type={rec(r).type}
+                data-name={nameOf(r)}
+                data-what={`${TYPE_LABEL[rec(r).type]} · ${g.label}`}
+                data-quote={clip(rec(r).availability.quote)}
+                data-href={robotHref(r.slug)}
+                aria-label={`${nameOf(r)}, ${TYPE_LABEL[rec(r).type]}, ${g.label}`}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true" set:html={TYPE_ICON[rec(r).type] ?? TYPE_ICON.other} />
+              </button>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <div class="rf-out" aria-live="polite"><span class="hint">Tap or hover a square for the robot and the words that set its status.</span></div>
+  <figcaption class="rf-cap">{robots.length} robots, one square each, grouped by status; the drawing inside is the robot's type. On sale is solid, preorder hatched, open source outlined, discontinued faint.</figcaption>
+</figure>
+
+<style>
+  .groups {
+    display: grid;
+    gap: 18px;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--text);
+    font: 600 12px/18px var(--mono);
+  }
+  .cells {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .cell {
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    border: 1px solid var(--text);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .cell svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: square;
+  }
+  .cell.on_sale {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .cell.preorder {
+    background: repeating-linear-gradient(135deg, var(--raised) 0 3px, var(--bg) 3px 6px);
+  }
+  .cell.discontinued,
+  .cell.research,
+  .cell.announced {
+    border-color: var(--hi);
+    color: var(--label);
+    border-style: dashed;
+  }
+  .cell:hover,
+  .cell.pick {
+    border-color: var(--sel);
+    background: var(--sel);
+    color: var(--bg);
+  }
+  .cell.dim {
+    opacity: 0.15;
+  }
+  .hint {
+    color: var(--label);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rf="status"]').forEach((fig) => {
+    const out = fig.querySelector<HTMLElement>(".rf-out")!;
+    const cells = [...fig.querySelectorAll<HTMLButtonElement>(".cell")];
+    const show = (c: HTMLButtonElement) => {
+      cells.forEach((x) => x.classList.toggle("pick", x === c));
+      const d = c.dataset;
+      out.innerHTML = "";
+      const b = document.createElement("b");
+      b.textContent = d.name!;
+      const a = document.createElement("a");
+      a.href = d.href!;
+      a.textContent = "robot page →";
+      out.append(b, ` · ${d.what} · `, a, document.createElement("br"), `"${d.quote}"`);
+    };
+    cells.forEach((c) => {
+      c.addEventListener("click", () => show(c));
+      c.addEventListener("mouseenter", () => show(c));
+      c.addEventListener("focus", () => show(c));
+    });
+    const btns = [...fig.querySelectorAll<HTMLButtonElement>(".rf-tools .rf-btn")];
+    btns.forEach((b) =>
+      b.addEventListener("click", () => {
+        btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        const t = b.dataset.type;
+        cells.forEach((c) => c.classList.toggle("dim", !!t && c.dataset.type !== t));
+      }),
+    );
+  });
+</script>

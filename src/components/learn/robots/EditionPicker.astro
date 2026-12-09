@@ -1,0 +1,144 @@
+---
+// One Unitree robot at a time, its on-board list split three ways: what every unit carries, what
+// the sources tie to the EDU edition, and what the buyer chooses or adds. The buttons switch robot.
+// Built from the robot records: an entry is "EDU only" when its place names the EDU edition, and a
+// choice when it is a buyer option or its place says optional.
+import "./fig.css";
+import { unitreeRobots, nameOf, entries, eduEntries, optionEntries, lowest, priceText, eduPrices, eduContactSales, usd, type Entry } from "../../../lib/guides/robot-data";
+import { money } from "../../../lib/price";
+
+const KIND: Record<string, string> = { chips: "computer", sensors: "sensor", models: "model", software: "software" };
+const label = (e: Entry) => (e.entry.options?.length ? e.entry.options.map((o) => o.label).join(" or ") : e.entry.label);
+const robots = [...unitreeRobots]
+  .sort((a, b) => (usd(a) ?? Infinity) - (usd(b) ?? Infinity))
+  .map((r) => {
+    const edu = new Set(eduEntries(r).map((e) => e.entry));
+    const opts = new Set(optionEntries(r).map((e) => e.entry));
+    const all = entries(r);
+    const choice = all.filter((e) => !edu.has(e.entry) && (opts.has(e.entry) || /optional|option\b|upgrade|accessory/i.test(e.entry.where ?? "")));
+    const every = all.filter((e) => !edu.has(e.entry) && !choice.includes(e));
+    const eduList = all.filter((e) => edu.has(e.entry));
+    const ep = eduPrices(r)[0];
+    return { r, every, edu: eduList, choice, base: lowest(r), eduPrice: ep ? money(ep.amount, ep.currency) : eduContactSales(r) ? "contact sales" : null };
+  })
+  .filter((x) => x.edu.length || x.choice.length);
+---
+
+<figure class="rf ep" data-rf="edition">
+  <div class="rf-tools" role="group" aria-label="Pick a robot">
+    <span class="rf-lab">robot</span>
+    {robots.map((x, i) => <button type="button" class="rf-btn" aria-pressed={String(i === 0)} data-robot={x.r.slug}>{x.r.name}</button>)}
+  </div>
+  {
+    robots.map((x, i) => (
+      <div class="panel" data-robot={x.r.slug} hidden={i > 0}>
+        <div class="cols">
+          <div class="col">
+            <div class="head">
+              <span>Every unit</span>
+              <span>{x.base ? `from ${priceText(x.base)}` : ""}</span>
+            </div>
+            <ul>{x.every.length ? x.every.map((e) => <li><span class="k">{KIND[e.kind]}</span> {label(e)}</li>) : <li class="none">nothing on record</li>}</ul>
+          </div>
+          <div class="col edu">
+            <div class="head">
+              <span>EDU edition only</span>
+              <span>{x.eduPrice ?? ""}</span>
+            </div>
+            <ul>{x.edu.length ? x.edu.map((e) => <li><span class="k">{KIND[e.kind]}</span> {label(e)}</li>) : <li class="none">nothing tied to EDU on record</li>}</ul>
+          </div>
+          <div class="col">
+            <div class="head">
+              <span>Optional or a choice</span>
+              <span />
+            </div>
+            <ul>{x.choice.length ? x.choice.map((e) => <li><span class="k">{KIND[e.kind]}</span> {label(e)}</li>) : <li class="none">none on record</li>}</ul>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+  <figcaption class="rf-cap">What each Unitree robot's own sources say it carries. An entry counts as EDU only when its source ties it to the EDU edition, and as optional when it is a buyer option or its source calls it optional. The robot's page has every entry with its source.</figcaption>
+</figure>
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--text);
+    background: var(--text);
+  }
+  .col {
+    background: var(--bg);
+    padding: 10px 12px 12px;
+  }
+  .col.edu {
+    background: var(--surface);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font: 600 12px/18px var(--mono);
+  }
+  .head span + span {
+    font-weight: 400;
+    color: var(--label);
+  }
+  .col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font: 400 13px/19px var(--sans);
+  }
+  li {
+    padding: 3px 0;
+  }
+  .k {
+    display: block;
+    font: 500 10px/14px var(--mono);
+    color: var(--label);
+  }
+  .none {
+    color: var(--label);
+  }
+  @media (max-width: 720px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* on a phone the EDU column comes first, and entries flow as a list of short items */
+    .col.edu {
+      order: -1;
+    }
+    .col li {
+      display: inline;
+    }
+    .col li:not(:last-child)::after {
+      content: " · ";
+      color: var(--label);
+    }
+    .k {
+      display: inline;
+    }
+    .k::after {
+      content: " ";
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rf="edition"]').forEach((fig) => {
+    const btns = [...fig.querySelectorAll<HTMLButtonElement>(".rf-tools .rf-btn")];
+    const panels = [...fig.querySelectorAll<HTMLElement>(".panel")];
+    btns.forEach((b) =>
+      b.addEventListener("click", () => {
+        btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        panels.forEach((p) => (p.hidden = p.dataset.robot !== b.dataset.robot));
+      }),
+    );
+  });
+</script>

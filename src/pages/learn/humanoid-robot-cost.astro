@@ -1,6 +1,7 @@
 ---
 import Guide from "../../components/Guide.astro";
 import T from "../../components/learn/T.astro";
+import PriceLadder from "../../components/learn/robots/PriceLadder.astro";
 import { humanoids, nameOf, usd, lowest, priceText, isReseller, noteHead, spec, n, linker } from "../../lib/guides/robot-data";
 import { median } from "../../lib/stats";
 import { money } from "../../lib/price";
@@ -78,10 +79,11 @@ const NOTES = [
 ---
 
 <Guide slug="humanoid-robot-cost">
-  <p>Humanoid robot prices run from small robots sold for teaching to full-size machines priced like industrial equipment{ratio > 1 && <>: the dearest humanoid with a dollar price on record costs about {ratio} times the cheapest</>}. This guide sorts the humanoids on record by their sourced prices, shows what tends to change as the price goes up, and goes through what a listed price leaves out. Every price here comes from a maker's page or a shop listing on record, with its date on the robot's page.</p>
+  <p>The cheapest humanoids on record are small robots sold for teaching. The dearest are full-size machines priced like industrial equipment.{ratio > 1 && <> Across the dollar prices on record, the highest is about {ratio} times the lowest.</>} This guide sorts the humanoids by their sourced prices and goes through what a listed price leaves out. Every price here comes from a maker's page or a shop listing on record, with its date on the robot's page.</p>
 
   <h2>Price bands</h2>
   <p>{priced.length} of the {humanoids.length} humanoids on record have a sourced price, {inUsd.length} of them in US dollars. The table sorts those by their lowest dollar price, the same figure the <a href="/robots/?type=humanoid&sort=price&dir=asc">humanoids table, cheapest first</a> uses. The median is {Number.isNaN(med) ? "not known" : money(med, "USD")}{cheapest && dearest && <>, the lowest is the {cheapHref ? <a href={cheapHref}>{nameOf(cheapest)}</a> : nameOf(cheapest)} at {money(usd(cheapest)!, "USD")} and the highest the {dearHref ? <a href={dearHref}>{nameOf(dearest)}</a> : nameOf(dearest)} at {money(usd(dearest)!, "USD")}</>}.</p>
+  <PriceLadder edges={BANDS.map((b) => b.min).filter((m) => m > 0)} />
   <table>
     <thead><tr><th>Lowest price</th><th>Humanoids</th><th>Cheapest in the band</th></tr></thead>
     <tbody>
@@ -107,7 +109,7 @@ const NOTES = [
       {compare.map((c) => <tr><td>{c.label}</td><td>{c.low || <span class="k-z">·</span>}</td><td>{c.high || <span class="k-z">·</span>}</td></tr>)}
     </tbody>
   </table>
-  <p>Price tracks size more than anything else, because a bigger robot needs stronger joints, and joint <a href="/learn/torque-density/">torque density</a> is what costs money. Two robots of similar size can still differ widely in price when one includes hands, a developer computer or a support contract and the other does not, which is the subject of the next two sections.</p>
+  <p>In the records, the dearer humanoids are taller and heavier. A bigger robot needs stronger joints, and joints with high <a href="/learn/torque-density/">torque density</a> cost more. Two robots of similar size can still differ widely in price when one includes hands, a developer computer or a support contract and the other does not, which is the subject of the next two sections.</p>
 
   <h2>Editions change the price</h2>
   <p>{multi} of the priced humanoids list more than one price from the maker or its own store, usually because it sells several editions. The gap between the cheapest and the dearest edition of the same robot can be large:</p>
@@ -128,7 +130,7 @@ const NOTES = [
   <p>The higher editions usually add a second computer for your own code, extra cameras or lidar, <T t="Dexterous hand">dexterous hands</T> and SDK access. An <T t="EDU edition">EDU edition</T> is often listed as "contact sales" with no price at all. <a href={guideHref("robot-editions")}>Base vs EDU editions</a> goes through what each tier lets you program.</p>
 
   <h2>What a listed price leaves out</h2>
-  <p>A price on a maker's page is rarely what lands on your invoice. The records keep each listing's own notes, and across the {listings.length} humanoid listings on record they say:</p>
+  <p>A price on a maker's page is rarely what you end up paying. The records keep each listing's own notes, and across the {listings.length} humanoid listings on record they say:</p>
   <table>
     <thead><tr><th>The listing</th><th>Listings</th><th>Robots</th><th>For example</th></tr></thead>
     <tbody>
@@ -152,6 +154,6 @@ const NOTES = [
     <li><strong>The rest of the setup.</strong> Spare batteries, a charging dock, a safety gantry for testing, hands, and the developer computer are often sold separately.</li>
   </ul>
   <h2>How the prices here are kept</h2>
-  <p>Each price on the site is a listing: an amount, a currency, who sells it and the date it was read, with the words of the page it came from. A robot with several listings shows the lowest in US dollars, and the robots table filters and sorts on that same figure. Prices in euros, yuan or other currencies are kept as listed and never converted, because exchange rates move and a converted figure would look more exact than it is. Listings go out of date, often within months for robots this new, so treat the date beside each one as part of the price. If you find a newer price, the robot page's edit link shows how to add it.</p>
+  <p>Each price on the site is a listing: an amount, a currency, who sells it and the date it was read, with the words of the page it came from. A robot with several listings shows the lowest in US dollars, and the robots table filters and sorts on that same figure. The site keeps prices in euros, yuan or other currencies as listed and never converts them, because exchange rates move and a converted figure would look more exact than it is. Listings go out of date, often within months for robots this new, so treat the date beside each one as part of the price. If you find a newer price, the robot page's edit link shows how to add it.</p>
   <p>Before you compare two robots on price, check each robot's page for what the listing includes, and ask the maker for a quote with shipping and the options you need. <a href={guideHref("how-to-choose-a-humanoid-robot")}>How to choose a humanoid robot</a> covers the specs worth paying for.</p>
 </Guide>

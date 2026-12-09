@@ -194,6 +194,80 @@ for (const file of robotFiles) {
 }
 if (robotFiles.length) console.log(`${robotFiles.length - robotFailures}/${robotFiles.length} robot files valid`);
 
+// bill of materials graphs (docs/graph.md): schema check, the file sits at its robot's id, every
+// edge joins nodes of the kinds its relation allows, every source is used, no inferred edge is
+// published, and a component's parts are on its robot's record
+const graphDir = join(root, "data", "graph");
+const validateGraph = ajv.compile(JSON.parse(readFileSync(join(root, "schema", "graph.schema.json"), "utf8")));
+const graphFiles = process.argv[2] ? [] : (() => {
+  try {
+    return yamlFiles(graphDir);
+  } catch {
+    return [];
+  }
+})();
+const vendorSlugs = new Set(vendorFiles.map((f) => relative(vendorDir, f).replace(/\.yaml$/, "")));
+const ENDS: Record<string, [string, string | null]> = {
+  contains: ["robot", "component"],
+  designed_by: ["component", "org"],
+  supplied_by: ["component", "org"],
+  processed_by: ["component", "org"],
+  bought_in: ["component", null],
+  made_at: ["robot", "facility"],
+  alternate_for: ["component", "component"],
+};
+let graphFailures = 0;
+for (const file of graphFiles) {
+  type G = {
+    robot: string;
+    sources: Record<string, unknown>;
+    nodes: { id: string; kind: string; parts?: string[]; vendor?: string; place?: string; group?: string }[];
+    edges: { from: string; relation: string; to?: string; source: string; grade?: string }[];
+  };
+  const doc = parse(readFileSync(file, "utf8")) as G;
+  const errors = validateGraph(doc) ? [] : (validateGraph.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
+  if (!errors.length) {
+    const expected = relative(graphDir, file).replace(/\.yaml$/, "");
+    if (doc.robot !== expected) errors.push(`robot "${doc.robot}" does not match path (expected "${expected}")`);
+    const robotFile = join(robotDir, `${doc.robot}.yaml`);
+    const robot = robotFiles.includes(robotFile) ? (parse(readFileSync(robotFile, "utf8")) as Record<string, { part?: string }[] | undefined>) : null;
+    if (!robot) errors.push(`robot "${doc.robot}" has no record`);
+    const onBoard = new Set(["chips", "sensors", "models", "software"].flatMap((k) => (robot?.[k] ?? []).map((x) => x.part)));
+    const kind = new Map<string, string>([["robot", "robot"]]);
+    for (const n of doc.nodes) {
+      if (kind.has(n.id)) errors.push(`node "${n.id}" is defined twice`);
+      kind.set(n.id, n.kind);
+      if (n.kind === "component" && !n.group) errors.push(`component "${n.id}" needs a group`);
+      for (const p of n.parts ?? []) if (!onBoard.has(p)) errors.push(`node "${n.id}": part "${p}" is not on ${doc.robot}'s record`);
+      if (n.vendor && !vendorSlugs.has(n.vendor)) errors.push(`node "${n.id}": unknown vendor "${n.vendor}"`);
+      if (n.kind === "facility" && !(n.place && knownPlaces[n.place])) errors.push(`facility "${n.id}": place "${n.place}" has no entry in data/places.yaml`);
+    }
+    const known = new Set(Object.keys(doc.sources));
+    const used = new Set<string>();
+    const touched = new Set<string>();
+    doc.edges.forEach((e, i) => {
+      const at = `edges[${i}] (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""})`;
+      used.add(e.source);
+      if (!known.has(e.source)) errors.push(`${at}: unknown source "${e.source}"`);
+      if (e.grade === "inferred") errors.push(`${at}: inferred edges are not published under data/`);
+      const [from, to] = ENDS[e.relation];
+      if (kind.get(e.from) !== from) errors.push(`${at}: from must be a ${from}`);
+      if (to === null ? e.to !== undefined : !e.to || kind.get(e.to) !== to) errors.push(`${at}: ${to === null ? "takes no `to`" : `to must be a ${to}`}`);
+      touched.add(e.from);
+      if (e.to) touched.add(e.to);
+    });
+    for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
+    // a component may stand with no edge if the record's parts name it; anything else must be joined
+    for (const n of doc.nodes) if (!touched.has(n.id) && !n.parts?.length) errors.push(`node "${n.id}" has no edge`);
+  }
+  if (errors.length) {
+    graphFailures++;
+    console.error(`✗ ${relative(root, file)}`);
+    for (const error of errors) console.error(`    ${error}`);
+  }
+}
+if (graphFiles.length) console.log(`${graphFiles.length - graphFailures}/${graphFiles.length} graph files valid`);
+
 // the change log (scripts/history.ts): every line well-formed, dates in order, each id a record
 // on file unless the log also says it was removed
 const historyDir = join(root, "data", "history");
@@ -238,4 +312,4 @@ events.forEach(({ at, e }, i) => {
 });
 if (historyFiles.length) console.log(`${events.length - historyErrors}/${events.length} change log events valid`);
 
-if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || historyErrors > 0) process.exit(1);
+if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || graphFailures > 0 || historyErrors > 0) process.exit(1);
