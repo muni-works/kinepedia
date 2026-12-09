@@ -62,7 +62,6 @@ nodes:
     kind: component
     group: joints
     name: Joint encoder
-    parts: [sensors/dual-encoder]
   - id: driver
     kind: component
     group: joints
@@ -112,7 +111,6 @@ nodes:
     kind: component
     group: sensing
     name: Inertial measurement unit
-    parts: [sensors/imu]
 
   # body
   - id: structure
@@ -215,6 +213,13 @@ edges:
     at: p. 8-1-1-130
     quote: 减速器自主设计研发，零部件定制采购，自主装配
 
+  - from: robot
+    relation: contains
+    to: encoder
+    says: two encoders on the M107 joint motor
+    scope: model
+    source: unitree_about_h1
+    quote: The M107 motor is also equipped with dual encoders
   - from: encoder
     relation: designed_by
     to: unitree
@@ -290,7 +295,7 @@ edges:
     period: 2023 to 2024
     source: sse_reply_1
     at: p. 8-1-1-160
-    quote: "上海曜励电子科技 ... 主要业务：代理销售电子产品 ... 代理商 ... 核心板 ... 合作背景：作为某国际品牌进行合作"
+    quote: "上海曜励电子科技有限公司 ... 主要业务：代理销售电子产品 ... 合作背景：作为某国际品牌进行合作 ... 代理商 ... 核心板"
   - from: storage
     relation: bought_in
     says: storage modules are bought
@@ -306,7 +311,7 @@ edges:
     period: January to September 2025
     source: sse_reply_1
     at: p. 8-1-1-160
-    quote: "威健国际贸易（上 ... 主要业务：芯片等电子元器件贸易 ... 代理商 ... 芯片、MOS 管等"
+    quote: "威健国际贸易（上海）有限公司 ... 主要业务：芯片等电子元器件贸易 ... 代理商 ... 芯片、MOS 管等"
   - from: electronics
     relation: processed_by
     to: ruifeng
@@ -384,7 +389,7 @@ edges:
     period: 2022 to September 2025
     source: sse_reply_1
     at: p. 8-1-1-157
-    quote: "宁波一创金属科技 ... 主要业务：金属产品的锻造及加工 ... 转轴、连杆、行星架等"
+    quote: "宁波一创金属科技有限公司 ... 主要业务：金属产品的锻造及加工 ... 转轴、连杆、行星架等结构件"
   - from: structure
     relation: supplied_by
     to: kaidafeng
@@ -393,7 +398,7 @@ edges:
     period: January to September 2025
     source: sse_reply_1
     at: p. 8-1-1-157
-    quote: "深圳市凯达丰精密 ... 主要业务：金属结构件的制造 ... 支架、轴承端力臂等结"
+    quote: "深圳市凯达丰精密五金制品有限公司 ... 主要业务：金属结构件的制造 ... 支架、轴承端力臂等结构件"
   - from: structure
     relation: supplied_by
     to: tiandiao
@@ -402,7 +407,7 @@ edges:
     period: "2024"
     source: sse_reply_1
     at: p. 8-1-1-157
-    quote: "浙江天雕精密制造 ... 主要业务：金属零件的加工制造 ... 外壳、行星架等结构件"
+    quote: "浙江天雕精密制造有限公司 ... 主要业务：金属零件的加工制造 ... 外壳、行星架等结构件"
   - from: structure
     relation: supplied_by
     to: yujinkang
@@ -412,7 +417,7 @@ edges:
     period: "2023"
     source: sse_reply_1
     at: p. 8-1-1-157
-    quote: "深圳市坪山新区裕 ... 主要业务：金属零件的加工制造 ... 壳体、护罩等结构件"
+    quote: "深圳市坪山新区裕进康五金制品厂 ... 主要业务：金属零件的加工制造 ... 壳体、护罩等结构件"
   - from: structure
     relation: supplied_by
     to: fudunlin
@@ -421,7 +426,7 @@ edges:
     period: "2023"
     source: sse_reply_1
     at: p. 8-1-1-157
-    quote: "深圳市富顿林电子 ... 主要业务：五金制品、电子产品的技术开 ... 行星架、壳体等结构件"
+    quote: "深圳市富顿林电子有限公司 ... 主要业务：五金制品、电子产品的技术开发与销售 ... 行星架、壳体等结构件"
 
   - from: robot
     relation: contains
@@ -460,17 +465,18 @@ edges:
     scope: line
     period: January to September 2025
     source: sse_reply_1
-    at: p. 8-1-1-163
-    quote: 浙江强脑科技有限公司 ... 68.19 ... 94
+    at: pp. 8-1-1-162 and 163
+    quote: 2024 年和 2025 年 1-9 月的灵巧手采购情况如下 ... 浙江强脑科技有限公司
   - from: hand
     relation: supplied_by
     to: realman
-    says: a supplier of bought hands, two in 2024
+    says: a supplier of bought hands
+    note: "the table lists 5.66 (万元) and 2 in its 2024 columns"
     scope: line
     period: "2024"
     source: sse_reply_1
-    at: p. 8-1-1-163
-    quote: 睿尔曼智能科技（北京）有限公司 ... 5.66 ... 2
+    at: pp. 8-1-1-162 and 163
+    quote: 2024 年和 2025 年 1-9 月的灵巧手采购情况如下 ... 睿尔曼智能科技（北京）有限公司
 
   # ---- where it is built
   - from: robot

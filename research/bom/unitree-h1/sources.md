@@ -1,8 +1,10 @@
 # Unitree H1 bill of materials: reading notes
 
-Research session: 2026-12-09. The graph is `data/graph/unitree/h1.yaml`. Every quote in it was
-found by script in the raw text under `raw/` (whitespace stripped on both sides, the quote split
-on ` ... `). Translations are mine.
+Research session: 2026-12-09. The graph is `data/graph/unitree/h1.yaml`. Every quote in it is
+found in the raw text under `raw/` by `node research/bom/unitree-h1/scripts/check-quotes.mjs
+data/graph/unitree/h1.yaml`: whitespace stripped on both sides, the quote split on ` ... `, the
+pieces in order with each starting within 400 characters of the one before, in one extraction of
+the source. Translations are mine.
 
 ## Why the H1 and not the Go2
 
@@ -22,14 +24,14 @@ do not.
 
 ## Raw text kept (`raw/`)
 
-| File | What | How |
-|---|---|---|
-| `sse-reply-1.layout.txt` | R1, first inquiry reply (8-1-1), 283 pp. | `curl -sL` the PDF, `pdftotext -layout` (poppler) |
-| `sse-reply-2.layout.txt` | R2, second inquiry reply (8-1-2), 45 pp. | same |
-| `about-h1.md` | About H1 (doc-cdn 10/166), served as markdown | `curl -sL`, saved as served |
-| `inspire-rh56dfx.md` | H1 Dexterous Hand page (doc-cdn 10/200) | same |
-| `inspire-rh56dftp.md` | H1 RH56DFTP Inspire Hand page (doc-cdn 10/302) | same |
-| `h1-page.txt` | unitree.com/h1/ (EN) | `curl -sL`, scripts and styles removed, tags turned into line breaks, entities unescaped |
+| Source key | File | What | How |
+|---|---|---|---|
+| `sse_reply_1` | `sse-reply-1.layout.txt`, `sse-reply-1.txt` | R1, first inquiry reply (8-1-1), 283 pp. | `curl -sL` the PDF, then `pdftotext -layout` and plain `pdftotext` (poppler). The layout text keeps a table row on one line; the plain text keeps a wrapped cell (a long company name) contiguous. |
+| `sse_reply_2` | `sse-reply-2.layout.txt`, `sse-reply-2.txt` | R2, second inquiry reply (8-1-2), 45 pp. | same |
+| `unitree_about_h1` | `about-h1.md` | About H1 (doc-cdn 10/166), served as markdown | `curl -sL`, saved as served |
+| `unitree_inspire_dfx` | `inspire-rh56dfx.md` | H1 Dexterous Hand page (doc-cdn 10/200) | same |
+| `unitree_inspire_dftp` | `inspire-rh56dftp.md` | H1 RH56DFTP Inspire Hand page (doc-cdn 10/302) | same |
+| `unitree_h1_page` | `h1-page.txt` | unitree.com/h1/ (EN) | `curl -sL`, scripts and styles removed, tags turned into line breaks, entities unescaped |
 
 The PDFs are not kept (3.2 MB and 1.6 MB); their URLs are in the graph's `sources`. Page numbers
 are the printed footers; in the layout text a page's footer comes after its content. R1 prints
@@ -77,16 +79,24 @@ covers the H1.
 ## New for the H1
 
 - **Maker, About H1**: core joint motor row; "The H1 robot uses the self-developed M107 joint
-  motor by Unitree"; joint output bearing row; battery row; "Dexterous Hand ... Optional". The
-  M107's dual encoders, the MID-360, the D435, the IMU and the Intel/Orin chips are already on the
-  robot record, so the components point at them with `parts` instead of repeating them.
+  motor by Unitree"; "The M107 motor is also equipped with dual encoders"; joint output bearing
+  row; battery row; "Dexterous Hand ... Optional". The MID-360, the D435 and the Intel/Orin chips
+  are on the robot record, so the lidar, camera and compute components point at them with
+  `parts`. The record's `sensors/dual-encoder` and `sensors/imu` are not pointed at: the figure
+  draws a component's parts in the left column with the makers and suppliers, where "Dual
+  encoder" and "IMU" read as companies (see findings). The encoder gets a `contains` edge instead,
+  which repeats the record's quote.
+- **Hand suppliers in the purchase table** (Qiangnao, Realman): the quote starts with the table's
+  lead-in on p. 8-1-1-162, "2024 年和 2025 年 1-9 月的灵巧手采购情况如下", so it says the rows are
+  hands. Amounts and counts are left in a note: the header prints "万元、万件" and the counts read
+  as units, which is my reading.
 - **Maker, product page**: "Battery capacity: 864Wh, quickly replaceable" (H1 column; the page
   covers the H1 and H1-2 side by side, so only H1-column cells were used).
 - **Maker, H1 hand pages**: Inspire RH56DFX and RH56DFTP, both "can be equipped".
 - **2023 suppliers** (R1 p. 8-1-1-157, mechanical parts, 2023 rows): 深圳市坪山新区裕进康五金制品厂
   "壳体、护罩等结构件" (shells, guards) and 深圳市富顿林电子有限公司 "行星架、壳体等结构件"
   (planet carriers, shells). Both too early for the G1, inside the H1's period.
-- **睿尔曼智能科技（北京）有限公司**, R1 p. 8-1-1-163: 2 hands in 2024 (5.66 万元). A line-scope
+- **睿尔曼智能科技（北京）有限公司**, R1 pp. 8-1-1-162/163: 2 hands in 2024 (5.66 万元). A line-scope
   hand supplier for 2024; the G1 file, also on sale in 2024, does not list it.
 
 ## Left out, and why

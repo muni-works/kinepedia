@@ -6,7 +6,7 @@ renders with them as they are. Everything below is friction, not breakage.
 
 ## 1. Company and line edges are duplicated across robots (the big one)
 
-Of the H1's 35 edges, 27 come from R1/R2 and 25 of those are `scope: company` or `line`. 23 match
+Of the H1's 36 edges, 27 come from R1/R2 and 25 of those are `scope: company` or `line`. 23 match
 an edge in g1.yaml on component, relation, target, source and scope. With them come 2 duplicated
 filing `sources` and 11 duplicated org/facility nodes (the maker, 9 suppliers, the plant). Two
 robots in, the copies already drift:
@@ -68,17 +68,26 @@ instead of only in notes.
 
 - **No `at` for maker pages.** Section names ("M107 Joint Motor", "Robot Specifications") would
   help on long doc pages; `at` says "page number as printed", which a web page does not have.
-- **A component with `parts` and a `contains` edge duplicates the record.** For the encoder,
-  lidar, camera and IMU the About H1 sentence is already the record's quote, so no `contains` edge
-  was added. Fine, but nothing warns if one is added twice.
+- **The figure puts a component's `parts` in the suppliers' column.** `graphView` turns each part
+  a component names into a left-column node beside the makers. For a branded part (Mid-360,
+  RealSense D435, Intel Core i5) that reads well; for the record's generic parts
+  (`sensors/dual-encoder`, `sensors/imu`) it puts "Dual encoder" and "IMU" in a list of companies.
+  The H1 file therefore does not point at those two, and repeats the encoder sentence as a
+  `contains` edge instead, which is the duplication `parts` exists to avoid. Fix belongs in the
+  loader (only parts with a maker go left; generic ones go in the component's "On the H1" cell),
+  not in the data. Not changed here (the figure session owns those files).
+- **A component with `parts` and a `contains` edge duplicates the record.** Nothing warns if the
+  same sentence is entered both ways.
 - **Pages that cover two versions.** unitree.com/h1/ is an H1 / H1-2 comparison table; a quote
   has to be taken from the right column by hand and nothing records which column. A `column` or
   `variant` note on the edge would make it checkable. (Used About H1, which is H1-only, wherever
   it had the same row.)
 - **Groups held.** joints / power / computing / sensing / body fit the H1 without change. The
   optional hand is still in `body` with `note: optional`.
-- **Quote checking.** Nothing in `validate.ts` checks a quote against text. For this file a
-  throwaway script matched every quote against `raw/` (whitespace stripped, split on ` ... `).
+- **Quote checking.** Nothing in `validate.ts` checks a quote against text. For this file
+  `research/bom/unitree-h1/scripts/check-quotes.mjs` matches every quote against `raw/`
+  (whitespace stripped, split on ` ... `, pieces in order within 400 characters). PDF tables need
+  two extractions: `-layout` keeps a row together, plain keeps a wrapped cell together.
   A durable check needs a convention for where raw text lives per source; `research/bom/<robot>/raw/`
   with a map from source key to file is what this file used, and would repeat per robot unless the
   filing text is also kept once per maker.
