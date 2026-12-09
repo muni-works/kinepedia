@@ -4,6 +4,8 @@
 // vendors with a sourced headquarters, by city; a dot or a country filters the table.
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
+import { VENDORS } from "../../lib/routes";
+import GuidesPanel from "../../components/product/GuidesPanel.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
@@ -36,6 +38,7 @@ const map = vendorMap();
   <div class="tp-table">
     <DataTable id="vendors" label="Vendors" columns={VENDOR_COLUMNS} rows={rows} sort={VENDOR_SORT} />
   </div>
+  <GuidesPanel path={VENDORS} layout="line" />
 </Base>
 
 <style>

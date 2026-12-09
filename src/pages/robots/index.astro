@@ -3,6 +3,8 @@
 // the chart band, then the table. Rows, facets and points come from lib/tables.
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
+import { ROBOTS } from "../../lib/routes";
+import GuidesPanel from "../../components/product/GuidesPanel.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import TableChart from "../../components/tables/TableChart.astro";
@@ -29,6 +31,7 @@ const ranges = ROBOT_FACETS.filter((f) => f.kind === "range").map((f) => f.key);
   <div class="tp-table">
     <DataTable id="robots" label="Robots" columns={ROBOT_COLUMNS} rows={rows} sort={ROBOT_SORT} />
   </div>
+  <GuidesPanel path={ROBOTS} layout="line" />
 </Base>
 
 <style>

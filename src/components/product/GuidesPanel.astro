@@ -1,32 +1,66 @@
 ---
-// The Learn guides that explain this page, as a datasheet panel: one row per guide that names the
-// page in its `about` list (lib/links guidesAbout). Sits in the Datasheet's slot like LinkPanel;
-// draws nothing when no guide names the page.
+// The Learn guides that explain this page: one link per guide that names the page in its `about`
+// list (lib/links guidesAbout). Draws nothing when no guide names the page.
+//   panel (default): a datasheet panel, for the Datasheet's slot beside LinkPanel
+//   line: one labelled line of links, for table and vendor pages that have no side column
 //   <GuidesPanel path={robotHref(robot.slug)} />
+//   <GuidesPanel path={ROBOTS} layout="line" />
 import { guidesAbout } from "../../lib/links";
 
 interface Props {
   /** this page's site path, as guides list it ("/robots/unitree-g1/") */
   path: string;
+  layout?: "panel" | "line";
 }
-const guides = guidesAbout(Astro.props.path);
+const { path, layout = "panel" } = Astro.props;
+const guides = guidesAbout(path);
 ---
 
 {
-  guides.length > 0 && (
-    <div class="k-panel">
-      <div class="k-bar">Guides</div>
-      {guides.map((g) => (
-        <div class="k-dr guide-row">
-          <a class="k-a" href={g.href}>{g.label}</a>
-        </div>
-      ))}
-    </div>
-  )
+  guides.length > 0 &&
+    (layout === "line" ? (
+      <nav class="guides-line" aria-label="Guides">
+        <span class="k-lbl">Guides</span>
+        <ul>
+          {guides.map((g) => (
+            <li>
+              <a class="k-a" href={g.href}>{g.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ) : (
+      <div class="k-panel">
+        <div class="k-bar">Guides</div>
+        {guides.map((g) => (
+          <div class="k-dr guide-row">
+            <a class="k-a" href={g.href}>{g.label}</a>
+          </div>
+        ))}
+      </div>
+    ))
 }
 
 <style>
   .guide-row a {
     text-decoration: none;
+  }
+  .guides-line {
+    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .guides-line .k-lbl {
+    flex: none;
+  }
+  .guides-line ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font: 400 13px/18px var(--sans);
   }
 </style>
