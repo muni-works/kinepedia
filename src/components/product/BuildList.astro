@@ -1,0 +1,91 @@
+---
+// For a robot published to be built: the actuators its sources tie to it, how many where a
+// source's quote states the number, and what each costs at the lowest price listed on the
+// actuator's own page (where the stores are). The sum is ours, so it says what it covers:
+// only lines with both a stated count and a dollar price, and nothing but actuators.
+import Section from "../kit/Section.astro";
+import { buildList } from "../../lib/product";
+import { money } from "../../lib/price";
+import type { Robot } from "../../lib/robots";
+
+interface Props {
+  robot: Robot;
+}
+const { robot } = Astro.props;
+const list = buildList(robot);
+const range = ([lo, hi]: [number, number]) => (lo === hi ? money(lo, "USD") : `${money(lo, "USD")} to ${money(hi, "USD")}`);
+---
+
+{
+  list && (
+    <>
+      <Section title="Actuators to build it" id="build" note="as the maker's sources name them; prices and stores are on each actuator's page" />
+      <section class="k-panel build">
+        <div class="k-bar">
+          What to buy
+          <span class="k-bar-note">lowest listed price each</span>
+        </div>
+        {list.lines.map((l) => (
+          <div class="k-dr">
+            <span>
+              {l.count && <b>{l.count} × </b>}
+              {l.options.map((o, i) => (
+                <>
+                  {i > 0 && " or "}
+                  <a class="k-a" href={o.href}>
+                    {o.name}
+                  </a>
+                </>
+              ))}
+              {l.where && <small>{l.where}</small>}
+            </span>
+            <span class="k-dv">
+              {l.each ? `${range(l.each)}${l.count ? " each" : ""}` : <span class="k-z" title="no price on record">·</span>}
+              {l.subtotal && <small>{range(l.subtotal)} for {l.count}</small>}
+            </span>
+          </div>
+        ))}
+        {list.total && (
+          <div class="k-dr sum">
+            <span>
+              Actuators with a stated count
+              <small>
+                {list.counted} of the {list.lines.length} {list.lines.length === 1 ? "line" : "lines"} above, which may not be every actuator in the robot. The frame, electronics, battery and any line without a stated count are not in this sum.
+              </small>
+            </span>
+            <span class="k-dv">{range(list.total)}</span>
+          </div>
+        )}
+      </section>
+    </>
+  )
+}
+
+<style>
+  .build {
+    margin-top: 20px;
+  }
+  .build a {
+    text-decoration: none;
+  }
+  .build small {
+    display: block;
+    font: 400 12px/18px var(--sans);
+    color: var(--label);
+  }
+  .build .sum {
+    border-top: 1px solid var(--text);
+    font-weight: 500;
+  }
+  /* a narrow screen: the right-hand value goes under the name instead of squeezing to one letter a line */
+  @media (max-width: 599px) {
+    .build :global(.k-dr),
+    .build .k-dr {
+      flex-direction: column;
+      gap: 2px;
+    }
+    .build .k-dv {
+      text-align: left;
+    }
+  }
+</style>

@@ -42,6 +42,8 @@ export type UsedIn = {
   maker?: string;
   kind?: "commercial" | "open_source" | "research";
   where?: string;
+  /** how many the whole robot uses, when the quote states the number */
+  count?: number;
   url: string;
   source_type: "maker" | "vendor" | "third_party" | "community";
   quote: string;

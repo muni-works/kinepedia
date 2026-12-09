@@ -3,7 +3,7 @@
 // Robot-v2 and Actuator-v2): gallery and buying column, key specs, the datasheet (one value per
 // spec, the headline value, with its source number), the drawing with the actuators inside it,
 // the robots nearest in price, the sources the numbers point to, and the edit line.
-import { actuatorHref, robotHref, vendorHref, ROBOTS } from "../../lib/routes";
+import { actuatorHref, compareRobotsHref, robotHref, vendorHref, ROBOTS } from "../../lib/routes";
 import Base from "../../layouts/Base.astro";
 import { robotSummary } from "../../lib/summary";
 import { robots, TYPE_LABEL, AVAILABILITY_LABEL, type Robot } from "../../lib/robots";
@@ -24,6 +24,7 @@ import Sources from "../../components/product/Sources.astro";
 import History from "../../components/product/History.astro";
 import EditLine from "../../components/product/EditLine.astro";
 import OnBoard from "../../components/product/OnBoard.astro";
+import BuildList from "../../components/product/BuildList.astro";
 import SupplyChain from "../../components/product/SupplyChain.astro";
 import Section from "../../components/kit/Section.astro";
 import Datasheet from "../../components/kit/Datasheet.astro";
@@ -109,9 +110,13 @@ const nearRows: Row[] = near.map((r) => {
 });
 const typeWord = rec.type === "other" ? null : `${TYPE_LABEL[rec.type]}s`;
 
+// a robot published to be built gets the list of what to buy
+const toBuild = rec.availability.status === "open_source" && robot.uses.length > 0;
+
 // the page's sections, for the jump list under the top: only those this robot has
 const contents = [
   { label: "Datasheet", id: "datasheet" },
+  toBuild && { label: "Actuators to build it", id: "build" },
   onBoard && { label: "On board", id: "on-board" },
   (plate || joints.length > 0) && { label: "Inside", id: "inside" },
   graphOf(rec.id) && { label: "Supply chain", id: "supply-chain" },
@@ -155,7 +160,7 @@ const robotLd = {
     price={priceBlock(rec)}
     versions={robotVersions(rec)}
     store={storeLink(rec, rec.vendor)}
-    compare={{ label: "Compare", href: ROBOTS }}
+    compare={{ label: "Compare", href: compareRobotsHref([robot.slug]) }}
     specs={specs}
     summary={description}
   >
@@ -209,6 +214,8 @@ const robotLd = {
   </Datasheet>
   {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && !rec.actuators?.length && !onBoard && <p class="k-lbl">No specs on record yet.</p>}
 
+  {toBuild && <BuildList robot={robot} />}
+
   {
     onBoard && (
       <>
@@ -245,7 +252,7 @@ const robotLd = {
   {
     nearRows.length > 1 && (
       <>
-        <Section title="Nearest in price" id="nearest-in-price" note={typeWord ?? undefined} link={{ label: typeWord ? `All ${typeWord} →` : "All robots →", href: ROBOTS }} />
+        <Section title="Nearest in price" id="nearest-in-price" note={typeWord ?? undefined} link={{ label: "Compare these →", href: compareRobotsHref([robot.slug, ...near.filter((r) => r !== robot).map((r) => r.slug)].slice(0, 4)) }} />
         <div class="table">
           <DataTable
             id="nearest"
@@ -262,6 +269,9 @@ const robotLd = {
             rows={nearRows}
           />
         </div>
+        <p class="all">
+          <a href={ROBOTS}>{typeWord ? `All ${typeWord} →` : "All robots →"}</a>
+        </p>
       </>
     )
   }
@@ -300,5 +310,9 @@ const robotLd = {
   }
   .table {
     margin-top: 20px;
+  }
+  .all {
+    margin: 10px 0 0;
+    font: 400 13px/20px var(--mono);
   }
 </style>

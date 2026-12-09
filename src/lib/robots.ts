@@ -6,7 +6,7 @@
 // the actuator links, each with its own source and quote.
 import { actuators, robotRecords, shortVendor, type RobotRecord, type UsedIn } from "./data";
 
-export type RobotUse = { id: string; actuator: string; where?: string; url: string; quote: string; source_type: string; note?: string };
+export type RobotUse = { id: string; actuator: string; where?: string; count?: number; url: string; quote: string; source_type: string; note?: string };
 export type Robot = {
   slug: string;
   name: string;
@@ -79,6 +79,7 @@ for (const a of actuators)
       id: a.id,
       actuator: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`,
       where: u.where,
+      count: u.count,
       url: u.url,
       quote: u.quote,
       source_type: u.source_type,

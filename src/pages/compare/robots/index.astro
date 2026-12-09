@@ -1,0 +1,75 @@
+---
+// Up to four robots side by side, on the shared compare sheet (components/Compare.astro). The
+// columns' data: the lowest listed price and every spec on the robot datasheet, each the headline
+// value in full, as the robot's page prints it. Only rows where more or less is plainly better
+// (price, payload, run time) mark a best; a taller or heavier robot is not a better one.
+import Compare from "../../../components/Compare.astro";
+import { shortVendor } from "../../../lib/data";
+import { robots, TYPE_LABEL, AVAILABILITY_LABEL, type Robot } from "../../../lib/robots";
+import { headline, fmt } from "../../../lib/headline";
+import { ROBOT_SPECS, ROBOT_SPEC_GROUPS } from "../../../lib/kit";
+import { lowestPrice, lowestUsd, money } from "../../../lib/price";
+import { compareHref, compareRobotsHref, robotHref, termHref, slugify } from "../../../lib/routes";
+import { TERMS } from "../../../lib/glossary";
+import robotImages from "../../../data/robot-images.json";
+
+const photos = robotImages as Record<string, { src: string }>;
+const MAX = 4;
+const BETTER: Record<string, "max" | "min"> = { price: "min", payload_kg: "max", runtime_h: "max" };
+const specRows = ROBOT_SPEC_GROUPS.flatMap((g) => g.keys.map((k) => ({ key: k, group: g.title })));
+
+const data = robots.map((r) => {
+  const rec = r.record!;
+  const price = lowestPrice(rec.prices);
+  const v: Record<string, { text: string; raw: number }> = {};
+  if (price) v.price = { text: money(price.amount, price.currency), raw: price.currency === "USD" ? price.amount : NaN };
+  for (const { key } of specRows) {
+    const h = rec.specs ? headline(rec, key) : null;
+    const spec = ROBOT_SPECS[key];
+    if (h) v[key] = { text: `${fmt(h.value * (spec.scale ?? 1))}${spec.unit ? ` ${spec.unit}` : ""}`, raw: h.value * (spec.scale ?? 1) };
+  }
+  return {
+    id: r.slug,
+    href: robotHref(r.slug),
+    vendor: shortVendor(rec.vendor),
+    model: r.name,
+    variant: null,
+    photo: photos[r.slug]?.src ?? null,
+    tags: [TYPE_LABEL[rec.type] ?? rec.type, AVAILABILITY_LABEL[rec.availability.status] ?? rec.availability.status],
+    v,
+  };
+});
+const rows = [{ key: "price", label: "Price, from", group: "Headline" }, ...specRows.map((r) => ({ key: r.key, label: ROBOT_SPECS[r.key].label, group: r.group }))]
+  .filter((r) => r.key === "price" || data.some((d) => d.v[r.key]))
+  // a row label links to its glossary page, where there is one
+  .map((r) => ({ ...r, term: TERMS.some((t) => t.slug === slugify(r.label)) ? termHref(slugify(r.label)) : undefined }));
+
+// comparisons to start from, each worked out from the records
+const name = (r: Robot) => `${shortVendor(r.record!.vendor)} ${r.name}`;
+const usd = (r: Robot) => lowestUsd(r.record!.prices);
+const spec = (key: string) => (r: Robot) => (r.record!.specs ? headline(r.record!, key)?.value : undefined);
+const top3 = (xs: Robot[], score: (x: Robot) => number | undefined, dir: 1 | -1) =>
+  xs.filter((x) => score(x) !== undefined).sort((x, y) => dir * (score(x)! - score(y)!)).slice(0, 3);
+const of = (type: string) => robots.filter((r) => r.record!.type === type);
+const MATCHUPS = [
+  { title: "Lowest-priced humanoids", items: top3(of("humanoid"), usd, 1) },
+  { title: "Lowest-priced quadrupeds", items: top3(of("quadruped"), usd, 1) },
+  { title: "Humanoids that carry the most", items: top3(of("humanoid"), spec("payload_kg"), -1) },
+  { title: "Humanoids that run longest", items: top3(of("humanoid"), spec("runtime_h"), -1) },
+].filter((m) => m.items.length >= 2);
+---
+
+<Compare
+  title="Compare robots"
+  description="Put robots side by side: price, height, mass, joints, payload, run time and every sourced spec."
+  lede="Up to four robots, side by side. The link keeps your picks."
+  noun="robot"
+  home={compareRobotsHref()}
+  other={{ label: "Compare actuators →", href: compareHref() }}
+  data={data}
+  rows={rows}
+  better={BETTER}
+  max={MAX}
+  summary={["price", "height_mm", "mass_kg"]}
+  matchups={MATCHUPS.map((m) => ({ title: m.title, href: compareRobotsHref(m.items.map((r) => r.slug)), names: m.items.map(name) }))}
+/>

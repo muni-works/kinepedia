@@ -1,0 +1,636 @@
+---
+// The compare sheet: up to four records side by side, actuators (/compare/) or robots
+// (/compare/robots/). The choice lives in the URL (?ids=a,b), so a comparison can be shared; the
+// page is static and draws the columns in the browser from data its page embeds at build time.
+//
+// One value per spec. Each carries a bar scaled to the largest in its row and, where a row has a
+// better direction, how far it is from the best; each column says in how many rows it is the best.
+// The rows can be cut to those where the picks differ or agree (?show=different|same, left out
+// for all). With nothing picked, the page offers comparisons worked out from the records.
+import Base from "../layouts/Base.astro";
+import PageTitle from "./kit/PageTitle.astro";
+import Section from "./kit/Section.astro";
+import { LEARN } from "../lib/routes";
+
+type Cell = { text: string; raw: number; note?: string };
+interface Props {
+  title: string;
+  description: string;
+  lede: string;
+  /** what is being compared, in one word: "actuator", "robot" */
+  noun: string;
+  /** this compare page, with nothing picked */
+  home: string;
+  /** the other compare page */
+  other: { label: string; href: string };
+  data: { id: string; href: string; vendor: string; model: string; variant?: string | null; photo: string | null; tags: string[]; v: Record<string, Cell> }[];
+  rows: { key: string; label: string; group: string; term?: string }[];
+  /** which way is better, for the rows that have one */
+  better: Record<string, "max" | "min">;
+  max: number;
+  /** the row keys the add box lists under each name */
+  summary: string[];
+  matchups: { title: string; href: string; names: string[] }[];
+}
+const { title, description, lede, noun, home, other, data, rows, better, max, summary, matchups } = Astro.props;
+---
+
+<Base section="learn" crumbs={[{ label: "Learn", href: LEARN }, title]} title={title} description={description}>
+  <PageTitle title={title} lede={lede}>
+    <button slot="actions" type="button" class="k-btn" id="cmp-copy">Copy link</button>
+    <a slot="actions" class="k-btn" href={home}>Start over</a>
+    <a slot="actions" class="k-btn" href={other.href}>{other.label}</a>
+  </PageTitle>
+
+  <div class="k-fb cmp-fb">
+    <span class="cmp-add">
+      <input
+        id="cmp-add"
+        class="k-in"
+        type="search"
+        placeholder="add a vendor or model"
+        aria-label={`Add ${noun === "actuator" ? "an" : "a"} ${noun}`}
+        autocomplete="off"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="cmp-results"
+        aria-autocomplete="list"
+      />
+      <ul class="cmp-results" id="cmp-results" role="listbox" hidden></ul>
+    </span>
+    <span class="cmp-show" role="group" aria-label="Rows to show">
+      <button type="button" class="k-fc" data-show="all">all</button>
+      <button type="button" class="k-fc" data-show="different">different</button>
+      <button type="button" class="k-fc" data-show="same">same</button>
+    </span>
+    <span class="k-fb-count" id="cmp-count"></span>
+  </div>
+
+  <div class="cmp-sheet" hidden>
+    <!-- the columns' names, held at the top of the screen once their heads scroll away -->
+    <div class="cmp-mini" aria-hidden="true"><div class="cmp-mini-row"></div></div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="cmp-start" hidden>
+    <Section title="Or start with" />
+    <ul class="cmp-matchups">
+      {
+        matchups.map((m) => (
+          <li>
+            <a class="k-card" href={m.href}>
+              <div class="k-card-bar">{m.title}</div>
+              <ol>
+                {m.names.map((n) => (
+                  <li>{n}</li>
+                ))}
+              </ol>
+              <div class="k-card-note">compare →</div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <script type="application/json" id="compare-data" set:html={JSON.stringify({ data, rows, better, max, summary })} />
+</Base>
+
+<style>
+  .cmp-fb {
+    margin-top: 28px;
+  }
+  .cmp-add {
+    position: relative;
+  }
+  .cmp-fb .cmp-add .k-in {
+    width: 240px;
+    max-width: 100%;
+  }
+  .cmp-show {
+    display: flex;
+    gap: 6px;
+    margin-left: 8px;
+  }
+  .cmp-show[hidden] {
+    display: none;
+  }
+  .cmp-results {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 4px);
+    left: 0;
+    width: max(100%, 320px);
+    max-height: 320px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--text);
+    font: 400 13px/18px var(--sans);
+    color: var(--text);
+  }
+  .cmp-results[hidden] {
+    display: none;
+  }
+  .cmp-results :global(li) {
+    display: grid;
+    gap: 2px;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-top: 1px solid var(--line);
+  }
+  .cmp-results :global(li:first-child) {
+    border-top: 0;
+  }
+  .cmp-results :global(li[aria-selected="true"]) {
+    background: var(--raised);
+    box-shadow: inset 2px 0 0 var(--sel);
+  }
+  .cmp-results :global(.r-name) {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cmp-results :global(.r-name span),
+  .cmp-results :global(.r-specs),
+  .cmp-results :global(.r-none) {
+    font-weight: 400;
+    color: var(--label);
+  }
+  .cmp-results :global(.r-specs),
+  .cmp-results :global(.r-none) {
+    font: 400 11px/16px var(--mono);
+  }
+  .cmp-results :global(.r-none) {
+    cursor: default;
+  }
+
+  .cmp-sheet {
+    position: relative;
+    margin-top: 28px;
+  }
+  .cmp-sheet[hidden],
+  .cmp-start[hidden] {
+    display: none;
+  }
+  .cmp-wrap {
+    overflow-x: auto;
+  }
+  /* wide enough for four columns the wrapper doesn't scroll, so the bar of names can stick */
+  @media (min-width: 900px) {
+    .cmp-wrap {
+      overflow-x: visible;
+    }
+  }
+  .cmp {
+    --head: 180px;
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+    font: 400 14px/20px var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 599px) {
+    .cmp {
+      --head: 120px;
+    }
+  }
+  .cmp :global(thead th) {
+    text-align: left;
+    vertical-align: top;
+    padding: 0 12px 14px;
+    font: 600 16px/22px var(--sans);
+  }
+  .cmp :global(thead th:first-child),
+  .cmp :global(tbody th[scope="row"]) {
+    width: var(--head);
+    padding-left: 0;
+  }
+  .cmp :global(.c-head) {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .cmp :global(.c-frame) {
+    aspect-ratio: 1;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  /* narrow columns: the photo goes above the name */
+  @media (max-width: 599px) {
+    .cmp :global(.c-head) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cmp :global(.c-frame) {
+      width: 72px;
+    }
+  }
+  .cmp :global(.c-frame img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .cmp :global(.c-frame .none) {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font: 400 12px/16px var(--mono);
+    color: var(--hi);
+  }
+  .cmp :global(.c-name) {
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .cmp :global(.c-name span) {
+    display: block;
+    font: 400 13px/18px var(--sans);
+    color: var(--label);
+  }
+  .cmp :global(.c-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .cmp :global(.c-foot) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid var(--text);
+    font: 400 11px/18px var(--mono);
+    color: var(--label);
+  }
+  .cmp :global(.c-remove) {
+    border: 0;
+    background: none;
+    padding: 0;
+    font: 400 11px/18px var(--mono);
+    color: var(--label);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .cmp :global(.c-remove:hover) {
+    color: var(--sel);
+  }
+
+  .cmp :global(tbody th[scope="row"]) {
+    text-align: left;
+    vertical-align: top;
+    padding: 7px 12px 7px 0;
+    font: 500 13px/20px var(--sans);
+    color: var(--label);
+    border-top: 1px solid var(--line);
+  }
+  .cmp :global(tbody td) {
+    padding: 7px 12px 9px;
+    vertical-align: top;
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  .cmp :global(tr.c-group th) {
+    padding: 28px 0 7px;
+    text-align: left;
+    font: 600 11px/16px var(--mono);
+    color: var(--text);
+    border: 0;
+  }
+  .cmp :global(td.best) {
+    font-weight: 700;
+  }
+  .cmp :global(.c-d),
+  .cmp :global(.c-note) {
+    margin-left: 8px;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+  .cmp :global(.c-b) {
+    display: block;
+    height: 3px;
+    margin-top: 5px;
+    background: var(--hi);
+    opacity: 0.6;
+  }
+  .cmp :global(td.best .c-b) {
+    background: var(--text);
+    opacity: 1;
+  }
+  .cmp :global(td.c-none) {
+    padding: 16px 0;
+    font: 400 12px/18px var(--mono);
+    color: var(--label);
+  }
+
+  /* the slim bar of names */
+  .cmp-mini {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    height: 0;
+  }
+  .cmp-mini-row {
+    display: grid;
+    background: var(--bg);
+    box-shadow: inset 0 -1px 0 var(--text);
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition:
+      opacity 0.15s,
+      transform 0.15s;
+  }
+  .cmp-sheet:global(.stuck) .cmp-mini-row {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  /* where the table scrolls sideways the bar can't line up with its columns */
+  @media (max-width: 899px) {
+    .cmp-mini {
+      display: none;
+    }
+  }
+  .cmp-mini-row :global(> div) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 12px;
+  }
+  .cmp-mini-row :global(> div:first-child) {
+    padding-left: 0;
+  }
+  .cmp-mini-row :global(a) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 600 13px/18px var(--sans);
+    text-decoration: none;
+  }
+  .cmp-mini-row :global(a span) {
+    font-weight: 400;
+    color: var(--label);
+  }
+
+  /* comparisons to start from: shown only while nothing is picked */
+  .cmp-matchups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cmp-matchups .k-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .cmp-matchups ol {
+    margin: 0;
+    padding: 8px 10px 8px 28px;
+    font: 400 13px/20px var(--sans);
+  }
+  .cmp-matchups .k-card-note {
+    margin-top: auto;
+  }
+</style>
+
+<script>
+  type Cell = { text: string; raw: number; note?: string };
+  type Item = { id: string; href: string; vendor: string; model: string; variant: string | null; photo: string | null; tags: string[]; v: Record<string, Cell> };
+  type Row = { key: string; label: string; group: string; term?: string };
+  type Show = "all" | "different" | "same";
+  const { data, rows, better, max: MAX, summary } = JSON.parse(document.getElementById("compare-data")!.textContent!) as {
+    data: Item[];
+    rows: Row[];
+    better: Record<string, "max" | "min">;
+    max: number;
+    summary: string[];
+  };
+  const byId = new Map(data.map((d) => [d.id, d]));
+  const sheet = document.querySelector<HTMLElement>(".cmp-sheet")!;
+  const table = sheet.querySelector<HTMLTableElement>("table.cmp")!;
+  const mini = sheet.querySelector<HTMLElement>(".cmp-mini-row")!;
+  const start = document.querySelector<HTMLElement>(".cmp-start")!;
+  const input = document.querySelector<HTMLInputElement>("#cmp-add")!;
+  const list = document.querySelector<HTMLUListElement>("#cmp-results")!;
+  const count = document.querySelector<HTMLElement>("#cmp-count")!;
+  const showGroup = document.querySelector<HTMLElement>(".cmp-show")!;
+  const showButtons = [...showGroup.querySelectorAll<HTMLButtonElement>("[data-show]")];
+  const copy = document.querySelector<HTMLButtonElement>("#cmp-copy")!;
+
+  // the state is the URL: ?ids=a,b,c and, when not "all", &show=different|same
+  const read = () => (new URLSearchParams(location.search).get("ids") ?? "").split(",").filter((id) => byId.has(id)).slice(0, MAX);
+  const readShow = (): Show => {
+    const s = new URLSearchParams(location.search).get("show");
+    return s === "different" || s === "same" ? s : "all";
+  };
+  const write = (ids: string[], show: Show = readShow()) => {
+    const url = new URL(location.href);
+    ids.length ? url.searchParams.set("ids", ids.join(",")) : url.searchParams.delete("ids");
+    show === "all" ? url.searchParams.delete("show") : url.searchParams.set("show", show);
+    history.replaceState(null, "", url.toString().replace(/%2C/gi, ",").replace(/%2F/gi, "/"));
+    render();
+  };
+  const h = (tag: string, attrs: Record<string, string> = {}, ...kids: (Node | string)[]) => {
+    const n = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    n.append(...kids);
+    return n;
+  };
+  const model = (d: Item) => `${d.model}${d.variant ? ` ${d.variant}` : ""}`;
+  const full = (d: Item) => `${d.vendor} ${model(d)}`;
+  const dot = () => h("span", { class: "k-z", title: "not on record" }, "·");
+
+  // the add box: every word typed must appear in the name; arrows move, Enter adds
+  let shown: Item[] = [];
+  let at = 0;
+  const add = (id: string) => {
+    input.value = "";
+    write([...read(), id]);
+    if (!input.disabled) draw();
+  };
+  const draw = () => {
+    const ids = read();
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    shown = data.filter((d) => !ids.includes(d.id) && words.every((w) => full(d).toLowerCase().includes(w))).sort((x, y) => full(x).localeCompare(full(y)));
+    at = Math.min(at, Math.max(0, shown.length - 1));
+    const spec = (d: Item) => summary.map((k) => d.v[k]?.text).filter(Boolean).join(" · ");
+    list.replaceChildren(
+      ...(shown.length
+        ? shown.map((d, i) => {
+            const li = h("li", { role: "option", "aria-selected": String(i === at), id: `cmp-opt-${i}` }, h("span", { class: "r-name" }, h("span", {}, `${d.vendor} `), model(d)), h("span", { class: "r-specs" }, spec(d) || "no specs recorded"));
+            li.addEventListener("pointerdown", (e) => {
+              e.preventDefault();
+              add(d.id);
+            });
+            return li;
+          })
+        : [h("li", { class: "r-none" }, "no match")]),
+    );
+    list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+    input.setAttribute("aria-activedescendant", shown.length ? `cmp-opt-${at}` : "");
+  };
+  const open = (yes: boolean) => {
+    list.hidden = !yes;
+    input.setAttribute("aria-expanded", String(yes));
+    if (yes) draw();
+  };
+  input.addEventListener("focus", () => open(true));
+  input.addEventListener("blur", () => open(false));
+  input.addEventListener("input", () => ((at = 0), open(true)));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (list.hidden) open(true);
+      at = (at + (e.key === "ArrowDown" ? 1 : -1) + shown.length) % Math.max(1, shown.length);
+      draw();
+    } else if (e.key === "Enter" && !list.hidden && shown[at]) {
+      e.preventDefault();
+      add(shown[at].id);
+    } else if (e.key === "Escape") {
+      input.blur();
+    }
+  });
+
+  showButtons.forEach((b) => b.addEventListener("click", () => write(read(), b.dataset.show as Show)));
+
+  copy.addEventListener("click", async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(location.href);
+      ok = true;
+    } catch {
+      // the clipboard can be blocked; fall back to a selected text field
+      const t = h("textarea", { readonly: "", style: "position: fixed; opacity: 0" }) as HTMLTextAreaElement;
+      t.value = location.href;
+      document.body.append(t);
+      t.select();
+      ok = document.execCommand("copy");
+      t.remove();
+    }
+    copy.textContent = ok ? "Copied" : "Copy failed";
+    setTimeout(() => (copy.textContent = "Copy link"), 1600);
+  });
+
+  const remove = (id: string) => write(read().filter((i) => i !== id));
+  const removeButton = (d: Item) => {
+    const b = h("button", { type: "button", class: "c-remove", "aria-label": `Remove ${full(d)}` }, "remove");
+    b.addEventListener("click", () => remove(d.id));
+    return b;
+  };
+
+  // every row's cells, best and agreement, worked out over the picks
+  const measure = (items: Item[]) =>
+    rows.flatMap((r) => {
+      const cells = items.map((d) => d.v[r.key]);
+      if (cells.every((c) => !c)) return [];
+      const nums = cells.map((c) => (c && Number.isFinite(c.raw) ? c.raw : NaN));
+      const valid = nums.filter((n) => !Number.isNaN(n));
+      const way = better[r.key];
+      const best = way && valid.length > 1 ? (way === "max" ? Math.max(...valid) : Math.min(...valid)) : NaN;
+      const top = valid.length > 1 ? Math.max(...valid.map(Math.abs)) : NaN;
+      // the same only when every pick has it and all read alike
+      const same = cells.every((c) => c && c.text === cells[0]!.text);
+      return [{ r, cells, nums, best, top, same }];
+    });
+
+  const render = () => {
+    const ids = read();
+    const show = readShow();
+    const items = ids.map((id) => byId.get(id)!);
+    const columns = Math.max(items.length, 2);
+    count.textContent = `${items.length} of ${MAX}`;
+    input.disabled = items.length >= MAX;
+    input.placeholder = items.length >= MAX ? "remove one to add another" : "add a vendor or model";
+    showGroup.hidden = items.length === 0;
+    showButtons.forEach((b) => {
+      b.classList.toggle("on", b.dataset.show === show);
+      b.setAttribute("aria-pressed", String(b.dataset.show === show));
+    });
+    start.hidden = items.length > 0;
+    sheet.hidden = items.length === 0;
+    if (!items.length) return;
+
+    const measured = measure(items);
+    // the tally is over every row, whatever is shown
+    const wins = items.map((_, i) => measured.filter((m) => !Number.isNaN(m.best) && m.nums[i] === m.best).length);
+
+    // head: a column per pick
+    const head = h("tr", {}, h("th", { scope: "col" }));
+    const miniCells: HTMLElement[] = [h("div")];
+    items.forEach((d, i) => {
+      head.append(
+        h(
+          "th",
+          { scope: "col" },
+          h(
+            "div",
+            { class: "c-head" },
+            h("div", { class: "c-frame" }, d.photo ? h("img", { src: d.photo, alt: "" }) : h("div", { class: "none" }, "no photo")),
+            h("div", {}, h("a", { class: "c-name", href: d.href }, h("span", {}, d.vendor), model(d)), h("div", { class: "c-tags" }, ...d.tags.map((t) => h("span", { class: "k-chip" }, t)))),
+          ),
+          h("div", { class: "c-foot" }, h("span", {}, items.length < 2 ? "" : wins[i] ?`best in ${wins[i]} ${wins[i] === 1 ? "row" : "rows"}` : "best in no rows"), removeButton(d)),
+        ),
+      );
+      miniCells.push(h("div", {}, h("a", { href: d.href }, h("span", {}, `${d.vendor} `), model(d))));
+    });
+    while (head.children.length < columns + 1) head.append(h("th", { scope: "col" }));
+    table.tHead!.replaceChildren(head);
+    table.style.minWidth = `${180 + columns * 150}px`;
+    mini.style.gridTemplateColumns = `180px repeat(${columns}, minmax(0, 1fr))`;
+    mini.replaceChildren(...miniCells);
+
+    // body: a row per spec any of them has, cut to the rows asked for
+    const body: HTMLElement[] = [];
+    let group = "";
+    for (const { r, cells, nums, best, top, same } of measured) {
+      if ((show === "same" && !same) || (show === "different" && same)) continue;
+      if (r.group !== group) {
+        group = r.group;
+        body.push(h("tr", { class: "c-group" }, h("th", { colspan: String(columns + 1), scope: "colgroup" }, group)));
+      }
+      const tr = h("tr", {}, h("th", { scope: "row" }, r.term ? h("a", { class: "k-term", href: r.term }, r.label) : r.label));
+      cells.forEach((c, i) => {
+        const n = nums[i];
+        if (!c) return tr.append(h("td", {}, dot()));
+        const td = h("td", n === best ? { class: "best" } : {}, c.text);
+        if (c.note) td.append(h("span", { class: "c-note" }, c.note));
+        // the percentage from the best, where a row has a better direction
+        if (!Number.isNaN(best) && !Number.isNaN(n) && n !== best && best !== 0) {
+          const pct = Math.round((n / best - 1) * 100);
+          if (pct !== 0) td.append(h("span", { class: "c-d", title: "against the best here" }, `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`));
+        }
+        if (!Number.isNaN(top) && top > 0 && !Number.isNaN(n)) td.append(h("span", { class: "c-b", style: `width: ${Math.max(2, (Math.abs(n) / top) * 100)}%` }));
+        tr.append(td);
+      });
+      while (tr.children.length < columns + 1) tr.append(h("td"));
+      body.push(tr);
+    }
+    if (!body.length) {
+      const why = show === "same" ? (items.length > 1 ? "no row is the same for all of them" : "") : items.length > 1 ? "no row differs between them" : "add another to see where they differ";
+      body.push(h("tr", {}, h("td", { class: "c-none", colspan: String(columns + 1) }, why || "nothing on record")));
+    }
+    table.tBodies[0].replaceChildren(...body);
+  };
+
+  // the bar of names shows once the heads have scrolled under the top of the screen; it is sticky
+  // inside the sheet, so it leaves with the table
+  new IntersectionObserver(([e]) => sheet.classList.toggle("stuck", !e.isIntersecting && e.boundingClientRect.top < 0 && read().length > 0)).observe(table.tHead!);
+
+  render();
+</script>

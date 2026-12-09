@@ -210,6 +210,37 @@ export const jointActuators = (robot: Robot): JointActuator[] => {
   return [...seen.values()];
 };
 
+/** One line of what a builder buys: an actuator a source ties to the robot, how many when the
+ * source's quote says, and the lowest listed dollar price. Two revisions of one model that carry the same quote
+ * (the source does not tell them apart) are one line with a price range. */
+export type BuildLine = { options: { name: string; href: string }[]; where?: string; count?: number; each?: [number, number]; subtotal?: [number, number] };
+export type BuildList = { lines: BuildLine[]; total?: [number, number]; counted: number };
+export const buildList = (robot: Robot): BuildList | null => {
+  if (!robot.uses.length) return null;
+  // one line per quote and model: revisions of one model that carry the same quote merge; two
+  // models a single quote names ("uses DM4310 and DM4340") are two lines, both needed
+  const model = (id: string) => {
+    const a = actuators.find((x) => x.id === id);
+    return a ? `${a.vendor} ${a.model}` : id;
+  };
+  const groups = new Map<string, typeof robot.uses>();
+  for (const u of robot.uses) {
+    const key = `${u.quote}\n${model(u.id)}`;
+    groups.set(key, [...(groups.get(key) ?? []), u]);
+  }
+  const lines = [...groups.values()].map((all): BuildLine => {
+    // where the source's count sits on one revision only (the one its quote names), that revision is the line
+    const us = all.some((u) => u.count) ? all.filter((u) => u.count) : all;
+    const usd = us.flatMap((u) => lowestUsd(actuators.find((a) => a.id === u.id)?.prices) ?? []);
+    const each: [number, number] | undefined = usd.length ? [Math.min(...usd), Math.max(...usd)] : undefined;
+    const count = us.every((u) => u.count === us[0].count) ? us[0].count : undefined;
+    return { options: us.map((u) => ({ name: u.actuator, href: actuatorHref(u.id) })), where: us[0].where, count, each, subtotal: count && each ? [each[0] * count, each[1] * count] : undefined };
+  });
+  const summed = lines.filter((l) => l.subtotal);
+  const total: [number, number] | undefined = summed.length ? [summed.reduce((n, l) => n + l.subtotal![0], 0), summed.reduce((n, l) => n + l.subtotal![1], 0)] : undefined;
+  return { lines, total, counted: summed.length };
+};
+
 /** the named actuators the plate can point at a joint of: one card per actuator and joint part */
 export const plateCallouts = (robot: Robot) => {
   const plate = plateOf(robot.slug);

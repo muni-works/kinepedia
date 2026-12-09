@@ -72,6 +72,17 @@ All torques and speeds are at the output shaft unless `conditions.side` says `mo
 | `max_radial_load_n`, `max_axial_load_n` | Permitted load on the output. | Bearing dynamic and static load ratings are not stored in v0. |
 | `operating_temp_min_c`, `operating_temp_max_c` | Ambient operating range. | |
 
+## Used in
+
+An actuator's `used_in` lists the robots a source ties it to: the robot, the page, and the quote
+that names the actuator. `where` is the joints, as the source puts it.
+
+`count` is how many the whole robot uses, and it is the source's number, not ours: the quote has
+to print it (the validator checks). Leave it out when the source counts per leg or per arm, counts
+a different variant than this record, or you would have to add lines up yourself. A robot page
+published as open source lists these actuators with their counts and lowest listed prices, and
+sums only the lines that have both.
+
 ## Headline values
 
 Tables and plots need one number per spec, but a record holds a list of claims. The site picks one with a fixed rule, implemented once in `src/lib/headline.ts`:
