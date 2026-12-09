@@ -17,12 +17,14 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { parse } from "yaml";
-import { diff, facts, fileRecord, recordKey, sortSnapshot, splitKey, type HistoryEvent, type Snapshot } from "./history-core.js";
+import { diff, facts, fileRecord, graphFacts, graphRobot, recordKey, sortSnapshot, splitKey, type HistoryEvent, type Snapshot } from "./history-core.js";
 
 const root = resolve(import.meta.dirname, "..");
 const dir = join(root, "data", "history");
 const snapPath = join(dir, "snapshot.json");
 const DATA_DIRS = ["data/robots", "data/actuators", "data/vendors"];
+// graph files add their edges to their robot's facts; they are not records of their own
+const GRAPH_DIR = "data/graph";
 
 const yamlFiles = (d: string): string[] =>
   existsSync(d)
@@ -42,11 +44,24 @@ const snapshotOf = (files: [string, string][]): Snapshot => {
     const rec = fileRecord(path, doc);
     if (rec) s[recordKey(rec.kind, rec.id)] = facts(rec.kind, doc);
   }
+  // merged after every record is read, into the robot's own facts; a graph whose robot has no
+  // record is left out (the validator refuses it anyway)
+  for (const [path, text] of files) {
+    let doc: any;
+    try {
+      doc = parse(text);
+    } catch {
+      continue;
+    }
+    const robot = graphRobot(path, doc);
+    const key = robot && recordKey("robot", robot);
+    if (key && s[key]) Object.assign(s[key], graphFacts(doc));
+  }
   return sortSnapshot(s);
 };
 
 const current = (): Snapshot =>
-  snapshotOf(DATA_DIRS.flatMap((d) => yamlFiles(join(root, d))).map((f) => [relative(root, f), readFileSync(f, "utf8")] as [string, string]));
+  snapshotOf([...DATA_DIRS, GRAPH_DIR].flatMap((d) => yamlFiles(join(root, d))).map((f) => [relative(root, f), readFileSync(f, "utf8")] as [string, string]));
 
 // ---- the log on disk ----
 

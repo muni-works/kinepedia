@@ -45,6 +45,79 @@ prints the wider scopes beside the line, so "supplies Unitree" is never read as 
   company in two languages stay two nodes until a source says they are one.
 - A supplier whose period ends before the robot went on sale is left out of that robot's graph.
 - What other companies say about supplying a maker, relayed by the press, is not a source.
-- Graph files are not yet in the change log (`npm run history`).
+- Every source has its text saved in the repo, and every quote must be found in it (below).
 
 Reading notes for each graph, with what was left out and why, are under `research/bom/`.
+
+## Saved source text and the quote check
+
+The text of each source a graph cites is kept at
+`research/bom/<vendor>-<model>/sources/<source id>.txt` (for `data/graph/unitree/g1.yaml`, that
+is `research/bom/unitree-g1/sources/`). The fetched file itself (PDF, HTML) is not committed; its
+size and sha256 are, so a later read can tell whether the document changed. A saved file starts
+with a header, then `---`, then one or more sections:
+
+```
+source: sse_reply_1
+url: https://static.sse.com.cn/…/002178_20260320_OE27.pdf
+retrieved: 2026-12-08
+read with: curl, default user agent (not disguised)
+document: application/pdf, 3205674 bytes, sha256 7b5e…
+---
+==== pdftotext version 25.09.1 ====
+…
+==== pdftotext version 25.09.1, -layout ====
+…
+```
+
+`url` and `retrieved` must match the graph file's `sources` entry. A filing whose tables read
+differently in reading order and in layout order keeps both extractions as two sections; a quote
+is checked against one section at a time. Save a source with
+
+```bash
+npx tsx scripts/graph-text.ts save data/graph/unitree/g1.yaml sse_reply_1 ~/Downloads/OE27.pdf --read-with "curl, default user agent (not disguised)" --extraction default,layout
+```
+
+(`--html` strips a saved web page to its text; a `.txt` or `.md` as served, or page text copied
+from the in-app browser for a site that refuses plain fetches, is kept as is, with `--read-with`
+saying so.) Re-read a source by saving it again with a new `retrieved` in the graph file.
+
+`npm run validate`, and so `npm run build`, fails when:
+
+- a source has no saved text, or its header's `url` or `retrieved` disagrees with the graph file;
+- a saved file belongs to no source the graph cites;
+- an edge's `quote` is not in its source's saved text. The check ignores whitespace (PDF text
+  breaks lines and pads table cells) and forgives nothing else: no case, width or punctuation
+  folding. A quote of table cells joined with ` ... ` passes when each piece is there, in order,
+  in the same section. The pieces aren't required to sit near each other, so keep ` ... ` for
+  the cells of one row as the rules say.
+
+The error names the edge, e.g. `edges[12] (battery-cells bought_in): quote not in the saved text
+of "sse_reply_1" (…)`. `npx tsx scripts/graph-text.ts check` runs the same check alone.
+
+## Drift and the change log
+
+Edges are claims like a record's. `scripts/check-claims.mjs` reads them (`claimsOf` turns each
+edge into `{ where: "edges (<from> <relation> <to>)", url, quote }`) and holds them to the live
+page, not the saved text: on a pull request it fetches only new or edited edges, and with
+`--all` (the weekly `drift.yml`) every edge in every file under `data/graph`. The live match is
+looser than the build's (the shared page text is lower-cased and stripped of punctuation), it
+ignores spaces so short Chinese cells aren't skipped, and for a PDF it also tries pdftotext's
+`-layout` reading, as the saved text does.
+
+`npm run history` logs edges as facts of their robot: `graph[<from> <relation> <to>]` (`-` for a
+`bought_in` with no `to`), valued in words with the scope, e.g. "Joint motor designed by Unitree
+Robotics (company)", against the source url. Two sources for one edge are one fact with a list of
+values and urls. Adding, removing, retargeting or rescoping an edge, or moving it to another
+source, is an event; editing `says`, a quote's wording or `at` is not. Run it after a graph
+change like after a record change. The first run after this landed logs every G1 edge as `added`
+(29 facts from 33 edges).
+
+What a scheduled job needs to call, without anything graph-specific of its own:
+
+- `node scripts/check-claims.mjs --all`: every record claim and every graph edge against today's
+  pages; exit 1 if a quote is gone, warnings for pages it can't fetch. Needs network and
+  `pdftotext` (poppler) on the runner. A gone quote is a reason to re-read the source and save
+  its text again, never to edit the saved text by hand.
+- `npm run validate`: the offline check above; it needs neither network nor `pdftotext`.
+- `npm run history`, only if the job also commits data changes.

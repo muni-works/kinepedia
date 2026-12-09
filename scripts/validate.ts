@@ -3,6 +3,7 @@ import { join, relative, resolve } from "node:path";
 import { Ajv } from "ajv";
 import addFormats from "ajv-formats";
 import { parse } from "yaml";
+import { checkGraphText } from "./graph-text.js";
 
 const root = resolve(import.meta.dirname, "..");
 const dataDir = resolve(process.argv[2] ?? join(root, "data", "actuators"));
@@ -196,7 +197,8 @@ if (robotFiles.length) console.log(`${robotFiles.length - robotFailures}/${robot
 
 // bill of materials graphs (docs/graph.md): schema check, the file sits at its robot's id, every
 // edge joins nodes of the kinds its relation allows, every source is used, no inferred edge is
-// published, and a component's parts are on its robot's record
+// published, a component's parts are on its robot's record, and every edge's quote is in its
+// source's saved text under research/bom/ (scripts/graph-text.ts)
 const graphDir = join(root, "data", "graph");
 const validateGraph = ajv.compile(JSON.parse(readFileSync(join(root, "schema", "graph.schema.json"), "utf8")));
 const graphFiles = process.argv[2] ? [] : (() => {
@@ -220,9 +222,9 @@ let graphFailures = 0;
 for (const file of graphFiles) {
   type G = {
     robot: string;
-    sources: Record<string, unknown>;
+    sources: Record<string, { url: string; retrieved?: string }>;
     nodes: { id: string; kind: string; parts?: string[]; vendor?: string; place?: string; group?: string }[];
-    edges: { from: string; relation: string; to?: string; source: string; grade?: string }[];
+    edges: { from: string; relation: string; to?: string; source: string; grade?: string; quote: string }[];
   };
   const doc = parse(readFileSync(file, "utf8")) as G;
   const errors = validateGraph(doc) ? [] : (validateGraph.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
@@ -259,6 +261,7 @@ for (const file of graphFiles) {
     for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
     // a component may stand with no edge if the record's parts name it; anything else must be joined
     for (const n of doc.nodes) if (!touched.has(n.id) && !n.parts?.length) errors.push(`node "${n.id}" has no edge`);
+    errors.push(...checkGraphText(file, doc));
   }
   if (errors.length) {
     graphFailures++;
