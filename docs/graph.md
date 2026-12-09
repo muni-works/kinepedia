@@ -11,7 +11,11 @@ per robot at `data/graph/<vendor>/<model>.yaml`, checked against `schema/graph.s
   `filing` (a prospectus, an exchange or regulator reply, a certification exhibit, a datasheet).
 - `nodes`: `component` (our plain name, with a `group`), `org` (a company, under the name its
   source prints, with our `gloss` in Latin letters) and `facility` (with a `place` from
-  `data/places.yaml`). The robot itself is the id `robot`.
+  `data/places.yaml`). The robot itself is the id `robot`. An org may carry a `place` too, with
+  `place_source` (url, word-for-word quote, retrieved) from a page that says where the company is:
+  a filing's supplier description, or the company's own site (one that prints the name the node
+  carries, or that the node's source links for it).
+  Never read a place off a company's name. New place keys come from `scripts/places.ts`.
 - `edges`: `contains` (robot to component), `designed_by`, `supplied_by`, `processed_by`
   (component to org), `bought_in` (a component bought from a seller the source does not name; no
   `to`), `made_at` (robot to facility), `alternate_for` (component to component).

@@ -46,7 +46,18 @@
           "parts": { "description": "Component only: the on-board parts of the robot record that are this component (ids under data/parts).", "type": "array", "items": { "type": "string", "pattern": "^(chips|sensors|models|software)/[a-z0-9-]+$" }, "uniqueItems": true },
           "note": { "type": "string" },
           "vendor": { "description": "Org only: its vendor record's slug, when it has one.", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-          "place": { "description": "Facility only: its city, a key of data/places.yaml.", "type": "string" },
+          "place": { "description": "A facility: its city, a key of data/places.yaml. An org: where the company says it is, with place_source; never read off its name.", "type": "string" },
+          "place_source": {
+            "description": "Org only: the page that says where the company is, with the words that say it. Required with an org's place.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url", "quote", "retrieved"],
+            "properties": {
+              "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+              "quote": { "description": "Word for word, in the page's language.", "type": "string", "minLength": 1 },
+              "retrieved": { "type": "string", "format": "date" }
+            }
+          },
           "use": { "description": "Facility only: what is done there, in a few words.", "type": "string" }
         }
       }

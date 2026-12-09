@@ -1,0 +1,235 @@
+---
+// Where a robot's built and where its named suppliers are (lib/supplymap): a map fitted to the
+// points, beside a list of the same. A square is where it's built, a dot a supplier's city; in both,
+// filled where the maker says it, hollow where a filing shows it. Hovering or focusing a mark
+// or a row lights both. Nothing is drawn when no point has a place on record.
+//   <SupplyMap robot={rec.id} name={robot.name} />
+import { supplyMap } from "../../lib/supplymap";
+import { GRADE_LABEL } from "../../lib/graph";
+
+interface Props {
+  robot: string;
+  name: string;
+}
+const { robot, name } = Astro.props;
+const map = supplyMap(robot);
+const R = 5;
+---
+
+{
+  map && (
+    <section class="k-panel smap">
+      <div class="k-bar">
+        Where it's built and sourced
+        <span class="k-bar-note">suppliers with a place on record</span>
+      </div>
+      <div class="smap-body">
+        <div class="smap-map">
+          <svg viewBox={`0 0 ${map.w} ${map.h}`} role="img" aria-label={`Map of ${map.region}: where the ${name} is built and where its named suppliers are. The list beside says the same.`}>
+            <path class="land" d={map.land} />
+            <g class="links">
+              {map.links.map((l) => (
+                <path d={l.d} class={l.grade} />
+              ))}
+            </g>
+            {map.sites.map((s) => (
+              <g class:list={["site", s.grade, { built: s.built }]} data-site={s.id} tabindex="0" aria-label={`${s.place}: ${s.items.map((i) => i.gloss ?? i.name).join(", ")}`}>
+                <title>{`${s.place}: ${s.items.map((i) => i.gloss ?? i.name).join(", ")}`}</title>
+                {s.built ? <rect x={(s.x - R - 1).toFixed(1)} y={(s.y - R - 1).toFixed(1)} width={2 * R + 2} height={2 * R + 2} /> : <circle cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={R} />}
+                {s.label && (
+                  <text x={s.label.x.toFixed(1)} y={s.label.y.toFixed(1)} text-anchor={s.label.anchor}>
+                    {s.place.split(",")[0]}
+                  </text>
+                )}
+              </g>
+            ))}
+          </svg>
+        </div>
+        <ul class="smap-list">
+          {map.sites.map((s) => (
+            <li data-site={s.id}>
+              <span class="k-lbl place">{s.place}{s.built && " · built here"}</span>
+              {s.items.map((i) => (
+                <p title={GRADE_LABEL[i.grade]}>
+                  <i class:list={["g", i.grade]} aria-label={GRADE_LABEL[i.grade]} />
+                  <span>
+                    <b lang={i.gloss ? "zh" : undefined}>{i.gloss ?? i.name}</b>
+                    <small>{i.says}</small>
+                  </span>
+                </p>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="key k-lbl">
+        <span><svg class="mk" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" /></svg> built here</span>
+        <span><svg class="mk" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" /></svg> a supplier's city</span>
+        <span>filled: stated by the maker · hollow: documented in a filing</span>
+      </p>
+    </section>
+  )
+}
+
+<script>
+  // a mark and its row light together, on hover or focus of either
+  for (const root of document.querySelectorAll<HTMLElement>(".smap")) {
+    const light = (id: string | null) => {
+      for (const el of root.querySelectorAll<HTMLElement | SVGElement>("[data-site]")) el.classList.toggle("on", el.dataset.site === id);
+    };
+    for (const el of root.querySelectorAll<HTMLElement | SVGElement>("[data-site]")) {
+      el.addEventListener("pointerenter", () => light(el.dataset.site!));
+      el.addEventListener("pointerleave", () => light(null));
+      el.addEventListener("focusin", () => light(el.dataset.site!));
+      el.addEventListener("focusout", () => light(null));
+    }
+  }
+</script>
+
+<style>
+  .smap {
+    margin-top: 20px;
+  }
+  .smap-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .smap-map {
+    padding: 12px 16px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .land {
+    fill: var(--raised);
+    stroke: var(--hi);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+  .links path {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1;
+  }
+  .links path.documented {
+    stroke-dasharray: 5 4;
+  }
+  .site {
+    cursor: default;
+    outline: none;
+  }
+  .site:focus-visible circle,
+  .site:focus-visible rect {
+    stroke: var(--sel);
+    stroke-width: 2.5;
+  }
+  .site circle,
+  .site rect {
+    fill: var(--text);
+    stroke: var(--text);
+    stroke-width: 1.5;
+  }
+  .site.documented circle,
+  .site.documented rect {
+    fill: var(--surface);
+  }
+  .site text {
+    font: 500 12px var(--mono);
+    fill: var(--text);
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 3px;
+    pointer-events: none;
+  }
+  .site.on circle,
+  .site.on rect {
+    stroke: var(--sel);
+  }
+  .site.on.stated circle,
+  .site.on.stated rect {
+    fill: var(--sel);
+  }
+  .site.on text {
+    fill: var(--sel);
+  }
+  .smap-list {
+    list-style: none;
+    margin: 0;
+    padding: 6px 14px 12px;
+    border-left: 1px solid var(--line);
+  }
+  .smap-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .smap-list li:last-child {
+    border-bottom: 0;
+  }
+  .smap-list li.on .place,
+  .smap-list li.on b {
+    color: var(--sel);
+  }
+  .smap-list p {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    margin: 4px 0 0;
+    font: 400 14px/20px var(--sans);
+  }
+  .smap-list b {
+    font-weight: 500;
+  }
+  .smap-list small {
+    display: block;
+    font: 400 12px/17px var(--sans);
+    color: var(--label);
+  }
+  /* the grade mark, as in the cards above: filled for the maker's statement, hollow for a filing */
+  .g {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-top: 7px;
+    border: 1px solid var(--text);
+    background: var(--text);
+  }
+  .g.documented {
+    background: none;
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 0;
+    padding: 4px 16px 12px;
+  }
+  .key .mk {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 4px;
+    vertical-align: -2px;
+    border: 0;
+    background: none;
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.5;
+  }
+  @media (max-width: 520px) {
+    .smap .k-bar-note {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .smap-body {
+      grid-template-columns: 1fr;
+    }
+    .smap-list {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

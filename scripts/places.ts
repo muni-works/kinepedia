@@ -38,6 +38,14 @@ for (const f of readdirSync(join(root, "data", "vendors")).filter((f) => f.endsW
   if (value) wanted.add(value);
 }
 
+// and the places of a bill of materials graph's facilities and orgs (docs/graph.md)
+const graphFiles = (dir: string): string[] =>
+  existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? graphFiles(join(dir, e.name)) : e.name.endsWith(".yaml") ? [join(dir, e.name)] : [])) : [];
+for (const f of graphFiles(join(root, "data", "graph"))) {
+  const g = parse(readFileSync(f, "utf8")) as { nodes?: { place?: string }[] };
+  for (const n of g.nodes ?? []) if (n.place) wanted.add(n.place);
+}
+
 let failed = 0;
 for (const value of [...wanted].sort()) {
   if (places[value] && !pins.has(value)) continue;
@@ -68,8 +76,9 @@ for (const value of [...wanted].sort()) {
   console.log(`+ ${value} → ${c.name}, ${c.admin1} ${c.country} (${c.id}, pop ${c.pop})${others.length ? `; also: ${others.join("; ")}` : ""}`);
 }
 
-const head = `# Coordinates of the cities vendors are headquartered in, for the vendor map. Each key is a
-# headquarters value from a vendor record, word for word. The coordinates are from GeoNames
+const head = `# Coordinates of the cities vendors are headquartered in, for the vendor map, and of the places
+# in the bill of materials graphs. Each key is a headquarters value from a vendor record, or a
+# place from data/graph, word for word. The coordinates are from GeoNames
 # (https://www.geonames.org/, CC BY 4.0), written by scripts/places.ts: do not edit them by hand.
 `;
 const body = Object.keys(places)

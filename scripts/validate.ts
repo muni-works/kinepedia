@@ -223,7 +223,7 @@ for (const file of graphFiles) {
   type G = {
     robot: string;
     sources: Record<string, { url: string; retrieved?: string }>;
-    nodes: { id: string; kind: string; parts?: string[]; vendor?: string; place?: string; group?: string }[];
+    nodes: { id: string; kind: string; parts?: string[]; vendor?: string; place?: string; place_source?: unknown; group?: string }[];
     edges: { from: string; relation: string; to?: string; source: string; grade?: string; quote: string }[];
   };
   const doc = parse(readFileSync(file, "utf8")) as G;
@@ -243,6 +243,10 @@ for (const file of graphFiles) {
       for (const p of n.parts ?? []) if (!onBoard.has(p)) errors.push(`node "${n.id}": part "${p}" is not on ${doc.robot}'s record`);
       if (n.vendor && !vendorSlugs.has(n.vendor)) errors.push(`node "${n.id}": unknown vendor "${n.vendor}"`);
       if (n.kind === "facility" && !(n.place && knownPlaces[n.place])) errors.push(`facility "${n.id}": place "${n.place}" has no entry in data/places.yaml`);
+      if (n.kind === "org" && n.place && !knownPlaces[n.place]) errors.push(`org "${n.id}": place "${n.place}" has no entry in data/places.yaml; run scripts/places.ts`);
+      if (n.kind === "org" && !!n.place !== !!n.place_source) errors.push(`org "${n.id}": a place needs a place_source, and a place_source a place`);
+      if (n.kind !== "org" && n.place_source) errors.push(`node "${n.id}": only an org takes place_source`);
+      if (n.kind !== "org" && n.kind !== "facility" && n.place) errors.push(`node "${n.id}": a ${n.kind} takes no place`);
     }
     const known = new Set(Object.keys(doc.sources));
     const used = new Set<string>();
