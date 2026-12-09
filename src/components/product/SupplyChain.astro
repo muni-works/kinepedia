@@ -5,6 +5,7 @@
 // no graph on file. A cell with nothing on record is the muted dot.
 //   <SupplyChain record={rec} name={robot.name} vendor={vendorName} />
 import Section from "../kit/Section.astro";
+import SupplyMap from "./SupplyMap.astro";
 import { graphView, GRADE_LABEL, type Entry } from "../../lib/graph";
 import type { RobotRecord } from "../../lib/data";
 import { editHref } from "../../lib/wiki";
@@ -79,6 +80,7 @@ const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
           <span><i class="ln in" /> part of the robot</span>
         </p>
       </section>
+      <SupplyMap robot={record.id} name={name} />
 
       {view.groups.map((g) => (
         <section class="k-panel card">
