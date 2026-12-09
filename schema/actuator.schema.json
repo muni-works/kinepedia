@@ -400,6 +400,11 @@
             "description": "Joints or positions the actuator is used in, as the source states.",
             "type": "string"
           },
+          "count": {
+            "description": "How many of this actuator the whole robot uses, only when the quote itself states that number. Left out when the source gives a count per leg or per arm, counts another variant, or gives none.",
+            "type": "integer",
+            "minimum": 1
+          },
           "url": {
             "type": "string",
             "format": "uri",

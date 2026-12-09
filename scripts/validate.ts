@@ -29,6 +29,7 @@ type Actuator = {
   attributes?: Record<string, Claim[]>;
   prices?: { source: string }[];
   transmission?: { source?: string };
+  used_in?: { robot: string; count?: number; quote: string }[];
 };
 
 // Rules JSON Schema can't express: path/id agreement and source references.
@@ -54,6 +55,10 @@ const semanticErrors = (doc: Actuator, expectedId: string): string[] => {
   }
   (doc.prices ?? []).forEach((price, i) => ref(price.source, `prices[${i}]`));
   ref(doc.transmission?.source, "transmission");
+
+  // a count is the source's number, not ours: the quote has to print it
+  for (const u of doc.used_in ?? [])
+    if (u.count !== undefined && !new RegExp(`(^|[^0-9.])${u.count}([^0-9.]|$)`).test(u.quote)) errors.push(`used_in (${u.robot}): count ${u.count} is not in the quote; leave count out unless the quote states it`);
 
   for (const key of known) if (!used.has(key)) errors.push(`source "${key}" is never referenced`);
   return errors;

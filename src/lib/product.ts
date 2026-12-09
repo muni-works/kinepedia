@@ -210,6 +210,27 @@ export const jointActuators = (robot: Robot): JointActuator[] => {
   return [...seen.values()];
 };
 
+/** One line of what a builder buys: an actuator a source ties to the robot, how many when the
+ * source's quote says, and the lowest listed dollar price. Two records that carry the same quote
+ * (hardware revisions the source does not tell apart) are one line with a price range. */
+export type BuildLine = { options: { name: string; href: string }[]; where?: string; count?: number; each?: [number, number]; subtotal?: [number, number] };
+export type BuildList = { lines: BuildLine[]; total?: [number, number]; counted: number };
+export const buildList = (robot: Robot): BuildList | null => {
+  if (!robot.uses.length) return null;
+  const byQuote = new Map<string, typeof robot.uses>();
+  for (const u of robot.uses) byQuote.set(u.quote, [...(byQuote.get(u.quote) ?? []), u]);
+  const lines = [...byQuote.values()].map((us): BuildLine => {
+    const usd = us.flatMap((u) => lowestUsd(actuators.find((a) => a.id === u.id)?.prices) ?? []);
+    const each: [number, number] | undefined = usd.length ? [Math.min(...usd), Math.max(...usd)] : undefined;
+    // a count holds for the line only when every record that carries the quote carries the count
+    const count = us.every((u) => u.count === us[0].count) ? us[0].count : undefined;
+    return { options: us.map((u) => ({ name: u.actuator, href: actuatorHref(u.id) })), where: us[0].where, count, each, subtotal: count && each ? [each[0] * count, each[1] * count] : undefined };
+  });
+  const summed = lines.filter((l) => l.subtotal);
+  const total: [number, number] | undefined = summed.length ? [summed.reduce((n, l) => n + l.subtotal![0], 0), summed.reduce((n, l) => n + l.subtotal![1], 0)] : undefined;
+  return { lines, total, counted: summed.length };
+};
+
 /** the named actuators the plate can point at a joint of: one card per actuator and joint part */
 export const plateCallouts = (robot: Robot) => {
   const plate = plateOf(robot.slug);

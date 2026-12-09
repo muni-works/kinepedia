@@ -24,6 +24,7 @@ import Sources from "../../components/product/Sources.astro";
 import History from "../../components/product/History.astro";
 import EditLine from "../../components/product/EditLine.astro";
 import OnBoard from "../../components/product/OnBoard.astro";
+import BuildList from "../../components/product/BuildList.astro";
 import SupplyChain from "../../components/product/SupplyChain.astro";
 import Section from "../../components/kit/Section.astro";
 import Datasheet from "../../components/kit/Datasheet.astro";
@@ -109,9 +110,13 @@ const nearRows: Row[] = near.map((r) => {
 });
 const typeWord = rec.type === "other" ? null : `${TYPE_LABEL[rec.type]}s`;
 
+// a robot published to be built gets the list of what to buy
+const toBuild = rec.availability.status === "open_source" && robot.uses.length > 0;
+
 // the page's sections, for the jump list under the top: only those this robot has
 const contents = [
   { label: "Datasheet", id: "datasheet" },
+  toBuild && { label: "Actuators to build it", id: "build" },
   onBoard && { label: "On board", id: "on-board" },
   (plate || joints.length > 0) && { label: "Inside", id: "inside" },
   graphOf(rec.id) && { label: "Supply chain", id: "supply-chain" },
@@ -208,6 +213,8 @@ const robotLd = {
     <LinkPanel title="Downloads" rows={downloads} />
   </Datasheet>
   {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && !rec.actuators?.length && !onBoard && <p class="k-lbl">No specs on record yet.</p>}
+
+  {toBuild && <BuildList robot={robot} />}
 
   {
     onBoard && (
