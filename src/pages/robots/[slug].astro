@@ -269,6 +269,9 @@ const robotLd = {
             rows={nearRows}
           />
         </div>
+        <p class="all">
+          <a href={ROBOTS}>{typeWord ? `All ${typeWord} →` : "All robots →"}</a>
+        </p>
       </>
     )
   }
@@ -307,5 +310,9 @@ const robotLd = {
   }
   .table {
     margin-top: 20px;
+  }
+  .all {
+    margin: 10px 0 0;
+    font: 400 13px/20px var(--mono);
   }
 </style>

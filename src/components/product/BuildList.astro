@@ -50,7 +50,7 @@ const range = ([lo, hi]: [number, number]) => (lo === hi ? money(lo, "USD") : `$
             <span>
               Actuators with a stated count
               <small>
-                {list.counted} of the {list.lines.length} lines above, which may not be every actuator in the robot. The frame, electronics, battery and any line without a stated count are not in this sum.
+                {list.counted} of the {list.lines.length} {list.lines.length === 1 ? "line" : "lines"} above, which may not be every actuator in the robot. The frame, electronics, battery and any line without a stated count are not in this sum.
               </small>
             </span>
             <span class="k-dv">{range(list.total)}</span>
