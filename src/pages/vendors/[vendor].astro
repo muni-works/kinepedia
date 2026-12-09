@@ -12,14 +12,13 @@ import Cards from "../../components/kit/Cards.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import HoverCard from "../../components/HoverCard.astro";
 import PageMeta from "../../components/PageMeta.astro";
-import GuidesPanel from "../../components/product/GuidesPanel.astro";
 import History from "../../components/product/History.astro";
 import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "../../lib/data";
 import { topTorque, torqueDensity } from "../../lib/headline";
 import { roundText } from "../../lib/round";
 import { lowestUsd, money } from "../../lib/price";
 import { ACTUATOR_COLUMNS, ACTUATOR_SORT, actuatorRows } from "../../lib/tables";
-import { compareHref, vendorHref, VENDORS } from "../../lib/routes";
+import { compareHref, VENDORS } from "../../lib/routes";
 import { robotsOf } from "../../lib/robots";
 import { robotTile, type KeySpec } from "../../lib/kit";
 
@@ -145,7 +144,6 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
       )
     }
   </div>
-  <GuidesPanel path={vendorHref(slug)} layout="line" />
 
   {
     robots.length > 0 && (

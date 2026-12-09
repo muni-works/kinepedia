@@ -2,8 +2,6 @@
 // Every actuator, on the table-page template (board Actuators-v2).
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
-import { ACTUATORS } from "../../lib/routes";
-import GuidesPanel from "../../components/product/GuidesPanel.astro";
 import ActuatorTablePage from "../../components/tables/ActuatorTablePage.astro";
 import { actuators } from "../../lib/data";
 ---
@@ -11,5 +9,4 @@ import { actuators } from "../../lib/data";
 <Base section="actuators" crumbs={["Actuators"]} title="Robotic actuators, compared with sources" description="Specs for robotic actuators, normalized and comparable, with a source for every value.">
   <PageTitle title="Actuators" lede="A robot actuator is a motor, gearbox, position sensor and driver in one unit that moves a joint. Compare them by torque, speed, mass and price." />
   <ActuatorTablePage items={actuators} />
-  <GuidesPanel path={ACTUATORS} layout="line" />
 </Base>

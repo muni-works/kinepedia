@@ -15,7 +15,6 @@ import { actuatorDownloads, actuatorExtras, actuatorVersions, closestInDensity, 
 import ProductTop from "../../../components/product/ProductTop.astro";
 import Gallery from "../../../components/product/Gallery.astro";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
-import GuidesPanel from "../../../components/product/GuidesPanel.astro";
 import Sources from "../../../components/product/Sources.astro";
 import History from "../../../components/product/History.astro";
 import EditLine from "../../../components/product/EditLine.astro";
@@ -144,7 +143,6 @@ const path = `data/actuators/${a.id}.yaml`;
   <Datasheet groups={sheet}>
     <LinkPanel title="Where to buy" rows={sellers} />
     <LinkPanel title="Downloads" rows={actuatorDownloads(a)} />
-    <GuidesPanel path={actuatorHref(a.id)} />
     {
       uses.length > 0 && (
         <div class="k-panel">

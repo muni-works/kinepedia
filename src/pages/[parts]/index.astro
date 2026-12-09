@@ -4,8 +4,6 @@
 // sources name it, each linking to that robot's On board section.
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
-import { partsHref } from "../../lib/routes";
-import GuidesPanel from "../../components/product/GuidesPanel.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
@@ -29,7 +27,7 @@ const rows = partRows(k.kind);
   <div class="tp-table">
     <DataTable id="parts" label={k.title} columns={PART_COLUMNS(k.title)} rows={rows} sort={PART_SORT} />
   </div>
-  <GuidesPanel path={partsHref(k.kind)} layout="line" />
+
 </Base>
 
 <style>
