@@ -54,11 +54,11 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
   <p>Many robots are sold in two or more editions that look the same from the outside. The cheaper one runs the maker's own walking, talking and app features; the dearer one, usually called the <T t="EDU edition">EDU edition</T>, developer or Pro edition, adds what you need to write your own code. If you plan to do research, teach robotics or build an application, the edition matters more than almost any spec. This guide explains the difference, using the <a href={unitreeHref}>Unitree</a> line on record as the worked example.</p>
 
   <h2>What a base edition lets you do</h2>
-  <p>A base edition is a finished product. It walks, balances, responds to a remote or an app, and runs whatever behaviours the maker ships. You can usually trigger those behaviours and read some status over the maker's app or a high-level interface, but the joints are driven by the maker's own controller on a computer you cannot log in to. That means no custom walking policy, no new sensors wired into the robot's computer, and no access to the low-level motor commands.</p>
-  <p>For demos, front-desk work or learning what a robot can do, that is enough. For anything you would publish a paper about, it usually is not.</p>
+  <p>A base edition is a finished product. It walks, balances, responds to a remote or an app, and runs whatever behaviours the maker ships. You can usually trigger those behaviours and read some status over the maker's app or a high-level interface, but the joints are driven by the maker's own controller on a computer you can't log in to. That means no custom walking policy, no new sensors wired into the robot's computer, and no access to the low-level motor commands.</p>
+  <p>For demos, front-desk work or learning what a robot can do, that's enough. For anything you'd publish a paper about, it usually isn't.</p>
 
   <h2>What the higher editions add</h2>
-  <p>Higher editions tend to add three things. The first is a second computer, often an NVIDIA Jetson module, set aside for your code. The maker keeps the first one for balance and safety, so a crash in your program does not drop the robot. The second is more sensors, such as depth cameras, lidar or wrist cameras, often with mounts and drivers already done. The third is software access: the low-level <T t="SDK">SDK</T>, ROS support, simulation models and training code that let you replace the maker's behaviours with your own.</p>
+  <p>Higher editions tend to add three things. The first is a second computer, often an NVIDIA Jetson module, set aside for your code. The maker keeps the first one for balance and safety, so a crash in your program doesn't drop the robot. The second is more sensors, such as depth cameras, lidar or wrist cameras, often with mounts and drivers already done. The third is software access: the low-level <T t="SDK">SDK</T>, ROS support, simulation models and training code that let you replace the maker's behaviours with your own.</p>
   <p>Some parts are a <T t="Buyer option">buyer option</T> rather than tied to an edition. The buyer picks one of two computers, or adds a compute backpack. The records keep both kinds. The robot's page marks an entry whose place names an edition, and lists each choice of a buyer option.</p>
 
   <h2>The Unitree line</h2>
@@ -122,9 +122,9 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
 
   <h2>Which edition to buy</h2>
   <ul>
-    <li><strong>You want to run your own control or AI code on the robot:</strong> buy the edition with a development computer and low-level SDK access. You cannot add these later without the maker. <a href={guideHref("ros-2-dds-and-sdks")}>ROS 2, DDS and robot SDKs</a> explains what that access looks like.</li>
+    <li><strong>You want to run your own control or AI code on the robot:</strong> buy the edition with a development computer and low-level SDK access. You can't add these later without the maker. <a href={guideHref("ros-2-dds-and-sdks")}>ROS 2, DDS and robot SDKs</a> explains what that access looks like.</li>
     <li><strong>You only need the robot to do what the maker shows:</strong> the base edition is enough, and often a fraction of the price. <a href={guideHref("humanoid-robot-cost")}>What a humanoid robot costs</a> shows how wide the gap can be.</li>
-    <li><strong>You are not sure:</strong> ask the maker in writing what the base edition's SDK allows, whether an upgrade is possible, and what the EDU price includes. A quote of "contact sales" often hides hands, extra batteries or a support plan.</li>
+    <li><strong>You're not sure:</strong> ask the maker in writing what the base edition's SDK allows, whether an upgrade is possible, and what the EDU price includes. A quote of "contact sales" often hides hands, extra batteries or a support plan.</li>
   </ul>
   <p>For the rest of the buying decision, see <a href={guideHref("how-to-choose-a-humanoid-robot")}>how to choose a humanoid robot</a>.</p>
 </Guide>

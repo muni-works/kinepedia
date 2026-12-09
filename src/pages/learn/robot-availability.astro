@@ -42,7 +42,7 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
 ---
 
 <Guide slug="robot-availability">
-  <p>Every robot on this site carries one availability status, set from a source the robot's page links: the maker's store, a press release, a repository or a reseller. The status answers the first question a buyer has, which is whether you can get one at all. Here is what each status means and how many of the {total} robots on record carry it.</p>
+  <p>Every robot on this site carries one availability status, set from a source the robot's page links: the maker's store, a press release, a repository or a reseller. The status answers the first question a buyer has, which is whether you can get one at all. Here's what each status means and how many of the {total} robots on record carry it.</p>
   <StatusWaffle />
 
   <table>
@@ -64,10 +64,10 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
   <h2>On sale</h2>
   <p>On sale means the maker or a reseller takes orders for the robot now, with a price or a quote. {count("on_sale")} robots on record are on sale, for example:</p>
   <ul>{ex.on_sale.map((e) => <li>{e.href ? <a href={e.href}>{e.name}</a> : e.name}, {e.type}: "{e.quote}"</li>)}</ul>
-  <p>On sale does not mean in stock. Of the robots on sale, {word(waiting.length, "has", "have")} a listing that says backordered or out of stock, or gives a lead time, and {word(noPrice.length, "has", "have")} no public price at all, which usually means a quote for business buyers. A robot sold through a <T t="Reseller listing">reseller</T> may also ship weeks after you pay.</p>
+  <p>On sale doesn't mean in stock. Of the robots on sale, {word(waiting.length, "has", "have")} a listing that says backordered or out of stock, or gives a lead time, and {word(noPrice.length, "has", "have")} no public price at all, which usually means a quote for business buyers. A robot sold through a <T t="Reseller listing">reseller</T> may also ship weeks after you pay.</p>
 
   <h2>Preorder</h2>
-  <p>A robot on <T t="Preorder">preorder</T> can be reserved or paid for, but it has not shipped in volume yet. {count("preorder")} robots are on preorder; {preWithPrice} of them show a price, and {reserve} of those name an estimate, a reservation fee or a deposit rather than a final price. For example:</p>
+  <p>A robot on <T t="Preorder">preorder</T> can be reserved or paid for, but it hasn't shipped in volume yet. {count("preorder")} robots are on preorder; {preWithPrice} of them show a price, and {reserve} of those name an estimate, a reservation fee or a deposit rather than a final price. For example:</p>
   <ul>{ex.preorder.map((e) => <li>{e.href ? <a href={e.href}>{e.name}</a> : e.name}, {e.type}: "{e.quote}"</li>)}</ul>
   <p>Before you put money down, check whether the deposit is refundable, when delivery is promised, and whether the specs on the page are final. Prototype specs often change before production, and the edition you reserve may not be the one that ships first.</p>
 
@@ -82,7 +82,7 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
   }
 
   <h2>Open source</h2>
-  <p>Open source means the design is published for anyone to build, usually as a code repository with mechanical files, a parts list or a paper. There is no store: you buy the parts and build it yourself, though some projects also sell kits through partners. {count("open_source")} robots on record are open source, for example:</p>
+  <p>Open source means the design is published for anyone to build, usually as a code repository with mechanical files, a parts list or a paper. There's no store: you buy the parts and build it yourself, though some projects also sell kits through partners. {count("open_source")} robots on record are open source, for example:</p>
   <ul>{ex.open_source.map((e) => <li>{e.href ? <a href={e.href}>{e.name}</a> : e.name}, {e.type}: "{e.quote}"</li>)}</ul>
   <p>How open a project is varies a lot: some publish everything down to the <T t="Bill of materials (BOM)">bill of materials</T>, others only code and a simulation model. <a href={guideHref("open-source-robots")}>Open-source robots you can build</a> goes through what each one publishes and what its actuators cost.</p>
 
@@ -90,7 +90,7 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
     count("research") > 0 && (
       <>
         <h2>Research</h2>
-        <p>Research robots are built by a lab for its own work and are not sold or published in full. {count("research")} robots on record are research robots.</p>
+        <p>Research robots are built by a lab for its own work and aren't sold or published in full. {count("research")} robots on record are research robots.</p>
         <ul>{ex.research.map((e) => <li>{e.href ? <a href={e.href}>{e.name}</a> : e.name}, {e.type}: "{e.quote}"</li>)}</ul>
       </>
     )
@@ -100,7 +100,7 @@ const word = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : m
   <p>If you need a robot working this quarter, start with the robots on sale that have a listing in stock, and ask the seller for a delivery date before paying. If you can wait and want the newest design, a preorder can make sense, but budget for the price and the specs to move. If you want to learn how robots are built, or need to change the hardware, an open-source design gives you more than any store can. And if a discontinued robot is what your course or paper already uses, a second-hand one keeps your setup unchanged.</p>
 
   <h2>Discontinued</h2>
-  <p>Discontinued means the maker no longer sells the robot, or its store page says it is retired. {count("discontinued")} robots on record are discontinued{ex.discontinued.length > 0 && ", for example:"}</p>
+  <p>Discontinued means the maker no longer sells the robot, or its store page says it's retired. {count("discontinued")} robots on record are discontinued{ex.discontinued.length > 0 && ", for example:"}</p>
   {ex.discontinued.length > 0 && <ul>{ex.discontinued.map((e) => <li>{e.href ? <a href={e.href}>{e.name}</a> : e.name}, {e.type}: "{e.quote}"</li>)}</ul>}
   <p>A discontinued robot can still be a good buy second-hand, especially for teaching, but check that spare parts, replacement actuators and software updates are still available. Its published robot models and manuals stay useful, and the site keeps them on the robot's page.</p>
 

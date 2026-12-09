@@ -27,7 +27,7 @@ const names = (rs: typeof hum) => rs.map((r) => robotName(r.robot)).join(", ");
 ---
 
 <Guide slug="degrees-of-freedom">
-  <p>Nearly every robot spec sheet gives a count of degrees of freedom, usually shortened to DOF, and it says more about what a body can do than any other single number. It is also easy to misread, because makers do not all count the same things. This guide explains what is being counted, how the count splits across a humanoid's body, and why hands move it so much. The <a href={humanoidTable}>humanoids table, sorted by DOF</a>, has the counts side by side.</p>
+  <p>Nearly every robot spec sheet gives a count of degrees of freedom, usually shortened to DOF, and it says more about what a body can do than any other single number. It's also easy to misread, because makers don't all count the same things. This guide explains what's being counted, how the count splits across a humanoid's body, and why hands move it so much. The <a href={humanoidTable}>humanoids table, sorted by DOF</a>, has the counts side by side.</p>
 
   <h2>What a degree of freedom is</h2>
   <p>A degree of freedom is one independent way something can move. A free object in space has six: it can slide forward, sideways and up, and it can roll, pitch and yaw. A robot gets its movement from <T t="Joint">joints</T>, and almost every robot joint turns about a single axis, driven by its own <T t="Actuator">actuator</T>. So for a robot the <T t="Degrees of freedom">degrees of freedom</T> are, in practice, the number of joints that can move on their own.</p>
@@ -83,12 +83,12 @@ const names = (rs: typeof hum) => rs.map((r) => robotName(r.robot)).join(", ");
   <h2>Comparing two counts</h2>
   <p>Before setting two numbers against each other, check four things:</p>
   <ul>
-    <li><strong>What is in the total.</strong> Hands, grippers, a mobile base, a lift column or a head can each be in or out.</li>
+    <li><strong>What's in the total.</strong> Hands, grippers, a mobile base, a lift column or a head can each be in or out.</li>
     <li><strong>Which version.</strong> Education and developer versions often add wrist, waist or hand joints to the same body, and the spec sheet may give a range.</li>
-    <li><strong>Active or passive.</strong> A finger that curls with a linkage moves, but it is not a joint the controller can set on its own.</li>
+    <li><strong>Active or passive.</strong> A finger that curls with a linkage moves, but it's not a joint the controller can set on its own.</li>
     <li><strong>Where the joints are.</strong> Three wrist joints matter more for handling objects than an extra joint in the neck.</li>
   </ul>
-  <p>A higher count is not better by itself. Every joint adds an actuator's mass, cost and wiring, another part that can fail, and another axis for the control software to coordinate. What matters is whether the joints are where the task needs them. To see what drives each joint, read <a href={guideHref("actuators-in-robots")}>which actuators are in which robots</a>; for what an arm can lift once it gets there, see <a href={guideHref("robot-payload")}>robot payload and reach</a>.</p>
+  <p>A higher count isn't better by itself. Every joint adds an actuator's mass, cost and wiring, another part that can fail, and another axis for the control software to coordinate. What matters is whether the joints are where the task needs them. To see what drives each joint, read <a href={guideHref("actuators-in-robots")}>which actuators are in which robots</a>; for what an arm can lift once it gets there, see <a href={guideHref("robot-payload")}>robot payload and reach</a>.</p>
 </Guide>
 
 <style>

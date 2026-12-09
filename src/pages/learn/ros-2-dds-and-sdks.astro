@@ -38,7 +38,7 @@ const pct = (n: number, d: number) => `${Math.round((100 * n) / d)}%`;
 ---
 
 <Guide slug="ros-2-dds-and-sdks">
-  <p>A robot's joints, sensors and computers are separate programs, often on separate boards, and your own code is one more. Some program has to carry joint commands out to them and sensor readings back, many times a second. That something is <T t="Middleware">middleware</T>, and on most research and developer robots it is either <Fragment set:html={L.id("software/ros-2", "ROS 2")} />, the maker's own <T t="SDK">SDK</T>, or both.</p>
+  <p>A robot's joints, sensors and computers are separate programs, often on separate boards, and your own code is one more. Some program has to carry joint commands out to them and sensor readings back, many times a second. That something is <T t="Middleware">middleware</T>, and on most research and developer robots it's either <Fragment set:html={L.id("software/ros-2", "ROS 2")} />, the maker's own <T t="SDK">SDK</T>, or both.</p>
   <StackFigure
     layers={[
       { label: "ROS packages", note: "planning, navigation, control", ids: ROLES[4].ids },
@@ -54,8 +54,8 @@ const pct = (n: number, d: number) => `${Math.round((100 * n) / d)}%`;
   <p>Middleware also finds other programs on the network, serialises messages, drops stale data instead of queueing it, and keeps time-critical traffic from waiting behind a video stream.</p>
 
   <h2>ROS 2 and ROS</h2>
-  <p><T t="ROS 2">ROS 2</T>, the Robot Operating System, is not an operating system. It is a set of libraries, message definitions and tools that run on top of Linux (see <a href="/learn/robot-operating-systems/">what operating system a robot runs</a>). What makes it useful is the software built on it: drivers for common sensors, <Fragment set:html={L.id("software/moveit-2")} /> for arm motion planning, <Fragment set:html={L.id("software/nav2")} /> for mobile navigation, <Fragment set:html={L.id("software/ros2-control")} /> for wiring hardware into control loops, and <Fragment set:html={L.id("software/rviz2", "RViz")} /> for seeing what the robot sees.</p>
-  <p>The original <Fragment set:html={L.id("software/ros", "ROS")} />, now called ROS 1, has reached end of life, but older robots and research code still use it. When a maker says "ROS" without a number, check which they mean; the two are not compatible without a bridge. Of the {robots.length} robots on record, {ros2.length} name ROS 2 and {ros.length} name ROS of either version.</p>
+  <p><T t="ROS 2">ROS 2</T>, the Robot Operating System, isn't an operating system. It's a set of libraries, message definitions and tools that run on top of Linux (see <a href="/learn/robot-operating-systems/">what operating system a robot runs</a>). What makes it useful is the software built on it: drivers for common sensors, <Fragment set:html={L.id("software/moveit-2")} /> for arm motion planning, <Fragment set:html={L.id("software/nav2")} /> for mobile navigation, <Fragment set:html={L.id("software/ros2-control")} /> for wiring hardware into control loops, and <Fragment set:html={L.id("software/rviz2", "RViz")} /> for seeing what the robot sees.</p>
+  <p>The original <Fragment set:html={L.id("software/ros", "ROS")} />, now called ROS 1, has reached end of life, but older robots and research code still use it. When a maker says "ROS" without a number, check which they mean; the two aren't compatible without a bridge. Of the {robots.length} robots on record, {ros2.length} name ROS 2 and {ros.length} name ROS of either version.</p>
 
   <h2>DDS, the transport underneath</h2>
   <p>ROS 1 had its own message transport. ROS 2 hands that job to <T t="DDS">DDS</T>, the Data Distribution Service, an industrial standard for publish-subscribe that already handled discovery, reliability settings and real-time delivery. ROS 2 can run on several DDS implementations; the ones the records name are <Fragment set:html={L.id("software/cyclone-dds")} /> ({countOf("software/cyclone-dds")} robots) and <Fragment set:html={L.id("software/fast-dds")} /> ({countOf("software/fast-dds")}).</p>
@@ -63,7 +63,7 @@ const pct = (n: number, d: number) => `${Math.round((100 * n) / d)}%`;
 
   <h2>What a maker's SDK adds</h2>
   <p>A maker's SDK is the library you link against to command one particular robot. It knows the joint order, the units, the safety limits and the modes (damping, position, torque) the robot's firmware accepts. Some SDKs are thin wrappers over DDS or ROS 2 topics; others speak their own protocol over CAN, WebSocket or a serial link. <Fragment set:html={L.id("software/unitree-sdk2")} />, the <Fragment set:html={L.id("software/dynamixel-sdk", "DYNAMIXEL SDK")} /> and <Fragment set:html={L.id("software/rby1-sdk")} /> are examples on record.</p>
-  <p>An SDK is usually the fastest way to get a robot moving and the only way to reach its lowest-level modes. ROS 2 is the way to reuse other people's work: planners, perception, datasets. {both.length} robots on record name both a maker's SDK and a version of ROS, That is the common pattern. The SDK drives the joints and ROS runs everything above them. For {countOf("software/sdk")} robots the makers mention an SDK without naming it. Kinepedia lists those robots on the <Fragment set:html={L.id("software/sdk", "maker's SDK")} /> page.</p>
+  <p>An SDK is usually the fastest way to get a robot moving and the only way to reach its lowest-level modes. ROS 2 is the way to reuse other people's work: planners, perception, datasets. {both.length} robots on record name both a maker's SDK and a version of ROS. That's the common pattern. The SDK drives the joints and ROS runs everything above them. For {countOf("software/sdk")} robots the makers mention an SDK without naming it. Kinepedia lists those robots on the <Fragment set:html={L.id("software/sdk", "maker's SDK")} /> page.</p>
 
   <h2>Which robots ship with which</h2>
   <p>Software each robot's own sources name, grouped by layer. The count is robots on record; a robot can appear in several rows. Every part links to its page, with the makers' own wording and sources. The full list is the <a href="/software/">robot software table</a>.</p>
@@ -107,7 +107,7 @@ const pct = (n: number, d: number) => `${Math.round((100 * n) / d)}%`;
       </tbody>
     </table>
   </div>
-  <p>{topRos.t === topSdk.t ? `On record, ${TYPE_LABEL[topRos.t]}s lead on both counts: ${pct(topRos.ros, topRos.all)} of them ship with ROS and ${pct(topSdk.sdk, topSdk.all)} with a maker's SDK.` : `On record, ${TYPE_LABEL[topRos.t]}s are the type that most often ships with ROS (${pct(topRos.ros, topRos.all)} of them), and ${TYPE_LABEL[topSdk.t]}s the type that most often ships with a maker's SDK (${pct(topSdk.sdk, topSdk.all)}).`} A low count means the makers did not say, not that the software is absent.</p>
+  <p>{topRos.t === topSdk.t ? `On record, ${TYPE_LABEL[topRos.t]}s lead on both counts: ${pct(topRos.ros, topRos.all)} of them ship with ROS and ${pct(topSdk.sdk, topSdk.all)} with a maker's SDK.` : `On record, ${TYPE_LABEL[topRos.t]}s are the type that most often ships with ROS (${pct(topRos.ros, topRos.all)} of them), and ${TYPE_LABEL[topSdk.t]}s the type that most often ships with a maker's SDK (${pct(topSdk.sdk, topSdk.all)}).`} A low count means the makers didn't say, not that the software is absent.</p>
 
   <h2>How to choose</h2>
   <ul>

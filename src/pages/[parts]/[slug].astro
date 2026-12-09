@@ -85,7 +85,7 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
   <ProductTop
     vendor={{ name: p.maker ?? (p.generic ? "No one maker" : k.title) }}
     title={p.name}
-    chips={[{ label: k.one }, ...(p.generic ? [{ label: "generic", title: "A kind of part: the robots' makers do not name the make or model." }] : [])]}
+    chips={[{ label: k.one }, ...(p.generic ? [{ label: "generic", title: "A kind of part: the robots' makers don't name the make or model." }] : [])]}
     price={null}
     versions={[]}
     store={store}

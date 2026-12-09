@@ -39,7 +39,7 @@ const jpUses = jetpack ? usesOf(jetpack).map(({ rec, entry }) => ({ r: robots.fi
 ---
 
 <Guide slug="robot-operating-systems">
-  <p>A robot does not run one operating system. A humanoid or a research arm usually has a main computer running Linux, sometimes a second one for perception or AI, and a microcontroller in every actuator and sensor board running firmware with no operating system at all, or a very small one. Each layer has its own job and its own timing. This guide goes through them from the top down and shows what the makers on record name for each.</p>
+  <p>A robot doesn't run one operating system. A humanoid or a research arm usually has a main computer running Linux, sometimes a second one for perception or AI, and a microcontroller in every actuator and sensor board running firmware with no operating system at all, or a very small one. Each layer has its own job and its own timing. This guide goes through them from the top down and shows what the makers on record name for each.</p>
 
   <h2>The layers</h2>
   <ul>
@@ -79,7 +79,7 @@ const jpUses = jetpack ? usesOf(jetpack).map(({ rec, entry }) => ({ r: robots.fi
   <p>Below Linux, small chips run firmware. Some run bare loops written for the board; others use a <T t="Real-time operating system (RTOS)">real-time operating system</T>, a small kernel that runs tasks on a strict schedule. <Fragment set:html={L.id("software/freertos")} /> is one, named by {countOf("software/freertos")} robots on record for the firmware on their control boards. <Fragment set:html={L.id("software/k-scale-os")} /> is K-Scale Labs' open-source firmware framework, written in Rust. Hobby and research robots often use <Fragment set:html={L.id("software/arduino")} /> boards and tools. You update firmware by flashing it, and actuator firmware is often closed. Before you buy, check whether the maker publishes updates and how.</p>
 
   <h2>Makers' own systems</h2>
-  <p>When a maker calls something the robot's "OS", it is usually a software platform on top of Linux rather than a kernel. <Fragment set:html={L.id("software/naoqi")} /> runs the NAO's motors, sensors and speech and gives programs a way to command them, on an embedded Linux. <Fragment set:html={L.id("software/pal-os")} /> sits on Ubuntu and ROS 2. <Fragment set:html={L.id("software/cosa")} /> is LimX Dynamics' system for joining reasoning with whole-body motion. These decide what you can program and how, so read them as part of the SDK question, not the OS one.</p>
+  <p>When a maker calls something the robot's "OS", it's usually a software platform on top of Linux rather than a kernel. <Fragment set:html={L.id("software/naoqi")} /> runs the NAO's motors, sensors and speech and gives programs a way to command them, on an embedded Linux. <Fragment set:html={L.id("software/pal-os")} /> sits on Ubuntu and ROS 2. <Fragment set:html={L.id("software/cosa")} /> is LimX Dynamics' system for joining reasoning with whole-body motion. These decide what you can program and how, so read them as part of the SDK question, not the OS one.</p>
 
   <h2>What each robot names</h2>
   <p>Operating systems, real-time software and firmware each robot's own sources name, by layer. The full list is the <a href="/software/">robot software table</a>.</p>
