@@ -40,6 +40,29 @@ A filing often speaks for the whole company. `scope` says what the source is abo
 (this robot, by name), `line` (every robot of its type from the maker) or `company`. The page
 prints the wider scopes beside the line, so "supplies Unitree" is never read as "is in the G1".
 
+## A maker's shared file
+
+What a filing says about all of a maker's products, or all its robots of one type, holds for
+every robot it makes. It is entered once, in `data/graph/<vendor>/_maker.yaml`, not copied into
+each robot's file:
+
+- the file has `vendor` where a robot's file has `robot`, and holds the filing sources, the
+  orgs and facilities, and the edges. It holds no components: a component is a robot's, and the
+  robots share the ids (`structure`, `compute`, `hand` …) the edges start from;
+- every edge carries `applies_to`, the robots it is entered for. That list is a reading, like the
+  rule below on periods: a supplier listed only for 2023 is entered for the H1 (on sale from
+  2023) and not the G1 (2024). One edge has one quote, so the quote must hold for every robot
+  listed; if no one row does, enter two edges;
+- an edge whose source names several robots ("G1、H1 系列") goes here too, as `scope: model` with
+  those robots listed;
+- a robot's own file keeps what is said of that model, and names the maker's orgs by id (a hand
+  supplier named on the robot's own page is still the node in the maker's file).
+
+A robot's graph is its own file with the maker's edges for it laid over (`src/lib/graph-merge.ts`,
+the one place this is done: the page, the validator and the change log all read through it). A
+node or source of the maker's comes along only when an edge of that robot uses it. The saved text
+of the maker's sources is at `research/bom/<vendor>/sources/`.
+
 ## Rules
 
 - A quote is contiguous text from the source. Cells of one table row are joined with ` ... `.
@@ -50,6 +73,10 @@ prints the wider scopes beside the line, so "supplies Unitree" is never read as 
 - A supplier whose period ends before the robot went on sale is left out of that robot's graph.
 - What other companies say about supplying a maker, relayed by the press, is not a source.
 - Every source has its text saved in the repo, and every quote must be found in it (below).
+- A statement about "several" of a maker's products names no robot and is not `company` scope:
+  it stays in the reading notes. (Unitree's prospectus says its joint technology, planetary
+  reducer and dual magnetic encoding included, is used "在公司多款人形机器人、四足机器人产品中";
+  that does not say the G1 has it.)
 
 Reading notes for each graph, with what was left out and why, are under `research/bom/`.
 
@@ -57,7 +84,8 @@ Reading notes for each graph, with what was left out and why, are under `researc
 
 The text of each source a graph cites is kept at
 `research/bom/<vendor>-<model>/sources/<source id>.txt` (for `data/graph/unitree/g1.yaml`, that
-is `research/bom/unitree-g1/sources/`). The fetched file itself (PDF, HTML) is not committed; its
+is `research/bom/unitree-g1/sources/`); a maker's shared file keeps its own at
+`research/bom/<vendor>/sources/`). The fetched file itself (PDF, HTML) is not committed; its
 size and sha256 are, so a later read can tell whether the document changed. A saved file starts
 with a header, then `---`, then one or more sections:
 
@@ -79,7 +107,7 @@ differently in reading order and in layout order keeps both extractions as two s
 is checked against one section at a time. Save a source with
 
 ```bash
-npx tsx scripts/graph-text.ts save data/graph/unitree/g1.yaml sse_reply_1 ~/Downloads/OE27.pdf --read-with "curl, default user agent (not disguised)" --extraction default,layout
+npx tsx scripts/graph-text.ts save data/graph/unitree/_maker.yaml sse_reply_1 ~/Downloads/OE27.pdf --read-with "curl, default user agent (not disguised)" --extraction default,layout
 ```
 
 (`--html` strips a saved web page to its text; a `.txt` or `.md` as served, or page text copied
@@ -112,7 +140,8 @@ looser than the build's (the shared page text is lower-cased and stripped of pun
 ignores spaces so short Chinese cells aren't skipped, and for a PDF it also tries pdftotext's
 `-layout` reading, as the saved text does.
 
-`npm run history` logs edges as facts of their robot: `graph[<from> <relation> <to>]` (`-` for a
+`npm run history` logs edges as facts of their robot, the maker's shared edges under each robot they
+are entered for: `graph[<from> <relation> <to>]` (`-` for a
 `bought_in` with no `to`), valued in words with the scope, e.g. "Joint motor designed by Unitree
 Robotics (company)", against the source url. Two sources for one edge are one fact with a list of
 values and urls. Adding, removing, retargeting or rescoping an edge, or moving it to another

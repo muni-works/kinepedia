@@ -1,6 +1,8 @@
 # What the Unitree G1 is made of, who designs each part, who supplies it and where it is built.
 # The robot's actuators and on-board parts stay in data/robots/unitree/g1.yaml; a component here
-# points at them with `parts`. See docs/graph.md and research/bom/unitree-g1/ for the reading notes.
+# points at them with `parts`. What Unitree's filings say of all its products or all its humanoids
+# is in _maker.yaml, entered there for this robot; its suppliers and plant are named here by id.
+# See docs/graph.md and research/bom/unitree-g1/ for the reading notes.
 schema_version: 0
 robot: unitree/g1
 sources:
@@ -30,24 +32,6 @@ sources:
     url: https://doc-cdn.unitree.com/11/815/en/11_815_en
     type: maker
     retrieved: 2026-12-08
-  sse_reply_1:
-    title: Unitree reply to the Shanghai Stock Exchange's first inquiry letter (8-1-1)
-    url: https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_OE27.pdf
-    type: filing
-    published: 2026-03-20
-    retrieved: 2026-12-08
-  sse_reply_2:
-    title: Unitree reply to the Shanghai Stock Exchange's second inquiry letter (8-1-2)
-    url: https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_BLK4.pdf
-    type: filing
-    published: 2026-03-20
-    retrieved: 2026-12-08
-  prospectus:
-    title: Unitree prospectus, STAR Market (688836)
-    url: http://static.cninfo.com.cn/finalpage/2026-08-14/1225472621.PDF
-    type: filing
-    published: 2026-08-14
-    retrieved: 2026-12-08
   fcc_internal_photos:
     title: FCC ID 2A5PE-YUSHU008, Internal Photos exhibit (Bay Area Compliance Laboratories, 11 pages)
     url: https://apps.fcc.gov/eas/GetApplicationAttachment.html?id=8087907
@@ -75,11 +59,7 @@ sources:
 
 nodes:
   # the maker
-  - id: unitree
-    kind: org
-    name: Unitree Robotics
-    vendor: unitree
-
+  
   # joints
   - id: joint-motor
     kind: component
@@ -117,7 +97,7 @@ nodes:
     kind: component
     group: computing
     name: Computers
-    parts: [chips/cpu, chips/jetson-orin-nx, chips/jetson-thor]
+    parts: [ chips/cpu, chips/jetson-orin-nx, chips/jetson-thor ]
   - id: storage
     kind: component
     group: computing
@@ -132,12 +112,12 @@ nodes:
     kind: component
     group: sensing
     name: Lidar
-    parts: [sensors/livox-mid-360, sensors/livox-mid-360s]
+    parts: [ sensors/livox-mid-360, sensors/livox-mid-360s ]
   - id: depth-camera
     kind: component
     group: sensing
     name: Depth camera
-    parts: [sensors/realsense-d435i]
+    parts: [ sensors/realsense-d435i ]
   - id: imu
     kind: component
     group: sensing
@@ -153,73 +133,9 @@ nodes:
     group: body
     name: Dexterous hands
     note: optional
-
-  # suppliers, each under the name its source prints
-  - id: yaoli
-    kind: org
-    name: 上海曜励电子科技有限公司
-    gloss: Shanghai Yaoli Electronic Technology
-  - id: yichuang
-    kind: org
-    name: 宁波一创金属科技有限公司
-    gloss: Ningbo Yichuang Metal Technology
-  - id: kaidafeng
-    kind: org
-    name: 深圳市凯达丰精密五金制品有限公司
-    gloss: Shenzhen Kaidafeng Precision Hardware
-  - id: tiandiao
-    kind: org
-    name: 浙江天雕精密制造有限公司
-    gloss: Zhejiang Tiandiao Precision Manufacturing
-    place: Deqing, Zhejiang, China
-    place_source:
-      url: https://www.tdjmzz.com/
-      quote: 地址：浙江省湖州市德清县新安镇中南高科运河智谷36-2栋
-      retrieved: 2026-12-09
-  - id: weijian
-    kind: org
-    name: 威健国际贸易（上海）有限公司
-    gloss: Weijian International Trading (Shanghai)
-    place: Shanghai, China
-    place_source:
-      url: https://www.weikeng.com.cn/danye_31_92.html
-      quote: 威健国际贸易(上海)有限公司 ... 上海市长宁区天山西路 1068号A栋8楼
-      retrieved: 2026-12-09
-  - id: ruifeng
-    kind: org
-    name: 杭州锐锋电子科技有限公司
-    gloss: Hangzhou Ruifeng Electronic Technology
-  - id: yinshi
-    kind: org
-    name: 北京因时机器人科技有限公司
-    gloss: Beijing Yinshi Robot Technology
-  - id: qiangnao
-    kind: org
-    name: 浙江强脑科技有限公司
-    gloss: Zhejiang Qiangnao Technology
-    place: Hangzhou, China
-    place_source:
-      url: https://www.brainco-hz.com/#/company/contact
-      quote: 浙江强脑科技有限公司 地址： ... 杭州市余杭区人工智能小镇1号楼 201
-      retrieved: 2026-12-09
-  - id: inspire
-    kind: org
-    name: Inspire Robotics
-    place: Beijing, China
-    place_source:
-      url: https://inspire-robots.com/about%20us/contactus/
-      quote: 北京因时科技股份有限公司创立于2016年，公司总部位于北京石景山
-      retrieved: 2026-12-09
   - id: brainco
     kind: org
     name: BrainCo
-
-  # where it is built
-  - id: guanshan-plant
-    kind: facility
-    name: Guanshan plant, Binjiang
-    place: Hangzhou, China
-    use: production, testing and storage
 
   # read from the FCC filing (2A5PE-YUSHU008); each is named by what is printed on it, since the
   # schema has no relation for "this maker's name is printed on the part" (research/bom/unitree-g1/regulatory.md)
@@ -260,7 +176,7 @@ edges:
     says: low-inertia, high-speed inner-rotor permanent magnet synchronous motor
     scope: model
     source: unitree_g1_page
-    quote: Joint motor Low inertia high-speed internal rotor PMSM
+    quote: Joint motor ... Low inertia high-speed internal rotor PMSM
   - from: joint-motor
     relation: designed_by
     to: unitree
@@ -268,31 +184,6 @@ edges:
     scope: model
     source: unitree_about_g1
     quote: The G1 joint adopts Unitree self-developed motor
-  - from: joint-motor
-    relation: designed_by
-    to: unitree
-    says: designed in-house, parts custom-bought, assembled in-house
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 电机自主设计研发，零部件定制采购，自主装配
-
-  - from: reducer
-    relation: designed_by
-    to: unitree
-    says: designed in-house, parts custom-bought, assembled in-house
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 减速器自主设计研发，零部件定制采购，自主装配
-  - from: reducer
-    relation: designed_by
-    to: unitree
-    says: planetary reducer with a tooth profile for the impacts a legged robot takes
-    scope: company
-    source: prospectus
-    at: p. 1-1-154
-    quote: 针对腿足机器人冲击工况的齿形优化的行星减速器
 
   - from: robot
     relation: contains
@@ -300,32 +191,7 @@ edges:
     says: two encoders on each joint
     scope: model
     source: unitree_g1_page
-    quote: Joint Encoder Dual encoder
-  - from: encoder
-    relation: designed_by
-    to: unitree
-    says: designed in-house; components bought, board assembly sent out; own software
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 自主设计研发，采购元器件、外协贴片组装，自主开 ... 编码器 ... 发设计功能软件
-  - from: encoder
-    relation: designed_by
-    to: unitree
-    says: two magnetic encoders
-    scope: company
-    source: prospectus
-    at: p. 1-1-155
-    quote: 双路磁编码
-
-  - from: driver
-    relation: designed_by
-    to: unitree
-    says: designed in-house; components bought, board assembly sent out; own software
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 自主设计研发，采购元器件、外协贴片组装，自主开 ... 驱动器 ... 发设计驱动软件
+    quote: Joint Encoder ... Dual encoder
 
   - from: robot
     relation: contains
@@ -333,7 +199,7 @@ edges:
     says: industrial-grade crossed roller bearings
     scope: model
     source: unitree_g1_page
-    quote: Joint output bearing Industrial grade crossed roller bearings
+    quote: Joint output bearing ... Industrial grade crossed roller bearings
 
   # ---- power
   - from: robot
@@ -343,145 +209,6 @@ edges:
     scope: model
     source: unitree_g1_page
     quote: Power Supply 13 string lithium battery ... Smart Battery (Quick Release) 9000mAh
-  - from: battery-pack
-    relation: designed_by
-    to: unitree
-    says: designed in-house, structural parts bought, assembled in-house, with its own battery management system
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 电池组件 ... 自主设计研发，采购结构件，自主装配，自主开发设 ... 计电池管理系统（BMS）
-  - from: battery-cells
-    relation: bought_in
-    says: cells are bought
-    note: the filing does not name the cell maker
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 电池电芯外购电芯
-
-  # ---- computing
-  - from: compute
-    relation: bought_in
-    says: a bought core board carrying Unitree's own system
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 计算模组外购核心板，集成自主开发的系统
-  - from: compute
-    relation: supplied_by
-    to: yaoli
-    says: core boards, working with Unitree for an international brand
-    note: the filing does not name the brand
-    scope: company
-    period: 2023 to 2024
-    source: sse_reply_1
-    at: p. 8-1-1-160
-    quote: 上海曜励电子科技有限公司 ... 作为某国际品牌进行合作 ... 核心板
-  - from: storage
-    relation: bought_in
-    says: storage modules are bought
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-131
-    quote: 存储模块外购存储模组
-  - from: electronics
-    relation: supplied_by
-    to: weijian
-    says: chips and MOSFETs, as a distributor
-    scope: company
-    period: January to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-160
-    quote: 威健国际贸易（上海）有限公司 ... 代理商芯片、MOS管等
-  - from: electronics
-    relation: processed_by
-    to: ruifeng
-    says: board assembly (SMT) and cable assemblies
-    scope: company
-    period: January to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-138
-    quote: 杭州锐锋电子科技有限公司351.47贴片、线材定制
-
-  # ---- sensing
-  - from: lidar
-    relation: bought_in
-    says: the G1 and H1 carry bought lidars of several models
-    scope: model
-    source: sse_reply_2
-    at: p. 8-1-2-11
-    quote: G1、H1系列人形机器人等产品 ... 采取了外购不同型号激光雷达的方案
-  - from: lidar
-    relation: bought_in
-    says: every lidar on a Unitree humanoid is bought
-    note: the filing redacts its lidar suppliers
-    scope: line
-    source: sse_reply_1
-    at: p. 8-1-1-133
-    quote: 公司人形机器人所使用的激光雷达均为外购款
-  - from: depth-camera
-    relation: bought_in
-    says: the H1 and G1 mainly carry bought cameras
-    scope: model
-    source: sse_reply_2
-    at: p. 8-1-2-11
-    quote: H1与G1系列人形机器人，公司主要采用外购相机的方案
-  - from: depth-camera
-    relation: supplied_by
-    to: yaoli
-    says: main supplier of bought cameras; it mainly distributes an international brand of depth camera
-    note: the filing does not name the brand
-    scope: company
-    period: 2022 to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-134
-    quote: 公司外购光学相机主要供应商为上海曜励电子科技有限公司，其主要代理某国际专业品牌深度相机
-  - from: imu
-    relation: designed_by
-    to: unitree
-    says: designed in-house; components bought, board assembly sent out
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-131
-    quote: 惯性测量单元自主设计研发，采购元器件、外协贴片组装
-
-  # ---- body
-  - from: structure
-    relation: designed_by
-    to: unitree
-    says: designed in-house, parts custom-bought, assembled in-house
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 机械结构自主设计研发，零部件定制采购，自主装配
-  - from: structure
-    relation: supplied_by
-    to: yichuang
-    says: shafts, links and planet carriers
-    scope: company
-    period: 2022 to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-157
-    quote: 宁波一创金属科技有限公司 ... 转轴、连杆、行星架等结构件
-  - from: structure
-    relation: supplied_by
-    to: kaidafeng
-    says: brackets and bearing-end arms
-    scope: company
-    period: January to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-157
-    quote: 深圳市凯达丰精密五金制品有限公司 ... 支架、轴承端力臂等结构件
-  - from: structure
-    relation: supplied_by
-    to: tiandiao
-    says: housings and planet carriers
-    scope: company
-    period: "2024"
-    source: sse_reply_1
-    at: p. 8-1-1-157
-    quote: 浙江天雕精密制造有限公司 ... 外壳、行星架等结构件
 
   - from: hand
     relation: designed_by
@@ -504,34 +231,6 @@ edges:
     scope: model
     source: unitree_brainco_hand
     quote: The G1 can be equipped with BrainCo's [2nd generation Dexterous Hand](https://www.brainco-hz.com/docs/revolimb-hand/en/revo2/parameters.html)
-  - from: hand
-    relation: supplied_by
-    to: yinshi
-    says: main supplier of bought hands
-    scope: line
-    period: 2024 to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-133
-    quote: 公司外购灵巧手的主要供应商为北京因时机器人科技有限公司
-  - from: hand
-    relation: supplied_by
-    to: qiangnao
-    says: a supplier of bought hands
-    scope: line
-    period: January to September 2025
-    source: sse_reply_1
-    at: pp. 8-1-1-133 and 163
-    quote: 公司外购灵巧手的主要供应商 ... 浙江强脑科技有限公司 ... 公司所采购灵巧手
-
-  # ---- where it is built
-  - from: robot
-    relation: made_at
-    to: guanshan-plant
-    says: production, testing and storage; one of Unitree's two main sites, both leased
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-246
-    quote: 公司现有生产经营场地均为租赁取得 ... 杭州市滨江区长河街道365号冠山数智产业园1、2、5、6、7号楼 ... 生产检测、仓储 ... 公司主要生产经营场所仅为上表列示的两处场地
 
   # ---- read from the FCC filing (2A5PE-YUSHU008, granted 2025-03-03)
   - from: robot

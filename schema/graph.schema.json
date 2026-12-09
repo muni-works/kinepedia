@@ -5,10 +5,12 @@
   "description": "What one robot is made of: its components, who designs and supplies them, and where it is built. Every edge carries the page it came from and a quote in the source's own language.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "robot", "sources", "nodes", "edges"],
+  "required": ["schema_version", "sources", "nodes", "edges"],
+  "oneOf": [{ "required": ["robot"] }, { "required": ["vendor"] }],
   "properties": {
     "schema_version": { "const": 0 },
     "robot": { "description": "The robot record this graph belongs to; the file sits at data/graph/<robot>.yaml.", "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" },
+    "vendor": { "description": "Instead of robot, in a maker's shared file (data/graph/<vendor>/_maker.yaml): the vendor whose robots draw on it. It holds sources, orgs, facilities and edges that carry applies_to; no components.", "type": "string", "pattern": "^[a-z0-9-]+$" },
     "sources": {
       "type": "object",
       "minProperties": 1,
@@ -82,7 +84,8 @@
           "source": { "type": "string" },
           "at": { "description": "Where in the source: a page number as printed.", "type": "string" },
           "quote": { "description": "Word for word, in the source's language. Separate cells of one table row with \" ... \".", "type": "string", "minLength": 1 },
-          "note": { "type": "string" }
+          "note": { "type": "string" },
+          "applies_to": { "description": "Only in a maker's shared file, and required there: the robots this edge is entered for. Each has a graph file of its own with the component the edge starts from, and the quote must hold for every one of them.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" } }
         }
       }
     }

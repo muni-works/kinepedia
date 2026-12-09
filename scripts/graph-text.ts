@@ -3,6 +3,7 @@
 // text that was read, not to whatever the page says today (drift is scripts/check-claims.mjs).
 //
 // Where: data/graph/<vendor>/<model>.yaml → research/bom/<vendor>-<model>/sources/<source id>.txt
+//        data/graph/<vendor>/_maker.yaml → research/bom/<vendor>/sources/<source id>.txt
 //
 // A saved file is a header of `key: value` lines, a line `---`, then one or more sections, each
 // opened by a line `==== <how the text was made> ====`. A PDF whose tables come out differently
@@ -24,17 +25,22 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { parse } from "yaml";
+import { isMakerFile } from "../src/lib/graph-merge.js";
 
 const root = resolve(import.meta.dirname, "..");
 const graphDir = join(root, "data", "graph");
 
 type Source = { url: string; retrieved?: string; extraction?: "text" | "image" };
 type Edge = { from: string; relation: string; to?: string; source: string; quote: string; at?: string; note?: string };
-type Graph = { robot: string; sources: Record<string, Source>; edges: Edge[] };
+type Graph = { robot?: string; sources: Record<string, Source>; edges: Edge[] };
 export type Saved = { header: Record<string, string>; sections: { how: string; text: string }[] };
 
 /** research/bom/<vendor>-<model>/sources for a graph file */
-export const textDir = (graphFile: string) => join(root, "research", "bom", relative(graphDir, graphFile).replace(/\.yaml$/, "").split("/").join("-"), "sources");
+export const textDir = (graphFile: string) => {
+  const id = relative(graphDir, graphFile).replace(/\.yaml$/, "");
+  // a maker's shared file keeps its text once, at research/bom/<vendor>/sources
+  return join(root, "research", "bom", isMakerFile(id) ? dirname(id) : id.split("/").join("-"), "sources");
+};
 
 const SECTION = /^==== (.+) ====$/;
 

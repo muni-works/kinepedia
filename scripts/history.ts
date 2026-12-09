@@ -15,8 +15,9 @@
 // git at build time: the repo's history may be rewritten and CI clones shallow.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { parse } from "yaml";
+import { MAKER_FILE, isMakerFile, withMaker } from "../src/lib/graph-merge.js";
 import { diff, facts, fileRecord, graphFacts, graphRobot, recordKey, sortSnapshot, splitKey, type HistoryEvent, type Snapshot } from "./history-core.js";
 
 const root = resolve(import.meta.dirname, "..");
@@ -44,6 +45,14 @@ const snapshotOf = (files: [string, string][]): Snapshot => {
     const rec = fileRecord(path, doc);
     if (rec) s[recordKey(rec.kind, rec.id)] = facts(rec.kind, doc);
   }
+  const makerOf = (path: string) => {
+    const text = files.find(([p]) => p === join(dirname(path), `${MAKER_FILE}.yaml`))?.[1];
+    try {
+      return text ? parse(text) : undefined;
+    } catch {
+      return undefined;
+    }
+  };
   // merged after every record is read, into the robot's own facts; a graph whose robot has no
   // record is left out (the validator refuses it anyway)
   for (const [path, text] of files) {
@@ -53,9 +62,11 @@ const snapshotOf = (files: [string, string][]): Snapshot => {
     } catch {
       continue;
     }
+    // a maker's shared file is not a robot's: its edges reach each robot through that robot's graph
+    if (isMakerFile(path)) continue;
     const robot = graphRobot(path, doc);
     const key = robot && recordKey("robot", robot);
-    if (key && s[key]) Object.assign(s[key], graphFacts(doc));
+    if (key && s[key]) Object.assign(s[key], graphFacts(withMaker(doc, makerOf(path))));
   }
   return sortSnapshot(s);
 };

@@ -6,6 +6,12 @@ renders with them as they are. Everything below is friction, not breakage.
 
 ## 1. Company and line edges are duplicated across robots (the big one)
 
+**Built, 2026-12-09:** `data/graph/unitree/_maker.yaml` now holds the filing edges once, with an
+explicit `applies_to` list per edge in place of the machine-readable period proposed below
+(`docs/graph.md`, "A maker's shared file"). The three G1 drifts listed here are fixed with it: the
+two prospectus edges are out of the G1 graph, table cells are joined with ` ... `, and Realman and
+the humanoid-camera line are entered for the G1 too. Findings 2 to 5 are still open.
+
 Of the H1's 36 edges, 27 come from R1/R2 and 25 of those are `scope: company` or `line`. 23 match
 an edge in g1.yaml on component, relation, target, source and scope. With them come 2 duplicated
 filing `sources` and 11 duplicated org/facility nodes (the maker, 9 suppliers, the plant). Two
@@ -85,5 +91,4 @@ instead of only in notes.
 - **Groups held.** joints / power / computing / sensing / body fit the H1 without change. The
   optional hand is still in `body` with `note: optional`.
 - **Quote checking.** Now done by the build (`scripts/graph-text.ts`) against `sources/`. The
-  two filings' text is kept once per robot, so it is duplicated between the G1 and the H1; a
-  maker-level file (finding 1) would hold it once.
+  two filings' text is kept once, with the maker's shared file.

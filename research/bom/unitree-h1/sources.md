@@ -23,10 +23,10 @@ do not.
 ## Saved text (`sources/`)
 
 One file per source key, each with a header saying where and how it was read. The four Unitree
-pages were fetched with plain `curl`. The two exchange replies are the same documents the G1 graph
-cites, so their saved text is a copy of `research/bom/unitree-g1/sources/` (read 2026-12-08,
-both `pdftotext` extractions: the layout text keeps a table row on one line, the plain text keeps
-a wrapped cell contiguous).
+pages were fetched with plain `curl`. The two exchange replies are cited from the maker's shared file
+(`data/graph/unitree/_maker.yaml`), and their saved text is at `research/bom/unitree/sources/`
+(read 2026-12-08, both `pdftotext` extractions: the layout text keeps a table row on one line, the
+plain text keeps a wrapped cell contiguous).
 
 The PDFs are not kept (3.2 MB and 1.6 MB); their URLs are in the graph's `sources`. Page numbers
 are the printed footers; in the layout text a page's footer comes after its content. R1 prints

@@ -1,8 +1,8 @@
 # What the Unitree H1 is made of, who designs each part, who supplies it and where it is built.
 # The robot's actuators and on-board parts stay in data/robots/unitree/h1.yaml; a component here
-# points at them with `parts`. See docs/graph.md and research/bom/unitree-h1/ for the reading notes.
-# The H1 went on sale in 2023 (sse_reply_1 p. 8-1-1-176), so filing rows from 2023 count here
-# that do not count for the G1; rows that end in 2022 are left out.
+# points at them with `parts`. What Unitree's filings say of all its products or all its humanoids
+# is in _maker.yaml, entered there for this robot; its suppliers and plant are named here by id.
+# See docs/graph.md and research/bom/unitree-h1/ for the reading notes.
 schema_version: 0
 robot: unitree/h1
 sources:
@@ -29,26 +29,10 @@ sources:
     page: https://support.unitree.com/home/en/H1_developer/FTP_Inspire_Hand
     type: maker
     retrieved: 2026-12-09
-  sse_reply_1:
-    title: Unitree reply to the Shanghai Stock Exchange's first inquiry letter (8-1-1)
-    url: https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_OE27.pdf
-    type: filing
-    published: 2026-03-20
-    retrieved: 2026-12-08
-  sse_reply_2:
-    title: Unitree reply to the Shanghai Stock Exchange's second inquiry letter (8-1-2)
-    url: https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_BLK4.pdf
-    type: filing
-    published: 2026-03-20
-    retrieved: 2026-12-08
 
 nodes:
   # the maker
-  - id: unitree
-    kind: org
-    name: Unitree Robotics
-    vendor: unitree
-
+  
   # joints
   - id: joint-motor
     kind: component
@@ -86,7 +70,7 @@ nodes:
     kind: component
     group: computing
     name: Computers
-    parts: [chips/intel-core-i5, chips/intel-core-i7, chips/jetson-orin-nx]
+    parts: [ chips/intel-core-i5, chips/intel-core-i7, chips/jetson-orin-nx ]
   - id: storage
     kind: component
     group: computing
@@ -101,12 +85,12 @@ nodes:
     kind: component
     group: sensing
     name: Lidar
-    parts: [sensors/livox-mid-360]
+    parts: [ sensors/livox-mid-360 ]
   - id: depth-camera
     kind: component
     group: sensing
     name: Depth camera
-    parts: [sensors/realsense-d435]
+    parts: [ sensors/realsense-d435 ]
   - id: imu
     kind: component
     group: sensing
@@ -122,62 +106,6 @@ nodes:
     group: body
     name: Dexterous hands
     note: optional
-
-  # suppliers, each under the name its source prints
-  - id: yaoli
-    kind: org
-    name: 上海曜励电子科技有限公司
-    gloss: Shanghai Yaoli Electronic Technology
-  - id: yichuang
-    kind: org
-    name: 宁波一创金属科技有限公司
-    gloss: Ningbo Yichuang Metal Technology
-  - id: kaidafeng
-    kind: org
-    name: 深圳市凯达丰精密五金制品有限公司
-    gloss: Shenzhen Kaidafeng Precision Hardware
-  - id: tiandiao
-    kind: org
-    name: 浙江天雕精密制造有限公司
-    gloss: Zhejiang Tiandiao Precision Manufacturing
-  - id: yujinkang
-    kind: org
-    name: 深圳市坪山新区裕进康五金制品厂
-    gloss: Shenzhen Pingshan Yujinkang Hardware Factory
-  - id: fudunlin
-    kind: org
-    name: 深圳市富顿林电子有限公司
-    gloss: Shenzhen Fudunlin Electronics
-  - id: weijian
-    kind: org
-    name: 威健国际贸易（上海）有限公司
-    gloss: Weijian International Trading (Shanghai)
-  - id: ruifeng
-    kind: org
-    name: 杭州锐锋电子科技有限公司
-    gloss: Hangzhou Ruifeng Electronic Technology
-  - id: yinshi
-    kind: org
-    name: 北京因时机器人科技有限公司
-    gloss: Beijing Yinshi Robot Technology
-  - id: qiangnao
-    kind: org
-    name: 浙江强脑科技有限公司
-    gloss: Zhejiang Qiangnao Technology
-  - id: realman
-    kind: org
-    name: 睿尔曼智能科技（北京）有限公司
-    gloss: Ruierman Intelligent Technology (Beijing)
-  - id: inspire
-    kind: org
-    name: Inspire Robotics
-
-  # where it is built
-  - id: guanshan-plant
-    kind: facility
-    name: Guanshan plant, Binjiang
-    place: Hangzhou, China
-    use: production, testing and storage
 
 edges:
   # ---- joints
@@ -195,23 +123,6 @@ edges:
     scope: model
     source: unitree_about_h1
     quote: The H1 robot uses the self-developed M107 joint motor by Unitree
-  - from: joint-motor
-    relation: designed_by
-    to: unitree
-    says: designed in-house, parts custom-bought, assembled in-house
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 电机自主设计研发，零部件定制采购，自主装配
-
-  - from: reducer
-    relation: designed_by
-    to: unitree
-    says: designed in-house, parts custom-bought, assembled in-house
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 减速器自主设计研发，零部件定制采购，自主装配
 
   - from: robot
     relation: contains
@@ -220,23 +131,6 @@ edges:
     scope: model
     source: unitree_about_h1
     quote: The M107 motor is also equipped with dual encoders
-  - from: encoder
-    relation: designed_by
-    to: unitree
-    says: designed in-house; components bought, board assembly sent out; own software
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 自主设计研发，采购元器件、外协贴片组装，自主开 ... 编码器 ... 发设计功能软件
-
-  - from: driver
-    relation: designed_by
-    to: unitree
-    says: designed in-house; components bought, board assembly sent out; own software
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 自主设计研发，采购元器件、外协贴片组装，自主开 ... 驱动器 ... 发设计驱动软件
 
   - from: robot
     relation: contains
@@ -261,172 +155,6 @@ edges:
     scope: model
     source: unitree_h1_page
     quote: "Battery capacity: 864Wh, quickly replaceable"
-  - from: battery-pack
-    relation: designed_by
-    to: unitree
-    says: designed in-house, structural parts bought, assembled in-house, with its own battery management system
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 电池组件 ... 自主设计研发，采购结构件，自主装配，自主开发设 ... 计电池管理系统（BMS）
-  - from: battery-cells
-    relation: bought_in
-    says: cells are bought
-    note: the filing does not name the cell maker
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 电池电芯外购电芯
-
-  # ---- computing
-  - from: compute
-    relation: bought_in
-    says: a bought core board carrying Unitree's own system
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 计算模组外购核心板，集成自主开发的系统
-  - from: compute
-    relation: supplied_by
-    to: yaoli
-    says: core boards, working with Unitree for an international brand
-    note: the filing does not name the brand
-    scope: company
-    period: 2023 to 2024
-    source: sse_reply_1
-    at: p. 8-1-1-160
-    quote: "上海曜励电子科技有限公司 ... 主要业务：代理销售电子产品 ... 合作背景：作为某国际品牌进行合作 ... 代理商 ... 核心板"
-  - from: storage
-    relation: bought_in
-    says: storage modules are bought
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-131
-    quote: 存储模块外购存储模组
-  - from: electronics
-    relation: supplied_by
-    to: weijian
-    says: chips and MOSFETs, as a distributor
-    scope: company
-    period: January to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-160
-    quote: "威健国际贸易（上海）有限公司 ... 主要业务：芯片等电子元器件贸易 ... 代理商 ... 芯片、MOS 管等"
-  - from: electronics
-    relation: processed_by
-    to: ruifeng
-    says: board assembly (SMT) and cable assemblies
-    note: listed again for 2024 and January to September 2025
-    scope: company
-    period: 2023 to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-138
-    quote: 杭州锐锋电子科技有限公司 ... 68.88 ... 贴片、线材定制
-
-  # ---- sensing
-  - from: lidar
-    relation: bought_in
-    says: the G1 and H1 series carry bought lidars of several models
-    scope: model
-    source: sse_reply_2
-    at: p. 8-1-2-11
-    quote: G1、H1 系列人形机器人等产品 ... 采取了外购不同型号激光雷达的方案
-  - from: lidar
-    relation: bought_in
-    says: every lidar on a Unitree humanoid is bought
-    note: the filing redacts its lidar suppliers
-    scope: line
-    source: sse_reply_1
-    at: p. 8-1-1-133
-    quote: 公司人形机器人所使用的激光雷达均为外购款
-  - from: depth-camera
-    relation: bought_in
-    says: the H1 and G1 series mainly carry bought cameras
-    scope: model
-    source: sse_reply_2
-    at: p. 8-1-2-11
-    quote: H1 与 G1 系列人形机器人，公司主要采用外购相机的方案
-  - from: depth-camera
-    relation: bought_in
-    says: every camera on a Unitree humanoid is bought
-    scope: line
-    source: sse_reply_1
-    at: p. 8-1-1-134
-    quote: 公司人形机器人所使用的光学相机均为外购款
-  - from: depth-camera
-    relation: supplied_by
-    to: yaoli
-    says: main supplier of bought cameras; it mainly distributes an international brand of depth camera
-    note: the filing does not name the brand
-    scope: company
-    period: 2022 to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-134
-    quote: 公司外购光学相机主要供应商为上海曜励电子科技有限公司，其主要代理某国际专业品牌深度相机
-  - from: imu
-    relation: designed_by
-    to: unitree
-    says: designed in-house; components bought, board assembly sent out
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-131
-    quote: 惯性测量单元自主设计研发，采购元器件、外协贴片组装
-
-  # ---- body
-  - from: structure
-    relation: designed_by
-    to: unitree
-    says: designed in-house, parts custom-bought, assembled in-house
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-130
-    quote: 机械结构自主设计研发，零部件定制采购，自主装配
-  - from: structure
-    relation: supplied_by
-    to: yichuang
-    says: shafts, links and planet carriers
-    scope: company
-    period: 2022 to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-157
-    quote: "宁波一创金属科技有限公司 ... 主要业务：金属产品的锻造及加工 ... 转轴、连杆、行星架等结构件"
-  - from: structure
-    relation: supplied_by
-    to: kaidafeng
-    says: brackets and bearing-end arms
-    scope: company
-    period: January to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-157
-    quote: "深圳市凯达丰精密五金制品有限公司 ... 主要业务：金属结构件的制造 ... 支架、轴承端力臂等结构件"
-  - from: structure
-    relation: supplied_by
-    to: tiandiao
-    says: housings and planet carriers
-    scope: company
-    period: "2024"
-    source: sse_reply_1
-    at: p. 8-1-1-157
-    quote: "浙江天雕精密制造有限公司 ... 主要业务：金属零件的加工制造 ... 外壳、行星架等结构件"
-  - from: structure
-    relation: supplied_by
-    to: yujinkang
-    says: shells and guards
-    note: listed again for 2022, before the H1 went on sale
-    scope: company
-    period: "2023"
-    source: sse_reply_1
-    at: p. 8-1-1-157
-    quote: "深圳市坪山新区裕进康五金制品厂 ... 主要业务：金属零件的加工制造 ... 壳体、护罩等结构件"
-  - from: structure
-    relation: supplied_by
-    to: fudunlin
-    says: planet carriers and shells
-    scope: company
-    period: "2023"
-    source: sse_reply_1
-    at: p. 8-1-1-157
-    quote: "深圳市富顿林电子有限公司 ... 主要业务：五金制品、电子产品的技术开发与销售 ... 行星架、壳体等结构件"
 
   - from: robot
     relation: contains
@@ -449,41 +177,3 @@ edges:
     scope: model
     source: unitree_inspire_dftp
     quote: The H1 can be equipped with the humanoid five-finger dexterous hand from [Inspire Robotics (RH56DFTP)]
-  - from: hand
-    relation: supplied_by
-    to: yinshi
-    says: main supplier of bought hands
-    scope: line
-    period: 2024 to September 2025
-    source: sse_reply_1
-    at: p. 8-1-1-133
-    quote: 公司外购灵巧手的主要供应商为北京因时机器人科技有限公司
-  - from: hand
-    relation: supplied_by
-    to: qiangnao
-    says: a supplier of bought hands
-    scope: line
-    period: January to September 2025
-    source: sse_reply_1
-    at: pp. 8-1-1-162 and 163
-    quote: 2024 年和 2025 年 1-9 月的灵巧手采购情况如下 ... 浙江强脑科技有限公司
-  - from: hand
-    relation: supplied_by
-    to: realman
-    says: a supplier of bought hands
-    note: "the table lists 5.66 (万元) and 2 in its 2024 columns"
-    scope: line
-    period: "2024"
-    source: sse_reply_1
-    at: pp. 8-1-1-162 and 163
-    quote: 2024 年和 2025 年 1-9 月的灵巧手采购情况如下 ... 睿尔曼智能科技（北京）有限公司
-
-  # ---- where it is built
-  - from: robot
-    relation: made_at
-    to: guanshan-plant
-    says: production, testing and storage; one of Unitree's two main sites, both leased
-    scope: company
-    source: sse_reply_1
-    at: p. 8-1-1-246
-    quote: 公司现有生产经营场地均为租赁取得 ... 杭州市滨江区长河街道 365 号冠山 ... 数智产业园 1、2、5、6、7 号楼 ... 生产检测、仓储 ... 公司主要生产经营场所仅为上表列示的两处场地

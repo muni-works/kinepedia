@@ -1,9 +1,10 @@
 import { readFileSync, readdirSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { Ajv } from "ajv";
 import addFormats from "ajv-formats";
 import { parse } from "yaml";
 import { checkGraphText } from "./graph-text.js";
+import { isMakerFile, withMaker } from "../src/lib/graph-merge.js";
 
 const root = resolve(import.meta.dirname, "..");
 const dataDir = resolve(process.argv[2] ?? join(root, "data", "actuators"));
@@ -219,59 +220,109 @@ const ENDS: Record<string, [string, string | null]> = {
   alternate_for: ["component", "component"],
 };
 let graphFailures = 0;
-for (const file of graphFiles) {
-  type G = {
-    robot: string;
-    sources: Record<string, { url: string; retrieved?: string }>;
-    nodes: { id: string; kind: string; parts?: string[]; vendor?: string; place?: string; place_source?: unknown; group?: string }[];
-    edges: { from: string; relation: string; to?: string; source: string; grade?: string; quote: string }[];
-  };
+type GNode = { id: string; kind: string; parts?: string[]; vendor?: string; place?: string; place_source?: unknown; group?: string };
+type GEdge = { from: string; relation: string; to?: string; source: string; grade?: string; quote: string; applies_to?: string[] };
+type G = { robot?: string; vendor?: string; sources: Record<string, { url: string; retrieved?: string }>; nodes: GNode[]; edges: GEdge[] };
+const readGraph = (file: string) => {
   const doc = parse(readFileSync(file, "utf8")) as G;
   const errors = validateGraph(doc) ? [] : (validateGraph.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
-  if (!errors.length) {
+  return { file, doc, errors, ok: !errors.length };
+};
+const graphDocs = graphFiles.map(readGraph);
+// a maker's shared file (<vendor>/_maker.yaml) is checked with the robots that draw on it
+const makerIn = (file: string) => graphDocs.find((g) => isMakerFile(g.file) && dirname(g.file) === dirname(file));
+const nodeErrors = (n: GNode) => {
+  const errors: string[] = [];
+  if (n.vendor && !vendorSlugs.has(n.vendor)) errors.push(`node "${n.id}": unknown vendor "${n.vendor}"`);
+  if (n.kind === "facility" && !(n.place && knownPlaces[n.place])) errors.push(`facility "${n.id}": place "${n.place}" has no entry in data/places.yaml`);
+  if (n.kind === "org" && n.place && !knownPlaces[n.place]) errors.push(`org "${n.id}": place "${n.place}" has no entry in data/places.yaml; run scripts/places.ts`);
+  if (n.kind === "org" && !!n.place !== !!n.place_source) errors.push(`org "${n.id}": a place needs a place_source, and a place_source a place`);
+  if (n.kind !== "org" && n.place_source) errors.push(`node "${n.id}": only an org takes place_source`);
+  if (n.kind !== "org" && n.kind !== "facility" && n.place) errors.push(`node "${n.id}": a ${n.kind} takes no place`);
+  return errors;
+};
+const sourceErrors = (doc: G) => {
+  const errors: string[] = [];
+  const known = new Set(Object.keys(doc.sources));
+  const used = new Set(doc.edges.map((e) => e.source));
+  doc.edges.forEach((e, i) => {
+    const at = `edges[${i}] (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""})`;
+    if (!known.has(e.source)) errors.push(`${at}: unknown source "${e.source}"`);
+    if (e.grade === "inferred") errors.push(`${at}: inferred edges are not published under data/`);
+  });
+  for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
+  return errors;
+};
+// the maker's nodes that some robot's edge, its own or a shared one, ends at
+const makerNodesUsed = new Map<string, Set<string>>();
+for (const { file, doc, errors, ok } of graphDocs) {
+  if (ok && isMakerFile(file)) {
+    const vendor = basename(dirname(file));
+    if (doc.vendor !== vendor) errors.push(`vendor "${doc.vendor}" does not match path (expected "${vendor}")`);
+    if (!vendorSlugs.has(vendor)) errors.push(`vendor "${vendor}" has no record`);
+    const seen = new Set<string>();
+    for (const n of doc.nodes) {
+      if (seen.has(n.id)) errors.push(`node "${n.id}" is defined twice`);
+      seen.add(n.id);
+      if (n.kind === "component") errors.push(`node "${n.id}": a maker's shared file holds no components; a component is a robot's`);
+      errors.push(...nodeErrors(n));
+    }
+    doc.edges.forEach((e, i) => {
+      const at = `edges[${i}] (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""})`;
+      if (!e.applies_to) return void errors.push(`${at}: an edge in a maker's shared file needs applies_to`);
+      if (e.to && !seen.has(e.to)) errors.push(`${at}: "${e.to}" is not a node of this file`);
+      for (const r of e.applies_to) {
+        const robot = graphDocs.find((g) => g.doc.robot === r && dirname(g.file) === dirname(file));
+        if (!robot) errors.push(`${at}: applies_to "${r}" has no graph file beside this one`);
+        else if (e.from !== "robot" && !robot.doc.nodes.some((n) => n.id === e.from && n.kind === "component")) errors.push(`${at}: ${r} has no component "${e.from}"`);
+      }
+    });
+    errors.push(...sourceErrors(doc), ...checkGraphText(file, doc));
+  } else if (ok) {
     const expected = relative(graphDir, file).replace(/\.yaml$/, "");
     if (doc.robot !== expected) errors.push(`robot "${doc.robot}" does not match path (expected "${expected}")`);
+    if (!doc.robot) errors.push("only a maker's shared file (_maker.yaml) takes `vendor` in place of `robot`");
     const robotFile = join(robotDir, `${doc.robot}.yaml`);
     const robot = robotFiles.includes(robotFile) ? (parse(readFileSync(robotFile, "utf8")) as Record<string, { part?: string }[] | undefined>) : null;
     if (!robot) errors.push(`robot "${doc.robot}" has no record`);
     const onBoard = new Set(["chips", "sensors", "models", "software"].flatMap((k) => (robot?.[k] ?? []).map((x) => x.part)));
+    for (const [i, e] of doc.edges.entries()) if (e.applies_to) errors.push(`edges[${i}]: applies_to belongs in a maker's shared file`);
+    // the robot's whole graph: its own file with the maker's edges entered for it
+    const maker = makerIn(file);
+    const whole = withMaker(doc, maker?.ok ? maker.doc : undefined);
+    const makerNodes = new Set(maker?.ok ? maker.doc.nodes.map((n) => n.id) : []);
     const kind = new Map<string, string>([["robot", "robot"]]);
+    for (const n of maker?.ok ? maker.doc.nodes : []) kind.set(n.id, n.kind);
     for (const n of doc.nodes) {
-      if (kind.has(n.id)) errors.push(`node "${n.id}" is defined twice`);
+      if (kind.has(n.id)) errors.push(makerNodes.has(n.id) ? `node "${n.id}" is already in the maker's shared file` : `node "${n.id}" is defined twice`);
       kind.set(n.id, n.kind);
       if (n.kind === "component" && !n.group) errors.push(`component "${n.id}" needs a group`);
       for (const p of n.parts ?? []) if (!onBoard.has(p)) errors.push(`node "${n.id}": part "${p}" is not on ${doc.robot}'s record`);
-      if (n.vendor && !vendorSlugs.has(n.vendor)) errors.push(`node "${n.id}": unknown vendor "${n.vendor}"`);
-      if (n.kind === "facility" && !(n.place && knownPlaces[n.place])) errors.push(`facility "${n.id}": place "${n.place}" has no entry in data/places.yaml`);
-      if (n.kind === "org" && n.place && !knownPlaces[n.place]) errors.push(`org "${n.id}": place "${n.place}" has no entry in data/places.yaml; run scripts/places.ts`);
-      if (n.kind === "org" && !!n.place !== !!n.place_source) errors.push(`org "${n.id}": a place needs a place_source, and a place_source a place`);
-      if (n.kind !== "org" && n.place_source) errors.push(`node "${n.id}": only an org takes place_source`);
-      if (n.kind !== "org" && n.kind !== "facility" && n.place) errors.push(`node "${n.id}": a ${n.kind} takes no place`);
+      errors.push(...nodeErrors(n));
     }
-    const known = new Set(Object.keys(doc.sources));
-    const used = new Set<string>();
     const touched = new Set<string>();
-    doc.edges.forEach((e, i) => {
-      const at = `edges[${i}] (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""})`;
-      used.add(e.source);
-      if (!known.has(e.source)) errors.push(`${at}: unknown source "${e.source}"`);
-      if (e.grade === "inferred") errors.push(`${at}: inferred edges are not published under data/`);
+    whole.edges.forEach((e, i) => {
+      const at = `${i < doc.edges.length ? `edges[${i}]` : "maker's edge"} (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""})`;
       const [from, to] = ENDS[e.relation];
       if (kind.get(e.from) !== from) errors.push(`${at}: from must be a ${from}`);
       if (to === null ? e.to !== undefined : !e.to || kind.get(e.to) !== to) errors.push(`${at}: ${to === null ? "takes no `to`" : `to must be a ${to}`}`);
       touched.add(e.from);
       if (e.to) touched.add(e.to);
     });
-    for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
+    if (maker) makerNodesUsed.set(maker.file, new Set([...(makerNodesUsed.get(maker.file) ?? []), ...[...touched].filter((id) => makerNodes.has(id))]));
+    errors.push(...sourceErrors(doc));
     // a component may stand with no edge if the record's parts name it; anything else must be joined
     for (const n of doc.nodes) if (!touched.has(n.id) && !n.parts?.length) errors.push(`node "${n.id}" has no edge`);
     errors.push(...checkGraphText(file, doc));
   }
-  if (errors.length) {
-    graphFailures++;
-    console.error(`✗ ${relative(root, file)}`);
-    for (const error of errors) console.error(`    ${error}`);
-  }
+}
+for (const g of graphDocs.filter((g) => g.ok && isMakerFile(g.file)))
+  for (const n of g.doc.nodes) if (!makerNodesUsed.get(g.file)?.has(n.id)) g.errors.push(`node "${n.id}" has no edge in any robot's graph`);
+for (const { file, errors } of graphDocs) {
+  if (!errors.length) continue;
+  graphFailures++;
+  console.error(`✗ ${relative(root, file)}`);
+  for (const error of errors) console.error(`    ${error}`);
 }
 if (graphFiles.length) console.log(`${graphFiles.length - graphFailures}/${graphFiles.length} graph files valid`);
 

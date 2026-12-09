@@ -3,6 +3,7 @@
 // parts are not entered twice: a component names them (`parts`) and they are read off the robot
 // record here. docs/graph.md says what goes in and how an edge is graded.
 import { parse } from "yaml";
+import { isMakerFile, withMaker } from "./graph-merge";
 import { actuators as actuatorRecords, vendorSlug, type RobotRecord, type RobotPart } from "./data";
 import { partById } from "./parts";
 import { places } from "./places";
@@ -36,7 +37,10 @@ const GROUPS: { key: Group; label: string }[] = [
 ];
 
 const files = import.meta.glob("../../data/graph/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
-const graphs = new Map(Object.values(files).map((raw) => parse(raw) as Graph).map((g) => [g.robot, g] as const));
+// a maker's shared file (<vendor>/_maker.yaml) is laid over each of its robots' own files
+const docs = Object.entries(files).map(([path, raw]) => ({ path, doc: parse(raw) as Graph & { vendor?: string } }));
+const makers = new Map(docs.filter((d) => isMakerFile(d.path)).map((d) => [d.doc.vendor!, d.doc] as const));
+const graphs = new Map(docs.filter((d) => !isMakerFile(d.path)).map(({ doc }) => [doc.robot, withMaker(doc, makers.get(doc.robot.split("/")[0]))] as const));
 export const graphOf = (robotId: string) => graphs.get(robotId);
 
 /** how sure an edge is: the maker says it, or a filing or datasheet shows it */
