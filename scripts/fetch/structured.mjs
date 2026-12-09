@@ -1,6 +1,7 @@
-// The product data many shops put in their pages for search engines (schema.org Product): a
-// <script type="application/ld+json"> block, or itemprop="price" microdata. One reader covers
-// WooCommerce, Magento, PrestaShop, BigCommerce and hand-built shops. docs/fetching.md.
+// The product data many shops put in their pages for search engines (schema.org Product) in a
+// <script type="application/ld+json"> block. One reader covers WooCommerce, Magento, PrestaShop,
+// BigCommerce and hand-built shops. itemprop="price" microdata is parsed by microOffers but not
+// used (Generation Robots' was on another tax basis than its page). docs/fetching.md.
 //
 // readOffers(url) → { currency, variants: [{ id, title, price, available, stock }] } or { error }
 //   price      a number in the page's currency
@@ -81,7 +82,7 @@ export const microOffers = (html) => {
 };
 
 export const readOffers = async (url) => {
-  const r = await get(url);
+  const r = await get(url, { maxAge: 0 }); // fresh: stock moves; the re-check reads this copy again
   if (!r.ok) return { error: r.skipped ?? `HTTP ${r.status}`, status: r.status };
   // JSON-LD only: microdata (Generation Robots) gave prices on another tax basis than the page's
   // own, and €0 for price-on-request robots, so it isn't read; microOffers stays for a later look

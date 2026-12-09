@@ -103,7 +103,7 @@ const newQuote = (page, oldQuote, oldAmount, newAmount, variantTitle) => {
 };
 
 const pageOf = async (url) => {
-  const r = await get(url, { maxAge: 0 });
+  const r = await get(url, { maxAge: 15 * 60 }); // the page-data reader's fresh copy, if it just read it
   if (!r.ok) return null;
   const text = htmlText(r.body);
   return { raw: text.replace(/\s+/g, " "), norm: norm(text) };
@@ -144,7 +144,7 @@ for (const file of files) {
       was: `${p.amount} ${p.currency}`,
     };
     const shopify = isShopifyUrl(src.url);
-    const prod = shopify ? await readProduct(src.url) : await readOffers(src.url);
+    const prod = shopify ? await readProduct(src.url, { maxAge: 0 }) : await readOffers(src.url);
     if (!shopify && prod.error && !prod.status && !/refused|robots/.test(prod.error)) {
       results.manual++; // no shop data, or none we trust: a news story, a maker's page, a price range
       if (prod.error !== "no shop data on the page") results.unread.push({ ...where, why: prod.error });
@@ -182,7 +182,7 @@ for (const file of files) {
   for (const { i, p, src, where, shopify, v, how, flag } of reads) {
     const tiers = shared.get(`${src.url}|${v.id}|${v.title}`) > 1;
     const page = await pageOf(src.url);
-    let stock = shopify ? nextStock(p.availability, v.available) : (v.stock ?? p.availability);
+    let stock = shopify ? nextStock(p.availability, v.available) : p.availability === "discontinued" ? p.availability : (v.stock ?? p.availability);
     // page data is one offer for the whole product, but a hand check may have read one option's
     // stock (CubeMars AK60-6: "Driver Board: NO" is out of stock while the page's offer is InStock)
     const handChecked = ["out_of_stock", "backorder", "preorder", "discontinued"].includes(p.availability);
