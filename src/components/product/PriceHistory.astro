@@ -1,0 +1,115 @@
+---
+// Price history: one row per store page whose price changed, with a step line from the first
+// price on record to the last day it was read (lib/price-history, from the change log). Each
+// store in its own currency; nothing is converted. Draws nothing until a price has moved.
+//   <PriceHistory kind="actuator" id={a.id} sources={a.sources} />
+import { priceHistory } from "../../lib/price-history";
+import { money } from "../../lib/price";
+import { host } from "../../lib/product";
+import type { Kind } from "../../lib/changes";
+
+interface Props {
+  kind: Kind;
+  id: string;
+  sources: Record<string, { url: string; retrieved: string }>;
+}
+const { kind, id, sources } = Astro.props;
+const W = 132;
+const H = 28;
+const day = (d: string) => Date.parse(`${d}T00:00:00Z`) / 86400000;
+
+const rows = priceHistory(kind, id, sources).map((s) => {
+  const t0 = day(s.steps[0].date);
+  const span = Math.max(1, day(s.end) - t0);
+  const lo = Math.min(...s.steps.map((p) => p.amount));
+  const hi = Math.max(...s.steps.map((p) => p.amount));
+  const x = (d: string) => 2 + ((day(d) - t0) / span) * (W - 4);
+  const y = (a: number) => (hi === lo ? H / 2 : 3 + (1 - (a - lo) / (hi - lo)) * (H - 6));
+  // a step line: across at the old price, then up or down at the day it changed
+  let d = `M${x(s.steps[0].date)} ${y(s.steps[0].amount)}`;
+  for (const p of s.steps.slice(1)) d += ` H${x(p.date)} V${y(p.amount)}`;
+  d += ` H${x(s.end)}`;
+  const first = s.steps[0];
+  const last = s.steps.at(-1)!;
+  return {
+    url: s.url,
+    store: host(s.url),
+    d,
+    dots: s.steps.map((p) => ({ cx: x(p.date), cy: y(p.amount) })),
+    endX: x(s.end),
+    endY: y(last.amount),
+    was: money(first.amount, s.currency),
+    now: money(last.amount, s.currency),
+    up: last.amount > first.amount,
+    label: `${host(s.url)}: ${s.steps.map((p) => `${money(p.amount, s.currency)} from ${p.date}`).join(", ")}; last read ${s.end}${s.several ? " (lowest of several prices on the page)" : ""}`,
+    span: `${first.date} to ${s.end}`,
+    several: s.several,
+  };
+});
+---
+
+{
+  rows.length > 0 && (
+    <div class="k-panel">
+      <div class="k-bar">Price history</div>
+      {rows.map((r) => (
+        <div class="k-dr ph-row">
+          <span>
+            <a class="k-a" href={r.url} rel="noopener nofollow">
+              {r.store}
+            </a>
+            <span class="sub">
+              {r.span}
+              {r.several && " · lowest on the page"}
+            </span>
+            <svg class="spark" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={r.label}>
+            <title>{r.label}</title>
+            <path d={r.d} fill="none" />
+            {r.dots.map((p) => (
+              <circle cx={p.cx} cy={p.cy} r="2" />
+            ))}
+            <circle class="end" cx={r.endX} cy={r.endY} r="2.5" />
+          </svg>
+          </span>
+          <span class="k-dv now">
+            <span class="was">{r.was}</span> → {r.now}
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .ph-row a {
+    text-decoration: none;
+  }
+  .sub {
+    display: block;
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+  .spark {
+    display: block;
+    margin-top: 4px;
+  }
+  .now {
+    white-space: nowrap;
+  }
+  .spark path {
+    stroke: var(--text);
+    stroke-width: 1.25;
+  }
+  .spark circle {
+    fill: var(--text);
+  }
+  .spark circle.end {
+    fill: var(--surface);
+    stroke: var(--text);
+    stroke-width: 1.25;
+  }
+  .was {
+    color: var(--label);
+    text-decoration: line-through;
+  }
+</style>

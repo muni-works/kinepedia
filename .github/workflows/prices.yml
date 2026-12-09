@@ -1,0 +1,61 @@
+name: prices
+
+# Weekly, and by hand: re-read every listing on a Shopify store (scripts/fetch/prices.mjs), log
+# what changed (npm run history) and open a pull request with the edits and the run's report.
+# Nothing lands on main without a person merging it. docs/fetching.md.
+#
+# Setup, once (repo settings):
+#   - Actions → General → Workflow permissions: allow GitHub Actions to create pull requests.
+#   - Optional but recommended: a fine-grained token or GitHub App token with contents and
+#     pull-requests write, saved as the secret DATA_PR_TOKEN. Pull requests opened with the
+#     default GITHUB_TOKEN don't trigger other workflows, so validate.yml won't run on them.
+on:
+  schedule:
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.DATA_PR_TOKEN || github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Re-read prices
+        run: node scripts/fetch/prices.mjs --report price-report.md
+      - name: Log the changes
+        run: npm run history
+      - name: Validate
+        run: npm run validate
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ secrets.DATA_PR_TOKEN || github.token }}
+        run: |
+          if git diff --quiet -- data; then
+            echo "nothing changed"
+            cat price-report.md >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="data/prices-$(date -u +%F-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data
+          git commit -m "prices: weekly re-check $(date -u +%F)"
+          git push -u origin "$branch"
+          gh pr create --title "Prices: weekly re-check $(date -u +%F)" --body-file price-report.md --base main --head "$branch"
+          cat price-report.md >> "$GITHUB_STEP_SUMMARY"
