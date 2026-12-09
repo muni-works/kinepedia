@@ -84,10 +84,6 @@ instead of only in notes.
   it had the same row.)
 - **Groups held.** joints / power / computing / sensing / body fit the H1 without change. The
   optional hand is still in `body` with `note: optional`.
-- **Quote checking.** Nothing in `validate.ts` checks a quote against text. For this file
-  `research/bom/unitree-h1/scripts/check-quotes.mjs` matches every quote against `raw/`
-  (whitespace stripped, split on ` ... `, pieces in order within 400 characters). PDF tables need
-  two extractions: `-layout` keeps a row together, plain keeps a wrapped cell together.
-  A durable check needs a convention for where raw text lives per source; `research/bom/<robot>/raw/`
-  with a map from source key to file is what this file used, and would repeat per robot unless the
-  filing text is also kept once per maker.
+- **Quote checking.** Now done by the build (`scripts/graph-text.ts`) against `sources/`. The
+  two filings' text is kept once per robot, so it is duplicated between the G1 and the H1; a
+  maker-level file (finding 1) would hold it once.

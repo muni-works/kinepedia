@@ -90,6 +90,9 @@ saying so.) Re-read a source by saving it again with a new `retrieved` in the gr
 
 - a source has no saved text, or its header's `url` or `retrieved` disagrees with the graph file;
 - a saved file belongs to no source the graph cites;
+- an edge cites a source read from photographs (`extraction: image`, such as an FCC internal
+  photos exhibit) without an `at` page and a `note` saying what was read. Such a source has no
+  text to save, so its quotes, the markings as printed, are not machine-checked;
 - an edge's `quote` is not in its source's saved text. The check ignores whitespace (PDF text
   breaks lines and pads table cells) and forgives nothing else: no case, width or punctuation
   folding. A quote of table cells joined with ` ... ` passes when each piece is there, in order,

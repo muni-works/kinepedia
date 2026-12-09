@@ -56,22 +56,6 @@ sources:
     extraction: image
     published: 2025-03-03
     retrieved: 2026-12-09
-  fcc_antenna_rainsun:
-    title: FCC ID 2A5PE-YUSHU008, Antenna Specification exhibit (RainSun AN9520 datasheet)
-    url: https://apps.fcc.gov/eas/GetApplicationAttachment.html?id=8087909
-    page: https://apps.fcc.gov/oetcf/eas/reports/ViewExhibitReport.cfm?mode=Exhibits&RequestTimeout=500&calledFromFrame=N&application_id=MrtrGbExl8BsNL6EANXLaA%3D%3D&fcc_id=2A5PE-YUSHU008
-    type: filing
-    extraction: text
-    published: 2025-03-03
-    retrieved: 2026-12-09
-  fcc_antenna_molex:
-    title: FCC ID 2A5PE-YUSHU008, Antenna Specification exhibit (Molex 2.4/5 GHz SMT chip antenna)
-    url: https://apps.fcc.gov/eas/GetApplicationAttachment.html?id=8087893
-    page: https://apps.fcc.gov/oetcf/eas/reports/ViewExhibitReport.cfm?mode=Exhibits&RequestTimeout=500&calledFromFrame=N&application_id=aAt3pEClPv20RqyhZ8DSyQ%3D%3D&fcc_id=2A5PE-YUSHU008
-    type: filing
-    extraction: text
-    published: 2025-03-03
-    retrieved: 2026-12-09
 
 nodes:
   # the maker
@@ -247,10 +231,6 @@ nodes:
     kind: component
     group: computing
     name: RainSun chip antenna
-  - id: molex-antenna
-    kind: component
-    group: computing
-    name: Molex 2.4/5 GHz chip antenna
 
 edges:
   # ---- joints
@@ -588,20 +568,3 @@ edges:
     at: p. 11
     quote: Rainsun
     note: read from the photo on page 11 of 11, where the test lab boxes this part and captions the page "BT Antenna"
-  - from: robot
-    relation: contains
-    to: rainsun-antenna
-    says: the filed antenna specification is RainSun's AN9520 multilayer chip antenna
-    scope: model
-    source: fcc_antenna_rainsun
-    at: p. 1 of 9
-    quote: AN9520 Multilayer Chip Antenna
-  - from: robot
-    relation: contains
-    to: molex-antenna
-    says: the filed antenna specification is Molex's 2.4/5 GHz SMT chip antenna
-    scope: model
-    source: fcc_antenna_molex
-    at: p. 1 of 20
-    quote: Molex 2.4/5 GHz SMT Chip Antenna
-    note: rests only on this datasheet being filed as an antenna specification for the G1; no part marked Molex is legible in the internal photos

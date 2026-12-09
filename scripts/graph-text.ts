@@ -28,8 +28,8 @@ import { parse } from "yaml";
 const root = resolve(import.meta.dirname, "..");
 const graphDir = join(root, "data", "graph");
 
-type Source = { url: string; retrieved?: string };
-type Edge = { from: string; relation: string; to?: string; source: string; quote: string };
+type Source = { url: string; retrieved?: string; extraction?: "text" | "image" };
+type Edge = { from: string; relation: string; to?: string; source: string; quote: string; at?: string; note?: string };
 type Graph = { robot: string; sources: Record<string, Source>; edges: Edge[] };
 export type Saved = { header: Record<string, string>; sections: { how: string; text: string }[] };
 
@@ -84,7 +84,11 @@ export const checkGraphText = (graphFile: string, doc: Graph): string[] => {
   const dir = textDir(graphFile);
   const rel = (f: string) => relative(root, f);
   const saved = new Map<string, Saved>();
+  // a source read from photographs (`extraction: image`) has no text to save: its quotes are the
+  // markings as printed, each edge says the page and that it was read from a photo
+  const images = new Set(Object.entries(doc.sources).filter(([, s]) => s.extraction === "image").map(([id]) => id));
   for (const [id, src] of Object.entries(doc.sources)) {
+    if (images.has(id)) continue;
     const file = join(dir, `${id}.txt`);
     if (!existsSync(file)) {
       errors.push(`source "${id}" has no saved text at ${rel(file)}; save it with scripts/graph-text.ts`);
@@ -106,6 +110,8 @@ export const checkGraphText = (graphFile: string, doc: Graph): string[] => {
     for (const f of readdirSync(dir).filter((f) => f.endsWith(".txt")))
       if (!(basename(f, ".txt") in doc.sources)) errors.push(`${rel(join(dir, f))}: saved text for a source the graph doesn't cite`);
   doc.edges.forEach((e, i) => {
+    if (images.has(e.source) && !(e.at && e.note))
+      errors.push(`edges[${i}] (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""}): "${e.source}" is read from photos, so the edge needs \`at\` (the page) and a \`note\` saying what was read`);
     const s = saved.get(e.source);
     if (!s) return;
     if (!s.sections.some((sec) => quoted(e.quote, sec.text)))
@@ -164,7 +170,8 @@ const save = (args: string[]) => {
     `document: ${type}, ${statSync(input).size} bytes, sha256 ${createHash("sha256").update(bytes).digest("hex")}`,
   ];
   // a section line inside the text itself would split it; none is expected, but refuse rather than guess
-  for (const s of sections) if (s.text.split("\n").some((l) => SECTION.test(l) || l === "---")) throw new Error("the text has a line that looks like a section marker");
+  // (a `---` line in the text is harmless: only the first one, which ends the header, is read as one)
+  for (const s of sections) if (s.text.split("\n").some((l) => SECTION.test(l))) throw new Error("the text has a line that looks like a section marker");
   const out = join(textDir(graphFile), `${id}.txt`);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, [...header, "---", ...sections.flatMap((s) => [`==== ${s.how} ====`, s.text.replace(/\n+$/, "")]), ""].join("\n"));

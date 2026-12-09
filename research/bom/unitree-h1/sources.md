@@ -1,10 +1,8 @@
 # Unitree H1 bill of materials: reading notes
 
 Research session: 2026-12-09. The graph is `data/graph/unitree/h1.yaml`. Every quote in it is
-found in the raw text under `raw/` by `node research/bom/unitree-h1/scripts/check-quotes.mjs
-data/graph/unitree/h1.yaml`: whitespace stripped on both sides, the quote split on ` ... `, the
-pieces in order with each starting within 400 characters of the one before, in one extraction of
-the source. Translations are mine.
+checked by the build against the saved text under `sources/` (`scripts/graph-text.ts`, rules in
+`docs/graph.md`). Translations are mine.
 
 ## Why the H1 and not the Go2
 
@@ -22,16 +20,13 @@ R1 p. 8-1-1-176, table of release and sale dates: "H1 ... 2023 年发布、2023 
 rows for 2023 count for the H1 (they do not for the G1, on sale 2024), and rows that end in 2022
 do not.
 
-## Raw text kept (`raw/`)
+## Saved text (`sources/`)
 
-| Source key | File | What | How |
-|---|---|---|---|
-| `sse_reply_1` | `sse-reply-1.layout.txt`, `sse-reply-1.txt` | R1, first inquiry reply (8-1-1), 283 pp. | `curl -sL` the PDF, then `pdftotext -layout` and plain `pdftotext` (poppler). The layout text keeps a table row on one line; the plain text keeps a wrapped cell (a long company name) contiguous. |
-| `sse_reply_2` | `sse-reply-2.layout.txt`, `sse-reply-2.txt` | R2, second inquiry reply (8-1-2), 45 pp. | same |
-| `unitree_about_h1` | `about-h1.md` | About H1 (doc-cdn 10/166), served as markdown | `curl -sL`, saved as served |
-| `unitree_inspire_dfx` | `inspire-rh56dfx.md` | H1 Dexterous Hand page (doc-cdn 10/200) | same |
-| `unitree_inspire_dftp` | `inspire-rh56dftp.md` | H1 RH56DFTP Inspire Hand page (doc-cdn 10/302) | same |
-| `unitree_h1_page` | `h1-page.txt` | unitree.com/h1/ (EN) | `curl -sL`, scripts and styles removed, tags turned into line breaks, entities unescaped |
+One file per source key, each with a header saying where and how it was read. The four Unitree
+pages were fetched with plain `curl`. The two exchange replies are the same documents the G1 graph
+cites, so their saved text is a copy of `research/bom/unitree-g1/sources/` (read 2026-12-08,
+both `pdftotext` extractions: the layout text keeps a table row on one line, the plain text keeps
+a wrapped cell contiguous).
 
 The PDFs are not kept (3.2 MB and 1.6 MB); their URLs are in the graph's `sources`. Page numbers
 are the printed footers; in the layout text a page's footer comes after its content. R1 prints
