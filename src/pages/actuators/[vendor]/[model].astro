@@ -16,6 +16,7 @@ import { actuatorDownloads, actuatorExtras, actuatorVersions, closestInDensity, 
 import ProductTop from "../../../components/product/ProductTop.astro";
 import Gallery from "../../../components/product/Gallery.astro";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
+import PriceHistory from "../../../components/product/PriceHistory.astro";
 import Sources from "../../../components/product/Sources.astro";
 import History from "../../../components/product/History.astro";
 import EditLine from "../../../components/product/EditLine.astro";
@@ -143,6 +144,7 @@ const path = `data/actuators/${a.id}.yaml`;
   <Section title="Datasheet" id="datasheet" />
   <Datasheet groups={sheet}>
     <LinkPanel title="Where to buy" rows={sellers} />
+    <PriceHistory kind="actuator" id={a.id} sources={a.sources} />
     <LinkPanel title="Downloads" rows={actuatorDownloads(a)} />
     {
       uses.length > 0 && (
