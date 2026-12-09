@@ -1,0 +1,236 @@
+// A robot's bill of materials graph (data/graph/<robot>.yaml, schema/graph.schema.json): what it
+// is made of, who designs and supplies each part and where it is built. The robot's on-board
+// parts are not entered twice: a component names them (`parts`) and they are read off the robot
+// record here. docs/graph.md says what goes in and how an edge is graded.
+import { parse } from "yaml";
+import type { RobotRecord, RobotPart } from "./data";
+import { partById } from "./parts";
+import { places } from "./places";
+import { actuatorHref, partHref, vendorHref } from "./routes";
+
+export type GraphSource = { title: string; url: string; page?: string; type: "maker" | "filing"; extraction?: "text" | "image"; published?: string; retrieved: string };
+export type GraphNode = {
+  id: string;
+  kind: "component" | "org" | "facility";
+  name: string;
+  gloss?: string;
+  group?: Group;
+  parts?: string[];
+  note?: string;
+  vendor?: string;
+  place?: string;
+  use?: string;
+};
+export type Relation = "contains" | "designed_by" | "supplied_by" | "processed_by" | "bought_in" | "made_at" | "alternate_for";
+export type Scope = "model" | "line" | "company";
+export type GraphEdge = { from: string; relation: Relation; to?: string; says: string; scope: Scope; period?: string; grade?: "inferred"; source: string; at?: string; quote: string; note?: string };
+export type Graph = { robot: string; sources: Record<string, GraphSource>; nodes: GraphNode[]; edges: GraphEdge[] };
+
+type Group = "joints" | "power" | "computing" | "sensing" | "body";
+const GROUPS: { key: Group; label: string }[] = [
+  { key: "joints", label: "Joints" },
+  { key: "power", label: "Power" },
+  { key: "computing", label: "Computing" },
+  { key: "sensing", label: "Sensing" },
+  { key: "body", label: "Body" },
+];
+
+const files = import.meta.glob("../../data/graph/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const graphs = new Map(Object.values(files).map((raw) => parse(raw) as Graph).map((g) => [g.robot, g] as const));
+export const graphOf = (robotId: string) => graphs.get(robotId);
+
+/** how sure an edge is: the maker says it, or a filing or datasheet shows it */
+export type Grade = "stated" | "documented" | "reported";
+export const GRADE_LABEL: Record<Grade, string> = { stated: "stated by the maker", documented: "documented in a filing", reported: "from a third party" };
+const gradeOf = (type: string): Grade => (type === "filing" ? "documented" : "stated");
+
+/** one thing a source says about a component, as the page prints it */
+export type Entry = {
+  /** the named thing: a part, a company; absent when the source names none */
+  name?: string;
+  /** an org's name in Latin letters, beside the name its source prints */
+  gloss?: string;
+  href?: string;
+  says: string;
+  grade: Grade;
+  /** what the source speaks about, when it is wider than this robot: "all Unitree humanoids" */
+  scope?: string;
+  period?: string;
+  /** the source: a letter into this section's list, or a number into the page's Sources */
+  ref: string;
+  refHref: string;
+  quote: string;
+  /** ours, not the source's: what the source leaves out */
+  note?: string;
+};
+export type ComponentRow = { id: string; name: string; note?: string; is: Entry[]; design: Entry[]; supply: Entry[] };
+export type FigureNode = { id: string; label: string; sub?: string; x: number; y: number; href?: string };
+/** a link's line: its grade, or "in" for a part's place in the robot */
+export type FigureLink = { from: string; to: string; grade: Grade | "in"; d: string };
+export type GraphView = {
+  groups: { label: string; rows: ComponentRow[] }[];
+  built: (Entry & { place?: string })[];
+  sources: { letter: string; title: string; href: string; meta: string }[];
+  figure: { w: number; h: number; robotY: number; orgs: FigureNode[]; parts: (FigureNode & { group?: string })[]; links: FigureLink[]; unnamed: FigureNode[] };
+  counts: { named: number; components: number };
+};
+
+const letter = (i: number) => String.fromCharCode(97 + i);
+
+export const graphView = (rec: RobotRecord, vendorName: string): GraphView | null => {
+  const g = graphOf(rec.id);
+  if (!g) return null;
+  const node = new Map(g.nodes.map((n) => [n.id, n] as const));
+  const letters = new Map(Object.keys(g.sources).map((k, i) => [k, letter(i)] as const));
+  const scopeText = (s: Scope) => (s === "model" ? undefined : s === "line" ? `all ${vendorName} ${rec.type.replace("_", " ")}s` : `${vendorName}, all products`);
+
+  const entry = (e: GraphEdge): Entry => {
+    const to = e.to ? node.get(e.to) : undefined;
+    const named = to && to.kind === "org" && !to.vendor ? to : undefined;
+    return {
+      name: named?.name ?? (to?.kind === "facility" ? to.name : undefined),
+      gloss: named?.gloss,
+      says: e.says,
+      grade: gradeOf(g.sources[e.source].type),
+      scope: scopeText(e.scope),
+      period: e.period,
+      ref: letters.get(e.source)!,
+      refHref: `#chain-source-${letters.get(e.source)}`,
+      quote: e.at ? `${e.quote} (${e.at})` : e.quote,
+      note: e.note,
+    };
+  };
+
+  // the robot record's own on-board entries, for the components that point at them
+  const recordSources = Object.keys(rec.sources);
+  const onBoard = (["chips", "sensors", "models", "software"] as const).flatMap((k) => rec[k] ?? []);
+  const fromRecord = (ids: string[]): Entry[] =>
+    ids.flatMap((id) =>
+      onBoard
+        .filter((x: RobotPart) => x.part === id)
+        .map((x) => {
+          const n = recordSources.indexOf(x.source) + 1;
+          return {
+            name: partById.get(id)?.name ?? x.label,
+            href: partHref(id),
+            says: x.where ?? "",
+            grade: (rec.sources[x.source]?.type === "vendor" ? "stated" : "reported") as Grade,
+            ref: String(n),
+            refHref: `#source-${n}`,
+            quote: x.quote,
+          };
+        }),
+    );
+
+  const components = g.nodes.filter((n) => n.kind === "component");
+  const row = (n: GraphNode): ComponentRow => {
+    const out = g.edges.filter((e) => e.from === n.id);
+    return {
+      id: n.id,
+      name: n.name,
+      note: n.note,
+      is: [...g.edges.filter((e) => e.relation === "contains" && e.to === n.id).map(entry), ...fromRecord(n.parts ?? [])],
+      design: out.filter((e) => e.relation === "designed_by" || e.relation === "bought_in").map(entry),
+      supply: out.filter((e) => e.relation === "supplied_by" || e.relation === "processed_by").map(entry),
+    };
+  };
+  // the actuators on the robot record lead the joints: the whole unit the rows below take apart
+  const actuators: ComponentRow | null = rec.actuators?.length
+    ? {
+        id: "actuators",
+        name: "Joint actuators",
+        is: rec.actuators.map((x) => {
+          const n = recordSources.indexOf(x.source) + 1;
+          return { name: x.label, href: x.actuator ? actuatorHref(x.actuator) : undefined, says: x.where ?? "", grade: (rec.sources[x.source]?.type === "vendor" ? "stated" : "reported") as Grade, ref: String(n), refHref: `#source-${n}`, quote: x.quote };
+        }),
+        design: [],
+        supply: [],
+      }
+    : null;
+  const groups = GROUPS.map(({ key, label }) => ({ label, rows: [...(key === "joints" && actuators ? [actuators] : []), ...components.filter((n) => n.group === key).map(row)] })).filter((x) => x.rows.length);
+
+  const built = g.edges
+    .filter((e) => e.relation === "made_at")
+    .map((e) => {
+      const f = node.get(e.to!)!;
+      const p = f.place ? places[f.place] : undefined;
+      return { ...entry(e), place: p ? `${p.name}, ${p.country}` : undefined };
+    });
+
+  const sources = Object.entries(g.sources).map(([k, s]) => ({
+    letter: letters.get(k)!,
+    title: s.title,
+    href: s.page ?? s.url,
+    meta: [s.type === "filing" ? "filing" : "maker", s.published && `published ${s.published}`, `read ${s.retrieved}`].filter(Boolean).join(" · "),
+  }));
+
+  // ---- the figure: who (left) → part (middle) → the robot (right)
+  const ROW = 30;
+  const GAP = 14;
+  const W = 960;
+  const X = { org: 300, partL: 400, partR: 600, robot: 760 };
+  let y = 20;
+  const partY = new Map<string, number>();
+  const parts: GraphView["figure"]["parts"] = [];
+  for (const grp of groups) {
+    for (const r of grp.rows) {
+      partY.set(r.id, y);
+      parts.push({ id: r.id, label: r.name, x: X.partL, y, group: r === grp.rows[0] ? grp.label : undefined });
+      y += ROW;
+    }
+    y += GAP;
+  }
+  const partsH = y - GAP;
+
+  // the left column: the maker, each named supplier, and one "not named" stub per bought-in part
+  type Left = { id: string; label: string; sub?: string; href?: string; to: { part: string; grade: Grade }[] };
+  const left = new Map<string, Left>();
+  const strongest = (a: Grade, b: Grade): Grade => (a === "stated" || b === "stated" ? "stated" : "documented");
+  const join = (l: Left, part: string, grade: Grade) => {
+    const had = l.to.find((t) => t.part === part);
+    if (had) had.grade = strongest(had.grade, grade);
+    else l.to.push({ part, grade });
+  };
+  // the parts the robot record names, each a name on the left
+  for (const n of components)
+    for (const e of fromRecord(n.parts ?? [])) {
+      const id = `part-${n.id}-${e.name}`;
+      if (!left.has(id)) left.set(id, { id, label: e.name!, href: e.href, to: [] });
+      join(left.get(id)!, n.id, e.grade === "reported" ? "documented" : e.grade);
+    }
+  for (const e of g.edges) {
+    if (!partY.has(e.from)) continue;
+    const grade = gradeOf(g.sources[e.source].type);
+    if (e.relation === "bought_in") {
+      // a part with a named seller needs no stub
+      if (g.edges.some((x) => x.from === e.from && x.relation === "supplied_by") || node.get(e.from)?.parts?.length) continue;
+      const id = `unnamed-${e.from}`;
+      if (!left.has(id)) left.set(id, { id, label: "bought, seller not named", to: [] });
+      join(left.get(id)!, e.from, grade);
+      continue;
+    }
+    if (!e.to || !["designed_by", "supplied_by", "processed_by"].includes(e.relation)) continue;
+    const o = node.get(e.to)!;
+    if (!left.has(o.id)) left.set(o.id, { id: o.id, label: o.gloss ?? o.name, href: o.vendor ? vendorHref(o.vendor) : undefined, to: [] });
+    join(left.get(o.id)!, e.from, grade);
+  }
+  // order the left column by where its parts sit, so links cross as little as they can
+  const mean = (l: Left) => l.to.reduce((s, t) => s + partY.get(t.part)!, 0) / l.to.length;
+  const lefts = [...left.values()].sort((a, b) => mean(a) - mean(b));
+  const leftStep = Math.max(22, (partsH - 20) / Math.max(1, lefts.length - 1));
+  const leftY = new Map(lefts.map((l, i) => [l.id, 20 + i * leftStep] as const));
+  const h = Math.max(partsH, 20 + (lefts.length - 1) * leftStep) + 20;
+  const curve = (x1: number, y1: number, x2: number, y2: number) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+  const links: FigureLink[] = lefts.flatMap((l) => l.to.map((t) => ({ from: l.id, to: t.part, grade: t.grade, d: curve(X.org + 8, leftY.get(l.id)!, X.partL, partY.get(t.part)!) })));
+  const robotY = partsH / 2;
+  for (const p of parts) links.push({ from: p.id, to: "robot", grade: "in", d: curve(X.partR, p.y, X.robot, robotY) });
+
+  const figNode = (l: Left): FigureNode => ({ id: l.id, label: l.label, sub: l.sub, x: X.org, y: leftY.get(l.id)!, href: l.href });
+  return {
+    groups,
+    built,
+    sources,
+    figure: { w: W, h, robotY, orgs: lefts.filter((l) => !l.id.startsWith("unnamed-")).map(figNode), unnamed: lefts.filter((l) => l.id.startsWith("unnamed-")).map(figNode), parts, links },
+    counts: { named: lefts.filter((l) => !l.id.startsWith("unnamed-")).length, components: components.length },
+  };
+};

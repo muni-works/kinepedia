@@ -1,0 +1,379 @@
+---
+// A robot's supply chain (lib/graph, data/graph/<robot>.yaml): a figure of who designs and
+// supplies each part, then the same as cards, one per group of parts, with every claim's grade, scope and source, the
+// plant it is built in, and the sources this section cites. Nothing is drawn for a robot with
+// no graph on file. A cell with nothing on record is the muted dot.
+//   <SupplyChain record={rec} name={robot.name} vendor={vendorName} />
+import Section from "../kit/Section.astro";
+import { graphView, GRADE_LABEL, type Entry } from "../../lib/graph";
+import type { RobotRecord } from "../../lib/data";
+import { editHref } from "../../lib/wiki";
+
+interface Props {
+  record: RobotRecord;
+  name: string;
+  vendor: string;
+}
+const { record, name, vendor } = Astro.props;
+const view = graphView(record, vendor);
+const f = view?.figure;
+const cols: { key: "is" | "design" | "supply"; label: string }[] = [
+  { key: "is", label: `On the ${name}` },
+  { key: "design", label: "Design" },
+  { key: "supply", label: "Supplied or processed by" },
+];
+const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
+---
+
+{
+  view && f && (
+    <>
+      <Section title="Supply chain" id="supply-chain" note="who designs, supplies and builds each part, as the sources say" link={{ label: "Add a source ↗", href: editHref(`data/graph/${record.id}.yaml`) }} />
+
+      <section class="k-panel chain">
+        <div class="k-bar">
+          Who makes what
+          <span class="k-bar-note">hover a name to trace it</span>
+        </div>
+        <div class="scroll">
+          <svg viewBox={`0 0 ${f.w} ${f.h}`} role="img" aria-label={`Suppliers of the ${name}, by part. The table below says the same.`}>
+            <g class="links">
+              {f.links.map((l) => (
+                <path d={l.d} class={l.grade} data-from={l.from} data-to={l.to} />
+              ))}
+            </g>
+            {f.orgs.map((o) => (
+              <g class="node org" data-id={o.id}>
+                <circle cx={o.x + 8} cy={o.y} r="3" />
+                {o.href ? (
+                  <a href={o.href}>
+                    <text x={o.x} y={o.y} text-anchor="end" dominant-baseline="central">{o.label}</text>
+                  </a>
+                ) : (
+                  <text x={o.x} y={o.y} text-anchor="end" dominant-baseline="central">{o.label}</text>
+                )}
+              </g>
+            ))}
+            {f.unnamed.map((o) => (
+              <g class="node unnamed" data-id={o.id}>
+                <circle cx={o.x + 8} cy={o.y} r="3" />
+                <text x={o.x} y={o.y} text-anchor="end" dominant-baseline="central">{o.label}</text>
+              </g>
+            ))}
+            {f.parts.map((p) => (
+              <g class="node part" data-id={p.id}>
+                <rect x={p.x} y={p.y - 11} width="200" height="22" />
+                <text x={p.x + 10} y={p.y} dominant-baseline="central">{p.label}</text>
+              </g>
+            ))}
+            <g class="node robot" data-id="robot">
+              <rect x="760" y={f.robotY - 22} width="180" height="44" />
+              <text x="850" y={f.robotY - 7} text-anchor="middle" dominant-baseline="central" class="big">{name}</text>
+              <text x="850" y={f.robotY + 10} text-anchor="middle" dominant-baseline="central" class="sub">{view.built[0]?.place ? `built in ${view.built[0].place.split(",")[0]}` : vendor}</text>
+            </g>
+          </svg>
+        </div>
+        <p class="key k-lbl">
+          <span><i class="ln stated" /> stated by the maker</span>
+          <span><i class="ln documented" /> documented in a filing</span>
+          <span><i class="ln in" /> part of the robot</span>
+        </p>
+      </section>
+
+      {view.groups.map((g) => (
+        <section class="k-panel card">
+          <div class="k-bar">{g.label}</div>
+          <div class="r head k-lbl" aria-hidden="true">
+            <span>Part</span>
+            {cols.map((c) => <span>{c.label}</span>)}
+          </div>
+          {g.rows.map((r) => (
+            <div class="r" id={`part-${r.id}`}>
+              <h3>
+                {r.name}
+                {r.note && <small> {r.note}</small>}
+              </h3>
+              {cols.map((c) => (
+                <div class="c">
+                  <span class="k-lbl what">{c.label}</span>
+                  {r[c.key].length === 0 && <span class="k-z">·</span>}
+                  {r[c.key].map((e) => (
+                    <p class="e" title={tip(e)}>
+                      <i class:list={["g", e.grade]} aria-label={GRADE_LABEL[e.grade]} />
+                      <span>
+                        {e.name && (e.href ? <a class="k-a" href={e.href}>{e.name}</a> : <b lang={e.gloss ? "zh" : undefined}>{e.name}</b>)}
+                        {e.gloss && <span class="gloss">{e.gloss}</span>}
+                        {e.name && e.says && <br />}
+                        {e.says}
+                        <sup><a href={e.refHref} aria-label={`source ${e.ref}`}>{e.ref}</a></sup>
+                        {(e.scope || e.period) && <small class="k-lbl scope">{[e.scope, e.period].filter(Boolean).join(" · ")}</small>}
+                        {e.note && <small class="k-lbl scope">{e.note}</small>}
+                      </span>
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ))}
+        </section>
+      ))}
+      {view.built.length > 0 && (
+        <section class="k-panel card">
+          <div class="k-bar">Where it is built</div>
+          {view.built.map((e) => (
+            <div class="r built">
+              <h3>{e.name}</h3>
+              <div class="c">
+                <p class="e" title={tip(e)}>
+                  <i class:list={["g", e.grade]} aria-label={GRADE_LABEL[e.grade]} />
+                  <span>
+                    {[e.place, e.says].filter(Boolean).join(": ")}
+                    <sup><a href={e.refHref} aria-label={`source ${e.ref}`}>{e.ref}</a></sup>
+                    {e.scope && <small class="k-lbl scope">{e.scope}</small>}
+                  </span>
+                </p>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <p class="note k-lbl">
+        A filled mark is the maker's own statement about the {name}. A hollow mark is a filing or a third party; a filing often speaks for every {vendor} product and says so under the line. A dot means nothing is on record. Company names are printed as their source prints them.
+      </p>
+      <ol class="chain-sources">
+        {view.sources.map((s) => (
+          <li id={`chain-source-${s.letter}`}>
+            <sup>{s.letter}</sup>
+            <a class="k-a" href={s.href} rel="noopener nofollow">{s.title}</a>
+            <span class="k-lbl"> {s.meta}</span>
+          </li>
+        ))}
+      </ol>
+    </>
+  )
+}
+
+<script>
+  // hovering or focusing a name in the figure lights its links and the names at their far ends
+  for (const svg of document.querySelectorAll<SVGSVGElement>(".chain svg")) {
+    const light = (id: string | null) => {
+      svg.classList.toggle("tracing", !!id);
+      const ends = new Set<string>(id ? [id] : []);
+      for (const p of svg.querySelectorAll<SVGPathElement>(".links path")) {
+        const on = !!id && (p.dataset.from === id || p.dataset.to === id);
+        p.classList.toggle("on", on);
+        if (on) ends.add(p.dataset.from!).add(p.dataset.to!);
+      }
+      for (const n of svg.querySelectorAll<SVGGElement>(".node")) n.classList.toggle("on", ends.has(n.dataset.id!));
+    };
+    for (const n of svg.querySelectorAll<SVGGElement>(".node")) {
+      n.addEventListener("pointerenter", () => light(n.dataset.id!));
+      n.addEventListener("pointerleave", () => light(null));
+      n.addEventListener("focusin", () => light(n.dataset.id!));
+      n.addEventListener("focusout", () => light(null));
+    }
+  }
+</script>
+
+<style>
+  .chain {
+    margin-top: 20px;
+  }
+  .scroll {
+    overflow-x: auto;
+    padding: 12px 16px 4px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 760px;
+    max-width: 1100px;
+    height: auto;
+    margin: 0 auto;
+    font: 400 13px/1 var(--sans);
+  }
+  svg text {
+    fill: var(--text);
+  }
+  svg a text {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .links path {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1;
+  }
+  .links path.documented {
+    stroke-dasharray: 5 4;
+  }
+  .links path.in {
+    stroke: var(--line-hi);
+    stroke-width: 0.75;
+  }
+  .node circle {
+    fill: var(--text);
+  }
+  .node.unnamed circle {
+    fill: var(--surface);
+    stroke: var(--line-hi);
+  }
+  .node.unnamed text {
+    fill: var(--label);
+    font-style: italic;
+  }
+  .node rect {
+    fill: var(--surface);
+    stroke: var(--line-hi);
+  }
+  .node.robot rect {
+    fill: var(--text);
+    stroke: var(--text);
+  }
+  .node.robot text {
+    fill: var(--bg);
+  }
+  .node.robot .big {
+    font: 500 15px/1 var(--sans);
+  }
+  .node.robot .sub {
+    font: 500 11px/1 var(--mono);
+  }
+  svg.tracing .links path:not(.on) {
+    opacity: 0.15;
+  }
+  svg.tracing .node:not(.on) {
+    opacity: 0.35;
+  }
+  .links path.on {
+    stroke: var(--sel);
+    stroke-width: 1.5;
+  }
+  .node.on:not(.robot) text {
+    fill: var(--sel);
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin: 0;
+    padding: 8px 16px 12px;
+  }
+  .ln {
+    display: inline-block;
+    width: 28px;
+    margin-right: 6px;
+    vertical-align: middle;
+    border-top: 1px solid var(--text);
+  }
+  .ln.documented {
+    border-top-style: dashed;
+  }
+  .ln.in {
+    border-top-color: var(--line-hi);
+  }
+  .card {
+    margin-top: 20px;
+  }
+  .r {
+    display: grid;
+    grid-template-columns: 17% 1fr 1fr 1.25fr;
+    gap: 6px 20px;
+    padding: 9px 12px;
+    border-top: 1px solid var(--line);
+  }
+  .k-bar + .r {
+    border-top: 0;
+  }
+  .r.head {
+    padding-top: 6px;
+    padding-bottom: 5px;
+  }
+  .r.built {
+    grid-template-columns: 17% 1fr;
+  }
+  .r h3 {
+    margin: 0;
+    font: 500 14px/20px var(--sans);
+  }
+  .r h3 small {
+    display: block;
+    font: 500 11px/16px var(--mono);
+    color: var(--label);
+  }
+  .what {
+    display: none;
+  }
+  /* narrow: a part's three cells stack under its name, each with its label */
+  @media (max-width: 760px) {
+    .r,
+    .r.built {
+      grid-template-columns: 1fr;
+    }
+    .r.head {
+      display: none;
+    }
+    .what {
+      display: block;
+    }
+    .c:has(> .k-z) {
+      display: none;
+    }
+  }
+  .e {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    margin: 0;
+    font: 400 14px/20px var(--sans);
+  }
+  .e + .e {
+    margin-top: 6px;
+  }
+  .scope {
+    display: block;
+  }
+  .e b {
+    font-weight: 500;
+  }
+  .gloss {
+    margin-left: 6px;
+    color: var(--label);
+  }
+  /* the grade mark: filled for the maker's statement, hollow for a filing */
+  .g {
+    width: 7px;
+    height: 7px;
+    margin-top: 7px;
+    border: 1px solid var(--text);
+    background: var(--text);
+  }
+  .g.documented,
+  .g.reported {
+    background: none;
+  }
+  .e sup a,
+  .chain-sources sup {
+    font: 500 11px/1 var(--mono);
+    text-decoration: none;
+    margin-left: 2px;
+  }
+  .note {
+    max-width: 78ch;
+    margin: 12px 0 0;
+  }
+  .chain-sources {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    font: 400 14px/22px var(--sans);
+  }
+  .chain-sources .k-lbl {
+    margin-left: 8px;
+  }
+  .chain-sources sup {
+    display: inline-block;
+    width: 14px;
+    margin-left: 0;
+  }
+</style>

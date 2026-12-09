@@ -22,6 +22,7 @@ import Sources from "../../components/product/Sources.astro";
 import History from "../../components/product/History.astro";
 import EditLine from "../../components/product/EditLine.astro";
 import OnBoard from "../../components/product/OnBoard.astro";
+import SupplyChain from "../../components/product/SupplyChain.astro";
 import Section from "../../components/kit/Section.astro";
 import Datasheet from "../../components/kit/Datasheet.astro";
 import DataTable from "../../components/kit/DataTable.astro";
@@ -220,6 +221,8 @@ const robotLd = {
       </>
     )
   }
+
+  <SupplyChain record={rec} name={robot.name} vendor={vendorName} />
 
   {
     nearRows.length > 1 && (
