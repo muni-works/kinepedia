@@ -50,7 +50,7 @@ const ACTUATOR_GUIDES: Guide[] = [
     category: "actuators",
     slug: "torque-density",
     title: "Torque density: comparing actuators per kilogram",
-    description: "What torque density measures, how it is worked out here, its limits, and which actuators lead.",
+    description: "What torque density measures, how it's worked out here, its limits, and which actuators lead.",
     topics: ["high-torque-density", "under-500g"],
     about: ["/actuators/"],
   },

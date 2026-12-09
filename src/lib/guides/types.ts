@@ -4,7 +4,7 @@
 export type GuideCategory = "actuators" | "robots" | "on-board" | "software" | "systems";
 export const GUIDE_CATEGORIES: { key: GuideCategory; title: string }[] = [
   { key: "robots", title: "Buying a robot" },
-  { key: "on-board", title: "What is on board" },
+  { key: "on-board", title: "What's on board" },
   { key: "software", title: "Software and models" },
   { key: "systems", title: "How it fits together" },
   { key: "actuators", title: "Actuators" },

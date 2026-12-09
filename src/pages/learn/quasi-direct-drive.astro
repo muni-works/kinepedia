@@ -27,8 +27,8 @@ const top = [...qdd].sort((x, y) => (torqueDensity(y)?.value ?? 0) - (torqueDens
   </ul>
 
   <h2>What it gives up</h2>
-  <p>To get torque without a big reduction, the motor itself has to be large in diameter, which costs weight and space. Holding a load still draws current all the time, so a QDD actuator holding an arm out runs warm where a high-ratio, self-locking drive would not. And position stiffness relies on the control loop rather than the gearbox.</p>
-  <p>That is why QDD dominates in quadruped and humanoid legs, while precise industrial arms tend toward <T t="Harmonic drive">harmonic</T> or <T t="Cycloidal drive">cycloidal</T> reducers. See <a href="/learn/gear-types/">gearing compared</a>.</p>
+  <p>To get torque without a big reduction, the motor itself has to be large in diameter, which costs weight and space. Holding a load still draws current all the time, so a QDD actuator holding an arm out runs warm where a high-ratio, self-locking drive wouldn't. And position stiffness relies on the control loop rather than the gearbox.</p>
+  <p>That's why QDD dominates in quadruped and humanoid legs, while precise industrial arms tend toward <T t="Harmonic drive">harmonic</T> or <T t="Cycloidal drive">cycloidal</T> reducers. See <a href="/learn/gear-types/">gearing compared</a>.</p>
 
   <h2>How this site marks QDD</h2>
   <p>Vendors use "QDD" loosely, sometimes as a marketing word. Here the label is worked out, not taken on trust: an actuator is marked QDD when its recorded drive is planetary or direct and its recorded <T t="Gear ratio">gear ratio</T> is {QDD_MAX_RATIO}:1 or less. Actuators whose drive type the vendor doesn't state can't qualify, even if they probably would.</p>

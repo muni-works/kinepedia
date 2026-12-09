@@ -10,6 +10,6 @@ export const ROBOT_TERMS: Omit<Term, "slug">[] = [
   { term: "Buyer option", topic: "robots", text: "A part the buyer picks when ordering, such as one of two compute modules. A robot's page lists both choices under the one entry.", guide: "robot-editions" },
   { term: "Preorder", topic: "robots", text: "A robot you can reserve or pay for before it ships. The price and the delivery date may still change, and a deposit may or may not be refundable.", guide: "robot-availability" },
   { term: "Reseller listing", topic: "robots", text: "A price from a shop that sells the robot on the maker's behalf rather than from the maker itself. It can differ from the maker's price and may include import costs or a markup.", guide: "humanoid-robot-cost" },
-  { term: "Open hardware", topic: "robots", text: "A machine whose design files are published for anyone to study, build and change, under a licence that allows it. Code alone, or a robot model for simulation, is not the whole design.", guide: "open-source-robots" },
+  { term: "Open hardware", topic: "robots", text: "A machine whose design files are published for anyone to study, build and change, under a licence that allows it. Code alone, or a robot model for simulation, isn't the whole design.", guide: "open-source-robots" },
   { term: "Bill of materials (BOM)", topic: "robots", text: "The list of every part needed to build a machine, with quantities and usually suppliers. An open-source robot's BOM is what turns its design files into a shopping list.", guide: "open-source-robots" },
 ];

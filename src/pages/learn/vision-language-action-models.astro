@@ -37,11 +37,11 @@ const own = robotsNaming(ROLES[2].ids);
   <p>Most VLAs are <T t="Foundation model">foundation models</T>. Their makers train them once on a large mix of robot demonstrations, and users fine-tune them with a smaller set recorded on their own robot and task. That fine-tuning data comes from people driving the robot, which is why <a href="/learn/teleoperation-and-data-collection/">teleoperation and data collection</a> matter as much as the model.</p>
 
   <h2>How it differs from a language model</h2>
-  <p>A large language model takes text (and sometimes images) and returns text. On a robot it can hold a conversation, answer questions, or break a request into steps, but it cannot move a joint; something else has to turn its plan into motion. {lang.length} robots on record name a language or speech model; where the maker does not say which language model, the robot is listed on the <Fragment set:html={L.id("models/large-language-model", "large language model")} /> page.</p>
+  <p>A large language model takes text (and sometimes images) and returns text. On a robot it can hold a conversation, answer questions, or break a request into steps, but it can't move a joint; something else has to turn its plan into motion. {lang.length} robots on record name a language or speech model; where the maker doesn't say which language model, the robot is listed on the <Fragment set:html={L.id("models/large-language-model", "large language model")} /> page.</p>
   <p>A VLA produces actions itself. Robots often run both: a language model for dialogue and planning, a VLA or a set of learned skills for the hands, and a separate controller for balance.</p>
 
   <h2>How it differs from a classic controller</h2>
-  <p>Engineers write a classic controller by hand. It uses inverse kinematics to reach a point, a trajectory planner to avoid obstacles and a feedback loop to hold a joint where it was told. It is predictable and easy to check, but every task has to be programmed, and messy objects such as cloth, cables or food are hard to describe in code.</p>
+  <p>Engineers write a classic controller by hand. It uses inverse kinematics to reach a point, a trajectory planner to avoid obstacles and a feedback loop to hold a joint where it was told. It's predictable and easy to check, but every task has to be programmed, and messy objects such as cloth, cables or food are hard to describe in code.</p>
   <p>A learned <T t="Policy">policy</T> replaces some of that code with a network trained on examples. A VLA is the most general kind: one network for many tasks, chosen by instruction. Narrower policies are more common. Legged robots' walking is often a policy trained with <T t="Reinforcement learning">reinforcement learning</T> in simulation (see <a href="/learn/sim-to-real/">sim to real</a>), and many manipulation skills come from <T t="Imitation learning">imitation learning</T> with no language at all, such as <Fragment set:html={L.id("models/act", "ACT")} /> (action chunking with transformers), which {robotsNaming(["models/act"]).length} robots on record name.</p>
 
   <h2>Which models robots on record name</h2>
@@ -69,7 +69,7 @@ const own = robotsNaming(ROLES[2].ids);
 
   <h2>Reading a maker's AI claims</h2>
   <ul>
-    <li><strong>Is the model named?</strong> A named, published model such as <Fragment set:html={L.id("models/gr00t")} /> can be read about and compared. "Our own large model" cannot.</li>
+    <li><strong>Is the model named?</strong> A named, published model such as <Fragment set:html={L.id("models/gr00t")} /> can be read about and compared. "Our own large model" can't.</li>
     <li><strong>Where does it run?</strong> On the robot's own computer (see the <a href="/chips/">chips robots carry</a>) or in the cloud. Cloud models need a network and add delay.</li>
     <li><strong>Can you fine-tune it?</strong> Open weights and a training recipe mean you can teach it your task. Otherwise you get the skills it shipped with.</li>
     <li><strong>What does it control?</strong> Arms and hands only, or the whole body. A VLA for manipulation usually sits on top of a separate walking controller.</li>

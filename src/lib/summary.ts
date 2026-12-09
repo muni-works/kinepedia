@@ -46,7 +46,7 @@ export const actuatorSummary = (a: Actuator, usedIn: string[]): string => {
   const [ratio, mass] = [v("gear_ratio"), v("mass_g")];
   const facts = [top && `${plain(roundText(top.value))} N·m ${top.basis === "stall" ? "stall" : "peak"} torque`, ratio && `a ${ratio}:1 gear ratio`, mass && `a mass of ${mass} g`].filter(Boolean) as string[];
   const first = `The ${a.vendor} ${a.model}${a.variant ? ` ${a.variant}` : ""} is a robot actuator, a motor, gearbox, position sensor and driver in one unit that moves a joint${facts.length ? "." : ""}${facts.length ? ` It has ${list(facts)}` : ""}${price ? `${facts.length ? " and is" : ", "} listed from ${money(price.amount, price.currency)}` : ""}.`;
-  return [first, usedIn.length && `It is used in the ${list(usedIn.slice(0, 3))}${usedIn.length > 3 ? ` and ${usedIn.length - 3} more` : ""}.`, "Every value here links to the source it comes from."].filter(Boolean).join(" ");
+  return [first, usedIn.length && `It's used in the ${list(usedIn.slice(0, 3))}${usedIn.length > 3 ? ` and ${usedIn.length - 3} more` : ""}.`, "Every value here links to the source it comes from."].filter(Boolean).join(" ");
 };
 
 const WHAT: Record<PartKind, { one: string; verb: string }> = {
@@ -63,7 +63,7 @@ export const partSummary = (p: Part, robots: string[]): string => {
   const verb = n === 1 ? (w.verb === "carry" ? "carries" : "runs") : w.verb;
   const names = n ? `${n > 3 ? "including" : "namely"} the ${list(robots.slice(0, 3))}` : "";
   const a = /^[aeiou]/i.test(w.one) ? "an" : "a";
-  const used = n ? `${count(n, "robot")} in the database ${verb} ${p.generic ? "one whose make and model the maker does not name" : "it by the maker's own account"}, ${names}.` : "";
+  const used = n ? `${count(n, "robot")} in the database ${verb} ${p.generic ? "one whose make and model the maker doesn't name" : "it by the maker's own account"}, ${names}.` : "";
   // what it is comes first: the record's own sentence, or the plain kind of thing it is
   const what = p.about ?? (p.generic ? `${p.name} here is a kind of ${w.one}, not one product.` : `${p.name} is ${a} ${w.one}${p.maker ? ` from ${p.maker}` : ""}.`);
   return [what, used].filter(Boolean).join(" ");

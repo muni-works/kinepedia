@@ -234,7 +234,7 @@ const dragText = dragKeys.length ? ` Drag across it to set the ${listed} filters
       const have = points.filter((p) => p.v[x] > 0 && p.v[y] > 0);
       barTitle.textContent = `${metrics[y].label} vs ${metrics[x].label.toLowerCase()}`;
       const lost = points.length - have.length;
-      missing.textContent = lost ? `${lost} of ${points.length} lack ${metrics[x].label.toLowerCase()} or ${metrics[y].label.toLowerCase()} and are not drawn.` : "";
+      missing.textContent = lost ? `${lost} of ${points.length} lack ${metrics[x].label.toLowerCase()} or ${metrics[y].label.toLowerCase()} and aren't drawn.` : "";
       if (!have.length) {
         dots.replaceChildren();
         drawn = [];

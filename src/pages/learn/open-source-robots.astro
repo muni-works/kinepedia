@@ -55,14 +55,14 @@ const some = (k: number, all: number, noun: string) => (k === all ? `Every ${nou
 ---
 
 <Guide slug="open-source-robots">
-  <p>An open-source robot is one whose design is published so you can build it yourself. That can mean a full set of mechanical files, electronics, firmware and a parts list, or just the code and a paper describing the machine. This guide lists the {total} open-source robots on record ({types.join(", ")} and more), shows what each one publishes as far as its record says, and gives the price of each actuator they are built from, which is usually the biggest cost of a build.</p>
+  <p>An open-source robot is one whose design is published so you can build it yourself. That can mean a full set of mechanical files, electronics, firmware and a parts list, or just the code and a paper describing the machine. This guide lists the {total} open-source robots on record ({types.join(", ")} and more), shows what each one publishes as far as its record says, and gives the price of each actuator they're built from, which is usually the biggest cost of a build.</p>
 
   <h2>What open covers</h2>
   <p><T t="Open hardware">Open hardware</T> in the full sense means the design files are published under a licence that lets you build, change and share the robot. In practice projects publish different pieces: software to run it, a robot description for simulation, CAD you can print or machine from, a <T t="Bill of materials (BOM)">bill of materials</T>, firmware for the boards, and a paper or build guide that explains the design.</p>
-  <p>The records keep the documents each project's sources point to. Here is what each of the {total} open-source robots publishes, and whether its actuators have a price on record:</p>
+  <p>The records keep the documents each project's sources point to. Here's what each of the {total} open-source robots publishes, and whether its actuators have a price on record:</p>
   <PublishMatrix />
   <p>A repository can hold far more than its name suggests, from CAD to firmware to a parts list, so open the repository linked on the robot's page to see what it contains. And check its licence: a project published without a licence file is visible, not open in the legal sense, and the author's permission is still needed to reuse it.</p>
-  <p>Publishing a simulation model is not the same as being open source. {modelOnly} robots on record that are sold rather than open publish a URDF or MJCF model, so you can simulate them, but you cannot build one from it.</p>
+  <p>Publishing a simulation model isn't the same as being open source. {modelOnly} robots on record that are sold rather than open publish a URDF or MJCF model, so you can simulate them, but you can't build one from it.</p>
 
   <h2>The open-source robots on record</h2>
   <p>Each robot, grouped by type, with what its record's documents cover and the actuators its sources name. The robot's page has the links, the source that calls it open source and the full specs.</p>
@@ -98,19 +98,19 @@ const some = (k: number, all: number, noun: string) => (k === all ? `Every ${nou
       }
     </tbody>
   </table>
-  <p>{some(priced.length, parts.length, "actuator")} here {priced.length === 1 ? "has" : "have"} a price on record. These are unit prices: the records do not say how many of each a robot uses, so multiply by the joint count in the project's own parts list. Shipping, spares for the ones you will burn out while tuning, and a power supply that can feed every joint at once add to it. The actuator's page lists every listing with its seller and date.</p>
+  <p>{some(priced.length, parts.length, "actuator")} here {priced.length === 1 ? "has" : "have"} a price on record. These are unit prices: the records don't say how many of each a robot uses, so multiply by the joint count in the project's own parts list. Shipping, spares for the ones you'll burn out while tuning, and a power supply that can feed every joint at once add to it. The actuator's page lists every listing with its seller and date.</p>
 
   <h2>Building against buying</h2>
   <p>A build costs more than its actuators. You also need a frame (printed, machined or welded), a computer, a battery and its charger, wiring and connectors, and usually a few rounds of reprinting parts that crack. Then comes the work no parts list covers: calibrating each joint, tuning the controllers, and getting the published software to run on your build, which may differ from the authors' in small ways that matter.</p>
-  <p>In return you get a robot you can repair, change and extend without asking anyone. For a lab that will modify the hardware, or a course that teaches how robots are built, that is worth more than the time. For a team that needs a working robot to run software on next month, a finished one, perhaps with an <T t="EDU edition">EDU edition</T> for programming access, is usually the better buy.</p>
+  <p>In return you get a robot you can repair, change and extend without asking anyone. For a lab that will modify the hardware, or a course that teaches how robots are built, that's worth more than the time. For a team that needs a working robot to run software on next month, a finished one, perhaps with an <T t="EDU edition">EDU edition</T> for programming access, is usually the better buy.</p>
 
   <h2>Before you build one</h2>
   <ul>
-    <li><strong>Check what is really published.</strong> Code without CAD, or CAD without a parts list, can leave weeks of reverse engineering.</li>
+    <li><strong>Check what's really published.</strong> Code without CAD, or CAD without a parts list, can leave weeks of reverse engineering.</li>
     <li><strong>Check the licence.</strong> Hardware and software can carry different licences, and some forbid commercial use.</li>
     <li><strong>Check the actuators can still be bought.</strong> A design built around a discontinued servo is hard to reproduce. <a href="/learn/choosing-an-actuator/">How to choose an actuator</a> helps when you need a substitute.</li>
     <li><strong>Check who else has built it.</strong> A project with community builds, issues answered and forks is much easier to finish than a paper's one-off.</li>
-    <li><strong>Check what it is for.</strong> Several open designs are rigs for <T t="Teleoperation">teleoperation</T> and collecting training data rather than robots that work on their own; <a href={guideHref("teleoperation-and-data-collection")}>teleoperation and data collection</a> explains how those are used.</li>
+    <li><strong>Check what it's for.</strong> Several open designs are rigs for <T t="Teleoperation">teleoperation</T> and collecting training data rather than robots that work on their own; <a href={guideHref("teleoperation-and-data-collection")}>teleoperation and data collection</a> explains how those are used.</li>
   </ul>
-  <p>If you would rather buy than build, <a href={guideHref("robot-availability")}>robot availability explained</a> covers what on sale and preorder mean, and some open projects are also sold as kits.</p>
+  <p>If you'd rather buy than build, <a href={guideHref("robot-availability")}>robot availability explained</a> covers what on sale and preorder mean, and some open projects are also sold as kits.</p>
 </Guide>

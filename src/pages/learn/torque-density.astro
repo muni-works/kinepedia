@@ -18,9 +18,9 @@ const values = ranked.map((x) => x.d!.value);
   <p><T t="Torque density">Torque density</T> is an actuator's torque divided by its mass, in newton-metres per kilogram. It answers a question every legged or mobile robot faces: how much joint torque do I get for the weight I have to carry?</p>
 
   <h2>Why it matters</h2>
-  <p>On a leg or an arm, each actuator is load for the joints between it and the body. A heavier knee motor needs a stronger hip motor, which needs a stronger body, and the weight compounds. High torque density breaks that cycle, which is why it is the headline figure for humanoid and quadruped joints. For a fixed robot arm or a gripper on a bench, it matters much less than precision or price.</p>
+  <p>On a leg or an arm, each actuator is load for the joints between it and the body. A heavier knee motor needs a stronger hip motor, which needs a stronger body, and the weight compounds. High torque density breaks that cycle, which is why it's the headline figure for humanoid and quadruped joints. For a fixed robot arm or a gripper on a bench, it matters much less than precision or price.</p>
 
-  <h2>How it is worked out here</h2>
+  <h2>How it's worked out here</h2>
   <p class="formula">torque density (N·m/kg) = top torque (N·m) ÷ mass (kg)</p>
   <p>Top torque is the vendor's <T t="Peak torque">peak torque</T>, or <T t="Stall torque">stall torque</T> when no peak is published. On a log-log chart of torque against mass, every line of constant torque density is a straight diagonal, which is how the <a href={ACTUATORS}>explorer</a> draws its guides.</p>
 

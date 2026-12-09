@@ -7,10 +7,10 @@ import { partHref, robotHref } from "./routes";
 import type { Column, Facet, Row, SortOption } from "./kit";
 
 export const PART_KINDS: { kind: PartKind; title: string; one: string; lede: string }[] = [
-  { kind: "chips", title: "Chips", one: "chip", lede: "A robot's chips are its computers: the processors, GPU modules and microcontrollers that run its software and control its joints. Here is each one makers name, and the robots that carry it." },
-  { kind: "sensors", title: "Sensors", one: "sensor", lede: "Sensors are how a robot perceives itself and the world: cameras, lidar, IMUs, microphones and force sensors. Here is each one makers name, and the robots that carry it." },
-  { kind: "models", title: "Models", one: "model", lede: "AI models are the trained networks a robot runs to see, speak, plan and move. Here is each one makers name, and the robots that run it." },
-  { kind: "software", title: "Software", one: "software", lede: "A robot's software is its operating system, middleware, SDKs and tools for control, simulation and training. Here is each piece makers name, and the robots that run it." },
+  { kind: "chips", title: "Chips", one: "chip", lede: "A robot's chips are its computers: the processors, GPU modules and microcontrollers that run its software and control its joints. Here's each one makers name, and the robots that carry it." },
+  { kind: "sensors", title: "Sensors", one: "sensor", lede: "Sensors are how a robot perceives itself and the world: cameras, lidar, IMUs, microphones and force sensors. Here's each one makers name, and the robots that carry it." },
+  { kind: "models", title: "Models", one: "model", lede: "AI models are the trained networks a robot runs to see, speak, plan and move. Here's each one makers name, and the robots that run it." },
+  { kind: "software", title: "Software", one: "software", lede: "A robot's software is its operating system, middleware, SDKs and tools for control, simulation and training. Here's each piece makers name, and the robots that run it." },
 ];
 
 export const PART_COLUMNS = (title: string): Column[] => [

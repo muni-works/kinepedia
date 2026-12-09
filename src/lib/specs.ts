@@ -6,7 +6,7 @@ export const SPECS: Record<string, { label: string; unit: string; desc: string }
   backdrive_torque_nm: { label: "Backdrive torque", unit: "N·m", desc: "Torque to turn the unpowered output by hand" },
   no_load_speed_rpm: { label: "No-load speed", unit: "rpm", desc: "Output speed with nothing attached" },
   rated_speed_rpm: { label: "Rated speed", unit: "rpm", desc: "Output speed at rated torque" },
-  nominal_voltage_v: { label: "Nominal voltage", unit: "V", desc: "Supply voltage it is rated at" },
+  nominal_voltage_v: { label: "Nominal voltage", unit: "V", desc: "Supply voltage it's rated at" },
   voltage_min_v: { label: "Voltage, min", unit: "V", desc: "Lowest supply voltage" },
   voltage_max_v: { label: "Voltage, max", unit: "V", desc: "Highest supply voltage" },
   rated_current_a: { label: "Rated current", unit: "A", desc: "Current at rated torque" },
@@ -34,8 +34,8 @@ export const SPECS: Record<string, { label: string; unit: string; desc: string }
   encoder_counts_per_rev: { label: "Encoder resolution", unit: "counts/rev", desc: "Position steps per turn" },
   max_radial_load_n: { label: "Radial load, max", unit: "N", desc: "Side load the output bearing takes" },
   max_axial_load_n: { label: "Axial load, max", unit: "N", desc: "Push or pull load along the axis" },
-  operating_temp_min_c: { label: "Operating temp, min", unit: "°C", desc: "Coldest it is rated to run" },
-  operating_temp_max_c: { label: "Operating temp, max", unit: "°C", desc: "Hottest it is rated to run" },
+  operating_temp_min_c: { label: "Operating temp, min", unit: "°C", desc: "Coldest it's rated to run" },
+  operating_temp_max_c: { label: "Operating temp, max", unit: "°C", desc: "Hottest it's rated to run" },
 };
 
 // how the spec sheet groups specs, in display order
