@@ -25,6 +25,9 @@ export const slugify = (s: string) =>
 /** the compare page, with these record ids chosen */
 export const compareHref = (ids: string[] = []) => (ids.length ? `/compare/?ids=${ids.join(",")}` : "/compare/");
 
+/** the robots compare page, with these robot slugs chosen */
+export const compareRobotsHref = (slugs: string[] = []) => (slugs.length ? `/compare/robots/?ids=${slugs.join(",")}` : "/compare/robots/");
+
 export const HOME = "/";
 /** the actuators table */
 export const ACTUATORS = "/actuators/";

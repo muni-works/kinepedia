@@ -3,7 +3,7 @@
 // Robot-v2 and Actuator-v2): gallery and buying column, key specs, the datasheet (one value per
 // spec, the headline value, with its source number), the drawing with the actuators inside it,
 // the robots nearest in price, the sources the numbers point to, and the edit line.
-import { actuatorHref, robotHref, vendorHref, ROBOTS } from "../../lib/routes";
+import { actuatorHref, compareRobotsHref, robotHref, vendorHref, ROBOTS } from "../../lib/routes";
 import Base from "../../layouts/Base.astro";
 import { robotSummary } from "../../lib/summary";
 import { robots, TYPE_LABEL, AVAILABILITY_LABEL, type Robot } from "../../lib/robots";
@@ -155,7 +155,7 @@ const robotLd = {
     price={priceBlock(rec)}
     versions={robotVersions(rec)}
     store={storeLink(rec, rec.vendor)}
-    compare={{ label: "Compare", href: ROBOTS }}
+    compare={{ label: "Compare", href: compareRobotsHref([robot.slug]) }}
     specs={specs}
     summary={description}
   >
@@ -245,7 +245,7 @@ const robotLd = {
   {
     nearRows.length > 1 && (
       <>
-        <Section title="Nearest in price" id="nearest-in-price" note={typeWord ?? undefined} link={{ label: typeWord ? `All ${typeWord} →` : "All robots →", href: ROBOTS }} />
+        <Section title="Nearest in price" id="nearest-in-price" note={typeWord ?? undefined} link={{ label: "Compare these →", href: compareRobotsHref([robot.slug, ...near.filter((r) => r !== robot).map((r) => r.slug)].slice(0, 4)) }} />
         <div class="table">
           <DataTable
             id="nearest"

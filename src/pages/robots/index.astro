@@ -6,6 +6,7 @@ import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
+import CompareTray from "../../components/kit/CompareTray.astro";
 import TableChart from "../../components/tables/TableChart.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
 import { robots } from "../../lib/robots";
@@ -28,7 +29,8 @@ const ranges = ROBOT_FACETS.filter((f) => f.kind === "range").map((f) => f.key);
   </div>
 
   <div class="tp-table">
-    <DataTable id="robots" label="Robots" columns={ROBOT_COLUMNS} rows={rows} sort={ROBOT_SORT} />
+    <DataTable id="robots" label="Robots" compare columns={ROBOT_COLUMNS} rows={rows} sort={ROBOT_SORT} />
+    <CompareTray for="robots" kind="robot" />
   </div>
   <GuidesAbout path={Astro.url.pathname} />
 </Base>

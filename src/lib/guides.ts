@@ -97,3 +97,7 @@ export const leaders = (slug: string, n = 5) => {
     .map(({ a, v }) => ({ pre: shortVendor(a.vendor), label: `${a.model}${a.variant ? ` ${a.variant}` : ""}`, value: short(v), href: actuatorHref(a.id), card: a.id }));
   return rows.length ? { title: l.title, unit: l.unit, rows } : null;
 };
+
+/** Where a newcomer starts: guides already written, in the order that builds up what a robot is
+ * made of (its joints, what moves them, what thinks, what sees) before what one costs. */
+export const START_HERE = ["degrees-of-freedom", "actuators-in-robots", "robot-computers", "how-robots-see", "humanoid-robot-cost"];

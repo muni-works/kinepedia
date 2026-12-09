@@ -4,12 +4,12 @@
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import RailList from "../../components/learn/RailList.astro";
-import { GUIDES, GUIDE_CATEGORIES } from "../../lib/guides";
+import { GUIDES, GUIDE_CATEGORIES, START_HERE } from "../../lib/guides";
 import { published } from "../../lib/topics";
 import { actuators, shortVendor } from "../../lib/data";
 import { headline, topTorque } from "../../lib/headline";
 import { TERMS } from "../../lib/glossary";
-import { guideHref, topicHref, ACTUATORS, GLOSSARY, COMPARE } from "../../lib/routes";
+import { guideHref, topicHref, compareRobotsHref, ACTUATORS, GLOSSARY, COMPARE } from "../../lib/routes";
 
 const lists = published.map((t) => ({ label: t.title, value: String(actuators.filter(t.match).length), href: topicHref(t.slug) }));
 // the sizer searches these: top torque, no-load speed and mass, from the headline values
@@ -23,6 +23,7 @@ const pool = actuators
     mass: headline(a, "mass_g")?.value ?? null,
   }))
   .filter((d) => d.torque !== null);
+const start = START_HERE.map((slug) => GUIDES.find((g) => g.slug === slug)).filter((g) => !!g);
 const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
 ---
 
@@ -30,13 +31,22 @@ const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
   section="learn"
   edit="src/lib/guides.ts"
   crumbs={["Learn"]}
-  title="Learn about robotic actuators"
-  description="Guides to choosing and comparing robotic actuators: sizing a joint, torque ratings, quasi-direct drive, gearboxes, buses and datasheets."
+  title="Learn how robots are built: guides to robots and their parts"
+  description="Guides to what a robot is made of and how to choose one: joints and actuators, computers, sensors, software, prices, and how to read a datasheet."
 >
-  <PageTitle title="Learn" lede="How to choose and compare actuators for a robot, from sizing a joint to reading a datasheet." />
+  <PageTitle title="Learn" lede="What a robot is made of, how to choose one, and how to choose the parts for one, from the records on this site." />
 
   <section class="page">
     <nav class="guides" aria-label="Guides">
+      <h2 class="k-lbl cat" id="start">New to robots? Start here, in this order</h2>
+      {
+        start.map((g) => (
+          <a href={guideHref(g.slug)}>
+            <span class="t">{g.title}</span>
+            <span class="d">{g.description}</span>
+          </a>
+        ))
+      }
       {
         GUIDE_CATEGORIES.map((c) => ({ ...c, guides: GUIDES.filter((g) => g.category === c.key) }))
           .filter((c) => c.guides.length)
@@ -70,7 +80,10 @@ const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
         <script type="application/json" id="sizer-data" set:html={JSON.stringify(pool)} />
       </div>
 
-      <RailList title="Compare" links={[{ label: "Put actuators side by side →", href: COMPARE }]} />
+      <RailList title="Compare" links={[
+          { label: "Put actuators side by side →", href: COMPARE },
+          { label: "Put robots side by side →", href: compareRobotsHref() },
+        ]} />
 
       <RailList title="Ready-made lists" note="actuators" rows={lists} />
 
