@@ -77,4 +77,15 @@ const range = ([lo, hi]: [number, number]) => (lo === hi ? money(lo, "USD") : `$
     border-top: 1px solid var(--text);
     font-weight: 500;
   }
+  /* a narrow screen: the right-hand value goes under the name instead of squeezing to one letter a line */
+  @media (max-width: 599px) {
+    .build :global(.k-dr),
+    .build .k-dr {
+      flex-direction: column;
+      gap: 2px;
+    }
+    .build .k-dv {
+      text-align: left;
+    }
+  }
 </style>
