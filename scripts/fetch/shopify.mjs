@@ -33,6 +33,32 @@ const currencyOf = (base) => {
   return currencies.get(origin);
 };
 
+// Some stores price by the visitor's country (Shopify Markets: VAT, regional prices), so there is no
+// one price to record: OpenELAB's AK10-9 is 875.95 € for DE, 883.31 € for FR, 959.38 € for US.
+// Each store is tested once, on its first product, by asking for two countries.
+const markets = new Map(); // origin → Promise<boolean>
+const pricesFor = async (base, country) => {
+  const r = await get(`${base}.js?country=${country}`);
+  try {
+    return r.ok
+      ? JSON.parse(r.body)
+          .variants.map((v) => v.price)
+          .join(",")
+      : null;
+  } catch {
+    return null;
+  }
+};
+const pricedByCountry = (base) => {
+  const origin = new URL(base).origin;
+  if (!markets.has(origin))
+    markets.set(
+      origin,
+      Promise.all([pricesFor(base, "US"), pricesFor(base, "DE")]).then(([us, de]) => us !== null && de !== null && us !== de),
+    );
+  return markets.get(origin);
+};
+
 export const isShopifyUrl = (url) => productBase(url) !== null;
 
 export const readProduct = async (url, { maxAge } = {}) => {
@@ -56,6 +82,7 @@ export const readProduct = async (url, { maxAge } = {}) => {
     return {
       error: `store converted its prices to ${cur.code} (rate ${cur.rate})`,
     };
+  if (await pricedByCountry(base)) return { error: "store prices by the visitor's country (US and DE differ): no one price to record" };
   return {
     title: p.title,
     currency: cur.code,
