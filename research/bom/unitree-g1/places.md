@@ -15,6 +15,10 @@ Placed:
   place stays on `inspire` and isn't carried to `yinshi`.
 - weijian: https://www.weikeng.com.cn/danye_31_92.html (service locations) prints
   "威健国际贸易(上海)有限公司" then "上海市长宁区天山西路 1068号A栋8楼".
+- qiangnao: https://www.brainco-hz.com/#/company/contact (the site Unitree's BrainCo hand page
+  links; script-built, read in a browser) prints "浙江强脑科技有限公司 地址：" then
+  "杭州市余杭区人工智能小镇1号楼 201". Placed at Hangzhou (Yuhang is one of its districts). A plain
+  fetch of that URL returns only the script shell.
 - tiandiao: https://www.tdjmzz.com/ "地址：浙江省湖州市德清县新安镇中南高科运河智谷36-2栋". Placed at
   Deqing (GeoNames 1812981, the county seat); Xin'an town is in Deqing county.
 
@@ -24,8 +28,10 @@ Not placed:
 - kaidafeng: kdfjmwj.com (listed by search) returns an empty body to a plain fetch and to a browser.
 - ruifeng: hzrfdzkj.com (listed by a third-party page) now serves unrelated, obfuscated content.
 - yinshi: no site of its own under that exact name (see inspire above).
-- qiangnao: brainco.cn redirects to brainco.tech, a script-built page with no address found.
-- brainco: brainco.tech says only "BrainCo thrives in the Greater Boston area", which names no city.
+- brainco: the same brainco-hz.com contact page lists three companies under BrainCo: 浙江强脑科技有限公司
+  (Hangzhou), 深圳心流科技有限公司 (Shenzhen) and BrainCo Inc. (Somerville, MA). The node is
+  "BrainCo" as Unitree prints it, and nothing says which of the three that is. brainco.tech says
+  only "BrainCo thrives in the Greater Boston area".
 
 Registry aggregators (qcc, tianyancha and the like) give registered addresses for most of these;
 they aren't the company's own statement and weren't used.

@@ -122,6 +122,11 @@ const R = 5;
     cursor: default;
     outline: none;
   }
+  .site:focus-visible circle,
+  .site:focus-visible rect {
+    stroke: var(--sel);
+    stroke-width: 2.5;
+  }
   .site circle,
   .site rect {
     fill: var(--text);

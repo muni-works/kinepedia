@@ -40,7 +40,11 @@ export type MapSite = {
 export type SupplyMap = { w: number; h: number; land: string; sites: MapSite[]; links: { d: string; grade: Grade }[]; region: string };
 
 const W = 600;
-const H = 420;
+const H_FIT = 420;
+/** past this many degrees of longitude a fitted view says little: draw the whole world instead */
+const WORLD_AT = 150;
+/** the whole world, as on the vendor map: 80°N to 58°S */
+const WORLD = { west: -180, east: 180, north: 80, south: -58 };
 /** the least a view spans, in degrees of latitude, so a single city still shows its coast */
 const MIN_SPAN = 7;
 /** padding around the points, as a share of their spread, and at least this many degrees */
@@ -91,20 +95,30 @@ export const supplyMap = (robotId: string): SupplyMap | null => {
   const padLat = Math.max(PAD_MIN, (north - south) * PAD);
   [west, east, south, north] = [west - padLon, east + padLon, south - padLat, north + padLat];
   const midLat = (north + south) / 2;
-  const k = Math.cos((midLat * Math.PI) / 180);
+  let k = Math.cos((midLat * Math.PI) / 180);
+  let H = H_FIT;
   const spanLat = Math.max(MIN_SPAN, north - south, ((east - west) * k * H) / W);
   const spanLon = (spanLat * W) / (H * k);
-  const cLon = (west + east) / 2;
-  const cLat = midLat;
-  [west, east, south, north] = [cLon - spanLon / 2, cLon + spanLon / 2, cLat - spanLat / 2, cLat + spanLat / 2];
-  const scale = H / spanLat;
+  if (spanLon > WORLD_AT || spanLat > 70) {
+    ({ west, east, north, south } = WORLD);
+    k = 1;
+    H = Math.round(((north - south) * W) / (east - west));
+  } else {
+    const [cLon, cLat] = [(west + east) / 2, midLat];
+    [west, east, south, north] = [cLon - spanLon / 2, cLon + spanLon / 2, cLat - spanLat / 2, cLat + spanLat / 2];
+  }
+  const scale = H / (north - south);
   const proj = (lon: number, lat: number): [number, number] => [(lon - west) * k * scale, (north - lat) * scale];
 
   const inEastAsia = west >= EAST_ASIA.west && east <= EAST_ASIA.east && south >= EAST_ASIA.south && north <= EAST_ASIA.north;
   const rings = (inEastAsia ? land.eastAsia : land.world) as Ring[];
-  // only the rings that reach into the view (with a margin), so the page carries little path
-  const M = 4;
-  const near = (r: Ring) => r.some(([x, y]) => x > west - M && x < east + M && y > south - M && y < north + M);
+  // only the rings whose box overlaps the view, so the page carries little path (a box, not a
+  // vertex, as a continent's vertices are all on its coast)
+  const near = (r: Ring) => {
+    const xs = r.map((p) => p[0]);
+    const ys = r.map((p) => p[1]);
+    return Math.min(...xs) < east && Math.max(...xs) > west && Math.min(...ys) < north && Math.max(...ys) > south;
+  };
   const landPath = rings
     .filter(near)
     .map((r) => `M${r.map(([x, y]) => proj(x, y).map((n) => n.toFixed(1)).join(" ")).join("L")}Z`)
@@ -120,7 +134,8 @@ export const supplyMap = (robotId: string): SupplyMap | null => {
       x,
       y,
       built,
-      grade: ps.map((p) => p.grade).reduce(strongest),
+      // where it's built, the mark is the plant's own grade, whatever a supplier in town has
+      grade: (built ? ps.filter((p) => p.built) : ps).map((p) => p.grade).reduce(strongest),
       // the plant first, then suppliers by name
       items: ps.sort((a, b) => Number(b.built) - Number(a.built) || (a.gloss ?? a.name).localeCompare(b.gloss ?? b.name)).map(({ kind, name, gloss, says, grade }) => ({ kind, name, gloss, says, grade })),
     };
@@ -158,6 +173,6 @@ export const supplyMap = (robotId: string): SupplyMap | null => {
     }
   }
 
-  const region = inEastAsia ? "East Asia" : "the world";
+  const region = inEastAsia ? "East Asia" : k === 1 && west === WORLD.west ? "the world" : "the region";
   return { w: W, h: H, land: landPath, sites, links, region };
 };
