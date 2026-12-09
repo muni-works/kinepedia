@@ -5,13 +5,18 @@
 //   - page can't be fetched (403, JS-only, image source) → warning, for a reviewer to look at
 //
 // Run: node scripts/check-claims.mjs [--base origin/main]
-//      node scripts/check-claims.mjs --all    every claim in every record, for drift (the weekly
-//                                             drift workflow); needs no git history
+//      node scripts/check-claims.mjs --all    every claim in every record and every graph edge, for
+//                                             drift (the weekly drift workflow); needs no git history
+//
+// Graph edges (data/graph, docs/graph.md) are claims too. The build already holds their quotes to
+// the saved text under research/bom/ (scripts/graph-text.ts); here they are held to the live page,
+// so a filing or page that changed or vanished since it was read shows up.
 import { execFileSync } from "node:child_process";
-import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
-import { pageText, found } from "../research/verify.mjs";
+import { pageText, found, norm } from "../research/verify.mjs";
 
 const repo = join(dirname(new URL(import.meta.url).pathname), "..");
 const require = createRequire(join(repo, "package.json"));
@@ -26,7 +31,7 @@ const all = process.argv.includes("--all");
 const yamlUnder = (dir) =>
   readdirSync(join(repo, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? yamlUnder(join(dir, e.name)) : e.name.endsWith(".yaml") ? [join(dir, e.name)] : []));
 const changed = all
-  ? ["data/robots", "data/actuators", "data/vendors"].flatMap(yamlUnder).sort()
+  ? ["data/robots", "data/actuators", "data/vendors", "data/graph"].flatMap(yamlUnder).sort()
   : git(["diff", "--name-only", "--diff-filter=AM", ...range, "--", "data"])
       .split("\n")
       .filter((f) => f.endsWith(".yaml"));
@@ -43,9 +48,45 @@ const claimsOf = (doc) => {
   for (const p of doc.prices ?? []) if (p.quote && src(p.source)) out.push({ where: "prices", url: src(p.source).url, quote: p.quote, amount: p.amount });
   for (const u of doc.used_in ?? []) out.push({ where: `used_in (${u.robot})`, url: u.url, quote: u.quote });
   for (const [field, list] of Object.entries(doc.facts ?? {})) for (const c of list) out.push({ where: `facts.${field}`, url: c.url, quote: c.quote });
+  // a graph file's edges (an edge moved to other ends with the same page and quote isn't re-fetched)
+  for (const e of doc.edges ?? []) if (e.quote && src(e.source)) out.push({ where: `edges (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""})`, url: src(e.source).url, quote: e.quote, graph: true });
   return out;
 };
 const key = (c) => `${c.url}\n${c.quote}`;
+
+// graph quotes are often short Chinese table cells, which found() skips (pieces under 6
+// characters) or loses where the PDF breaks a line inside a word: compare with every space
+// removed, each " ... " piece in order
+const graphFound = (quote, text) => {
+  const t = text.replace(/ /g, "");
+  let at = 0;
+  for (const piece of quote.split(" ... ").map((p) => norm(p).replace(/ /g, ""))) {
+    const i = piece ? t.indexOf(piece, at) : -1;
+    if (i < 0) return false;
+    at = i + piece.length;
+  }
+  return true;
+};
+
+// a filing's table can line up only in pdftotext's -layout reading (cells of one row on one
+// line), which is why a saved filing may keep two extractions; the live check tries both
+const layouts = new Map();
+const layoutText = async (url) => {
+  if (!layouts.has(url))
+    layouts.set(url, (async () => {
+      const res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(60000) });
+      const bytes = Buffer.from(await res.arrayBuffer());
+      if (!res.ok || bytes.subarray(0, 5).toString() !== "%PDF-") return "";
+      const dir = mkdtempSync(join(tmpdir(), "claims-"));
+      try {
+        writeFileSync(join(dir, "f.pdf"), bytes);
+        return norm(execFileSync("pdftotext", ["-q", "-layout", join(dir, "f.pdf"), "-"], { maxBuffer: 1 << 28 }).toString());
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    })());
+  return layouts.get(url);
+};
 
 let errors = 0;
 let warnings = 0;
@@ -73,7 +114,8 @@ for (const file of changed) {
       continue;
     }
     try {
-      if (found(c.quote, await pageText(c.url))) continue;
+      const text = await pageText(c.url);
+      if (c.graph ? graphFound(c.quote, text) || graphFound(c.quote, await layoutText(c.url)) : found(c.quote, text)) continue;
       // shop prices often live only in the page's structured data, which the text view strips
       if (c.amount !== undefined) {
         const html = await (await fetch(c.url, { redirect: "follow", signal: AbortSignal.timeout(30000) })).text();

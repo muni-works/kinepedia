@@ -2,7 +2,7 @@
 //   facts(kind, doc)      a record's sourced facts as { path: { v, u } } (value, source url)
 //   diff(before, after)   the events that turn one snapshot into the other
 // Only sourced facts count: specs, attributes, transmission, prices and stock, availability,
-// actuator lists, on-board entries, used_in, vendor facts. Photos, links, aliases, notes,
+// actuator lists, on-board entries, used_in, vendor facts, and a robot's graph edges (graphFacts). Photos, links, aliases, notes,
 // `about`, quote wording and `retrieved` dates are left out, so editing them is not an event.
 //
 // Paths never hold an array index (an insert would make every later entry "change"). Lists
@@ -117,6 +117,39 @@ export const facts = (kind: Kind, doc: Doc): Facts => {
           .map((x: Doc) => ({ key: x.part ?? (Array.isArray(x.options) ? x.options.map((o: Doc) => o.part).join("+") : x.label), label: x.label ?? x.part, u: src(x.source) ?? "" })),
       );
   return out;
+};
+
+/**
+ * A bill of materials graph's edges (data/graph, docs/graph.md), logged as facts of its robot:
+ * graph[<from> <relation> <to>] (no `to` for bought_in, "-" in its place). The value says the edge
+ * in words with its scope, e.g. "Joint motor designed by Unitree Robotics (company)", so an edge
+ * moved to other ends is a removal and an addition, never a silent move. Two sources for one edge
+ * are one fact whose value and url are lists in file order, like a spec with several claims.
+ */
+export const graphFacts = (doc: Doc): Facts => {
+  const out: Facts = {};
+  if (!doc || !Array.isArray(doc.edges)) return out;
+  const name = new Map<string, string>([["robot", "Robot"]]);
+  for (const n of Array.isArray(doc.nodes) ? doc.nodes : []) if (n?.id) name.set(n.id, n.name ?? n.id);
+  const groups = new Map<string, { v: unknown; u: unknown }[]>();
+  for (const e of doc.edges as Doc[]) {
+    if (!e?.from || !e.relation) continue;
+    const words = `${name.get(e.from) ?? e.from} ${String(e.relation).replace(/_/g, " ")}${e.to ? ` ${name.get(e.to) ?? e.to}` : " (seller not named)"}`;
+    const k = `graph[${e.from} ${e.relation} ${e.to ?? "-"}]`;
+    groups.set(k, [...(groups.get(k) ?? []), { v: e.scope ? `${words} (${e.scope})` : words, u: doc.sources?.[e.source]?.url }]);
+  }
+  for (const [k, pairs] of groups) {
+    const f = fact(pairs);
+    if (f) out[k] = f;
+  }
+  return out;
+};
+
+/** the robot id a graph file under data/graph/ belongs to */
+export const graphRobot = (path: string, doc: Doc): string | undefined => {
+  const m = path.match(/^data\/graph\/(.+)\.yaml$/);
+  if (!m) return undefined;
+  return typeof doc?.robot === "string" ? doc.robot : m[1];
 };
 
 export const recordKey = (kind: Kind, id: string) => `${kind}:${id}`;
