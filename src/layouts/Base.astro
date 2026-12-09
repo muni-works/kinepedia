@@ -208,7 +208,7 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
             index = d.map((e) => ({ ...e, q: `${e.t} ${e.s}`.toLowerCase() }));
             render();
           }));
-      const KIND: Record<string, number> = { actuator: 0, robot: 1, vendor: 2, part: 3 };
+      const KIND: Record<string, number> = { actuator: 0, robot: 1, vendor: 2, part: 3, supplier: 4 };
       const NONE = [
         ["Ask for it to be added", "about", "/about/#missing"],
         ["Browse all robots", "table", "/robots/"],

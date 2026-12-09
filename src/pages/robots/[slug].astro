@@ -8,6 +8,7 @@ import Base from "../../layouts/Base.astro";
 import { robotSummary } from "../../lib/summary";
 import { robots, TYPE_LABEL, AVAILABILITY_LABEL, type Robot } from "../../lib/robots";
 import { shortVendor } from "../../lib/data";
+import { graphOf } from "../../lib/graph";
 import { headline, topTorque, fmt } from "../../lib/headline";
 import { lowestPrice, money } from "../../lib/price";
 import { roundText } from "../../lib/round";
@@ -108,6 +109,16 @@ const nearRows: Row[] = near.map((r) => {
 });
 const typeWord = rec.type === "other" ? null : `${TYPE_LABEL[rec.type]}s`;
 
+// the page's sections, for the jump list under the top: only those this robot has
+const contents = [
+  { label: "Datasheet", id: "datasheet" },
+  onBoard && { label: "On board", id: "on-board" },
+  (plate || joints.length > 0) && { label: "Inside", id: "inside" },
+  graphOf(rec.id) && { label: "Supply chain", id: "supply-chain" },
+  nearRows.length > 1 && { label: "Nearest in price", id: "nearest-in-price" },
+  { label: "Sources", id: "sources" },
+].filter((c): c is { label: string; id: string } => !!c);
+
 const description = robotSummary(rec, robot.name, joints.length);
 const path = `data/robots/${rec.id}.yaml`;
 // structured data for search: the robot, its maker and, where listed, its dollar price range
@@ -150,6 +161,11 @@ const robotLd = {
   >
     <Gallery alt={robot.name} robot={{ slug: robot.slug, photo }} drawing={plate ? "#inside" : undefined} />
   </ProductTop>
+
+  <nav class="contents" aria-label="On this page">
+    <span class="k-lbl">On this page</span>
+    {contents.map((c) => <a href={`#${c.id}`}>{c.label}</a>)}
+  </nav>
 
   <Section title="Datasheet" id="datasheet" link={manual ? { label: `${manual.kind === "manual" ? "User manual" : "Datasheet"} ↗`, href: manual.url } : undefined} />
   <Datasheet groups={sheet}>
@@ -229,7 +245,7 @@ const robotLd = {
   {
     nearRows.length > 1 && (
       <>
-        <Section title="Nearest in price" note={typeWord ?? undefined} link={{ label: typeWord ? `All ${typeWord} →` : "All robots →", href: ROBOTS }} />
+        <Section title="Nearest in price" id="nearest-in-price" note={typeWord ?? undefined} link={{ label: typeWord ? `All ${typeWord} →` : "All robots →", href: ROBOTS }} />
         <div class="table">
           <DataTable
             id="nearest"
@@ -258,6 +274,24 @@ const robotLd = {
 </Base>
 
 <style>
+  /* the jump list: a long page's sections, one line under the top */
+  .contents {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 18px;
+    margin-top: 28px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font: 400 13px/24px var(--mono);
+  }
+  .contents a {
+    text-decoration: none;
+  }
+  .contents a:hover {
+    color: var(--sel);
+  }
   .inside :global(.plate .sheet) {
     height: min(80vh, 680px);
   }

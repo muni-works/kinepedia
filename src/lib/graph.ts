@@ -286,3 +286,20 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
     counts: { named: lefts.filter((l) => !l.id.startsWith("unnamed-")).length, components: components.length },
   };
 };
+
+/** a company a robot's sources name as designing, supplying or processing something for it, and where on the robot's page */
+export type NamedSupplier = { name: string; gloss?: string; says: string; anchor: string };
+/** the named companies in a robot's supply chain that have no page of their own: for the find box and the maker's page */
+export const namedSuppliers = (rec: RobotRecord, vendorName: string): NamedSupplier[] => {
+  const view = graphView(rec, vendorName);
+  if (!view) return [];
+  const seen = new Map<string, NamedSupplier>();
+  const add = (e: Entry, anchor: string) => {
+    // a company with a page is already found under its own name
+    if (!e.name || e.href || seen.has(e.name)) return;
+    seen.set(e.name, { name: e.name, gloss: e.gloss, says: e.says, anchor });
+  };
+  for (const g of view.groups) for (const r of g.rows) for (const e of [...r.design, ...r.supply]) add(e, `part-${r.id}`);
+  for (const e of view.others) add(e, "also-supplying");
+  return [...seen.values()];
+};

@@ -21,6 +21,8 @@ import { lowestUsd, money } from "../../lib/price";
 import { ACTUATOR_COLUMNS, ACTUATOR_SORT, actuatorRows } from "../../lib/tables";
 import { ACTUATORS, actuatorHref, compareHref, ROBOTS, robotHref, VENDORS } from "../../lib/routes";
 import { robotsOf } from "../../lib/robots";
+import { namedSuppliers } from "../../lib/graph";
+import { shortVendor } from "../../lib/data";
 import { robotTile, type KeySpec } from "../../lib/kit";
 
 export function getStaticPaths() {
@@ -49,6 +51,15 @@ const robots = [...robotsOf(slug)].sort((x, y) => {
 const robotUsd = robots.map((r) => lowestUsd(r.record?.prices)).filter((v): v is number => v !== undefined);
 
 // links as named buttons: one word per kind, and a short qualifier only when a vendor has several of a kind
+// the companies its robots' sources name as suppliers: one line each, opening the first robot's page at that line
+const suppliers = [
+  ...robots
+    .flatMap((r) => (r.record ? namedSuppliers(r.record, shortVendor(r.record.vendor)).map((x) => ({ ...x, robot: r.name, href: `${robotHref(r.slug)}#${x.anchor}` })) : []))
+    .reduce((m, x) => (m.has(x.name) ? m : m.set(x.name, x)), new Map<string, { name: string; gloss?: string; says: string; robot: string; href: string }>())
+    .values(),
+];
+const chainRobots = robots.filter((r) => r.record && namedSuppliers(r.record, name).length);
+
 const LINK_LABEL: Record<string, string> = { website: "Website", docs: "Docs", github: "GitHub", gitee: "Gitee", store: "Store" };
 const KIND_ORDER = ["website", "docs", "github", "gitee", "store"];
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
@@ -158,6 +169,34 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
   }
 
   {
+    suppliers.length > 0 && (
+      <>
+        <Section
+          title="Suppliers"
+          id="suppliers"
+          note="companies its robots' sources name"
+          link={{ label: `${chainRobots[0].name} supply chain →`, href: `${robotHref(chainRobots[0].slug)}#supply-chain` }}
+        />
+        <section class="k-panel suppliers">
+          <div class="k-bar">
+            Named in the sources
+            <span class="k-bar-note">each opens the robot page at its line and source</span>
+          </div>
+          {suppliers.map((x) => (
+            <a class="k-dr" href={x.href}>
+              <span>
+                <b lang={x.gloss ? "zh" : undefined}>{x.name}</b>
+                {x.gloss && <small> {x.gloss}</small>}
+              </span>
+              <span class="k-dv">{x.says}</span>
+            </a>
+          ))}
+        </section>
+      </>
+    )
+  }
+
+  {
     items.length > 0 && (
       <>
         <Section title="Actuators" id="actuators" note="most torque per kilogram first" link={densest.length > 1 ? { label: "Compare →", href: compareHref(densest.map((a) => a.id)) } : undefined} />
@@ -233,5 +272,14 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
   }
   .meta {
     margin-top: 28px;
+  }
+  .suppliers {
+    margin-top: 20px;
+  }
+  .suppliers a {
+    text-decoration: none;
+  }
+  .suppliers small {
+    color: var(--label);
   }
 </style>

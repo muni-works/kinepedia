@@ -148,7 +148,7 @@ const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
       )}
 
       {view.others.length > 0 && (
-        <section class="k-panel card">
+        <section class="k-panel card" id="also-supplying">
           <div class="k-bar">Also supplying {vendor}</div>
           {view.others.map((e) => (
             <div class="r built">
