@@ -45,8 +45,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.DATA_PR_TOKEN || github.token }}
         run: |
-          if git diff --quiet -- data; then
-            echo "nothing changed"
+          # a run that only moved read dates isn't worth a pull request; they ride along with the next real change
+          if [ -z "$(git diff -U0 -- data | grep -E '^[-+] ' | grep -v -E '^[-+] +retrieved:')" ]; then
+            git checkout -- data
+            echo "no price or stock changed"
             cat price-report.md >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi

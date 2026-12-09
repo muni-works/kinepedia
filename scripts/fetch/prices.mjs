@@ -12,12 +12,15 @@
 //   - the store answered (a refusal or robots.txt "no" is reported, never worked around)
 //   - the store's currency is the listing's currency (nothing is converted)
 //   - exactly one variant is the listing's: by ?variant= in the url, else by the variant title in
-//     the quote, else the one the record's includes names, else the only variant, else the one at the recorded price, else the one within
-//     25% of it (flagged in the report for a reviewer)
+//     the quote, else the one the record's includes names, else the only variant, else the one at
+//     the recorded price, else the one within 25% of it (flagged in the report for a reviewer)
 //   - for a new price, a new quote is found on the cited page itself, so the claim check still
 //     passes; if none is, the reading is reported and the record left alone
-// Stock: available → in_stock unless the record says preorder or backorder (Shopify can't tell
-// those apart); not available → out_of_stock unless it says discontinued.
+//   - the store doesn't price by the visitor's country (no one price to record)
+// Stock: available → in_stock unless the record says preorder or backorder, and only when the cited
+// page doesn't itself say pre-order, backorder, restock or sold out (Shopify's flag is also true
+// for pre-orders); not available → out_of_stock unless it says discontinued.
+// A source's retrieved date moves only when its quote (old or new) is on the cited page today.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { parseDocument } from "yaml";
@@ -97,7 +100,10 @@ const pageOf = async (url) => {
   return { raw: text.replace(/\s+/g, " "), norm: norm(text) };
 };
 
+const NOT_READY = /pre-?order|back-?order|restock|coming soon|sold out|out of stock|売り切れ|在庫切れ|予約|入荷待ち/i;
+
 const results = {
+  held: [],
   changed: [],
   confirmed: 0,
   unchanged: [],
@@ -163,25 +169,30 @@ for (const file of files) {
 
   for (const { i, p, src, where, v, how, flag } of reads) {
     const tiers = shared.get(`${src.url}|${v.id}`) > 1;
-    const stock = nextStock(p.availability, v.available);
+    const page = await pageOf(src.url);
+    let stock = nextStock(p.availability, v.available);
+    if (stock === "in_stock" && p.availability !== "in_stock" && (!page || NOT_READY.test(page.raw))) {
+      results.held.push({
+        ...where,
+        why: `store data says available, but ${page ? "the page mentions pre-order, restock or sold out" : "the page didn't load"}: stock left as ${p.availability ?? "not stated"}`,
+      });
+      stock = p.availability;
+    }
     const priceMoved = !tiers && Math.abs(v.price - p.amount) >= 0.005;
     const stockMoved = stock !== p.availability;
 
+    let q = null;
     if (priceMoved) {
-      const page = await pageOf(src.url);
-      const q = page && newQuote(page, p.quote, p.amount, v.price, v.title);
+      q = page && newQuote(page, p.quote, p.amount, v.price, v.title);
       if (!q) {
-        results.skipped.push({
-          ...where,
-          why: `store data says ${v.price} ${p.currency} (${v.title}), but no quote for it was found on the cited page`,
-        });
+        results.skipped.push({ ...where, why: `store data says ${v.price} ${p.currency} (${v.title}), but no quote for it was found on the cited page` });
         continue;
       }
       doc.setIn(["prices", i, "amount"], Math.round(v.price * 100) / 100);
       doc.setIn(["prices", i, "quote"], q);
     }
     if (stockMoved) doc.setIn(["prices", i, "availability"], stock);
-    touchedSources.add(p.source);
+    if (q || (page && p.quote && found(p.quote, page.norm))) touchedSources.add(p.source);
     results.confirmed++;
     if (priceMoved || stockMoved) {
       dirty = true;
@@ -223,6 +234,11 @@ if (results.changed.length) {
     lines.push(
       `| ${short(c.file)} | [${c.store}](${c.url}) | ${c.was} | ${c.now} | ${c.stock ?? ""} | ${c.how}${c.flag ? " ⚠ check the variant: " + c.variant : ""} |`,
     );
+  lines.push("");
+}
+if (results.held.length) {
+  lines.push("## Stock left alone", "", "| Record | Store | Why |", "|---|---|---|");
+  for (const h of results.held) lines.push(`| ${short(h.file)} | [${h.store}](${h.url}) | ${h.why} |`);
   lines.push("");
 }
 if (results.skipped.length) {
