@@ -1,0 +1,38 @@
+---
+// The page for an address that leads nowhere: say so, and offer the ways back in.
+import Base from "../layouts/Base.astro";
+import PageTitle from "../components/kit/PageTitle.astro";
+import { ABOUT, ACTUATORS, LEARN, ROBOTS, VENDORS } from "../lib/routes";
+
+const title = "Page not found";
+const lede = "Nothing is at this address. It may have moved, or it may not be on record yet.";
+---
+
+<Base title={title} description={lede} edit="src/pages/404.astro">
+  <section class="page">
+    <PageTitle title={title} lede={lede} />
+    <article class="k-read body">
+      <p>Search for it by name in the box at the top of the page, or start from one of these:</p>
+      <ul>
+        <li><a href={ROBOTS}>Robots</a>, with their price, size and what is inside</li>
+        <li><a href={ACTUATORS}>Actuators</a>, compared by torque, mass and price</li>
+        <li><a href={VENDORS}>Vendors</a>, the companies that make them</li>
+        <li><a href={LEARN}>Guides</a>, if you are new to this</li>
+      </ul>
+      <p>If you were looking for a robot or a part that is not here, <a href={`${ABOUT}#missing`}>ask for it to be added</a>.</p>
+    </article>
+  </section>
+</Base>
+
+<style>
+  .page {
+    max-width: 680px;
+  }
+  .body {
+    margin-top: 36px;
+  }
+  .body :global(ul) {
+    margin: 0 0 14px;
+    padding-left: 22px;
+  }
+</style>

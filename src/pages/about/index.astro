@@ -1,0 +1,81 @@
+---
+// What the site is and how to use it without reading the repository: what a sourced value is, how
+// to read the marks beside one, what is in and out of scope, and how to ask for a fix or for a
+// robot or part that is missing. Linked from the footer, the not-found page and an empty search.
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import { DISCLOSURE } from "../../lib/affiliate";
+import { actuators, robotRecords } from "../../lib/data";
+import { ACTUATORS, CHANGES, LEARN, ROBOTS, guideHref } from "../../lib/routes";
+import { SITE } from "../../lib/site";
+import { fileUrl, LICENSE_URL, REPO } from "../../lib/wiki";
+
+const ISSUES = `https://github.com/${REPO}/issues/new`;
+const title = `About ${SITE.name}`;
+const lede = "What is on record here, where each value comes from, and how to ask for a fix or for something that is missing.";
+---
+
+<Base title={title} description={lede} edit="src/pages/about/index.astro" crumbs={[title]}>
+  <section class="page">
+    <PageTitle title={title} lede={lede} />
+    <article class="k-read body">
+      <p>
+        {SITE.name} is a database of robots and the parts they are built from: <a href={ACTUATORS}>{actuators.length} actuators</a> and <a href={ROBOTS}>{robotRecords.length} robots</a> so far, with the
+        chips, sensors, AI models and software their makers name. It is run by <a href="https://muni.works" rel="noopener">{SITE.steward}</a>.
+      </p>
+
+      <h2 id="sources">Every value has a source</h2>
+      <p>
+        Nothing here is entered from memory or estimated. Each value is tied to the page or document it was read from, with the words copied from it. Point at a value, or open the Sources list at the
+        foot of a page, to see where it came from and when it was read.
+      </p>
+      <ul>
+        <li>Most values are what a maker or a seller states. They are claims, not measurements, and the page says whose.</li>
+        <li>Where two sources disagree, both are kept. Nothing is averaged.</li>
+        <li>A value nobody publishes is left empty and shown as a dot.</li>
+        <li>Quotes are checked against their pages when a record changes and again every week. The <a href={CHANGES}>change log</a> lists what was added, changed or removed.</li>
+      </ul>
+
+      <h2 id="covered">What is covered</h2>
+      <p>
+        Robots that have been made more than once, and above all ones you can buy or build: humanoids, quadrupeds, arms and exoskeletons, with the actuators sold for their joints. One-off lab
+        prototypes and concept renders are left out.
+      </p>
+
+      <h2 id="missing">Something is missing</h2>
+      <p>
+        If a robot, an actuator or a part is not here, it has not been read yet. <a href={ISSUES} rel="noopener">Ask for it</a> with a link to its product page or repository, and it can be added from
+        that. If you want to build a robot rather than buy one, start with <a href={guideHref("open-source-robots")}>open-source robots you can build</a>.
+      </p>
+
+      <h2 id="wrong">Something is wrong</h2>
+      <p>
+        Every page has two links at its foot. <b>Report a problem</b> opens a short form: what is wrong, what it should be, and where that is published. <b>Edit this page</b> opens the record itself,
+        for a change you can make yourself. Makers are welcome to correct their own pages; a correction needs a published source like any other value. <a href={fileUrl("CONTRIBUTING.md")} rel="noopener"
+          >How to contribute</a
+        > has the detail.
+      </p>
+
+      <h2 id="money">Money and licence</h2>
+      <p>
+        Some links to stores pay a commission, and each is labelled; <a href={DISCLOSURE}>affiliate links</a> says which and what that never changes. The data is free to reuse under
+        <a href={LICENSE_URL} rel="license noopener">CC BY-SA 4.0</a>, and the site's code under MIT.
+      </p>
+
+      <p>New to all this? The <a href={LEARN}>guides</a> explain what the numbers mean.</p>
+    </article>
+  </section>
+</Base>
+
+<style>
+  .page {
+    max-width: 680px;
+  }
+  .body {
+    margin-top: 36px;
+  }
+  .body :global(ul) {
+    margin: 0 0 14px;
+    padding-left: 22px;
+  }
+</style>

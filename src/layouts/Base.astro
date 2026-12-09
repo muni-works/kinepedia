@@ -1,7 +1,7 @@
 ---
 import { SITE } from "../lib/site";
 import { DISCLOSURE } from "../lib/affiliate";
-import { ACTUATORS, VENDORS, CHANGES, ROBOTS, COMPARE, LEARN, GLOSSARY, HOME, FIND_INDEX, partsHref } from "../lib/routes";
+import { ABOUT, ACTUATORS, VENDORS, CHANGES, ROBOTS, COMPARE, LEARN, GLOSSARY, HOME, FIND_INDEX, partsHref } from "../lib/routes";
 // Styled with Pilot Light (web register): paper ground, IBM Plex, no rounded corners,
 // one orange (--sel) used only for focus rings, sentence case, no needless rules.
 import "@fontsource/ibm-plex-sans/latin-400.css";
@@ -134,6 +134,7 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
       </div>
       <div>
         <div class="k-foot-k">Contribute</div>
+        <a href={ABOUT}>About, and how values are sourced</a>
         <a href={editHref(edit)} rel="noopener">Edit this page ↗</a>
         <a href={ISSUES} rel="noopener">Report a problem ↗</a>
         <a href={fileUrl("CONTRIBUTING.md")} rel="noopener">How to contribute ↗</a>
@@ -208,6 +209,12 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
             render();
           }));
       const KIND: Record<string, number> = { actuator: 0, robot: 1, vendor: 2, part: 3 };
+      const NONE = [
+        ["Ask for it to be added", "about", "/about/#missing"],
+        ["Browse all robots", "table", "/robots/"],
+        ["Browse all actuators", "table", "/actuators/"],
+        ["Open-source robots you can build", "guide", "/learn/open-source-robots/"],
+      ];
       const matches = (q: string) => {
         const words = q.toLowerCase().split(/\s+/).filter(Boolean);
         if (!words.length || !index) return [];
@@ -253,9 +260,25 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
           li.className = "k-find-none";
           li.textContent = "nothing by that name";
           list.append(li);
+          // not a dead end: the ways to browse, and how to ask for what is missing
+          for (const [text, what, href] of NONE) {
+            const row = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = href;
+            a.id = `k-find-${list.children.length}`;
+            a.setAttribute("role", "option");
+            const name = document.createElement("span");
+            name.textContent = text;
+            const small = document.createElement("small");
+            small.textContent = what;
+            a.append(name, small);
+            row.append(a);
+            list.append(row);
+          }
         }
         list.hidden = false;
         input.setAttribute("aria-expanded", "true");
+        // with nothing found, Enter stays put until a row is picked with the arrow keys
         select(found.length ? 0 : -1);
       };
       input.addEventListener("focus", load);

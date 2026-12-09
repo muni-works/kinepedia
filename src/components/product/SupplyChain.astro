@@ -82,6 +82,11 @@ const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
       </section>
       <SupplyMap robot={record.id} name={name} />
 
+      <p class="tools">
+        <button type="button" class="k-btn" data-chain-quotes aria-pressed="false">Show the quotes</button>
+        <span class="k-lbl">each line's words as its source prints them, with the page</span>
+      </p>
+
       {view.groups.map((g) => (
         <section class="k-panel card">
           <div class="k-bar">{g.label}</div>
@@ -110,6 +115,7 @@ const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
                         <sup><a href={e.refHref} aria-label={`source ${e.ref}`}>{e.ref}</a></sup>
                         {(e.scope || e.period) && <small class="k-lbl scope">{[e.scope, e.period].filter(Boolean).join(" · ")}</small>}
                         {e.note && <small class="k-lbl scope">{e.note}</small>}
+                        <q class="quote">{e.quote}</q>
                       </span>
                     </p>
                   ))}
@@ -132,6 +138,7 @@ const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
                     {[e.place, e.says].filter(Boolean).join(": ")}
                     <sup><a href={e.refHref} aria-label={`source ${e.ref}`}>{e.ref}</a></sup>
                     {e.scope && <small class="k-lbl scope">{e.scope}</small>}
+                    <q class="quote">{e.quote}</q>
                   </span>
                 </p>
               </div>
@@ -157,6 +164,7 @@ const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
                     <sup><a href={e.refHref} aria-label={`source ${e.ref}`}>{e.ref}</a></sup>
                     <small class="k-lbl scope">{[e.scope, e.period].filter(Boolean).join(" · ")}</small>
                     {e.note && <small class="k-lbl scope">{e.note}</small>}
+                    <q class="quote">{e.quote}</q>
                   </span>
                 </p>
               </div>
@@ -403,4 +411,36 @@ const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
     width: 14px;
     margin-left: 0;
   }
+  /* the source's own words under each line: off until asked for, so the cards stay short */
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+  .quote {
+    display: none;
+    margin-top: 3px;
+    padding-left: 8px;
+    border-left: 1px solid var(--line);
+    font: 400 12px/18px var(--sans);
+    color: var(--label);
+    quotes: "“" "”";
+    overflow-wrap: anywhere;
+  }
+  :global(body[data-chain-quotes]) .quote {
+    display: block;
+  }
 </style>
+
+<script>
+  // "Show the quotes": every line's quote, printed under it, for readers without a pointer to
+  // hover with and for anyone who wants to copy one
+  const button = document.querySelector<HTMLButtonElement>("button[data-chain-quotes]");
+  button?.addEventListener("click", () => {
+    const on = document.body.toggleAttribute("data-chain-quotes");
+    button.setAttribute("aria-pressed", String(on));
+    button.textContent = on ? "Hide the quotes" : "Show the quotes";
+  });
+</script>
