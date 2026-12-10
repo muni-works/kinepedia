@@ -18,7 +18,7 @@ sources:
   openelab_com:
     url: https://openelab.com/products/steadywin-gim6010-8-brushless-gearmotor
     type: reseller
-    retrieved: 2026-11-29
+    retrieved: 2026-12-10
 specs:
   nominal_voltage_v:
     - value: 24
@@ -398,20 +398,9 @@ attributes:
       quote: 防水防尘等级(Protection grade) | / | IP54 | IP54
       note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-115.html; quote is a row transcription (label | unit | value), not page text; 48V column of table
 prices:
-  - amount: 131.99
+  - amount: 151.99
     currency: USD
     source: openelab_com
-    quote: |-
-      Regular price
-      $142.99
-      Sale price
-      $131.99
-    note: default variant SKU SW-GIM6010-8-S68-2E-24V (Driver GDS68(24V), Dual Encoder, no brake); 'Duties & Customs Fees Included'; seen 2026-11-29
-  - amount: 142.99
-    currency: USD
-    source: openelab_com
-    quote: |-
-      Regular price
-      $142.99
-    note: same default variant; seen 2026-11-29
+    quote: "GDS68(24V) / Dual Encoder / None - $151.99"
+    note: "Variant 'GDS68(24V) / Dual Encoder / None' (SKU SW-GIM6010-8-S68-2E-24V), the page's default; no sale on 2026-12-10 (was sale $131.99, regular $142.99 on 2026-11-29). 'Duties & Customs Fees Included'."
 notes: "Vendor product page has no text specs; vendor facts transcribed from spec-table image '6010-8.jpg' embedded on steadywin.cn/h-pd-115.html (https://14180476.s21i.faiusr.com/2/ABUIABACGAAgxr7y0QYotIOoyQUw1As4rQ8.jpg), which has two columns: rated voltage 24 V and 48 V (different windings - different Kt, resistance, current). Each fact's conditions names the column. TERMINOLOGY: '堵转扭矩(Peak torque)' = stall torque in Chinese. CONFLICTS vs OpenELAB (SDC104-driver spec table, 24V): rated torque 4.85 (vendor 24V) vs 5 N·m; stall 12.39 vs 11 N·m; rated speed 245 vs 120 rpm; max speed 291.2 vs 420 rpm; torque constant 0.61 vs 0.47; speed constant 11.54 vs 17.5 rpm/V; voltage range 12~48 vs 12–56 V; comms CAN vs CAN & Type-C. Line inductance values (230.77 / 823.47 mH) look like µH mislabeled as mH. Manual 'GIM6010-8使用说明手册_rev2.2' is a download - not opened."

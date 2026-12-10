@@ -52,7 +52,8 @@ A listing changes only when:
 - the store doesn't price by the visitor's country. Each store is asked for one product's
   prices as `?country=US` and `?country=DE`; if they differ there is no one price to record and
   the store is skipped. OpenELAB does this (AK10-9: 875.95 € DE, 883.31 € FR, 959.38 € US), so
-  its listings stay hand-checked; a first run that didn't know this logged market differences
+  its listings stay hand-checked, with euro (openelab.io) links pinned to `?country=DE` so the
+  page shows one price; a first run that didn't know this logged market differences
   as price changes and was reverted before it was pushed.
 - exactly one variant is the listing's: by `?variant=` in the url, else the variant title in the
   quote, else the variant the record's `includes` names, else the only variant, else the one at

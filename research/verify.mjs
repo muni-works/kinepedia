@@ -22,17 +22,23 @@ export const norm = (s) =>
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
+// the named entities spec tables use (CubeMars writes "m&Omega;", "&mu;H", "gcm&sup2;"), and
+// every numeric one; &amp; last, so "&amp;lt;" stays as written
+const ENTITIES = { nbsp: " ", lt: "<", gt: ">", quot: '"', apos: "'", Omega: "Ω", omega: "ω", ohm: "Ω", mu: "μ", micro: "µ", sup1: "¹", sup2: "²", sup3: "³", radic: "√", deg: "°", plusmn: "±", times: "×", divide: "÷", middot: "·", le: "≤", ge: "≥", asymp: "≈", ndash: "–", mdash: "—", hellip: "…", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", alpha: "α", beta: "β", theta: "θ", pi: "π", Delta: "Δ", delta: "δ", permil: "‰", frac12: "½", frac14: "¼", frac34: "¾", reg: "®", trade: "™", copy: "©" };
+const decode = (s) =>
+  s
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&([a-z][a-z0-9]*);/gi, (m, name) => ENTITIES[name] ?? m)
+    .replace(/&amp;/g, "&");
+
 export const htmlText = (html) =>
-  html
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'");
+  decode(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " "),
+  );
 
 // GitHub blob pages render client-side; read the raw file instead.
 export const fetchable = (url) => {

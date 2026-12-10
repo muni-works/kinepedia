@@ -18,7 +18,7 @@ sources:
   openelab_io:
     url: https://openelab.io/de/products/damiao-brushless-servo-dm-j4310
     type: reseller
-    retrieved: 2026-11-29
+    retrieved: 2026-12-10
   seeedstudio_com:
     url: https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html
     type: reseller
@@ -42,12 +42,12 @@ specs:
     - value: 3.5
       kind: claimed
       source: openelab_io
-      vendor_term: Abtriebsnennmoment (output rated torque)
+      vendor_term: Rated output torque
       stated_unit: N.m
       conditions:
         side: output
-      quote: "Abtriebsnennmoment: 3,5 N·m"
-      note: V4 (V1.2) columns; explicitly output side
+      quote: "Rated output torque | 3 N·m | 3 N·m | 3.5 N·m | 3.5 N·m"
+      note: 'V4 columns, motor revision V1.2; output side'
   peak_torque_nm:
     - value: 12.5
       kind: claimed
@@ -58,12 +58,12 @@ specs:
     - value: 12.5
       kind: claimed
       source: openelab_io
-      vendor_term: Abtriebsspitzenmoment (output peak torque)
+      vendor_term: Peak output torque
       stated_unit: N.m
       conditions:
         side: output
-      quote: "Abtriebsspitzenmoment: 12,5 N·m"
-      note: V4 (V1.2) columns; explicitly output side
+      quote: "Peak output torque | 7 N·m | 7 N·m | 12.5 N·m | 12.5 N·m"
+      note: 'V4 columns, motor revision V1.2; output side'
   nominal_voltage_v:
     - value: 24
       kind: claimed
@@ -164,12 +164,12 @@ specs:
     - value: 120
       kind: claimed
       source: openelab_io
-      vendor_term: Abtriebsnenndrehzahl (output rated speed)
+      vendor_term: Rated output speed
       stated_unit: rpm
       conditions:
         side: output
-      quote: "Abtriebsnenndrehzahl: 120 U/min"
-      note: all variants; output side
+      quote: "Rated output speed | 120 rpm | 120 rpm | 120 rpm | 120 rpm"
+      note: 'all columns; output side'
   no_load_speed_rpm:
     - value: 200
       kind: claimed

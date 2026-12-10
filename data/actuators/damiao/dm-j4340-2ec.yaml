@@ -18,7 +18,7 @@ sources:
   openelab_io:
     url: https://openelab.io/de/products/damiao-brushless-servo-dm-j4340
     type: reseller
-    retrieved: 2026-11-29
+    retrieved: 2026-12-10
   openelab_io_2:
     url: https://openelab.io/products/damiao-brushless-servo-dm-j4340?variant=45377492910278
     type: reseller
@@ -50,12 +50,12 @@ specs:
     - value: 9
       kind: claimed
       source: openelab_io
-      vendor_term: Abtriebsnenndrehmoment (output rated torque)
+      vendor_term: Rated output torque
       stated_unit: N.m
       conditions:
         side: output
-      quote: Abtriebsnenndrehmoment 9 N·m
-      note: V3 (Original) columns; output side
+      quote: "Rated output torque | 9 N·m | 9 N·m | 12 N·m | 12 N·m"
+      note: 'V3 columns, motor revision "original"; output side'
   peak_torque_nm:
     - value: 27
       kind: claimed
@@ -66,12 +66,12 @@ specs:
     - value: 27
       kind: claimed
       source: openelab_io
-      vendor_term: Abtriebs-Spitzendrehmoment (output peak torque)
+      vendor_term: Peak output torque
       stated_unit: N.m
       conditions:
         side: output
-      quote: Abtriebs-Spitzendrehmoment 27 N·m
-      note: V3 (Original) columns; output side
+      quote: "Peak output torque | 27 N·m | 27 N·m | 40 N·m | 40 N·m"
+      note: 'V3 columns, motor revision "original"; output side'
   nominal_voltage_v:
     - value: 24
       kind: claimed

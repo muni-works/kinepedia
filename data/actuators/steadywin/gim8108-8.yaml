@@ -19,7 +19,7 @@ sources:
   openelab_com:
     url: https://openelab.com/products/steadywin-gim8108-8-gearmotor-robotics
     type: reseller
-    retrieved: 2026-12-09
+    retrieved: 2026-12-10
 specs:
   nominal_voltage_v:
     - value: 48
@@ -312,20 +312,9 @@ attributes:
       quote: 防水防尘等级(Protection grade) | / | IP54
       note: transcribed from bilingual spec-table image embedded on vendor product page https://steadywin.cn/h-pd-134.html; quote is a row transcription (label | unit | value), not page text
 prices:
-  - amount: 213.99
+  - amount: 244.99
     currency: USD
     source: openelab_com
-    quote: |-
-      Regular price
-      $229.99
-      Sale price
-      $213.99
-    note: "variant selected by default: SKU SW-GIM8108-8-S68D-48-B (Driver GDS68, Dual Encoder, With brake); 'Duties & Customs Fees Included'; seen 2026-11-29"
-  - amount: 229.99
-    currency: USD
-    source: openelab_com
-    quote: |-
-      Regular price
-      $229.99
-    note: same default variant SW-GIM8108-8-S68D-48-B; seen 2026-11-29
+    quote: "GDS68 / Dual Encoder / With brake - $244.99"
+    note: "Variant 'GDS68 / Dual Encoder / With brake' (SKU SW-GIM8108-8-S68D-48-B), the page's default; no sale on 2026-12-10 (was sale $213.99, regular $229.99 on 2026-11-29). 'Duties & Customs Fees Included'."
 notes: "Vendor product page (steadywin.cn/h-pd-134.html) has no text specs; all vendor facts are transcribed from the bilingual spec-table image '8108-8.jpg' embedded on that page (https://14180476.s21i.faiusr.com/2/ABUIABACGAAgxr7y0QYok7aA3gIwngs4rQ8.jpg, 1438x1965), viewed in browser pane. Quotes are row transcriptions (label | unit | value). TERMINOLOGY: row '堵转扭矩(Peak torque)' - Chinese says stall torque, English says peak torque. CONFLICTS vs reseller OpenELAB (spec table citing older SDC104 driver): rated torque 9.54 (vendor) vs 7.5 N.M; stall/peak 23.09 vs 22 N.M; rated speed 242.8 vs 110 rpm; max speed 290 vs 320 rpm; voltage range 12~48 vs 12~56 V; power 302.4 vs 336 W; torque constant 1.3 vs 1 N.M/A; line inductance 370.57 mH (vendor, implausibly large - likely µH) vs phase inductance 0.45 mH; comms CAN & 485 vs CAN & Type-C; second encoder Optional vs YES. Reseller data appears to be an older revision. Vendor manual 'GIM8108-8使用说明手册_rev1.4' and 2D/3D drawings are JS download links on the product page - not opened. Firmware filenames reference hardware V3.7/V3.9/V3.11. No price on vendor site. Dimensions 'Ø92*55' = diameter x length (mm)."

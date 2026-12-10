@@ -58,20 +58,27 @@ const setOf = (out: Facts, group: string, items: { key: string; label: string; u
 
 const money = (p: Doc) => (typeof p.amount === "number" && p.currency ? `${p.amount} ${p.currency}` : undefined);
 
+/** a listing's page without a store-market pin (?country=DE), so pinning a link to one market
+ * logs a price change, not a removed and an added listing */
+const listingKey = (u: string) => u.replace(/([?&])country=[A-Za-z]{2}(&|$)/, (_, a, b) => (b ? a : "")).replace(/[?&]$/, "");
+
 /** prices, grouped by the page they come from: prices[<url>] and stock[<url>] */
 const prices = (out: Facts, list: Doc[] | undefined, url: (p: Doc) => string | undefined) => {
-  const byUrl = new Map<string, Doc[]>();
+  const byUrl = new Map<string, { u: string; ps: Doc[] }>();
   for (const p of list ?? []) {
     const u = url(p);
     if (!u) continue;
-    byUrl.set(u, [...(byUrl.get(u) ?? []), p]);
+    const k = listingKey(u);
+    const g = byUrl.get(k) ?? { u, ps: [] };
+    g.ps.push(p);
+    byUrl.set(k, g);
   }
-  for (const [u, ps] of byUrl) {
+  for (const [k, { u, ps }] of byUrl) {
     const f = fact(ps.map((p) => ({ v: money(p), u })));
-    if (f) out[`prices[${u}]`] = f;
+    if (f) out[`prices[${k}]`] = f;
     if (ps.some((p) => p.availability)) {
       const s = fact(ps.map((p) => ({ v: p.availability ?? "unknown", u })));
-      if (s) out[`stock[${u}]`] = s;
+      if (s) out[`stock[${k}]`] = s;
     }
   }
 };

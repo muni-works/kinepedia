@@ -32,7 +32,8 @@ founded, product lines). Photos, links, aliases, notes, `about` text, quote word
 one field whose value and url are lists in file order. List entries are keyed by what they
 are (part or actuator id, else the label), never by position, so reordering logs nothing; an
 entry that only moves key (an on-board entry linked to a part record) logs nothing, or one
-`changed` when its source page moved.
+`changed` when its source page moved. Prices and stock are keyed by their listing's page, ignoring a `?country=` pin, so
+pinning a link to one store market logs a price change, not a removed and an added listing.
 
 ## When to run it
 

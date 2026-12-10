@@ -18,7 +18,7 @@ sources:
   openelab_io:
     url: https://openelab.io/de/products/damiao-brushless-servo-dm-j4310
     type: reseller
-    retrieved: 2026-11-29
+    retrieved: 2026-12-10
   store_foxtech_com:
     url: https://store.foxtech.com/dm-j4310-2ec-v1-1-mit-driven-brushless-servo-joint-motor-with-dual-encoders-gear-reduction-for-robotic-arms/
     type: reseller
@@ -54,12 +54,12 @@ specs:
     - value: 3
       kind: claimed
       source: openelab_io
-      vendor_term: Abtriebsnennmoment (output rated torque)
+      vendor_term: Rated output torque
       stated_unit: N.m
       conditions:
         side: output
-      quote: "Abtriebsnennmoment: 3 N·m"
-      note: V3 (V1.1) columns; output side
+      quote: "Rated output torque | 3 N·m | 3 N·m | 3.5 N·m | 3.5 N·m"
+      note: 'V3 columns, motor revision V1.1; output side'
   peak_torque_nm:
     - value: 7
       kind: claimed
@@ -70,12 +70,12 @@ specs:
     - value: 7
       kind: claimed
       source: openelab_io
-      vendor_term: Abtriebsspitzenmoment (output peak torque)
+      vendor_term: Peak output torque
       stated_unit: N.m
       conditions:
         side: output
-      quote: "Abtriebsspitzenmoment: 7 N·m"
-      note: V3 (V1.1) columns; output side
+      quote: "Peak output torque | 7 N·m | 7 N·m | 12.5 N·m | 12.5 N·m"
+      note: 'V3 columns, motor revision V1.1; output side'
   nominal_voltage_v:
     - value: 24
       kind: claimed
