@@ -1,0 +1,146 @@
+schema_version: 0
+id: senseglove/nova-2
+vendor: SenseGlove
+model: Nova 2
+variant: null
+type: glove
+availability:
+  status: on_sale
+  source: senseglove_com
+  quote: "Fast shipping time: sent within five business days ... Nova 2 quantity Add to cart"
+sources:
+  senseglove_com:
+    url: https://www.senseglove.com/product/nova-2/
+    type: vendor
+    retrieved: 2026-12-10
+  senseglove_com_2:
+    url: https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf
+    type: vendor
+    retrieved: 2026-12-10
+  github_com:
+    url: https://github.com/Adjuvo/SenseGlove-API
+    type: independent
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 390
+      kind: claimed
+      source: senseglove_com_2
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 390g
+      conditions:
+        note: as stated in the technical specifications; per glove not stated explicitly
+  battery_mah:
+    - value: 3400
+      kind: claimed
+      source: senseglove_com_2
+      vendor_term: Power
+      stated_unit: mAh
+      quote: A nominal 3400 mAh Li-ion battery lasting an average of 3 hours of simulation time
+      conditions:
+        note: nominal
+  runtime_h:
+    - value: 3
+      kind: claimed
+      source: senseglove_com_2
+      vendor_term: Power
+      stated_unit: hours
+      quote: lasting an average of 3 hours of simulation time. Running time is highly dependent on usecase
+      conditions:
+        note: average; depends on use case
+  update_rate_hz:
+    - value: 60
+      kind: claimed
+      source: senseglove_com_2
+      vendor_term: refresh rate
+      stated_unit: Hz
+      quote: 2.4 GHz wireless personal area network, 60-90 Hz refresh rate
+      conditions:
+        note: stated as a 60-90 Hz range; lower bound recorded
+    - value: 90
+      kind: claimed
+      source: senseglove_com_2
+      vendor_term: refresh rate
+      stated_unit: Hz
+      quote: 2.4 GHz wireless personal area network, 60-90 Hz refresh rate
+      conditions:
+        note: stated as a 60-90 Hz range; upper bound recorded
+tracking:
+  - method: other
+    label: Cable-extension finger sensing
+    source: senseglove_com
+    quote: These movements are captured by measuring the extension of the cables on the Nova glove
+  - method: imu
+    label: 9-axis absolute orientation sensor
+    source: senseglove_com_2
+    quote: Motion capturing 9-axis absolute orientation sensor
+haptics:
+  - kind: force_feedback
+    label: Magnetic friction brakes (resistive force feedback)
+    source: senseglove_com_2
+    quote: 4 proprietary passive force feedback modules delivering a resistive force of up to 20 N at the fingertips
+  - kind: vibrotactile
+    label: Linear resonance actuators
+    source: senseglove_com_2
+    quote: 2 linear resonance actuators of up to 2.0g peak acceleration with a centre frequency of 170 Hz located at the fingertips of the index and thumb
+  - kind: other
+    label: Active contact feedback (palm strap)
+    source: senseglove_com_2
+    quote: a brushed DC motor module to shorten and lengthen the active strap, squeezing the hand palm
+sensors:
+  - where: thumb, index, middle and ring fingers
+    measures: flexion and extension
+    label: Finger flexion sensors
+    count: 5
+    source: senseglove_com_2
+    quote: 5 sensors to capture the flexion and extension of the thumb, index, middle and ring fingers
+  - where: thumb
+    measures: abduction and adduction
+    label: Thumb abduction sensor
+    count: 1
+    source: senseglove_com_2
+    quote: 1 sensor to capture the ab- and adduction of the thumb
+  - where: hub
+    measures: hand orientation
+    label: 9-axis absolute orientation sensor
+    source: senseglove_com_2
+    quote: Motion capturing 9-axis absolute orientation sensor
+software:
+  - kind: sdk
+    label: SenseGlove API (C++, C#)
+    source: senseglove_com_2
+    quote: APIs available for C++, C# native as well as Unity and Unreal Engine plugins
+  - kind: plugin
+    label: Unity and Unreal Engine plugins
+    source: senseglove_com_2
+    quote: as well as Unity and Unreal Engine plugins
+  - kind: sdk
+    label: SenseGlove API (Windows, Linux, Android)
+    source: github_com
+    quote: This repository houses the software APIs for SenseGlove devices for C++ for Windows, Linux and Android
+connectivity:
+  - label: Bluetooth
+    source: senseglove_com_2
+    quote: Bluetooth & other devices ... select your Nova 2 from the list of nearby devices
+prices:
+  - amount: 7299
+    currency: USD
+    source: senseglove_com
+    quote: SenseGlove Nova 2 Set 7299.00 Excl. VAT
+    seller: SenseGlove
+    availability: in_stock
+    note: per set, excluding VAT; currency from the page's $ sign (stripped in checked text)
+documents:
+  - kind: manual
+    title: Nova 2 User Manual
+    url: https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: repository
+    title: SenseGlove API
+    url: https://github.com/Adjuvo/SenseGlove-API
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10

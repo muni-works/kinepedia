@@ -1,0 +1,240 @@
+{
+  "items": [
+    {
+      "vendor": "MANUS",
+      "model": "Metagloves Pro",
+      "type": "glove",
+      "product_url": "https://www.manus-meta.com/products/metagloves-pro",
+      "availability": {"status": "on_sale", "url": "https://www.manus-meta.com/products/metagloves-pro", "quote": "Machine-grade precision gloves for every hand movement. Request a quote"},
+      "claims": [
+        {"key": "tracked_dof", "value": 25, "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "Hand articulation: Full anatomical human hand, 25 DOF", "vendor_term": "Hand articulation", "stated_unit": "DOF"},
+        {"key": "sensor_count", "value": 5, "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "Technology: 5 EMF sensors with 6 DOF tracking data", "vendor_term": "Fingertip sensors", "conditions": "per glove; one per fingertip"},
+        {"key": "update_rate_hz", "value": 120, "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "Sampling rate 120Hz", "vendor_term": "Sampling rate", "stated_unit": "Hz"},
+        {"key": "latency_ms", "value": 30, "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "Motion-to-data latency (wired) 30ms", "vendor_term": "Motion-to-data latency", "stated_unit": "ms", "conditions": "wired"},
+        {"key": "latency_ms", "value": 50, "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "Motion-to-data latency (wireless) 50ms", "vendor_term": "Motion-to-data latency", "stated_unit": "ms", "conditions": "wireless"},
+        {"key": "runtime_h", "value": 3, "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "Battery life: Up to 3 hours of continuous use", "vendor_term": "Battery life", "stated_unit": "hours", "conditions": "up to; continuous use; swappable battery"},
+        {"key": "mass_g", "value": 167, "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "Glove with electronics for a medium hand (incl. battery) 167 grams", "vendor_term": "Weight", "stated_unit": "grams", "conditions": "one glove, medium size, including battery"},
+        {"key": "range_m", "value": 15, "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "Dongle range: Up to 15 meters (49 feet) depending on environment", "vendor_term": "Dongle range", "stated_unit": "meters", "conditions": "up to; depending on environment"}
+      ],
+      "tracking": [
+        {"method": "emf", "label": "Electromagnetic field (EMF) tracking", "url": "https://www.manus-meta.com/products/metagloves-pro", "quote": "The Metagloves Pro are powered by advanced Electro Magnetic Field (EMF) tracking, delivering millimeter-level precision"}
+      ],
+      "sensors": [
+        {"label": "EMF fingertip sensors", "where": "fingertips", "measures": "3-axis position and 3-axis rotation", "count": 5, "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "5 EMF sensors with 6 DOF tracking data (3-axis positional and 3-axis rotational)"},
+        {"label": "Hand module sensor", "where": "back of hand (top module)", "measures": "3-axis rotation", "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "Hand module sensor data: Yes (3-axis rotational)"}
+      ],
+      "software": [
+        {"kind": "app", "label": "MANUS Core", "url": "https://www.manus-meta.com/products/metagloves-pro", "quote": "Manus Core provides the perfect integration of the glove data into any pipeline"},
+        {"kind": "sdk", "label": "MANUS Core SDK (C++, Python, ROS 2)", "url": "https://www.manus-meta.com/robotics", "quote": "integrate with leading robotic hand platforms through the MANUS Core SDK with support for C++, Python and ROS 2"},
+        {"kind": "ros", "label": "ROS 2", "url": "https://www.manus-meta.com/robotics", "quote": "with support for C++, Python and ROS 2"},
+        {"kind": "plugin", "label": "NVIDIA Isaac Teleop plugin", "url": "https://www.manus-meta.com/robotics", "quote": "MANUS gloves are officially supported in NVIDIA Isaac Teleop via dedicated plugin"}
+      ],
+      "connectivity": [
+        {"label": "USB-C (wired)", "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "Wired communication: USB 2.0 Type-C"},
+        {"label": "MANUS wireless dongle (Bluetooth 5.0)", "url": "https://www.manus-meta.com/metagloves-pro-specs", "quote": "Wireless communication: MANUS Wireless Dongle (USB 2.0 Type-A) ... Dongle communication protocol: Bluetooth 5.0"}
+      ],
+      "drives": [
+        {"label": "PSYONIC Ability Hand", "hand": "psyonic/ability-hand", "url": "https://www.manus-meta.com/products/metagloves-pro", "quote": "MANUS gloves pair beautifully with the PSYONIC Ability Hand, providing intuitive, high-fidelity teleoperation"},
+        {"label": "XHAND 1 Pro", "hand": "robotera/xhand-1-pro", "url": "https://www.manus-meta.com/robotics", "quote": "Proven across more than 50 robotic hand models worldwide ... XHAND 1 Pro"},
+        {"label": "DG-5F", "hand": "tesollo/dg-5f", "url": "https://www.manus-meta.com/robotics", "quote": "Proven across more than 50 robotic hand models worldwide ... XHAND 1 Pro DG-5F"},
+        {"label": "OmniHand Pro", "hand": "agibot/omnihand-pro", "url": "https://www.manus-meta.com/robotics", "quote": "Proven across more than 50 robotic hand models worldwide ... OmniHand Pro Ability Hand"},
+        {"label": "DexHand021 Pro", "hand": "dexrobot/dexhand021-pro", "url": "https://www.manus-meta.com/robotics", "quote": "Proven across more than 50 robotic hand models worldwide ... DexHand021 Pro"}
+      ],
+      "documents": [
+        {"kind": "datasheet", "title": "Metagloves Pro specs", "url": "https://www.manus-meta.com/metagloves-pro-specs", "format": "html", "publisher": "vendor"},
+        {"kind": "manual", "title": "MANUS Knowledge Center", "url": "https://docs.manus-meta.com/latest/", "format": "html", "publisher": "vendor"}
+      ],
+      "note": "Sold on request through MANUS and resellers; no public list price found on the maker's site."
+    },
+    {
+      "vendor": "MANUS",
+      "model": "Metagloves Pro Haptic",
+      "type": "glove",
+      "product_url": "https://www.manus-meta.com/products/metagloves-pro-haptic",
+      "availability": {"status": "on_sale", "url": "https://www.manus-meta.com/products/metagloves-pro-haptic", "quote": "Precision you can feel. Available now. Request a quote"},
+      "claims": [
+        {"key": "tracked_dof", "value": 25, "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "Hand articulation: Full anatomical human hand, 25 DOF", "vendor_term": "Hand articulation", "stated_unit": "DOF"},
+        {"key": "sensor_count", "value": 5, "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "Technology: 5 EMF sensors with 6 DOF tracking data", "vendor_term": "Fingertip sensors", "conditions": "per glove; one per fingertip"},
+        {"key": "haptic_actuators", "value": 5, "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "Haptic modules Technology: 5 LRA vibration motors", "vendor_term": "Haptic modules", "conditions": "per glove; one per finger"},
+        {"key": "update_rate_hz", "value": 120, "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "Sampling rate 120Hz", "vendor_term": "Sampling rate", "stated_unit": "Hz"},
+        {"key": "latency_ms", "value": 30, "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "Motion-to-data latency (wired) 30ms", "vendor_term": "Motion-to-data latency", "stated_unit": "ms", "conditions": "wired"},
+        {"key": "latency_ms", "value": 50, "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "Motion-to-data latency (wireless) 50ms", "vendor_term": "Motion-to-data latency", "stated_unit": "ms", "conditions": "wireless"},
+        {"key": "runtime_h", "value": 3, "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "Battery life: Up to 3 hours of continuous use", "vendor_term": "Battery life", "stated_unit": "hours", "conditions": "up to; continuous use; swappable battery"},
+        {"key": "mass_g", "value": 178, "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "Glove with electronics for a medium hand (incl. battery) 178 grams", "vendor_term": "Weight", "stated_unit": "grams", "conditions": "one glove, medium size, including battery"},
+        {"key": "range_m", "value": 15, "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "Dongle range: Up to 15 meters (49 feet) depending on environment", "vendor_term": "Dongle range", "stated_unit": "meters", "conditions": "up to; depending on environment"}
+      ],
+      "tracking": [
+        {"method": "emf", "label": "Electromagnetic field (EMF) tracking", "url": "https://www.manus-meta.com/products/metagloves-pro-haptic", "quote": "powered by advanced Electro Magnetic Field (EMF) tracking, the Metagloves Pro Haptic deliver millimeter-level accuracy"}
+      ],
+      "haptics": [
+        {"kind": "vibrotactile", "label": "LRA vibration motors, one-dimensional vibrotactile feedback", "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "5 LRA vibration motors ... Feedback type: 1-dimensional vibro-tactile feedback"}
+      ],
+      "sensors": [
+        {"label": "EMF fingertip sensors", "where": "fingertips", "measures": "3-axis position and 3-axis rotation", "count": 5, "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "5 EMF sensors with 6 DOF tracking data (3-axis positional and 3-axis rotational)"}
+      ],
+      "software": [
+        {"kind": "sdk", "label": "MANUS Core SDK (C++, Python, ROS 2)", "url": "https://www.manus-meta.com/robotics", "quote": "integrate with leading robotic hand platforms through the MANUS Core SDK with support for C++, Python and ROS 2"},
+        {"kind": "ros", "label": "ROS 2", "url": "https://www.manus-meta.com/robotics", "quote": "with support for C++, Python and ROS 2"},
+        {"kind": "plugin", "label": "NVIDIA Isaac Teleop plugin", "url": "https://www.manus-meta.com/robotics", "quote": "MANUS gloves are officially supported in NVIDIA Isaac Teleop via dedicated plugin"}
+      ],
+      "connectivity": [
+        {"label": "USB-C (wired)", "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "Wired communication: USB 2.0 Type-C"},
+        {"label": "MANUS wireless dongle (Bluetooth 5.0)", "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "quote": "Wireless communication: MANUS Wireless Dongle (USB 2.0 Type-A) ... Dongle communication protocol: Bluetooth 5.0"}
+      ],
+      "drives": [
+        {"label": "XHAND 1 Pro", "hand": "robotera/xhand-1-pro", "url": "https://www.manus-meta.com/robotics", "quote": "Proven across more than 50 robotic hand models worldwide ... XHAND 1 Pro"},
+        {"label": "DG-5F", "hand": "tesollo/dg-5f", "url": "https://www.manus-meta.com/robotics", "quote": "Proven across more than 50 robotic hand models worldwide ... XHAND 1 Pro DG-5F"},
+        {"label": "OmniHand Pro", "hand": "agibot/omnihand-pro", "url": "https://www.manus-meta.com/robotics", "quote": "Proven across more than 50 robotic hand models worldwide ... OmniHand Pro Ability Hand"},
+        {"label": "Ability Hand", "hand": "psyonic/ability-hand", "url": "https://www.manus-meta.com/robotics", "quote": "Proven across more than 50 robotic hand models worldwide ... OmniHand Pro Ability Hand"},
+        {"label": "DexHand021 Pro", "hand": "dexrobot/dexhand021-pro", "url": "https://www.manus-meta.com/robotics", "quote": "Proven across more than 50 robotic hand models worldwide ... DexHand021 Pro"}
+      ],
+      "documents": [
+        {"kind": "datasheet", "title": "Metagloves Pro Haptic specs", "url": "https://www.manus-meta.com/products/metagloves-pro-haptic-specs", "format": "html", "publisher": "vendor"},
+        {"kind": "manual", "title": "MANUS Knowledge Center", "url": "https://docs.manus-meta.com/latest/", "format": "html", "publisher": "vendor"}
+      ],
+      "note": "Sold on request through MANUS and resellers; no public list price found on the maker's site."
+    },
+    {
+      "vendor": "MANUS",
+      "model": "Quantum Metagloves",
+      "type": "glove",
+      "product_url": "https://www.manus-meta.com/products/quantum-metagloves",
+      "availability": {"status": "discontinued", "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "End of life. No longer in production. Existing units remain fully supported through the warranty period"},
+      "claims": [
+        {"key": "latency_ms", "value": 7.5, "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "Signal latency 7.5ms", "vendor_term": "Signal latency", "stated_unit": "ms"},
+        {"key": "update_rate_hz", "value": 120, "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "Sensor sample rate 120Hz", "vendor_term": "Sensor sample rate", "stated_unit": "Hz"},
+        {"key": "runtime_h", "value": 3, "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "Battery duration Up to 3 hours (swappable batteries)", "vendor_term": "Battery duration", "stated_unit": "hours", "conditions": "up to; swappable batteries"},
+        {"key": "mass_g", "value": 138, "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "Weight 138 grams (including battery)", "vendor_term": "Weight", "stated_unit": "grams", "conditions": "including battery"},
+        {"key": "range_m", "value": 15, "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "Wireless range Up to 15 meters", "vendor_term": "Wireless range", "stated_unit": "meters", "conditions": "up to"}
+      ],
+      "tracking": [
+        {"method": "other", "label": "Quantum tracking: absolute-position fingertip sensors", "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "The Quantum Metaglove provides high-fidelity finger tracking by using millimeter accurate end-point fingertip tracking sensors", "note": "The page calls it Quantum tracking with absolute position sensors; it does not name the sensing principle."}
+      ],
+      "sensors": [
+        {"label": "Finger sensors", "where": "fingertips", "measures": "absolute position, 3-axis rotation", "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "Finger sensor type Absolute position + 3-axis rotation"}
+      ],
+      "software": [
+        {"kind": "app", "label": "MANUS Core", "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "Our central software MANUS Core is a data handling tool developed to receive MANUS glove data"},
+        {"kind": "plugin", "label": "Unreal, Unity and MotionBuilder plugins", "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "finger data will stream real-time to Unreal, Unity or MotionBuilder"},
+        {"kind": "sdk", "label": "MANUS SDK", "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "our SDK allows for building any other integration"}
+      ],
+      "connectivity": [
+        {"label": "USB-C (wired)", "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "Wired communication USB Type-C"},
+        {"label": "Bluetooth Low Energy 5", "url": "https://www.manus-meta.com/products/quantum-metagloves", "quote": "Wireless communication Bluetooth Low Energy 5"}
+      ]
+    },
+    {
+      "vendor": "SenseGlove",
+      "model": "Nova 2",
+      "type": "glove",
+      "product_url": "https://www.senseglove.com/product/nova-2/",
+      "availability": {"status": "on_sale", "url": "https://www.senseglove.com/product/nova-2/", "quote": "Fast shipping time: sent within five business days ... Nova 2 quantity Add to cart"},
+      "claims": [
+        {"key": "mass_g", "value": 390, "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "Weight 390g", "vendor_term": "Weight", "stated_unit": "g", "conditions": "as stated in the technical specifications; per glove not stated explicitly"},
+        {"key": "battery_mah", "value": 3400, "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "A nominal 3400 mAh Li-ion battery lasting an average of 3 hours of simulation time", "vendor_term": "Power", "stated_unit": "mAh", "conditions": "nominal"},
+        {"key": "runtime_h", "value": 3, "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "lasting an average of 3 hours of simulation time. Running time is highly dependent on usecase", "vendor_term": "Power", "stated_unit": "hours", "conditions": "average; depends on use case"},
+        {"key": "update_rate_hz", "value": 60, "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "2.4 GHz wireless personal area network, 60-90 Hz refresh rate", "vendor_term": "refresh rate", "stated_unit": "Hz", "conditions": "stated as a 60-90 Hz range; lower bound recorded"},
+        {"key": "update_rate_hz", "value": 90, "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "2.4 GHz wireless personal area network, 60-90 Hz refresh rate", "vendor_term": "refresh rate", "stated_unit": "Hz", "conditions": "stated as a 60-90 Hz range; upper bound recorded"}
+      ],
+      "tracking": [
+        {"method": "other", "label": "Cable-extension finger sensing", "url": "https://www.senseglove.com/product/nova-2/", "quote": "These movements are captured by measuring the extension of the cables on the Nova glove"},
+        {"method": "imu", "label": "9-axis absolute orientation sensor", "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "Motion capturing 9-axis absolute orientation sensor"}
+      ],
+      "haptics": [
+        {"kind": "force_feedback", "label": "Magnetic friction brakes (resistive force feedback)", "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "4 proprietary passive force feedback modules delivering a resistive force of up to 20 N at the fingertips"},
+        {"kind": "vibrotactile", "label": "Linear resonance actuators", "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "2 linear resonance actuators of up to 2.0g peak acceleration with a centre frequency of 170 Hz located at the fingertips of the index and thumb"},
+        {"kind": "other", "label": "Active contact feedback (palm strap)", "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "a brushed DC motor module to shorten and lengthen the active strap, squeezing the hand palm"}
+      ],
+      "sensors": [
+        {"label": "Finger flexion sensors", "where": "thumb, index, middle and ring fingers", "measures": "flexion and extension", "count": 5, "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "5 sensors to capture the flexion and extension of the thumb, index, middle and ring fingers"},
+        {"label": "Thumb abduction sensor", "where": "thumb", "measures": "abduction and adduction", "count": 1, "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "1 sensor to capture the ab- and adduction of the thumb"},
+        {"label": "9-axis absolute orientation sensor", "where": "hub", "measures": "hand orientation", "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "Motion capturing 9-axis absolute orientation sensor"}
+      ],
+      "software": [
+        {"kind": "sdk", "label": "SenseGlove API (C++, C#)", "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "APIs available for C++, C# native as well as Unity and Unreal Engine plugins"},
+        {"kind": "plugin", "label": "Unity and Unreal Engine plugins", "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "as well as Unity and Unreal Engine plugins"},
+        {"kind": "sdk", "label": "SenseGlove API (Windows, Linux, Android)", "url": "https://github.com/Adjuvo/SenseGlove-API", "quote": "This repository houses the software APIs for SenseGlove devices for C++ for Windows, Linux and Android"}
+      ],
+      "connectivity": [
+        {"label": "Bluetooth", "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "quote": "Bluetooth & other devices ... select your Nova 2 from the list of nearby devices"}
+      ],
+      "prices": [
+        {"amount": 7299, "currency": "USD", "url": "https://www.senseglove.com/product/nova-2/", "quote": "SenseGlove Nova 2 Set 7299.00 Excl. VAT", "seller": "SenseGlove", "availability": "in_stock", "note": "per set, excluding VAT; currency from the page's $ sign (stripped in checked text)"}
+      ],
+      "documents": [
+        {"kind": "manual", "title": "Nova 2 User Manual", "url": "https://www.senseglove.com/wp-content/uploads/2022/04/Nova_Manual_V0.5_BZ.pdf", "format": "pdf", "publisher": "vendor"},
+        {"kind": "repository", "title": "SenseGlove API", "url": "https://github.com/Adjuvo/SenseGlove-API", "format": "repository", "publisher": "vendor"}
+      ]
+    },
+    {
+      "vendor": "Rokoko",
+      "model": "Smartgloves II",
+      "type": "glove",
+      "product_url": "https://www.rokoko.com/products/smartgloves",
+      "availability": {"status": "on_sale", "url": "https://www.rokoko.com/products/smartgloves", "quote": "Now shipping worldwide. Buy Smartgloves II"},
+      "claims": [
+        {"key": "tracked_dof", "value": 25, "url": "https://store.rokoko.com/products/smartgloves-ii", "quote": "Degrees of freedom (skeletal model) 25", "vendor_term": "Degrees of freedom (skeletal model)", "stated_unit": "DOF"},
+        {"key": "tracked_dof", "value": 39, "url": "https://store.rokoko.com/products/smartgloves-ii", "quote": "Degrees of freedom (output pose) 39 DOF (45 with Coil Pro)", "vendor_term": "Degrees of freedom (output pose)", "stated_unit": "DOF", "conditions": "output pose; 45 with Coil Pro"},
+        {"key": "update_rate_hz", "value": 83.33, "url": "https://store.rokoko.com/products/smartgloves-ii", "quote": "Output data rate 83.33 Hz", "vendor_term": "Output data rate", "stated_unit": "Hz"},
+        {"key": "sensor_count", "value": 7, "url": "https://www.rokoko.com/products/smartgloves", "quote": "IMU (Inertial Measurement Unit) and EMF (Electro-Magnetic Field) sensor fusion technology (7 sensors per glove)", "vendor_term": "sensors per glove", "conditions": "per glove"},
+        {"key": "range_m", "value": 100, "url": "https://store.rokoko.com/products/smartgloves-ii", "quote": "Connectivity WiFi 2.4/5 GHz 802.11b/g/n Range Up to 100m", "vendor_term": "Range", "stated_unit": "m", "conditions": "up to"}
+      ],
+      "tracking": [
+        {"method": "imu", "label": "IMU and EMF sensor fusion", "url": "https://www.rokoko.com/products/smartgloves", "quote": "They use a proprietary combination of IMU (Inertial Measurement Unit) and EMF (Electro-Magnetic Field) sensor fusion technology"},
+        {"method": "emf", "label": "IMU and EMF sensor fusion", "url": "https://www.rokoko.com/products/smartgloves", "quote": "They use a proprietary combination of IMU (Inertial Measurement Unit) and EMF (Electro-Magnetic Field) sensor fusion technology"}
+      ],
+      "sensors": [
+        {"label": "IMU/EMF sensors", "where": "fingers and wrist", "measures": "finger and wrist motion", "count": 7, "url": "https://www.rokoko.com/products/smartgloves", "quote": "(7 sensors per glove) to capture precise, real-time movement data for every finger and the wrist"},
+        {"label": "IMU", "measures": "inertial motion, sampled at 250 Hz", "url": "https://store.rokoko.com/products/smartgloves-ii", "quote": "IMU sampling rate 250 Hz"},
+        {"label": "Magnetometer", "measures": "heading, sampled at 83.33 Hz", "url": "https://store.rokoko.com/products/smartgloves-ii", "quote": "Magnetometer sampling rate 83.33 Hz"}
+      ],
+      "software": [
+        {"kind": "app", "label": "Rokoko Studio", "url": "https://www.rokoko.com/products/smartgloves", "quote": "Rokoko Studio is the recommended software. It handles device setup, real-time streaming, recording, filtering, retargeting, and export"},
+        {"kind": "ros", "label": "ROS streaming", "url": "https://www.rokoko.com/products/smartgloves", "quote": "Stream low-latency hand pose data into your 3D pipeline or straight into ROS for teleoperation and robot training"},
+        {"kind": "plugin", "label": "Native plugins (Unreal Engine, Unity, Blender, Maya, MotionBuilder, Houdini, OptiTrack, Qualisys, Movin)", "url": "https://www.rokoko.com/products/smartgloves", "quote": "Native plugins are available for OptiTrack, Qualisys, Movin, Unreal Engine, Unity, Blender, Maya, MotionBuilder, and Houdini"},
+        {"kind": "sdk", "label": "Rokoko device SDK", "url": "https://www.rokoko.com/use-cases/robotics", "quote": "The gloves capture the human hand, and the device SDK lets you retarget that motion to your robot"}
+      ],
+      "connectivity": [
+        {"label": "Wi-Fi 2.4/5 GHz (TCP)", "url": "https://store.rokoko.com/products/smartgloves-ii", "quote": "Connectivity WiFi 2.4/5 GHz 802.11b/g/n"}
+      ],
+      "drives": [
+        {"label": "LEAP Hand", "hand": "leap/leap-hand", "url": "https://www.rokoko.com/use-cases/robotics", "quote": "Smartgloves II work with various robotic hands, including BrainCo, Tesollo, Inspire, Wuji, ROBOTIS, RobotEra, Seed Robotics, LinkerBot and the LEAP Hand"},
+        {"label": "BrainCo hands", "url": "https://www.rokoko.com/use-cases/robotics", "quote": "Smartgloves II work with various robotic hands, including BrainCo"},
+        {"label": "Tesollo hands", "url": "https://www.rokoko.com/use-cases/robotics", "quote": "Smartgloves II work with various robotic hands, including BrainCo, Tesollo"},
+        {"label": "Inspire hands", "url": "https://www.rokoko.com/use-cases/robotics", "quote": "Smartgloves II work with various robotic hands, including BrainCo, Tesollo, Inspire"},
+        {"label": "Wuji hands", "url": "https://www.rokoko.com/use-cases/robotics", "quote": "including BrainCo, Tesollo, Inspire, Wuji"},
+        {"label": "ROBOTIS hands", "url": "https://www.rokoko.com/use-cases/robotics", "quote": "including BrainCo, Tesollo, Inspire, Wuji, ROBOTIS"},
+        {"label": "RobotEra hands", "url": "https://www.rokoko.com/use-cases/robotics", "quote": "Inspire, Wuji, ROBOTIS, RobotEra, Seed Robotics"}
+      ],
+      "prices": [
+        {"amount": 1995, "currency": "USD", "url": "https://store.rokoko.com/products/smartgloves-ii", "quote": "Smartgloves II $1,995.00", "seller": "Rokoko", "availability": "in_stock", "note": "per pair (box includes a pair of textile gloves with embedded sensors); battery not included"}
+      ]
+    },
+    {
+      "vendor": "StretchSense",
+      "model": "Pro Gloves",
+      "type": "glove",
+      "product_url": "https://www.stretchsense.com/hardware",
+      "availability": {"status": "preorder", "url": "https://www.stretchsense.com/hardware", "quote": "Available XS–L, both hands $895 per pair Pre-order"},
+      "claims": [
+        {"key": "sensor_count", "value": 32, "url": "https://www.stretchsense.com/hardware", "quote": "Sensors per glove 32", "vendor_term": "Sensors per glove", "conditions": "per glove"},
+        {"key": "update_rate_hz", "value": 120, "url": "https://www.stretchsense.com/hardware", "quote": "Sample rate 120 Hz", "vendor_term": "Sample rate", "stated_unit": "Hz"},
+        {"key": "latency_ms", "value": 10, "url": "https://www.stretchsense.com/hardware", "quote": "120 Hz real-time continuous streaming with under 10 ms latency", "vendor_term": "latency", "stated_unit": "ms", "conditions": "under 10 ms (upper bound)"},
+        {"key": "runtime_h", "value": 10, "url": "https://www.stretchsense.com/hardware", "quote": "Battery life 10 hours", "vendor_term": "Battery life", "stated_unit": "hours"}
+      ],
+      "tracking": [
+        {"method": "stretch", "label": "Stretchable soft sensors", "url": "https://www.stretchsense.com/hardware", "quote": "StretchSense capture gloves embed stretchable, skin-like sensors directly on the hand"}
+      ],
+      "sensors": [
+        {"label": "Stretchable soft sensors", "where": "on the hand", "measures": "hand and finger motion", "count": 32, "url": "https://www.stretchsense.com/hardware", "quote": "our flagship soft sensor glove. 32 stretchable sensors, full hand articulation"}
+      ],
+      "connectivity": [
+        {"label": "Bluetooth", "url": "https://www.stretchsense.com/hardware", "quote": "Connectivity Bluetooth"}
+      ],
+      "prices": [
+        {"amount": 895, "currency": "USD", "url": "https://www.stretchsense.com/hardware", "quote": "both hands $895 per pair Pre-order", "seller": "StretchSense", "availability": "preorder", "note": "per pair; pre-order"}
+      ],
+      "note": "Listed on the hardware page as 'Pro Gloves with Native Spatial Tracking (6DoF)' under a 'Reality Glove' heading. The older MoCap Pro Fidelity / Pro Studio glove pages now return 404."
+    }
+  ]
+}

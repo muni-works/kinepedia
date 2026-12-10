@@ -1,0 +1,56 @@
+schema_version: 0
+id: k-scale-labs/z-bot
+vendor: K-Scale Labs
+model: Z-Bot
+variant: null
+type: humanoid
+availability:
+  status: open_source
+  source: github_com
+  quote: Zeroth Bot, or Z-Bot, is an open-source humanoid robot development platform designed for developers and researchers
+sources:
+  github_com:
+    url: https://github.com/kscalelabs/rdme-docs/blob/ecfe8da5c987c93873bfa4efcda0feb9456a7645/docs/Robots/zeroth-bot.md
+    type: vendor
+    retrieved: 2026-12-10
+  github_com_2:
+    url: https://github.com/kscalelabs/rdme-docs/blob/ecfe8da5c987c93873bfa4efcda0feb9456a7645/docs/Robots/zeroth-bot-01/bill-of-materials-bom.md
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 16
+      kind: claimed
+      source: github_com
+      vendor_term: total DoFs
+      stated_unit: DoFs
+      quote: The Zeroth Bot consists of head, torso, arms, and legs, with total 16 DoFs
+      note: the same page lists 3 DoF + 1 gripper DoF per arm and 6 DoF per leg, which sums to 20; the BoM lists 16 servos
+actuators:
+  - label: Feetech STS3250
+    where: all joints (x16)
+    source: github_com_2
+    quote: STS3250 50KG Serial Bus Servo
+documents:
+  - kind: repository
+    title: zeroth-bot
+    url: https://github.com/zeroth-robotics/zeroth-bot
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Zeroth-01 / Z-Bot umbrella repository (MIT); submodules kos-zbot and ksim-gym-zbot.
+  - kind: repository
+    title: kos-zbot
+    url: https://github.com/kscalelabs/kos-zbot
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Robot operating system and Feetech servo drivers for the Z-Bot.
+  - kind: manual
+    title: Zeroth-01 Bill of Materials
+    url: https://github.com/kscalelabs/rdme-docs/blob/ecfe8da5c987c93873bfa4efcda0feb9456a7645/docs/Robots/zeroth-bot-01/bill-of-materials-bom.md
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: "Source of K-Scale's docs site (docs.kscale.dev no longer resolves): electronics, PCBs, fasteners. Assembly and print guides sit beside it."
+notes: Small 3D-printed open-source humanoid, also called Zeroth Bot / Zeroth-01 (community project zeroth-robotics/zeroth-bot, MIT licence). K-Scale sold it for under $1,000 before the company shut down in November 2025 and refunded preorders, so it is no longer sold; the design, BoM and software remain public.

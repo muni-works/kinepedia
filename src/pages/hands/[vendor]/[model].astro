@@ -3,7 +3,7 @@
 // buying column, key specs, the datasheet (one value per spec, the headline value, with its source
 // number), the actuators and sensors inside, the robots that use it, the hands nearest in price,
 // the sources the numbers point to, and the edit line.
-import { actuatorHref, compareHandsHref, handHref, partHref, robotHref, vendorHref, HANDS } from "../../../lib/routes";
+import { actuatorHref, compareHandsHref, handHref, partHref, robotHref, teleopHref, vendorHref, HANDS } from "../../../lib/routes";
 import Base from "../../../layouts/Base.astro";
 import { type RobotRecord } from "../../../lib/data";
 import { hands, handModel, handName, handSummary, spec, forcePerKg, gripPerKg, dofPerKusd, robotsWithHand, busLabels, ratioText, HAND_SPECS, HAND_SPEC_GROUPS, HAND_KIND_LABEL, DRIVE_LABEL, type Hand } from "../../../lib/hands";
@@ -25,6 +25,7 @@ import Section from "../../../components/kit/Section.astro";
 import Datasheet from "../../../components/kit/Datasheet.astro";
 import DataTable from "../../../components/kit/DataTable.astro";
 import Watch from "../../../components/kit/Watch.astro";
+import { teleopDrivingHand, fullName as teleopName, TELEOP_TYPE } from "../../../lib/teleop";
 import PriceHistory from "../../../components/product/PriceHistory.astro";
 import History from "../../../components/product/History.astro";
 
@@ -88,6 +89,8 @@ const sellers = listings(h).map((l) => ({
   sponsored: l.sponsored,
 }));
 const downloads = robotDownloads(asRecord);
+// the gloves, headsets and leader arms documented to drive it (lib/teleop)
+const drivenBy = teleopDrivingHand(h.id).map((t) => ({ title: teleopName(t), href: teleopHref(t.id), meta: TELEOP_TYPE[t.type] }));
 const fits = robotsWithHand(h.id);
 
 // hands of the same kind nearest in dollar price, this one picked
@@ -224,6 +227,23 @@ const productLd = {
           })}
         </div>
       ) : null
+    }
+    {
+      drivenBy.length > 0 && (
+        <div class="k-panel">
+          <div class="k-bar">Driven by</div>
+          {drivenBy.map((d) => (
+            <div class="k-dr">
+              <span>{d.meta}</span>
+              <span class="k-dv">
+                <a class="k-a" href={d.href} data-card={d.href} style="text-decoration: none">
+                  {d.title}
+                </a>
+              </span>
+            </div>
+          ))}
+        </div>
+      )
     }
     {
       fits.length > 0 && (

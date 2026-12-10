@@ -1,6 +1,7 @@
 import { robots } from "../lib/robots";
 import { hands } from "../lib/hands";
-import { robotHref, actuatorHref, handHref, guideHref, topicHref, vendorHref, termHref, partHref, partsHref } from "../lib/routes";
+import { teleop } from "../lib/teleop";
+import { robotHref, actuatorHref, handHref, guideHref, topicHref, vendorHref, termHref, partHref, partsHref, teleopHref, TELEOP } from "../lib/routes";
 import { PART_KINDS } from "../lib/parts";
 import { DISCLOSURE } from "../lib/affiliate";
 // The sitemap, built from the same data the pages are: every section, vendor, actuator,
@@ -18,6 +19,7 @@ export const GET: APIRoute = ({ site }) => {
     "/vendors/",
     "/robots/",
     "/hands/",
+    TELEOP,
     ...PART_KINDS.map((k) => partsHref(k.kind)),
     "/compare/",
     "/compare/hands/",
@@ -33,6 +35,7 @@ export const GET: APIRoute = ({ site }) => {
     ...robots.map((r) => robotHref(r.slug)),
     ...hands.map((h) => handHref(h.id)),
     ...parts.map((x) => partHref(x.id)),
+    ...teleop.map((t) => teleopHref(t.id)),
   ];
   const urls = paths.map((p) => `  <url><loc>${new URL(p, site).href}</loc></url>`).join("\n");
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, {

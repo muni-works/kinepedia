@@ -9,6 +9,8 @@ export const handHref = (id: string) => `/hands/${id}/`;
 export const vendorHref = (slug: string) => `/vendors/${slug}/`;
 /** a robot's page, by robot slug */
 export const robotHref = (slug: string) => `/robots/${slug}/`;
+/** a teleop device's page (glove, leader arm, headset), by record id ("manus/metaglove-pro") */
+export const teleopHref = (id: string) => `/teleop/${id}/`;
 /** a topic list ("QDD actuators"), by topic slug */
 export const topicHref = (slug: string) => `/actuators/${slug}/`;
 /** a guide, by guide slug */
@@ -43,6 +45,8 @@ export const VENDORS = "/vendors/";
 export const ROBOTS = "/robots/";
 /** the hands and grippers table */
 export const HANDS = "/hands/";
+/** gloves, leader arms, headsets and handheld grippers: how robots are driven and taught */
+export const TELEOP = "/teleop/";
 export const COMPARE = "/compare/";
 /** the change log table; its Atom feed is CHANGES_FEED */
 export const CHANGES = "/changes/";

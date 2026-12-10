@@ -19,7 +19,7 @@ const map = vendorMap();
 ---
 
 <Base section="vendors" edit="data/vendors" crumbs={["Vendors"]} title="Actuator and robot vendors" description={`${rows.length} makers of robotic actuators and robots, with where they are, when they started and what they make.`}>
-  <PageTitle title="Vendors" lede="The companies and labs that make robot actuators, and the ones that build robots from them." />
+  <PageTitle title="Vendors" lede="The companies and labs that make robot actuators, the ones that build robots from them, and the makers of the gloves and leader arms robots are driven with." />
 
   <div class="tp-filters">
     <FilterBar for="vendors" noun="vendors" facets={VENDOR_FACETS} sorts={VENDOR_SORTS} sort={VENDOR_SORT} />
@@ -33,7 +33,7 @@ const map = vendorMap();
       note={`${map.placed} of ${map.total} vendors have a headquarters on record`}
       dots={map.dots}
       groups={map.groups}
-      caption="Dot size follows the number of actuators and robots on record. Click a dot to filter the table by country. Land outline: Natural Earth. Coordinates: GeoNames, CC BY 4.0."
+      caption="Dot size follows the number of actuators, robots and teleop devices on record. Click a dot to filter the table by country. Land outline: Natural Earth. Coordinates: GeoNames, CC BY 4.0."
     />
   </div>
 

@@ -1,0 +1,74 @@
+schema_version: 0
+id: leju/kuavo-5
+vendor: Leju Robotics
+model: Kuavo 5
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: lejurobot_com
+  quote: KUAVO 5 / 5-W Humanoid Robot - Leju Robot
+sources:
+  lejurobot_com:
+    url: https://www.lejurobot.com/en/products/kuavo-5
+    type: vendor
+    retrieved: 2026-12-10
+  github_com:
+    url: https://github.com/LejuRobotics/kuavo-ros-opensource/blob/8c3bcd3e13ae42121a9ccce1be315a947d83fb9b/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E4%BA%94%E4%BB%A3%E4%BA%A7%E5%93%81/KUAVO_5%20%E8%BF%9B%E9%98%B6%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.md
+    type: independent
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 1730
+      kind: claimed
+      source: github_com
+      vendor_term: 高
+      stated_unit: m
+      quote: 高<br/>重量<br/>单臂长度 | 1.73m<br/>63.5kg<br/>0.79m
+      conditions:
+        note: KUAVO 5 进阶版 (advanced edition)
+  mass_kg:
+    - value: 63.5
+      kind: claimed
+      source: github_com
+      vendor_term: 重量
+      stated_unit: kg
+      quote: 高<br/>重量<br/>单臂长度 | 1.73m<br/>63.5kg<br/>0.79m
+      conditions:
+        note: KUAVO 5 进阶版 (advanced edition)
+  dof:
+    - value: 29
+      kind: claimed
+      source: github_com
+      vendor_term: 全身自由度（不含末端）
+      stated_unit: DOF
+      quote: KUAVO机器人5代进阶版包含头、躯干、手臂、腿部，腰部全身总共29个自由度（不含末端）
+      conditions:
+        note: KUAVO 5 进阶版 (advanced edition), excluding end effectors
+  walking_speed_m_s:
+    - value: 0.4
+      kind: claimed
+      source: github_com
+      vendor_term: 行走速度
+      stated_unit: m/s
+      quote: 行走速度<br/>跑步速度 | 0.4m/s<br/>5km/h
+      conditions:
+        note: KUAVO 5 进阶版 (advanced edition); running speed 5 km/h
+  runtime_h:
+    - value: 1
+      kind: claimed
+      source: github_com
+      vendor_term: 行走续航
+      stated_unit: h
+      quote: 工作电压<br/>行走续航<br/>电池容量<br/>循环寿命<br/>充电时长 | 60V<br/>1h<br/>6Ah
+      conditions:
+        note: KUAVO 5 进阶版 (advanced edition), walking
+documents:
+  - kind: manual
+    title: KUAVO_5 进阶版产品介绍
+    url: https://github.com/LejuRobotics/kuavo-ros-opensource/blob/8c3bcd3e13ae42121a9ccce1be315a947d83fb9b/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E4%BA%94%E4%BB%A3%E4%BA%A7%E5%93%81/KUAVO_5%20%E8%BF%9B%E9%98%B6%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.md
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: "Chinese product introduction for the KUAVO 5 advanced edition: composition, spec table, joint limits and rated torques, sensors. Sibling files cover the MaxA, MaxB and exhibition editions and the 5-W. The repository itself (LejuRobotics/kuavo-ros-opensource) is not listed because its README is readme.md, which the importer's raw-README lookup misses."
+notes: "Leju's current full-size legged humanoid (fifth generation, launched November 2025; a wheeled KUAVO 5-W is sold alongside). No price or order page: lejurobot.com shows the product with no specs in text, and partners take quote requests. Specs from Leju's product introduction in its kuavo-ros-opensource repository (advanced edition; MaxA, MaxB and exhibition editions differ). The joint table gives rated, not peak, torques. Battery stated only as 6Ah at 60V."

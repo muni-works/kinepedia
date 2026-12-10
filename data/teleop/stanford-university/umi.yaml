@@ -1,0 +1,94 @@
+schema_version: 0
+id: stanford-university/umi
+vendor: Stanford University
+model: UMI
+variant: null
+type: handheld_gripper
+availability:
+  status: open_source
+  source: arxiv_org
+  quote: UMI's hardware and software system is open-sourced at
+open_source:
+  what: hardware and software
+  source: arxiv_org
+  quote: UMI's hardware and software system is open-sourced at
+sources:
+  arxiv_org:
+    url: https://arxiv.org/abs/2402.10329
+    type: vendor
+    retrieved: 2026-12-10
+  arxiv_org_2:
+    url: https://arxiv.org/html/2402.10329
+    type: vendor
+    retrieved: 2026-12-10
+  github_com:
+    url: https://github.com/real-stanford/universal_manipulation_interface
+    type: independent
+    retrieved: 2026-12-10
+  umi_gripper_github_io:
+    url: https://umi-gripper.github.io/
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 780
+      kind: claimed
+      source: arxiv_org_2
+      stated_unit: g
+      quote: the UMI gripper weighs 780g
+  tracked_dof:
+    - value: 6
+      kind: claimed
+      source: arxiv_org_2
+      stated_unit: DoF
+      quote: UMI integrates state-of-the-art SLAM [6] with built-in IMU data from GoPro to accurately capture 6DoF actions at the global scale
+      note: 6-DoF gripper pose; gripper width is tracked separately
+tracking:
+  - method: camera
+    label: SLAM with built-in GoPro IMU data
+    source: arxiv_org_2
+    quote: UMI integrates state-of-the-art SLAM [6] with built-in IMU data from GoPro to accurately capture 6DoF actions at the global scale
+    note: "visual-inertial: camera SLAM fused with the GoPro's IMU"
+  - method: camera
+    label: gripper width via fiducial markers
+    source: arxiv_org_2
+    quote: finger width is continuously tracked via fiducial markers
+sensors:
+  - where: wrist-mounted on the gripper
+    measures: fisheye video
+    label: GoPro camera
+    source: arxiv_org_2
+    quote: hand-held grippers for data collection, with a GoPro as the only sensor and recording device
+  - measures: motion
+    label: GoPro built-in IMU
+    source: arxiv_org_2
+    quote: when combined with the GoPro's built-in IMU sensor, we can enable robust tracking under fast motion
+software:
+  - kind: other
+    label: ORB-SLAM3 (UMI fork)
+    source: github_com
+    quote: please consider contributing to our fork of OBR_SLAM3 ... which is specifically optimized for UMI workflow
+    note: the README spells it OBR_SLAM3; the fork is of ORB-SLAM3
+drives:
+  - label: UR5e
+    source: umi_gripper_github_io
+    quote: we can deploy the same policy on both UR5e and Franka robots
+    note: policies learned from UMI data deployed on a UR5e
+  - label: Franka
+    source: umi_gripper_github_io
+    quote: we can deploy the same policy on both UR5e and Franka robots
+    note: policies learned from UMI data deployed on a Franka arm
+documents:
+  - kind: paper
+    title: "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots"
+    url: https://arxiv.org/abs/2402.10329
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: repository
+    title: universal_manipulation_interface
+    url: https://github.com/real-stanford/universal_manipulation_interface
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+notes: Built by Stanford University, Columbia University and Toyota Research Institute. The paper gives a $73 bill of materials for the 3D-printed gripper plus $298 for the GoPro and accessories; not sold as a product.

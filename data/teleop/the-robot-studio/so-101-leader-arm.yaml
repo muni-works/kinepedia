@@ -1,0 +1,87 @@
+schema_version: 0
+id: the-robot-studio/so-101-leader-arm
+vendor: The Robot Studio
+model: SO-101 Leader Arm
+variant: null
+type: leader_arm
+availability:
+  status: open_source
+  source: github_com
+  quote: All the parts for the leader or follower are for easy 3D printing already contained in a single file
+open_source:
+  what: hardware (3D-printable parts and bill of materials)
+  source: github_com
+  quote: All the parts for the leader or follower are for easy 3D printing already contained in a single file
+sources:
+  github_com:
+    url: https://github.com/TheRobotStudio/SO-ARM100
+    type: vendor
+    retrieved: 2026-12-10
+  huggingface_co:
+    url: https://huggingface.co/docs/lerobot/so101
+    type: independent
+    retrieved: 2026-12-10
+  shop_wowrobo_com:
+    url: https://shop.wowrobo.com/products/so-arm101-diy-kit-assembled-version-1.json
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  tracked_dof:
+    - value: 6
+      kind: claimed
+      source: github_com
+      vendor_term: servos
+      quote: all six STS3215 servos needed for the SO-101 leader arm
+      note: One servo per joint, gripper trigger included
+tracking:
+  - method: encoder
+    label: Feetech STS3215 servos
+    source: huggingface_co
+    quote: The leader however uses three differently geared motors to make sure it can both sustain its own weight and it can be moved without requiring much force
+sensors:
+  - measures: joint angle
+    label: Feetech STS3215 servos (1/147, 1/191 and 1/345 gearing)
+    source: github_com
+    quote: all six STS3215 servos needed for the SO-101 leader arm
+software:
+  - kind: framework
+    label: LeRobot
+    source: huggingface_co
+    quote: lerobot-calibrate --teleop.type=so101_leader
+connectivity:
+  - label: USB via motor control board (Waveshare serial bus servo board)
+    source: huggingface_co
+    quote: Remove the USB cable from your MotorsBus and press Enter when done
+drives:
+  - robot: the-robot-studio-so-101
+    label: SO-101 follower arm
+    source: github_com
+    quote: Parts For Two Arms (Follower and Leader Setup)
+prices:
+  - amount: 259
+    currency: USD
+    source: shop_wowrobo_com
+    quote: '"title":"Package 2: Unassembled Kit for the SO-101 Arms(1 Leader + 1 Follower +1 camera) \/ Black","price":"259.00"'
+    seller: WowRobo
+    availability: in_stock
+    note: Leader + follower kit, unassembled (1 leader, 1 follower, 1 camera)
+  - amount: 299
+    currency: USD
+    source: shop_wowrobo_com
+    quote: '"title":"Package 3: Assembled SO-101 Arm (1 Leader + 1 Follower +1 camera) \/ Black","price":"299.00"'
+    seller: WowRobo
+    availability: in_stock
+    note: Leader + follower kit, assembled (1 leader, 1 follower, 1 camera)
+documents:
+  - kind: repository
+    title: SO-ARM100 / SO-101 (STL files and bill of materials)
+    url: https://github.com/TheRobotStudio/SO-ARM100
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: manual
+    title: SO-101 assembly and setup (LeRobot docs)
+    url: https://huggingface.co/docs/lerobot/so101
+    format: html
+    publisher: third_party
+    retrieved: 2026-12-10

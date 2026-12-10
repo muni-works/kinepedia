@@ -1,0 +1,123 @@
+schema_version: 0
+id: unitree/b2
+vendor: Unitree Robotics
+model: B2
+variant: null
+type: quadruped
+availability:
+  status: on_sale
+  source: top3dshop_com
+  quote: Price $76,900.00 $85,900.00 + - Add to Cart
+sources:
+  top3dshop_com:
+    url: https://top3dshop.com/product/unitree-robotics-b2
+    type: reseller
+    retrieved: 2026-12-10
+  unitree_com:
+    url: https://www.unitree.com/b2
+    type: vendor
+    retrieved: 2026-12-10
+  generationrobots_com:
+    url: https://www.generationrobots.com/en/404198-b2-quadruped-robot-dog.html
+    type: reseller
+    retrieved: 2026-12-10
+  scan_co_uk:
+    url: https://www.scan.co.uk/products/unitree-b2
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 645
+      kind: claimed
+      source: unitree_com
+      vendor_term: Size(Standing)
+      stated_unit: mm
+      quote: Size(Standing) ≈ 1098mm×450mm×645mm
+      conditions:
+        note: standing, length x width x height
+  mass_kg:
+    - value: 60
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight ≈ 60kg Total weight (battery included)
+      conditions:
+        note: battery included
+  battery_wh:
+    - value: 2250
+      kind: claimed
+      source: unitree_com
+      vendor_term: Battery capacity
+      stated_unit: Wh
+      quote: Battery capacity 45Ah(2250Wh)，voltage 58V
+  runtime_h:
+    - value: 5
+      kind: claimed
+      source: unitree_com
+      vendor_term: Walking without load
+      stated_unit: h
+      quote: Walking without load > 5h, and the mileage > 20km
+      conditions:
+        note: walking without load; more than 5 h. With 20 kg load more than 4 h; overall battery life given as 4-6 h
+  payload_kg:
+    - value: 40
+      kind: claimed
+      source: unitree_com
+      vendor_term: Load(Walking)
+      stated_unit: kg
+      quote: Load(Standing) ≥ 120kg Load(Walking) > 40kg
+      conditions:
+        note: walking load, more than 40 kg; standing load at least 120 kg
+  walking_speed_m_s:
+    - value: 6
+      kind: claimed
+      source: unitree_com
+      vendor_term: Running Speed
+      stated_unit: m/s
+      quote: Running Speed > 6m/s [1]
+      conditions:
+        note: "running, more than 6 m/s; footnote 1: realized in special configurations, speed-limited in practice"
+  peak_joint_torque_nm:
+    - value: 360
+      kind: claimed
+      source: unitree_com
+      vendor_term: Max Joint Torque
+      stated_unit: N.m
+      quote: Max Joint Torque About 360N.m
+prices:
+  - amount: 76900
+    currency: USD
+    source: top3dshop_com
+    quote: Price $76,900.00 $85,900.00 + - Add to Cart Talk to an expert Lead time is 4-8 weeks.
+    seller: Top3DShop
+    availability: backorder
+    note: page also shows $85,900 (presumably the pre-discount price); marked Available on backorder, lead time 4-8 weeks
+  - amount: 49000
+    currency: EUR
+    source: generationrobots_com
+    quote: From €58,800.00 VAT incl. €49,000.00 VAT excl.
+    seller: Génération Robots
+    note: from-price excluding VAT (€58,800 incl. VAT); no-LiDAR configuration; Add to cart, delivery time on request
+  - amount: 47999.99
+    currency: GBP
+    source: scan_co_uk
+    quote: UNITREE-B2-STANDARD £ 47,999. 99 Stock arrives 6-8 weeks from time of order Pre Order
+    seller: Scan Computers
+    availability: preorder
+    note: B2 Standard; stock 6-8 weeks from order
+documents:
+  - kind: model
+    title: b2_description.urdf
+    url: https://github.com/unitreerobotics/unitree_ros/blob/master/robots/b2_description/urdf/b2_description.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: repository
+    title: unitree_sdk2
+    url: https://github.com/unitreerobotics/unitree_sdk2
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Unitree robot SDK version 2.
+notes: Industrial quadruped. Unitree's own store lists the B2 as unavailable (placeholder $100,000) and its product page has no price; it is sold through dealers.

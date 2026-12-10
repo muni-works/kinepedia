@@ -251,6 +251,51 @@ for (const file of robotFiles) {
 }
 if (robotFiles.length) console.log(`${robotFiles.length - robotFailures}/${robotFiles.length} robot files valid`);
 
+// teleop records (gloves, leader arms, headsets, handheld grippers): schema check, id matches path,
+// every source referenced and every reference known, a count only where its quote prints it. A
+// drive's hand id may name a hand record not on this branch yet; lib/teleop links it once it is.
+const teleopDir = join(root, "data", "teleop");
+const validateTeleop = ajv.compile(JSON.parse(readFileSync(join(root, "schema", "teleop.schema.json"), "utf8")));
+const teleopFiles = process.argv[2] ? [] : (() => {
+  try {
+    return yamlFiles(teleopDir);
+  } catch {
+    return [];
+  }
+})();
+const robotSlugs = new Set(robotFiles.map((f) => relative(robotDir, f).replace(/\.yaml$/, "").replace("/", "-")));
+let teleopFailures = 0;
+for (const file of teleopFiles) {
+  type Q = { source: string; quote: string; label: string; count?: number; robot?: string };
+  type T = { id: string; sources: Record<string, unknown>; availability: { source: string }; open_source?: { source: string }; specs?: Record<string, Claim[]>; prices?: { source: string }[] } & Partial<Record<"tracking" | "haptics" | "sensors" | "software" | "connectivity" | "drives", Q[]>>;
+  const doc = parse(readFileSync(file, "utf8")) as T;
+  const errors = validateTeleop(doc) ? [] : (validateTeleop.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
+  if (!errors.length) {
+    const expected = relative(teleopDir, file).replace(/\.yaml$/, "");
+    if (doc.id !== expected) errors.push(`id "${doc.id}" does not match path (expected "${expected}")`);
+    const known = new Set(Object.keys(doc.sources));
+    const used = new Set<string>();
+    const ref = (k: string, where: string) => (used.add(k), known.has(k) || errors.push(`${where}: unknown source "${k}"`));
+    ref(doc.availability.source, "availability");
+    if (doc.open_source) ref(doc.open_source.source, "open_source");
+    for (const [k, cs] of Object.entries(doc.specs ?? {})) cs.forEach((c, i) => (ref(c.source, `specs.${k}[${i}]`), !c.quote && errors.push(`specs.${k}[${i}]: claimed value needs a quote`)));
+    (doc.prices ?? []).forEach((p, i) => ref(p.source, `prices[${i}]`));
+    for (const list of ["tracking", "haptics", "sensors", "software", "connectivity", "drives"] as const)
+      (doc[list] ?? []).forEach((x, i) => {
+        ref(x.source, `${list}[${i}]`);
+        if (x.count !== undefined && !new RegExp(`(^|[^0-9.])${x.count}([^0-9.]|$)`).test(x.quote)) errors.push(`${list}[${i}]: count ${x.count} is not in the quote`);
+        if (x.robot && !robotSlugs.has(x.robot)) errors.push(`${list}[${i}]: no robot record for "${x.robot}"`);
+      });
+    for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
+  }
+  if (errors.length) {
+    teleopFailures++;
+    console.error(`✗ ${relative(root, file)}`);
+    for (const error of errors) console.error(`    ${error}`);
+  }
+}
+if (teleopFiles.length) console.log(`${teleopFiles.length - teleopFailures}/${teleopFiles.length} teleop files valid`);
+
 // bill of materials graphs (docs/graph.md): schema check, the file sits at its robot's id, every
 // edge joins nodes of the kinds its relation allows, every source is used, no inferred edge is
 // published, a component's parts are on its robot's record, and every edge's quote is in its
@@ -439,4 +484,4 @@ events.forEach(({ at, e }, i) => {
 });
 if (historyFiles.length) console.log(`${events.length - historyErrors}/${events.length} change log events valid`);
 
-if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || handFailures > 0 || graphFailures > 0 || historyErrors > 0) process.exit(1);
+if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || handFailures > 0 || teleopFailures > 0 || graphFailures > 0 || historyErrors > 0) process.exit(1);

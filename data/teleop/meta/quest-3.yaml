@@ -1,0 +1,169 @@
+schema_version: 0
+id: meta/quest-3
+vendor: Meta
+model: Quest 3
+variant: null
+type: headset
+availability:
+  status: on_sale
+  source: meta_com
+  quote: "Meta Quest 3: New Virtual Reality Headset | Buy Now | Meta Store"
+sources:
+  meta_com:
+    url: https://www.meta.com/quest/quest-3/buy-now/
+    type: vendor
+    retrieved: 2026-12-10
+  en_wikipedia_org:
+    url: https://en.wikipedia.org/wiki/Meta_Quest_3
+    type: independent
+    retrieved: 2026-12-10
+  uni_giessen_de:
+    url: https://uni-giessen.de/de/studium/lehre/projekte/nidit/goals/quest3/datasheet_quest-3.pdf
+    type: independent
+    retrieved: 2026-12-10
+  gamestop_com:
+    url: https://www.gamestop.com/consoles-hardware/virtual-reality/products/meta-quest-3-512gb---the-most-powerful-quest---ultimate-mixed-reality-experiences---all-in-one-headset/415512.html
+    type: independent
+    retrieved: 2026-12-10
+  developers_meta_com:
+    url: https://developers.meta.com/horizon/documentation/unity/unity-handtracking-overview/
+    type: vendor
+    retrieved: 2026-12-10
+  github_com:
+    url: https://github.com/unitreerobotics/xr_teleoperate
+    type: independent
+    retrieved: 2026-12-10
+  github_com_2:
+    url: https://github.com/OpenTeleVision/TeleVision
+    type: independent
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 515
+      kind: claimed
+      source: en_wikipedia_org
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 515 g (18.2 oz)
+    - value: 515
+      kind: claimed
+      source: uni_giessen_de
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 515 g
+  battery_mah:
+    - value: 4879
+      kind: claimed
+      source: en_wikipedia_org
+      stated_unit: mAh
+      quote: Li-ion 3.87 VDC 4879 mAh
+      note: "sources disagree: a university data sheet gives 3640 mAh"
+    - value: 3640
+      kind: claimed
+      source: uni_giessen_de
+      vendor_term: Battery capacity
+      stated_unit: mAh
+      quote: Battery capacity 3640 mAh
+      note: "sources disagree: Wikipedia gives 4879 mAh"
+  runtime_h:
+    - value: 2
+      kind: claimed
+      source: gamestop_com
+      vendor_term: battery life
+      stated_unit: hours
+      quote: 2 hours of battery life
+tracking:
+  - method: inside_out
+    label: inside-out optical SLAM
+    source: en_wikipedia_org
+    quote: used for positional tracking of both the headset itself, using the monochrome feed for inside-out optical SLAM
+  - method: camera
+    label: hand tracking
+    source: developers_meta_com
+    quote: Hand tracking enables the use of hands as an input method for Meta VR devices.
+sensors:
+  - measures: color passthrough
+    label: 4MP RGB cameras
+    count: 2
+    source: en_wikipedia_org
+    quote: 2 × 4MP RGB cameras
+  - measures: headset, controller and hand tracking
+    label: 400×400px IR cameras
+    count: 4
+    source: en_wikipedia_org
+    quote: 4 × 400×400px IR cameras
+  - measures: depth of surroundings
+    label: depth sensor (IR patterned light emitter)
+    source: en_wikipedia_org
+    quote: an IR patterned light emitter (in-line projector form), marketed as a depth sensor
+software:
+  - kind: sdk
+    label: Meta XR Core SDK (hand tracking)
+    source: developers_meta_com
+    quote: Hand tracking Hand tracking enables the use of hands as an input method. Meta Core SDK
+  - kind: sdk
+    label: Interaction SDK
+    source: developers_meta_com
+    quote: The recommended way to integrate hand tracking for Unity developers is to use the Interaction SDK
+  - kind: framework
+    label: xr_teleoperate
+    source: github_com
+    quote: This repository implements teleoperation control of a Unitree humanoid robot using XR (Extended Reality) devices (such as Apple Vision Pro, PICO 4 Ultra Enterprise, or Meta Quest 3).
+  - kind: framework
+    label: Open-TeleVision
+    source: github_com_2
+    quote: This method will work for both VisionPro and Meta Quest3.
+connectivity:
+  - label: Wi-Fi 6E
+    source: en_wikipedia_org
+    quote: Connectivity Wi-Fi 6E, Bluetooth 5.2
+  - label: Bluetooth 5.2
+    source: en_wikipedia_org
+    quote: Connectivity Wi-Fi 6E, Bluetooth 5.2
+drives:
+  - label: Unitree humanoid robots
+    source: github_com
+    quote: teleoperation control of a Unitree humanoid robot using XR (Extended Reality) devices (such as Apple Vision Pro, PICO 4 Ultra Enterprise, or Meta Quest 3)
+    note: Unitree xr_teleoperate
+  - robot: unitree-g1
+    label: Unitree G1 (29 DoF)
+    source: github_com
+    quote: XR (Extended Reality) devices (such as Apple Vision Pro, PICO 4 Ultra Enterprise, or Meta Quest 3) ... G1 (29 DoF)
+    note: Unitree xr_teleoperate supported-devices table
+  - robot: unitree-h1
+    label: Unitree H1 (4-DoF arm)
+    source: github_com
+    quote: XR (Extended Reality) devices (such as Apple Vision Pro, PICO 4 Ultra Enterprise, or Meta Quest 3) ... H1 (4‑DoF arm)
+    note: Unitree xr_teleoperate supported-devices table
+  - hand: unitree/dex3-1
+    label: Unitree Dex3-1 dexterous hand
+    source: github_com
+    quote: XR (Extended Reality) devices (such as Apple Vision Pro, PICO 4 Ultra Enterprise, or Meta Quest 3) ... Dex3‑1 dexterous hand
+    note: Unitree xr_teleoperate supported-devices table
+  - hand: inspire/rh56dfx
+    label: Inspire dexterous hand
+    source: github_com
+    quote: XR (Extended Reality) devices (such as Apple Vision Pro, PICO 4 Ultra Enterprise, or Meta Quest 3) ... Inspire dexterous hand
+    note: Unitree xr_teleoperate supported-devices table; the entry links Unitree's Inspire DFX hand page
+prices:
+  - amount: 599.99
+    currency: USD
+    source: gamestop_com
+    quote: Meta Quest 3 512GB The Most Powerful Quest Ultimate Mixed Reality Experiences All-in-One Headset $599.99
+    seller: GameStop
+    availability: unknown
+    note: 512GB; page shows both add to cart and currently unavailable
+documents:
+  - kind: datasheet
+    title: Data sheet Meta Quest 3
+    url: https://uni-giessen.de/de/studium/lehre/projekte/nidit/goals/quest3/datasheet_quest-3.pdf
+    format: pdf
+    publisher: third_party
+    retrieved: 2026-12-10
+  - kind: manual
+    title: Hand tracking overview for Meta VR devices in Unity
+    url: https://developers.meta.com/horizon/documentation/unity/unity-handtracking-overview/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+notes: Meta's own store and spec pages render only with scripts, so most specs come from Wikipedia, a university data sheet and a reseller.

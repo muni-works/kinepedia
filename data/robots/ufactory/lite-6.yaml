@@ -1,0 +1,94 @@
+schema_version: 0
+id: ufactory/lite-6
+vendor: UFACTORY
+model: Lite 6
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: roboticscenter_ai
+  quote: UFACTORY Lite 6 $3,500.00 In stock Buy
+sources:
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/ufactory-lite6
+    type: reseller
+    retrieved: 2026-12-10
+  ufactory_cc:
+    url: https://www.ufactory.cc/lite-6-collaborative-robot
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  payload_kg:
+    - value: 0.6
+      kind: claimed
+      source: ufactory_cc
+      vendor_term: Payload
+      stated_unit: g
+      quote: Specifications Payload 600 g Reach 440 mm Degrees of freedom 6 Weight 8 kg
+  dof:
+    - value: 6
+      kind: claimed
+      source: ufactory_cc
+      vendor_term: Degrees of freedom
+      stated_unit: count
+      quote: Specifications Payload 600 g Reach 440 mm Degrees of freedom 6 Weight 8 kg
+  mass_kg:
+    - value: 8
+      kind: claimed
+      source: ufactory_cc
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Specifications Payload 600 g Reach 440 mm Degrees of freedom 6 Weight 8 kg
+prices:
+  - amount: 2999
+    currency: USD
+    source: ufactory_cc
+    quote: Price from US$ 2,999
+    seller: UFACTORY
+    note: Vendor's starting price; the page links to UFACTORY's online store.
+  - amount: 3500
+    currency: USD
+    source: roboticscenter_ai
+    quote: Lite 6 (without accessories) $3,500.00
+    seller: Robotics Center
+    availability: in_stock
+    note: Arm only; the kit with Lite Gripper and Lite Vacuum Gripper is a separate configuration.
+documents:
+  - kind: datasheet
+    title: UFACTORY Lite 6 specifications
+    url: https://www.ufactory.cc/upfiles/products/202610/32342DM07VR2.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.ufactory.cc/lite-6-collaborative-robot
+    retrieved: 2026-12-10
+    note: Spec sheet linked from the Lite 6 page; not opened.
+  - kind: manual
+    title: User Manual v2.8.2
+    url: https://www.ufactory.cc/upfiles/download/202610/QRC17SUM72J6.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.ufactory.cc/lite-6-collaborative-robot
+    retrieved: 2026-12-10
+    note: Shared with the xArm series.
+  - kind: manual
+    title: Hardware Manual v2.6.2
+    url: https://www.ufactory.cc/upfiles/download/202611/9YPWVGX05Q0I.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.ufactory.cc/lite-6-collaborative-robot
+    retrieved: 2026-12-10
+  - kind: model
+    title: UFACTORY Lite 6.step
+    url: https://www.ufactory.cc/upfiles/download/202606/005BB6SE1W64.STEP
+    format: step
+    publisher: vendor
+    page: https://www.ufactory.cc/lite-6-collaborative-robot
+    retrieved: 2026-12-10
+  - kind: model
+    title: lite6.urdf.xacro
+    url: https://github.com/xArm-Developer/xarm_ros2/blob/humble/xarm_description/urdf/lite6/lite6.urdf.xacro
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: xacro description in the xarm_ros2 repository (humble, the default branch).
+notes: Compact 6-axis desktop arm with the control box in its base; 440 mm reach per UFACTORY.

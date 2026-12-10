@@ -1,0 +1,72 @@
+schema_version: 0
+id: stretchsense/pro-gloves
+vendor: StretchSense
+model: Pro Gloves
+variant: null
+type: glove
+availability:
+  status: preorder
+  source: stretchsense_com
+  quote: Available XS–L, both hands $895 per pair Pre-order
+sources:
+  stretchsense_com:
+    url: https://www.stretchsense.com/hardware
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  sensor_count:
+    - value: 32
+      kind: claimed
+      source: stretchsense_com
+      vendor_term: Sensors per glove
+      quote: Sensors per glove 32
+      conditions:
+        note: per glove
+  update_rate_hz:
+    - value: 120
+      kind: claimed
+      source: stretchsense_com
+      vendor_term: Sample rate
+      stated_unit: Hz
+      quote: Sample rate 120 Hz
+  latency_ms:
+    - value: 10
+      kind: claimed
+      source: stretchsense_com
+      vendor_term: latency
+      stated_unit: ms
+      quote: 120 Hz real-time continuous streaming with under 10 ms latency
+      conditions:
+        note: under 10 ms (upper bound)
+  runtime_h:
+    - value: 10
+      kind: claimed
+      source: stretchsense_com
+      vendor_term: Battery life
+      stated_unit: hours
+      quote: Battery life 10 hours
+tracking:
+  - method: stretch
+    label: Stretchable soft sensors
+    source: stretchsense_com
+    quote: StretchSense capture gloves embed stretchable, skin-like sensors directly on the hand
+sensors:
+  - where: on the hand
+    measures: hand and finger motion
+    label: Stretchable soft sensors
+    count: 32
+    source: stretchsense_com
+    quote: our flagship soft sensor glove. 32 stretchable sensors, full hand articulation
+connectivity:
+  - label: Bluetooth
+    source: stretchsense_com
+    quote: Connectivity Bluetooth
+prices:
+  - amount: 895
+    currency: USD
+    source: stretchsense_com
+    quote: both hands $895 per pair Pre-order
+    seller: StretchSense
+    availability: preorder
+    note: per pair; pre-order
+notes: Listed on the hardware page as 'Pro Gloves with Native Spatial Tracking (6DoF)' under a 'Reality Glove' heading. The older MoCap Pro Fidelity / Pro Studio glove pages now return 404.

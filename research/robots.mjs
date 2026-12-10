@@ -7,7 +7,7 @@
 // Existing records are never overwritten (people edit them by hand); delete one to re-import it.
 // Rejects go to research/robots-rejected.json.
 //
-// Run: node research/robots.mjs [--dry-run]
+// Run: node research/robots.mjs [batch ...] [--dry-run]
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
@@ -38,7 +38,7 @@ for (const v of readdirSync(join(repo, "data/actuators"))) {
   if (f) actuatorVendors.set(parse(readFileSync(join(repo, "data/actuators", v, f), "utf8")).vendor.toLowerCase(), v);
 }
 // "Pollen Robotics" → pollen, but a name that is only a common word once trimmed keeps it ("DEEP Robotics" → deep-robotics)
-const KEEP_WHOLE = new Set(["deep"]);
+const KEEP_WHOLE = new Set(["deep", "hello"]);
 const vendorSlug = (name) => {
   if (actuatorVendors.has(name.toLowerCase())) return actuatorVendors.get(name.toLowerCase());
   // a university or a "The …" name keeps every word ("Suzhou University of Technology", "The Robot Learning Company")
@@ -56,8 +56,11 @@ const check = async (url, quote) => {
 };
 
 const dir = join(repo, "research/raw-robots");
+// named raw files only, when given (node research/robots.mjs quadrupeds arms), so a batch can be
+// imported without bringing back robots deleted on purpose
+const only = process.argv.slice(2).filter((a) => !a.startsWith("--")).map((a) => a.replace(/^.*\//, "").replace(/\.json$/, ""));
 const raw = readdirSync(dir)
-  .filter((f) => f.endsWith(".json"))
+  .filter((f) => f.endsWith(".json") && (!only.length || only.includes(f.replace(/\.json$/, ""))))
   .flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")).robots ?? []);
 const rejected = [];
 let written = 0;
@@ -73,7 +76,10 @@ for (const r of raw) {
   }
   const reject = (what, why, extra = {}) => rejected.push({ id, what, why, ...extra });
   const sources = {};
+  // the schema's source types; research may say "press" or "news" for an independent report
+  const TYPE = { vendor: "vendor", reseller: "reseller", independent: "independent", press: "independent", news: "independent" };
   const keyFor = (url, type = "vendor") => {
+    type = TYPE[type] ?? "independent";
     const found = Object.entries(sources).find(([, s]) => s.url === url)?.[0];
     if (found) return found;
     const base = new URL(url).hostname.replace(/^www\./, "").replace(/[^a-z0-9]+/g, "_");
@@ -83,6 +89,12 @@ for (const r of raw) {
     return k;
   };
 
+  // the maker's own site is the product page's; a page elsewhere is a reseller's when it carries a
+  // price, otherwise an independent report (a news story, a guide)
+  const host = (u) => new URL(u).hostname.replace(/^www\./, "").split(".").slice(-2).join(".");
+  const vendorHosts = new Set([r.product_url].filter(Boolean).map(host));
+  const priceHosts = new Set((r.prices ?? []).filter((p) => p.url).map((p) => host(p.url)));
+  const typeOf = (u, given) => (vendorHosts.has(host(u)) ? "vendor" : given && given !== "vendor" ? given : priceHosts.has(host(u)) ? "reseller" : "independent");
   const av = r.availability;
   const avWhy = av?.url && av?.quote ? await check(av.url, av.quote) : "no availability source";
   if (avWhy) {
@@ -96,7 +108,7 @@ for (const r of raw) {
     model: r.model,
     variant: r.variant ?? null,
     type: r.type ?? "humanoid",
-    availability: { status: av.status, source: keyFor(av.url), quote: av.quote },
+    availability: { status: av.status, source: keyFor(av.url, typeOf(av.url, av.source_type)), quote: av.quote },
     sources,
     specs: {},
   };
@@ -128,7 +140,7 @@ for (const r of raw) {
     (doc.specs[c.key] ??= []).push({
       value: c.value,
       kind: "claimed",
-      source: keyFor(c.url, c.source_type),
+      source: keyFor(c.url, typeOf(c.url, c.source_type)),
       ...(c.vendor_term && { vendor_term: c.vendor_term }),
       ...(c.stated_unit && { stated_unit: c.stated_unit }),
       quote: c.quote,
@@ -138,8 +150,6 @@ for (const r of raw) {
   }
 
   // a price on the vendor's own site is the vendor's; anywhere else it is a reseller's
-  const host = (u) => new URL(u).hostname.replace(/^www\./, "").split(".").slice(-2).join(".");
-  const vendorHosts = new Set([r.product_url, av.url].filter(Boolean).map(host));
   const prices = [];
   for (const p of r.prices ?? []) {
     if (!(p.amount > 0) || !/^[A-Z]{3}$/.test(p.currency ?? "")) {
@@ -170,7 +180,7 @@ for (const r of raw) {
       reject("actuator", why, x);
       continue;
     }
-    acts.push({ label: x.label, ...(x.where && { where: x.where }), source: keyFor(x.url), quote: x.quote });
+    acts.push({ label: x.label, ...(x.where && { where: x.where }), source: keyFor(x.url, typeOf(x.url, x.source_type)), quote: x.quote });
   }
   if (acts.length) doc.actuators = acts;
   // the name actuator records use for this robot, so the two join exactly

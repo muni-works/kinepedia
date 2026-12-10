@@ -1,0 +1,89 @@
+schema_version: 0
+id: manus/quantum-metagloves
+vendor: MANUS
+model: Quantum Metagloves
+variant: null
+type: glove
+availability:
+  status: discontinued
+  source: manus_meta_com
+  quote: End of life. No longer in production. Existing units remain fully supported through the warranty period
+sources:
+  manus_meta_com:
+    url: https://www.manus-meta.com/products/quantum-metagloves
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  latency_ms:
+    - value: 7.5
+      kind: claimed
+      source: manus_meta_com
+      vendor_term: Signal latency
+      stated_unit: ms
+      quote: Signal latency 7.5ms
+  update_rate_hz:
+    - value: 120
+      kind: claimed
+      source: manus_meta_com
+      vendor_term: Sensor sample rate
+      stated_unit: Hz
+      quote: Sensor sample rate 120Hz
+  runtime_h:
+    - value: 3
+      kind: claimed
+      source: manus_meta_com
+      vendor_term: Battery duration
+      stated_unit: hours
+      quote: Battery duration Up to 3 hours (swappable batteries)
+      conditions:
+        note: up to; swappable batteries
+  mass_g:
+    - value: 138
+      kind: claimed
+      source: manus_meta_com
+      vendor_term: Weight
+      stated_unit: grams
+      quote: Weight 138 grams (including battery)
+      conditions:
+        note: including battery
+  range_m:
+    - value: 15
+      kind: claimed
+      source: manus_meta_com
+      vendor_term: Wireless range
+      stated_unit: meters
+      quote: Wireless range Up to 15 meters
+      conditions:
+        note: up to
+tracking:
+  - method: other
+    label: "Quantum tracking: absolute-position fingertip sensors"
+    source: manus_meta_com
+    quote: The Quantum Metaglove provides high-fidelity finger tracking by using millimeter accurate end-point fingertip tracking sensors
+    note: The page calls it Quantum tracking with absolute position sensors; it does not name the sensing principle.
+sensors:
+  - where: fingertips
+    measures: absolute position, 3-axis rotation
+    label: Finger sensors
+    source: manus_meta_com
+    quote: Finger sensor type Absolute position + 3-axis rotation
+software:
+  - kind: app
+    label: MANUS Core
+    source: manus_meta_com
+    quote: Our central software MANUS Core is a data handling tool developed to receive MANUS glove data
+  - kind: plugin
+    label: Unreal, Unity and MotionBuilder plugins
+    source: manus_meta_com
+    quote: finger data will stream real-time to Unreal, Unity or MotionBuilder
+  - kind: sdk
+    label: MANUS SDK
+    source: manus_meta_com
+    quote: our SDK allows for building any other integration
+connectivity:
+  - label: USB-C (wired)
+    source: manus_meta_com
+    quote: Wired communication USB Type-C
+  - label: Bluetooth Low Energy 5
+    source: manus_meta_com
+    quote: Wireless communication Bluetooth Low Energy 5

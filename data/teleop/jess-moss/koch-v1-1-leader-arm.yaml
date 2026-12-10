@@ -1,0 +1,55 @@
+schema_version: 0
+id: jess-moss/koch-v1-1-leader-arm
+vendor: Jess Moss
+model: Koch v1.1 Leader Arm
+variant: null
+type: leader_arm
+availability:
+  status: open_source
+  source: github_com
+  quote: print one of each of parts found in hardware/leader/stl and hardware/follower/stl
+sources:
+  github_com:
+    url: https://github.com/jess-moss/koch-v1-1
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  tracked_dof:
+    - value: 6
+      kind: claimed
+      source: github_com
+      vendor_term: servos
+      quote: Dynamixel XL330-M077-T | 6 |
+      note: Six servos in the leader arm parts list, one per joint
+tracking:
+  - method: encoder
+    label: Dynamixel XL330-M077-T servos
+    source: github_com
+    quote: Dynamixel XL330-M077-T | 6 |
+sensors:
+  - measures: joint angle
+    label: Dynamixel XL330-M077-T servos
+    count: 6
+    source: github_com
+    quote: Dynamixel XL330-M077-T | 6 |
+software:
+  - kind: framework
+    label: LeRobot
+    source: github_com
+    quote: it is suggested to use with LeRobot
+connectivity:
+  - label: Waveshare Serial Bus Servo Driver Board
+    source: github_com
+    quote: Waveshare Serial Bus Servo Driver Board | 1 |
+drives:
+  - label: Koch v1.1 follower arm
+    source: github_com
+    quote: added a platform for the leader arm. While not strictly necessary, this platform allows the follower arm to pick objects off the ground
+documents:
+  - kind: repository
+    title: Koch v1.1 low-cost robot arm
+    url: https://github.com/jess-moss/koch-v1-1
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+notes: An improved version of Alexander Koch's low-cost robot arm.

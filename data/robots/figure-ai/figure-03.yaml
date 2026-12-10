@@ -1,0 +1,56 @@
+schema_version: 0
+id: figure-ai/figure-03
+vendor: Figure AI
+model: Figure 03
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: figure_ai
+  quote: Today we’re introducing Figure 03, our 3rd generation humanoid robot.
+sources:
+  figure_ai:
+    url: https://www.figure.ai/news/introducing-figure-03
+    type: vendor
+    retrieved: 2026-12-10
+  figure_ai_2:
+    url: https://www.figure.ai/figure
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 1727
+      kind: claimed
+      source: figure_ai_2
+      vendor_term: Height
+      stated_unit: ft/in
+      quote: Height 5'8" Payload 20KG Weight 61KG
+  payload_kg:
+    - value: 20
+      kind: claimed
+      source: figure_ai_2
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Height 5'8" Payload 20KG Weight 61KG
+  mass_kg:
+    - value: 61
+      kind: claimed
+      source: figure_ai_2
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Payload 20KG Weight 61KG Runtime 5HR
+  runtime_h:
+    - value: 5
+      kind: claimed
+      source: figure_ai_2
+      vendor_term: Runtime
+      stated_unit: h
+      quote: Weight 61KG Runtime 5HR Speed 1.2M/S
+  walking_speed_m_s:
+    - value: 1.2
+      kind: claimed
+      source: figure_ai_2
+      vendor_term: Speed
+      stated_unit: m/s
+      quote: Runtime 5HR Speed 1.2M/S System ELECTRIC
+notes: Not offered for sale; Figure presents it for home use and commercial fleets. It charges wirelessly at 2 kW through coils in its feet, per the launch post.

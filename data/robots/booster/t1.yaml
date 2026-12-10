@@ -1,0 +1,88 @@
+schema_version: 0
+id: booster/t1
+vendor: Booster Robotics
+model: T1
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: openelab_io
+  quote: Add to cart - 43.585,00 €
+sources:
+  openelab_io:
+    url: https://openelab.io/products/booster-t1-standard-humanoid
+    type: reseller
+    retrieved: 2026-12-10
+  docs_booster_tech:
+    url: https://docs.booster.tech/docs/product-manual/t1/getting-started/specifications/
+    type: vendor
+    retrieved: 2026-12-10
+  canadasatellite_ca:
+    url: https://www.canadasatellite.ca/Booster-T1-Standard-Humanoid-Robot.htm
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 1180
+      kind: claimed
+      source: docs_booster_tech
+      vendor_term: Height (when standing upright)
+      stated_unit: m
+      quote: Height (when standing upright) 1.18m Weight About 30kg
+  mass_kg:
+    - value: 30
+      kind: claimed
+      source: docs_booster_tech
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Height (when standing upright) 1.18m Weight About 30kg
+  dof:
+    - value: 23
+      kind: claimed
+      source: docs_booster_tech
+      vendor_term: Total DoFs
+      stated_unit: DoFs
+      quote: Total DoFs 23 Single Leg DoFs 6
+  walking_speed_m_s:
+    - value: 1
+      kind: claimed
+      source: docs_booster_tech
+      vendor_term: Walking Speed
+      stated_unit: m/s
+      quote: Walking Speed 1m/s Turning Speed 1.5rad/s
+  runtime_h:
+    - value: 2
+      kind: claimed
+      source: docs_booster_tech
+      vendor_term: Battery Life
+      stated_unit: h
+      quote: Battery Life 2h Charging Time ≤2h
+prices:
+  - amount: 43585
+    currency: EUR
+    source: openelab_io
+    quote: Regular price 43.585,00 € Sale price 43.585,00 €
+    seller: OpenELAB
+    availability: in_stock
+    note: T1 Standard (23 DoF), incl. VAT; ships from China within 5-10 working days
+  - amount: 50074.22
+    currency: CAD
+    source: canadasatellite_ca
+    quote: "SKU: Booster-T1-Standard C$50,074.22"
+    seller: Canada Satellite
+    availability: in_stock
+    note: T1 Standard; page also says availability subject to availability
+documents:
+  - kind: manual
+    title: "T1 Product Manual: Specifications"
+    url: https://docs.booster.tech/docs/product-manual/t1/getting-started/specifications/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: manual
+    title: "T1 Product Manual: Overview"
+    url: https://docs.booster.tech/docs/product-manual/t1/getting-started/overview/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+notes: Legged 1.18 m developer humanoid. Booster's own site now lists only T2 and K1, but the T1 product manual is still on docs.booster.tech and resellers still take orders (Generation Robots offers only a second-hand demo unit; RobotShop blocks automated fetches). Availability source is a reseller page.

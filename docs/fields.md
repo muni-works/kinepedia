@@ -127,6 +127,7 @@ weekly drift job. Add a new quoted field to `claimsOf` there, or it is never re-
 | actuator | `specs.*`, `attributes.*`, `prices`, `transmission`, `used_in` |
 | robot | `specs.*`, `prices`, `availability`, `actuators`, `chips`, `sensors`, `models`, `software`, `hands` |
 | hand | `specs.*`, `attributes.*`, `prices`, `availability`, `drive`, `actuators`, `sensors` |
+| teleop | `specs.*`, `prices`, `availability`, `open_source`, `tracking`, `haptics`, `sensors`, `software`, `connectivity`, `drives` |
 | vendor | `facts.*` |
 | graph | `edges` (and their `more`), `nodes[].place_source` |
 

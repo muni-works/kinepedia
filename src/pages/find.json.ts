@@ -7,10 +7,11 @@ import { actuators, vendors, parts, shortVendor, vendorSlug } from "../lib/data"
 import { namedSuppliers } from "../lib/graph";
 import { PART_KINDS } from "../lib/parts";
 import { robots } from "../lib/robots";
-import { actuatorHref, handHref, partHref, robotHref, vendorHref } from "../lib/routes";
+import { teleop, nameOf, TELEOP_TYPE } from "../lib/teleop";
+import { actuatorHref, handHref, partHref, robotHref, teleopHref, vendorHref } from "../lib/routes";
 import { hands, handModel, HAND_KIND_LABEL } from "../lib/hands";
 
-export type FindEntry = { k: "actuator" | "robot" | "hand" | "vendor" | "part" | "supplier"; t: string; s: string; h: string };
+export type FindEntry = { k: "actuator" | "robot" | "hand" | "teleop" | "vendor" | "part" | "supplier"; t: string; s: string; h: string };
 
 export const GET: APIRoute = () => {
   const vendorName = new Map(vendors.map((v) => [v.slug, v.name]));
@@ -29,6 +30,7 @@ export const GET: APIRoute = () => {
     ...actuators.map((a) => ({ k: "actuator" as const, t: `${a.model}${a.variant ? ` ${a.variant}` : ""}`, s: shortVendor(vendorName.get(vendorSlug(a)) ?? a.vendor), h: actuatorHref(a.id) })),
     ...robots.map((r) => ({ k: "robot" as const, t: r.name, s: r.record ? shortVendor(r.record.vendor) : (r.maker ?? ""), h: robotHref(r.slug) })),
     ...hands.map((x) => ({ k: "hand" as const, t: handModel(x), s: `${shortVendor(x.vendor)}, ${HAND_KIND_LABEL[x.kind] ?? x.kind}`, h: handHref(x.id) })),
+    ...teleop.map((t) => ({ k: "teleop" as const, t: nameOf(t), s: `${shortVendor(t.vendor)}, ${TELEOP_TYPE[t.type]}`, h: teleopHref(t.id) })),
     ...vendors.map((v) => ({ k: "vendor" as const, t: v.name, s: "vendor", h: vendorHref(v.slug) })),
     ...parts.map((x) => ({ k: "part" as const, t: x.name, s: [x.maker && shortVendor(x.maker), one.get(x.kind)].filter(Boolean).join(", "), h: partHref(x.id) })),
     ...[...suppliers.values()].map((x) => ({ k: "supplier" as const, t: x.t, s: [x.gloss, `named for the ${x.robots.join(" and ")}`].filter(Boolean).join(", "), h: x.h })),

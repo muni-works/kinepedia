@@ -1,0 +1,644 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kinepedia.com/schema/teleop.schema.json",
+  "title": "Teleop gear",
+  "description": "A data glove, haptic glove, leader arm, headset or handheld gripper used to drive a robot remotely or to record robot training data. Every value is a claim with a source and a verbatim quote, as for robots.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "vendor",
+    "model",
+    "type",
+    "availability",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 0
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
+      "description": "<vendor-slug>/<model-slug>, matching the file path under data/teleop/."
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "variant": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "enum": [
+        "glove",
+        "leader_arm",
+        "headset",
+        "handheld_gripper",
+        "other"
+      ],
+      "description": "glove: worn on the hand, tracking fingers (with or without haptics). leader_arm: a scaled or matching arm moved by hand whose joint angles a follower arm copies. headset: a VR/XR headset used to track hands and head and to see through the robot. handheld_gripper: a gripper carried by hand to record demonstrations without a robot."
+    },
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source",
+        "quote"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "on_sale",
+            "preorder",
+            "announced",
+            "discontinued",
+            "open_source",
+            "research"
+          ],
+          "description": "on_sale: can be ordered for delivery now. preorder: a deposit or order is taken for later delivery. announced: shown but not yet orderable. open_source: designs published for anyone to build. research: built for a study and not offered."
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
+    },
+    "open_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "quote"
+      ],
+      "description": "Present when the source says the design or software is published openly.",
+      "properties": {
+        "what": {
+          "type": "string",
+          "description": "What is open: hardware, software, or both, in a few words."
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
+    },
+    "sources": {
+      "description": "Pages the values in this record were read from, keyed by a short local name.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/source"
+      }
+    },
+    "specs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mass_g": {
+          "$ref": "#/definitions/claims",
+          "description": "Mass of one unit (one glove, the arm, the headset), as the source states; per pair or with battery goes in conditions.note"
+        },
+        "tracked_dof": {
+          "$ref": "#/definitions/claims",
+          "description": "Degrees of freedom tracked: finger joints for a glove, joints for a leader arm"
+        },
+        "sensors_per_finger": {
+          "$ref": "#/definitions/claims",
+          "description": "Sensors on each finger, where the source counts them per finger"
+        },
+        "sensor_count": {
+          "$ref": "#/definitions/claims",
+          "description": "Sensors in one glove or device in all"
+        },
+        "haptic_actuators": {
+          "$ref": "#/definitions/claims",
+          "description": "Haptic or force-feedback actuators in one glove"
+        },
+        "update_rate_hz": {
+          "$ref": "#/definitions/claims",
+          "description": "Rate the device reports data at"
+        },
+        "latency_ms": {
+          "$ref": "#/definitions/claims",
+          "description": "Latency the source states"
+        },
+        "runtime_h": {
+          "$ref": "#/definitions/claims",
+          "description": "Run time on one charge"
+        },
+        "battery_mah": {
+          "$ref": "#/definitions/claims",
+          "description": "Battery capacity"
+        },
+        "range_m": {
+          "$ref": "#/definitions/claims",
+          "description": "Wireless range"
+        },
+        "resolution_deg": {
+          "$ref": "#/definitions/claims",
+          "description": "Angular resolution of finger or joint tracking"
+        }
+      }
+    },
+    "tracking": {
+      "type": "array",
+      "description": "How the device tracks motion, as its sources state.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote",
+          "method"
+        ],
+        "properties": {
+          "method": {
+            "enum": [
+              "imu",
+              "emf",
+              "optical",
+              "stretch",
+              "encoder",
+              "flex",
+              "camera",
+              "inside_out",
+              "other"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "description": "As the source names it."
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "haptics": {
+      "type": "array",
+      "description": "Haptic or force feedback the device gives, as its sources state. Leave out when none is stated.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote",
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "vibrotactile",
+              "force_feedback",
+              "other"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "description": "As the source names it."
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sensors": {
+      "type": "array",
+      "description": "Sensors in the device and what they measure.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "where": {
+            "type": "string"
+          },
+          "measures": {
+            "type": "string",
+            "description": "What the sensor measures, in a few words."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Only when the quote prints the number."
+          },
+          "label": {
+            "type": "string",
+            "description": "As the source names it."
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "software": {
+      "type": "array",
+      "description": "SDKs, ROS packages, engine plugins and frameworks the device works with.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote",
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "sdk",
+              "ros",
+              "plugin",
+              "framework",
+              "app",
+              "other"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "description": "As the source names it."
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "connectivity": {
+      "type": "array",
+      "description": "How the device connects: Bluetooth, a dongle, USB, Wi-Fi.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "As the source names it."
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "drives": {
+      "type": "array",
+      "description": "Robot hands, arms or robots the device is documented to control or record data for (retargeting), as its sources state. Only where the quote names the hand or robot.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "hand": {
+            "type": "string",
+            "description": "A hand id in data/hands (<vendor>/<model>), when there is one."
+          },
+          "robot": {
+            "type": "string",
+            "description": "A robot page slug (routes.robotHref), when the robot has a record."
+          },
+          "label": {
+            "type": "string",
+            "description": "As the source names it."
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "prices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "amount",
+          "currency",
+          "source"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "seller": {
+            "description": "Store name as the seller presents itself.",
+            "type": "string"
+          },
+          "availability": {
+            "enum": [
+              "in_stock",
+              "out_of_stock",
+              "backorder",
+              "preorder",
+              "discontinued",
+              "unknown"
+            ]
+          },
+          "includes": {
+            "description": "What the listing includes when it is more than the bare actuator.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "documents": {
+      "description": "Published documents about this robot: its datasheet, manual, paper, repository, or model. Links only: each stays where its publisher put it.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "title",
+          "url",
+          "format",
+          "publisher",
+          "retrieved"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "datasheet",
+              "manual",
+              "paper",
+              "repository",
+              "model"
+            ]
+          },
+          "title": {
+            "description": "The document's own title, as written on it or on its link.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Direct link to the document.",
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "format": {
+            "enum": [
+              "pdf",
+              "html",
+              "repository",
+              "urdf",
+              "mjcf",
+              "step",
+              "other"
+            ]
+          },
+          "publisher": {
+            "enum": [
+              "vendor",
+              "third_party"
+            ]
+          },
+          "page": {
+            "description": "Page the link was found on.",
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "login_required": {
+            "type": "boolean"
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "sourceKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "type",
+        "retrieved"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "type": {
+          "enum": [
+            "vendor",
+            "reseller",
+            "independent"
+          ]
+        },
+        "retrieved": {
+          "type": "string",
+          "format": "date"
+        },
+        "title": {
+          "type": "string"
+        },
+        "extraction": {
+          "description": "text: quotes are copied from page text. image: values were read from an image on the page, so quotes are transcriptions.",
+          "enum": [
+            "text",
+            "image"
+          ]
+        },
+        "page": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "For a source that is an image or file, the page it appears on. Shown as the source name; url stays what the quote was read from."
+        }
+      }
+    },
+    "claims": {
+      "description": "Every statement found for this spec. Several entries are normal: one per voltage, per source, or claimed next to measured.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/claim"
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "kind",
+        "source"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "kind": {
+          "description": "claimed: stated by the vendor or a reseller (unit conversion to the canonical unit does not change this). measured: independent test. derived: computed from other values.",
+          "enum": [
+            "claimed",
+            "measured",
+            "derived"
+          ]
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "vendor_term": {
+          "description": "The label the source uses, verbatim.",
+          "type": "string"
+        },
+        "stated_unit": {
+          "description": "Unit as the source writes it, before conversion to the canonical unit in the field name. Carries meaning the canonical unit drops, e.g. Apk vs Arms.",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Verbatim text from the source containing the number.",
+          "type": "string"
+        },
+        "conditions": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "voltage_v": {
+              "type": "number"
+            },
+            "current_a": {
+              "type": "number"
+            },
+            "speed_rpm": {
+              "type": "number"
+            },
+            "duration_s": {
+              "type": "number"
+            },
+            "temperature_c": {
+              "type": "number"
+            },
+            "side": {
+              "enum": [
+                "output",
+                "motor"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "tolerance": {
+          "description": "Tolerance as the source states it, e.g. \"± 10%\".",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

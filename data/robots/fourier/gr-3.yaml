@@ -1,0 +1,110 @@
+schema_version: 0
+id: fourier/gr-3
+vendor: Fourier
+model: GR-3
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: prnewswire_com
+  quote: bringing its breakthrough humanoid robot GR-3 to the United States for the first time
+sources:
+  prnewswire_com:
+    url: https://www.prnewswire.com/news-releases/fourier-makes-ces-debut-with-gr-3-a-next-generation-care-focused-humanoid-robot-302654579.html
+    type: independent
+    retrieved: 2026-12-10
+  support_old_fftai_com:
+    url: https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR3/GR-3_Introduction/
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 1650
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: stands
+      stated_unit: cm
+      quote: GR-3 stands 165cm tall, weighs 71kg, has 55 degrees of freedom covering its entire body
+  mass_kg:
+    - value: 71
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: weighs
+      stated_unit: kg
+      quote: GR-3 stands 165cm tall, weighs 71kg, has 55 degrees of freedom covering its entire body
+  dof:
+    - value: 55
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: degrees of freedom
+      stated_unit: DOF
+      quote: GR-3 stands 165cm tall, weighs 71kg, has 55 degrees of freedom covering its entire body
+      conditions:
+        note: up to 55, with the optional 12-DOF dexterous hands; the standard 6-DOF hands give 43 (head 2, legs 6x2, waist 3, arms 7x2, hands 6x2)
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Single Hand Load Capacity
+      stated_unit: kg
+      quote: Single Hand Load Capacity ≈3kg
+      conditions:
+        note: per hand
+  walking_speed_m_s:
+    - value: 1.69
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Walking Speed
+      stated_unit: km/h
+      quote: Walking Speed 6.1km/h
+  battery_wh:
+    - value: 936
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Battery Capacity
+      stated_unit: Wh
+      quote: Battery Capacity 702Wh + 234Wh
+      note: two packs; 936 is their sum
+  runtime_h:
+    - value: 3
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Endurance Time
+      stated_unit: h
+      quote: Endurance Time ≈3h
+  peak_joint_torque_nm:
+    - value: 440
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Max Joint Peak Torque
+      stated_unit: N·m
+      quote: Max Joint Peak Torque 440N·m
+documents:
+  - kind: manual
+    title: About GR-3
+    url: https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR3/GR-3_Introduction/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: "Fourier documentation: product composition, joint limits and torques, electrical interfaces, core parameters table. The newer support.fftai.com address returns 404."
+  - kind: model
+    title: gr3v2_1_1.urdf
+    url: https://github.com/FFTAI/Wiki-GRx-Models/blob/7d96c758f048fe1bf92b3258864d94771ae0c093/GRX/GR3/gr3v2_1_1/basic_urdf/gr3v2_1_1.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: GR-3 URDF in Fourier's model repository (a dummy-hand variant sits beside it).
+  - kind: model
+    title: gr3v2_1_1.xml (MJCF)
+    url: https://github.com/FFTAI/Wiki-GRx-Models/blob/7d96c758f048fe1bf92b3258864d94771ae0c093/GRX/GR3/gr3v2_1_1/mjcf/gr3v2_1_1.xml
+    format: mjcf
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: repository
+    title: Wiki-GRx-Models
+    url: https://github.com/FFTAI/Wiki-GRx-Models
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: URDF/MJCF models for the GR-1, GR-2 and GR-3.
+notes: "Full-size legged \"care-bot\" humanoid, introduced August 2025 and shown at CES 2026. No order page or price: fftai.com is rendered with scripts, and resellers (e.g. GrabaRobot) only take quote requests. Specs from Fourier's documentation site (support-old.fftai.com; the newer support.fftai.com URL returns 404)."

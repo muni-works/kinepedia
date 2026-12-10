@@ -37,7 +37,7 @@ const all = process.argv.includes("--all");
 const yamlUnder = (dir) =>
   readdirSync(join(repo, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? yamlUnder(join(dir, e.name)) : e.name.endsWith(".yaml") ? [join(dir, e.name)] : []));
 const changed = all
-  ? ["data/robots", "data/actuators", "data/hands", "data/vendors", "data/graph"].flatMap(yamlUnder).sort()
+  ? ["data/robots", "data/actuators", "data/hands", "data/teleop", "data/vendors", "data/graph"].filter((d) => existsSync(join(repo, d))).flatMap(yamlUnder).sort()
   : git(["diff", "--name-only", "--diff-filter=AM", ...range, "--", "data"])
       .split("\n")
       .filter((f) => f.endsWith(".yaml"));
@@ -52,13 +52,14 @@ const claimsOf = (doc) => {
     for (const [field, list] of Object.entries(doc[group] ?? {}))
       for (const c of list) if (c.quote && src(c.source)) out.push({ where: `${group}.${field}`, url: src(c.source).url, quote: c.quote, image: src(c.source).extraction === "image" });
   // a single quoted value: whether the thing is on sale, the actuator's gear type, a hand's drive
-  for (const field of ["availability", "transmission", "drive"]) {
+  for (const field of ["availability", "transmission", "drive", "open_source"]) {
     const c = doc[field];
     if (c?.quote && src(c.source)) out.push({ where: field, url: src(c.source).url, quote: c.quote, image: src(c.source).extraction === "image" });
   }
   // a robot's parts lists: the actuators it uses and the chips, sensors, models and software it carries;
-  // a hand's actuators and sensors are the same shape
-  for (const group of ["actuators", "chips", "sensors", "models", "software"])
+  // a hand's actuators and sensors are the same shape,
+  // and a teleop device's: how it tracks, its feedback, connection and the hands and robots it drives
+  for (const group of ["actuators", "chips", "sensors", "models", "software", "tracking", "haptics", "connectivity", "drives"])
     for (const x of Array.isArray(doc[group]) ? doc[group] : [])
       if (x.quote && src(x.source)) out.push({ where: `${group} (${x.label ?? x.part ?? x.model ?? "?"})`, url: src(x.source).url, quote: x.quote, image: src(x.source).extraction === "image" });
   for (const p of doc.prices ?? []) if (p.quote && src(p.source)) out.push({ where: "prices", url: src(p.source).url, quote: p.quote, amount: p.amount });

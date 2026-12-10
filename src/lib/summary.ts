@@ -12,7 +12,8 @@ const plain = (s: string) => s.replace("~", "about ");
 
 // what each type of robot is, in a clause
 const TYPE_MEANS: Record<string, string> = {
-  humanoid: "a robot with a human-shaped body that walks on two legs",
+  // some walk on two legs, some roll on a wheeled base; the records don't say which, so neither is claimed
+  humanoid: "a robot built in human form",
   quadruped: "a robot that walks on four legs",
   arm: "a jointed arm that reaches and handles objects",
   exoskeleton: "a powered frame worn on the body to assist movement",
@@ -70,7 +71,7 @@ export const partSummary = (p: Part, robots: string[]): string => {
 };
 
 /** a vendor with no written summary: what it makes that is on record */
-export const vendorSummary = (name: string, actuators: number, robots: number): string => {
-  const makes = [actuators && count(actuators, "actuator"), robots && count(robots, "robot")].filter(Boolean) as string[];
+export const vendorSummary = (name: string, actuators: number, robots: number, teleop = 0): string => {
+  const makes = [actuators && count(actuators, "actuator"), robots && count(robots, "robot"), teleop && count(teleop, "teleop device")].filter(Boolean) as string[];
   return `${name} makes ${list(makes)} in the database, listed here with prices, specs and sources.`;
 };

@@ -1,0 +1,76 @@
+schema_version: 0
+id: trossen/widowx-aloha-leader-arm
+vendor: Trossen Robotics
+model: WidowX ALOHA Leader Arm
+variant: null
+type: leader_arm
+availability:
+  status: discontinued
+  source: trossenrobotics_com
+  quote: This product has been discontinued WidowX ALOHA Leader Arm
+sources:
+  trossenrobotics_com:
+    url: https://www.trossenrobotics.com/widowx-aloha-set
+    type: vendor
+    retrieved: 2026-12-10
+  arxiv_org:
+    url: https://arxiv.org/pdf/2304.13705
+    type: independent
+    retrieved: 2026-12-10
+  docs_trossenrobotics_com:
+    url: https://docs.trossenrobotics.com/aloha_docs/2.0/specifications.html
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  tracked_dof:
+    - value: 6
+      kind: claimed
+      source: trossenrobotics_com
+      vendor_term: degrees of freedom
+      quote: 6 Degrees of Freedom
+  update_rate_hz:
+    - value: 50
+      kind: claimed
+      source: arxiv_org
+      quote: Both the teleoperation and data recording happen at 50Hz
+      conditions:
+        note: Original ALOHA system (Stanford) using WidowX leader arms
+tracking:
+  - method: encoder
+    label: Dynamixel servo joint positions
+    source: arxiv_org
+    quote: we record the joint positions of the leader robots
+software:
+  - kind: ros
+    label: ROS and ROS 2 packages
+    source: trossenrobotics_com
+    quote: Packages for ROS and ROS 2 make it easy to get started with the arm
+drives:
+  - robot: trossen-viperx-300-s
+    label: ViperX 300 S (ALOHA version)
+    source: docs_trossenrobotics_com
+    quote: Follower Arms ViperX 300 S (ALOHA Version)
+  - robot: stanford-university-aloha
+    label: ALOHA (ViperX follower)
+    source: arxiv_org
+    quote: the user teleoperates by backdriving the smaller WidowX (the leader), whose joints are synchronized with the larger ViperX (the follower)
+documents:
+  - kind: manual
+    title: "ALOHA documentation: specifications"
+    url: https://docs.trossenrobotics.com/aloha_docs/2.0/specifications.html
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: repository
+    title: ALOHA teleoperation and data collection code
+    url: https://github.com/tonyzhaozh/aloha
+    format: html
+    publisher: third_party
+    retrieved: 2026-12-10
+  - kind: paper
+    title: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware
+    url: https://arxiv.org/abs/2304.13705
+    format: html
+    publisher: third_party
+    retrieved: 2026-12-10
+notes: "The leader arms of ALOHA kits: WidowX 250 S (ALOHA version), sold as a matched pair."

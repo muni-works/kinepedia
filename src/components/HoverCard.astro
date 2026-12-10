@@ -58,9 +58,9 @@
         .catch(() => {}));
     let current: string | null = null;
 
-    // the record a trigger points at, as its address: data-card holds an actuator id
+    // the record a trigger points at, as its address: data-card holds an actuator id, or a page's address
     const keyOf = (el: HTMLElement) => {
-      if (el.dataset.card) return `/actuators/${el.dataset.card}/`;
+      if (el.dataset.card) return el.dataset.card.startsWith("/") ? el.dataset.card : `/actuators/${el.dataset.card}/`;
       const href = el.getAttribute("href");
       if (!href) return null;
       const url = new URL(href, location.href);

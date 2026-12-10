@@ -1,0 +1,139 @@
+schema_version: 0
+id: rokoko/smartgloves-ii
+vendor: Rokoko
+model: Smartgloves II
+variant: null
+type: glove
+availability:
+  status: on_sale
+  source: rokoko_com
+  quote: Now shipping worldwide. Buy Smartgloves II
+sources:
+  rokoko_com:
+    url: https://www.rokoko.com/products/smartgloves
+    type: vendor
+    retrieved: 2026-12-10
+  store_rokoko_com:
+    url: https://store.rokoko.com/products/smartgloves-ii
+    type: vendor
+    retrieved: 2026-12-10
+  rokoko_com_2:
+    url: https://www.rokoko.com/use-cases/robotics
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  tracked_dof:
+    - value: 25
+      kind: claimed
+      source: store_rokoko_com
+      vendor_term: Degrees of freedom (skeletal model)
+      stated_unit: DOF
+      quote: Degrees of freedom (skeletal model) 25
+    - value: 39
+      kind: claimed
+      source: store_rokoko_com
+      vendor_term: Degrees of freedom (output pose)
+      stated_unit: DOF
+      quote: Degrees of freedom (output pose) 39 DOF (45 with Coil Pro)
+      conditions:
+        note: output pose; 45 with Coil Pro
+  update_rate_hz:
+    - value: 83.33
+      kind: claimed
+      source: store_rokoko_com
+      vendor_term: Output data rate
+      stated_unit: Hz
+      quote: Output data rate 83.33 Hz
+  sensor_count:
+    - value: 7
+      kind: claimed
+      source: rokoko_com
+      vendor_term: sensors per glove
+      quote: IMU (Inertial Measurement Unit) and EMF (Electro-Magnetic Field) sensor fusion technology (7 sensors per glove)
+      conditions:
+        note: per glove
+  range_m:
+    - value: 100
+      kind: claimed
+      source: store_rokoko_com
+      vendor_term: Range
+      stated_unit: m
+      quote: Connectivity WiFi 2.4/5 GHz 802.11b/g/n Range Up to 100m
+      conditions:
+        note: up to
+tracking:
+  - method: imu
+    label: IMU and EMF sensor fusion
+    source: rokoko_com
+    quote: They use a proprietary combination of IMU (Inertial Measurement Unit) and EMF (Electro-Magnetic Field) sensor fusion technology
+  - method: emf
+    label: IMU and EMF sensor fusion
+    source: rokoko_com
+    quote: They use a proprietary combination of IMU (Inertial Measurement Unit) and EMF (Electro-Magnetic Field) sensor fusion technology
+sensors:
+  - where: fingers and wrist
+    measures: finger and wrist motion
+    label: IMU/EMF sensors
+    count: 7
+    source: rokoko_com
+    quote: (7 sensors per glove) to capture precise, real-time movement data for every finger and the wrist
+  - measures: inertial motion, sampled at 250 Hz
+    label: IMU
+    source: store_rokoko_com
+    quote: IMU sampling rate 250 Hz
+  - measures: heading, sampled at 83.33 Hz
+    label: Magnetometer
+    source: store_rokoko_com
+    quote: Magnetometer sampling rate 83.33 Hz
+software:
+  - kind: app
+    label: Rokoko Studio
+    source: rokoko_com
+    quote: Rokoko Studio is the recommended software. It handles device setup, real-time streaming, recording, filtering, retargeting, and export
+  - kind: ros
+    label: ROS streaming
+    source: rokoko_com
+    quote: Stream low-latency hand pose data into your 3D pipeline or straight into ROS for teleoperation and robot training
+  - kind: plugin
+    label: Native plugins (Unreal Engine, Unity, Blender, Maya, MotionBuilder, Houdini, OptiTrack, Qualisys, Movin)
+    source: rokoko_com
+    quote: Native plugins are available for OptiTrack, Qualisys, Movin, Unreal Engine, Unity, Blender, Maya, MotionBuilder, and Houdini
+  - kind: sdk
+    label: Rokoko device SDK
+    source: rokoko_com_2
+    quote: The gloves capture the human hand, and the device SDK lets you retarget that motion to your robot
+connectivity:
+  - label: Wi-Fi 2.4/5 GHz (TCP)
+    source: store_rokoko_com
+    quote: Connectivity WiFi 2.4/5 GHz 802.11b/g/n
+drives:
+  - hand: carnegie-mellon-university/leap-hand
+    label: LEAP Hand
+    source: rokoko_com_2
+    quote: Smartgloves II work with various robotic hands, including BrainCo, Tesollo, Inspire, Wuji, ROBOTIS, RobotEra, Seed Robotics, LinkerBot and the LEAP Hand
+  - label: BrainCo hands
+    source: rokoko_com_2
+    quote: Smartgloves II work with various robotic hands, including BrainCo
+  - label: Tesollo hands
+    source: rokoko_com_2
+    quote: Smartgloves II work with various robotic hands, including BrainCo, Tesollo
+  - label: Inspire hands
+    source: rokoko_com_2
+    quote: Smartgloves II work with various robotic hands, including BrainCo, Tesollo, Inspire
+  - label: Wuji hands
+    source: rokoko_com_2
+    quote: including BrainCo, Tesollo, Inspire, Wuji
+  - label: ROBOTIS hands
+    source: rokoko_com_2
+    quote: including BrainCo, Tesollo, Inspire, Wuji, ROBOTIS
+  - label: RobotEra hands
+    source: rokoko_com_2
+    quote: Inspire, Wuji, ROBOTIS, RobotEra, Seed Robotics
+prices:
+  - amount: 1995
+    currency: USD
+    source: store_rokoko_com
+    quote: Smartgloves II $1,995.00
+    seller: Rokoko
+    availability: in_stock
+    note: per pair (box includes a pair of textile gloves with embedded sensors); battery not included
