@@ -100,7 +100,7 @@ const build = (): Map<string, Card> => {
 
   // ---------- front page and tables ----------
   const home = [...robotPics(4), ...actuatorPics(actuators, 2)];
-  cards.push({ path: "/", kicker: "an open database", serif: true, title: "What robots are made of.", lede: `${cap(SITE.tagline)}: ${counts}`, mosaic: home, alt: "Robots and actuators on record at Kinepedia" });
+  cards.push({ path: "/", kicker: "an open database", serif: true, title: "What robots are made of.", lede: counts, mosaic: home, alt: "Robots and actuators on record at Kinepedia" });
   cards.push({
     path: "/robots/",
     kicker: "robots",
@@ -163,7 +163,8 @@ const build = (): Map<string, Card> => {
       kicker: "vendors",
       eyebrow: dot(theirRobots.length ? "Robot maker" : null, theirActuators.length ? "Actuator maker" : null) || "Vendor",
       title: englishName(v.name),
-      specs: p?.specs,
+      // "Atlanta, United States" is too long for a phone-sized card
+      specs: p?.specs.map((x) => ({ ...x, v: x.v.replace(/United States$/, "US").replace(/United Kingdom$/, "UK") })),
       mosaic: pics.length >= 2 ? pics : undefined,
       pic: pics.length === 1 ? pics[0] : undefined,
       alt: pics.length ? `Products by ${englishName(v.name)}` : "",

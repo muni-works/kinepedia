@@ -58,84 +58,90 @@ const text = (style: Record<string, unknown>, s: string) => h("div", style, s);
 
 // ---------- layout ----------
 
-const PAD = 64;
+// Sized for a phone first: a link preview there is ~375 px wide, a third of the card, so nothing is
+// set under 24 px (8 px on the phone), the title and the numbers are large, and the page's address
+// is left out (every app shows the domain under the card).
+const PAD = 56;
 /** the picture panel on the right of a card that has one */
-const MEDIA = { x: 712, w: W - 712 };
+const MEDIA = { x: 680, w: W - 680 };
+const MIN = 24;
 
 /** the title's size: as large as its length allows */
-const titleSize = (s: string, wide: boolean, serif: boolean) => {
+/** Plex Sans semibold runs ~0.56 em a character, the serif ~0.5 */
+const fitsOneLine = (s: string, size: number, col: number, serif: boolean) => s.length * size * (serif ? 0.5 : 0.56) <= col;
+
+const titleSize = (s: string, wide: boolean, serif: boolean, oneLine = false) => {
   const n = s.length;
-  const scale = serif ? 1.06 : 1;
-  const size = Math.round((wide ? (n <= 20 ? 92 : n <= 34 ? 76 : n <= 56 ? 62 : 52) : n <= 14 ? 80 : n <= 24 ? 66 : n <= 40 ? 56 : 46) * scale);
+  const scale = serif ? 1.04 : 1;
+  const size = Math.round((wide ? (n <= 20 ? 112 : n <= 34 ? 92 : n <= 56 ? 76 : 64) : n <= 12 ? 100 : n <= 20 ? 84 : n <= 32 ? 72 : 60) * scale);
   // never break inside a word: the longest one has to fit the column (Plex at ~0.6 em a character)
   const longest = Math.max(...s.split(/\s+/).map((w) => w.length));
   const col = wide ? W - PAD * 2 : MEDIA.x - PAD * 2;
-  return Math.min(size, Math.floor(col / (longest * 0.6)));
+  const fit = Math.min(size, Math.floor(col / (longest * 0.6)));
+  return oneLine ? Math.min(fit, Math.floor(col / (s.length * (serif ? 0.5 : 0.56)))) : fit;
+};
+
+/** an eyebrow kept to one line: trailing " · tag" parts drop off until it fits */
+const oneLineEyebrow = (s: string, col: number) => {
+  let parts = s.split(" · ");
+  while (parts.length > 1 && parts.join(" · ").length * 32 * 0.52 > col) parts = parts.slice(0, -1);
+  return parts.join(" · ");
 };
 
 const mark = h(
   "div",
-  { width: 30, height: 30, background: C.text, alignItems: "center", justifyContent: "center" },
-  h("div", { width: 14, height: 14, border: `3px solid ${C.bg}` }),
+  { width: 40, height: 40, background: C.text, alignItems: "center", justifyContent: "center" },
+  h("div", { width: 18, height: 18, border: `4px solid ${C.bg}` }),
 );
 
 const header = (card: Card) =>
   h(
     "div",
-    { alignItems: "center", gap: 14 },
-    mark,
-    text({ fontFamily: "Plex Sans", fontWeight: 600, fontSize: 26, color: C.text, letterSpacing: -0.2 }, "Kinepedia"),
-    text({ fontFamily: "Plex Mono", fontWeight: 400, fontSize: 20, color: C.faint, marginLeft: 6 }, "/"),
-    text({ fontFamily: "Plex Mono", fontWeight: 400, fontSize: 20, color: C.label }, card.kicker),
+    { alignItems: "center", justifyContent: "space-between" },
+    h("div", { alignItems: "center", gap: 16 }, mark, text({ fontFamily: "Plex Sans", fontWeight: 600, fontSize: 36, color: C.text, letterSpacing: -0.3 }, "Kinepedia")),
+    card.sources ? text({ fontFamily: "Plex Mono", fontWeight: 400, fontSize: 26, color: C.label }, `${card.sources} ${card.sources === 1 ? "source" : "sources"}`) : null,
   );
 
-/** a number set large; a word (a city) smaller, so it stays on one line */
-const valueSize = (v: string, wide: boolean, cellW: number) => {
-  const base = wide ? 46 : 40;
-  // Plex Mono is 0.6 em a character: as large as fits the cell on one line, never larger than base
-  return Math.max(18, Math.min(base, Math.floor(cellW / (v.length * 0.6))));
-};
+/** as large as fits the cell on one line (Plex Mono is 0.6 em a character), never larger than base */
+const valueSize = (v: string, wide: boolean, cellW: number) => Math.max(MIN + 6, Math.min(wide ? 68 : 60, Math.floor(cellW / (v.length * 0.6))));
 
 const specGrid = (card: Card, wide: boolean) => {
   const specs = (card.specs ?? []).filter((s) => s.v).slice(0, 4);
   if (!specs.length) return null;
-  const cols = wide ? specs.length : 2;
-  const cellW = wide ? Math.floor((W - PAD * 2 - (cols - 1) * 32) / cols) : Math.floor((MEDIA.x - PAD * 2 - 32) / 2);
+  const cols = wide ? specs.length : Math.min(2, specs.length);
+  const width = wide ? W - PAD * 2 : MEDIA.x - PAD * 2;
+  const cellW = Math.floor((width - (cols - 1) * 32) / cols);
   return h(
     "div",
-    { flexWrap: "wrap", columnGap: 32, rowGap: 22, width: wide ? W - PAD * 2 : MEDIA.x - PAD * 2 },
+    { flexWrap: "wrap", columnGap: 32, rowGap: 18, width },
     specs.map((s) =>
       h(
         "div",
-        { flexDirection: "column", width: cellW, borderTop: `2px solid ${C.text}`, paddingTop: 10 },
-        text({ fontFamily: "Plex Mono", fontWeight: 400, fontSize: 17, color: C.label }, s.k),
+        { flexDirection: "column", width: cellW, borderTop: `3px solid ${C.text}`, paddingTop: 8 },
+        text({ fontFamily: "Plex Mono", fontWeight: 400, fontSize: MIN, color: C.label }, s.k),
         h(
           "div",
-          { alignItems: "baseline", gap: 8, marginTop: 2 },
-          text({ fontFamily: "Plex Mono", fontWeight: 500, fontSize: valueSize(s.v, wide, cellW - (s.u ? s.u.length * 12 + 8 : 0)), color: C.text, letterSpacing: -1 }, s.v),
-          s.u ? text({ fontFamily: "Plex Mono", fontWeight: 400, fontSize: 20, color: C.label }, s.u) : null,
+          { alignItems: "baseline", gap: 8 },
+          text({ fontFamily: "Plex Mono", fontWeight: 500, fontSize: valueSize(s.v, wide, cellW - (s.u ? s.u.length * 17 + 8 : 0)), lineHeight: 1.1, color: C.text, letterSpacing: -1.5 }, s.v),
+          s.u ? text({ fontFamily: "Plex Mono", fontWeight: 400, fontSize: 28, color: C.label }, s.u) : null,
         ),
       ),
     ),
   );
 };
 
-/** the page's address, shortened in the middle to stay on one line: kinepedia.com/actuators/…/rs03 */
-const address = (path: string, max: number) => {
-  const full = `kinepedia.com${path === "/" ? "" : path.replace(/\/$/, "")}`;
-  if (full.length <= max) return full;
-  const parts = full.split("/");
-  const short = `${parts[0]}/${parts[1]}/…/${parts[parts.length - 1]}`;
-  if (short.length <= max) return short;
-  const shorter = `${parts[0]}/…/${parts[parts.length - 1]}`;
-  return shorter.length <= max ? shorter : `${shorter.slice(0, max - 1)}…`;
-};
-
 const tree = (card: Card, media: boolean): Node => {
   const wide = !media;
   const colW = wide ? W - PAD * 2 : MEDIA.x - PAD * 2;
   const serif = !!card.serif;
-  const size = titleSize(card.title, wide, serif);
+  let specs = (card.specs ?? []).filter((s) => s.v).length;
+  // a full spec grid leaves room for one line of title: set it to fit, and if it would be too small
+  // that way, keep two lines and show only the first row of specs
+  const narrowGrid = !wide && specs > 2;
+  const oneLine = narrowGrid && titleSize(card.title, wide, serif, true) >= 48;
+  if (narrowGrid && !oneLine) specs = 2;
+  const size = titleSize(card.title, wide, serif, oneLine);
+  const shown: Card = { ...card, specs: (card.specs ?? []).filter((s) => s.v).slice(0, specs) };
   return h(
     "div",
     { width: W, height: H, background: C.bg, position: "relative" },
@@ -143,42 +149,32 @@ const tree = (card: Card, media: boolean): Node => {
     media ? h("div", { position: "absolute", left: MEDIA.x, top: 0, width: MEDIA.w, height: H, background: card.mediaGround ?? C.surface, borderLeft: `1px solid ${C.line}` }) : null,
     h(
       "div",
-      { position: "absolute", left: PAD, top: 52, width: colW, height: H - 52 - 48, flexDirection: "column", justifyContent: "space-between" },
+      { position: "absolute", left: PAD, top: 48, width: colW, height: H - 48 - 52, flexDirection: "column", justifyContent: "space-between" },
       h(
         "div",
         { flexDirection: "column" },
         header(card),
-        card.eyebrow ? text({ fontFamily: "Plex Sans", fontWeight: 500, fontSize: 28, color: C.label, marginTop: 44 }, card.eyebrow) : h("div", { height: 40 }),
+        card.eyebrow ? text({ fontFamily: "Plex Sans", fontWeight: 500, fontSize: 32, color: C.label, marginTop: 34 }, oneLineEyebrow(card.eyebrow, colW)) : h("div", { height: 34 }),
         text(
           {
             fontFamily: serif ? "Plex Serif" : "Plex Sans",
             fontWeight: serif ? 400 : 600,
             fontSize: size,
-            lineHeight: 1.04,
-            letterSpacing: serif ? -0.5 : -1.5,
+            lineHeight: 1.02,
+            letterSpacing: serif ? -1 : -2,
             color: C.text,
-            marginTop: card.eyebrow ? 6 : 0,
+            marginTop: card.eyebrow ? 4 : 0,
             display: "block",
-            lineClamp: 3,
+            lineClamp: oneLine ? 1 : specs ? 2 : 3,
           },
           card.title,
         ),
-        card.formula ? text({ fontFamily: "Plex Mono", fontWeight: 500, fontSize: 30, color: C.text, marginTop: 22, background: C.raised, padding: "6px 14px" }, card.formula) : null,
-        card.lede
-          ? text({ fontFamily: "Plex Sans", fontWeight: 400, fontSize: 26, lineHeight: 1.36, color: C.label, marginTop: 22, display: "block", lineClamp: card.specs?.length ? 2 : 3 }, card.lede)
+        card.formula ? text({ fontFamily: "Plex Mono", fontWeight: 500, fontSize: Math.min(34, Math.floor((colW - 28) / (card.formula.length * 0.6))), color: C.text, marginTop: 22, background: C.raised, padding: "6px 14px" }, card.formula) : null,
+        card.lede && specs <= 1
+          ? text({ fontFamily: "Plex Sans", fontWeight: 400, fontSize: 32, lineHeight: 1.3, color: C.label, marginTop: 20, display: "block", lineClamp: card.formula || specs ? 2 : 3 }, card.lede)
           : null,
       ),
-      h(
-        "div",
-        { flexDirection: "column", gap: 26 },
-        specGrid(card, wide),
-        h(
-          "div",
-          { justifyContent: "space-between", alignItems: "baseline" },
-          text({ fontFamily: "Plex Mono", fontWeight: 400, fontSize: 19, color: C.faint }, address(card.path, card.sources ? 34 : 46)),
-          card.sources ? text({ fontFamily: "Plex Mono", fontWeight: 400, fontSize: 19, color: C.label }, `${card.sources} ${card.sources === 1 ? "source" : "sources"}`) : null,
-        ),
-      ),
+      specGrid(shown, wide),
     ),
   );
 };
@@ -249,9 +245,9 @@ const mediaLayers = async (card: Card): Promise<Layer[]> => {
   }
   const tiles = card.mosaic ?? [];
   if (!tiles.length) return [];
-  // two columns; rows as the count needs, at most three
+  // two columns, at most two rows: four tiles stay big enough to read on a phone
   const cols = 2;
-  const rows = Math.min(3, Math.ceil(tiles.length / cols));
+  const rows = Math.min(2, Math.ceil(tiles.length / cols));
   const cw = Math.floor((MEDIA.w - 1) / cols);
   const rh = Math.floor(H / rows);
   const layers: Layer[] = [];
