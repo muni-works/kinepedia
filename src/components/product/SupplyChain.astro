@@ -305,7 +305,7 @@ const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unname
     stroke-width: 2;
   }
   .node a:focus-visible text,
-  .node:focus-visible > text {
+  .node:not(.robot):focus-visible > text {
     text-decoration: underline;
     text-decoration-color: var(--sel);
     text-decoration-thickness: 2px;

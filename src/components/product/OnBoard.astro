@@ -27,55 +27,55 @@ const groups = (
 {
   groups.length > 0 && (
     <>
-    <p class="tools">
-      <button type="button" class="k-btn" data-onboard-quotes aria-pressed="false">Show the quotes</button>
-      <span class="k-lbl">each line's words as its source prints them</span>
-    </p>
-    <div class="k-sheet">
-      {groups.map(([title, rows]) => (
-        <div class="k-panel">
-          <div class="k-bar">{title}</div>
-          {rows!.map((x) => {
-            const n = keys.indexOf(x.source) + 1;
-            return (
-              <div class="k-dr" title={`“${x.quote}”`}>
-                <span>
-                  {x.options ? (
-                    x.options.map((o, i) => (
-                      <>
-                        {i > 0 && <small> or </small>}
-                        <a class="k-a" href={partHref(o.part)} style="text-decoration: none">
-                          {o.label}
-                        </a>
-                      </>
-                    ))
-                  ) : x.part ? (
-                    <a class="k-a" href={partHref(x.part)} style="text-decoration: none">
-                      {x.label}
-                    </a>
-                  ) : (
-                    x.label
-                  )}
-                  {x.options && <small class="mk">choose one</small>}
-                  {x.maker && <small class="mk"> {x.maker}</small>}
-                  {x.where && <small class="wh">{x.where}</small>}
-                  <q class="quote">{x.quote}</q>
-                </span>
-                <span class="k-dv">
-                  {n > 0 && (
-                    <sup>
-                      <a href={`#source-${n}`} aria-label={`source ${n}`}>
-                        {n}
+      <p class="tools">
+        <button type="button" class="k-btn" data-onboard-quotes aria-pressed="false">Show the quotes</button>
+        <span class="k-lbl">each line's words as its source prints them</span>
+      </p>
+      <div class="k-sheet">
+        {groups.map(([title, rows]) => (
+          <div class="k-panel">
+            <div class="k-bar">{title}</div>
+            {rows!.map((x) => {
+              const n = keys.indexOf(x.source) + 1;
+              return (
+                <div class="k-dr" title={`“${x.quote}”`}>
+                  <span>
+                    {x.options ? (
+                      x.options.map((o, i) => (
+                        <>
+                          {i > 0 && <small> or </small>}
+                          <a class="k-a" href={partHref(o.part)} style="text-decoration: none">
+                            {o.label}
+                          </a>
+                        </>
+                      ))
+                    ) : x.part ? (
+                      <a class="k-a" href={partHref(x.part)} style="text-decoration: none">
+                        {x.label}
                       </a>
-                    </sup>
-                  )}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      ))}
-    </div>
+                    ) : (
+                      x.label
+                    )}
+                    {x.options && <small class="mk">choose one</small>}
+                    {x.maker && <small class="mk"> {x.maker}</small>}
+                    {x.where && <small class="wh">{x.where}</small>}
+                    <q class="quote">{x.quote}</q>
+                  </span>
+                  <span class="k-dv">
+                    {n > 0 && (
+                      <sup>
+                        <a href={`#source-${n}`} aria-label={`source ${n}`}>
+                          {n}
+                        </a>
+                      </sup>
+                    )}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </>
   )
 }
