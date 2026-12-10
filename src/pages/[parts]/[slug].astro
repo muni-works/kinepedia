@@ -80,7 +80,7 @@ const partLd = p.generic ? {
 const title = p.generic ? `${p.name} in robots: what it is and what to look for` : `${p.maker && !p.name.includes(p.maker) ? `${p.maker} ` : ""}${p.name}: robots that ${p.kind === "models" || p.kind === "software" ? "run" : "carry"} it`;
 ---
 
-<Base section={p.kind} edit={path} crumbs={[{ label: k.title, href: partsHref(p.kind) }, p.name]} title={title} description={summary} image={photo?.src}>
+<Base section={p.kind} edit={path} crumbs={[{ label: k.title, href: partsHref(p.kind) }, p.name]} title={title} description={summary}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(partLd)} />
 
   <ProductTop

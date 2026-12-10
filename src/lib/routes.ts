@@ -28,6 +28,9 @@ export const compareHref = (ids: string[] = []) => (ids.length ? `/compare/?ids=
 /** the robots compare page, with these robot slugs chosen */
 export const compareRobotsHref = (slugs: string[] = []) => (slugs.length ? `/compare/robots/?ids=${slugs.join(",")}` : "/compare/robots/");
 
+/** a page's link-preview card (src/pages/og): "/robots/unitree-g1/" → "/og/robots/unitree-g1.png" */
+export const ogHref = (path: string) => `/og/${path.replace(/^\/|\/$/g, "") || "index"}.png`;
+
 export const HOME = "/";
 /** the actuators table */
 export const ACTUATORS = "/actuators/";

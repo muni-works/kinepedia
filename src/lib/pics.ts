@@ -46,5 +46,13 @@ export const backdrop = (p: Pic, ratio: number): string | undefined => {
   return p.w / p.h < ratio ? `linear-gradient(${p.edges.side.join(",")})` : `linear-gradient(${p.edges.top} 50%,${p.edges.bottom} 50%)`;
 };
 
+const light = (hex: string) => {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255) > 232;
+};
+/** a studio shot whose ground really is white, so it can be multiplied into paper without leaving a
+ *  box; a studio shot on grey or a gradient is drawn whole on its edge colours, like a photo */
+export const onWhite = (p: Pic) => p.studio && (!p.edges || [p.edges.top, p.edges.bottom, ...p.edges.side].every(light));
+
 /** a hosted picture's small copy, at most 112 px square (scripts/thumbs.mjs, in public/thumbs) */
 export const thumbSrc = (src: string) => (src.startsWith("/images/") ? src.replace(/^\/images\//, "/thumbs/").replace(/\.(png|jpe?g)$/i, ".webp") : src);

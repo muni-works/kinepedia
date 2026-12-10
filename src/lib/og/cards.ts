@@ -1,0 +1,239 @@
+// What each page's link-preview card says, keyed by the page's address. Built from the same data
+// and the same preview builders the pages and hover cards use (lib/card), so a card never shows a
+// number the page doesn't. A page with no entry here (the 404 page) borrows the home page's card.
+import { createHash } from "node:crypto";
+import { SITE } from "../site";
+import { robots, TYPE_LABEL, AVAILABILITY_LABEL } from "../robots";
+import { actuators, vendors, parts, vendorSlug, shortVendor } from "../data";
+import { PART_KINDS, robotsOf as partRobots, guidePlain } from "../parts";
+import { allPreviews } from "../card";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { robotPic, actuatorPic, partPic, onWhite, type Pic } from "../pics";
+import { tagsOf } from "../tags";
+import { GUIDES, GUIDE_CATEGORIES } from "../guides";
+import { published, intro } from "../topics";
+import { TERMS, TERM_TOPICS } from "../glossary";
+import { DISCLOSURE } from "../affiliate";
+import { robotHref, actuatorHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref } from "../routes";
+
+export type Card = {
+  /** the page's address */
+  path: string;
+  /** where the page sits, after the wordmark: "robots", "learn / glossary" */
+  kicker: string;
+  /** a line above the title: the maker, the kind of thing */
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  /** set the title in the serif, for reading pages (guides, terms, about) */
+  serif?: boolean;
+  formula?: string;
+  /** up to four, as the page's own preview card has them; empty ones are left out */
+  specs?: { k: string; v: string; u: string }[];
+  /** one picture, on the right */
+  pic?: Pic | null;
+  /** or up to six, in a grid on the right */
+  mosaic?: Pic[];
+  /** the picture panel's ground, when it isn't the paper */
+  mediaGround?: string;
+  /** how many sources the record cites, shown in the corner */
+  sources?: number;
+  /** what the picture shows, for og:image:alt */
+  alt: string;
+};
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const dot = (...xs: (string | undefined | null | false)[]) => xs.filter(Boolean).join(" · ");
+const some = <T>(xs: (T | null | undefined)[], n = 6) => xs.filter((x): x is T => !!x).slice(0, n);
+const englishName = (name: string) => name.replace(/\s*[(（][^)）]*[)）]$/, "");
+/** the first sentence or two, short enough for a card */
+const lead = (s: string, max = 190) => {
+  const plain = guidePlain(s).replace(/\s+/g, " ").trim();
+  if (plain.length <= max) return plain;
+  const cut = plain.slice(0, max);
+  const stop = cut.lastIndexOf(". ");
+  return stop > 60 ? cut.slice(0, stop + 1) : `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+};
+
+/** robots with a photo: humanoids, then quadrupeds, then the rest; one per maker before any second */
+const RANK: Record<string, number> = { humanoid: 0, quadruped: 1 };
+const robotPics = (n = 6) => {
+  // clean white-ground shots before scenes, so a grid reads calm
+  const score = (r: (typeof robots)[number]) => (RANK[r.record!.type] ?? 2) * 2 + (onWhite(robotPic(r.slug)!) ? 0 : 1);
+  const ranked = robots.filter((r) => robotPic(r.slug)).sort((x, y) => score(x) - score(y));
+  const seen = new Set<string>();
+  const first = ranked.filter((r) => !seen.has(r.record!.vendor) && seen.add(r.record!.vendor));
+  return some([...first, ...ranked.filter((r) => !first.includes(r))].map((r) => robotPic(r.slug)), n);
+};
+const actuatorPics = (list = actuators, n = 6) => {
+  // one per vendor first, so a grid isn't six of one maker's family
+  const seen = new Set<string>();
+  const first = list.filter((a) => actuatorPic(a.id) && !seen.has(vendorSlug(a)) && seen.add(vendorSlug(a)));
+  const rest = list.filter((a) => actuatorPic(a.id) && !first.includes(a));
+  return some([...first, ...rest].map((a) => actuatorPic(a.id)), n);
+};
+const partPics = (list: typeof parts, n = 6) => some([...list.filter((p) => p.photo?.kind !== "logo"), ...list.filter((p) => p.photo?.kind === "logo")].map(partPic), n);
+/** the picture of whatever page an address points at, for guides that list the pages they explain */
+const picOfPath = (path: string): Pic | null => {
+  const r = robots.find((x) => robotHref(x.slug) === path);
+  if (r) return robotPic(r.slug);
+  const a = actuators.find((x) => actuatorHref(x.id) === path);
+  if (a) return actuatorPic(a.id);
+  const p = parts.find((x) => partHref(x.id) === path);
+  if (p) return partPic(p);
+  const k = PART_KINDS.find((x) => partsHref(x.kind) === path);
+  if (k) return partPics(parts.filter((x) => x.kind === k.kind), 1)[0] ?? null;
+  return null;
+};
+
+/** the card fonts are Plex's Latin and Greek: a name's CJK form (in brackets, or standing alone)
+ *  is left to the page, so the card shows no blank where a glyph is missing */
+const CJK = /[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uff00-\uffef]/;
+const strip = (s: string) => s.replace(/\s*[(（][^)）]*[)）]/g, (m) => (CJK.test(m) ? "" : m)).replace(new RegExp(`\\s*${CJK.source}+`, "g"), "").trim();
+const latin = (c: Card): Card => ({ ...c, title: strip(c.title), eyebrow: c.eyebrow && strip(c.eyebrow), lede: c.lede && strip(c.lede), alt: strip(c.alt) });
+
+const build = (): Map<string, Card> => {
+  const previews = allPreviews();
+  const cards: Card[] = [];
+  const counts = `${robots.length} robots, ${actuators.length} actuators and ${parts.length} parts, with a source for every value.`;
+
+  // ---------- front page and tables ----------
+  const home = [...robotPics(4), ...actuatorPics(actuators, 2)];
+  cards.push({ path: "/", kicker: "an open database", serif: true, title: "What robots are made of.", lede: `${cap(SITE.tagline)}: ${counts}`, mosaic: home, alt: "Robots and actuators on record at Kinepedia" });
+  cards.push({
+    path: "/robots/",
+    kicker: "robots",
+    title: "Robots, with the parts they're built from",
+    lede: `${robots.length} robots, from humanoids on sale to research legs and arms: price, size, joints and actuators, each with its source.`,
+    mosaic: robotPics(),
+    alt: "Robots on record at Kinepedia",
+  });
+  cards.push({
+    path: "/actuators/",
+    kicker: "actuators",
+    title: "Robotic actuators, compared",
+    lede: `${actuators.length} actuators from ${new Set(actuators.map(vendorSlug)).size} vendors: torque, speed, mass and price, normalized, with a source for every value.`,
+    mosaic: actuatorPics(),
+    alt: "Actuators on record at Kinepedia",
+  });
+  cards.push({
+    path: "/vendors/",
+    kicker: "vendors",
+    title: "The makers of robots and their actuators",
+    lede: `${vendors.length} vendors, with where they are, when they started and what they make.`,
+    mosaic: [...robotPics(3), ...actuatorPics(actuators, 3)],
+    alt: "Products from vendors on record at Kinepedia",
+  });
+  for (const k of PART_KINDS) {
+    const list = parts.filter((p) => p.kind === k.kind);
+    cards.push({ path: partsHref(k.kind), kicker: k.kind, title: `${k.title} in robots`, lede: lead(k.lede, 170), mosaic: partPics(list), alt: `${k.title} on record at Kinepedia` });
+  }
+  cards.push({ path: "/compare/", kicker: "compare", title: "Compare actuators side by side", lede: "Torque, speed, mass, price and every sourced spec, in one table.", mosaic: actuatorPics(actuators, 4), alt: "Actuators to compare" });
+  cards.push({ path: "/compare/robots/", kicker: "compare", title: "Compare robots side by side", lede: "Price, height, mass, joints, payload, run time and every sourced spec, in one table.", mosaic: robotPics(4), alt: "Robots to compare" });
+  cards.push({ path: "/changes/", kicker: "changes", title: "Every change to the records, dated", lede: "Each spec, price, availability and source change, with what the value was before.", alt: "" });
+  cards.push({ path: "/learn/", kicker: "learn", serif: true, title: "Learn how robots are built", lede: "What a robot is made of, how to choose one, and how to choose its parts, from the records on this site.", alt: "" });
+  cards.push({ path: "/learn/glossary/", kicker: "learn / glossary", serif: true, title: "Glossary", lede: `${TERMS.length} terms for robots and their parts, from back-drivability to torque density, in a sentence each.`, alt: "" });
+  cards.push({ path: "/about/", kicker: "about", serif: true, title: `About ${SITE.name}`, lede: "What is on record here, where each value comes from, and how to ask for a fix or for something that is missing.", alt: "" });
+  cards.push({ path: DISCLOSURE, kicker: "about", serif: true, title: "Affiliate links", lede: `How ${SITE.name} makes money from buy links, and what that never changes.`, alt: "" });
+
+  // ---------- guides, terms and lists ----------
+  const cat = new Map(GUIDE_CATEGORIES.map((c) => [c.key, c.title]));
+  for (const g of GUIDES) {
+    const pics = some((g.about ?? []).map(picOfPath), 4);
+    cards.push({ path: guideHref(g.slug), kicker: "learn", eyebrow: cat.get(g.category), serif: true, title: g.title, lede: lead(g.description, 150), mosaic: pics.length >= 2 ? pics : undefined, alt: pics.length >= 2 ? `Parts and robots the guide covers` : "" });
+  }
+  const topic = new Map(TERM_TOPICS.map((t) => [t.key, t.title]));
+  for (const t of TERMS) {
+    cards.push({ path: termHref(t.slug), kicker: "learn / glossary", eyebrow: topic.get(t.topic), serif: true, title: t.term, formula: t.formula, lede: lead(t.text, t.formula ? 140 : 200), alt: "" });
+  }
+  for (const t of published) {
+    const items = actuators.filter(t.match);
+    cards.push({ path: topicHref(t.slug), kicker: "actuators", title: t.title, lede: intro(t, items), mosaic: actuatorPics(items), alt: `${t.title} on record at Kinepedia` });
+  }
+
+  // ---------- records ----------
+  for (const v of vendors) {
+    const p = previews[vendorHref(v.slug)];
+    const theirRobots = robots.filter((r) => r.vendor === v.slug);
+    const theirActuators = actuators.filter((a) => vendorSlug(a) === v.slug);
+    const pics = some([...theirRobots.map((r) => robotPic(r.slug)), ...theirActuators.map((a) => actuatorPic(a.id))], 6);
+    cards.push({
+      path: vendorHref(v.slug),
+      kicker: "vendors",
+      eyebrow: dot(theirRobots.length ? "Robot maker" : null, theirActuators.length ? "Actuator maker" : null) || "Vendor",
+      title: englishName(v.name),
+      specs: p?.specs,
+      mosaic: pics.length >= 2 ? pics : undefined,
+      pic: pics.length === 1 ? pics[0] : undefined,
+      alt: pics.length ? `Products by ${englishName(v.name)}` : "",
+    });
+  }
+  for (const r of robots) {
+    const rec = r.record!;
+    const p = previews[robotHref(r.slug)];
+    const pic = robotPic(r.slug);
+    cards.push({
+      path: robotHref(r.slug),
+      kicker: "robots",
+      eyebrow: cap(dot(TYPE_LABEL[rec.type] ?? rec.type, AVAILABILITY_LABEL[rec.availability.status])),
+      title: p?.title ?? r.name,
+      sources: Object.keys(rec.sources ?? {}).length,
+      specs: p?.specs,
+      pic,
+      alt: pic ? `${shortVendor(rec.vendor)} ${r.name}` : "",
+    });
+  }
+  for (const a of actuators) {
+    const p = previews[actuatorHref(a.id)];
+    const pic = actuatorPic(a.id);
+    cards.push({
+      path: actuatorHref(a.id),
+      kicker: `actuators / ${vendorSlug(a)}`,
+      // a long full name ("MyActuator RMD-X4-P36-36-E-L") moves its maker up to the eyebrow
+      ...(() => {
+        const tags = tagsOf(a).map((t) => t.label).filter((l) => !/not stated|unknown/i.test(l)).slice(0, 3);
+        const full = p?.title ?? `${a.vendor} ${a.model}`;
+        const model = `${a.model}${a.variant ? ` ${a.variant}` : ""}`;
+        return full.length > 22 ? { eyebrow: dot(shortVendor(a.vendor), ...tags), title: model } : { eyebrow: cap(dot("Actuator", ...tags)), title: full };
+      })(),
+      sources: Object.keys(a.sources).length,
+      specs: p?.specs,
+      pic,
+      alt: pic ? `${a.vendor} ${a.model}` : "",
+    });
+  }
+  const one = new Map(PART_KINDS.map((k) => [k.kind, k.one]));
+  for (const x of parts) {
+    const pic = partPic(x);
+    const carried = partRobots(x).length;
+    cards.push({
+      path: partHref(x.id),
+      kicker: x.kind,
+      eyebrow: cap(dot(x.maker ? shortVendor(x.maker) : null, x.generic ? `a kind of ${one.get(x.kind)}` : one.get(x.kind))),
+      title: x.name,
+      lede: x.about ? lead(x.about, 150) : undefined,
+      specs: carried ? [{ k: "In robots on record", v: String(carried), u: "" }] : undefined,
+      pic,
+      alt: pic ? x.name : "",
+    });
+  }
+  return new Map(cards.map((c) => [c.path, latin(c)]));
+};
+
+let memo: Map<string, Card> | null = null;
+export const cards = () => (memo ??= build());
+
+/** the card for a page, or the home page's when it has none */
+export const cardFor = (path: string): Card => cards().get(path) ?? cards().get("/")!;
+
+/** the drawing's own code: a change to it redraws every card and changes every card's address */
+const DRAWING = readFileSync(join(process.cwd(), "src/lib/og/render.ts"), "utf8");
+/** a short key for a card's content and drawing: the render cache's file name, and the ?v= on its address */
+export const cardKey = (card: Card) => createHash("sha256").update(DRAWING).update(JSON.stringify(card)).digest("hex").slice(0, 12);
+
+/** the image for a page's link preview, with a content key so scrapers refetch it when it changes */
+export const ogImageFor = (path: string) => {
+  const card = cardFor(path);
+  return { href: `${ogHref(card.path)}?v=${cardKey(card)}`, alt: card.alt || `${card.title} | ${SITE.name}` };
+};

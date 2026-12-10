@@ -146,7 +146,7 @@ const robotLd = {
   crumbs={[{ label: "Robots", href: ROBOTS }, { label: vendorName, href: vendorHref(robot.vendor!) }, robot.name]}
   title={`${rec.vendor} ${robot.name}: price, specs and actuators`}
   description={description}
-  image={photo?.src}
+ 
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(robotLd)} />
 
