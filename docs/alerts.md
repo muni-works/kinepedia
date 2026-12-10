@@ -9,6 +9,8 @@ watch is also demand data: what to read next, and who cares about what.
 sending domain and Turnstile widget exist, and the deploy workflow deploys `wrangler.watch.jsonc`
 with `DRY_RUN` `"1"`: every email is logged, none is sent. The UI only draws when the site is
 built with `PUBLIC_WATCH=1`, which production isn't yet. What's left is step 6 at the end.
+Workers Logs are on (`observability`), so the cron's summary line and each dry-run email can be
+read afterwards in the dashboard (Workers & Pages → kinepedia → Logs).
 
 ## Decisions (cam, 2026-12-10)
 

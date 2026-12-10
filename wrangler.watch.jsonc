@@ -21,6 +21,9 @@
   // never "remote": true here: wrangler dev then logs each email instead of sending it
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["alerts@kinepedia.com"] }],
   "triggers": { "crons": ["0 14 * * *"] },
+  // Workers Logs: keeps console output (the cron's summary line, dry-run emails) to read in the
+  // dashboard afterwards, instead of only while `wrangler tail` is attached
+  "observability": { "enabled": true },
   // same custom domain as wrangler.jsonc, so switching configs keeps the site on kinepedia.com
   "routes": [{ "pattern": "kinepedia.com", "custom_domain": true }],
   "vars": {
