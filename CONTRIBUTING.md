@@ -3,6 +3,9 @@
 Kinepedia is a wiki kept in git. Every page is a file:
 
 - an actuator: `data/actuators/<vendor>/<model>.yaml`
+- a hand or gripper: `data/hands/<vendor>/<model>.yaml` ([schema](schema/hand.schema.json)).
+  Count joints honestly: `dof` is every joint that moves, `actuated_dof` only the joints the
+  source says have a motor of their own. A single "6 DOF" figure goes under `dof`.
 - a vendor: `data/vendors/<vendor>.yaml`
 
 Edit a file, open a pull request, and CI checks it. Once merged, the site rebuilds.

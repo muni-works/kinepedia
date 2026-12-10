@@ -5,11 +5,10 @@
 // or less is plainly better mark a best; a hand with more fingers is not a better one.
 import Compare from "../../../components/Compare.astro";
 import { shortVendor } from "../../../lib/data";
-import { hands, handModel, handName, spec, forcePerKg, dofPerKusd, HAND_SPECS, HAND_SPEC_GROUPS, HAND_KIND_LABEL, type Hand } from "../../../lib/hands";
+import { hands, handModel, handName, spec, forcePerKg, dofPerKusd, ratioText, HAND_SPECS, HAND_SPEC_GROUPS, HAND_KIND_LABEL, type Hand } from "../../../lib/hands";
 import { AVAILABILITY_LABEL } from "../../../lib/robots";
 import { fmt } from "../../../lib/headline";
 import { lowestPrice, lowestUsd, money } from "../../../lib/price";
-import { roundText } from "../../../lib/round";
 import { compareHandsHref, compareRobotsHref, handHref } from "../../../lib/routes";
 import { handPhoto } from "../../../lib/hand-photos";
 
@@ -27,9 +26,9 @@ const data = hands.map((h) => {
     if (x) v[key] = { text: `${fmt(x.value)}${s.unit ? ` ${s.unit}` : ""}`, raw: x.value };
   }
   const f = forcePerKg(h);
-  if (f) v.fpk = { text: `${roundText(f.value).replace("~", "")} N/kg`, raw: f.value, note: f.basis === "grip" ? "grip force" : undefined };
+  if (f) v.fpk = { text: `${ratioText(f.value)} N/kg`, raw: f.value, note: f.basis === "grip" ? "grip force" : undefined };
   const d = dofPerKusd(h);
-  if (d) v.dpk = { text: roundText(d).replace("~", ""), raw: d };
+  if (d) v.dpk = { text: ratioText(d), raw: d };
   return {
     id: h.id,
     href: handHref(h.id),

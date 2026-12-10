@@ -5,7 +5,7 @@
 // which is how the chart fades what the filter bar hides.
 import { actuators, shortVendor, vendorSlug, vendors, vendorRecords, type Actuator } from "./data";
 import { actuatorPic, robotPic, handPic } from "./pics";
-import { hands, handModel, spec as handSpec, forcePerKg, dofPerKusd, busLabels as handBuses, HAND_KIND_LABEL, HAND_KIND_ICON, DRIVE_LABEL } from "./hands";
+import { hands, handModel, spec as handSpec, forcePerKg, dofPerKusd, busLabels as handBuses, ratioText, HAND_KIND_LABEL, HAND_KIND_ICON, DRIVE_LABEL } from "./hands";
 import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_WORD, AVAILABILITY_LABEL } from "./robots";
 import { headline, nominalVoltages, topTorque, torqueDensity, fmt, isQdd, QDD_NOTE } from "./headline";
 import { lowestPrice, lowestUsd, money } from "./price";
@@ -300,8 +300,8 @@ export const handRows = (items = hands): Row[] => {
         dof: num(v("dof")),
         tip: num(v("fingertip_force_n")),
         grip: num(v("grip_force_n")),
-        fpk: fpk ? { bar: top ? fpk.value / top : 0, text: roundText(fpk.value).replace("~", "") + (fpk.basis === "grip" ? " grip" : "") } : null,
-        dpk: dpk ? roundText(dpk) : null,
+        fpk: fpk ? { bar: top ? fpk.value / top : 0, text: ratioText(fpk.value) + (fpk.basis === "grip" ? " grip" : "") } : null,
+        dpk: dpk ? ratioText(dpk) : null,
         stroke: num(v("stroke_mm")),
         mass: num(v("mass_g")),
         bus: buses.length ? { chips: buses } : null,

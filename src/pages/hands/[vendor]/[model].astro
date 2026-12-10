@@ -6,7 +6,7 @@
 import { actuatorHref, compareHandsHref, handHref, partHref, robotHref, vendorHref, HANDS } from "../../../lib/routes";
 import Base from "../../../layouts/Base.astro";
 import { type RobotRecord } from "../../../lib/data";
-import { hands, handModel, handName, handSummary, spec, forcePerKg, dofPerKusd, robotsWithHand, busLabels, HAND_SPECS, HAND_SPEC_GROUPS, HAND_KIND_LABEL, DRIVE_LABEL, type Hand } from "../../../lib/hands";
+import { hands, handModel, handName, handSummary, spec, forcePerKg, dofPerKusd, robotsWithHand, busLabels, ratioText, HAND_SPECS, HAND_SPEC_GROUPS, HAND_KIND_LABEL, DRIVE_LABEL, type Hand } from "../../../lib/hands";
 import { actuators, shortVendor } from "../../../lib/data";
 import { topTorque, fmt } from "../../../lib/headline";
 import { lowestPrice, lowestUsd, money } from "../../../lib/price";
@@ -51,8 +51,8 @@ const specs = [
   grip ? { label: "Stroke", value: val("stroke_mm"), unit: "mm" } : { label: "Actuated joints", value: val("actuated_dof"), unit: "" },
   grip ? { label: "Payload", value: val("payload_kg"), unit: "kg" } : { label: "Total joints", value: val("dof"), unit: "" },
   { label: "Mass", value: val("mass_g"), unit: "g" },
-  { label: "Force per kg", value: fpk ? roundText(fpk.value).replace("~", "") : null, unit: "N/kg", note: fpk ? `${fpk.basis} force ÷ mass` : undefined },
-  { label: "Actuated joints per $1k", value: dpk ? roundText(dpk).replace("~", "") : null, unit: "", note: dpk ? "lowest dollar listing" : undefined },
+  { label: "Force per kg", value: fpk ? ratioText(fpk.value) : null, unit: "N/kg", note: fpk ? `${fpk.basis} force ÷ mass` : undefined },
+  { label: "Actuated joints per $1k", value: dpk ? ratioText(dpk) : null, unit: "", note: dpk ? "lowest dollar listing" : undefined },
 ].map((k) => ({ ...k, href: termFor(k.label) }));
 
 const availabilitySource = h.sources[h.availability.source];

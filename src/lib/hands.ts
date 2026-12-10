@@ -142,3 +142,6 @@ export const handSummary = (h: Hand) => {
     .filter(Boolean)
     .join(" ");
 };
+
+/** a ratio as text: whole above ten, one decimal below ("1.2", "19") */
+export const ratioText = (v: number) => (v >= 10 ? String(Math.round(v)) : v.toFixed(1).replace(/\.0$/, ""));
