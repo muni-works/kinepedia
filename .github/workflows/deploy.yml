@@ -61,7 +61,8 @@ jobs:
           [ -d "$dir" ] || exit 0
           grep -rhoE --include='*.html' '\.png\?v=[0-9a-f]{12}' dist | sed 's/.*v=//' | sort -u > "$RUNNER_TEMP/og-keep" || true
           [ -s "$RUNNER_TEMP/og-keep" ] || { echo "no card keys found in dist; not pruning"; exit 0; }
-          ls "$dir" | grep -vxFf <(sed 's/$/.png/' "$RUNNER_TEMP/og-keep") | sed "s|^|$dir/|" | xargs -r rm --
+          # grep -v exits 1 when every file is kept; the runner's shell has pipefail
+          ls "$dir" | { grep -vxFf <(sed 's/$/.png/' "$RUNNER_TEMP/og-keep") || true; } | sed "s|^|$dir/|" | xargs -r rm --
           echo "kept $(ls "$dir" | wc -l) of $(wc -l < "$RUNNER_TEMP/og-keep") cards"
           echo "key=og-$(ls "$dir" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
       - if: steps.secrets.outputs.ready == 'true' && steps.og-prune.outputs.key && steps.og-prune.outputs.key != steps.og-restore.outputs.cache-matched-key
