@@ -40,7 +40,34 @@ jobs:
           cache: npm
       - if: steps.secrets.outputs.ready == 'true'
         run: npm ci
+      # Link-preview cards are cached at node_modules/.cache/og/<content key>.png (lib/og/render).
+      # Restored after npm ci, which deletes node_modules. A file's name hashes its card and the
+      # drawing code, so any older cache is safe to start from: a stale file is never looked up.
+      - if: steps.secrets.outputs.ready == 'true'
+        id: og-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules/.cache/og
+          key: og-
+          restore-keys: og-
       - if: steps.secrets.outputs.ready == 'true'
         run: npm run build
+      # Keep only the cards this build's pages point at (each og:image ends in ?v=<key>), then save
+      # under a key made of the remaining names, so an unchanged card set uploads nothing.
+      - if: steps.secrets.outputs.ready == 'true'
+        id: og-prune
+        run: |
+          dir=node_modules/.cache/og
+          [ -d "$dir" ] || exit 0
+          grep -rhoE --include='*.html' '\.png\?v=[0-9a-f]{12}' dist | sed 's/.*v=//' | sort -u > "$RUNNER_TEMP/og-keep" || true
+          [ -s "$RUNNER_TEMP/og-keep" ] || { echo "no card keys found in dist; not pruning"; exit 0; }
+          ls "$dir" | grep -vxFf <(sed 's/$/.png/' "$RUNNER_TEMP/og-keep") | sed "s|^|$dir/|" | xargs -r rm --
+          echo "kept $(ls "$dir" | wc -l) of $(wc -l < "$RUNNER_TEMP/og-keep") cards"
+          echo "key=og-$(ls "$dir" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - if: steps.secrets.outputs.ready == 'true' && steps.og-prune.outputs.key && steps.og-prune.outputs.key != steps.og-restore.outputs.cache-matched-key
+        uses: actions/cache/save@v4
+        with:
+          path: node_modules/.cache/og
+          key: ${{ steps.og-prune.outputs.key }}
       - if: steps.secrets.outputs.ready == 'true'
         run: npx --yes wrangler@4.86.0 deploy
