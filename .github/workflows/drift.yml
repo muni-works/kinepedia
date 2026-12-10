@@ -22,13 +22,21 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # PDF sources are read with pdftotext (poppler). GitHub's runner image has it; the forgejo
+      # runner's doesn't.
+      - name: Install pdftotext
+        run: |
+          command -v pdftotext && exit 0
+          SUDO=$(command -v sudo || true)
+          $SUDO apt-get update -qq && $SUDO apt-get install -y -qq poppler-utils
       - name: Check every claim
         run: |
           set -o pipefail
           node scripts/check-claims.mjs --all 2>&1 | tee claims-report.txt
       - name: Upload the report
         if: always()
-        uses: actions/upload-artifact@v4
+        # forgejo serves the v4 protocol only from its own fork of the action
+        uses: https://data.forgejo.org/forgejo/upload-artifact@v4
         with:
           name: claims-report
           path: claims-report.txt
