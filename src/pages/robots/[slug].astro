@@ -225,6 +225,7 @@ const robotLd = {
                   ) : (
                     x.label
                   )}
+                  {x.note && <small class="hand-note">{x.note}</small>}
                 </span>
                 <span class="k-dv">
                   <a class="k-a fit" href={x.url} rel="noopener" title={`“${x.quote}”`}>
@@ -233,7 +234,7 @@ const robotLd = {
                   {x.price && (
                     <small>
                       {" "}
-                      <a href={x.price.url} rel="noopener" title={`“${x.price.quote}”`}>
+                      <a href={x.price.url} rel="noopener" title={x.price.note ?? `“${x.price.quote}”`}>
                         {money(x.price.amount, x.price.currency)}
                       </a>
                       {x.price.basis === "add_on" ? " extra" : x.price.basis === "robot_with_hand" ? " with robot" : ""}
@@ -354,6 +355,11 @@ const robotLd = {
   }
   .fit {
     text-decoration: none;
+  }
+  .hand-note {
+    display: block;
+    font: 400 12px/16px var(--sans);
+    color: var(--label);
   }
   .all {
     margin: 10px 0 0;

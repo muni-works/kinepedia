@@ -154,11 +154,11 @@
         },
         "dof": {
           "$ref": "#/definitions/claims",
-          "description": "Total joints: every joint that moves, driven or coupled"
+          "description": "Total joints: every joint that moves, driven or coupled. Left out when the only figure the source gives is the driven count."
         },
         "actuated_dof": {
           "$ref": "#/definitions/claims",
-          "description": "Actuated joints: joints with a motor of their own. Makers often print only one DOF figure; it goes here only when the source says the joints are active, motorised or actuated"
+          "description": "Actuated joints: joints with a motor of their own. Only when the source says the joints are active, driven, or names one motor or actuator per degree of freedom. A bare \"N DOF\" tied to N motors is this count, not the total."
         },
         "fingertip_force_n": {
           "$ref": "#/definitions/claims",

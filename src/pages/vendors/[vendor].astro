@@ -115,14 +115,25 @@ const range = (xs: number[], f: (n: number) => string) => {
 const tops = items.map((a) => topTorque(a)?.value).filter((v): v is number => v !== undefined);
 const usd = items.map((a) => lowestUsd(a.prices)).filter((v): v is number => v !== undefined);
 const dollars = (n: number) => money(n, "USD");
+const handUsd = ownHands.map((h) => lowestUsd(h.prices)).filter((v): v is number => v !== undefined);
 const facts: KeySpec[] = [
   { label: "Headquarters", value: fact("headquarters") },
   { label: "Founded", value: fact("founded") },
   { label: "Robots", value: robots.length ? String(robots.length) : null, note: range(robotUsd, dollars)?.replace("–", " to ") ?? undefined, href: robots.length ? "#robots" : undefined },
   { label: "Actuators", value: items.length ? String(items.length) : null, note: items.length ? `${usd.length} with a price` : undefined, href: items.length ? "#actuators" : undefined },
-  ...(ownHands.length ? [{ label: "Hands", value: String(ownHands.length), href: "#hands" }] : []),
-  { label: "Top torque", value: range(tops, roundText), unit: "N·m" },
-  { label: "Actuator price, from", value: range(usd, dollars) },
+  // a vendor's actuator cells when it makes actuators or nothing else on record; its hand cells when it makes hands
+  ...(items.length || !ownHands.length
+    ? [
+        { label: "Top torque", value: range(tops, roundText), unit: "N·m" },
+        { label: "Actuator price, from", value: range(usd, dollars) },
+      ]
+    : []),
+  ...(ownHands.length
+    ? [
+        { label: "Hands", value: String(ownHands.length), href: "#hands" },
+        { label: "Hand price, from", value: range(handUsd, dollars) },
+      ]
+    : []),
 ];
 
 // the actuators, in the actuators index's columns and cells less the vendor (lib/tables), with

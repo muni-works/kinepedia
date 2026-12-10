@@ -125,7 +125,7 @@ const handPreview = (h: Hand): Preview => {
       { k: "Price, from", v: price ? money(price.amount, price.currency) : "", u: "" },
       grip ? { k: "Grip force", v: force ? roundText(force.value) : "", u: force ? "N" : "" } : { k: "Actuated joints", v: joints ? roundText(joints.value) : "", u: "" },
       grip ? { k: "Stroke", v: v("stroke_mm") ? roundText(v("stroke_mm")!.value) : "", u: v("stroke_mm") ? "mm" : "" } : { k: "Fingertip force", v: force ? roundText(force.value) : "", u: force ? "N" : "" },
-      mass ? { k: "Mass", v: roundText(mass.value), u: "g" } : { k: "Force per kg", v: fpk ? roundText(fpk.value) : "", u: fpk ? "N/kg" : "" },
+      mass ? { k: "Mass", v: roundText(mass.value), u: "g" } : { k: "Fingertip force per kg", v: fpk ? roundText(fpk) : "", u: fpk ? "N/kg" : "" },
     ],
     tags: [
       { label: HAND_KIND_LABEL[h.kind] ?? h.kind, icon: HAND_KIND_ICON[h.kind], box: 16 },

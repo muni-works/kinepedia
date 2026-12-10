@@ -5,7 +5,7 @@
 // or less is plainly better mark a best; a hand with more fingers is not a better one.
 import Compare from "../../../components/Compare.astro";
 import { shortVendor } from "../../../lib/data";
-import { hands, handModel, handName, spec, forcePerKg, dofPerKusd, ratioText, HAND_SPECS, HAND_SPEC_GROUPS, HAND_KIND_LABEL, type Hand } from "../../../lib/hands";
+import { hands, handModel, handName, spec, forcePerKg, gripPerKg, dofPerKusd, ratioText, HAND_SPECS, HAND_SPEC_GROUPS, HAND_KIND_LABEL, type Hand } from "../../../lib/hands";
 import { AVAILABILITY_LABEL } from "../../../lib/robots";
 import { fmt } from "../../../lib/headline";
 import { lowestPrice, lowestUsd, money } from "../../../lib/price";
@@ -13,7 +13,7 @@ import { compareHandsHref, compareRobotsHref, handHref } from "../../../lib/rout
 import { handPhoto } from "../../../lib/hand-photos";
 
 const MAX = 4;
-const BETTER: Record<string, "max" | "min"> = { price: "min", fingertip_force_n: "max", grip_force_n: "max", payload_kg: "max", mass_g: "min", closing_time_s: "min", repeatability_mm: "min", fpk: "max", dpk: "max" };
+const BETTER: Record<string, "max" | "min"> = { price: "min", fingertip_force_n: "max", grip_force_n: "max", payload_kg: "max", mass_g: "min", closing_time_s: "min", repeatability_mm: "min", fpk: "max", gpk: "max", dpk: "max" };
 const specRows = HAND_SPEC_GROUPS.flatMap((g) => g.keys.map((k) => ({ key: k, group: g.title })));
 
 const data = hands.map((h) => {
@@ -26,7 +26,9 @@ const data = hands.map((h) => {
     if (x) v[key] = { text: `${fmt(x.value)}${s.unit ? ` ${s.unit}` : ""}`, raw: x.value };
   }
   const f = forcePerKg(h);
-  if (f) v.fpk = { text: `${ratioText(f.value)} N/kg`, raw: f.value, note: f.basis === "grip" ? "grip force" : undefined };
+  if (f) v.fpk = { text: `${ratioText(f)} N/kg`, raw: f };
+  const g = gripPerKg(h);
+  if (g) v.gpk = { text: `${ratioText(g)} N/kg`, raw: g };
   const d = dofPerKusd(h);
   if (d) v.dpk = { text: ratioText(d), raw: d };
   return {
@@ -42,7 +44,8 @@ const data = hands.map((h) => {
 });
 const rows = [
   { key: "price", label: "Price, from", group: "Headline" },
-  { key: "fpk", label: "Force per kg", group: "Headline" },
+  { key: "fpk", label: "Fingertip force per kg", group: "Headline" },
+  { key: "gpk", label: "Grip force per kg", group: "Headline" },
   { key: "dpk", label: "Actuated joints per $1,000", group: "Headline" },
   ...specRows.map((r) => ({ key: r.key, label: HAND_SPECS[r.key].label, group: r.group })),
 ].filter((r) => r.key === "price" || data.some((d) => d.v[r.key]));
@@ -55,7 +58,7 @@ const dex = of((h) => h.kind === "dexterous_hand");
 const MATCHUPS = [
   { title: "Lowest-priced dexterous hands", items: top3(dex, (h) => lowestUsd(h.prices), 1) },
   { title: "Most actuated joints per dollar", items: top3(hands, dofPerKusd, -1) },
-  { title: "Strongest fingertips for their mass", items: top3(dex, (h) => (forcePerKg(h)?.basis === "fingertip" ? forcePerKg(h)!.value : null), -1) },
+  { title: "Strongest fingertips for their mass", items: top3(dex, forcePerKg, -1) },
   { title: "Lowest-priced grippers", items: top3(of((h) => h.kind !== "dexterous_hand"), (h) => lowestUsd(h.prices), 1) },
 ].filter((m) => m.items.length >= 2);
 ---

@@ -5,7 +5,7 @@
 // which is how the chart fades what the filter bar hides.
 import { actuators, shortVendor, vendorSlug, vendors, vendorRecords, type Actuator } from "./data";
 import { actuatorPic, robotPic, handPic } from "./pics";
-import { hands, handModel, spec as handSpec, forcePerKg, dofPerKusd, busLabels as handBuses, ratioText, HAND_KIND_LABEL, HAND_KIND_ICON, DRIVE_LABEL } from "./hands";
+import { hands, handModel, spec as handSpec, forcePerKg, gripPerKg, dofPerKusd, busLabels as handBuses, ratioText, HAND_KIND_LABEL, HAND_KIND_ICON, DRIVE_LABEL } from "./hands";
 import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_WORD, AVAILABILITY_LABEL } from "./robots";
 import { headline, nominalVoltages, topTorque, torqueDensity, fmt, isQdd, QDD_NOTE } from "./headline";
 import { lowestPrice, lowestUsd, money } from "./price";
@@ -247,7 +247,8 @@ export const HAND_COLUMNS: Column[] = [
   { key: "dof", label: "Total", unit: "joints", sort: "desc", title: "Every joint that moves, driven or coupled" },
   { key: "tip", label: "Fingertip", unit: "N", sort: "desc", title: "Fingertip force" },
   { key: "grip", label: "Grip", unit: "N", sort: "desc", title: "Grip force" },
-  { key: "fpk", label: "Force/kg", unit: "N/kg", align: "text", sort: "desc", title: "Fingertip force per kilogram of hand; grip force where no fingertip force is published" },
+  { key: "fpk", label: "Tip/kg", unit: "N/kg", align: "text", sort: "desc", title: "Fingertip force per kilogram of hand" },
+  { key: "gpk", label: "Grip/kg", unit: "N/kg", sort: "desc", title: "Grip force per kilogram of hand or gripper" },
   { key: "dpk", label: "Joints/$1k", unit: "actuated", sort: "desc", title: "Actuated joints per $1,000 of the lowest dollar listing" },
   { key: "stroke", label: "Stroke", unit: "mm", sort: "desc" },
   { key: "mass", label: "Mass", unit: "g", sort: "asc" },
@@ -268,18 +269,20 @@ export const HAND_SORTS: SortOption[] = [
   { key: "actuated", label: "Actuated joints", first: "desc" },
   { key: "tip", label: "Fingertip force", first: "desc" },
   { key: "grip", label: "Grip force", first: "desc" },
-  { key: "fpk", label: "Force/kg", first: "desc" },
+  { key: "fpk", label: "Fingertip force per kg", first: "desc" },
+  { key: "gpk", label: "Grip force per kg", first: "desc" },
   { key: "dpk", label: "Joints/$1k", first: "desc" },
   { key: "mass", label: "Mass", first: "asc" },
 ];
 export const HAND_SORT = { key: "price", dir: "asc" } as const;
 
 export const handRows = (items = hands): Row[] => {
-  const top = Math.max(0, ...items.map((h) => forcePerKg(h)?.value ?? 0));
+  const top = Math.max(0, ...items.map((h) => forcePerKg(h) ?? 0));
   return items.map((h) => {
     const v = (k: string) => handSpec(h, k)?.value;
     const price = lowestPrice(h.prices);
     const fpk = forcePerKg(h);
+    const gpk = gripPerKg(h);
     const dpk = dofPerKusd(h);
     const buses = handBuses(h);
     const vendor = shortVendor(h.vendor);
@@ -300,7 +303,8 @@ export const handRows = (items = hands): Row[] => {
         dof: num(v("dof")),
         tip: num(v("fingertip_force_n")),
         grip: num(v("grip_force_n")),
-        fpk: fpk ? { bar: top ? fpk.value / top : 0, text: ratioText(fpk.value) + (fpk.basis === "grip" ? " grip" : "") } : null,
+        fpk: fpk ? { bar: top ? fpk / top : 0, text: ratioText(fpk) } : null,
+        gpk: gpk ? ratioText(gpk) : null,
         dpk: dpk ? ratioText(dpk) : null,
         stroke: num(v("stroke_mm")),
         mass: num(v("mass_g")),
@@ -319,7 +323,8 @@ export const handRows = (items = hands): Row[] => {
         dof: v("dof"),
         tip: v("fingertip_force_n"),
         grip: v("grip_force_n"),
-        fpk: fpk?.value,
+        fpk: fpk ?? undefined,
+        gpk: gpk ?? undefined,
         dpk: dpk ?? undefined,
         stroke: v("stroke_mm"),
         mass: v("mass_g"),

@@ -27,7 +27,7 @@ const rows = handRows();
     <DataTable id="hands" label="Hands and grippers" compare columns={HAND_COLUMNS} rows={rows} sort={HAND_SORT} />
     <CompareTray for="hands" kind="hand" />
   </div>
-  <p class="k-lbl tp-note">Actuated joints are counted only where the maker says the joints have motors of their own; a single “DOF” figure goes under total joints. Force/kg uses fingertip force, or grip force (marked) where no fingertip force is published.</p>
+  <p class="k-lbl tp-note">Actuated joints are counted only where a source says the joints are active or each has its own motor; total joints only where a source counts every joint, coupled ones included. Tip/kg is fingertip force per kilogram of hand, Grip/kg grip force per kilogram: two different forces, never mixed.</p>
   <GuidesAbout path={Astro.url.pathname} />
 </Base>
 

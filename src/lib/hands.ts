@@ -86,15 +86,17 @@ export const HAND_SPEC_GROUPS: { title: string; keys: string[] }[] = [
 
 export const spec = (h: Hand, key: string): Headline | null => (h.specs ? headline(h, key) : null);
 
-/** the force a hand pushes with per kilogram of hand: a fingertip's force where the maker
- *  publishes one, else (grippers, mostly) the grip force; basis says which */
-export const forcePerKg = (h: Hand): { value: number; basis: "fingertip" | "grip" } | null => {
+/** fingertip force per kilogram of hand, where the maker publishes both */
+export const forcePerKg = (h: Hand): number | null => {
   const mass = spec(h, "mass_g");
-  if (!mass || mass.value <= 0) return null;
   const tip = spec(h, "fingertip_force_n");
+  return mass && mass.value > 0 && tip ? tip.value / (mass.value / 1000) : null;
+};
+/** grip force per kilogram of hand or gripper: a different quantity, kept in its own column */
+export const gripPerKg = (h: Hand): number | null => {
+  const mass = spec(h, "mass_g");
   const grip = spec(h, "grip_force_n");
-  const f = tip ?? grip;
-  return f ? { value: f.value / (mass.value / 1000), basis: tip ? "fingertip" : "grip" } : null;
+  return mass && mass.value > 0 && grip ? grip.value / (mass.value / 1000) : null;
 };
 
 /** actuated joints per $1,000 of the lowest dollar listing; only from an actuated-joint count, never

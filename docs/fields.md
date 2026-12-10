@@ -85,6 +85,23 @@ a different variant than this record, or you would have to add lines up yourself
 published as open source lists these actuators with their counts and lowest listed prices, and
 sums only the lines that have both.
 
+## Hands
+
+A hand or gripper lives at `data/hands/<vendor>/<model>.yaml` (schema `schema/hand.schema.json`).
+It takes the robot's `prices`, `actuators`, `sensors` and `documents` shapes, plus `kind`
+(`dexterous_hand`, `parallel_gripper`, `adaptive_gripper`, `suction`, `tool_changer`), a quoted
+`drive`, and bare `interfaces`.
+
+Joints are counted twice. `dof` is every joint that moves, coupled ones included; `actuated_dof`
+only the joints the source calls active or driven, or ties one motor or actuator to each. A bare
+"6 DOF" the source ties to six motors is `actuated_dof`, and `dof` stays empty unless the source
+counts every joint. Fingertip force and grip force are different quantities and are never mixed:
+the site divides each by mass in its own column, and divides `actuated_dof` by the lowest USD price.
+
+A robot's optional `hands` list says which hands it ships with or offers: `hand` (the hand id, when
+there is a record), `label`, `fit` (`standard` or `option`), the page and quote, and an optional
+`price` whose `basis` is `robot_with_hand` (the whole configuration) or `add_on` (the hand alone).
+
 ## Headline values
 
 Tables and plots need one number per spec, but a record holds a list of claims. The site picks one with a fixed rule, implemented once in `src/lib/headline.ts`:
@@ -108,7 +125,8 @@ weekly drift job. Add a new quoted field to `claimsOf` there, or it is never re-
 | Record | Quoted fields |
 |---|---|
 | actuator | `specs.*`, `attributes.*`, `prices`, `transmission`, `used_in` |
-| robot | `specs.*`, `prices`, `availability`, `actuators`, `chips`, `sensors`, `models`, `software` |
+| robot | `specs.*`, `prices`, `availability`, `actuators`, `chips`, `sensors`, `models`, `software`, `hands` |
+| hand | `specs.*`, `attributes.*`, `prices`, `availability`, `drive`, `actuators`, `sensors` |
 | vendor | `facts.*` |
 | graph | `edges` (and their `more`), `nodes[].place_source` |
 
