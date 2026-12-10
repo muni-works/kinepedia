@@ -5,15 +5,17 @@
 import { DISCLOSURE, storeRel } from "../../lib/affiliate";
 interface Props {
   title: string;
+  /** an anchor, for links that jump here */
+  id?: string;
   /** sponsored: the store pays us for referrals (lib/affiliate); the row carries a "paid link" label */
   rows: { title: string; href: string; meta?: string; value?: string; source?: number; sponsored?: boolean }[];
 }
-const { title, rows } = Astro.props;
+const { title, id, rows } = Astro.props;
 ---
 
 {
   rows.length > 0 && (
-    <div class="k-panel">
+    <div class="k-panel" id={id}>
       <div class="k-bar">{title}</div>
       {rows.map((r) => (
         <div class="k-dr link-row">

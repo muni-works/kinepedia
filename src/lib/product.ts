@@ -54,9 +54,49 @@ const onVendorSite = (rec: Priced & { id?: string }, url: string) => {
   return !sites?.length || sites.includes(siteName(url));
 };
 
-export const storeLink = (rec: Priced & { id?: string }, vendor: string) => {
+/** the page's buy button: the maker's own store when it lists a price; else the first reseller
+ *  that can sell one now (listings' order: in stock, then dollars, then cheapest). Who pays us never
+ *  picks the store; a paid store's link is tagged (lib/affiliate) and says so. others: how many
+ *  more listings "Where to buy" holds, so the button can point there. */
+export type Store = { label: string; href: string; sponsored?: boolean; via?: string; others?: number };
+const BUYABLE = new Set([undefined, "in_stock", "preorder", "backorder", "unknown"]);
+export const storeLink = (rec: Priced & { id?: string }, vendor: string): Store | null => {
+  const all = listings(rec);
   const own = lowestPrice((rec.prices ?? []).filter((p) => rec.sources[p.source]?.type === "vendor" && onVendorSite(rec, rec.sources[p.source].url)));
-  return own ? { label: `Buy at the ${shortVendor(vendor)} store ↗`, ...affiliateLink(shopHref(rec.sources[own.source].url)) } : null;
+  if (own) {
+    const { href, sponsored } = affiliateLink(shopHref(rec.sources[own.source].url));
+    return { label: `Buy at the ${shortVendor(vendor)} store ↗`, href, sponsored, others: all.length - 1 };
+  }
+  const best = all.find((l) => l.kind === "reseller" && BUYABLE.has(l.availability));
+  return best ? { label: `Buy at ${best.seller} ↗`, href: best.url, sponsored: best.sponsored, via: "reseller", others: all.length - 1 } : null;
+};
+
+/** quick links beside the buy button: the maker's page for it, then its papers */
+export type QuickLink = { label: string; href: string };
+/** the maker's own page for the product: the first vendor source on one of the maker's sites,
+ *  a store or product page before a docs site */
+const officialPage = (rec: Priced & { id?: string }) => {
+  const own = Object.values(rec.sources).filter((s) => s.type === "vendor" && onVendorSite(rec, s.url));
+  const docs = (u: string) => /(^|\.)docs?\.|\/docs?\//.test(u.replace(/^https?:\/\//, ""));
+  return (own.find((s) => !docs(s.url)) ?? own[0])?.url;
+};
+export const robotLinks = (rec: RobotRecord): QuickLink[] => {
+  const doc = (kind: string) => rec.documents?.find((d) => d.kind === kind && d.publisher !== "third_party") ?? rec.documents?.find((d) => d.kind === kind);
+  const official = officialPage(rec);
+  const manual = doc("manual");
+  const sheet = doc("datasheet");
+  const model = doc("model");
+  return [
+    official && { label: "Official page", href: official },
+    manual && { label: "Manual", href: manual.url },
+    sheet && { label: "Datasheet", href: sheet.url },
+    model && { label: "3D model", href: model.url },
+  ].filter((l): l is QuickLink => !!l);
+};
+export const actuatorLinks = (a: Actuator): QuickLink[] => {
+  const official = officialPage(a);
+  const cad = a.cad?.find((m) => m.publisher === "vendor") ?? a.cad?.[0];
+  return [official && { label: "Official page", href: official }, cad && { label: "3D model", href: cad.url }].filter((l): l is QuickLink => !!l);
 };
 
 /** where a listing's link goes: the store's product page, tagged when the store pays us (lib/affiliate) */

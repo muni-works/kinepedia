@@ -12,7 +12,7 @@ import { tagsOf } from "../../../lib/tags";
 import { lowestPrice, money } from "../../../lib/price";
 import { roundText } from "../../../lib/round";
 import { datasheet, type Row } from "../../../lib/kit";
-import { actuatorDownloads, actuatorExtras, actuatorVersions, closestInDensity, densityRank, termFor, usedIn, listings, priceBlock, sourceList, storeLink, STOCK } from "../../../lib/product";
+import { actuatorDownloads, actuatorLinks, actuatorExtras, actuatorVersions, closestInDensity, densityRank, termFor, usedIn, listings, priceBlock, sourceList, storeLink, STOCK } from "../../../lib/product";
 import ProductTop from "../../../components/product/ProductTop.astro";
 import Watch from "../../../components/kit/Watch.astro";
 import Gallery from "../../../components/product/Gallery.astro";
@@ -134,6 +134,7 @@ const path = `data/actuators/${a.id}.yaml`;
     price={priceBlock(a)}
     versions={actuatorVersions(a)}
     store={storeLink(a, a.vendor)}
+    links={actuatorLinks(a)}
     compare={{ label: "Compare", href: compareHref([a.id]) }}
     specs={specs}
     summary={summary}
@@ -144,7 +145,7 @@ const path = `data/actuators/${a.id}.yaml`;
 
   <Section title="Datasheet" id="datasheet" />
   <Datasheet groups={sheet}>
-    <LinkPanel title="Where to buy" rows={sellers} />
+    <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
     <PriceHistory kind="actuator" id={a.id} sources={a.sources} />
     <LinkPanel title="Downloads" rows={actuatorDownloads(a)} />
     {
