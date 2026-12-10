@@ -82,6 +82,7 @@
       if (d.photo) {
         photo.src = d.photo.src;
         photo.classList.toggle("photo", !d.photo.blend);
+        photo.classList.toggle("cover", !!d.photo.cover);
       }
       status.textContent = d.photo ? "" : "no photo published";
       card.querySelector<HTMLElement>(".k-pv-specs")!.replaceChildren(

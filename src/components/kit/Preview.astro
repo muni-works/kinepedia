@@ -23,7 +23,7 @@ const p = allPreviews()[href];
       {p.stage && (
         <div class="k-pv-stage" style={p.photo?.ground && `background:${p.photo.ground}`}>
           {p.photo ? (
-            <img class:list={["k-pv-photo", { photo: !p.photo.blend }]} src={p.photo.src} alt="" loading="lazy" decoding="async" />
+            <img class:list={["k-pv-photo", { photo: !p.photo.blend, cover: p.photo.cover }]} src={p.photo.src} alt="" loading="lazy" decoding="async" />
           ) : (
             <p class="k-pv-status">no photo published</p>
           )}

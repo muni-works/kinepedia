@@ -7,7 +7,7 @@ import { vendors, vendorRecords, parts, actuators, vendorSlug, shortVendor } fro
 import { PART_KINDS, robotsOf } from "./parts";
 import { TAG_ICON } from "./tags";
 import { actuatorHref, robotHref, vendorHref, partHref } from "./routes";
-import { robotPic, onWhite, backdrop } from "./pics";
+import { robotPic, onWhite, fills, backdrop } from "./pics";
 import { topTorque, headline, torqueDensity } from "./headline";
 import { tagsOf } from "./tags";
 import { roundText } from "./round";
@@ -57,7 +57,7 @@ export type Preview = {
   title: string;
   /** a picture, and whether it is a studio shot on white (drawn with multiply into the card); a
    *  photo with its own ground fills the stage, edge to edge, on a backdrop of its edge colours */
-  photo: { src: string; blend: boolean; ground?: string } | null;
+  photo: { src: string; blend: boolean; cover?: boolean; ground?: string } | null;
   /** false: the card has no picture area at all (vendors); true with no photo: "no photo published" */
   stage: boolean;
   specs: { k: string; v: string; u: string }[];
@@ -87,9 +87,10 @@ const robotPreview = (r: (typeof robots)[number]): Preview => {
   const price = lowestPrice(rec.prices);
   const pic = robotPic(r.slug);
   const blend = !!pic && onWhite(pic);
+  const cover = !!pic && fills(pic);
   return {
     title: `${shortVendor(rec.vendor)} ${r.name}`,
-    photo: pic ? { src: pic.src, blend, ground: blend ? undefined : backdrop(pic, STAGE) } : null,
+    photo: pic ? { src: pic.src, blend, cover, ground: blend || cover ? undefined : backdrop(pic, STAGE) } : null,
     stage: true,
     specs: [
       { k: "Price, from", v: price ? money(price.amount, price.currency) : "", u: "" },

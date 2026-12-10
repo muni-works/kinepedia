@@ -54,6 +54,9 @@ const light = (hex: string) => {
  *  off-white like #f1f1ef would); one on grey, off-white or a gradient is drawn whole on its edge
  *  colours, like a photo. Unmeasured, the studio flag decides. */
 export const onWhite = (p: Pic) => (p.edges ? [p.edges.top, p.edges.bottom, ...p.edges.side].every(light) : p.studio);
+/** a photo of a scene (not a studio shot, not on white): it fills its frame, cropped at the edges,
+ *  since a scene goes on past them anyway; a studio shot is kept whole on its edge colours */
+export const fills = (p: Pic) => !p.studio && !onWhite(p);
 
 /** a hosted picture's small copy, at most 112 px square (scripts/thumbs.mjs, in public/thumbs) */
 export const thumbSrc = (src: string) => (src.startsWith("/images/") ? src.replace(/^\/images\//, "/thumbs/").replace(/\.(png|jpe?g)$/i, ".webp") : src);

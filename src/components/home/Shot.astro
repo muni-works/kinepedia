@@ -1,9 +1,9 @@
 ---
 // One picture in a frame of a fixed shape, the way every picture on the front page is shown. A
 // product shot on white is inset and multiplied into the paper, so all products stand on one
-// ground; a photo with its own background is drawn whole on a backdrop of its edge colours, so the
-// frame reads as more of the photo. Nothing is cropped.
-import { backdrop, onWhite, type Pic } from "../../lib/pics";
+// ground; a photo of a scene fills the frame, cropped at its edges; a studio shot on a colour is
+// drawn whole on a backdrop of its edge colours, so the frame reads as more of the photo.
+import { backdrop, fills, onWhite, type Pic } from "../../lib/pics";
 
 interface Props {
   pic: Pic;
@@ -16,11 +16,12 @@ interface Props {
 }
 const { pic, ratio, alt = "", inset = 0.1, eager = false } = Astro.props;
 const white = !pic.edges ? pic.studio : onWhite(pic);
-const ground = white ? undefined : backdrop(pic, ratio);
+const cover = !white && fills(pic);
+const ground = white || cover ? undefined : backdrop(pic, ratio);
 const style = [`aspect-ratio:${ratio.toFixed(4)}`, ground && `background:${ground}`, white && `--inset:${(inset * 100).toFixed(1)}%`].filter(Boolean).join(";");
 ---
 
-<div class:list={["shot", { white }]} style={style}>
+<div class:list={["shot", { white, cover }]} style={style}>
   <img src={pic.src} alt={alt} width={pic.w} height={pic.h} loading={eager ? "eager" : "lazy"} decoding="async" />
 </div>
 
@@ -37,6 +38,10 @@ const style = [`aspect-ratio:${ratio.toFixed(4)}`, ground && `background:${groun
     width: 100%;
     height: 100%;
     object-fit: contain;
+  }
+  /* a scene fills the frame, cropped at the edges */
+  .shot.cover img {
+    object-fit: cover;
   }
   .shot.white {
     background: var(--surface);
