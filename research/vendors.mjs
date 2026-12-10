@@ -4,7 +4,7 @@
 // quote each. A fact is kept only if its quote is found on the page. Links are kept
 // as given. Rejected facts go to research/vendors-rejected.json.
 //
-// Run: node research/vendors.mjs
+// Run: node research/vendors.mjs [research file]
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
@@ -13,10 +13,12 @@ import { pageText, found, cleanQuote, norm } from "./verify.mjs";
 const repo = join(dirname(new URL(import.meta.url).pathname), "..");
 const require = createRequire(join(repo, "package.json"));
 const { stringify, parse } = require("yaml");
-const RETRIEVED = "2026-11-29";
+// a named research file (node research/vendors.mjs research/raw-new-vendors.json) is read today
+const file = process.argv[2] ?? "research/raw-vendors.json";
+const RETRIEVED = process.argv[2] ? new Date().toISOString().slice(0, 10) : "2026-11-29";
 const FIELDS = ["legal_name", "parent", "headquarters", "founded", "product_lines"];
 
-const raw = JSON.parse(readFileSync(join(repo, "research/raw-vendors.json"), "utf8"));
+const raw = JSON.parse(readFileSync(join(repo, file), "utf8"));
 const renderedChecks = JSON.parse(readFileSync(join(repo, "research/rendered-checks.json"), "utf8")).checks;
 const rejected = [];
 mkdirSync(join(repo, "data/vendors"), { recursive: true });
