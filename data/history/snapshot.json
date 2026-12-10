@@ -866,6 +866,24 @@
    "u": "https://www.cubemars.com/openexo-modular-exoskeleton-with-ak-robotic-actuators.html"
   }
  },
+ "actuator:damiao/dm-j10010l-2ec": {
+  "attributes.encoder": {
+   "v": "双编码器 dual encoder, single-turn absolute position at the output",
+   "u": "https://www.damiaokeji.com/index.php?c=show&id=106"
+  },
+  "specs.peak_torque_nm": {
+   "v": 120,
+   "u": "https://www.damiaokeji.com/index.php?c=show&id=106"
+  },
+  "specs.rated_torque_nm": {
+   "v": 40,
+   "u": "https://www.damiaokeji.com/index.php?c=show&id=106"
+  },
+  "transmission": {
+   "v": "unknown",
+   "u": ""
+  }
+ },
  "actuator:damiao/dm-j4310-2ec-v1-1": {
   "attributes.encoder": {
    "v": [
@@ -11449,6 +11467,28 @@
    "u": "https://www.realbotix.com/series-1"
   }
  },
+ "robot:roboparty/roboto-origin": {
+  "actuators[DM 4340P (48V)]": {
+   "v": "DM 4340P (48V)",
+   "u": "https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/assets/BOM_EN.md"
+  },
+  "actuators[damiao/dm-j10010l-2ec]": {
+   "v": "DM 10010L",
+   "u": "https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/assets/BOM_EN.md"
+  },
+  "availability": {
+   "v": "open_source",
+   "u": "https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/README.md"
+  },
+  "software[software/isaac-lab]": {
+   "v": "IsaacLab",
+   "u": "https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/README.md"
+  },
+  "software[software/mujoco]": {
+   "v": "MuJoCo",
+   "u": "https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/README.md"
+  }
+ },
  "robot:robotera/l7": {
   "availability": {
    "v": "preorder",
@@ -14442,6 +14482,7 @@
    "u": "https://www.realbotix.com/about"
   }
  },
+ "vendor:roboparty": {},
  "vendor:robotera": {
   "facts.founded": {
    "v": "2023",

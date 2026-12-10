@@ -1,0 +1,39 @@
+schema_version: 0
+id: damiao/dm-j10010l-2ec
+vendor: Damiao
+model: DM-J10010L-2EC
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - can
+sources:
+  damiaokeji_com:
+    url: https://www.damiaokeji.com/index.php?c=show&id=106
+    type: vendor
+    retrieved: 2026-12-09
+specs:
+  rated_torque_nm:
+    - value: 40
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 额定扭矩 (rated torque)
+      stated_unit: Nm
+      quote: 额定扭矩：40Nm 峰值扭矩：120Nm
+      note: page header text
+  peak_torque_nm:
+    - value: 120
+      kind: claimed
+      source: damiaokeji_com
+      vendor_term: 峰值扭矩 (peak torque)
+      stated_unit: Nm
+      quote: 额定扭矩：40Nm 峰值扭矩：120Nm
+      note: page header text
+attributes:
+  encoder:
+    - value: 双编码器 dual encoder, single-turn absolute position at the output
+      kind: claimed
+      source: damiaokeji_com
+      quote: 双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。
+notes: "Read from the page's text only (title, header and the 电机特色 feature list). The 产品参数 (product parameters) tab is an embedded image and was not transcribed, so voltage, speed, mass, size, gear ratio and currents are not recorded yet. Interface: the feature list says '可通过CAN总线反馈电机速度、位置、转矩、电机温度等信息' (speed, position, torque and temperature fed back over the CAN bus). Integrated: '电机和驱动器一体化设计' (motor and driver in one unit). The vendor page lists no price. Damiao lists a separate DM-J10010-2EC (no L) in the same category; this record is the L model only."

@@ -1,0 +1,63 @@
+schema_version: 0
+id: roboparty/roboto-origin
+vendor: RoboParty
+model: ROBOTO_ORIGIN
+variant: null
+type: humanoid
+availability:
+  status: open_source
+  source: github_com_readme
+  quote: ROBOTO_ORIGIN's entire R&D process, including all structures, electronics, training, and deployment, has been open-sourced.
+sources:
+  github_com_readme:
+    url: https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/README.md
+    type: vendor
+    retrieved: 2026-12-09
+  github_com_bom:
+    url: https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/assets/BOM_EN.md
+    type: vendor
+    retrieved: 2026-12-09
+specs: {}
+actuators:
+  - label: DM 4340P (48V)
+    count: 14
+    source: github_com_bom
+    quote: "| 35  | ATOM-01-035 | DM 4340P (48V) | -    | Electrical/Electronics - purchased standard part (no standard No.) | pcs  | 14  | 949              | 13286       |"
+  - actuator: damiao/dm-j10010l-2ec
+    label: DM 10010L
+    count: 9
+    source: github_com_bom
+    quote: "| 36  | ATOM-01-036 | DM 10010L      | -    | Electrical/Electronics - purchased standard part (no standard No.) | pcs  | 9   | 1989             | 17901       |"
+software:
+  - part: software/isaac-lab
+    label: IsaacLab
+    where: RL training (roboparty_train)
+    source: github_com_readme
+    quote: Direct IsaacLab training workflow providing high transparency and low refactoring difficulty RL training environment, supports Sim2Sim transfer to MuJoCo
+  - part: software/mujoco
+    label: MuJoCo
+    where: Sim2Sim transfer (roboparty_train)
+    source: github_com_readme
+    quote: Direct IsaacLab training workflow providing high transparency and low refactoring difficulty RL training environment, supports Sim2Sim transfer to MuJoCo
+documents:
+  - kind: repository
+    title: ROBOTO_ORIGIN - Fully Open-Source DIY Humanoid Robot
+    url: https://github.com/Roboparty/roboto_origin
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-09
+    note: A daily-updated snapshot of the sub-repositories (hardware, description, training, deployment, firmware). Root material GPL-3.0; the snapshots under modules/ keep their own licences, per the README.
+  - kind: repository
+    title: rpo_description
+    url: https://github.com/Roboparty/rpo_description
+    format: repository
+    publisher: vendor
+    page: https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/README.md
+    retrieved: 2026-12-09
+    note: URDF/MJCF model files, per the README's module table. Not opened.
+notes: "Names: the README calls the robot ROBOTO_ORIGIN; its BOM is headed 'Version: | ATOM 01 v1.0.1' and every part number starts ATOM-01; the README says some internal names 'may still contain historical Atom01/atom01 names', and its module table calls the robot RPO. Maker: the README says 'We are **RoboParty**, Shanghai RoboParty Technology Co., Ltd., founded on February 21, 2025.' Actuators: the BOM's 'ATOM 01 Actuators' table lists 'DM 4340P (48V)' x 14 and 'DM 10010L' x 9 at 949 and 1989 CNY each (Taobao links); the BOM total is 'TOTAL:49713CNY'. The BOM does not name the actuators' maker; both lines are joined to Damiao by model number only. 'DM 10010L' is joined to the Damiao DM-J10010L-2EC record by model number. 'DM 4340P (48V)' is listed by label only: Damiao lists two revisions, DM-J4340P-2EC and DM-J4340P-2EC V1.1 (records damiao/dm-j4340p-2ec and damiao/dm-j4340p-2ec-v1-1, 9/27 Nm and 12/40 Nm), and the BOM does not say which one; the '(48V)' is the voltage option both revisions offer. Joint placement per motor is not stated in the BOM. The repository is a daily snapshot; this record cites commit d94afba of 2026-11-01."
+aliases:
+  - Roboto Origin
+  - ATOM 01
+  - Atom01
+  - RPO
