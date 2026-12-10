@@ -49,7 +49,8 @@ const yamlUnder = (d) =>
     e.isDirectory() ? yamlUnder(join(d, e.name)) : e.name.endsWith(".yaml") ? [join(d, e.name)] : [],
   );
 
-const quoteTitles = (q = "") => [...q.matchAll(/"(?:public_)?title"\s*:\s*"([^"]*)"/g)].map((m) => m[1].toLowerCase());
+// a quote copied from product JSON escapes slashes ("Left side \/ Without Wrist"); the variant title has none
+const quoteTitles = (q = "") => [...q.matchAll(/"(?:public_)?title"\s*:\s*"([^"]*)"/g)].map((m) => m[1].replace(/\\\//g, "/").toLowerCase());
 
 /** the listing's variant, and how it was picked */
 export const pickVariant = (variants, { url, quote, amount, includes }) => {
