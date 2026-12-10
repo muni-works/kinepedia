@@ -820,6 +820,219 @@ table.k-table tr[hidden] {
   color: var(--label);
 }
 
+/* ---------- actuator preview: the hover card (HoverCard) and the same card placed (ActuatorPreview) ---------- */
+.k-pv {
+  display: block;
+  width: 300px;
+  background: var(--surface);
+  border: 1px solid var(--text);
+  color: var(--text);
+  text-decoration: none;
+}
+.k-pv-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0 8px;
+  background: var(--text);
+  color: var(--bg);
+  font: 500 12px/24px var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.k-pv-stage {
+  position: relative;
+  height: 190px;
+  border-bottom: 1px solid var(--line);
+}
+/* studio photo; multiply drops its white into the card */
+.k-pv-photo {
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.k-pv-photo[hidden] {
+  display: none;
+}
+/* a photo with its own background (most robots): drawn as it is */
+.k-pv-photo.photo {
+  mix-blend-mode: normal;
+}
+.k-pv-stage[hidden] {
+  display: none;
+}
+.k-pv-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font: 400 12px/16px var(--mono);
+  color: var(--label);
+}
+.k-pv-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0;
+  background: var(--line);
+}
+.k-pv-specs div {
+  background: var(--surface);
+  padding: 8px 12px 6px;
+}
+.k-pv-specs dt {
+  font: 500 11px/16px var(--sans);
+  color: var(--label);
+}
+.k-pv-specs dd {
+  margin: 0;
+  font: 500 17px/22px var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* words, not a number: "Shenzhen, China" */
+.k-pv-specs dd.t {
+  font: 500 13px/22px var(--sans);
+  white-space: normal;
+}
+.k-pv-specs dd small {
+  font-size: 11px;
+  color: var(--label);
+  margin-left: 4px;
+}
+/* where the source puts it (placed cards only) */
+.k-pv-note {
+  padding: 7px 10px;
+  border-top: 1px solid var(--line);
+  font: 400 12px/16px var(--mono);
+  color: var(--label);
+}
+.k-pv-bar + .k-pv-note {
+  border-top: 0;
+}
+.k-pv-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  border-top: 1px solid var(--line);
+  font: 400 12px/16px var(--mono);
+  color: var(--label);
+}
+.k-pv-go {
+  flex: none;
+  line-height: 18px;
+}
+a.k-pv:hover .k-pv-go,
+a.k-pv:focus-visible .k-pv-go,
+a.k-pv:hover .k-pv-bar,
+a.k-pv:focus-visible .k-pv-bar {
+  color: var(--sel);
+}
+/* the actuator page's tags, smaller */
+.k-pv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.k-pv-tags .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 5px;
+  font: 500 11px/16px var(--mono);
+  color: var(--label);
+  border-color: var(--line-hi);
+}
+.k-pv-tags .chip svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+/* ---------- quotes: a row's source number opens the source's own words under it (kit/Quotes.astro) ---------- */
+.k-ref {
+  display: inline-block;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  margin-left: 2px;
+  border: 1px solid transparent;
+  background: none;
+  font: 500 11px/14px var(--mono);
+  color: var(--label);
+  text-align: center;
+  vertical-align: super;
+  cursor: pointer;
+}
+[data-quote-row] {
+  cursor: pointer;
+}
+[data-quote-row]:hover .k-ref,
+.k-ref:focus-visible {
+  border-color: var(--line-hi);
+  color: var(--text);
+}
+[data-quote-row][data-open] .k-ref,
+[data-quotes-all] .k-ref {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.k-quote {
+  display: none;
+  margin: 6px 0 2px;
+  padding: 2px 0 2px 10px;
+  border-left: 2px solid var(--sel);
+  font: 400 14px/21px var(--serif);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  cursor: auto;
+}
+.k-quote small {
+  display: block;
+  margin-top: 3px;
+  font: 400 11px/16px var(--mono);
+  color: var(--label);
+}
+[data-quote-row][data-open] .k-quote,
+[data-quotes-all] .k-quote {
+  display: block;
+}
+/* the heading's switch: print every quote at once */
+.k-qsw {
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px dotted var(--label);
+  background: none;
+  font: 500 12px/18px var(--mono);
+  color: var(--label);
+  cursor: pointer;
+}
+.k-qsw b {
+  font-weight: 500;
+  color: var(--text);
+}
+.k-qsw:hover,
+.k-qsw:focus-visible {
+  color: var(--sel);
+  border-color: var(--sel);
+}
+.k-section-end .k-qsw + .k-btn {
+  margin-left: 16px;
+}
+
 /* ---------- CompareTray ---------- */
 .k-tray {
   position: sticky;

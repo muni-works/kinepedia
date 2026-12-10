@@ -49,6 +49,7 @@ const SECTIONS = [
   { key: "learn", label: "Learn", href: LEARN },
 ].map((s) => ({ ...s, on: s.key === section }));
 const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
+import HoverCard from "../components/HoverCard.astro";
 ---
 
 <!doctype html>
@@ -105,6 +106,7 @@ const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
       )}
       <slot />
     </main>
+    <HoverCard />
     <footer class="k-foot">
       <div>
         <div class="k-foot-k">{SITE.name}</div>

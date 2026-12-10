@@ -1,30 +1,24 @@
 ---
-// One floating card for the whole page: hover (or focus) anything with data-card="<id>"
-// and it shows that actuator's studio photo with its headline specs, and whether a 3D model exists.
-import { actuators } from "../lib/data";
-import { TAG_ICON } from "../lib/tags";
-import { cardData } from "../lib/card";
-
-const data = Object.fromEntries(actuators.map((a) => [a.id, cardData(a)]));
+// One floating card for every page (Base renders it): point at a link to an actuator, robot,
+// vendor or part in any table, or at anything with data-card="<actuator id>" (the charts'
+// marks), and it shows that record's picture, headline specs and tags. The data is
+// /previews.json (lib/card allPreviews), fetched the first time a link is pointed at.
+// ActuatorPreview is the actuator card placed in the page.
 ---
 
-<div class="hover-card" role="tooltip" aria-hidden="true" hidden>
-  <div class="bar"><span class="name"></span></div>
-  <div class="stage"><img class="photo" alt="" hidden /><p class="status"></p></div>
-  <dl class="specs"></dl>
-  <div class="foot"><ul class="tags"></ul><span class="go">open →</span></div>
-<script type="application/json" id="tag-icons" set:html={JSON.stringify(TAG_ICON)} />
+<div class="hover-card k-pv" role="tooltip" aria-hidden="true" hidden>
+  <div class="k-pv-bar"><span class="name"></span></div>
+  <div class="k-pv-stage"><img class="k-pv-photo" alt="" hidden /><p class="k-pv-status"></p></div>
+  <dl class="k-pv-specs"></dl>
+  <div class="k-pv-foot"><ul class="k-pv-tags"></ul><span class="k-pv-go">open →</span></div>
 </div>
-<script type="application/json" id="card-data" set:html={JSON.stringify(data)} />
 
+<!-- the card's look is .k-pv in styles/kit.css, shared with ActuatorPreview; here only how it floats -->
 <style>
   .hover-card {
     position: fixed;
     z-index: 50;
-    width: 300px;
     pointer-events: none;
-    background: var(--surface);
-    border: 1px solid var(--text);
     opacity: 0;
     transform: translateY(4px);
     transition:
@@ -35,110 +29,6 @@ const data = Object.fromEntries(actuators.map((a) => [a.id, cardData(a)]));
     opacity: 1;
     transform: none;
   }
-  .bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    height: 24px;
-    padding: 0 8px;
-    background: var(--text);
-    color: var(--bg);
-    font: 500 12px/24px var(--mono);
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  .stage {
-    position: relative;
-    height: 190px;
-    border-bottom: 1px solid var(--line);
-  }
-  .photo[hidden] {
-    display: none;
-  }
-  /* studio photo; multiply drops its white into the card */
-  .photo {
-    position: absolute;
-    inset: 12px;
-    width: calc(100% - 24px);
-    height: calc(100% - 24px);
-    object-fit: contain;
-    mix-blend-mode: multiply;
-  }
-  .status {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    margin: 0;
-    font: 400 12px/16px var(--mono);
-    color: var(--label);
-  }
-  .specs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    margin: 0;
-    background: var(--line);
-  }
-  .specs :global(div) {
-    background: var(--surface);
-    padding: 8px 12px 6px;
-  }
-  .specs :global(dt) {
-    font: 500 11px/16px var(--sans);
-    color: var(--label);
-  }
-  .specs :global(dd) {
-    margin: 0;
-    font: 500 17px/22px var(--mono);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .specs :global(dd small) {
-    font-size: 11px;
-    color: var(--label);
-    margin-left: 4px;
-  }
-  .foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-    margin: 0;
-    padding: 7px 10px;
-    border-top: 1px solid var(--line);
-    font: 400 12px/16px var(--mono);
-    color: var(--label);
-  }
-  .go {
-    flex: none;
-    line-height: 18px;
-  }
-  /* the actuator page's tags, smaller */
-  .foot :global(.tags) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .foot :global(.chip) {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0 5px;
-    font: 500 11px/16px var(--mono);
-    color: var(--label);
-    border-color: var(--line-hi);
-  }
-  .foot :global(.chip svg) {
-    width: 10px;
-    height: 10px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.2;
-  }
   @media (hover: none) {
     .hover-card {
       display: none;
@@ -147,45 +37,71 @@ const data = Object.fromEntries(actuators.map((a) => [a.id, cardData(a)]));
 </style>
 
 <script>
-  type Card = { vendor: string; model: string; variant: string | null; has3d: boolean; photo: string | null; specs: { k: string; v: string; u: string }[]; tags: { kind: string; label: string }[] };
-  const ICONS: Record<string, string> = JSON.parse(document.getElementById("tag-icons")?.textContent ?? "{}");
+  import type { Preview } from "../lib/card";
+
   const card = document.querySelector<HTMLElement>(".hover-card");
-  const data: Record<string, Card> = JSON.parse(document.getElementById("card-data")?.textContent ?? "{}");
+  // the links that preview: any record link in a table, and the charts' marks
+  const TRIGGER = "[data-card], table a[href]";
 
   if (card && matchMedia("(hover: hover)").matches) {
-    const status = card.querySelector<HTMLElement>(".status")!;
-    const photo = card.querySelector<HTMLImageElement>(".photo")!;
+    const stage = card.querySelector<HTMLElement>(".k-pv-stage")!;
+    const status = card.querySelector<HTMLElement>(".k-pv-status")!;
+    const photo = card.querySelector<HTMLImageElement>(".k-pv-photo")!;
+    let data: Record<string, Preview> | null = null;
+    let loading: Promise<void> | null = null;
+    const load = () =>
+      (loading ??= fetch("/previews.json")
+        .then((r) => r.json())
+        .then((d) => {
+          data = d;
+        })
+        .catch(() => {}));
     let current: string | null = null;
 
-    const fill = (id: string) => {
-      const d = data[id];
-      card.querySelector<HTMLElement>(".name")!.textContent = `${d.vendor} ${d.model}${d.variant ? ` ${d.variant}` : ""}`;
+    // the record a trigger points at, as its address: data-card holds an actuator id
+    const keyOf = (el: HTMLElement) => {
+      if (el.dataset.card) return `/actuators/${el.dataset.card}/`;
+      const href = el.getAttribute("href");
+      if (!href) return null;
+      const url = new URL(href, location.href);
+      return url.origin === location.origin && url.pathname !== location.pathname ? url.pathname : null;
+    };
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    };
+
+    const fill = (d: Preview) => {
+      card.querySelector<HTMLElement>(".name")!.textContent = d.title;
+      stage.hidden = !d.stage;
       photo.hidden = !d.photo;
-      if (d.photo) photo.src = d.photo;
+      if (d.photo) {
+        photo.src = d.photo.src;
+        photo.classList.toggle("photo", !d.photo.blend);
+      }
       status.textContent = d.photo ? "" : "no photo published";
-      const dl = card.querySelector<HTMLElement>(".specs")!;
-      dl.replaceChildren(
+      card.querySelector<HTMLElement>(".k-pv-specs")!.replaceChildren(
         ...d.specs.map((s) => {
-          const div = document.createElement("div");
-          const dt = document.createElement("dt");
-          dt.textContent = s.k;
-          const dd = document.createElement("dd");
-          dd.textContent = s.v;
-          if (s.u) {
-            const small = document.createElement("small");
-            small.textContent = s.u;
-            dd.append(small);
+          const div = el("div");
+          const dd = el("dd");
+          if (!s.v) dd.append(el("span", "k-z", "·"));
+          else {
+            dd.append(s.v);
+            // words, not a number: smaller, and allowed to wrap
+            if (/[a-z]{3}/i.test(s.v) && !/^\$|€|£|¥/.test(s.v)) dd.className = "t";
+            if (s.u) dd.append(el("small", undefined, s.u));
           }
-          div.append(dt, dd);
+          div.append(el("dt", undefined, s.k), dd);
           return div;
         }),
       );
-      // the actuator page's tags, from the same list (lib/tags.ts)
-      card.querySelector<HTMLElement>(".tags")!.replaceChildren(
+      card.querySelector<HTMLElement>(".k-pv-tags")!.replaceChildren(
         ...d.tags.map((t) => {
-          const li = document.createElement("li");
-          li.className = "chip";
-          li.innerHTML = `<svg viewBox="0 0 12 12" aria-hidden="true">${ICONS[t.kind] ?? ""}</svg>`;
+          const li = el("li", "chip");
+          if (t.icon) li.innerHTML = `<svg viewBox="0 0 ${t.box ?? 12} ${t.box ?? 12}" aria-hidden="true">${t.icon}</svg>`;
           li.append(t.label);
           return li;
         }),
@@ -197,7 +113,7 @@ const data = Object.fromEntries(actuators.map((a) => [a.id, cardData(a)]));
       const cw = card.offsetWidth;
       const ch = card.offsetHeight;
       const ax = e ? e.clientX : r.right;
-      const ay = e ? e.clientY : r.top;
+      const ay = e ? e.clientY : r.top + r.height / 2;
       let x = ax + 20;
       let y = ay - ch / 2;
       if (x + cw + 16 > innerWidth) x = (e ? e.clientX : r.left) - cw - 28;
@@ -206,10 +122,12 @@ const data = Object.fromEntries(actuators.map((a) => [a.id, cardData(a)]));
       card.style.top = `${y}px`;
     };
 
-    const show = (id: string, trigger: Element, e?: PointerEvent) => {
-      if (!data[id]) return;
-      current = id;
-      fill(id);
+    const show = async (key: string, trigger: Element, e?: PointerEvent) => {
+      current = key;
+      if (!data) await load();
+      const d = data?.[key];
+      if (!d || current !== key) return;
+      fill(d);
       card.hidden = false;
       place(trigger, e);
       requestAnimationFrame(() => card.classList.add("show"));
@@ -222,31 +140,35 @@ const data = Object.fromEntries(actuators.map((a) => [a.id, cardData(a)]));
       }, 140);
     };
 
-    // listen at the document so marks drawn after load (the chart redraws) work too
+    // listen at the document so rows and marks drawn after load (paging, the chart) work too
     let timer = 0;
     let over: HTMLElement | null = null;
-    const target = (e: Event) => (e.target as Element | null)?.closest?.<HTMLElement>("[data-card]") ?? null;
+    const target = (e: Event) => {
+      const t = (e.target as Element | null)?.closest?.<HTMLElement>(TRIGGER) ?? null;
+      return t && !t.closest(".hover-card") && keyOf(t) ? t : null;
+    };
     document.addEventListener("pointerover", (e) => {
-      const el = target(e);
-      if (!el || el === over) return;
-      over = el;
+      const t = target(e);
+      if (!t || t === over) return;
+      over = t;
       clearTimeout(timer);
-      timer = window.setTimeout(() => show(el.dataset.card!, el, el.closest("svg") ? (e as PointerEvent) : undefined), 90);
+      load();
+      timer = window.setTimeout(() => show(keyOf(t)!, t, t.closest("svg") ? (e as PointerEvent) : undefined), 90);
     });
     document.addEventListener("pointermove", (e) => {
-      const el = target(e);
-      if (el && current === el.dataset.card && el.closest("svg")) place(el, e as PointerEvent);
+      const t = target(e);
+      if (t && current === keyOf(t) && t.closest("svg")) place(t, e as PointerEvent);
     });
     document.addEventListener("pointerout", (e) => {
-      const el = target(e);
-      if (!el || (e.relatedTarget instanceof Node && el.contains(e.relatedTarget))) return;
+      const t = target(e);
+      if (!t || (e.relatedTarget instanceof Node && t.contains(e.relatedTarget))) return;
       over = null;
       clearTimeout(timer);
       hide();
     });
     document.addEventListener("focusin", (e) => {
-      const el = target(e);
-      if (el) show(el.dataset.card!, el);
+      const t = target(e);
+      if (t) show(keyOf(t)!, t);
     });
     document.addEventListener("focusout", (e) => {
       if (target(e)) hide();
@@ -254,7 +176,7 @@ const data = Object.fromEntries(actuators.map((a) => [a.id, cardData(a)]));
     // the 3D chart has no elements per point; it asks for the card by event
     document.addEventListener("card:show", (e) => {
       const { id, x, y, from } = (e as CustomEvent<{ id: string; x: number; y: number; from: Element }>).detail;
-      show(id, from, { clientX: x, clientY: y } as PointerEvent);
+      show(`/actuators/${id}/`, from, { clientX: x, clientY: y } as PointerEvent);
     });
     document.addEventListener("card:hide", hide);
   }

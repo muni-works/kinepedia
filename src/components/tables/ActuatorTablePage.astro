@@ -6,7 +6,6 @@
 import FilterBar from "../kit/FilterBar.astro";
 import DataTable from "../kit/DataTable.astro";
 import CompareTray from "../kit/CompareTray.astro";
-import HoverCard from "../HoverCard.astro";
 import TableChart from "./TableChart.astro";
 import UrlFilters from "./UrlFilters.astro";
 import type { Actuator } from "../../lib/data";
@@ -36,7 +35,6 @@ const ranges = ACTUATOR_FACETS.filter((f) => f.kind === "range").map((f) => f.ke
   <CompareTray for="actuators" />
 </div>
 <slot />
-<HoverCard />
 
 <style>
   .tp-filters {

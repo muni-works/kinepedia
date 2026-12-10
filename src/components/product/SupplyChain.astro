@@ -23,7 +23,6 @@ const cols: { key: "is" | "design" | "supply"; label: string }[] = [
   { key: "design", label: "Design" },
   { key: "supply", label: "Supplied or processed by" },
 ];
-const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
 // the left column, named and unnamed together, top to bottom, so Tab walks it as it is drawn
 const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unnamed.map((o) => ({ ...o, unnamed: true }))].sort((a, b) => a.y - b.y) : [];
 ---
@@ -31,7 +30,7 @@ const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unname
 {
   view && f && (
     <>
-      <Section title="Supply chain" id="supply-chain" note="who designs, supplies and builds each part, as the sources say" link={{ label: "Add a source ↗", href: editHref(`data/graph/${record.id}.yaml`) }} />
+      <Section title="Supply chain" id="supply-chain" note="who designs, supplies and builds each part, as the sources say" quotes="chain-rows" link={{ label: "Add a source ↗", href: editHref(`data/graph/${record.id}.yaml`) }} />
 
       <section class="k-panel chain">
         <div class="k-bar">
@@ -78,11 +77,7 @@ const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unname
       </section>
       <SupplyMap robot={record.id} name={name} />
 
-      <p class="tools">
-        <button type="button" class="k-btn" data-chain-quotes aria-pressed="false">Show the quotes</button>
-        <span class="k-lbl">each line's words as its source prints them, with the page</span>
-      </p>
-
+      <div id="chain-rows" class="rows">
       {view.groups.map((g) => (
         <section class="k-panel card">
           <div class="k-bar">{g.label}</div>
@@ -101,17 +96,22 @@ const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unname
                   <span class="k-lbl what">{c.label}</span>
                   {r[c.key].length === 0 && <span class="k-z">·</span>}
                   {r[c.key].map((e) => (
-                    <p class="e" title={tip(e)}>
+                    <p class="e" data-quote-row>
                       <i class:list={["g", e.grade]} aria-label={GRADE_LABEL[e.grade]} />
                       <span>
                         {e.name && (e.href ? <a class="k-a" href={e.href}>{e.name}</a> : <b lang={e.gloss ? "zh" : undefined}>{e.name}</b>)}
                         {e.gloss && <span class="gloss">{e.gloss}</span>}
                         {e.name && e.says && <br />}
                         {e.says}
-                        <sup><a href={e.refHref} aria-label={`source ${e.ref}`}>{e.ref}</a></sup>
+                        <button type="button" class="k-ref" aria-expanded="false" aria-label={`source ${e.ref}: show its words`}>{e.ref}</button>
                         {(e.scope || e.period) && <small class="k-lbl scope">{[e.scope, e.period].filter(Boolean).join(" · ")}</small>}
                         {e.note && <small class="k-lbl scope">{e.note}</small>}
-                        <q class="quote">{e.quote}</q>
+                        <span class="k-quote">
+                          “{e.quote}”
+                          <small>
+                            <a class="k-a" href={e.refHref}>source {e.ref}</a> · {GRADE_LABEL[e.grade].toLowerCase()}
+                          </small>
+                        </span>
                       </span>
                     </p>
                   ))}
@@ -128,13 +128,18 @@ const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unname
             <div class="r built">
               <h3>{e.name}</h3>
               <div class="c">
-                <p class="e" title={tip(e)}>
+                <p class="e" data-quote-row>
                   <i class:list={["g", e.grade]} aria-label={GRADE_LABEL[e.grade]} />
                   <span>
                     {[e.place, e.says].filter(Boolean).join(": ")}
-                    <sup><a href={e.refHref} aria-label={`source ${e.ref}`}>{e.ref}</a></sup>
+                    <button type="button" class="k-ref" aria-expanded="false" aria-label={`source ${e.ref}: show its words`}>{e.ref}</button>
                     {e.scope && <small class="k-lbl scope">{e.scope}</small>}
-                    <q class="quote">{e.quote}</q>
+                    <span class="k-quote">
+                          “{e.quote}”
+                          <small>
+                            <a class="k-a" href={e.refHref}>source {e.ref}</a> · {GRADE_LABEL[e.grade].toLowerCase()}
+                          </small>
+                        </span>
                   </span>
                 </p>
               </div>
@@ -153,14 +158,19 @@ const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unname
                 {e.gloss && <small>{e.gloss}</small>}
               </h3>
               <div class="c">
-                <p class="e" title={tip(e)}>
+                <p class="e" data-quote-row>
                   <i class:list={["g", e.grade]} aria-label={GRADE_LABEL[e.grade]} />
                   <span>
                     {e.says}
-                    <sup><a href={e.refHref} aria-label={`source ${e.ref}`}>{e.ref}</a></sup>
+                    <button type="button" class="k-ref" aria-expanded="false" aria-label={`source ${e.ref}: show its words`}>{e.ref}</button>
                     <small class="k-lbl scope">{[e.scope, e.period].filter(Boolean).join(" · ")}</small>
                     {e.note && <small class="k-lbl scope">{e.note}</small>}
-                    <q class="quote">{e.quote}</q>
+                    <span class="k-quote">
+                          “{e.quote}”
+                          <small>
+                            <a class="k-a" href={e.refHref}>source {e.ref}</a> · {GRADE_LABEL[e.grade].toLowerCase()}
+                          </small>
+                        </span>
                   </span>
                 </p>
               </div>
@@ -168,6 +178,8 @@ const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unname
           ))}
         </section>
       )}
+
+      </div>
 
       <p class="note k-lbl">
         A filled mark is the maker's own statement about the {name}. A hollow mark is a filing or a third party; a filing often speaks for every {vendor} product and says so under the line. A dot means nothing is on record. Company names are printed as their source prints them.
@@ -434,36 +446,8 @@ const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unname
     width: 14px;
     margin-left: 0;
   }
-  /* the source's own words under each line: off until asked for, so the cards stay short */
-  .tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 14px;
-  }
-  .quote {
-    display: none;
-    margin-top: 3px;
-    padding-left: 8px;
-    border-left: 1px solid var(--line);
-    font: 400 12px/18px var(--sans);
-    color: var(--label);
-    quotes: "“" "”";
-    overflow-wrap: anywhere;
-  }
-  :global(body[data-chain-quotes]) .quote {
-    display: block;
+  /* the cards, in one box so the heading's quotes switch can reach them; no box of its own */
+  .rows {
+    display: contents;
   }
 </style>
-
-<script>
-  // "Show the quotes": every line's quote, printed under it, for readers without a pointer to
-  // hover with and for anyone who wants to copy one
-  const button = document.querySelector<HTMLButtonElement>("button[data-chain-quotes]");
-  button?.addEventListener("click", () => {
-    const on = document.body.toggleAttribute("data-chain-quotes");
-    button.setAttribute("aria-pressed", String(on));
-    button.textContent = on ? "Hide the quotes" : "Show the quotes";
-  });
-</script>

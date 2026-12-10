@@ -12,8 +12,7 @@ import { graphOf } from "../../lib/graph";
 import { headline, topTorque, fmt } from "../../lib/headline";
 import { lowestPrice, money } from "../../lib/price";
 import { roundText } from "../../lib/round";
-import { editHref } from "../../lib/wiki";
-import { actuatorTile, datasheet, ROBOT_SPECS, ROBOT_SPEC_GROUPS, type ActuatorTile, type Row } from "../../lib/kit";
+import { datasheet, ROBOT_SPECS, ROBOT_SPEC_GROUPS, type Row } from "../../lib/kit";
 import { jointActuators, listings, nearestInPrice, plateCallouts, plateOf, priceBlock, robotDownloads, robotVersions, sourceList, storeLink, STOCK, termFor } from "../../lib/product";
 import ProductTop from "../../components/product/ProductTop.astro";
 import Gallery from "../../components/product/Gallery.astro";
@@ -29,9 +28,8 @@ import SupplyChain from "../../components/product/SupplyChain.astro";
 import Section from "../../components/kit/Section.astro";
 import Datasheet from "../../components/kit/Datasheet.astro";
 import DataTable from "../../components/kit/DataTable.astro";
-import Cards from "../../components/kit/Cards.astro";
+import ActuatorPreview from "../../components/ActuatorPreview.astro";
 import Plate from "../../components/Plate.astro";
-import HoverCard from "../../components/HoverCard.astro";
 import robotImages from "../../data/robot-images.json";
 
 export function getStaticPaths() {
@@ -81,8 +79,7 @@ const manual = rec.documents?.find((d) => d.kind === "manual") ?? rec.documents?
 // the actuators inside: on the drawing where a joint can be pointed at, as cards otherwise
 const joints = jointActuators(robot);
 const placed = new Set(plate ? plateCallouts(robot).map((c) => c.id ?? c.label) : []);
-const tile = (j: (typeof joints)[number]): ActuatorTile => (j.actuator ? actuatorTile(j.actuator, { note: j.where }) : { name: j.label, note: j.where, addHref: editHref("data/actuators") });
-const loose = joints.filter((j) => !placed.has(j.id ?? j.label)).map(tile);
+const loose = joints.filter((j) => !placed.has(j.id ?? j.label));
 
 // robots of the same type nearest in price, this one picked
 const near = nearestInPrice(robot);
@@ -219,7 +216,7 @@ const robotLd = {
   {
     onBoard && (
       <>
-        <Section title="On board" id="on-board" note="chips, sensors, models and software, as the maker names them" />
+        <Section title="On board" id="on-board" note="chips, sensors, models and software, as the maker names them" quotes="on-board-rows" />
         <OnBoard record={rec} />
       </>
     )
@@ -240,7 +237,11 @@ const robotLd = {
         )}
         {loose.length > 0 && (
           <div class:list={["loose", { under: !!plate }]}>
-            <Cards kind="actuator" items={loose} />
+            <div class="k-cards">
+              {loose.map((j) => (
+                <ActuatorPreview id={j.actuator?.id} label={j.label} where={j.where} />
+              ))}
+            </div>
           </div>
         )}
       </>
@@ -280,7 +281,6 @@ const robotLd = {
   <History kind="robot" id={rec.id} />
   <Sources items={sourceList(rec.sources)} />
   <EditLine path={path} record={rec.id} />
-  <HoverCard />
 </Base>
 
 <style>

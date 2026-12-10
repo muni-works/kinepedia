@@ -3,6 +3,9 @@
 // optional link or button on the right. No count in the title.
 //   <Section title="Datasheet" link={{ label: "Product manual ↗", href: manual }} />
 //   <Section title="Actuators" note="most torque per kilogram first" link={{ label: "Compare →", href: compareHref(ids) }} />
+//   <Section title="On board" quotes="on-board-rows" />   a "quotes off/on" switch for the quoted rows inside #on-board-rows
+import Quotes from "./Quotes.astro";
+
 interface Props {
   title: string;
   /** a few words beside the title, label colour */
@@ -11,16 +14,24 @@ interface Props {
   link?: { label: string; href: string };
   /** anchor id for the heading */
   id?: string;
+  /** the id of the element whose quoted rows a "quotes off/on" switch prints all at once */
+  quotes?: string;
 }
-const { title, note, link, id } = Astro.props;
+const { title, note, link, id, quotes } = Astro.props;
 ---
 
 <div class="k-section">
   <h2 class="k-h2" id={id}>{title}</h2>
   {note && <span class="k-lbl">{note}</span>}
-  {link && (
+  {(link || quotes) && (
     <span class="k-section-end">
-      <a class="k-btn" href={link.href}>{link.label}</a>
+      {quotes && (
+        <button type="button" class="k-qsw" data-quotes-for={quotes} aria-pressed="false" title="Print every line's words as its source prints them">
+          quotes <b>off</b>
+        </button>
+      )}
+      {link && <a class="k-btn" href={link.href}>{link.label}</a>}
     </span>
   )}
 </div>
+{quotes && <Quotes />}

@@ -1,0 +1,35 @@
+---
+// Quotes (one per page that cites): the behaviour behind every row's source number. Press a
+// .k-ref (or anywhere in its [data-quote-row] that isn't a link) and the row's .k-quote unfolds
+// under it; a .k-qsw switch in a Section heading prints every quote in its target at once. The
+// look is in styles/kit.css. Inside a <p>, make the quote a <span class="k-quote">: a block can't sit in a p. Render it once on any page with quoted rows; Section adds it with
+// its `quotes` switch, so a page rarely names it.
+//   <div class="k-dr" data-quote-row>… <button type="button" class="k-ref" aria-expanded="false">1</button>
+//     <blockquote class="k-quote">“…”<small><a href="#source-1">source 1</a> · example.com</small></blockquote></div>
+---
+
+<script>
+  // one listener for the page, so rows drawn by any component work
+  const rowOf = (el: Element) => el.closest<HTMLElement>("[data-quote-row]");
+  const toggle = (row: HTMLElement) => {
+    const open = row.toggleAttribute("data-open");
+    row.querySelectorAll(".k-ref").forEach((b) => b.setAttribute("aria-expanded", String(open)));
+  };
+  document.addEventListener("click", (e) => {
+    const t = e.target as Element;
+    const sw = t.closest<HTMLButtonElement>(".k-qsw");
+    if (sw) {
+      const target = document.getElementById(sw.dataset.quotesFor ?? "");
+      const on = !!target?.toggleAttribute("data-quotes-all");
+      sw.setAttribute("aria-pressed", String(on));
+      sw.querySelector("b")!.textContent = on ? "on" : "off";
+      return;
+    }
+    const ref = t.closest(".k-ref");
+    const row = rowOf(t);
+    if (!row) return;
+    // a link in the row (a part, a company, the source list) keeps doing what links do; so does selecting text
+    if (!ref && (t.closest("a, button") || String(getSelection() ?? ""))) return;
+    toggle(row);
+  });
+</script>

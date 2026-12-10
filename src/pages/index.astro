@@ -6,7 +6,6 @@
 import Base from "../layouts/Base.astro";
 import Explorer from "../components/Explorer.astro";
 import Hero from "../components/Hero.astro";
-import HoverCard from "../components/HoverCard.astro";
 import Section from "../components/kit/Section.astro";
 import ChartBand from "../components/kit/ChartBand.astro";
 import DataTable from "../components/kit/DataTable.astro";
@@ -128,7 +127,6 @@ const chartTitle = (d: typeof robotData) => `${d.metrics[d.y].label} vs ${d.metr
       <a class="h-more" href={GLOSSARY}>Glossary →</a>
     </div>
   </section>
-  <HoverCard />
 </Base>
 
 <style>

@@ -54,12 +54,13 @@ const items = [...new Map(ordered.map((g) => [g.href, g])).values()]
   .ga {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    /* each tile draws its own rule (outline into the 1px gap), so columns with no guide stay paper */
     gap: 1px;
+    padding: 1px;
     margin-top: 20px;
-    border: 1px solid var(--text);
-    background: var(--text);
   }
   .ga a {
+    outline: 1px solid var(--text);
     display: flex;
     flex-direction: column;
     gap: 6px;

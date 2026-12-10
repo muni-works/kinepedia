@@ -7,7 +7,6 @@ import { guideHref, topicHref, termHref } from "../lib/routes";
 // Prose is editorial; figures from the database link to what they are drawn from. Link a term
 // in the prose with <T t="Peak torque">peak torque</T> (components/learn/T.astro).
 import Base from "../layouts/Base.astro";
-import HoverCard from "./HoverCard.astro";
 import RailList from "./learn/RailList.astro";
 import PageTitle from "./kit/PageTitle.astro";
 import { GUIDES, leaders } from "../lib/guides";
@@ -71,7 +70,6 @@ const jsonLd = {
       {lists.length > 0 && <RailList title="Ready-made lists" note="actuators" rows={lists} />}
     </aside>
   </section>
-  <HoverCard />
 </Base>
 
 <style>

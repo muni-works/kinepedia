@@ -1,0 +1,63 @@
+---
+// The actuator hover card (HoverCard) placed in the page: name bar, studio photo, the four
+// headline specs, where the source puts it, and its tags. The look is .k-pv in styles/kit.css,
+// so the two always match. Without an id (an actuator a source names that isn't in the database
+// yet) it shows the source's name for it and says there is no record yet.
+//   <ActuatorPreview id="robotis/mx-106t-2-0" label="MX-106T" where="legs, 6 per leg" />
+import { actuators } from "../lib/data";
+import { cardData } from "../lib/card";
+import { TAG_ICON } from "../lib/tags";
+import { actuatorHref } from "../lib/routes";
+import { editHref } from "../lib/wiki";
+
+interface Props {
+  /** the actuator's id, when it is in the database */
+  id?: string;
+  /** the name its source gives it */
+  label: string;
+  /** where it is, as the source says */
+  where?: string;
+}
+const { id, label, where } = Astro.props;
+const a = id ? actuators.find((x) => x.id === id) : undefined;
+const d = a && cardData(a);
+---
+
+{
+  a && d ? (
+    <a class="k-pv" href={actuatorHref(a.id)}>
+      <div class="k-pv-bar">{`${d.vendor} ${d.model}${d.variant ? ` ${d.variant}` : ""}`}</div>
+      <div class="k-pv-stage">{d.photo ? <img class="k-pv-photo" src={d.photo} alt="" loading="lazy" /> : <p class="k-pv-status">no photo published</p>}</div>
+      <dl class="k-pv-specs">
+        {d.specs.map((s) => (
+          <div>
+            <dt>{s.k}</dt>
+            <dd>
+              {s.v ? s.v : <span class="k-z" style="display: inline">·</span>}
+              {s.v && s.u && <small>{s.u}</small>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {where && <div class="k-pv-note">{where}</div>}
+      <div class="k-pv-foot">
+        <ul class="k-pv-tags">
+          {d.tags.map((t) => (
+            <li class="chip">
+              <svg viewBox="0 0 12 12" aria-hidden="true" set:html={TAG_ICON[t.kind as keyof typeof TAG_ICON] ?? ""} />
+              {t.label}
+            </li>
+          ))}
+        </ul>
+        <span class="k-pv-go">open →</span>
+      </div>
+    </a>
+  ) : (
+    <div class="k-pv">
+      <div class="k-pv-bar">{label}</div>
+      <div class="k-pv-note">
+        {where ? `${where} · ` : ""}no record yet · <a class="k-a" href={editHref("data/actuators")} rel="noopener">add one ↗</a>
+      </div>
+    </div>
+  )
+}

@@ -24,7 +24,6 @@ import { actuatorSummary } from "../../../lib/summary";
 import Section from "../../../components/kit/Section.astro";
 import Datasheet from "../../../components/kit/Datasheet.astro";
 import DataTable from "../../../components/kit/DataTable.astro";
-import HoverCard from "../../../components/HoverCard.astro";
 import models from "../../../data/models.json";
 import images from "../../../data/images.json";
 
@@ -191,7 +190,6 @@ const path = `data/actuators/${a.id}.yaml`;
   <History kind="actuator" id={a.id} />
   <Sources items={sourceList(a.sources)} />
   <EditLine path={path} record={a.id} />
-  <HoverCard />
 </Base>
 
 <style>

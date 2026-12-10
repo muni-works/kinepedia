@@ -2,6 +2,12 @@
 // same four, blank where a value is missing) and its tags. One builder, so the floating card
 // (HoverCard) and the cards placed on a robot's plate (ActuatorCard) always agree.
 import type { Actuator } from "./data";
+import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_WORD } from "./robots";
+import { vendors, vendorRecords, parts, actuators, vendorSlug, shortVendor } from "./data";
+import { PART_KINDS, robotsOf } from "./parts";
+import { TAG_ICON } from "./tags";
+import { actuatorHref, robotHref, vendorHref, partHref } from "./routes";
+import robotImages from "../data/robot-images.json";
 import { topTorque, headline, torqueDensity } from "./headline";
 import { tagsOf } from "./tags";
 import { roundText } from "./round";
@@ -42,3 +48,98 @@ export const cardData = (a: Actuator): CardData => {
     tags: tagsOf(a).map((t) => ({ kind: t.kind, label: t.label })),
   };
 };
+
+// ---------- previews of every kind of record, for the hover card on any table ----------
+
+
+/** what the hover card shows for one page: name bar, picture (or none), up to four specs, tags */
+export type Preview = {
+  title: string;
+  /** a picture, and whether it is a studio shot on white (drawn with multiply into the card) */
+  photo: { src: string; blend: boolean } | null;
+  /** false: the card has no picture area at all (vendors); true with no photo: "no photo published" */
+  stage: boolean;
+  specs: { k: string; v: string; u: string }[];
+  /** a tag's icon is the inside of an svg of the given box */
+  tags: { label: string; icon?: string; box?: number }[];
+};
+
+const robotPhotos = robotImages as unknown as Record<string, { src: string; studio?: boolean }>;
+const englishName = (name: string) => name.replace(/\s*[(（][^)）]*[)）]$/, "");
+
+const actuatorPreview = (d: CardData): Preview => ({
+  title: `${d.vendor} ${d.model}${d.variant ? ` ${d.variant}` : ""}`,
+  photo: d.photo ? { src: d.photo, blend: true } : null,
+  stage: true,
+  specs: d.specs,
+  tags: d.tags.map((t) => ({ label: t.label, icon: TAG_ICON[t.kind as keyof typeof TAG_ICON], box: 12 })),
+});
+
+const robotPreview = (r: (typeof robots)[number]): Preview => {
+  const rec = r.record!;
+  const spec = (k: string) => (rec.specs ? headline(rec, k) : null);
+  const height = spec("height_mm");
+  const mass = spec("mass_kg");
+  const dof = spec("dof");
+  const price = lowestPrice(rec.prices);
+  const photo = robotPhotos[r.slug];
+  return {
+    title: `${shortVendor(rec.vendor)} ${r.name}`,
+    photo: photo ? { src: photo.src, blend: !!photo.studio } : null,
+    stage: true,
+    specs: [
+      { k: "Price, from", v: price ? money(price.amount, price.currency) : "", u: "" },
+      { k: "Height", v: height ? roundText(height.value / 10) : "", u: height ? "cm" : "" },
+      { k: "Mass", v: mass ? roundText(mass.value) : "", u: mass ? "kg" : "" },
+      { k: "Joints", v: dof ? roundText(dof.value) : "", u: "" },
+    ],
+    tags: [
+      { label: TYPE_LABEL[rec.type] ?? rec.type, icon: TYPE_ICON[rec.type] ?? TYPE_ICON.other, box: 16 },
+      { label: AVAILABILITY_WORD[rec.availability.status] ?? rec.availability.status },
+    ],
+  };
+};
+
+const vendorPreview = (v: (typeof vendors)[number]): Preview => {
+  const facts = vendorRecords[v.slug]?.facts;
+  const based = facts?.headquarters?.[0]?.value;
+  const year = facts?.founded?.[0]?.value.match(/\b(1[89]|20)\d{2}\b/)?.[0];
+  const made = actuators.filter((a) => vendorSlug(a) === v.slug).length;
+  const built = robots.filter((r) => r.vendor === v.slug).length;
+  return {
+    title: englishName(v.name),
+    photo: null,
+    stage: false,
+    specs: [
+      { k: "Based in", v: based?.split(",").map((s) => s.trim()).filter((s, i, xs) => i === 0 || i === xs.length - 1).join(", ") ?? "", u: "" },
+      { k: "Since", v: year ?? "", u: "" },
+      { k: "Actuators", v: made ? String(made) : "", u: "" },
+      { k: "Robots", v: built ? String(built) : "", u: "" },
+    ],
+    tags: [made && "actuators", built && "robots"].filter((x): x is string => !!x).map((label) => ({ label })),
+  };
+};
+
+const ONE = new Map(PART_KINDS.map((k) => [k.kind, k.one]));
+const partPreview = (p: (typeof parts)[number]): Preview => {
+  const carried = robotsOf(p).length;
+  return {
+    title: p.name,
+    photo: p.photo ? { src: p.photo.src, blend: p.photo.kind !== "example" } : null,
+    stage: true,
+    specs: [
+      { k: "Maker", v: p.maker ? shortVendor(p.maker) : "", u: "" },
+      { k: "In robots", v: carried ? String(carried) : "", u: "" },
+    ],
+    tags: [{ label: ONE.get(p.kind) ?? p.kind }, ...(p.generic ? [{ label: "a kind, not a model" }] : [])],
+  };
+};
+
+/** every record page's preview, keyed by its address */
+export const allPreviews = (): Record<string, Preview> =>
+  Object.fromEntries([
+    ...actuators.map((a) => [actuatorHref(a.id), actuatorPreview(cardData(a))] as const),
+    ...robots.filter((r) => r.record).map((r) => [robotHref(r.slug), robotPreview(r)] as const),
+    ...vendors.map((v) => [vendorHref(v.slug), vendorPreview(v)] as const),
+    ...parts.map((p) => [partHref(p.id), partPreview(p)] as const),
+  ]);

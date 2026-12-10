@@ -234,10 +234,21 @@ Section heading, optional mono note, optional button on the right.
 | `note?` | string (e.g. "most torque per kilogram first") |
 | `link?` | `{ label, href }`, drawn as `.k-btn` |
 | `id?` | heading anchor |
+| `quotes?` | id of the element holding quoted rows: adds a "quotes off/on" switch (`.k-qsw`) that prints every quote in it |
 
 ```astro
 <Section title="Datasheet" link={{ label: "Product manual ↗", href: manual.url }} />
 ```
+
+### Quotes
+
+A cited row's source number opens the source's own words under the row. Mark the row
+`data-quote-row`. Make its number a `<button class="k-ref" aria-expanded="false">`. Put the
+words in a `.k-quote` with a `<small>` line giving the source and where it is from: a
+`<blockquote>` in a div, a `<span>` inside a `<p>`. Pressing the number, or anywhere in the row
+that isn't a link, toggles `data-open` on the row. `<Section quotes="…">` sets
+`data-quotes-all` on its target, which shows every quote at once. The behaviour lives in
+`kit/Quotes.astro`, which Section includes. On board and the supply chain use it.
 
 ### KeySpecs
 
@@ -352,7 +363,7 @@ every part page keeps the same layout.
   so it is left out; the blurb is the site's tagline from `lib/site`.
 - **Width**: body stays 1240px with the old gutter (not the boards' 1120px) so the home hero
   does not move.
-- `HoverCard` works with DataTable: give a name cell `card: a.id`.
+- `HoverCard` is on every page (Base renders it). Any link in a table to an actuator, robot, vendor or part page previews that record, from `/previews.json` (`allPreviews` in `lib/card.ts`). Chart marks without a link use `data-card="<actuator id>"`.
 - **Changes** (`/changes/`, `src/lib/changes.ts`, docs/history.md): the change log on the
   table-page template (FilterBar + UrlFilters + DataTable), linked from the footer's Data column,
   not the masthead (already eight items). Robot, actuator and vendor pages end with a History
