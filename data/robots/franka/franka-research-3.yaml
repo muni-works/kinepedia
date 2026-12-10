@@ -1,0 +1,75 @@
+schema_version: 0
+id: franka/franka-research-3
+vendor: Franka Robotics
+model: Franka Research 3
+variant: null
+type: arm
+availability:
+  status: preorder
+  source: openelab_io
+  quote: Pre-orders are available! This item is not ready for immediate dispatch.
+sources:
+  openelab_io:
+    url: https://openelab.io/products/franka-research-fr3-force-sensitive-robotic-arm
+    type: reseller
+    retrieved: 2026-12-10
+  franka_de:
+    url: https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.5_EN_June%202026.pdf
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 7
+      kind: claimed
+      source: franka_de
+      vendor_term: Degrees of freedom
+      stated_unit: count
+      quote: Degrees of freedom 7 Rated payload 3 kg Maximum reach 855 mm
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: franka_de
+      vendor_term: Rated payload
+      stated_unit: kg
+      quote: Degrees of freedom 7 Rated payload 3 kg Maximum reach 855 mm
+  mass_kg:
+    - value: 18.3
+      kind: claimed
+      source: franka_de
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Installation position upright Weight ~ 18.3 kg
+      conditions:
+        note: arm only; the Control unit is a separate ~7 kg rack box
+  peak_joint_torque_nm:
+    - value: 87
+      kind: claimed
+      source: franka_de
+      vendor_term: Joint torque limits
+      stated_unit: Nm
+      quote: "Joint torque limits ... A1-A4: ±87 Nm"
+      conditions:
+        note: joints A1-A4; A5-A7 are limited to 12 Nm
+documents:
+  - kind: datasheet
+    title: Datasheet Franka Research 3 (R02212, v2.5, June 2026)
+    url: https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.5_EN_June%202026.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Linked as Download datasheet from https://franka.de/products/franka-research-3 (written there with spaces, so not given as page).
+  - kind: manual
+    title: Franka Robotics documentation
+    url: https://frankarobotics.github.io/docs/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: FCI, libfranka and franka_ros2 documentation.
+  - kind: model
+    title: fr3.urdf.xacro
+    url: https://github.com/frankarobotics/franka_description/blob/main/robots/fr3/fr3.urdf.xacro
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Top-level xacro for the FR3 in franka_description; fr3v2 and fr3v2_1 folders cover later arm revisions.
+notes: "7-DoF torque-sensing research arm (successor to Panda); 855 mm maximum reach per the datasheet. Franka sells by quote (its Buy now button opens a request-a-quote form), so availability is from a reseller, OpenELAB, which takes full payment now as a pre-order with estimated dispatch 10-20 days. No price kept: OpenELAB's Shopify JSON served different EUR prices to different fetches (32,445 vs 35,535 without gripper)."

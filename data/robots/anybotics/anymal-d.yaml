@@ -1,0 +1,70 @@
+schema_version: 0
+id: anybotics/anymal-d
+vendor: ANYbotics
+model: ANYmal
+variant: D
+type: quadruped
+availability:
+  status: announced
+  source: robotsguide_com
+  quote: Two new models, ANYmal D and ANYmal X , were unveiled in in subsequent years.
+sources:
+  robotsguide_com:
+    url: https://robotsguide.com/robots/anymal
+    type: independent
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 890
+      kind: claimed
+      source: robotsguide_com
+      vendor_term: Height
+      stated_unit: cm
+      quote: Width 53 cm Height 89 cm Length 93 cm Weight 55.7 kg
+      conditions:
+        note: IEEE Robots Guide specs for ANYmal Generation D
+  mass_kg:
+    - value: 55.7
+      kind: claimed
+      source: robotsguide_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 55.7 kg Speed 4.68 km/h
+      conditions:
+        note: IEEE Robots Guide specs for ANYmal Generation D
+  walking_speed_m_s:
+    - value: 1.3
+      kind: claimed
+      source: robotsguide_com
+      vendor_term: Speed
+      stated_unit: km/h
+      quote: Weight 55.7 kg Speed 4.68 km/h
+      conditions:
+        note: 4.68 km/h = 1.3 m/s
+  dof:
+    - value: 12
+      kind: claimed
+      source: robotsguide_com
+      vendor_term: Degrees of Freedom (DoF)
+      stated_unit: count
+      quote: Degrees of Freedom (DoF) 12 DoF
+  payload_kg:
+    - value: 10
+      kind: claimed
+      source: robotsguide_com
+      vendor_term: Payload platform
+      stated_unit: kg
+      quote: Expandable modular payload (up to 10 kg) for integration of inspection sensors.
+actuators:
+  - label: ANYdrive
+    source: robotsguide_com
+    quote: Twelve custom series-elastic actuators (ANYdrive) with accurate torque-control
+documents:
+  - kind: model
+    title: anymal.urdf (anymal_d_simple_description)
+    url: https://github.com/ANYbotics/anymal_d_simple_description/blob/master/urdf/anymal.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: ANYbotics' simplified public description of ANYmal D.
+notes: Industrial inspection quadruped, IP67. anybotics.com (product pages and spec PDFs) answers the site's fetcher with HTTP 403, so values come from IEEE Robots Guide; sold by quote, no public price. ANYmal X is the explosion-proof (Ex) sibling.

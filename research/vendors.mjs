@@ -4,9 +4,7 @@
 // quote each. A fact is kept only if its quote is found on the page. Links are kept
 // as given. Rejected facts go to research/vendors-rejected.json.
 //
-// Run: node research/vendors.mjs [research/raw-vendors-<batch>.json]
-//      (default research/raw-vendors.json, the first batch, read 2026-11-29; a later batch named
-//      on the command line is dated the day it is run, and writes its own rejects file)
+// Run: node research/vendors.mjs [research file]
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
@@ -15,12 +13,12 @@ import { pageText, found, cleanQuote, norm } from "./verify.mjs";
 const repo = join(dirname(new URL(import.meta.url).pathname), "..");
 const require = createRequire(join(repo, "package.json"));
 const { stringify, parse } = require("yaml");
-const input = process.argv[2] ?? "research/raw-vendors.json";
-const first = input === "research/raw-vendors.json";
-const RETRIEVED = first ? "2026-11-29" : new Date().toISOString().slice(0, 10);
+// a named research file (node research/vendors.mjs research/raw-new-vendors.json) is read today
+const file = process.argv[2] ?? "research/raw-vendors.json";
+const RETRIEVED = process.argv[2] ? new Date().toISOString().slice(0, 10) : "2026-11-29";
 const FIELDS = ["legal_name", "parent", "headquarters", "founded", "product_lines"];
 
-const raw = JSON.parse(readFileSync(join(repo, input), "utf8"));
+const raw = JSON.parse(readFileSync(join(repo, file), "utf8"));
 const renderedChecks = JSON.parse(readFileSync(join(repo, "research/rendered-checks.json"), "utf8")).checks;
 const rejected = [];
 mkdirSync(join(repo, "data/vendors"), { recursive: true });
@@ -79,6 +77,6 @@ for (const v of raw.vendors) {
   console.log(`${v.slug}: ${Object.values(facts).flat().length} facts, ${links.length} links`);
 }
 
-writeFileSync(join(repo, first ? "research/vendors-rejected.json" : input.replace(/raw-vendors-?([^/]*)\.json$/, "vendors-rejected-$1.json")), JSON.stringify(rejected, null, 2) + "\n");
+writeFileSync(join(repo, "research/vendors-rejected.json"), JSON.stringify(rejected, null, 2) + "\n");
 console.log(`rejected ${rejected.length}`);
 for (const r of rejected) console.log(`  ✗ ${r.vendor} · ${r.field} · ${r.why}`);

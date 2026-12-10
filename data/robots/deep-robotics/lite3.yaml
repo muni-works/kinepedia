@@ -1,0 +1,106 @@
+schema_version: 0
+id: deep-robotics/lite3
+vendor: DEEP Robotics
+model: Lite3
+variant: null
+type: quadruped
+availability:
+  status: on_sale
+  source: aifitlab_com
+  quote: DEEP Robotics Lite3 Robot - Basic / Without controller is backordered and will ship as soon as it is back in stock. Qty Decrease quantity Increase quantity Add to cart
+sources:
+  aifitlab_com:
+    url: https://aifitlab.com/products/deep-robotics-lite3-robot
+    type: reseller
+    retrieved: 2026-12-10
+  deeprobotics_cn:
+    url: https://www.deeprobotics.cn/en/products/detail/7.html
+    type: vendor
+    retrieved: 2026-12-10
+  aifitlab_com_2:
+    url: https://aifitlab.com/products/deep-robotics-lite3-robot.json
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 406
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Standing dimensions
+      stated_unit: mm
+      quote: Standing dimensions approx.610mm×370mm×406mm
+      conditions:
+        note: Trial Version (first column), length x width x height; 445-496 mm on the other editions
+  mass_kg:
+    - value: 12
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Weight (with battery)
+      stated_unit: kg
+      quote: approx.610mm×370mm×406mm Weight (with battery) approx. 12 kg
+      conditions:
+        note: Trial Version, with battery; 12.2-13.5 kg on the other editions
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Continuous payload
+      stated_unit: kg
+      quote: approx. 12 kg Continuous payload 5 kg
+      conditions:
+        note: Trial Version; 4.5 kg Discovery, 4 kg Pro, 2.5 kg Laser
+  walking_speed_m_s:
+    - value: 2.5
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Max operating speed
+      stated_unit: m/s
+      quote: Max operating speed 2.5m/s
+      conditions:
+        note: all editions
+  runtime_h:
+    - value: 2
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Unloaded runtime
+      stated_unit: h
+      quote: Unloaded runtime approx. 1.5~2h
+      conditions:
+        note: unloaded; vendor gives about 1.5-2 h, upper end taken
+prices:
+  - amount: 4250
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"Basic \/ Without controller","price":"4250.00"'
+    seller: AIFitLab
+    availability: backorder
+    note: Basic edition without controller; product page says it is backordered (still orderable)
+  - amount: 4900
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"Basic \/ With controller","price":"4900.00"'
+    seller: AIFitLab
+    availability: backorder
+    note: Basic edition with controller
+  - amount: 17500
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"Pro \/ Without controller","price":"17500.00"'
+    seller: AIFitLab
+    availability: backorder
+    note: Pro edition (adds NVIDIA Xavier NX and depth camera) without controller
+documents:
+  - kind: model
+    title: Lite3.urdf
+    url: https://github.com/DeepRoboticsLab/deep_robotics_model/blob/main/Lite3/urdf/Lite3.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: An MJCF model sits at Lite3/mjcf/Lite3.xml in the same repo.
+  - kind: repository
+    title: Lite3_MotionSDK
+    url: https://github.com/DeepRoboticsLab/Lite3_MotionSDK
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+notes: Research/education quadruped (Jueying Lite3). DEEP Robotics' page lists four editions (Trial, Discovery, Pro, Laser); resellers name them Basic, Venture, Pro, LiDAR. Specs here are the first (Trial) column.

@@ -1,0 +1,82 @@
+schema_version: 0
+id: agilex/piper
+vendor: AgileX Robotics
+model: PiPER
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: roboticscenter_ai
+  quote: AgileX PiPER $3,500.00 In stock Buy
+sources:
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/agilex-agilex-piper
+    type: reseller
+    retrieved: 2026-12-10
+  global_agilex_ai:
+    url: https://global.agilex.ai/products/piper
+    type: vendor
+    retrieved: 2026-12-10
+  global_agilex_ai_2:
+    url: https://global.agilex.ai/products/piper-6-dof-robotic-arm.json
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_kg:
+    - value: 4.2
+      kind: claimed
+      source: global_agilex_ai
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Core Performance Metrics 4.2 kg Weight 1.5 kg Payload 626 mm Reach
+  payload_kg:
+    - value: 1.5
+      kind: claimed
+      source: global_agilex_ai
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Core Performance Metrics 4.2 kg Weight 1.5 kg Payload 626 mm Reach
+  dof:
+    - value: 6
+      kind: claimed
+      source: global_agilex_ai
+      vendor_term: DoF
+      stated_unit: count
+      quote: DoF 6 Payload 1.5 kg Weight 4.2 kg
+prices:
+  - amount: 3500
+    currency: USD
+    source: roboticscenter_ai
+    quote: AgileX PiPER $3,500.00 In stock Buy
+    seller: Robotics Center
+    availability: in_stock
+  - amount: 1999
+    currency: USD
+    source: global_agilex_ai_2
+    quote: '"title":"Default Title","price":"1999.00"'
+    seller: AgileX Robotics
+    note: AgileX's own Shopify listing for PiPER (store currency USD; its product image reads 1999 USD excluding shipping and tax). The AgileX site's privacy policy says it does not offer online checkout, so this is a list price, not an order page.
+documents:
+  - kind: manual
+    title: PiPER Product User Manual
+    url: https://cdn.shopify.com/s/files/1/0551/0630/6141/files/PIPER_Product_User_Manual_EN_1.pdf
+    format: pdf
+    publisher: vendor
+    page: https://global.agilex.ai/products/piper
+    retrieved: 2026-12-10
+    note: English user manual linked from the PiPER product page.
+  - kind: repository
+    title: piper_sdk
+    url: https://github.com/agilexrobotics/piper_sdk
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Python SDK for the PiPER arm over CAN.
+  - kind: model
+    title: piper_description.urdf
+    url: https://github.com/agilexrobotics/piper_ros/blob/noetic/src/piper_description/urdf/piper_description.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: In the piper_ros repository (noetic branch, the default); xacro variants sit alongside.
+notes: Lightweight 6-DoF desktop research arm; 626 mm reach per AgileX. Variants PiPER X, PiPER L and PiPER H are separate products with different reach and mass.

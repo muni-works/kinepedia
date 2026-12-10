@@ -1,0 +1,82 @@
+schema_version: 0
+id: deep-robotics/x30-pro
+vendor: DEEP Robotics
+model: X30
+variant: Pro
+type: quadruped
+availability:
+  status: announced
+  source: maverickdrone_com
+  quote: Special order Authorized dealer $63,000 List price, USD. Request a quote with a short form.
+sources:
+  maverickdrone_com:
+    url: https://www.maverickdrone.com/products/deep-robotics-x30-robot-dog
+    type: reseller
+    retrieved: 2026-12-10
+  deeprobotics_cn:
+    url: https://www.deeprobotics.cn/en/products/detail/6.html
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 715
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Standing dimensions
+      stated_unit: mm
+      quote: Standing dimensions approx.1000mm×470mm×715mm
+      conditions:
+        note: "X30 Pro column, length x width x height (base X30: 695 mm)"
+  mass_kg:
+    - value: 59
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Weight (with battery)
+      stated_unit: kg
+      quote: approx.1000mm×470mm×715mm Weight (with battery) approx. 59 kg
+      conditions:
+        note: "X30 Pro, with battery (base X30: about 56 kg)"
+  payload_kg:
+    - value: 20
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Continuous payload
+      stated_unit: kg
+      quote: approx. 59 kg Continuous payload 20 kg
+      conditions:
+        note: continuous payload
+  runtime_h:
+    - value: 4
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Unloaded runtime
+      stated_unit: h
+      quote: Unloaded runtime approx. 4h Loaded runtime approx. 2.5h
+      conditions:
+        note: unloaded; about 2.5 h loaded
+  walking_speed_m_s:
+    - value: 2.5
+      kind: claimed
+      source: deeprobotics_cn
+      vendor_term: Max operating speed
+      stated_unit: m/s
+      quote: Max tested speed [1] 4.5m/s Max operating speed 2.5m/s
+      conditions:
+        note: max operating speed; 4.5 m/s max tested under extreme lab conditions (footnote 1)
+prices:
+  - amount: 63000
+    currency: USD
+    source: maverickdrone_com
+    quote: Special order Authorized dealer $63,000 List price, USD.
+    seller: Maverick Drone Systems
+    availability: unknown
+    note: dealer list price; special order, placed by quote request
+documents:
+  - kind: model
+    title: X30.urdf
+    url: https://github.com/DeepRoboticsLab/deep_robotics_model/blob/main/X30/urdf/X30.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Model of the X30 platform; an MJCF model sits at X30/mjcf/X30.xml.
+notes: Industrial inspection quadruped (Jueying X30), IP67. Sold by quote through DEEP Robotics and dealers (no cart), hence 'announced' here although it is in commercial deployment. A base X30 also exists (695 mm, 56 kg).

@@ -6,7 +6,7 @@
 // nothing is downloaded and kept. A robot's documents are replaced as a whole on each run, in the
 // order researched (best first), so the raw files are the place to edit.
 //
-// Run: node research/robot-docs.mjs [--dry-run]
+// Run: node research/robot-docs.mjs [batch ...] [--dry-run]
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
@@ -31,7 +31,9 @@ const pageHtml = async (url) => {
 const loose = (s) => decodeURIComponent(s.replace(/\\\//g, "/")).replace(/&amp;/g, "&");
 
 const dir = join(repo, "research/raw-robot-docs");
-const raw = readdirSync(dir).filter((f) => f.endsWith(".json")).flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")).documents ?? []);
+// named raw files only, when given (node research/robot-docs.mjs arms), so other robots' documents are left as they are
+const only = process.argv.slice(2).filter((a) => !a.startsWith("--")).map((a) => a.replace(/^.*\//, "").replace(/\.json$/, ""));
+const raw = readdirSync(dir).filter((f) => f.endsWith(".json") && (!only.length || only.includes(f.replace(/\.json$/, "")))).flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")).documents ?? []);
 const rejected = [];
 const byRobot = new Map();
 for (const d of raw) {
@@ -64,7 +66,8 @@ for (const [robot, documents] of byRobot) {
   const { notes, aliases, documents: _old, ...rest } = parse(readFileSync(path, "utf8"));
   if (!dry) writeFileSync(path, stringify({ ...rest, documents, ...(aliases ? { aliases } : {}), ...(notes ? { notes } : {}) }, { lineWidth: 0 }));
 }
-if (!dry) writeFileSync(join(repo, "research/robot-docs-rejected.json"), JSON.stringify(rejected, null, 2) + "\n");
+if (!dry && !only.length) writeFileSync(join(repo, "research/robot-docs-rejected.json"), JSON.stringify(rejected, null, 2) + "\n");
+if (only.length) for (const r of rejected) console.log("rejected", r.robot, r.why, r.url);
 const why = {};
 for (const r of rejected) why[r.why] = (why[r.why] ?? 0) + 1;
 console.log(`${[...byRobot.values()].flat().length} documents on ${byRobot.size} robots, ${rejected.length} rejected${dry ? " (dry run)" : ""}`, why);

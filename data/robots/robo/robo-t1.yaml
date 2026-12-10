@@ -1,0 +1,37 @@
+schema_version: 0
+id: robo/robo-t1
+vendor: ROBO
+model: ROBO-T1
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: robo_inc
+  quote: ROBO-T1 is a bimanual humanoid designed to work out of the box on many tasks.
+sources:
+  robo_inc:
+    url: https://robo.inc
+    type: vendor
+    retrieved: 2026-12-10
+  robo_inc_2:
+    url: https://robo.inc/blog/robotics-model-t-moment
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  payload_kg:
+    - value: 4.5
+      kind: claimed
+      source: robo_inc_2
+      vendor_term: can hold up to
+      stated_unit: lbs
+      quote: It was designed and assembled by our team in Los Angeles, can hold up to 10 pounds
+  dof:
+    - value: 12
+      kind: claimed
+      source: robo_inc
+      vendor_term: 6-DOF robot arms
+      stated_unit: count
+      quote: A humanoid robot with two 6-DOF robot arms with grippers
+      conditions:
+        note: "arms only: vendor states two 6-DOF arms; 12 is their sum, grippers and any torso, head or base axes not counted"
+notes: "Offered for hire by the hour (robot-as-a-service), not sold: the maker delivers, sets up and operates the robot at the customer's station with remote operators stepping in. Its blog says it works for less than $10 an hour; the home page says pricing is an hourly rate set by task and deployment, so no purchase price exists. The maker writes both ROBO-T1 and ROBO-T."

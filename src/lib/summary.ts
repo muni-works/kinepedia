@@ -12,7 +12,8 @@ const plain = (s: string) => s.replace("~", "about ");
 
 // what each type of robot is, in a clause
 const TYPE_MEANS: Record<string, string> = {
-  humanoid: "a robot with a human-shaped body that walks on two legs",
+  // some walk on two legs, some roll on a wheeled base; the records don't say which, so neither is claimed
+  humanoid: "a robot built in human form",
   quadruped: "a robot that walks on four legs",
   arm: "a jointed arm that reaches and handles objects",
   exoskeleton: "a powered frame worn on the body to assist movement",

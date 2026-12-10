@@ -1,0 +1,114 @@
+schema_version: 0
+id: unitree/go2-air
+vendor: Unitree Robotics
+model: Go2
+variant: Air
+type: quadruped
+availability:
+  status: on_sale
+  source: shop_unitree_com
+  quote: '"available":true,"name":"Unitree Go2 - Go2 Air（without controller）"'
+sources:
+  shop_unitree_com:
+    url: https://shop.unitree.com/products/unitree-go2.js
+    type: vendor
+    retrieved: 2026-12-10
+  unitree_com:
+    url: https://www.unitree.com/go2
+    type: vendor
+    retrieved: 2026-12-10
+  shop_unitree_com_2:
+    url: https://shop.unitree.com/products/unitree-go2.json
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 400
+      kind: claimed
+      source: unitree_com
+      vendor_term: Dimension of standing
+      stated_unit: cm
+      quote: Dimension of standing 70cm x 31cm x 40cm
+      conditions:
+        note: standing, length x width x height; same for every Go2 edition
+  mass_kg:
+    - value: 15
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight (with battery)
+      stated_unit: kg
+      quote: Weight (with battery) About 15kg
+      conditions:
+        note: with battery; same for every Go2 edition
+  dof:
+    - value: 12
+      kind: claimed
+      source: unitree_com
+      vendor_term: Aluminum knee joint motor
+      stated_unit: count
+      quote: Aluminum knee joint motor 12 set
+      note: 12 joint motors (3 per leg)
+  payload_kg:
+    - value: 7
+      kind: claimed
+      source: unitree_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Payload ≈7kg （MAX ~ 10kg） ≈8kg
+      conditions:
+        note: Air column (first); max about 10 kg
+  walking_speed_m_s:
+    - value: 2.5
+      kind: claimed
+      source: unitree_com
+      vendor_term: Speed
+      stated_unit: m/s
+      quote: Speed 0 ~ 2.5m/s 0 ~ 3.5m/s
+      conditions:
+        note: Air column (first); top of the stated 0-2.5 m/s range
+  runtime_h:
+    - value: 2
+      kind: claimed
+      source: unitree_com
+      vendor_term: Battery life
+      stated_unit: h
+      quote: Battery life About 1-2h About 1-2h
+      conditions:
+        note: standard 8000 mAh battery; vendor gives about 1-2 h, upper end taken
+prices:
+  - amount: 1600
+    currency: USD
+    source: shop_unitree_com_2
+    quote: '"title":"Go2 Air（without controller）","price":"1600.00"'
+    seller: Unitree official store (shop.unitree.com)
+    availability: in_stock
+    note: without controller; Shopify reports available=true
+  - amount: 1850
+    currency: USD
+    source: shop_unitree_com_2
+    quote: '"title":"Go2 Air（with controller）","price":"1850.00"'
+    seller: Unitree official store (shop.unitree.com)
+    availability: in_stock
+    note: with controller
+  - amount: 1600
+    currency: USD
+    source: unitree_com
+    quote: Price（Tax and freight excluded） $1600 $2800 $4500
+    seller: Unitree (vendor page)
+    note: Air column (first); tax and freight excluded
+documents:
+  - kind: model
+    title: go2_description.urdf
+    url: https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go2_description/urdf/go2_description.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Unitree's official ROS description of the Go2 (shared by all Go2 editions).
+  - kind: repository
+    title: unitree_sdk2
+    url: https://github.com/unitreerobotics/unitree_sdk2
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Unitree robot SDK version 2; low-level and high-level control for Go2 (secondary development needs the EDU edition).
+notes: Entry Go2 edition. The Go2 page's spec table has four columns (AIR, PRO, X, EDU); the Air lacks the joint-torque and computing rows. Peak joint torque for the Go2 is about 45 N·m (largest joint motor) where listed.

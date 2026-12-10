@@ -1,0 +1,72 @@
+schema_version: 0
+id: boston-dynamics/atlas
+vendor: Boston Dynamics
+model: Atlas
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: bostondynamics_com
+  quote: The world's most dynamic humanoid robot, Atlas is transforming enterprise applications.
+sources:
+  bostondynamics_com:
+    url: https://bostondynamics.com/atlas/
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 1900
+      kind: claimed
+      source: bostondynamics_com
+      vendor_term: Height
+      stated_unit: m
+      quote: Height 1.9 m (6.2 ft) Weight 90 kg (198 lbs)
+  mass_kg:
+    - value: 90
+      kind: claimed
+      source: bostondynamics_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Height 1.9 m (6.2 ft) Weight 90 kg (198 lbs)
+  dof:
+    - value: 56
+      kind: claimed
+      source: bostondynamics_com
+      vendor_term: DoF
+      stated_unit: count
+      quote: DoF 56 Reach 2.3 m (7.5 ft)
+  runtime_h:
+    - value: 4
+      kind: claimed
+      source: bostondynamics_com
+      vendor_term: Battery Life
+      stated_unit: h
+      quote: Battery Life 4 hours Weight Capacity (Instant) 50 kg (110 lbs)
+      note: batteries are self-swappable, so the robot can work continuously
+  payload_kg:
+    - value: 50
+      kind: claimed
+      source: bostondynamics_com
+      vendor_term: Weight Capacity (Instant)
+      stated_unit: kg
+      quote: Weight Capacity (Instant) 50 kg (110 lbs)
+      conditions:
+        note: instantaneous lift
+    - value: 30
+      kind: claimed
+      source: bostondynamics_com
+      vendor_term: Weight Capacity (Sustained)
+      stated_unit: kg
+      quote: Weight Capacity (Sustained) 30 kg (66 lbs)
+      conditions:
+        note: sustained carry
+documents:
+  - kind: datasheet
+    title: Atlas spec sheet
+    url: https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf
+    format: pdf
+    publisher: vendor
+    page: https://bostondynamics.com/atlas/
+    retrieved: 2026-12-10
+    note: Two-page PDF linked from the Atlas page ('See more specifications'). Repeats the page's figures and adds a one-handed capacity of 20 kg (44 lbs).
+notes: "The all-electric, enterprise product version of Atlas. Not openly sold: Boston Dynamics says it will start with a select number of early adopters and asks prospects to get in touch."

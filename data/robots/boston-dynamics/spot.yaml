@@ -1,0 +1,89 @@
+schema_version: 0
+id: boston-dynamics/spot
+vendor: Boston Dynamics
+model: Spot
+variant: null
+type: quadruped
+availability:
+  status: announced
+  source: bostondynamics_com
+  quote: Spot® - The Agile Mobile Robot Automate sensing and inspection, capture limitless data, and explore without boundaries. Contact Sales
+sources:
+  bostondynamics_com:
+    url: https://bostondynamics.com/products/spot/
+    type: vendor
+    retrieved: 2026-12-10
+  github_com:
+    url: https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/about_spot.md
+    type: independent
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 840
+      kind: claimed
+      source: github_com
+      vendor_term: Height (standing)
+      stated_unit: mm
+      quote: "| Height (standing)  | 840 mm (33.1 in)          |"
+      conditions:
+        note: standing; Spot SDK docs table for robot type Spot Gamma
+  mass_kg:
+    - value: 32.5
+      kind: claimed
+      source: github_com
+      vendor_term: Net weight
+      stated_unit: kg
+      quote: "| Net weight         | 32.5 kg (71.7 lbs)        |"
+  dof:
+    - value: 12
+      kind: claimed
+      source: github_com
+      vendor_term: Degrees of freedom
+      stated_unit: count
+      quote: "| Degrees of freedom | 12                        |"
+  walking_speed_m_s:
+    - value: 1.6
+      kind: claimed
+      source: github_com
+      vendor_term: Maximum speed
+      stated_unit: m/s
+      quote: "| Maximum speed      | 1.6 m/s                   |"
+  battery_wh:
+    - value: 605
+      kind: claimed
+      source: github_com
+      vendor_term: Battery capacity
+      stated_unit: Wh
+      quote: "| Battery capacity    | 605 Wh      |"
+  runtime_h:
+    - value: 1.5
+      kind: claimed
+      source: github_com
+      vendor_term: Typical runtime
+      stated_unit: minutes
+      quote: "| Typical runtime     | 90 minutes  |"
+  payload_kg:
+    - value: 14
+      kind: claimed
+      source: github_com
+      vendor_term: Max weight
+      stated_unit: kg
+      quote: "| Max weight         | 14 kg (30.9 lbs) |"
+      conditions:
+        note: payload section of the SDK docs
+    - value: 20.43
+      kind: claimed
+      source: bostondynamics_com
+      vendor_term: payload capacity
+      stated_unit: kg
+      quote: Spot's 20.43kg of payload capacity, robust API, and comprehensive documentation
+      note: product-page figure; conflicts with the SDK docs' 14 kg max payload weight
+documents:
+  - kind: repository
+    title: Spot SDK
+    url: https://github.com/boston-dynamics/spot-sdk
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Python SDK, protos and docs; docs/concepts/about_spot.md holds the spec tables used for this record.
+notes: "Sold through Boston Dynamics sales (no public price or cart, hence 'announced' here although Spot has shipped commercially since 2020). Two payload figures: 14 kg (SDK docs, Spot Gamma) and 20.43 kg (product page)."

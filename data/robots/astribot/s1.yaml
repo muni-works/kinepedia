@@ -1,0 +1,68 @@
+schema_version: 0
+id: astribot/s1
+vendor: Astribot
+model: S1
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: rbtx_de
+  quote: "Usual delivery time: 3 weeks Add to Cart"
+sources:
+  rbtx_de:
+    url: https://rbtx.de/en-GB/components/humanoid/astribot-s1-humanoid-robot
+    type: reseller
+    retrieved: 2026-12-10
+  astribot_com:
+    url: https://www.astribot.com/en/product
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 1700
+      kind: claimed
+      source: astribot_com
+      vendor_term: Height
+      stated_unit: cm
+      quote: Height 170 cm 170 cm 173 cm
+  mass_kg:
+    - value: 80
+      kind: claimed
+      source: astribot_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 80 kg 80 kg 70 kg
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: astribot_com
+      vendor_term: Payload per arm (horizontal reach)
+      stated_unit: kg
+      quote: Payload per arm (horizontal reach) 5 kg 5 kg
+      conditions:
+        note: per arm, horizontal reach
+  runtime_h:
+    - value: 4
+      kind: claimed
+      source: astribot_com
+      vendor_term: Endurance
+      stated_unit: h
+      quote: Endurance 4~6 hours Supports plug-in
+      note: stated as 4-6 hours; lower bound kept
+  dof:
+    - value: 14
+      kind: claimed
+      source: rbtx_de
+      vendor_term: DOF
+      stated_unit: DOF
+      quote: max. Payload 5 kg DOF 14 Weight 80 kg Height 1,700 mm
+      note: the two 7-DOF arms only; Astribot gives Single arm DoF 7 and does not count torso, head or base
+prices:
+  - amount: 89175
+    currency: EUR
+    source: rbtx_de
+    quote: €89,175 From €2,072.43 a month with installment payment
+    seller: RBTX (igus)
+    availability: unknown
+    note: excl. VAT and shipping; usual delivery time 3 weeks
+notes: Wheeled-base upper-body humanoid (two 7-DOF arms on a torso over a mobile base). Astribot's own site offers it only through a contact form; RBTX lists it with a price and an Add to Cart button. Availability source is a reseller page.
