@@ -38,7 +38,7 @@ const modelOf = (a: Actuator) => `${a.model}${a.variant ? ` ${a.variant}` : ""}`
 export const ACTUATOR_COLUMNS: Column[] = [
   { key: "vendor", label: "Vendor", role: "vendor", align: "text", sort: "asc" },
   { key: "name", label: "Actuator", align: "text", role: "name" },
-  { key: "price", label: "Price", unit: "from", align: "text", sort: "asc" },
+  { key: "price", label: "Price", unit: "from", sort: "asc" },
   { key: "density", label: "Density", unit: "N·m/kg", align: "text", sort: "desc", title: "Top torque per kilogram" },
   { key: "drive", label: "Drive", unit: "type", align: "text", sort: "asc" },
   { key: "peak", label: "Peak", unit: "N·m", sort: "desc", title: "Top torque: peak, or stall where no peak is published" },
@@ -145,7 +145,7 @@ export const actuatorTiles = (items: Actuator[]): Record<string, ActuatorTile> =
 export const ROBOT_COLUMNS: Column[] = [
   { key: "vendor", label: "Vendor", role: "vendor", align: "text", sort: "asc" },
   { key: "name", label: "Robot", align: "text", role: "name" },
-  { key: "price", label: "Price", unit: "from", align: "text", sort: "asc" },
+  { key: "price", label: "Price", unit: "from", sort: "desc" },
   { key: "type", label: "Type", align: "text", sort: "asc", filter: true },
   { key: "status", label: "Status", align: "text", sort: "asc", filter: true },
   { key: "height", label: "Height", unit: "cm", sort: "desc" },
@@ -165,13 +165,13 @@ export const ROBOT_FACETS: Facet[] = [
 ];
 
 export const ROBOT_SORTS: SortOption[] = [
-  { key: "price", label: "Price", first: "asc" },
+  { key: "price", label: "Price", first: "desc" },
   { key: "height", label: "Height", first: "desc" },
   { key: "mass", label: "Mass", first: "asc" },
   { key: "dof", label: "DOF", first: "desc" },
   { key: "payload", label: "Payload", first: "desc" },
 ];
-export const ROBOT_SORT = { key: "price", dir: "asc" } as const;
+export const ROBOT_SORT = { key: "price", dir: "desc" } as const;
 
 export const ROBOT_METRICS: Record<string, ChartMetric> = {
   mass: { label: "Mass", unit: "kg" },

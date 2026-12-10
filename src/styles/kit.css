@@ -698,8 +698,9 @@ table.k-table tr[hidden] {
    first, so a long value (a sentence, a part list) wraps without crushing the label. */
 .k-dr {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  gap: 2px 16px;
   padding: 6px 12px;
   border-top: 1px solid var(--line);
   font: 400 14px/20px var(--sans);
@@ -711,9 +712,16 @@ table.k-table tr[hidden] {
   flex: 0 1 auto;
   min-width: min-content;
 }
+/* the label counts as 12em wide when deciding whether the value fits beside it, then takes the room */
+.k-dr > :not(.k-dv) {
+  flex: 1 1 12em;
+}
+/* label and value share a line when both fit; when they don't, the value drops under the
+   label, right-aligned, rather than being squeezed to a column one letter wide */
 .k-dr > .k-dv {
-  flex-shrink: 4;
+  margin-left: auto;
   min-width: 0;
+  max-width: 100%;
   overflow-wrap: anywhere;
 }
 .k-dv {

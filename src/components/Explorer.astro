@@ -311,7 +311,7 @@ const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCa
       }
     return out;
   };
-  const tickText = (v: number, unit: string) => (unit === "g" && v >= 1000 ? `${v / 1000} kg` : unit === "USD" ? `$${v.toLocaleString("en-US", { useGrouping: false })}` : v.toLocaleString("en-US", { useGrouping: false }));
+  const tickText = (v: number, unit: string) => (unit === "g" && v >= 1000 ? `${v / 1000} kg` : unit === "USD" ? `$${v.toLocaleString("en-US")}` : v.toLocaleString("en-US", { useGrouping: false }));
   const el = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, text?: string) => {
     const n = document.createElementNS(NS, tag);
     for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));

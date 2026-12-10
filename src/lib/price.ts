@@ -14,4 +14,4 @@ export const lowestUsd = (prices: Priced[] = []): number | undefined => prices.f
 
 /** an amount as money, to the whole unit: "$3500", "€444" */
 export const money = (amount: number, currency: string) =>
-  Math.round(amount).toLocaleString("en-US", { useGrouping: false, style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
+  Math.round(amount).toLocaleString("en-US", { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 });
