@@ -1,0 +1,57 @@
+schema_version: 0
+id: the-robot-studio/so-101
+vendor: The Robot Studio
+model: SO-101
+variant: Follower arm
+type: arm
+availability:
+  status: open_source
+  source: github_com_readme
+  quote: "Build Your Own SO-101 Robot!"
+sources:
+  github_com_readme:
+    url: https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/README.md
+    type: vendor
+    retrieved: 2026-12-09
+specs: {}
+actuators:
+  - actuator: feetech/sts3215-7-4v-st-3215-c001
+    label: STS3215 Servo 7.4V, 1/345 gear (C001)
+    count: 6
+    source: github_com_readme
+    quote: "| STS3215 Servo 7.4V, 1/345 gear (C001)    | 6      | $13.89            |"
+documents:
+  - kind: repository
+    title: Standard Open SO-100 & SO-101 Arms
+    url: https://github.com/TheRobotStudio/SO-ARM100
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-09
+    note: STL files, bill of materials and simulation models for the SO-100 and SO-101. Apache-2.0 per the GitHub repository licence.
+  - kind: manual
+    title: Assembly Guide
+    url: https://huggingface.co/docs/lerobot/so101
+    format: html
+    publisher: third_party
+    page: https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/README.md
+    retrieved: 2026-12-09
+    note: Hosted by Hugging Face; the README calls it "our Assembly Guide". Not opened.
+  - kind: model
+    title: so101_new_calib.urdf
+    url: https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/Simulation/SO101/so101_new_calib.urdf
+    format: urdf
+    publisher: vendor
+    page: https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96/Simulation/SO101
+    retrieved: 2026-12-09
+  - kind: model
+    title: so101_new_calib.xml
+    url: https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/Simulation/SO101/so101_new_calib.xml
+    format: mjcf
+    publisher: vendor
+    page: https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96/Simulation/SO101
+    retrieved: 2026-12-09
+notes: "Scope: this record is the follower arm, the one the robot policy drives. Its count is from the README's 'Parts for One Follower Arm' table only. The 'Parts For Two Arms (Follower and Leader Setup)' table in the same README counts both arms together (STS3215 C001 x 7, C044 x 2, C046 x 3), and the README says the leader arm takes 3 x C046, 2 x C044 and 1 x C001; the leader is a teleoperation device and is not counted here. Motor option: the README says the follower's STS3215 'comes in two sizes' and offers a 12V version ('The 12V version has a stall torque of 30kg.cm'), but gives it no row or count, so it is not listed as an actuator line; the 7.4V C001 is the one its table counts. The README's own unit cost for the C001 is $13.89 (Alibaba link) and its one-follower parts total is $121.94; these are BOM estimates, not a listing on the actuator record. Maker: the README says the arm was 'originally designed by the [RobotStudio](https://www.therobotstudio.com) in collaboration with [Hugging Face]'; the GitHub account that owns the repository links www.therobotstudio.com, whose site name is 'The Robot Studio'. The SO-100 is the previous version and is not recorded."
+aliases:
+  - SO-ARM101
+  - SO101
+  - SO-101 follower

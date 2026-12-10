@@ -1,0 +1,70 @@
+schema_version: 0
+id: the-robot-studio/hopejr-arm
+vendor: The Robot Studio
+model: HOPEJr Arm
+variant: null
+type: arm
+availability:
+  status: open_source
+  source: github_com_arm_readme
+  quote: HOPEJr is an open-source DIY Humanoid Robot with dexterous hands.
+sources:
+  github_com_arm_readme:
+    url: https://github.com/TheRobotStudio/HOPEJr/blob/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/README.md
+    type: vendor
+    retrieved: 2026-12-09
+  github_com_arm_bom:
+    url: https://github.com/TheRobotStudio/HOPEJr/blob/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/BOM.md
+    type: vendor
+    retrieved: 2026-12-09
+specs: {}
+actuators:
+  - actuator: feetech/scs0009
+    label: SCS0009 Feetech
+    where: 3x fingers w\ thumb, 4x thumb (hand)
+    count: 16
+    source: github_com_arm_bom
+    quote: "| SCS0009 Feetech     | 16       |"
+  - actuator: feetech/sts3250
+    label: STS3250 Feetech
+    where: 1x shoulder yaw, 1x elbow flex (arm)
+    count: 2
+    source: github_com_arm_bom
+    quote: "| STS3250 Feetech     | 2        |"
+  - actuator: feetech/sts3215-12v-st-3215-c018
+    label: STS3215 Feetech 12V
+    where: arm
+    count: 4
+    source: github_com_arm_bom
+    quote: "| STS3215 Feetech 12V | 4        |"
+  - label: SM8512BL Feetech
+    where: shoulder pitch (arm)
+    count: 1
+    source: github_com_arm_bom
+    quote: "| SM8512BL Feetech    | 1        |"
+documents:
+  - kind: repository
+    title: HOPEJr
+    url: https://github.com/TheRobotStudio/HOPEJr
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-09
+    note: The Arm folder holds the arm, hand, exoskeleton and glove; the Humanoid folder holds the earlier full-body design. GitHub reports no repository-wide licence; a LICENSE file sits in the Humanoid folder only.
+  - kind: model
+    title: arm.step
+    url: https://github.com/TheRobotStudio/HOPEJr/blob/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/STEP/arm.step
+    format: step
+    publisher: vendor
+    page: https://github.com/TheRobotStudio/HOPEJr/tree/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/STEP
+    retrieved: 2026-12-09
+  - kind: model
+    title: hand.step
+    url: https://github.com/TheRobotStudio/HOPEJr/blob/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/STEP/hand.step
+    format: step
+    publisher: vendor
+    page: https://github.com/TheRobotStudio/HOPEJr/tree/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/STEP
+    retrieved: 2026-12-09
+notes: "Scope: the arm with its hand, as built from the Arm folder's BOM ('BOM for HopeJr/Homunculus', section 'HopeJr', table 'Motors'). The teleoperation exoskeleton in the same BOM uses encoders, not motors, and is not part of this record; neither is the full humanoid in the repository's Humanoid folder, whose README mentions 'updates for new motors, Robstride 02' but publishes no motor list. CONFLICT on the shoulder motor: the BOM lists 'SM8512BL Feetech' x 1 for 'shoulder pitch (arm)', while the Arm README says 'the arm using a bulkier STS8215 to handle the extra load'. The BOM's model is the one listed; SM8512BL has no actuator record. The 12V STS3215 is joined to the 12V STS3215 record (ST-3215-C018); the BOM row says only 'STS3215 Feetech 12V' and links an Alibaba URL whose path reads 'SOARM100-Robotic-Arm-12V-30KG-STS3215' (the listing was not opened), so which 12V suffix is meant is not stated. Maker: the repository belongs to the GitHub account that links www.therobotstudio.com; its README credits the latest Arm work to Hugging Face. Rated loads, mass and DOF are not stated in the Arm README or BOM."
+aliases:
+  - HopeJr
+  - HOPEJr

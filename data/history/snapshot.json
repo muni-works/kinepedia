@@ -866,6 +866,24 @@
    "u": "https://www.cubemars.com/openexo-modular-exoskeleton-with-ak-robotic-actuators.html"
   }
  },
+ "actuator:damiao/dm-j10010l-2ec": {
+  "attributes.encoder": {
+   "v": "双编码器 dual encoder, single-turn absolute position at the output",
+   "u": "https://www.damiaokeji.com/index.php?c=show&id=106"
+  },
+  "specs.peak_torque_nm": {
+   "v": 120,
+   "u": "https://www.damiaokeji.com/index.php?c=show&id=106"
+  },
+  "specs.rated_torque_nm": {
+   "v": 40,
+   "u": "https://www.damiaokeji.com/index.php?c=show&id=106"
+  },
+  "transmission": {
+   "v": "unknown",
+   "u": ""
+  }
+ },
  "actuator:damiao/dm-j4310-2ec-v1-1": {
   "attributes.encoder": {
    "v": [
@@ -11465,6 +11483,28 @@
    "u": "https://www.realbotix.com/series-1"
   }
  },
+ "robot:roboparty/roboto-origin": {
+  "actuators[DM 4340P (48V)]": {
+   "v": "DM 4340P (48V)",
+   "u": "https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/assets/BOM_EN.md"
+  },
+  "actuators[damiao/dm-j10010l-2ec]": {
+   "v": "DM 10010L",
+   "u": "https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/assets/BOM_EN.md"
+  },
+  "availability": {
+   "v": "open_source",
+   "u": "https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/README.md"
+  },
+  "software[software/isaac-lab]": {
+   "v": "IsaacLab",
+   "u": "https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/README.md"
+  },
+  "software[software/mujoco]": {
+   "v": "MuJoCo",
+   "u": "https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/README.md"
+  }
+ },
  "robot:robotera/l7": {
   "availability": {
    "v": "preorder",
@@ -12117,6 +12157,38 @@
   "stock[https://www.roboticscenter.ai/store/product/dk1-bimanual/]": {
    "v": "backorder",
    "u": "https://www.roboticscenter.ai/store/product/dk1-bimanual/"
+  }
+ },
+ "robot:the-robot-studio/hopejr-arm": {
+  "actuators[SM8512BL Feetech]": {
+   "v": "SM8512BL Feetech",
+   "u": "https://github.com/TheRobotStudio/HOPEJr/blob/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/BOM.md"
+  },
+  "actuators[feetech/scs0009]": {
+   "v": "SCS0009 Feetech",
+   "u": "https://github.com/TheRobotStudio/HOPEJr/blob/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/BOM.md"
+  },
+  "actuators[feetech/sts3215-12v-st-3215-c018]": {
+   "v": "STS3215 Feetech 12V",
+   "u": "https://github.com/TheRobotStudio/HOPEJr/blob/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/BOM.md"
+  },
+  "actuators[feetech/sts3250]": {
+   "v": "STS3250 Feetech",
+   "u": "https://github.com/TheRobotStudio/HOPEJr/blob/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/BOM.md"
+  },
+  "availability": {
+   "v": "open_source",
+   "u": "https://github.com/TheRobotStudio/HOPEJr/blob/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/README.md"
+  }
+ },
+ "robot:the-robot-studio/so-101": {
+  "actuators[feetech/sts3215-7-4v-st-3215-c001]": {
+   "v": "STS3215 Servo 7.4V, 1/345 gear (C001)",
+   "u": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/README.md"
+  },
+  "availability": {
+   "v": "open_source",
+   "u": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/README.md"
   }
  },
  "robot:the-university-of-tokyo/mevion": {
@@ -14426,6 +14498,7 @@
    "u": "https://www.realbotix.com/about"
   }
  },
+ "vendor:roboparty": {},
  "vendor:robotera": {
   "facts.founded": {
    "v": "2023",
@@ -14616,6 +14689,7 @@
    "u": "https://www.szut.edu.cn/"
   }
  },
+ "vendor:the-robot-studio": {},
  "vendor:the-university-of-tokyo": {
   "facts.founded": {
    "v": "1877",
