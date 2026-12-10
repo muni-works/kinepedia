@@ -1,0 +1,187 @@
+schema_version: 0
+id: encos/ec-a3814-h14-107
+vendor: Encos
+model: EC-A3814-H14-107
+variant: null
+class: integrated_rotary
+transmission:
+  type: harmonic
+  source: encos_cn
+  quote: 第一代谐波系列
+  note: the vendor's breadcrumb puts this model in its first-generation harmonic series
+interfaces:
+  - can
+sources:
+  encos_cn:
+    url: https://www.encos.cn/productinfo/55392.html?templateId=6217
+    type: vendor
+    retrieved: 2026-12-09
+  aifitlab_com:
+    url: https://aifitlab.com/products/encos-ec-a3814-h14-107-motor
+    type: reseller
+    retrieved: 2026-12-09
+specs:
+  outer_diameter_mm:
+    - value: 53
+      kind: claimed
+      source: encos_cn
+      vendor_term: 直径 (diameter)
+      stated_unit: mm
+      quote: 直径：53mm
+    - value: 53
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size	53x78.5 mm
+      note: stated as "53x78.5 mm"; AIFITLAB spec table, EC-A3814-H14-107 listing
+  length_mm:
+    - value: 78.5
+      kind: claimed
+      source: encos_cn
+      vendor_term: 厚度 (thickness/length)
+      stated_unit: mm
+      quote: 厚度：78.5mm
+    - value: 78.5
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size	53x78.5 mm
+      note: stated as "53x78.5 mm"; AIFITLAB spec table, EC-A3814-H14-107 listing
+  rated_torque_nm:
+    - value: 15
+      kind: claimed
+      source: encos_cn
+      vendor_term: 额定堵转扭矩 (rated stall torque)
+      stated_unit: Nm
+      quote: 额定堵转扭矩：15Nm
+    - value: 20
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Torque
+      stated_unit: Nm
+      quote: Rated Torque	20 Nm
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+  peak_torque_nm:
+    - value: 60
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值扭矩 (peak torque)
+      stated_unit: Nm
+      quote: 峰值扭矩：60Nm
+    - value: 60
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Torque
+      stated_unit: Nm
+      quote: Peak Torque	60 Nm
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+  no_load_speed_rpm:
+    - value: 52
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值转速 (peak speed)
+      stated_unit: rpm
+      quote: 峰值转速：52rpm
+    - value: 52
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Speed
+      stated_unit: RPM
+      quote: Peak Speed	52 RPM
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+  mass_g:
+    - value: 434
+      kind: claimed
+      source: encos_cn
+      vendor_term: 重量 (weight)
+      stated_unit: g
+      quote: 重量：434g
+    - value: 434
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight	434 g
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+  gear_ratio:
+    - value: 107
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio	107
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage	48 V
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+  rated_current_a:
+    - value: 4
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Phase Current
+      stated_unit: A
+      quote: Rated Phase Current	4.0 A
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+  rated_speed_rpm:
+    - value: 47
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Speed
+      stated_unit: RPM
+      quote: Rated Speed	47 RPM
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+  peak_current_a:
+    - value: 10
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Phase Current
+      stated_unit: A
+      quote: Peak Phase Current	10 A
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+  torque_constant_nm_per_a:
+    - value: 4.2
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Torque Constant
+      stated_unit: Nm/A
+      quote: Torque Constant	4.2 Nm/A
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+  rated_power_w:
+    - value: 134.4
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Power
+      stated_unit: W
+      quote: Rated Power	134.4 W
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+  backlash_arcmin:
+    - value: 0.1667
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Backlash
+      stated_unit: arcsec
+      quote: Backlash	10 Arcsec
+      note: stated as "10 Arcsec"; converted from arcseconds (÷60); AIFITLAB spec table, EC-A3814-H14-107 listing
+  inertia_kg_m2:
+    - value: 0.000003
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: The Rotor Inertia Of The Motor
+      stated_unit: kg·mm²
+      quote: The Rotor Inertia Of The Motor	3 kgmm²
+      note: AIFITLAB spec table, EC-A3814-H14-107 listing
+prices:
+  - amount: 1375
+    currency: USD
+    source: aifitlab_com
+    quote: |-
+      Regular price
+      $1,375.00
+    note: AIFITLAB listing, base version (EC-A3814-H14-107 (CAN & Dual Encoder)), accessory kit 'NOT Include'; seen 2026-12-09
+notes: "Vendor breadcrumb '第一代谐波系列'. Vendor page read in a browser (the page is built by JavaScript); its spec-table image was not transcribed. Interface: AIFITLAB lists 'Communication Mode CAN'. CONFLICTS vendor vs AIFITLAB: rated torque 15 Nm (vendor 'rated stall torque') vs 20 Nm (AIFITLAB 'Rated Torque'). Size, weight and peak speed agree; peak torque agrees."

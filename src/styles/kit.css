@@ -79,6 +79,48 @@ a.k-card:hover .k-card-bar {
   border-color: var(--text);
   color: var(--text);
 }
+.k-chip.good {
+  border-color: var(--good);
+  color: var(--good);
+}
+/* an icon standing for a word in a table cell; the word stays for screen readers and as the tooltip */
+.k-ico {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 0;
+}
+.k-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.k-ico svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: square;
+}
+/* a chip or icon that filters its table */
+button[data-filter] {
+  cursor: pointer;
+  padding-block: 0;
+  background: none;
+}
+button.k-ico {
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+button[data-filter]:hover,
+button[data-filter]:focus-visible {
+  color: var(--sel);
+  border-color: var(--sel);
+}
 .k-chip.on {
   background: var(--text);
   border-color: var(--text);

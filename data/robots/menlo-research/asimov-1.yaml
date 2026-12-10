@@ -1,0 +1,158 @@
+schema_version: 0
+id: menlo-research/asimov-1
+vendor: Menlo Research
+model: Asimov 1
+variant: null
+type: humanoid
+availability:
+  status: open_source
+  source: github_com_readme
+  quote: Asimov is an open-source humanoid robot that you can build, train and customize.
+sources:
+  github_com_readme:
+    url: https://github.com/menloresearch/asimov-1/blob/ed233c1296268ceb38ffc59c6cc4eee3b6002f05/README.md
+    type: vendor
+    retrieved: 2026-12-09
+  docs_menlo_ai_parts:
+    url: https://docs.asimov.inc/asimov/1/build/assembly-preparations
+    page: https://docs.menlo.ai/asimov/1/assembly-preparations/self-source/select-release-and-bom
+    type: vendor
+    retrieved: 2026-12-09
+  github_com_electrical:
+    url: https://github.com/menloresearch/asimov-1/blob/ed233c1296268ceb38ffc59c6cc4eee3b6002f05/electrical/README.md
+    type: vendor
+    retrieved: 2026-12-09
+  github_com_sim_model:
+    url: https://github.com/menloresearch/asimov-1/blob/ed233c1296268ceb38ffc59c6cc4eee3b6002f05/sim-model/README.md
+    type: vendor
+    retrieved: 2026-12-09
+specs:
+  height_mm:
+    - value: 1200
+      kind: claimed
+      source: github_com_readme
+      vendor_term: Height
+      stated_unit: m
+      quote: "| Height | 1.2 m |"
+  mass_kg:
+    - value: 35
+      kind: claimed
+      source: github_com_readme
+      vendor_term: Weight
+      stated_unit: kg
+      quote: "| Weight | 35 kg |"
+  dof:
+    - value: 25
+      kind: claimed
+      source: github_com_readme
+      vendor_term: Degrees of Freedom
+      stated_unit: DOF
+      quote: "| Degrees of Freedom | 25 actuated |"
+      conditions:
+        note: 6 per leg, 5 per arm, 1 waist, 2 neck; the 27-DOF simulation model adds grippers
+prices:
+  - amount: 20000
+    currency: USD
+    source: github_com_readme
+    quote: "Everything you need to build Asimov 1, unassembled. Shipping now for $20,000."
+    seller: Menlo (menlo.ai)
+    availability: unknown
+    includes: DIY kit, unassembled; tools and hands are not included
+    note: An unassembled kit, not a finished robot. The same README also links "Pre-order the Asimov 1 DIY Kit", so whether the kit ships now or is on pre-order is not settled by the source. The maker's buy page (asimov.inc/asimov-1, read 2026-12-09) shows only "Order $499 deposit" in its text, no kit price.
+actuators:
+  - actuator: encos/ec-a6416-p2-25
+    label: EC-A6416-P2-25
+    where: left and right hip pitch, waist yaw
+    count: 3
+    source: docs_menlo_ai_parts
+    quote: "EC-A6416-P2-25 3 in total"
+  - actuator: encos/ec-a4310-p2-36
+    label: EC-A4310-P2-36
+    where: both ankles (A and B), elbows, wrists, neck yaw and neck pitch
+    count: 10
+    source: docs_menlo_ai_parts
+    quote: "EC-A4310-P2-36 10 in total"
+  - actuator: encos/ec-a5013-h17-100
+    label: EC-A5013-H17-100
+    where: left and right hip roll, left and right shoulder pitch
+    count: 4
+    source: docs_menlo_ai_parts
+    quote: "EC-A5013-H17-100 4 in total"
+  - actuator: encos/ec-a3814-h14-107
+    label: EC-A3814-H14-107
+    where: left and right hip yaw, left and right shoulder yaw
+    count: 4
+    source: docs_menlo_ai_parts
+    quote: "EC-A3814-H14-107 4 in total"
+  - actuator: encos/ec-a4315-p2-36
+    label: EC-A4315-P2-36
+    where: left and right knee, left and right shoulder roll
+    count: 4
+    source: docs_menlo_ai_parts
+    quote: "EC-A4315-P2-36 4 in total"
+chips:
+  - part: chips/raspberry-pi-5
+    label: Raspberry Pi 5
+    where: head; media and network
+    source: github_com_readme
+    quote: "| Onboard Compute | Raspberry Pi 5 (media + network) + Radxa CM5 (motion control) |"
+  - part: chips/radxa-cm5
+    label: Radxa CM5
+    where: motion control board
+    source: github_com_readme
+    quote: "| Onboard Compute | Raspberry Pi 5 (media + network) + Radxa CM5 (motion control) |"
+sensors:
+  - part: sensors/imu
+    label: LSM6DSV IMU
+    where: bottom of the motion control board
+    source: github_com_electrical
+    quote: The LSM6DSV IMU is located at the bottom of the MCB
+  - part: sensors/camera
+    label: 2MP monocular camera
+    where: head
+    source: github_com_readme
+    quote: "| Head | 2 DOF neck (neck yaw, neck pitch), stereo microphone array, 2MP monocular camera |"
+  - part: sensors/microphone-array
+    label: stereo microphone array
+    where: head
+    source: github_com_readme
+    quote: "| Head | 2 DOF neck (neck yaw, neck pitch), stereo microphone array, 2MP monocular camera |"
+software:
+  - part: software/mujoco
+    label: MuJoCo
+    where: simulation model
+    source: github_com_sim_model
+    quote: "Validated with [MuJoCo](https://mujoco.org/) 3.4.0."
+documents:
+  - kind: repository
+    title: "Asimov 1: Open-Source Humanoid Robot"
+    url: https://github.com/menloresearch/asimov-1
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-09
+    note: Mechanical CAD, electrical CAD, simulation model and a fabrication manifest. Hardware CERN-OHL-S-2.0, software GPL-2.0 per the README badges.
+  - kind: manual
+    title: Assemble Asimov 1
+    url: https://docs.asimov.inc/asimov/1/overview
+    format: html
+    publisher: vendor
+    page: https://github.com/menloresearch/asimov-1
+    retrieved: 2026-12-09
+  - kind: model
+    title: asimov_1_25dof.urdf
+    url: https://github.com/menloresearch/asimov-1/tree/main/sim-model/asimov_1_25dof/urdf
+    format: urdf
+    publisher: vendor
+    page: https://github.com/menloresearch/asimov-1/tree/main/sim-model
+    retrieved: 2026-12-09
+  - kind: model
+    title: asimov_1_25dof.xml
+    url: https://github.com/menloresearch/asimov-1/tree/main/sim-model/asimov_1_25dof/xml
+    format: mjcf
+    publisher: vendor
+    page: https://github.com/menloresearch/asimov-1/tree/main/sim-model
+    retrieved: 2026-12-09
+notes: "Maker name: the GitHub organisation that owns the repository is named 'Menlo Research' (api.github.com/orgs/menloresearch: \"Menlo Research builds Asimov, the world's most developer-friendly humanoid.\"), and asimov.inc/asimov-1 prints 'Built worldwide by the people at Menlo Research'. The README links to docs.menlo.ai, which now redirects to docs.asimov.inc; the redirected addresses are the ones cited. Actuator maker: neither the README nor the manual page names who makes the EC-A actuators; all five are joined to the Encos records by exact model number. Rated loads in the README (squat 5 kg; bicep curl 5 kg each arm, 15 kg peak) are per activity and are not recorded as a payload. Three of the five actuator types (EC-A5013-H17-100, EC-A3814-H14-107, EC-A4315-P2-36) have no actuator record yet. The README also names a 10 W 4 ohm speaker and a 6 DOF IMU in the torso."
+aliases:
+  - Asimov
+  - Asimov v1

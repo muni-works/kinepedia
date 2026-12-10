@@ -4,7 +4,7 @@
 // Row ids are record ids (actuator id, robot slug, vendor slug); chart points use the same ids,
 // which is how the chart fades what the filter bar hides.
 import { actuators, shortVendor, vendorSlug, vendors, vendorRecords, type Actuator } from "./data";
-import { robots, TYPE_LABEL, AVAILABILITY_WORD, AVAILABILITY_LABEL } from "./robots";
+import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_WORD, AVAILABILITY_LABEL } from "./robots";
 import { headline, nominalVoltages, topTorque, torqueDensity, fmt, isQdd, QDD_NOTE } from "./headline";
 import { lowestPrice, lowestUsd, money } from "./price";
 import { roundText } from "./round";
@@ -146,8 +146,8 @@ export const ROBOT_COLUMNS: Column[] = [
   { key: "vendor", label: "Vendor", role: "vendor", align: "text", sort: "asc" },
   { key: "name", label: "Robot", align: "text", role: "name" },
   { key: "price", label: "Price", unit: "from", align: "text", sort: "asc" },
-  { key: "type", label: "Type", align: "text", sort: "asc" },
-  { key: "status", label: "Status", align: "text", sort: "asc" },
+  { key: "type", label: "Type", align: "text", sort: "asc", filter: true },
+  { key: "status", label: "Status", align: "text", sort: "asc", filter: true },
   { key: "height", label: "Height", unit: "cm", sort: "desc" },
   { key: "mass", label: "Mass", unit: "kg", sort: "asc" },
   { key: "dof", label: "DOF", unit: "joints", sort: "desc", title: "Degrees of freedom" },
@@ -206,8 +206,8 @@ export const robotRows = (): Row[] =>
         vendor: r.vendor ? { text: vendor, href: vendorHref(r.vendor), title: vendor !== rec.vendor ? rec.vendor : undefined } : vendor,
         name: { text: r.name, href: robotHref(r.slug) },
         price: price ? money(price.amount, price.currency) : null,
-        type,
-        status: { chips: [word], live: status === "on_sale" ? [word] : [] },
+        type: { icon: TYPE_ICON[rec.type] ?? TYPE_ICON.other, text: type },
+        status: { chips: [word], live: status === "on_sale" ? [word] : [], good: status === "open_source" ? [word] : [] },
         height: num(height ? height.value / 10 : null),
         mass: num(mass?.value),
         dof: num(dof?.value),

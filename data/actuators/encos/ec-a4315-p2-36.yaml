@@ -1,0 +1,187 @@
+schema_version: 0
+id: encos/ec-a4315-p2-36
+vendor: Encos
+model: EC-A4315-P2-36
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+  source: encos_cn
+  quote: 第一代行星系列
+  note: the vendor's breadcrumb puts this model in its first-generation planetary series
+interfaces:
+  - can
+sources:
+  encos_cn:
+    url: https://www.encos.cn/productinfo/55373.html?templateId=6217
+    type: vendor
+    retrieved: 2026-12-09
+  aifitlab_com:
+    url: https://aifitlab.com/products/encos-ec-a4315-p2-36-motor
+    type: reseller
+    retrieved: 2026-12-09
+specs:
+  outer_diameter_mm:
+    - value: 56
+      kind: claimed
+      source: encos_cn
+      vendor_term: 直径 (diameter)
+      stated_unit: mm
+      quote: 直径：56mm
+    - value: 56
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size	56 x 69.5 mm
+      note: stated as "56 x 69.5 mm"; AIFITLAB spec table, EC-A4315-P2-36 listing
+  length_mm:
+    - value: 69.5
+      kind: claimed
+      source: encos_cn
+      vendor_term: 厚度 (thickness/length)
+      stated_unit: mm
+      quote: 厚度：69.5mm
+    - value: 69.5
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size	56 x 69.5 mm
+      note: stated as "56 x 69.5 mm"; AIFITLAB spec table, EC-A4315-P2-36 listing
+  rated_torque_nm:
+    - value: 15
+      kind: claimed
+      source: encos_cn
+      vendor_term: 额定堵转扭矩 (rated stall torque)
+      stated_unit: Nm
+      quote: 额定堵转扭矩：15Nm
+    - value: 25
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Torque
+      stated_unit: Nm
+      quote: Rated Torque	25 Nm
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  peak_torque_nm:
+    - value: 70
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值扭矩 (peak torque)
+      stated_unit: Nm
+      quote: 峰值扭矩：70Nm
+    - value: 75
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Torque
+      stated_unit: Nm
+      quote: Peak Torque	75 Nm
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  no_load_speed_rpm:
+    - value: 117
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值转速 (peak speed)
+      stated_unit: rpm
+      quote: 峰值转速：117rpm
+    - value: 117
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Speed
+      stated_unit: RPM
+      quote: Peak Speed	117 RPM
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  mass_g:
+    - value: 485
+      kind: claimed
+      source: encos_cn
+      vendor_term: 重量 (weight)
+      stated_unit: g
+      quote: 重量：485g
+    - value: 485
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight	485 g
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  gear_ratio:
+    - value: 36
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio	36
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage	48 V
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  rated_current_a:
+    - value: 10.22
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Phase Current
+      stated_unit: A
+      quote: Rated Phase Current	10.22 A
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  rated_speed_rpm:
+    - value: 109
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Speed
+      stated_unit: RPM
+      quote: Rated Speed	109 RPM
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  peak_current_a:
+    - value: 30
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Phase Current
+      stated_unit: A
+      quote: Peak Phase Current	30 A
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  torque_constant_nm_per_a:
+    - value: 2.8
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Torque Constant
+      stated_unit: Nm/A
+      quote: Torque Constant	2.8 Nm/A
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  rated_power_w:
+    - value: 397
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Power
+      stated_unit: W
+      quote: Rated Power	397 W
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  backlash_arcmin:
+    - value: 10
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Backlash	10 Arcmin
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+  inertia_kg_m2:
+    - value: 0.000025
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: The Rotor Inertia Of The Motor
+      stated_unit: kg·mm²
+      quote: The Rotor Inertia Of The Motor	25 kgmm²
+      note: AIFITLAB spec table, EC-A4315-P2-36 listing
+prices:
+  - amount: 750
+    currency: USD
+    source: aifitlab_com
+    quote: |-
+      Regular price
+      $750.00
+    note: AIFITLAB listing, base version (EC-A4315-P2-36 (CAN & Dual Encoder)), accessory kit 'NOT Include'; seen 2026-12-09
+notes: "Vendor breadcrumb '第一代行星系列'. Vendor page read in a browser (the page is built by JavaScript); its spec-table image was not transcribed. Interface: AIFITLAB lists 'Communication Mode CAN'. CONFLICTS vendor vs AIFITLAB: rated torque 15 Nm (vendor 'rated stall torque') vs 25 Nm (AIFITLAB 'Rated Torque'); peak torque 70 Nm vs 75 Nm. Size, weight and peak speed agree."

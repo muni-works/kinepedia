@@ -96,12 +96,24 @@ const cls = (c: Column) => [c.align === "text" && "l", c.role === "vendor" && "v
               )}
               {columns.map((c) => {
                 const v = r.cells[c.key];
+                // a filtering cell is a button; its row's data-<key> is the value it filters to
+                const Tag = c.filter ? "button" : "span";
+                const press = c.filter ? { type: "button", "data-filter": c.key, "aria-pressed": "false" } : {};
                 return (
                   <td class={cls(c)}>
                     {empty(v) ? (
                       <span class="k-z" title="not on record">·</span>
                     ) : typeof v === "object" && v && "chips" in v ? (
-                      v.chips.map((t) => <span class:list={["k-chip", { live: v.live?.includes(t) }]}>{t}</span>)
+                      v.chips.map((t) => (
+                        <Tag class:list={["k-chip", { live: v.live?.includes(t), good: v.good?.includes(t) }]} title={c.filter ? `Show only ${t}` : undefined} {...press}>
+                          {t}
+                        </Tag>
+                      ))
+                    ) : typeof v === "object" && v && "icon" in v ? (
+                      <Tag class="k-ico" title={c.filter ? `Show only ${v.text}` : v.text} {...press}>
+                        <svg viewBox="0 0 16 16" aria-hidden="true" set:html={v.icon} />
+                        <span class="k-sr">{v.text}</span>
+                      </Tag>
                     ) : typeof v === "object" && v && "links" in v ? (
                       <span class="k-links">
                         {v.links.map((l, i) => (
@@ -147,6 +159,22 @@ const cls = (c: Column) => [c.align === "text" && "l", c.role === "vendor" && "v
         const key = b.closest<HTMLElement>("th")!.dataset.sortKey!;
         table.dispatchEvent(new CustomEvent("kit:sort", { detail: { key }, bubbles: true }));
       }),
+    );
+    // a filtering cell sets its column's filter to its row's value; pressed again, it clears it
+    type State = { filters?: Record<string, unknown> };
+    const only = (key: string) => {
+      const f = (table as HTMLTableElement & { kitFilter?: State }).kitFilter?.filters?.[key];
+      return Array.isArray(f) && f.length === 1 ? String(f[0]) : null;
+    };
+    const value = (b: HTMLElement) => b.closest<HTMLElement>("tr")!.dataset[b.dataset.filter!] ?? "";
+    table.addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLElement>("button[data-filter]");
+      if (!b) return;
+      const key = b.dataset.filter!;
+      table.dispatchEvent(new CustomEvent("kit:set", { detail: { key, values: only(key) === value(b) ? [] : [value(b)] } }));
+    });
+    table.addEventListener("kit:filter", () =>
+      table.querySelectorAll<HTMLElement>("button[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(only(b.dataset.filter!) === value(b)))),
     );
   });
   document.querySelectorAll<HTMLElement>("[data-density-for]").forEach((tools) => {
