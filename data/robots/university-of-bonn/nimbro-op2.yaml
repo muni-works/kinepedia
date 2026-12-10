@@ -12,7 +12,7 @@ sources:
   ar5iv_arxiv_org:
     url: https://ar5iv.arxiv.org/html/1809.11144
     type: vendor
-    retrieved: 2026-11-30
+    retrieved: 2026-12-10
 specs:
   height_mm:
     - value: 1345
@@ -30,6 +30,15 @@ specs:
       quote: Being almost 135 cm tall and only 18 kg in weight
       conditions:
         note: abstract value; the spec table gives 17.5 kg
+  runtime_h:
+    - value: 0.25
+      kind: claimed
+      source: ar5iv_arxiv_org
+      vendor_term: Battery life
+      stated_unit: min
+      quote: Battery life 15 – 30 min
+      conditions:
+        note: stated as a range, 15–30 min; the lower end is stored
 chips:
   - part: chips/intel-nuc7i7bnh
     label: Intel NUC NUC7I7BNH

@@ -13,5 +13,50 @@ sources:
     url: https://enchanted.tools/robot
     type: vendor
     retrieved: 2026-11-30
-specs: {}
-notes: Mobile social character robot (Miroki/Miroka) with arms and head; sold via quote/resellers ('ORDER YOUR MIROKAÏ' on buy page). No specs on static pages.
+  enchanted_tools_buy_data:
+    url: https://enchanted.tools/_nuxt/static/1794934692/buy-mirokai/payload.js
+    type: vendor
+    retrieved: 2026-12-10
+    page: https://enchanted.tools/buy-mirokai
+specs:
+  height_mm:
+    - value: 1230
+      kind: claimed
+      source: enchanted_tools_buy_data
+      vendor_term: stands
+      stated_unit: m
+      quote: A Mirokaï robot stands ... 1.23 m (4 ft 0.4 in)
+  mass_kg:
+    - value: 32
+      kind: claimed
+      source: enchanted_tools_buy_data
+      vendor_term: weighs
+      stated_unit: kg
+      quote: tall and weighs ... 32 kg (70.5 lb)
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: enchanted_tools_buy_data
+      vendor_term: combined carrying capacity
+      stated_unit: kg
+      quote: for a combined carrying capacity of 3 kg (6.6 lb)
+      conditions:
+        note: carried in its designated handles, up to 1.5 kg per hand
+  runtime_h:
+    - value: 3
+      kind: claimed
+      source: enchanted_tools_buy_data
+      vendor_term: battery life
+      stated_unit: hours
+      quote: The Mirokaï run for up to 3 hours for a 45 minute charge.
+      conditions:
+        note: stated as up to 3 hours; the FAQ adds they can be used while charging
+prices:
+  - amount: 50000
+    currency: EUR
+    source: enchanted_tools_buy_data
+    quote: The public price is 50,000€.
+    seller: Enchanted Tools
+    availability: unknown
+    note: Maker's stated public price, from the buy page's FAQ data. The same FAQ says a monthly maintenance subscription applies after purchase, and customisation starts at €5,000; neither is included.
+notes: "Mobile social character robot (Miroki/Miroka) with arms and head; ordered through a contact form ('ORDER YOUR MIROKAÏ' on the buy page). Specs and price: from the FAQ in the buy page's own page data (enchanted.tools/_nuxt/static/1794934692/buy-mirokai/payload.js, read 2026-12-10). The live buy page did not display that FAQ when opened in a browser on 2026-12-10, so the values are the maker's published data rather than visible page text; the payload path carries a build number and will move when the site is rebuilt. The 'robot' page itself states no numbers."

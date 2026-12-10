@@ -16,7 +16,7 @@ sources:
   ai_robotis_com_hardware:
     url: https://ai.robotis.com/omx/hardware_omx.html
     type: vendor
-    retrieved: 2026-12-07
+    retrieved: 2026-12-10
   ai_robotis_com_introduction:
     url: https://ai.robotis.com/omx/introduction_omx.html
     type: vendor
@@ -56,6 +56,15 @@ specs:
       quote: Weight 360 g 560 g
       conditions:
         note: leader
+  payload_kg:
+    - value: 0.1
+      kind: claimed
+      source: ai_robotis_com_hardware
+      vendor_term: Payload
+      stated_unit: g
+      quote: "Payload Full reach : 100g , Normal reach : 250g"
+      conditions:
+        note: follower (OMX-F), at full reach; the page gives 250 g at normal reach
 prices:
   - amount: 444
     currency: EUR

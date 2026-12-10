@@ -21,8 +21,20 @@ sources:
     url: https://web.noetixrobotics.com/docs/%E9%80%9A%E7%94%A8%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA/E1%20%E7%BB%BC%E5%90%88%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3
     type: vendor
     retrieved: 2026-12-07
+  web_noetixrobotics_com_en:
+    url: https://web.noetixrobotics.com/docs/en/%E9%80%9A%E7%94%A8%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA/E1%20%E7%BB%BC%E5%90%88%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3
+    type: vendor
+    retrieved: 2026-12-10
 specs:
   mass_kg:
+    - value: 40
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Weight with battery
+      stated_unit: kg
+      quote: Weight with battery Approx. 40 kg
+      conditions:
+        note: approximate, with battery; the reseller listing gives 36 kg
     - value: 36
       kind: claimed
       source: aifitlab_com
@@ -36,6 +48,40 @@ specs:
       vendor_term: Max Arm Payload
       stated_unit: kg
       quote: Max Arm Payload 5kg 5kg
+  height_mm:
+    - value: 1400
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Height, Width and Thickness (Standing)
+      stated_unit: mm
+      quote: Height, Width and Thickness (Standing) 1400mm*485mm*320mm
+      conditions:
+        note: standing; same for E1 and E1 Education Edition
+  dof:
+    - value: 23
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: degrees of freedom (DoF) in total
+      stated_unit: DoF
+      quote: E1 consists of an upper body and a lower body, with 23 degrees of freedom (DoF) in total.
+      conditions:
+        note: "6 per leg, 5 per arm, 1 waist; the parameter table gives 'Total DoF 23~28' for both editions without saying what the extra 5 are"
+  runtime_h:
+    - value: 3
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Battery life
+      stated_unit: H
+      quote: Battery life 3~4H 3~4H
+      conditions:
+        note: stated as 3~4 H for both editions; lower bound recorded
+  peak_joint_torque_nm:
+    - value: 150
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Maximum joint torque
+      stated_unit: N.m
+      quote: Maximum joint torque 150N.m 150N.m
 prices:
   - amount: 20500
     currency: USD
@@ -98,4 +144,4 @@ software:
     where: SDK middleware
     source: web_noetixrobotics_com
     quote: 'dds采用的是 CYCLONEDDS 0.11.0'
-notes: Legged (bipedal; 6 DoF per leg, 5 or 7 per arm). Reseller lists dimensions as '136mm/47mm/29mm' (apparently cm), so height not recorded.
+notes: "Legged (bipedal; 6 DoF per leg, 5 or 7 per arm). Reseller lists dimensions as '136mm/47mm/29mm' (apparently cm), so the reseller height is not recorded. Height, weight, DoF, run time and joint torque from NOETIX's English usage document (web.noetixrobotics.com/docs/en/, read 2026-12-10), which gives the same values for E1 and E1 Education Edition."

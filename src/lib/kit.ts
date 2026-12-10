@@ -10,7 +10,7 @@ import { lowestPrice, money } from "./price";
 import { roundText } from "./round";
 import { SPECS, SPEC_GROUPS } from "./specs";
 import { actuatorHref, robotHref, slugify, termHref } from "./routes";
-import robotImages from "../data/robot-images.json";
+import { robotPhoto } from "./robot-photos";
 
 // ---------- shared ----------
 
@@ -140,8 +140,6 @@ export const actuatorTile = (a: Actuator, opts: { specs?: TileSpec[]; note?: str
   return { name: vendor ? `${shortVendor(a.vendor)} ${model}` : model, href: actuatorHref(a.id), specs: specs.map(value), note };
 };
 
-type Photo = { src: string };
-const photos = robotImages as unknown as Record<string, Photo>;
 
 /** a robot as a card tile: photo, price from, and height, mass and joints where on record */
 export const robotTile = (r: Robot): RobotTile => {
@@ -152,7 +150,7 @@ export const robotTile = (r: Robot): RobotTile => {
   const dof = spec("dof");
   const price = lowestPrice(rec?.prices);
   const meta = [height && `${roundText(height.value / 10)} cm`, mass && `${roundText(mass.value)} kg`, dof && `${roundText(dof.value)} DOF`].filter(Boolean).join(" · ");
-  return { name: r.name, href: robotHref(r.slug), photo: photos[r.slug]?.src ?? null, price: price ? money(price.amount, price.currency) : null, meta };
+  return { name: r.name, href: robotHref(r.slug), photo: robotPhoto(r.slug)?.src ?? null, price: price ? money(price.amount, price.currency) : null, meta };
 };
 
 // ---------- DataTable ----------

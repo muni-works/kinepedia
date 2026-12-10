@@ -12,7 +12,7 @@ sources:
   ar5iv_labs_arxiv_org:
     url: https://ar5iv.labs.arxiv.org/html/2010.09308
     type: vendor
-    retrieved: 2026-11-30
+    retrieved: 2026-12-10
 specs:
   height_mm:
     - value: 1350
@@ -37,6 +37,24 @@ specs:
       quote: The robot is equipped with 34 actuators, organized into 18 joints
       conditions:
         note: 34 actuators drive 18 joints
+  runtime_h:
+    - value: 0.333
+      kind: claimed
+      source: ar5iv_labs_arxiv_org
+      vendor_term: Battery life
+      stated_unit: min
+      quote: Battery life 20 – 40 min
+      conditions:
+        note: stated as a range, 20–40 min; the lower end (20 min) is stored
+  walking_speed_m_s:
+    - value: 0.67
+      kind: claimed
+      source: ar5iv_labs_arxiv_org
+      vendor_term: maximum walking speed
+      stated_unit: m/s
+      quote: The maximum walking speed that the robot was able to achieve without falling a single time was 0.67 m / s
+      conditions:
+        note: the authors' own trials on artificial grass, average of four trials per speed
 chips:
   - part: chips/intel-core-i7
     label: Intel Core i7-8700T

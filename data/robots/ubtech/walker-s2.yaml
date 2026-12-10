@@ -17,7 +17,56 @@ sources:
     url: https://www.ubtrobot.com/en/humanoid/products/walker-s2
     type: vendor
     retrieved: 2026-11-30
+  a_storyblok_com_manual:
+    url: https://a.storyblok.com/f/298593/x/3ca9617eee/walker-s2-product-manual1011.pdf
+    type: vendor
+    retrieved: 2026-12-10
+  funduinoshop_com_intro:
+    url: https://funduinoshop.com/media/pdf/ce/e7/5a/UBTECH_Industrial_Humanoid_Robot_Walker_S2_Introduction_631b03ee-d4da-4c4f-8acd-90a1335a2f76.pdf
+    type: vendor
+    retrieved: 2026-12-10
 specs:
+  height_mm:
+    - value: 1760
+      kind: claimed
+      source: a_storyblok_com_manual
+      vendor_term: Height
+      stated_unit: cm
+      quote: Height 176cm
+  mass_kg:
+    - value: 70
+      kind: claimed
+      source: a_storyblok_com_manual
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 70kg (excluding dexterous hand)
+      conditions:
+        note: excluding the dexterous hands
+  dof:
+    - value: 52
+      kind: claimed
+      source: funduinoshop_com_intro
+      vendor_term: of DOF
+      stated_unit: DOF
+      quote: 52 of DOF
+      conditions:
+        note: the same sheet gives 11 DOF per hand, so the 52 appears to count the dexterous hands; the product manual gives no total (6 per leg, 7 per arm excluding hands, 2 waist, 2 head)
+  walking_speed_m_s:
+    - value: 2
+      kind: claimed
+      source: funduinoshop_com_intro
+      vendor_term: Walking
+      stated_unit: m/s
+      quote: Walking 2m/s
+  runtime_h:
+    - value: 2.5
+      kind: claimed
+      source: a_storyblok_com_manual
+      vendor_term: Comprehensive Range
+      stated_unit: h
+      quote: Comprehensive Range 2.5h
+      conditions:
+        note: the manual's 'Comprehensive Range'; read as run time per charge (the robot also swaps its own batteries)
   payload_kg:
     - value: 15
       kind: claimed
@@ -40,4 +89,4 @@ models:
     label: Co-Agent
     source: ubtrobot_com
     quote: 'UBTECH''s Self-developed Co-Agent The World''s First Industrial Agent for Humanoid Robot'
-notes: "Legged (bipedal) industrial humanoid. Sold B2B by contract (press release: orders exceeding 800 million yuan); no public list price. Spec table on the vendor page is rendered by JavaScript, so only the payload claim is quotable."
+notes: "Legged (bipedal) industrial humanoid. Sold B2B by contract (press release: orders exceeding 800 million yuan); no public list price. The vendor page's 'Product Specifications' block is an image of the robot with labelled parts and no numbers. Height, weight and run time are from UBTECH's 'Walker S2 Product Manual' (section 3.3 Specification Parameters), a PDF hosted on a.storyblok.com in the same space as the Dobot manuals already cited elsewhere; DoF and walking speed are from UBTECH's 'Industrial Humanoid Robot Walker S2 Introduction' sheet, a PDF hosted by the reseller funduinoshop.com (the document is UBTECH's own; the host is a reseller). Both read 2026-12-10. No reseller price is recorded: RobotShop lists the robot but refuses automated fetches (docs/fetching.md), so it wasn't read."

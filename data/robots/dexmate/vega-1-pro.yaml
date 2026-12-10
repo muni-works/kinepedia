@@ -25,6 +25,10 @@ sources:
     url: https://cdn.sanity.io/files/b8xzly2c/production/56e18905248095f153b2aac9b1dee64c733db286.pdf
     type: vendor
     retrieved: 2026-12-07
+  shop_dexmate_com:
+    url: https://shop.dexmate.com/products/vega
+    type: vendor
+    retrieved: 2026-12-10
 specs:
   mass_kg:
     - value: 135
@@ -58,6 +62,14 @@ specs:
       vendor_term: Runtime
       stated_unit: hrs
       quote: Runtime 20 hrs of operation
+prices:
+  - amount: 75000
+    currency: USD
+    source: shop_dexmate_com
+    quote: Vega 1 Pro $75,000.00
+    seller: Dexmate (shop.dexmate.com)
+    availability: in_stock
+    note: "The page says the price excludes end effectors ('The price listed here does not include any end effector like grippers'); taxes and freight are quoted at checkout. 'Delivery Estimate: Around 4 weeks from order confirmation.'"
 chips:
   - part: chips/jetson-thor
     label: NVIDIA Jetson AGX Thor
@@ -139,4 +151,4 @@ documents:
     publisher: vendor
     retrieved: 2026-12-01
     note: vega_1p folder (Vega 1 Pro variants with/without wrist FT sensor, gripper or F5D6 hands). Product page links the repo root. Found via https://www.dexmate.ai/product/vega-1-pro, which shows the link only with JavaScript or as a relative path.
-notes: Wheeled (omnidirectional) humanoid, US vendor. Price not on static page (shop blocks automated fetch).
+notes: "Wheeled (omnidirectional) humanoid, US vendor. Price from Dexmate's own store (shop.dexmate.com/products/vega, linked from the product page's 'Order Now'), read 2026-12-10. Standing height is not stated: the product page gives only the folded size (0.66 m high) and 'Max height (arms raised) 8 ft 2.6 in (2.50 m)', neither of which is a standing height, so height is left empty."

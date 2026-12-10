@@ -21,8 +21,20 @@ sources:
     url: https://web.noetixrobotics.com/docs/%E9%80%9A%E7%94%A8%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA/N2%20%E7%BB%BC%E5%90%88%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3
     type: vendor
     retrieved: 2026-12-07
+  web_noetixrobotics_com_en:
+    url: https://web.noetixrobotics.com/docs/en/%E9%80%9A%E7%94%A8%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA/N2%20%E7%BB%BC%E5%90%88%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3
+    type: vendor
+    retrieved: 2026-12-10
 specs:
   height_mm:
+    - value: 1140
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Height, Width and Thickness (Standing)
+      stated_unit: mm
+      quote: Height, Width and Thickness (Standing) 1140mm*491.38mm*280mm
+      conditions:
+        note: standing; the reseller listing gives 1180 mm
     - value: 1180
       kind: claimed
       source: aifitlab_com
@@ -32,6 +44,14 @@ specs:
   mass_kg:
     - value: 30
       kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Weight with battery
+      stated_unit: kg
+      quote: Weight with battery Approx 30kg
+      conditions:
+        note: approximate, with battery
+    - value: 30
+      kind: claimed
       source: aifitlab_com
       vendor_term: Total Weight
       stated_unit: kg
@@ -39,10 +59,45 @@ specs:
   payload_kg:
     - value: 5
       kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Continuous walking load capacity
+      stated_unit: kg
+      quote: Continuous walking load capacity Approx. 5 kg
+      conditions:
+        note: load carried while walking, approximate
+    - value: 5
+      kind: claimed
       source: aifitlab_com
       vendor_term: Max Arm Payload
       stated_unit: kg
       quote: Max Arm Payload 5kg 5kg
+  dof:
+    - value: 18
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Total DOF
+      stated_unit: DOF
+      quote: Total DOF 18
+      conditions:
+        note: "5 per leg, 4 per arm; one value for N2 and N2 EDU"
+  runtime_h:
+    - value: 2
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Battery life
+      stated_unit: H
+      quote: Battery life 2~3H
+      conditions:
+        note: stated as 2~3 H; lower bound recorded
+  peak_joint_torque_nm:
+    - value: 150
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Max knee-joint torque
+      stated_unit: N.m
+      quote: Max knee-joint torque 150N.m
+      conditions:
+        note: knee joint
 prices:
   - amount: 18000
     currency: USD
@@ -112,4 +167,4 @@ documents:
     page: https://rbtx.com/en-US/components/humanoid/noetix-robotics-n2
     retrieved: 2026-12-01
     note: ZIP containing n2_0207_1.stp (STEP, about 35 MB). Hosted on the RBTX marketplace CDN; the RBTX page answers plain HTTP clients with a JS challenge (HTTP 202), link confirmed in a browser.
-notes: Legged (bipedal). Vendor site is JavaScript-only; reseller listing. DOF per leg 5, per arm 4 (no total stated). Battery 48v 7Ah (no Wh).
+notes: "Legged (bipedal). Vendor product site is JavaScript-only; specs from NOETIX's English usage document (web.noetixrobotics.com/docs/en/, read 2026-12-10), whose parameter table gives one value across N2 and N2 EDU for each spec recorded here, listed ahead of the reseller's. The vendor height (1140 mm) differs from the reseller's 1180 mm. Battery 48v 7Ah (no Wh)."

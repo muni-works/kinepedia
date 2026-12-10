@@ -20,9 +20,19 @@ sources:
   robotera_com:
     url: https://www.robotera.com/en/#/product/Q5
     type: vendor
-    retrieved: 2026-12-07
+    retrieved: 2026-12-10
 specs:
   height_mm:
+    - value: 1650
+      kind: claimed
+      source: robotera_com
+      vendor_term: Overall Dimensions (Standing)
+      stated_unit: mm
+      quote: |-
+        Overall Dimensions (Standing)
+        582*519*1650 mm
+      conditions:
+        note: standing, as the third of 582*519*1650 mm
     - value: 1650
       kind: claimed
       source: aifitlab_com
@@ -32,11 +42,27 @@ specs:
   mass_kg:
     - value: 70
       kind: claimed
+      source: robotera_com
+      vendor_term: Weight
+      stated_unit: KG
+      quote: |-
+        Weight
+        70 KG
+    - value: 70
+      kind: claimed
       source: aifitlab_com
       vendor_term: Weight
       stated_unit: Kg
       quote: Weight 70 Kg Arm Span 1380 mm
   dof:
+    - value: 44
+      kind: claimed
+      source: robotera_com
+      vendor_term: DoF(Degree of Freedom)
+      stated_unit: DoF
+      quote: |-
+        DoF(Degree of Freedom)
+        44
     - value: 44
       kind: claimed
       source: aifitlab_com
@@ -46,6 +72,16 @@ specs:
   payload_kg:
     - value: 10
       kind: claimed
+      source: robotera_com
+      vendor_term: Max Dual-Arm Payload
+      stated_unit: KG
+      quote: |-
+        Max Dual-Arm Payload
+        10 KG
+      conditions:
+        note: both arms together, max
+    - value: 10
+      kind: claimed
       source: aifitlab_com
       vendor_term: Max Dual-Arm Payload
       stated_unit: kg
@@ -53,6 +89,16 @@ specs:
       conditions:
         note: dual-arm
   runtime_h:
+    - value: 4
+      kind: claimed
+      source: robotera_com
+      vendor_term: Load Runtime
+      stated_unit: hours
+      quote: |-
+        Load Runtime
+        > 4 hours
+      conditions:
+        note: stated as more than 4 hours, under load
     - value: 4
       kind: claimed
       source: aifitlab_com
@@ -83,4 +129,4 @@ software:
     label: EraAI Platform
     source: robotera_com
     quote: 'EraAI Platform: end to end embodied AI platform'
-notes: Wheeled-base humanoid upper body (service robot). Vendor site is JavaScript-only; all data from a reseller listing.
+notes: "Wheeled-base humanoid upper body (service robot). Vendor site is built by JavaScript; its specs were read in a browser on 2026-12-10 (quotes logged for the rendered-page check) and are listed ahead of the reseller's. Price from a reseller listing; the vendor page shows none."

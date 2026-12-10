@@ -24,12 +24,30 @@ sources:
   arxiv_org_pdf:
     url: https://arxiv.org/pdf/2304.13705
     type: vendor
-    retrieved: 2026-12-07
+    retrieved: 2026-12-10
   arxiv_org:
     url: https://arxiv.org/abs/2304.13705
     type: vendor
     retrieved: 2026-12-07
-specs: {}
+specs:
+  dof:
+    - value: 14
+      kind: claimed
+      source: arxiv_org_pdf
+      vendor_term: DoF in total
+      stated_unit: DoF
+      quote: joint positions for two robot arms (7+7=14 DoF in total)
+      conditions:
+        note: two follower arms, 7 each (6-DoF ViperX arm + gripper); the leader arms are not counted
+  payload_kg:
+    - value: 0.75
+      kind: claimed
+      source: arxiv_org_pdf
+      vendor_term: working payload
+      stated_unit: g
+      quote: The ViperX arm used has a working payload of 750g
+      conditions:
+        note: per follower arm (ViperX 6-DoF), as the paper states it
 sensors:
   - part: sensors/logitech-c922x
     label: Logitech C922x webcams

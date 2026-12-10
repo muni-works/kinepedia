@@ -12,7 +12,7 @@ sources:
   pal_robotics_com:
     url: https://pal-robotics.com/robot/kangaroo/
     type: vendor
-    retrieved: 2026-11-30
+    retrieved: 2026-12-10
   pal_robotics_com_2:
     url: https://pal-robotics.com/datasheet/kangaroo/
     type: vendor
@@ -59,6 +59,24 @@ specs:
       vendor_term: autonomy
       stated_unit: hrs
       quote: 15 Ah Battery 3 hrs autonomy
+  payload_kg:
+    - value: 7
+      kind: claimed
+      source: pal_robotics_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: 4 DoF Arms 7 kg Payload
+      conditions:
+        note: per arm, fully extended, with the 4 DoF arm option; the page gives 5 kg (5 DoF arms) and 3 kg (7 DoF arms), and 30 / 28 / 25 kg for bi-manual manipulation
+  battery_wh:
+    - value: 976
+      kind: claimed
+      source: pal_robotics_com
+      vendor_term: Battery
+      stated_unit: Wh
+      quote: 15Ah, 63V. 976Wh
+      conditions:
+        note: the datasheet prints this as '976 Ah'; the robot page's 976Wh matches 15 Ah at 63 V
 chips:
   - part: chips/intel-core-i7
     label: Intel i7
@@ -151,4 +169,4 @@ documents:
     page: https://pal-robotics.com/robot/kangaroo/
     retrieved: 2026-12-01
     note: Stable link that redirects to the current PDF (Datasheet_ENG_KANGAROO-2026.pdf, 2 pages, May 2026).
-notes: Legged biped research platform with configurable arms; quote-only.
+notes: "Legged biped research platform with configurable arms; quote-only: the robot page offers 'Request a quote' and shows no price (checked 2026-12-10)."

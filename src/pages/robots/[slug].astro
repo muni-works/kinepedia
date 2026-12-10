@@ -30,7 +30,7 @@ import Datasheet from "../../components/kit/Datasheet.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import ActuatorPreview from "../../components/ActuatorPreview.astro";
 import Plate from "../../components/Plate.astro";
-import robotImages from "../../data/robot-images.json";
+import { robotPhoto } from "../../lib/robot-photos";
 
 export function getStaticPaths() {
   return robots.map((r) => ({ params: { slug: r.slug }, props: { robot: r } }));
@@ -39,7 +39,7 @@ export function getStaticPaths() {
 const { robot } = Astro.props as { robot: Robot };
 // every robot with a page has a record (lib/robots)
 const rec = robot.record!;
-const photo = (robotImages as Record<string, { src: string; page: string }>)[robot.slug];
+const photo = robotPhoto(robot.slug);
 const plate = plateOf(robot.slug);
 const vendorName = shortVendor(rec.vendor);
 

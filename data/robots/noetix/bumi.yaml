@@ -21,8 +21,20 @@ sources:
     url: https://web.noetixrobotics.com/docs/
     type: vendor
     retrieved: 2026-12-07
+  web_noetixrobotics_com_en:
+    url: https://web.noetixrobotics.com/docs/en/
+    type: vendor
+    retrieved: 2026-12-10
 specs:
   height_mm:
+    - value: 980
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Height, Width and Thickness (Standing)
+      stated_unit: cm
+      quote: Height, Width and Thickness (Standing) 98cm*35cm*20cm
+      conditions:
+        note: standing; the reseller listing gives 940 mm
     - value: 940
       kind: claimed
       source: aifitlab_com
@@ -34,6 +46,14 @@ specs:
   mass_kg:
     - value: 17
       kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Weight with battery
+      stated_unit: kg
+      quote: Weight with battery Approximately 17kg
+      conditions:
+        note: approximate, with battery
+    - value: 17
+      kind: claimed
       source: aifitlab_com
       vendor_term: Total Weight
       stated_unit: kg
@@ -41,11 +61,27 @@ specs:
   dof:
     - value: 21
       kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Total DoF
+      stated_unit: DoF
+      quote: Total DoF 21
+      conditions:
+        note: "6 per leg, 4 per arm, 1 waist"
+    - value: 21
+      kind: claimed
       source: aifitlab_com
       vendor_term: Total Degrees of Freedom (DoF)
       stated_unit: DoF
       quote: Total Degrees of Freedom (DoF) 21 21 21 21 21 21 21
   peak_joint_torque_nm:
+    - value: 70
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Maximum joint torque
+      stated_unit: N.m
+      quote: Maximum joint torque 70N.m
+      conditions:
+        note: the reseller listing gives 50 N·m
     - value: 50
       kind: claimed
       source: aifitlab_com
@@ -53,6 +89,14 @@ specs:
       stated_unit: N.m
       quote: Knee Joint Max Torque 50 N.m 50 N.m 50 N.m 50 N.m 50 N.m 50 N.m 50 N.m
   runtime_h:
+    - value: 2
+      kind: claimed
+      source: web_noetixrobotics_com_en
+      vendor_term: Battery life
+      stated_unit: H
+      quote: Battery life 2~3H
+      conditions:
+        note: stated as 2~3 H; lower bound recorded
     - value: 2
       kind: claimed
       source: aifitlab_com
@@ -161,4 +205,4 @@ software:
     label: '手机APP'
     source: web_noetixrobotics_com
     quote: '手机APP 有 OTA升级 有'
-notes: Legged (bipedal), child-size consumer humanoid. Reseller prices are far above the widely reported CNY 9,998 domestic launch price (not verified from a static vendor source).
+notes: Legged (bipedal), child-size consumer humanoid. Specs from NOETIX's English 'Bumi Comprehensive Usage Document' (web.noetixrobotics.com/docs/en/, read 2026-12-10), listed ahead of the reseller's; the vendor's height (98 cm), weight and peak joint torque (70 N.m) differ from the reseller's. The same docs have a separate 'Boomy' document with other figures (97 cm, about 20.5 kg); it is not used here, since the docs don't say Boomy and Bumi are the same robot. Reseller prices are far above the widely reported CNY 9,998 domestic launch price (not verified from a static vendor source).

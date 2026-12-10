@@ -16,8 +16,26 @@ sources:
   pmc_ncbi_nlm_nih_gov:
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11654697/
     type: vendor
-    retrieved: 2026-12-07
-specs: {}
+    retrieved: 2026-12-10
+specs:
+  mass_kg:
+    - value: 4.4
+      kind: claimed
+      source: pmc_ncbi_nlm_nih_gov
+      vendor_term: total mass of the robotic exoskeleton system
+      stated_unit: kg
+      quote: The total mass of the robotic exoskeleton system is 4.4 kg including all electronics, weighing 1.4 kg.
+      conditions:
+        note: bilateral system, electronics included (the electronics alone weigh 1.4 kg)
+  peak_joint_torque_nm:
+    - value: 15
+      kind: claimed
+      source: pmc_ncbi_nlm_nih_gov
+      vendor_term: peak torque
+      stated_unit: Nm
+      quote: 9 and 15 Nm as the max continuous and the peak torque, respectively
+      conditions:
+        note: knee flexion/extension; 9 Nm is the stated max continuous torque
 chips:
   - part: chips/ni-myrio
     label: NI myRIO

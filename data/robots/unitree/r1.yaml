@@ -94,6 +94,15 @@ specs:
       vendor_term: Battery Life
       stated_unit: h
       quote: Battery Life About 1h About 1h About 1h
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: support_unitree_com_about
+      vendor_term: Max Arm Payload
+      stated_unit: kg
+      quote: Max Arm Payload [1] | Approx. 3~5kg | Approx. 3~5kg | Approx. 3~5kg
+      conditions:
+        note: stated as approx. 3~5kg for R1 AIR, R1 and R1 EDU; the page adds that it varies with arm extension posture
 prices:
   - amount: 4900
     currency: USD
@@ -212,4 +221,4 @@ documents:
     page: https://rbtx.de/en-GB/components/humanoid/unitree-r1-base-humanoid-robot-r1-basic
     retrieved: 2026-12-01
     note: 2-page datasheet written by the reseller RBTX (2026-09) for the R1 base version, not by Unitree.
-notes: Legged (bipedal). Vendor table row 'Maximum Torque of Arm Joint' gives 'About 3~5kg' (a payload in kg, mislabelled) so neither torque nor payload recorded.
+notes: Legged (bipedal). Vendor table row 'Maximum Torque of Arm Joint' gives 'About 3~5kg' (a payload in kg, mislabelled), so no joint torque is recorded; payload is taken from the support page's 'Max Arm Payload' row instead.

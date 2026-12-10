@@ -57,6 +57,15 @@ specs:
       quote: DoF* 25
       conditions:
         note: base unit only; excludes hands (up to 12 DoF each)
+  runtime_h:
+    - value: 2.5
+      kind: claimed
+      source: neurarobotics_px_media
+      vendor_term: Motion Endurance (h)
+      stated_unit: h
+      quote: "4.6 km/h 2.9 mph 2.5"
+      conditions:
+        note: the datasheet's 'Motion Endurance (h)' cell; its 'Operating Time (h)' cell says 24/7
 prices:
   - amount: 19999
     currency: EUR

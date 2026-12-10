@@ -39,6 +39,15 @@ specs:
       vendor_term: Speed
       stated_unit: km/h
       quote: 5 km/h 3.1 mph
+  payload_kg:
+    - value: 10
+      kind: claimed
+      source: neurarobotics_px_media
+      vendor_term: Payload*
+      stated_unit: kg
+      quote: "10–100 kg 22–220 lbs"
+      conditions:
+        note: stated as 10–100 kg, 'application-dependent and influenced by payload location, end effector, and robot configuration'; lower bound recorded
 prices:
   - amount: 98000
     currency: EUR
@@ -91,4 +100,4 @@ documents:
     page: https://neura-robotics.com/product/4ne1-reservation/
     retrieved: 2026-12-01
     note: 4NE1 Gen 3.5, 2 pages.
-notes: Full-size legged humanoid.
+notes: "Full-size legged humanoid. DoF: the Gen 3.5 datasheet (V6, read 2026-12-10) gives only 'Own Hands (DoF*) 12', the hands' count, and no whole-robot total, so dof is left empty. Its 'Operating Time (h)' is given as 24/7, not a number of hours."

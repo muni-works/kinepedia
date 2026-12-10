@@ -11,9 +11,8 @@ import { ROBOT_SPECS, ROBOT_SPEC_GROUPS } from "../../../lib/kit";
 import { lowestPrice, lowestUsd, money } from "../../../lib/price";
 import { compareHref, compareRobotsHref, robotHref, termHref, slugify } from "../../../lib/routes";
 import { TERMS } from "../../../lib/glossary";
-import robotImages from "../../../data/robot-images.json";
+import { robotPhoto } from "../../../lib/robot-photos";
 
-const photos = robotImages as Record<string, { src: string }>;
 const MAX = 4;
 const BETTER: Record<string, "max" | "min"> = { price: "min", payload_kg: "max", runtime_h: "max" };
 const specRows = ROBOT_SPEC_GROUPS.flatMap((g) => g.keys.map((k) => ({ key: k, group: g.title })));
@@ -34,7 +33,7 @@ const data = robots.map((r) => {
     vendor: shortVendor(rec.vendor),
     model: r.name,
     variant: null,
-    photo: photos[r.slug]?.src ?? null,
+    photo: robotPhoto(r.slug)?.src ?? null,
     tags: [TYPE_LABEL[rec.type] ?? rec.type, AVAILABILITY_LABEL[rec.availability.status] ?? rec.availability.status],
     v,
   };

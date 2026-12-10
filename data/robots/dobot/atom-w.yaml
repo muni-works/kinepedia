@@ -20,13 +20,59 @@ sources:
   a_storyblok_com:
     url: https://a.storyblok.com/f/298593/x/c630717603/dobot-atom-w-wheeled-humanoid-robot-user-guide_v1-0_20260807_en.pdf
     type: vendor
-    retrieved: 2026-12-07
+    retrieved: 2026-12-10
   a_storyblok_com_2:
     url: https://a.storyblok.com/f/298593/x/ad7c499105/dobot-atom-series-humanoid-robot-sdk-application-development-guide_v2-1_20260826_en.pdf
     type: vendor
     retrieved: 2026-12-07
+  openelab_io_page:
+    url: https://openelab.io/products/dobot-atom-w-wheeled-humanoid
+    type: reseller
+    retrieved: 2026-12-10
 specs:
+  height_mm:
+    - value: 1785
+      kind: claimed
+      source: a_storyblok_com
+      vendor_term: Product dimensions
+      stated_unit: mm
+      quote: Compatible small chassis Approx. 1785mm (H)
+      conditions:
+        note: with the small chassis; 1772 mm with the large chassis
+    - value: 1772
+      kind: claimed
+      source: a_storyblok_com
+      vendor_term: Product dimensions
+      stated_unit: mm
+      quote: Compatible large chassis Approx. 1772mm (H)
+      conditions:
+        note: with the large chassis
+  mass_kg:
+    - value: 136
+      kind: claimed
+      source: a_storyblok_com
+      vendor_term: Weight (excluding dexterous hand/gripper)
+      stated_unit: kg
+      quote: Compatible small chassis Approximately 136 kg
+      conditions:
+        note: small chassis, excluding dexterous hand or gripper; 141 kg with the large chassis
+    - value: 141
+      kind: claimed
+      source: a_storyblok_com
+      vendor_term: Weight (excluding dexterous hand/gripper)
+      stated_unit: kg
+      quote: Compatible large chassis Approximately 141 kg
+      conditions:
+        note: large chassis, excluding dexterous hand or gripper
   dof:
+    - value: 22
+      kind: claimed
+      source: a_storyblok_com
+      vendor_term: Total Degrees of Freedom (DoF) (excluding dexterous hand)
+      stated_unit: DoF
+      quote: Total Degrees of Freedom (DoF) (excluding dexterous hand) 22
+      conditions:
+        note: excludes hands; head 2, arms 7x2, waist 4 per the same table
     - value: 20
       kind: claimed
       source: openelab_io_2
@@ -38,12 +84,52 @@ specs:
   payload_kg:
     - value: 3.5
       kind: claimed
+      source: a_storyblok_com
+      vendor_term: Arm rated payload (each, excluding dexterous hand/gripper)
+      stated_unit: kg
+      quote: Arm rated payload (each, excluding dexterous hand/gripper) 3.5 kg
+      conditions:
+        note: rated, per arm; max 5 kg per arm per the same table
+    - value: 3.5
+      kind: claimed
       source: openelab_io_2
       vendor_term: payload per arm
       stated_unit: kg
       quote: 600 mm arm reach, 3.5 kg payload per arm
       conditions:
         note: per arm
+  walking_speed_m_s:
+    - value: 1.5
+      kind: claimed
+      source: a_storyblok_com
+      vendor_term: Chassis speed
+      stated_unit: m/s
+      quote: Chassis speed 1.5 m/s
+      conditions:
+        note: wheeled chassis speed, not walking
+  runtime_h:
+    - value: 10
+      kind: claimed
+      source: a_storyblok_com
+      vendor_term: Battery life
+      stated_unit: h
+      quote: Battery life Approx. 10 h
+prices:
+  - amount: 78497.79
+    currency: EUR
+    source: openelab_io_page
+    quote: Standard Version - 78.497,79 €
+    seller: OpenELAB
+    availability: unknown
+    note: Standard Version, incl. VAT (regular 88.953,59 €), as the page answered the project fetcher (accept-language en) on 2026-12-10. OpenELAB prices by market, so other visitors may see another figure. The page text lists both variants as 'Variant sold out' while the store's product data marks both available, so stock is left unknown.
+  - amount: 102637.44
+    currency: EUR
+    source: openelab_io_page
+    quote: Education Version - 102.637,44 €
+    seller: OpenELAB
+    availability: unknown
+    includes: Education Version
+    note: incl. VAT, same fetch and caveats as the Standard Version
 chips:
   - part: chips/intel-core-i9
     label: Intel i9 (24-core, 32-thread) + Dedicated GPU
@@ -146,4 +232,4 @@ documents:
     page: https://rbtx.com/en-US/components/humanoid/dobot-atom-wheeled
     retrieved: 2026-12-01
     note: STEP assembly exported by Dobot (Creo), about 211 MB. Hosted on the RBTX marketplace CDN; the RBTX page answers plain HTTP clients with a JS challenge (HTTP 202), link confirmed in a browser.
-notes: Wheeled-base humanoid upper body. Specs and availability from reseller OpenELAB (vendor ATOM page specs not in static HTML). OpenELAB's EUR price varies by client (curl saw 71,671.90 Standard / 93,712.45 Education; Node fetch saw 78,497.79 / 102,637.44), so no price recorded.
+notes: "Wheeled-base humanoid upper body. Availability from reseller OpenELAB (vendor ATOM page specs not in static HTML). Height, weight, DoF, rated payload, chassis speed and battery life from DOBOT's ATOM-W User Guide V1.0, Appendix A Technical Specifications (read 2026-12-10); its DoF (22, excluding hands) differs from OpenELAB's 20. OpenELAB's EUR price varies by client and market (an earlier curl saw 71,671.90 Standard / 93,712.45 Education); the prices recorded are what its page showed the project fetcher on 2026-12-10, incl. VAT, and need a hand check before they are relied on."

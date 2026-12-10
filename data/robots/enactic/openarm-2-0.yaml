@@ -25,6 +25,19 @@ sources:
     url: https://docs.openarm.dev/hardware/openarm-2.0/gripper
     type: vendor
     retrieved: 2026-12-07
+  docs_openarm_dev_general:
+    url: https://docs.openarm.dev/hardware/openarm-2.0/general
+    type: vendor
+    retrieved: 2026-12-10
+  shop_wowrobo_com:
+    url: https://shop.wowrobo.com/products/openarm-2
+    type: reseller
+    retrieved: 2026-12-10
+  shop_wowrobo_com_json:
+    url: https://shop.wowrobo.com/products/openarm-2.json
+    type: reseller
+    retrieved: 2026-12-10
+    page: https://shop.wowrobo.com/products/openarm-2
 specs:
   dof:
     - value: 7
@@ -33,6 +46,41 @@ specs:
       vendor_term: DOF
       stated_unit: count
       quote: OpenArm is an open-source 7DOF humanoid arm
+  payload_kg:
+    - value: 4.1
+      kind: claimed
+      source: docs_openarm_dev_general
+      vendor_term: Nominal payload
+      stated_unit: kg
+      quote: "Nominal payload : 4.1kg"
+      conditions:
+        note: "held for one minute in the worst posture (arm fully extended), end effector included. The page also gives 'Peak payload : 6.0kg' (moved down to the worst posture over 3 s and held 1 s)."
+  mass_kg:
+    - value: 5.5
+      kind: claimed
+      source: shop_wowrobo_com
+      vendor_term: Weight per Arm
+      stated_unit: kg
+      quote: Weight per Arm 5.5 kg Peak Payload per Arm 6.0 kg
+      conditions:
+        note: per arm, from the reseller's spec table. Enactic's docs pages read do not state a mass; openarm.dev shows a 'Weight per Arm' counter, but it is animated by JavaScript and was caught mid-count when read in a browser, so its value is not used
+prices:
+  - amount: 6500
+    currency: USD
+    source: shop_wowrobo_com_json
+    quote: '"title":"Without Top Stereo Camera","price":"6500.00"'
+    seller: WowRobo Robotics
+    availability: unknown
+    includes: factory-assembled bimanual system (left and right arms, grippers with RGB cameras, USB-to-CANFD converter, emergency stop, two 24V power adapters), without the top stereo camera
+    note: Shopify store currency USD. Two arms, not one. The page gives a typical lead time of 20–30 days.
+  - amount: 7300
+    currency: USD
+    source: shop_wowrobo_com_json
+    quote: '"title":"With Top Stereo Camera","price":"7300.00"'
+    seller: WowRobo Robotics
+    availability: unknown
+    includes: factory-assembled bimanual system (left and right arms, grippers with RGB cameras, USB-to-CANFD converter, emergency stop, two 24V power adapters), plus the ZED-121210 top stereo camera and its mount
+    note: Shopify store currency USD. Two arms, not one. The page gives a typical lead time of 20–30 days.
 sensors:
   - part: sensors/arducam-b0495
     label: Arducam B0495

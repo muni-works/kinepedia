@@ -26,6 +26,10 @@ sources:
     url: https://github.com/menloresearch/asimov-1/blob/ed233c1296268ceb38ffc59c6cc4eee3b6002f05/sim-model/README.md
     type: vendor
     retrieved: 2026-12-09
+  asimov_inc:
+    url: https://asimov.inc/asimov-1
+    type: vendor
+    retrieved: 2026-12-10
 specs:
   height_mm:
     - value: 1200
@@ -50,6 +54,22 @@ specs:
       quote: "| Degrees of Freedom | 25 actuated |"
       conditions:
         note: 6 per leg, 5 per arm, 1 waist, 2 neck; the 27-DOF simulation model adds grippers
+  peak_joint_torque_nm:
+    - value: 120
+      kind: claimed
+      source: asimov_inc
+      vendor_term: Peak torque
+      stated_unit: Nm
+      quote: Peak torque 120 Nm
+      conditions:
+        note: the page does not say which joint
+  battery_wh:
+    - value: 491
+      kind: claimed
+      source: asimov_inc
+      vendor_term: Battery
+      stated_unit: Wh
+      quote: Battery 491 Wh
 prices:
   - amount: 20000
     currency: USD

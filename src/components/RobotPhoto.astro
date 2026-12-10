@@ -5,16 +5,17 @@
 // the space beside it reads as more of the same backdrop. Nothing is cropped and nothing is
 // letterboxed in a different colour. Sizes and edge colours are measured at import
 // (research/photo-facts.mjs).
-import robotImages from "../data/robot-images.json";
+import { robotImage } from "../lib/robot-photos";
 
 interface Props {
-  /** the robot's slug */
+  /** the photo's id in robot-images.json: the robot's slug for its main photo, <slug>--2 … for the rest */
   slug: string;
   alt: string;
+  /** a gallery photo that isn't shown first loads when needed */
+  lazy?: boolean;
 }
-const { slug, alt } = Astro.props;
-type Photo = { src: string; page: string; w: number; h: number; top: string; bottom: string; side: [string, string, string] };
-const photo = (robotImages as unknown as Record<string, Photo>)[slug];
+const { slug, alt, lazy } = Astro.props;
+const photo = robotImage(slug);
 const ratio = 4 / 3;
 // a photo narrower than the frame leaves space at its sides, which takes the colours of the
 // photo's side edges from top to bottom; a wider one leaves space above and below, which takes
@@ -25,7 +26,7 @@ const backdrop = !photo ? "none" : photo.w / photo.h < ratio ? `linear-gradient(
 {
   photo && (
     <div class="robot-photo" style={`aspect-ratio:${ratio.toFixed(4)};background:${backdrop}`}>
-      <img src={photo.src} alt={alt} width={photo.w} height={photo.h} loading="eager" decoding="async" />
+      <img src={photo.src} alt={alt} width={photo.w} height={photo.h} loading={lazy ? "lazy" : "eager"} decoding="async" />
     </div>
   )
 }

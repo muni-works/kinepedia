@@ -7,7 +7,7 @@ import { vendors, vendorRecords, parts, actuators, vendorSlug, shortVendor } fro
 import { PART_KINDS, robotsOf } from "./parts";
 import { TAG_ICON } from "./tags";
 import { actuatorHref, robotHref, vendorHref, partHref } from "./routes";
-import robotImages from "../data/robot-images.json";
+import { robotPhoto } from "./robot-photos";
 import { topTorque, headline, torqueDensity } from "./headline";
 import { tagsOf } from "./tags";
 import { roundText } from "./round";
@@ -64,7 +64,6 @@ export type Preview = {
   tags: { label: string; icon?: string; box?: number }[];
 };
 
-const robotPhotos = robotImages as unknown as Record<string, { src: string; studio?: boolean }>;
 const englishName = (name: string) => name.replace(/\s*[(（][^)）]*[)）]$/, "");
 
 const actuatorPreview = (d: CardData): Preview => ({
@@ -82,7 +81,7 @@ const robotPreview = (r: (typeof robots)[number]): Preview => {
   const mass = spec("mass_kg");
   const dof = spec("dof");
   const price = lowestPrice(rec.prices);
-  const photo = robotPhotos[r.slug];
+  const photo = robotPhoto(r.slug);
   return {
     title: `${shortVendor(rec.vendor)} ${r.name}`,
     photo: photo ? { src: photo.src, blend: !!photo.studio } : null,

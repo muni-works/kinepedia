@@ -6,13 +6,14 @@
 // "Inside" section further down, so its thumbnail links there.
 import RobotPhoto from "../RobotPhoto.astro";
 import { host } from "../../lib/product";
+import { robotPhotos } from "../../lib/robot-photos";
 
 interface Props {
   alt: string;
   /** an actuator's studio photo (data/images.json), or a part's picture (its record's `photo`):
    * `kind` names what it is, `credit` and `licence` who made it when that is not the site */
   photo?: { src: string; page: string; shows?: string; kind?: "photo" | "logo" | "example"; credit?: string; licence?: string };
-  /** a robot's slug, for its photo in data/robot-images.json */
+  /** a robot's slug, for its photos in data/robot-images.json: <slug> first, then <slug>--2 … */
   robot?: { slug: string; photo?: { src: string; page: string } };
   /** the vendor's 3D model */
   glb?: string;
@@ -22,27 +23,39 @@ interface Props {
   none?: string;
 }
 const { alt, photo, robot, glb, drawing, none = "no photo published" } = Astro.props;
+// a robot's photos, main first: every <slug>--n in robot-images.json after its main photo
+const robotShots = robot?.photo ? robotPhotos(robot.slug) : [];
 const shot = photo ?? robot?.photo;
 const credit = shot ? [photo?.credit ?? host(shot.page), photo?.licence].filter(Boolean).join(", ") : null;
 const what = photo?.kind === "logo" ? "logo" : photo?.kind === "example" ? "a typical example" : "photo";
 const start3d = !shot && !!glb;
-const views = [shot && "photo", glb && "3d"].filter(Boolean) as string[];
-const thumbs = views.length + (drawing ? 1 : 0) > 1;
+const first = start3d ? "3d" : robotShots.length ? "p0" : "photo";
+const views = robotShots.length + (photo ? 1 : 0) + (glb ? 1 : 0);
+const thumbs = views + (drawing ? 1 : 0) > 1;
 ---
 
 <figure class="gallery" data-glb={glb} data-start3d={start3d ? "" : undefined}>
-  <div class:list={["frame", { empty: !shot && !glb }]} data-view={start3d ? "3d" : "photo"}>
-    {robot?.photo && <div class="view photo"><RobotPhoto slug={robot.slug} alt={alt} /></div>}
-    {photo && <img class="view photo studio" src={photo.src} alt={alt} decoding="async" width="1200" height="1200" />}
+  <div class:list={["frame", { empty: !shot && !glb }]}>
+    {robotShots.map((s, i) => (
+      <div class:list={["view photo", { on: first === `p${i}` }]} data-v={`p${i}`}>
+        <RobotPhoto slug={s.id} alt={i ? `${alt}, photo ${i + 1}` : alt} lazy={i > 0} />
+      </div>
+    ))}
+    {photo && <img class:list={["view photo studio", { on: first === "photo" }]} data-v="photo" src={photo.src} alt={alt} decoding="async" width="1200" height="1200" />}
     {!shot && !glb && <p class="none">{none}</p>}
-    {glb && <div class="view stage" role="img" aria-label={`3D model: ${alt}`} />}
+    {glb && <div class:list={["view stage", { on: start3d }]} data-v="3d" role="img" aria-label={`3D model: ${alt}`} />}
   </div>
   {
     thumbs && (
       <div class="thumbs" role="group" aria-label="Views">
-        {shot && (
+        {robotShots.map((s, i) => (
+          <button type="button" class="thumb" data-show={`p${i}`} aria-pressed={String(first === `p${i}`)} aria-label={`Photo ${i + 1}`}>
+            <img src={s.src} alt="" loading="lazy" />
+          </button>
+        ))}
+        {photo && (
           <button type="button" class="thumb" data-show="photo" aria-pressed={String(!start3d)} aria-label="Photo">
-            <img src={shot.src} alt="" loading="lazy" class:list={{ studio: !!photo }} />
+            <img src={photo.src} alt="" loading="lazy" class="studio" />
           </button>
         )}
         {glb && (
@@ -61,11 +74,16 @@ const thumbs = views.length + (drawing ? 1 : 0) > 1;
   {
     (shot || glb) && (
       <figcaption class="k-lbl">
-        {shot && (
-          <a class="k-a" href={shot.page} rel="noopener">
+        {photo && (
+          <a class="k-a" href={photo.page} rel="noopener">
             {what} · {credit}
           </a>
         )}
+        {robotShots.map((s, i) => (
+          <a class="k-a" href={s.page} rel="noopener" data-for={`p${i}`} hidden={first !== `p${i}`}>
+            photo{robotShots.length > 1 ? ` ${i + 1} of ${robotShots.length}` : ""} · {host(s.page)}
+          </a>
+        ))}
         {photo?.shows && <span>shows {photo.shows}</span>}
         {glb && <span>3D from vendor CAD</span>}
       </figcaption>
@@ -96,8 +114,8 @@ const thumbs = views.length + (drawing ? 1 : 0) > 1;
   .view.photo :global(.robot-photo) {
     height: 100%;
   }
-  .frame[data-view="3d"] .photo,
-  .frame[data-view="photo"] .stage {
+  /* one view at a time; hidden views keep their size, so the 3D canvas measures right */
+  .view:not(.on) {
     visibility: hidden;
   }
   /* studio photos are white squares; multiply sinks the white into the paper */
@@ -181,17 +199,19 @@ const thumbs = views.length + (drawing ? 1 : 0) > 1;
       opacity: 0.4;
     }
   }
+  /* one row: thumbnails shrink to share it when a robot has many photos */
   .thumbs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     margin-top: 8px;
   }
   .thumb {
     display: grid;
     place-items: center;
-    width: 84px;
-    height: 64px;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 84px;
+    aspect-ratio: 4 / 3;
     padding: 0;
     border: 1px solid var(--line);
     background: var(--surface);
@@ -266,7 +286,8 @@ const thumbs = views.length + (drawing ? 1 : 0) > 1;
     };
 
     const show = (view: string) => {
-      frame.dataset.view = view;
+      frame.querySelectorAll<HTMLElement>("[data-v]").forEach((v) => v.classList.toggle("on", v.dataset.v === view));
+      g.querySelectorAll<HTMLElement>("figcaption [data-for]").forEach((a) => (a.hidden = a.dataset.for !== view));
       g.querySelectorAll<HTMLButtonElement>("[data-show]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.show === view)));
       if (view === "3d") mount3d();
       else viewer?.then((v) => v?.stop());

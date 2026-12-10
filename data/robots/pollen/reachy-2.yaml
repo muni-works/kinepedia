@@ -37,6 +37,14 @@ sources:
     url: https://github.com/pollen-robotics/reachy2_core/blob/b7000c1255f322826f4d0ad1f1e54d424e55c051/reachy_utils/reachy_utils/files/10-reachy-local.rules
     type: vendor
     retrieved: 2026-12-07
+  docs_pollen_robotics_com_mobile_base:
+    url: https://docs.pollen-robotics.com/hardware-guide/specifications/mobile-base/
+    type: vendor
+    retrieved: 2026-12-10
+  docs_pollen_robotics_com_motors:
+    url: https://docs.pollen-robotics.com/hardware-guide/specifications/motors-actuators/
+    type: vendor
+    retrieved: 2026-12-10
 specs:
   height_mm:
     - value: 1660
@@ -65,6 +73,24 @@ specs:
       quote: ~3 kg Payload per arm
       conditions:
         note: per arm, approximate
+  runtime_h:
+    - value: 8
+      kind: claimed
+      source: docs_pollen_robotics_com_mobile_base
+      vendor_term: battery life
+      stated_unit: hours
+      quote: 8 hours battery life
+      conditions:
+        note: stated on the mobile base's spec page, the part that carries the battery; not stated for a particular workload
+  peak_joint_torque_nm:
+    - value: 16.5
+      kind: claimed
+      source: docs_pollen_robotics_com_motors
+      vendor_term: Torque (Max)
+      stated_unit: N.m
+      quote: Torque 12 N.m 16.5 N.m
+      conditions:
+        note: Orbita 2D (shoulders and elbows), nominal 12 N.m, max 16.5 N.m; Orbita 3D (neck and wrists) is given as 3 N.m nominal, 15 N.m max (yaw)
 prices:
   - amount: 70000
     currency: USD
@@ -146,4 +172,4 @@ documents:
     publisher: vendor
     retrieved: 2026-12-01
     note: MJCF (mjcf/objects/reachy2_body.xml, mjcf/assets/reachy2_asset.xml) and URDF (original_urdf/reachy2.urdf) of Reachy 2. The datasheet PDF linked from the Hugging Face acquisition post (Reachy2-Dual-arms-with-mobile-base-Datasheet-1.pdf) now returns 404.
-notes: Wheeled-base (omnidirectional) humanoid upper body, 7-DOF arms; part of Hugging Face.
+notes: "Wheeled-base (omnidirectional) humanoid upper body, 7-DOF arms; part of Hugging Face. No whole-robot DoF total is stated: the general spec page lists '2x 7 DoF Arms', '1x 3 DoF Neck' and an omnidirectional base without a total, so dof is left empty rather than summed."

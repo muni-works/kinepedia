@@ -20,9 +20,17 @@ sources:
   robotera_com:
     url: https://www.robotera.com/en/#/product/L7
     type: vendor
-    retrieved: 2026-12-07
+    retrieved: 2026-12-10
 specs:
   height_mm:
+    - value: 1710
+      kind: claimed
+      source: robotera_com
+      vendor_term: Height
+      stated_unit: m
+      quote: |-
+        Height
+        1.71 m
     - value: 1710
       kind: claimed
       source: aifitlab_com
@@ -32,6 +40,16 @@ specs:
   mass_kg:
     - value: 65
       kind: claimed
+      source: robotera_com
+      vendor_term: Weight (without dexterous hand)
+      stated_unit: KG
+      quote: |-
+        Weight (without dexterous hand)
+        65 KG
+      conditions:
+        note: without dexterous hands
+    - value: 65
+      kind: claimed
       source: aifitlab_com
       vendor_term: Weight (without dexterous hand)
       stated_unit: Kg
@@ -39,6 +57,16 @@ specs:
       conditions:
         note: without dexterous hand
   dof:
+    - value: 55
+      kind: claimed
+      source: robotera_com
+      vendor_term: Total DOF (with dexterous hand)
+      stated_unit: DOF
+      quote: |-
+        Total DOF (with dexterous hand)
+        55
+      conditions:
+        note: with dexterous hands (12 DOF each); the reseller listing gives 31
     - value: 31
       kind: claimed
       source: aifitlab_com
@@ -50,11 +78,31 @@ specs:
   peak_joint_torque_nm:
     - value: 400
       kind: claimed
+      source: robotera_com
+      vendor_term: Knee Joint Peak Torque
+      stated_unit: N · m
+      quote: |-
+        Knee Joint Peak Torque
+        400 N · m
+      conditions:
+        note: knee joint
+    - value: 400
+      kind: claimed
       source: aifitlab_com
       vendor_term: Knee Joint Peak Torque
       stated_unit: N·m
       quote: Knee Joint Peak Torque 400 N·m
   payload_kg:
+    - value: 20
+      kind: claimed
+      source: robotera_com
+      vendor_term: Dual-arm Payload
+      stated_unit: KG
+      quote: |-
+        Dual-arm Payload
+        20 KG
+      conditions:
+        note: both arms together
     - value: 20
       kind: claimed
       source: aifitlab_com
@@ -64,6 +112,16 @@ specs:
       conditions:
         note: dual-arm, arms flexed at 90 degrees
   walking_speed_m_s:
+    - value: 4
+      kind: claimed
+      source: robotera_com
+      vendor_term: Running Speed
+      stated_unit: m/s
+      quote: |-
+        Running Speed
+        4 m/s
+      conditions:
+        note: running speed
     - value: 4
       kind: claimed
       source: aifitlab_com
@@ -99,4 +157,4 @@ sensors:
     label: Microphone Array
     source: robotera_com
     quote: Microphone Array & Speaker Equipped
-notes: Legged (bipedal). Vendor site (robotera.com) is JavaScript-only; all data from a reseller listing. Battery stated only as 60 V 15 Ah (no Wh).
+notes: "Legged (bipedal). Vendor site (robotera.com) is built by JavaScript; its specs were read in a browser on 2026-12-10 (quotes logged for the rendered-page check) and are listed ahead of the reseller's. The vendor gives 55 DOF counting the dexterous hands; the reseller listing's 31 is kept as it states it. Battery stated only as 60 V 15 Ah (no Wh). Price from a reseller listing; the vendor page has 'Buy Now' and 'Purchase Inquiry' but no price."
