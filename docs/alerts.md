@@ -45,8 +45,15 @@ D1      worker/schema.sql
 | `robot:<slug>` | events about that robot |
 | `actuator:<vendor/model>` | events about that actuator |
 | `vendor:<slug>` | events about the vendor and everything under it (its robots and actuators) |
-| `part:<kind/id>` | robots' on-board events naming that part record (`chips[chips/jetson-orin-nx]`); parts log nothing of their own |
+| `part:<kind/id>` | robots' on-board events naming that part record (`chips[chips/jetson-orin-nx]`); parts log nothing of their own. An entry that names the part only as one of a buyer's options, or by a label not linked to the record, isn't caught |
 | `filter:<table>?<query>` | the table's address query (`type=humanoid&price_max=50000`, as `UrlFilters` writes it), matched against the feed's rows the way `FilterBar` matches them |
+
+A filter target is checked before it is stored: set values must be ones some row has, the name
+box keeps only letters, digits and `- . +` (at most 40), and the whole target is at most 400
+characters, so nothing a stranger types reaches an email's subject or body.
+
+How often is per address, not per watch: the form asks with each watch, and the last one
+confirmed sets it for the address.
 
 A filter keeps the row ids it matched last run (`watches.matched`); a row in the new match but
 not the old gets "Now matches this filter", and any event about a row in the new match is
@@ -56,8 +63,8 @@ passed on. Filters on the four part tables aren't offered: parts have no events.
 
 - `POST /api/watch` (email, target, frequency, Turnstile token, honeypot `website`). It checks
   Turnstile, allows 10 signups an hour per network (a salted, daily-rotated hash of the IP, kept a
-  day) and 3 confirm emails a day per address, then stores the watch unconfirmed and sends the
-  confirm email. The answer is the same whether the address or watch is new, so the form says
+  day) and 3 confirm emails a day per address (counted on the address, whatever is asked), then
+  stores the watch unconfirmed and sends the confirm email. The answer is the same whether the address or watch is new, so the form says
   nothing about who is subscribed.
 - `GET /api/confirm?t=w_…` shows a Confirm button; only the `POST` confirms, because mail
   scanners open links. Confirming a filter watch records what it matches now, so nothing has
@@ -71,12 +78,16 @@ passed on. Filters on the four part tables aren't offered: parts have no events.
 ### The daily run (cron, 14:00 UTC)
 
 1. Delete unconfirmed watches and addresses older than 7 days, and rate-limit rows older than a day.
-2. Read `/alerts/feed.json` from the Worker's own assets. Events whose key isn't in `seen_events`
-   are new; record them. **The first run only records**: everything already logged is marked
-   seen and nothing is sent.
-3. For each confirmed watch, file its lines in `outbox`.
+2. Read `/alerts/feed.json` from the Worker's own assets. Events whose key isn't in the `seen`
+   state row are new. **The first run only records**: with no `seen` row yet, everything already
+   logged is marked seen and nothing is sent.
+3. For each confirmed watch, work out its lines; then, in one batch (one transaction), file them
+   in `outbox` (a row per watch with news), update filters' `matched`, and write the new `seen`
+   list. A failure leaves nothing half done, and the next run tries again.
 4. For each address with lines that is due (daily: every run; weekly: a week since its last
-   digest), send one digest, then clear its lines.
+   digest), send one digest, then clear its lines (by id, one bound value). A send that fails
+   leaves the lines for the next run and doesn't stop the others; an address Cloudflare reports
+   as suppressed (hard bounce, complaint) is deleted.
 
 A digest groups lines by watch, folds a record's supply-chain ("Graph") lines into one, carries
 at most 60 lines (the rest: "and N more" → /changes/), and has a stop link per watch and one
@@ -122,6 +133,14 @@ npx wrangler@4.86.0 d1 execute kinepedia-alerts --remote -c wrangler.watch.jsonc
 Stopped watches keep their row (`removed_at`), so what people stopped caring about is there too.
 Stopping every watch deletes the address and its rows.
 
+## Limits to check before turning it on
+
+Local dev enforces none of the plan's limits. Each run is a handful of queries plus one batch
+with a statement per watch that has news, and per due address one read, one send and one batch;
+signup and confirm parse the ~600 KB feed (cached per isolate for 5 minutes). Check the account's
+plan for CPU time per invocation, D1 queries per invocation and Email Service's daily quota.
+Hundreds of watchers fit; many thousands would want the digests fanned out through a Queue.
+
 ## Turning it on (each step needs cam's go)
 
 1. Put the kinepedia.com zone on Cloudflare (still open, see [deploy.md](deploy.md)).
@@ -132,9 +151,11 @@ Stopping every watch deletes the address and its rows.
 4. A Turnstile widget for kinepedia.com (managed mode): the site key goes in the build as
    `PUBLIC_TURNSTILE_SITEKEY`, the secret into the Worker with `wrangler secret put TURNSTILE_SECRET`.
 5. Deploy with `wrangler.watch.jsonc` (in the workflow: `-c wrangler.watch.jsonc`, or make it
-   `wrangler.jsonc`) and build with `PUBLIC_WATCH=1`. `DRY_RUN` stays `"1"`: the first cron run
-   primes `seen_events`, and signups log their confirm email instead of sending.
-6. Set `DRY_RUN` to `"0"` to send.
+   `wrangler.jsonc`), still built **without** `PUBLIC_WATCH` and with `DRY_RUN` `"1"`, and let the
+   cron run once: it primes the `seen` list, and no one can sign up yet.
+6. Then, together: set `DRY_RUN` to `"0"` and build with `PUBLIC_WATCH=1`. Never the form with
+   `DRY_RUN` on: visitors would be told to check their inbox and get nothing, and their confirm
+   links would sit in the logs.
 
 `SITE_URL` is `https://kinepedia.com`; while the site is only on workers.dev, links in emails
 would point at a domain that isn't serving yet, which is one more reason to wait for step 1.

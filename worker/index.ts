@@ -9,6 +9,7 @@
 //   cron                     reads new change-log events from /alerts/feed.json, files lines for
 //                            each confirmed watch, sends the digests that are due
 // With DRY_RUN = "1" (the default in wrangler.watch.jsonc) no email is sent: each is logged.
+// POST /api/dev/run runs the daily job now, only on localhost with DEV_RUN=1 (.dev.vars).
 import {
   FREQUENCIES,
   collect,
@@ -139,24 +140,25 @@ const signup = async (req: Request, env: Env) => {
   const href = targetHref(target, feed);
 
   await env.DB.prepare("INSERT INTO subscribers (email, token, frequency, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO NOTHING").bind(email, token("s"), frequency, now()).run();
-  const sub = (await env.DB.prepare("SELECT id FROM subscribers WHERE email = ?").bind(email).first<{ id: number }>())!;
-  // at most 3 confirm emails a day to one address, whoever asks
-  const sentToday = await env.DB.prepare("SELECT count(*) AS n FROM watches WHERE subscriber_id = ? AND confirm_sent_at > ?").bind(sub.id, new Date(Date.now() - 864e5).toISOString()).first<{ n: number }>();
+  const sub = (await env.DB.prepare("SELECT id, confirm_day, confirm_count FROM subscribers WHERE email = ?").bind(email).first<{ id: number; confirm_day: string | null; confirm_count: number }>())!;
   const had = await env.DB.prepare("SELECT id, token, confirmed_at, removed_at FROM watches WHERE subscriber_id = ? AND target = ?").bind(sub.id, key).first<{ id: number; token: string; confirmed_at: string | null; removed_at: string | null }>();
   if (had?.confirmed_at && !had.removed_at) return reply(true, CHECK_INBOX);
-  if ((sentToday?.n ?? 0) >= 3) return reply(true, CHECK_INBOX);
+  // at most 3 confirm emails a day to one address, whoever asks and for whatever
+  const count = sub.confirm_day === day ? sub.confirm_count : 0;
+  if (count >= 3) return reply(true, CHECK_INBOX);
+  await env.DB.prepare("UPDATE subscribers SET confirm_day = ?, confirm_count = ? WHERE id = ?").bind(day, count + 1, sub.id).run();
 
   let watchToken: string;
   if (had) {
     // asked again: a new link (the old one stops working), and the frequency asked for this time
     watchToken = token("w");
-    await env.DB.prepare("UPDATE watches SET token = ?, frequency = ?, label = ?, href = ?, confirmed_at = NULL, removed_at = NULL, matched = NULL, created_at = ?, confirm_sent_at = ? WHERE id = ?")
-      .bind(watchToken, frequency, label, href, now(), now(), had.id)
+    await env.DB.prepare("UPDATE watches SET token = ?, frequency = ?, label = ?, href = ?, confirmed_at = NULL, removed_at = NULL, matched = NULL, created_at = ? WHERE id = ?")
+      .bind(watchToken, frequency, label, href, now(), had.id)
       .run();
   } else {
     watchToken = token("w");
-    await env.DB.prepare("INSERT INTO watches (subscriber_id, target, label, href, frequency, token, created_at, confirm_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(sub.id, key, label, href, frequency, watchToken, now(), now())
+    await env.DB.prepare("INSERT INTO watches (subscriber_id, target, label, href, frequency, token, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(sub.id, key, label, href, frequency, watchToken, now())
       .run();
   }
   const site = SITE(env);
@@ -231,6 +233,12 @@ const stop = async (req: Request, env: Env, url: URL) => {
 type Watching = { watch_id: number; subscriber_id: number; target: string; matched: string | null };
 type Due = { subscriber_id: number; email: string; token: string; frequency: Frequency; last_sent_at: string | null };
 
+/**
+ * One run. Query count stays small (the Workers plan caps queries per invocation): one read of
+ * the seen keys, one of the watches, then ONE batch that files every watch's lines, updates the
+ * filters and marks the events seen together, so a failure leaves nothing half done. Then, per
+ * address that is due: one read, one send, one batch.
+ */
 export const run = async (env: Env, at = new Date()) => {
   const stamp = at.toISOString();
   const weekAgo = new Date(at.getTime() - 7 * 864e5).toISOString();
@@ -242,27 +250,33 @@ export const run = async (env: Env, at = new Date()) => {
   ]);
 
   const feed = await loadFeed(env);
-  const seen = new Set((await env.DB.prepare("SELECT key FROM seen_events").all<{ key: string }>()).results.map((r) => r.key));
+  const state = await env.DB.prepare("SELECT value FROM state WHERE key = 'seen'").first<{ value: string }>();
+  const seen = new Set(state ? (JSON.parse(state.value) as string[]) : []);
   const fresh = feed.events.filter((e) => !seen.has(e.key));
-  const primed = seen.size === 0;
-  for (let i = 0; i < fresh.length; i += 50) {
-    await env.DB.batch(fresh.slice(i, i + 50).map((e) => env.DB.prepare("INSERT OR IGNORE INTO seen_events (key, date, seen_at) VALUES (?, ?, ?)").bind(e.key, e.date, stamp)));
-  }
   // the first run only learns what is already logged
+  const primed = !state;
   const events = primed ? [] : fresh;
 
   const watching = (
-    await env.DB.prepare("SELECT w.id AS watch_id, w.subscriber_id, w.target, w.matched FROM watches w WHERE w.confirmed_at IS NOT NULL AND w.removed_at IS NULL").all<Watching>()
+    await env.DB.prepare("SELECT id AS watch_id, subscriber_id, target, matched FROM watches WHERE confirmed_at IS NOT NULL AND removed_at IS NULL").all<Watching>()
   ).results;
   const writes: D1PreparedStatement[] = [];
+  let lines = 0;
   for (const w of watching) {
     const target = parseTarget(w.target, feed);
     if (!target) continue;
-    const { items, matched } = collect(target, events, feed, w.matched ? (JSON.parse(w.matched) as string[]) : null);
-    for (const item of items) writes.push(env.DB.prepare("INSERT INTO outbox (subscriber_id, watch_id, item, created_at) VALUES (?, ?, ?, ?)").bind(w.subscriber_id, w.watch_id, JSON.stringify(item), stamp));
-    if (matched) writes.push(env.DB.prepare("UPDATE watches SET matched = ? WHERE id = ?").bind(JSON.stringify(matched), w.watch_id));
+    const before = w.matched ? (JSON.parse(w.matched) as string[]) : null;
+    const { items, matched } = collect(target, events, feed, before);
+    if (items.length) {
+      writes.push(env.DB.prepare("INSERT INTO outbox (subscriber_id, watch_id, items, created_at) VALUES (?, ?, ?, ?)").bind(w.subscriber_id, w.watch_id, JSON.stringify(items), stamp));
+      lines += items.length;
+    }
+    if (matched && JSON.stringify(matched) !== w.matched) writes.push(env.DB.prepare("UPDATE watches SET matched = ? WHERE id = ?").bind(JSON.stringify(matched), w.watch_id));
   }
-  for (let i = 0; i < writes.length; i += 50) await env.DB.batch(writes.slice(i, i + 50));
+  // keep only keys still in the feed: older events can't come back, so the list stays the feed's size
+  const keep = JSON.stringify(feed.events.map((e) => e.key));
+  writes.push(env.DB.prepare("INSERT INTO state (key, value, updated_at) VALUES ('seen', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").bind(keep, stamp));
+  await env.DB.batch(writes);
 
   const site = SITE(env);
   const waiting = (
@@ -271,26 +285,42 @@ export const run = async (env: Env, at = new Date()) => {
     ).all<Due>()
   ).results;
   let sent = 0;
+  let failed = 0;
   for (const s of waiting.filter((s) => due(s.frequency, s.last_sent_at, at))) {
-    const rows = (
-      await env.DB.prepare("SELECT o.id, o.item, w.id AS watch_id, w.label, w.href, w.token FROM outbox o JOIN watches w ON w.id = o.watch_id WHERE o.subscriber_id = ? ORDER BY w.id, o.id")
-        .bind(s.subscriber_id)
-        .all<{ id: number; item: string; watch_id: number; label: string; href: string; token: string }>()
-    ).results;
-    const groups = new Map<number, DigestGroup>();
-    for (const r of rows) {
-      const g = groups.get(r.watch_id) ?? { label: r.label, href: r.href, items: [] as AlertItem[], unsubscribeUrl: `${site.url}/api/stop?t=${r.token}` };
-      g.items.push(JSON.parse(r.item) as AlertItem);
-      groups.set(r.watch_id, g);
+    try {
+      const rows = (
+        await env.DB.prepare(
+          "SELECT o.id, o.items, w.id AS watch_id, w.label, w.href, w.token FROM outbox o JOIN watches w ON w.id = o.watch_id WHERE o.subscriber_id = ? AND w.removed_at IS NULL ORDER BY w.id, o.id",
+        )
+          .bind(s.subscriber_id)
+          .all<{ id: number; items: string; watch_id: number; label: string; href: string; token: string }>()
+      ).results;
+      const last = Math.max(0, ...rows.map((r) => r.id));
+      const groups = new Map<number, DigestGroup>();
+      for (const r of rows) {
+        const g = groups.get(r.watch_id) ?? { label: r.label, href: r.href, items: [] as AlertItem[], unsubscribeUrl: `${site.url}/api/stop?t=${r.token}` };
+        g.items.push(...(JSON.parse(r.items) as AlertItem[]));
+        groups.set(r.watch_id, g);
+      }
+      if (groups.size) await send(env, digestMail({ site, to: s.email, frequency: s.frequency, groups: [...groups.values()], unsubscribeAllUrl: `${site.url}/api/stop?t=${s.token}` }));
+      // by id, not a list of ids: one bound value however many rows there were
+      await env.DB.batch([
+        env.DB.prepare("DELETE FROM outbox WHERE subscriber_id = ? AND id <= ?").bind(s.subscriber_id, last),
+        env.DB.prepare("UPDATE subscribers SET last_sent_at = ? WHERE id = ?").bind(stamp, s.subscriber_id),
+      ]);
+      if (groups.size) sent++;
+    } catch (e) {
+      failed++;
+      const code = (e as { code?: string }).code;
+      // a hard bounce or a complaint: Cloudflare won't deliver to it again, so neither do we
+      if (code === "E_RECIPIENT_SUPPRESSED") await env.DB.prepare("DELETE FROM subscribers WHERE id = ?").bind(s.subscriber_id).run();
+      // anything else (a limit, an outage): the lines stay for the next run
+      console.error(`alerts: digest for subscriber ${s.subscriber_id} failed: ${code ?? (e instanceof Error ? e.message : e)}`);
     }
-    await send(env, digestMail({ site, to: s.email, frequency: s.frequency, groups: [...groups.values()], unsubscribeAllUrl: `${site.url}/api/stop?t=${s.token}` }));
-    await env.DB.batch([
-      env.DB.prepare(`DELETE FROM outbox WHERE id IN (${rows.map(() => "?").join(",")})`).bind(...rows.map((r) => r.id)),
-      env.DB.prepare("UPDATE subscribers SET last_sent_at = ? WHERE id = ?").bind(stamp, s.subscriber_id),
-    ]);
-    sent++;
   }
-  console.log(`alerts: ${primed ? `primed with ${fresh.length} logged events` : `${events.length} new events`}, ${watching.length} watches, ${writes.length} writes, ${sent} digests${env.DRY_RUN !== "0" ? " (dry run)" : ""}`);
+  console.log(
+    `alerts: ${primed ? `primed with ${fresh.length} logged events` : `${events.length} new events`}, ${watching.length} watches, ${lines} lines filed, ${sent} digests${failed ? `, ${failed} failed` : ""}${env.DRY_RUN !== "0" ? " (dry run)" : ""}`,
+  );
 };
 
 export default {

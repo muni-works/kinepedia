@@ -53,23 +53,30 @@ export type Target =
 
 /** "robot:unitree-g1", "part:chips/jetson-orin-nx", "filter:robots?type=humanoid&price_max=50000" */
 export const parseTarget = (raw: string, feed: Feed): Target | null => {
+  if (raw.length > 400) return null;
   const m = raw.trim().match(/^(robot|actuator|vendor|part|filter):(.+)$/);
   if (!m) return null;
   const [, kind, rest] = m;
   if (kind !== "filter") return feed.pages[`${kind}:${rest}`] ? { kind: kind as "robot", id: rest } : null;
   const [table, query = ""] = rest.split(/\?(.*)/s);
   if (!TABLES.includes(table as TableName)) return null;
-  const facets = feed.tables[table as TableName].facets;
+  const { facets, rows } = feed.tables[table as TableName];
   const p = new URLSearchParams(query);
-  const filter: Filter = { q: (p.get("q") ?? "").trim().toLowerCase().slice(0, 100), sets: {}, ranges: {} };
+  // the name box: words only (letters, digits, - . +), as it goes into the email's subject
+  const q = (p.get("q") ?? "").toLowerCase().replace(/[^\p{L}\p{N}\s.+-]/gu, " ").replace(/\s+/g, " ").trim();
+  if (q.length > 40) return null;
+  const filter: Filter = { q, sets: {}, ranges: {} };
   for (const f of facets) {
     if (f.kind === "set") {
+      // only values some row has: nothing a stranger types reaches an email
+      const known = new Set(rows.flatMap((r) => String(r.data[f.key] ?? "").split("|")).map((v) => v.trim().toLowerCase()).filter(Boolean));
       const values = p.getAll(f.key).flatMap((v) => v.split(",")).map((v) => v.trim().toLowerCase()).filter(Boolean);
+      if (values.some((v) => !known.has(v))) return null;
       if (values.length) filter.sets[f.key] = [...new Set(values)].sort().slice(0, 20);
     } else {
       const n = (k: string) => {
         const v = p.get(k);
-        return v === null || v.trim() === "" || !Number.isFinite(Number(v)) ? undefined : Number(v);
+        return v === null || v.trim() === "" || !Number.isFinite(Number(v)) || Math.abs(Number(v)) > 1e9 ? undefined : Number(v);
       };
       const [min, max] = [n(`${f.key}_min`), n(`${f.key}_max`)];
       if (min !== undefined || max !== undefined) filter.ranges[f.key] = { ...(min !== undefined && { min }), ...(max !== undefined && { max }) };

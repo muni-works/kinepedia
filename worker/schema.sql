@@ -11,7 +11,9 @@ CREATE TABLE IF NOT EXISTS subscribers (
   frequency TEXT NOT NULL DEFAULT 'daily' CHECK (frequency IN ('daily', 'weekly')),
   created_at TEXT NOT NULL,
   confirmed_at TEXT,
-  last_sent_at TEXT
+  last_sent_at TEXT,
+  confirm_day TEXT,                    -- the UTC day confirm_count counts: at most 3 confirm emails a day, whoever asks
+  confirm_count INTEGER NOT NULL DEFAULT 0
 );
 
 -- one row per thing an address watches. Also the demand data: what people want to hear about.
@@ -25,27 +27,28 @@ CREATE TABLE IF NOT EXISTS watches (
   token TEXT NOT NULL UNIQUE,          -- w_…: confirm, and "stop watching this"
   matched TEXT,                        -- a filter watch: JSON list of row ids it matched last run
   created_at TEXT NOT NULL,
-  confirm_sent_at TEXT,
   confirmed_at TEXT,
   removed_at TEXT,
   UNIQUE (subscriber_id, target)
 );
 CREATE INDEX IF NOT EXISTS watches_target ON watches(target);
 
--- every change-log event the cron has seen, by the feed's key, so none is sent twice. The first
--- run marks everything already logged as seen and sends nothing.
-CREATE TABLE IF NOT EXISTS seen_events (
+-- small bits of the cron's own state. "seen": a JSON list of the feed keys already handled, so no
+-- event is sent twice (one row, one read and one write a run). No row yet means the first run,
+-- which only records what is already logged and sends nothing.
+CREATE TABLE IF NOT EXISTS state (
   key TEXT PRIMARY KEY,
-  date TEXT NOT NULL,
-  seen_at TEXT NOT NULL
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL
 );
 
--- lines waiting for an address's next digest (weekly ones wait up to a week)
+-- lines waiting for an address's next digest (weekly ones wait up to a week): one row per watch
+-- per run that had news, filed in the same transaction that marks the events seen
 CREATE TABLE IF NOT EXISTS outbox (
   id INTEGER PRIMARY KEY,
   subscriber_id INTEGER NOT NULL REFERENCES subscribers(id) ON DELETE CASCADE,
   watch_id INTEGER NOT NULL REFERENCES watches(id) ON DELETE CASCADE,
-  item TEXT NOT NULL,                  -- JSON AlertItem
+  items TEXT NOT NULL,                 -- JSON AlertItem[]
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS outbox_subscriber ON outbox(subscriber_id);
