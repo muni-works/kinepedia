@@ -85,8 +85,9 @@ const graphFound = (quote, text) => {
   return true;
 };
 
-// a filing's table can line up only in pdftotext's -layout reading (cells of one row on one
-// line), which is why a saved filing may keep two extractions; the live check tries both
+// a filing's or datasheet's table can line up only in pdftotext's -layout reading (cells of one
+// row on one line), which is why a saved filing may keep two extractions; the live check tries
+// both, for record claims as well as edges ("Transmitters 2 on front" in a spec table)
 const layouts = new Map();
 const layoutText = async (url) => {
   if (!layouts.has(url))
@@ -132,7 +133,7 @@ for (const file of changed) {
     }
     try {
       const text = await pageText(c.url);
-      if (c.graph ? graphFound(c.quote, text) || graphFound(c.quote, await layoutText(c.url)) : found(c.quote, text)) continue;
+      if (c.graph ? graphFound(c.quote, text) || graphFound(c.quote, await layoutText(c.url)) : found(c.quote, text) || (/\.pdf($|\?)/i.test(c.url) && found(c.quote, await layoutText(c.url)))) continue;
       // shop prices often live only in the page's structured data, which the text view strips
       if (c.amount !== undefined) {
         const html = (await get(c.url)).body;

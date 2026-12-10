@@ -105,10 +105,10 @@ sources:
     type: vendor
     retrieved: 2026-12-07
     page: https://github.com/unitreerobotics/unitree_IL_lerobot
-  docs_nvidia_com_gr00t:
-    url: https://docs.nvidia.com/learning/physical-ai/gr00t-e2e-workflow/latest/index.html
+  nvidia_isaac_github_io_gr00t:
+    url: https://nvidia-isaac.github.io/GR00T-E2E-Reference-Workflow/
     type: independent
-    retrieved: 2026-12-07
+    retrieved: 2026-12-10
 specs:
   height_mm:
     - value: 1320
@@ -276,11 +276,11 @@ models:
     source: github_com_unitree_rl_gym
     quote: There is also an example of deploying the G1 pre-trained model in C++.
   - part: models/gr00t
-    label: GR00T Vision-Language-Action (VLA)
+    label: GR00T N1.7
     maker: NVIDIA
-    where: NVIDIA's GR00T reference workflow for the G1; deployed through a Jetson Thor
-    source: docs_nvidia_com_gr00t
-    quote: GR00T Vision-Language-Action (VLA) post-training Evaluation in Isaac Lab-Arena Deployment back to the G1
+    where: NVIDIA's GR00T reference workflow for the G1; deployed through a Jetson AGX Thor
+    source: nvidia_isaac_github_io_gr00t
+    quote: Unitree G1 · Isaac ROS · Jetson AGX Thor · GR00T N1.7 Collect physical demonstrations, fine-tune and export a policy, then deploy and evaluate it on the Unitree G1.
 software:
   - part: software/dds
     label: DDS

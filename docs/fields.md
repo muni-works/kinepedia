@@ -100,8 +100,9 @@ Nominal voltage is the exception: a unit rated at two voltages lists both, and n
 ## Checked quotes
 
 `scripts/check-claims.mjs` holds every quote below to the page it cites, with the same matching
-(normalised text, pieces of 6+ characters, `research/rendered-checks.json` for pages built with
-JavaScript, image sources left to a reviewer): changed ones on a pull request, all of them in the
+(normalised text, pieces of 6+ characters, a PDF's `-layout` reading for table rows,
+`research/rendered-checks.json` for pages built with JavaScript, image sources left to a
+reviewer): changed ones on a pull request, all of them in the
 weekly drift job. Add a new quoted field to `claimsOf` there, or it is never re-read.
 
 | Record | Quoted fields |

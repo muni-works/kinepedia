@@ -69,7 +69,12 @@ export const pageText = async (url) => {
   if (!res.ok) throw new Error(res.skipped ?? `HTTP ${res.status}`);
   // datasheets are often PDFs: read their text with pdftotext (poppler)
   const isPdf = res.type.includes("pdf") || /\.pdf($|\?)/i.test(target) || res.bytes.subarray(0, 5).toString() === "%PDF-";
-  const text = norm(isPdf ? pdfText(res.bytes) : htmlText(res.bytes.toString("utf8")));
+  const body = res.bytes.toString("utf8");
+  // a plain-text file (a raw GitHub README, xacro or doc) is read twice: with markup stripped as
+  // if it were HTML, and as written with markdown links reduced to their text, so a quote of a
+  // README's prose and a quote of its <tags> or [linked](words) both match
+  const plain = !isPdf && res.type.includes("text/plain");
+  const text = norm(isPdf ? pdfText(res.bytes) : htmlText(body)) + (plain ? ` ${norm(cleanQuote(body))}` : "");
   writeFileSync(file, text);
   return text;
 };
