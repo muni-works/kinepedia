@@ -8,6 +8,7 @@ import PageTitle from "../../components/kit/PageTitle.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
+import Watch from "../../components/kit/Watch.astro";
 import PlaceMap from "../../components/kit/PlaceMap.astro";
 import { vendorMap } from "../../lib/places";
 import { ACTUATORS, ROBOTS } from "../../lib/routes";
@@ -23,6 +24,7 @@ const map = vendorMap();
   <div class="tp-filters">
     <FilterBar for="vendors" noun="vendors" facets={VENDOR_FACETS} sorts={VENDOR_SORTS} sort={VENDOR_SORT} />
     <UrlFilters for="vendors" facets={VENDOR_FACETS} sort={VENDOR_SORT} />
+    <Watch table="vendors" row />
   </div>
 
   <div class="tp-band">

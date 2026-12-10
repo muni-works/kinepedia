@@ -2,7 +2,7 @@
 // The top of a product page, the same for robots and actuators ("e-com + datasheet"): the gallery
 // on the left; on the right the vendor, the serif title, chips, the big price, a version picker
 // (only where sibling records with their own prices exist), the store and Compare buttons and the
-// key specs. Every value arrives worked out (lib/product, lib/kit); nothing is computed here.
+// key specs; slot "watch" puts a Watch button after Compare. Every value arrives worked out (lib/product, lib/kit); nothing is computed here.
 import KeySpecs from "../kit/KeySpecs.astro";
 import type { KeySpec } from "../../lib/kit";
 import type { Version } from "../../lib/product";
@@ -98,6 +98,7 @@ const { vendor, title, variant, chips, price, versions, store, compare, specs, s
         )
       }
       <a class="k-btn" href={compare.href}>{compare.label}</a>
+      <slot name="watch" />
     </div>
     {
       store?.sponsored && (
@@ -213,7 +214,7 @@ const { vendor, title, variant, chips, price, versions, store, compare, specs, s
     gap: 8px;
     margin-top: 14px;
   }
-  .buttons .k-btn {
+  .buttons :global(.k-btn) {
     padding: 9px 12px;
     text-align: center;
   }

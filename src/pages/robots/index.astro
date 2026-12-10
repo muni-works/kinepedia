@@ -9,6 +9,7 @@ import DataTable from "../../components/kit/DataTable.astro";
 import CompareTray from "../../components/kit/CompareTray.astro";
 import TableChart from "../../components/tables/TableChart.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
+import Watch from "../../components/kit/Watch.astro";
 import { robots } from "../../lib/robots";
 import { ROBOT_COLUMNS, ROBOT_FACETS, ROBOT_METRICS, ROBOT_SORT, ROBOT_SORTS, robotPoints, robotRows, robotTiles } from "../../lib/tables";
 
@@ -22,6 +23,7 @@ const ranges = ROBOT_FACETS.filter((f) => f.kind === "range").map((f) => f.key);
   <div class="tp-filters">
     <FilterBar for="robots" noun="robots" placeholder="name or vendor" facets={ROBOT_FACETS} sorts={ROBOT_SORTS} sort={ROBOT_SORT} />
     <UrlFilters for="robots" facets={ROBOT_FACETS} sort={ROBOT_SORT} />
+    <Watch table="robots" row />
   </div>
 
   <div class="tp-band">

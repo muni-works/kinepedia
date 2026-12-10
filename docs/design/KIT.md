@@ -250,6 +250,29 @@ that isn't a link, toggles `data-open` on the row. `<Section quotes="…">` sets
 `data-quotes-all` on its target, which shows every quote at once. The behaviour lives in
 `kit/Quotes.astro`, which Section includes. On board and the supply chain use it.
 
+### Watch
+
+"Watch" (a record, vendor or part page) or "Watch this filter" (a table), opening a small form
+under the button: email, at most once a day or a week, the Turnstile check (loaded on first
+open), the consent line. Posts to the alerts Worker's `/api/watch`. Drawn only when the build
+has `PUBLIC_WATCH=1`; see [../alerts.md](../alerts.md).
+
+| prop | type |
+| --- | --- |
+| `target?` | `robot:<slug>`, `actuator:<vendor/model>`, `vendor:<slug>`, `part:<kind/id>` |
+| `label?` | what the form calls it ("Unitree G1") |
+| `table?` | `robots` / `actuators` / `vendors`: watch that table's current filter (read from `table.kitFilter`) |
+| `align?` | `left` / `right` (default): the button edge the form lines up with; it is shifted back inside the window either way |
+| `row?` | on its own line at the right (`.k-watch-row`), for a table page under its filter bar |
+
+On product pages it goes in ProductTop's `watch` slot; on a vendor page in PageTitle's
+`actions`; on a table page with `row`, under the filter bar.
+
+```astro
+<Watch slot="watch" target={`robot:${robot.slug}`} label="Unitree G1" align="left" />
+<Watch table="robots" row />
+```
+
 ### KeySpecs
 
 The headline numbers as a 3-column ruled block.

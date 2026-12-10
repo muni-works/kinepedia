@@ -1,0 +1,5 @@
+# Local secrets for `wrangler dev -c wrangler.watch.jsonc`: copy to .dev.vars (ignored by git).
+# Cloudflare's published Turnstile test secret: always passes. Never a real key here.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# lets POST http://localhost:8787/api/dev/run run the daily job now
+DEV_RUN=1

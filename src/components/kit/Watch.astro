@@ -1,0 +1,315 @@
+---
+// Watch: a "Watch" button that opens a small form to be emailed when something changes
+// (docs/alerts.md). Email only, no account; the alerts Worker (worker/index.ts) takes the form at
+// /api/watch and sends one confirm email. Drawn only while the site is built with
+// PUBLIC_WATCH=1, so it stays off until the Worker, database and sender domain exist.
+//   <Watch target="robot:unitree-g1" label="Unitree G1" />          a record, vendor or part page
+//   <Watch table="robots" row />                                    a table: watches its current filter
+// The Turnstile check loads only when the form is first opened, so no third-party script runs on
+// a page nobody watches.
+interface Props {
+  /** what is watched: robot:<slug>, actuator:<vendor/model>, vendor:<slug>, part:<kind/id> */
+  target?: string;
+  /** what it is called in the form ("Unitree G1") */
+  label?: string;
+  /** a table's id (robots, actuators, vendors): watch the filter it has when the form opens */
+  table?: "robots" | "actuators" | "vendors";
+  /** which edge of the button the form lines up with (default right) */
+  align?: "left" | "right";
+  /** on its own line at the right (a table's, under its filter bar) */
+  row?: boolean;
+}
+const { target, label, table, align = "right", row = false } = Astro.props;
+const on = import.meta.env.PUBLIC_WATCH === "1";
+// Cloudflare's published test key (always passes) until the real one is set at build time
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || "1x00000000000000000000AA";
+const id = `watch-${(target ?? table ?? "x").replace(/[^a-z0-9]+/gi, "-")}`;
+---
+
+{
+  on && (
+    <span class:list={["k-watch", { "k-watch-row": row }]} data-watch={JSON.stringify({ target: target ?? null, table: table ?? null, sitekey })}>
+      <button type="button" class="k-btn" aria-expanded="false" aria-controls={id} data-watch-open>
+        {table ? "Watch this filter" : "Watch"}
+      </button>
+      <form id={id} class:list={["k-watch-panel", align]} method="post" action="/api/watch" hidden>
+        <p class="k-watch-what">
+          Email me when <b data-watch-label>{label ?? "this"}</b> changes.
+        </p>
+        {table && (
+          <p class="k-watch-empty" data-watch-empty hidden>
+            Choose a filter above first, then watch it: we email you when a record comes to match it, or one that matches changes.
+          </p>
+        )}
+        <div data-watch-fields>
+          <label class="k-lbl" for={`${id}-email`}>Email</label>
+          <input class="k-in" id={`${id}-email`} type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@example.com" />
+          <fieldset class="k-watch-freq">
+            <legend class="k-lbl">At most</legend>
+            <label>
+              <input type="radio" name="frequency" value="daily" checked /> once a day
+            </label>
+            <label>
+              <input type="radio" name="frequency" value="weekly" /> once a week
+            </label>
+          </fieldset>
+          <input type="hidden" name="target" value={target ?? ""} />
+          {/* people never see this; a bot that fills it is answered as if it worked */}
+          <div class="k-watch-hp" aria-hidden="true">
+            <label>
+              Website <input type="text" name="website" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+          <div class="k-watch-ts" data-watch-turnstile />
+          <button type="submit" class="k-btn k-ink">Watch</button>
+          <p class="k-watch-note">
+            Only emails about what you watch, and only when it changes. One click to stop. Your address stays with Municipal Robotics and is never shared. <a class="k-a" href="/about/#watching">How watching works</a>
+          </p>
+        </div>
+        <p class="k-watch-msg" role="status" aria-live="polite" data-watch-msg />
+      </form>
+    </span>
+  )
+}
+
+<script>
+  type Cfg = { target: string | null; table: string | null; sitekey: string };
+  type Facet = { key: string; label: string; kind: "set" | "range"; unit?: string };
+  type Detail = { filters: Record<string, string[] | { min?: number; max?: number }>; q: string };
+  type TS = { render: (el: HTMLElement, o: object) => string; reset: (id?: string) => void; getResponse: (id?: string) => string | undefined };
+  const w = window as unknown as { turnstile?: TS };
+
+  let loading: Promise<TS> | null = null;
+  const loadTurnstile = () =>
+    (loading ??= new Promise<TS>((done, fail) => {
+      if (w.turnstile) return done(w.turnstile);
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.onload = () => (w.turnstile ? done(w.turnstile) : fail(new Error("turnstile")));
+      s.onerror = () => fail(new Error("turnstile"));
+      document.head.append(s);
+    }));
+
+  const num = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+  /** the table's filter as its address writes it (UrlFilters), and in words */
+  const filterOf = (table: string) => {
+    const el = document.getElementById(table) as (HTMLElement & { kitFilter?: Detail }) | null;
+    const bar = document.querySelector<HTMLElement>(`[data-kit-filter*='"target":"${CSS.escape(table)}"']`);
+    const facets: Facet[] = bar ? JSON.parse(bar.dataset.kitFilter!).facets : [];
+    const d = el?.kitFilter;
+    if (!d) return null;
+    const p = new URLSearchParams();
+    const words: string[] = [];
+    if (d.q.trim()) {
+      p.set("q", d.q.trim());
+      words.push(`“${d.q.trim()}”`);
+    }
+    for (const f of facets) {
+      const v = d.filters[f.key];
+      if (!v) continue;
+      const label = f.label.toLowerCase();
+      const fmt = (n: number) => (f.unit === "$" ? `$${num(n)}` : `${num(n)}${f.unit ? ` ${f.unit}` : ""}`);
+      if (Array.isArray(v)) {
+        if (!v.length) continue;
+        p.set(f.key, v.join(","));
+        words.push(`${label} ${v.join(" or ")}`);
+      } else {
+        if (v.min !== undefined) p.set(`${f.key}_min`, String(v.min));
+        if (v.max !== undefined) p.set(`${f.key}_max`, String(v.max));
+        if (v.min !== undefined && v.max !== undefined) words.push(`${label} ${fmt(v.min)} to ${fmt(v.max)}`);
+        else if (v.min !== undefined) words.push(`${label} at least ${fmt(v.min)}`);
+        else if (v.max !== undefined) words.push(`${label} at most ${fmt(v.max)}`);
+      }
+    }
+    if (!words.length) return null;
+    const noun = table[0].toUpperCase() + table.slice(1);
+    return { target: `filter:${table}?${p}`, label: `${noun.toLowerCase()} with ${words.join(", ")}` };
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-watch]").forEach((root) => {
+    const cfg = JSON.parse(root.dataset.watch!) as Cfg;
+    const open = root.querySelector<HTMLButtonElement>("[data-watch-open]")!;
+    const form = root.querySelector<HTMLFormElement>("form")!;
+    const fields = form.querySelector<HTMLElement>("[data-watch-fields]")!;
+    const empty = form.querySelector<HTMLElement>("[data-watch-empty]");
+    const what = form.querySelector<HTMLElement>(".k-watch-what")!;
+    const msg = form.querySelector<HTMLElement>("[data-watch-msg]")!;
+    const box = form.querySelector<HTMLElement>("[data-watch-turnstile]")!;
+    const submit = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    let widget: string | undefined;
+
+    // keep the form inside the window: shift it back by however far it would stick out
+    const fit = () => {
+      form.style.transform = "";
+      const r = form.getBoundingClientRect();
+      const gap = 16;
+      const dx = r.right > innerWidth - gap ? innerWidth - gap - r.right : r.left < gap ? gap - r.left : 0;
+      if (dx) form.style.transform = `translateX(${dx}px)`;
+    };
+
+    const show = (on: boolean) => {
+      form.hidden = !on;
+      open.setAttribute("aria-expanded", String(on));
+      if (!on) return;
+      requestAnimationFrame(fit);
+      msg.textContent = "";
+      if (cfg.table) {
+        const f = filterOf(cfg.table);
+        if (empty) empty.hidden = !!f;
+        fields.hidden = what.hidden = !f;
+        if (!f) return;
+        form.querySelector<HTMLInputElement>("[name=target]")!.value = f.target;
+        form.querySelector<HTMLElement>("[data-watch-label]")!.textContent = f.label;
+      }
+      form.querySelector<HTMLInputElement>("[name=email]")!.focus();
+      if (widget === undefined)
+        loadTurnstile()
+          .then((ts) => {
+            widget ??= ts.render(box, { sitekey: cfg.sitekey, size: "flexible", appearance: "interaction-only", theme: "light", action: "watch" });
+          })
+          .catch(() => (msg.textContent = "The check that you're a person couldn't load. A blocker may be stopping challenges.cloudflare.com."));
+    };
+
+    open.addEventListener("click", () => show(form.hidden));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !form.hidden) {
+        show(false);
+        open.focus();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!form.hidden && !root.contains(e.target as Node)) show(false);
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (!data.get("cf-turnstile-response") && widget !== undefined) data.set("cf-turnstile-response", w.turnstile?.getResponse(widget) ?? "");
+      submit.disabled = true;
+      msg.textContent = "Sending…";
+      try {
+        const res = await fetch(form.action, { method: "POST", body: data, headers: { accept: "application/json" } });
+        const out = (await res.json()) as { ok: boolean; message: string };
+        msg.textContent = out.message;
+        if (out.ok) fields.hidden = true;
+        else if (widget !== undefined) w.turnstile?.reset(widget);
+      } catch {
+        msg.textContent = "That didn't go through. Try again in a minute.";
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .k-watch {
+    position: relative;
+    display: inline-block;
+  }
+  /* a table's "Watch this filter", on its own line under the filter bar, at the right */
+  .k-watch.k-watch-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+  .k-watch-panel {
+    position: absolute;
+    z-index: 40;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    padding: 14px 16px 16px;
+    border: 1px solid var(--text);
+    background: var(--surface);
+    font: 400 14px/20px var(--sans);
+    color: var(--text);
+    text-align: left;
+    white-space: normal;
+  }
+  .k-watch-panel.left {
+    right: auto;
+    left: 0;
+  }
+  .k-watch-panel[hidden],
+  .k-watch-panel [hidden] {
+    display: none;
+  }
+  .k-watch-what,
+  .k-watch-empty {
+    margin: 0 0 12px;
+  }
+  .k-watch-what b {
+    font-weight: 600;
+  }
+  .k-watch-panel .k-lbl {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .k-watch-panel .k-in {
+    width: 100%;
+    box-sizing: border-box;
+    height: 32px;
+    font-size: 13px;
+  }
+  .k-watch-panel .k-in:focus-visible,
+  .k-watch-freq input:focus-visible {
+    outline: 2px solid var(--sel);
+    outline-offset: 1px;
+  }
+  .k-watch-freq {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .k-watch-freq legend {
+    float: left;
+    width: 100%;
+  }
+  .k-watch-freq label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font: 400 13px/20px var(--sans);
+    cursor: pointer;
+  }
+  .k-watch-freq input {
+    margin: 0;
+    accent-color: var(--text);
+  }
+  .k-watch-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .k-watch-ts:not(:empty) {
+    margin-top: 12px;
+  }
+  .k-watch-panel button[type="submit"] {
+    margin-top: 14px;
+  }
+  .k-watch-panel button[disabled] {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .k-watch-note {
+    margin: 12px 0 0;
+    font: 400 12px/18px var(--sans);
+    color: var(--label);
+  }
+  .k-watch-msg:empty {
+    display: none;
+  }
+  .k-watch-msg {
+    margin: 12px 0 0;
+    font: 500 13px/20px var(--sans);
+  }
+</style>

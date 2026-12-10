@@ -56,6 +56,28 @@ const lede = "What is on record here, where each value comes from, and how to as
         > has the detail.
       </p>
 
+      {
+        import.meta.env.PUBLIC_WATCH === "1" && (
+          <>
+            <h2 id="watching">Watching a page</h2>
+            <p>
+              <b>Watch</b> on a robot, actuator, part or vendor page, or <b>Watch this filter</b> on a table, emails you when what you watch changes in the <a href={CHANGES}>change log</a>: a new
+              price, a spec, a robot coming on sale, or a record newly matching your filter. There is no account.
+            </p>
+            <ul>
+              <li>Nothing is sent until you press the link in the one confirm email. Unconfirmed addresses are deleted after 7 days.</li>
+              <li>You get at most one email a day or a week, as you chose, and only when something changed. Nothing else: no newsletter, no offers.</li>
+              <li>Every email has a link to stop one watch and a link to stop them all. Stopping them all deletes your address.</li>
+              <li>
+                Your address and what you watch are kept by {SITE.steward} on Cloudflare, which sends the emails, and are never sold or shared. What people watch, counted without addresses, helps
+                decide what to read next.
+              </li>
+              <li>The form uses Cloudflare Turnstile to keep bots out; it loads only when you open the form.</li>
+            </ul>
+          </>
+        )
+      }
+
       <h2 id="money">Money and licence</h2>
       <p>
         Some links to stores pay a commission, and each is labelled; <a href={DISCLOSURE}>affiliate links</a> says which and what that never changes. The data is free to reuse under

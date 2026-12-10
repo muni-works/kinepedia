@@ -8,13 +8,16 @@ import DataTable from "../kit/DataTable.astro";
 import CompareTray from "../kit/CompareTray.astro";
 import TableChart from "./TableChart.astro";
 import UrlFilters from "./UrlFilters.astro";
+import Watch from "../kit/Watch.astro";
 import type { Actuator } from "../../lib/data";
 import { ACTUATOR_COLUMNS, ACTUATOR_FACETS, ACTUATOR_METRICS, ACTUATOR_SORT, ACTUATOR_SORTS, actuatorPoints, actuatorRows, actuatorTiles } from "../../lib/tables";
 
 interface Props {
   items: Actuator[];
+  /** offer "Watch this filter" (only on /actuators/: a topic's filter would lose its topic) */
+  watch?: boolean;
 }
-const { items } = Astro.props;
+const { items, watch = false } = Astro.props;
 const rows = actuatorRows(items);
 const ranges = ACTUATOR_FACETS.filter((f) => f.kind === "range").map((f) => f.key);
 ---
@@ -22,6 +25,7 @@ const ranges = ACTUATOR_FACETS.filter((f) => f.kind === "range").map((f) => f.ke
 <div class="tp-filters">
   <FilterBar for="actuators" noun="actuators" placeholder="model or vendor" facets={ACTUATOR_FACETS} sorts={ACTUATOR_SORTS} sort={ACTUATOR_SORT} />
   <UrlFilters for="actuators" facets={ACTUATOR_FACETS} sort={ACTUATOR_SORT} />
+  {watch && <Watch table="actuators" row />}
 </div>
 
 <div class="tp-band">

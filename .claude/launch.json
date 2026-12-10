@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "site", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 4321 }
+    { "name": "site", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 4321 },
+    { "name": "watch", "runtimeExecutable": "npx", "runtimeArgs": ["wrangler@4.86.0", "dev", "--local", "-c", "wrangler.watch.jsonc", "--test-scheduled", "--port", "8787"], "port": 8787 }
   ]
 }

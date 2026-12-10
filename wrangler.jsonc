@@ -1,6 +1,7 @@
 // Kinepedia on Cloudflare Workers: static assets only, no Worker code. `npm run build` writes the
 // site to dist/; `wrangler deploy` uploads it. public/_redirects and public/_headers are read by
-// Workers assets too. See docs/deploy.md.
+// Workers assets too. See docs/deploy.md. wrangler.watch.jsonc is this plus the watch alerts
+// Worker (docs/alerts.md), not deployed until alerts are turned on.
 {
   "name": "kinepedia",
   "compatibility_date": "2026-05-01",
