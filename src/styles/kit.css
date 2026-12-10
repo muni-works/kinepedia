@@ -938,8 +938,12 @@ table.k-table tr[hidden] {
 .k-pv-photo[hidden] {
   display: none;
 }
-/* a photo with its own background (most robots): drawn as it is */
+/* a photo with its own background (most robots): edge to edge, whole, on its edge colours (set on
+   the stage), so the frame reads as all photo */
 .k-pv-photo.photo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
   mix-blend-mode: normal;
 }
 .k-pv-stage[hidden] {

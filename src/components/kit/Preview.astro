@@ -21,7 +21,7 @@ const p = allPreviews()[href];
     <a class:list={["k-pv", { fill }]} href={href}>
       <div class="k-pv-bar">{p.title}</div>
       {p.stage && (
-        <div class="k-pv-stage">
+        <div class="k-pv-stage" style={p.photo?.ground && `background:${p.photo.ground}`}>
           {p.photo ? (
             <img class:list={["k-pv-photo", { photo: !p.photo.blend }]} src={p.photo.src} alt="" loading="lazy" decoding="async" />
           ) : (

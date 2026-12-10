@@ -78,6 +78,7 @@
       card.querySelector<HTMLElement>(".name")!.textContent = d.title;
       stage.hidden = !d.stage;
       photo.hidden = !d.photo;
+      stage.style.background = d.photo?.ground ?? "";
       if (d.photo) {
         photo.src = d.photo.src;
         photo.classList.toggle("photo", !d.photo.blend);

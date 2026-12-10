@@ -7,7 +7,7 @@ import { vendors, vendorRecords, parts, actuators, vendorSlug, shortVendor } fro
 import { PART_KINDS, robotsOf } from "./parts";
 import { TAG_ICON } from "./tags";
 import { actuatorHref, robotHref, vendorHref, partHref } from "./routes";
-import { robotPhoto } from "./robot-photos";
+import { robotPic, onWhite, backdrop } from "./pics";
 import { topTorque, headline, torqueDensity } from "./headline";
 import { tagsOf } from "./tags";
 import { roundText } from "./round";
@@ -55,14 +55,18 @@ export const cardData = (a: Actuator): CardData => {
 /** what the hover card shows for one page: name bar, picture (or none), up to four specs, tags */
 export type Preview = {
   title: string;
-  /** a picture, and whether it is a studio shot on white (drawn with multiply into the card) */
-  photo: { src: string; blend: boolean } | null;
+  /** a picture, and whether it is a studio shot on white (drawn with multiply into the card); a
+   *  photo with its own ground fills the stage, edge to edge, on a backdrop of its edge colours */
+  photo: { src: string; blend: boolean; ground?: string } | null;
   /** false: the card has no picture area at all (vendors); true with no photo: "no photo published" */
   stage: boolean;
   specs: { k: string; v: string; u: string }[];
   /** a tag's icon is the inside of an svg of the given box */
   tags: { label: string; icon?: string; box?: number }[];
 };
+
+/** the picture area's shape, width / height, about the same in a hover card and on a shelf */
+const STAGE = 1.5;
 
 const englishName = (name: string) => name.replace(/\s*[(（][^)）]*[)）]$/, "");
 
@@ -81,10 +85,11 @@ const robotPreview = (r: (typeof robots)[number]): Preview => {
   const mass = spec("mass_kg");
   const dof = spec("dof");
   const price = lowestPrice(rec.prices);
-  const photo = robotPhoto(r.slug);
+  const pic = robotPic(r.slug);
+  const blend = !!pic && onWhite(pic);
   return {
     title: `${shortVendor(rec.vendor)} ${r.name}`,
-    photo: photo ? { src: photo.src, blend: !!photo.studio } : null,
+    photo: pic ? { src: pic.src, blend, ground: blend ? undefined : backdrop(pic, STAGE) } : null,
     stage: true,
     specs: [
       { k: "Price, from", v: price ? money(price.amount, price.currency) : "", u: "" },
