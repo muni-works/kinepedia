@@ -29,7 +29,9 @@ data (`/products/<handle>.js`: every variant's price and whether it can be bough
 
 Everything else reads through the fetcher too: the claim check (`research/verify.mjs`'s
 `pageText`, used by `check-claims.mjs` on pull requests and by the weekly drift job, for HTML,
-PDFs and GitHub files) and the research scripts (`research/prices.mjs`, `research/robot-docs.mjs`).
+PDFs and GitHub files; a plain-text file such as a raw README or xacro is read both with its
+markup stripped and as written, and a PDF claim not in the plain reading is tried against
+pdftotext's `-layout` reading, where a table's row stays on one line) and the research scripts (`research/prices.mjs`, `research/robot-docs.mjs`).
 `getBytes(url)` is the uncached variant for PDFs and photos. Nothing in the repo calls `fetch`
 on a page directly any more. A store that refuses is now skipped for the rest of the run in the
 drift job too, and its claims come out as "couldn't fetch: a reviewer should check it" warnings,

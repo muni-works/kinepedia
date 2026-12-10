@@ -148,7 +148,7 @@ Edges are claims like a record's. `scripts/check-claims.mjs` reads them (`claims
 edge into `{ where: "edges (<from> <relation> <to>)", url, quote }`) and holds them to the live
 page, not the saved text: on a pull request it fetches only new or edited edges, and with
 `--all` (the weekly `drift.yml`) every edge in every file under `data/graph`. The live match is
-looser than the build's (the shared page text is lower-cased and stripped of punctuation), it
+looser than the build's (node `place_source` quotes go the same way: `nodes (<id>) place`) (the shared page text is lower-cased and stripped of punctuation), it
 ignores spaces so short Chinese cells aren't skipped, and for a PDF it also tries pdftotext's
 `-layout` reading, as the saved text does.
 

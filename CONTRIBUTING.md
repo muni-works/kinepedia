@@ -57,7 +57,8 @@ What each field means: [docs/fields.md](docs/fields.md). The schema:
 - The site builds (`npm run build`), and the change log in `data/history/` is in order: run
   `npm run history` after your data change and commit what it writes ([docs/history.md](docs/history.md)).
 - Every claim you added or changed has its quote on the page it cites
-  (`node scripts/check-claims.mjs`). Pages that block scripts or are images produce a
+  (`node scripts/check-claims.mjs`): specs, prices, availability, parts lists and every other
+  quoted field ([docs/fields.md](docs/fields.md#checked-quotes)). Pages that block scripts or are images produce a
   warning for a reviewer instead of a failure.
 
 Run them locally before you push:
