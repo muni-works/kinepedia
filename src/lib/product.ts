@@ -76,7 +76,8 @@ export type QuickLink = { label: string; href: string };
 /** the maker's own page for the product: the first vendor source on one of the maker's sites,
  *  a store or product page before a docs site */
 const officialPage = (rec: Priced & { id?: string }) => {
-  const own = Object.values(rec.sources).filter((s) => s.type === "vendor" && onVendorSite(rec, s.url));
+  // a PDF (a report, a datasheet) is a paper, not the product's page
+  const own = Object.values(rec.sources).filter((s) => s.type === "vendor" && onVendorSite(rec, s.url) && !/\.pdf($|[?#])/i.test(s.url));
   const docs = (u: string) => /(^|\.)docs?\.|\/docs?\//.test(u.replace(/^https?:\/\//, ""));
   return (own.find((s) => !docs(s.url)) ?? own[0])?.url;
 };
