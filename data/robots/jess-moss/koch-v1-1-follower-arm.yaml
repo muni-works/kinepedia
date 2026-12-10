@@ -1,0 +1,28 @@
+schema_version: 0
+id: jess-moss/koch-v1-1-follower-arm
+vendor: Jess Moss
+model: Koch v1.1
+variant: Follower Arm
+type: arm
+availability:
+  status: open_source
+  source: github_com
+  quote: This page contains the instructions to build a low-cost robot arm.
+sources:
+  github_com:
+    url: https://github.com/jess-moss/koch-v1-1
+    type: vendor
+    retrieved: 2026-12-10
+specs: {}
+actuators:
+  - label: Dynamixel XL430-W250-T
+    where: 2 of the follower arm's servos
+    source: github_com
+    quote: "| Dynamixel XL430-W250-T |  2 | $50 |"
+  - label: Dynamixel XL330-M288-T
+    where: 4 of the follower arm's servos
+    source: github_com
+    quote: "| Dynamixel XL330-M288-T |  4 | $24  |"
+aliases:
+  - Koch v1.1 (follower arm)
+notes: Improved version of Alexander Koch's low-cost arm; repo also covers the leader arm (6x Dynamixel XL330-M077-T). Apache-2.0 per GitHub. Same robot as the bare entry in research/raw-robots/linked-b.json; this copy adds the follower arm's servos from the README parts table (the README does not say which joints take which servo).

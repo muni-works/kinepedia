@@ -1,0 +1,55 @@
+schema_version: 0
+id: agility/digit-5
+vendor: Agility Robotics
+model: Digit 5
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: agilityrobotics_com
+  quote: Digit 5 is in development and the features, specifications, capabilities, and designs shown are subject to change.
+sources:
+  agilityrobotics_com:
+    url: https://www.agilityrobotics.com/solutions/digit-5
+    type: vendor
+    retrieved: 2026-12-10
+  therobotreport_com:
+    url: https://www.therobotreport.com/agilitys-digit-5-humanoid-has-new-legs-batteries-safety-upgrades/
+    type: independent
+    retrieved: 2026-12-10
+specs:
+  payload_kg:
+    - value: 23
+      kind: claimed
+      source: agilityrobotics_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Payload* 23kg/50lbs
+      note: the page marks product specifications as preliminary estimates on pre-production hardware
+  height_mm:
+    - value: 1810
+      kind: claimed
+      source: therobotreport_com
+      vendor_term: standing at
+      stated_unit: ft/in
+      quote: weighing in at 284 lb. (129 kg) and standing at 5 ft., 11 in. (1.81 m)
+  mass_kg:
+    - value: 129
+      kind: claimed
+      source: therobotreport_com
+      vendor_term: weighing in at
+      stated_unit: lb
+      quote: weighing in at 284 lb. (129 kg) and standing at 5 ft., 11 in. (1.81 m)
+  runtime_h:
+    - value: 1.5
+      kind: claimed
+      source: therobotreport_com
+      vendor_term: operate for
+      stated_unit: min
+      quote: Now, Digit can operate for 90 minutes and be fully charged up in just nine.
+actuators:
+  - label: Proprietary cycloidal actuator
+    where: legs
+    source: therobotreport_com
+    quote: The new legs are powered by proprietary cycloidal actuators
+notes: Fifth-generation Digit, the only model on Agility's site; earlier Digit units are deployed with customers rather than sold. Offered by inquiry ("Deploy Digit"), no public price; The Robot Report says early access is expected in the first half of 2027 and general availability by end of 2027. The product sheet is behind a form.

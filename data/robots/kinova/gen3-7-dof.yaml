@@ -1,0 +1,118 @@
+schema_version: 0
+id: kinova/gen3-7-dof
+vendor: Kinova
+model: Gen3
+variant: 7 DoF
+type: arm
+availability:
+  status: on_sale
+  source: generationrobots_com
+  quote: Delivery within 4 to 5 weeks Add to cart
+sources:
+  generationrobots_com:
+    url: https://www.generationrobots.com/en/404170-bras-robotique-gen-3-kinova.html
+    type: independent
+    retrieved: 2026-12-10
+  kinovarobotics_com:
+    url: https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2026_EN.pdf
+    type: vendor
+    retrieved: 2026-12-10
+  kinovarobotics_com_2:
+    url: https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf
+    type: vendor
+    retrieved: 2026-12-10
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/kinova-kinova-gen3-7dof
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 7
+      kind: claimed
+      source: kinovarobotics_com
+      vendor_term: Degrees of freedom
+      stated_unit: count
+      quote: Degrees of freedom 6 DoF 7 DoF
+      conditions:
+        note: the datasheet has a 6 DoF and a 7 DoF column; this record is the 7 DoF arm
+  payload_kg:
+    - value: 4
+      kind: claimed
+      source: kinovarobotics_com
+      vendor_term: Payload (mid-range continuous)
+      stated_unit: kg
+      quote: (full-range continuous)** 2.0 kg 2.0 kg (mid-range continuous) 4.0 kg 4.0 kg
+      conditions:
+        note: mid-range continuous
+    - value: 2
+      kind: claimed
+      source: kinovarobotics_com
+      vendor_term: Payload (full-range continuous)
+      stated_unit: kg
+      quote: (full-range continuous)** 2.0 kg 2.0 kg (mid-range continuous) 4.0 kg 4.0 kg
+      conditions:
+        note: full-range continuous
+  mass_kg:
+    - value: 8.2
+      kind: claimed
+      source: kinovarobotics_com
+      vendor_term: Total weight
+      stated_unit: kg
+      quote: Total weight 7.2 kg 8.2 kg Maximum reach 891 mm 902 mm
+      conditions:
+        note: 7 DoF column; 7.2 kg is the 6 DoF arm
+  peak_joint_torque_nm:
+    - value: 54
+      kind: claimed
+      source: kinovarobotics_com_2
+      vendor_term: actuator torque (large), peak
+      stated_unit: N·m
+      quote: "actuator torque (large): º 32 N·m (nominal) for robots built before 2022-09, 39 N·m (nominal) for robots built after 2022-09 º 54 N·m (peak)"
+      conditions:
+        note: large actuators (non-wrist joints); small wrist actuators peak at 34 N·m
+prices:
+  - amount: 38696
+    currency: USD
+    source: roboticscenter_ai
+    quote: Kinova Gen3 7DOF $38,696.00 Backorder Buy
+    seller: Robotics Center
+    availability: backorder
+actuators:
+  - label: Kinova large actuator
+    where: shoulder and elbow joints (all but the wrist)
+    source: kinovarobotics_com_2
+    quote: Wrist joints use small actuators, while large actuators are used for other joints.
+  - label: Kinova small actuator
+    where: wrist joints
+    source: kinovarobotics_com_2
+    quote: Wrist joints use small actuators, while large actuators are used for other joints.
+documents:
+  - kind: datasheet
+    title: Kinova Gen3 one-pager (2026)
+    url: https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2026_EN.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Technical specifications for the 6 DoF and 7 DoF arms.
+  - kind: manual
+    title: Kinova Gen3 Ultra lightweight robot User Guide (R07)
+    url: https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Includes actuator specifications (small and large actuators, 100:1 strain wave gears).
+  - kind: model
+    title: gen3.xacro
+    url: https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/robots/gen3.xacro
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Gen3 xacro in ros2_kortex/kortex_description; the DoF count is a xacro argument (6 or 7).
+  - kind: repository
+    title: ros2_kortex
+    url: https://github.com/Kinovarobotics/ros2_kortex
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: ROS 2 driver and description packages for Kortex arms.
+notes: Ultra-lightweight 7-DoF research arm, also sold as a 6 DoF version; 902 mm maximum reach (7 DoF) per Kinova. Every actuator has a 100:1 strain wave gear and torque sensing. kinovarobotics.com renders only with JavaScript, so specs are from Kinova's PDFs and availability from a reseller.

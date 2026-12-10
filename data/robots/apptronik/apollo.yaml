@@ -1,0 +1,57 @@
+schema_version: 0
+id: apptronik/apollo
+vendor: Apptronik
+model: Apollo
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: apptronik_com
+  quote: Apollo is designed to bring AI into the physical world.
+sources:
+  apptronik_com:
+    url: https://apptronik.com/
+    type: vendor
+    retrieved: 2026-12-10
+  therobotreport_com:
+    url: https://www.therobotreport.com/apptronik-unveils-apollo-humanoid-robot/
+    type: independent
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 1727
+      kind: claimed
+      source: therobotreport_com
+      vendor_term: stands
+      stated_unit: ft/in
+      quote: Apollo stands 5 feet 8 inches (172 cm) tall and weighs 160 lbs (72.5kg).
+      conditions:
+        note: first-generation Apollo, as unveiled August 2023
+  mass_kg:
+    - value: 72.6
+      kind: claimed
+      source: therobotreport_com
+      vendor_term: weighs
+      stated_unit: lbs
+      quote: Apollo stands 5 feet 8 inches (172 cm) tall and weighs 160 lbs (72.5kg).
+      conditions:
+        note: first-generation Apollo, as unveiled August 2023
+  payload_kg:
+    - value: 24.9
+      kind: claimed
+      source: therobotreport_com
+      vendor_term: Capable of lifting
+      stated_unit: lbs
+      quote: Capable of lifting 55 lbs (25kg)
+      conditions:
+        note: first-generation Apollo, as unveiled August 2023
+  runtime_h:
+    - value: 4
+      kind: claimed
+      source: therobotreport_com
+      vendor_term: swappable battery
+      stated_unit: h
+      quote: the company expects the swappable battery to power the robot for 4 hours
+      conditions:
+        note: first-generation Apollo, as unveiled August 2023
+notes: Not openly sold; Apptronik deploys Apollo with commercial partners. The specs are from The Robot Report's coverage of the August 2023 unveiling of the first Apollo; Apptronik's site now presents Apollo 2 (bipedal or wheeled base, swappable batteries) without published figures, so they may not hold for the current robot.

@@ -1,0 +1,115 @@
+schema_version: 0
+id: unitree/a2
+vendor: Unitree Robotics
+model: A2
+variant: null
+type: quadruped
+availability:
+  status: on_sale
+  source: scan_co_uk
+  quote: UNITREE-A2-STANDARD £ 22,319. 99 Add To Basket
+sources:
+  scan_co_uk:
+    url: https://www.scan.co.uk/products/unitree-a2-standard-industrial-quadruped-robot-3d-lidar-hd-camera-wifi6-bt-dual-hot-swap-batteries
+    type: reseller
+    retrieved: 2026-12-10
+  unitree_com:
+    url: https://www.unitree.com/A2
+    type: vendor
+    retrieved: 2026-12-10
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/unitree-a2
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 570
+      kind: claimed
+      source: unitree_com
+      vendor_term: Size (Standing)
+      stated_unit: mm
+      quote: Size (Standing) 820mm x 440mm x 570mm
+      conditions:
+        note: standing, length x width x height
+  mass_kg:
+    - value: 42
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight (with battery)
+      stated_unit: kg
+      quote: Weight (with battery) Approx. 42kg
+      conditions:
+        note: with battery; about 35 kg without
+  dof:
+    - value: 12
+      kind: claimed
+      source: unitree_com
+      vendor_term: Degrees of Freedom (Joint Motors)
+      stated_unit: count
+      quote: Degrees of Freedom (Joint Motors) 12
+  peak_joint_torque_nm:
+    - value: 180
+      kind: claimed
+      source: unitree_com
+      vendor_term: Max Joint Torque
+      stated_unit: N·m
+      quote: Max Joint Torque Approx. 180 N·m
+  battery_wh:
+    - value: 907.2
+      kind: claimed
+      source: unitree_com
+      vendor_term: Battery Capacity
+      stated_unit: Wh
+      quote: Single Battery 9000mAh（453.6Wh） Dual Batteries 18000mAh（907.2Wh）
+      conditions:
+        note: two batteries fitted (dual slots); 453.6 Wh each
+  payload_kg:
+    - value: 25
+      kind: claimed
+      source: unitree_com
+      vendor_term: Continuous Walking Load
+      stated_unit: kg
+      quote: Continuous Walking Load Approx. 25kg (Ideally, it can reach approximately 35 kg)
+      conditions:
+        note: continuous walking; ideally about 35 kg; max standing load about 100 kg
+  walking_speed_m_s:
+    - value: 3.7
+      kind: claimed
+      source: unitree_com
+      vendor_term: Speed
+      stated_unit: m/s
+      quote: Speed 0~3.7 m/s (Up to ~5 m/s)
+      conditions:
+        note: top of the stated 0-3.7 m/s range; up to about 5 m/s
+  runtime_h:
+    - value: 5
+      kind: claimed
+      source: unitree_com
+      vendor_term: Battery Life
+      stated_unit: h
+      quote: No Load： >5 hours continuous walking, approx. 20km
+      conditions:
+        note: no load, continuous walking, more than 5 h; with 25 kg load more than 3 h
+prices:
+  - amount: 22319.99
+    currency: GBP
+    source: scan_co_uk
+    quote: UNITREE-A2-STANDARD £ 22,319. 99 Add To Basket
+    seller: Scan Computers
+    availability: in_stock
+    note: A2 Standard; page showed In stock
+  - amount: 31900
+    currency: USD
+    source: roboticscenter_ai
+    quote: Unitree A2 Quadruped Robot $31,900.00 Backorder Buy
+    seller: Robotics Center
+    availability: backorder
+documents:
+  - kind: model
+    title: a2.urdf
+    url: https://github.com/unitreerobotics/unitree_ros/blob/master/robots/a2_description/urdf/a2.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: The same folder also holds an MJCF model, a2.xml.
+notes: Mid-size industrial quadruped. Unitree's page lists A2 as Contact Sales and A2-PRO as custom industry solutions; its own store shows it unavailable.

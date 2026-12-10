@@ -1,0 +1,87 @@
+schema_version: 0
+id: fourier/n1
+vendor: Fourier
+model: N1
+variant: null
+type: humanoid
+availability:
+  status: open_source
+  source: yicaiglobal_com
+  quote: The initial open-source package contains a complete bill of materials, structural blueprints, assembly guidelines, core control systems, and foundational operating software code
+sources:
+  yicaiglobal_com:
+    url: https://www.yicaiglobal.com/news/chinese-robotics-pioneer-fourier-unveils-first-open-source-android
+    type: independent
+    retrieved: 2026-12-10
+  support_old_fftai_com:
+    url: https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/Fouriern1/N1_Introduction/
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 1300
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: stands
+      stated_unit: m
+      quote: stands 1.3 meters tall and weighs 38 kg
+  mass_kg:
+    - value: 38
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: weighs
+      stated_unit: kg
+      quote: stands 1.3 meters tall and weighs 38 kg
+      note: the same page's parameter table gives Weight ≈39 kg
+  dof:
+    - value: 23
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Total DOFs
+      stated_unit: DOF
+      quote: Total DOFs 23 Peak Joint Torque 144 N·m
+  peak_joint_torque_nm:
+    - value: 144
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Peak Joint Torque
+      stated_unit: N·m
+      quote: Total DOFs 23 Peak Joint Torque 144 N·m
+  walking_speed_m_s:
+    - value: 0.75
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Walking Speed
+      stated_unit: km/h
+      quote: Walking Speed 2.7 km/h Running Speed 10.8 km/h
+      note: running speed 10.8 km/h (3.0 m/s); the intro gives a measured maximum running speed of 3.5 m/s
+  battery_wh:
+    - value: 475
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Capacity
+      stated_unit: Wh
+      quote: Battery & Adapter Type Lithium-ion Battery Capacity 475WH
+  runtime_h:
+    - value: 2
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Battery Life
+      stated_unit: h
+      quote: Battery Life ≈2h Charging Time ≈3.5h
+documents:
+  - kind: manual
+    title: About Fourier N1
+    url: https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/Fouriern1/N1_Introduction/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: "Fourier documentation: product composition, joint limits and torques, electrical interfaces, core parameters table."
+  - kind: repository
+    title: fourier-grx-N1
+    url: https://github.com/FFTAI/fourier-grx-N1
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: N1 SDK documentation site (Chinese); example code is on the FourierN1 branch of FFTAI/Wiki-GRx-Deploy. Not the open-source hardware files, which were not located.
+notes: Fourier Nexus-01, a 1.3 m legged humanoid released April 2025 as Fourier's first open-source robot. Status rests on Yicai's report of the open-source package; the hardware files (BOM, drawings) were not located (reported to be on cloud drives), and Fourier's GitHub has only N1 SDK docs (FFTAI/fourier-grx-N1). No price or order page; resellers take quote requests. Availability source is a news site, not the vendor.

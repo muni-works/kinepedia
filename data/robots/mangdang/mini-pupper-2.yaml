@@ -1,0 +1,91 @@
+schema_version: 0
+id: mangdang/mini-pupper-2
+vendor: MangDang
+model: Mini Pupper 2
+variant: null
+type: quadruped
+availability:
+  status: on_sale
+  source: ozrobotics_com
+  quote: Pre-Assembled Kit Mini Pupper 2 quantity Add to cart
+sources:
+  ozrobotics_com:
+    url: https://ozrobotics.com/shop/mini-pupper-2-quadruped-open-source-educational-ai-robot-pre-assembled-kit/
+    type: reseller
+    retrieved: 2026-12-10
+  cnx_software_com:
+    url: https://www.cnx-software.com/2022/10/19/mini-pupper-2-raspberry-pi-4-cm4-robot-dog-esp32-ros2-servo-feedback/
+    type: independent
+    retrieved: 2026-12-10
+  mangdang_store:
+    url: https://mangdang.store/products/mp2
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 140
+      kind: claimed
+      source: cnx_software_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Raspberry CM4 model – 210 x 110 x 140 mm
+      conditions:
+        note: CM4 model, length x width x height (Raspberry Pi 4 model 165 mm)
+  mass_kg:
+    - value: 0.45
+      kind: claimed
+      source: cnx_software_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight – 450 grams
+  dof:
+    - value: 12
+      kind: claimed
+      source: cnx_software_com
+      vendor_term: DOF
+      stated_unit: count
+      quote: 12 DOF via MangDang’s custom servos
+  payload_kg:
+    - value: 0.2
+      kind: claimed
+      source: cnx_software_com
+      vendor_term: Payload
+      stated_unit: g
+      quote: Payload – Up to 200 grams
+prices:
+  - amount: 649
+    currency: USD
+    source: ozrobotics_com
+    quote: Pre-Assembled Kit Mini Pupper 2 $ 649.00
+    seller: Oz Robotics (MangDang Technology Store)
+    note: pre-assembled kit; ships from Hong Kong
+  - amount: 649
+    currency: USD
+    source: mangdang_store
+    quote: Mini Pupper 2 Pre-assembled Kit $649.00 Sale price $649.00 Regular price $649.00 Sold out
+    seller: MangDang store
+    availability: out_of_stock
+    note: maker's own store; all three Mini Pupper 2 kits sold out
+documents:
+  - kind: manual
+    title: Mini Pupper User Manual
+    url: https://minipupperdocs.readthedocs.io/en/latest/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: "Covers Mini Pupper and Mini Pupper 2: features, quick start, assembly, calibration, ROS 2."
+  - kind: repository
+    title: mini-pupper-ros
+    url: https://github.com/mangdangroboticsclub/mini-pupper-ros
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: ROS 1 and 2 packages; includes Mini Pupper 2 configs and meshes (default branch ros2-dev).
+  - kind: repository
+    title: mini-pupper-2-bsp
+    url: https://github.com/mangdangroboticsclub/mini-pupper-2-bsp
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Board support package for Mini Pupper 2.
+notes: Open-source ROS 2 desktop quadruped (Raspberry Pi CM4 + ESP32), descended from Stanford Pupper. Specs from CNX Software's 2022 launch write-up; MangDang's own spec table is an image (it gives 465 g and 209x109x145 mm). The maker's store is sold out; Oz Robotics still offers it.

@@ -1,0 +1,91 @@
+schema_version: 0
+id: ufactory/xarm-6
+vendor: UFACTORY
+model: xArm 6
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: roboticscenter_ai
+  quote: UFACTORY xArm 6 $9,500.00 In stock Buy
+sources:
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/ufactory-xarm6
+    type: reseller
+    retrieved: 2026-12-10
+  ufactory_cc:
+    url: https://www.ufactory.cc/xarm-collaborative-robot
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 6
+      kind: claimed
+      source: ufactory_cc
+      vendor_term: degrees of freedom
+      stated_unit: count
+      quote: With 6 degrees of freedom, a 5 kg payload, and 700 mm reach
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: ufactory_cc
+      vendor_term: payload
+      stated_unit: kg
+      quote: With 6 degrees of freedom, a 5 kg payload, and 700 mm reach
+  mass_kg:
+    - value: 12.5
+      kind: claimed
+      source: ufactory_cc
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Payload 5 kg Reach 700 mm Weight 12.5 kg
+prices:
+  - amount: 9500
+    currency: USD
+    source: roboticscenter_ai
+    quote: UFACTORY xArm 6 $9,500.00 In stock Buy
+    seller: Robotics Center
+    availability: in_stock
+documents:
+  - kind: datasheet
+    title: UFACTORY Cobots Specifications
+    url: https://www.ufactory.cc/upfiles/products/202610/F0MSNY5RVII6.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: One spec table for the 850, xArm 5, xArm 6, xArm 7 and Lite 6. Linked (site-relative) from https://www.ufactory.cc/xarm-collaborative-robot, whose HTML holds a malformed %-escape, so page is not given.
+  - kind: manual
+    title: User Manual v2.8.2
+    url: https://www.ufactory.cc/upfiles/download/202610/QRC17SUM72J6.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Linked (site-relative) from https://www.ufactory.cc/xarm-collaborative-robot, whose HTML holds a malformed %-escape, so page is not given.
+  - kind: manual
+    title: Hardware Manual v2.7.1
+    url: https://www.ufactory.cc/upfiles/download/202611/RE7G3GY52WQE.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Linked (site-relative) from https://www.ufactory.cc/xarm-collaborative-robot, whose HTML holds a malformed %-escape, so page is not given.
+  - kind: model
+    title: xArm 6 (XI1305).step
+    url: https://www.ufactory.cc/upfiles/download/202606/BGG395IUQY5K.STEP
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Linked (site-relative) from https://www.ufactory.cc/xarm-collaborative-robot, whose HTML holds a malformed %-escape, so page is not given.
+  - kind: model
+    title: xarm6.urdf.xacro
+    url: https://github.com/xArm-Developer/xarm_ros2/blob/humble/xarm_description/urdf/xarm6/xarm6.urdf.xacro
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: xacro description in the xarm_ros2 repository (humble, the default branch).
+  - kind: repository
+    title: xArm-Python-SDK
+    url: https://github.com/xArm-Developer/xArm-Python-SDK
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+notes: 6-axis carbon-fibre cobot with harmonic-drive joints; 700 mm reach per UFACTORY. Sister models xArm 5 and xArm 7 share the platform. UFACTORY's US store (ufactory.us) renders prices for several arms on one page, so the price is from a reseller.

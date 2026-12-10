@@ -1,0 +1,90 @@
+schema_version: 0
+id: agibot/a2-ultra
+vendor: AGIBOT
+model: A2 Ultra
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: store_agibot_com
+  quote: '"vendor":"AGIBOT","type":"robot","tags":["inquiry-only"]'
+sources:
+  store_agibot_com:
+    url: https://store.agibot.com/products/a2-ultra.js
+    type: vendor
+    retrieved: 2026-12-10
+  agibot_com:
+    url: https://www.agibot.com/products/A2_Ultra
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 1690
+      kind: claimed
+      source: agibot_com
+      vendor_term: Height
+      stated_unit: cm
+      quote: Height 169cm 169cm
+  mass_kg:
+    - value: 69
+      kind: claimed
+      source: agibot_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight ≈69kg ≈64kg
+      conditions:
+        note: A2 Ultra; A2 Lite ≈64kg
+  dof:
+    - value: 40
+      kind: claimed
+      source: agibot_com
+      vendor_term: Total DOF
+      stated_unit: DOF
+      quote: Total DOF 40 23
+      conditions:
+        note: A2 Ultra, with 6-DOF dexterous hands; A2 Lite 23
+  payload_kg:
+    - value: 2
+      kind: claimed
+      source: agibot_com
+      vendor_term: Max Arm Load
+      stated_unit: kg
+      quote: Max Arm Load ≈2kg ≈2kg
+      conditions:
+        note: per arm
+  walking_speed_m_s:
+    - value: 1.2
+      kind: claimed
+      source: agibot_com
+      vendor_term: Speed
+      stated_unit: m/s
+      quote: Speed Max 1.2m/s Max 0.8m/s
+      conditions:
+        note: A2 Ultra; A2 Lite max 0.8 m/s
+  runtime_h:
+    - value: 1.5
+      kind: claimed
+      source: agibot_com
+      vendor_term: Battery Life
+      stated_unit: h
+      quote: "Battery Life Standing : 3h, Walking : 1.5h+"
+      conditions:
+        note: walking; 3 h standing
+  peak_joint_torque_nm:
+    - value: 270
+      kind: claimed
+      source: agibot_com
+      vendor_term: Peak Knee Torque
+      stated_unit: N·m
+      quote: Peak Knee Torque 270N·m 270N·m
+      conditions:
+        note: knee
+documents:
+  - kind: manual
+    title: 1. A2 Ultra Overview (AimDK A2 developer guide v2.0)
+    url: https://open.agibot.com/docs/en/aimdk/a2/v2_0/dev_guide/01-a2_overview
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: AGIBOT AIMA open platform developer documentation for the full-size A2 (titled A2 Ultra); found from the AimDK A2 Lite docs menu.
+notes: The full-size A2 (AGIBOT names it A2 Ultra; the A2 Lite is its 23-DOF sibling). AGIBOT's store lists it tagged inquiry-only with a placeholder price (999,999) and unavailable; AGIBOT also offers it through a rental service (store.agibot.com/products/rental, placeholder price). No order path, so announced. Battery stated only as 14.4Ah.

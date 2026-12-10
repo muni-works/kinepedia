@@ -1,0 +1,932 @@
+{
+  "robots": [
+    {
+      "vendor": "Unitree Robotics",
+      "model": "Go2",
+      "variant": "Air",
+      "type": "quadruped",
+      "product_url": "https://www.unitree.com/go2",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://shop.unitree.com/products/unitree-go2.js",
+        "quote": "\"available\":true,\"name\":\"Unitree Go2 - Go2 Air（without controller）\""
+      },
+      "claims": [
+        {
+          "key": "height_mm",
+          "value": 400,
+          "stated_unit": "cm",
+          "vendor_term": "Dimension of standing",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Dimension of standing 70cm x 31cm x 40cm",
+          "conditions": "standing, length x width x height; same for every Go2 edition"
+        },
+        {
+          "key": "mass_kg",
+          "value": 15,
+          "stated_unit": "kg",
+          "vendor_term": "Weight (with battery)",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Weight (with battery) About 15kg",
+          "conditions": "with battery; same for every Go2 edition"
+        },
+        {
+          "key": "dof",
+          "value": 12,
+          "stated_unit": "count",
+          "vendor_term": "Aluminum knee joint motor",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Aluminum knee joint motor 12 set",
+          "note": "12 joint motors (3 per leg)"
+        },
+        {
+          "key": "payload_kg",
+          "value": 7,
+          "stated_unit": "kg",
+          "vendor_term": "Payload",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Payload ≈7kg （MAX ~ 10kg） ≈8kg",
+          "conditions": "Air column (first); max about 10 kg"
+        },
+        {
+          "key": "walking_speed_m_s",
+          "value": 2.5,
+          "stated_unit": "m/s",
+          "vendor_term": "Speed",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Speed 0 ~ 2.5m/s 0 ~ 3.5m/s",
+          "conditions": "Air column (first); top of the stated 0-2.5 m/s range"
+        },
+        {
+          "key": "runtime_h",
+          "value": 2,
+          "stated_unit": "h",
+          "vendor_term": "Battery life",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Battery life About 1-2h About 1-2h",
+          "conditions": "standard 8000 mAh battery; vendor gives about 1-2 h, upper end taken"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 1600,
+          "currency": "USD",
+          "url": "https://shop.unitree.com/products/unitree-go2.json",
+          "quote": "\"title\":\"Go2 Air（without controller）\",\"price\":\"1600.00\"",
+          "seller": "Unitree official store (shop.unitree.com)",
+          "availability": "in_stock",
+          "note": "without controller; Shopify reports available=true"
+        },
+        {
+          "amount": 1850,
+          "currency": "USD",
+          "url": "https://shop.unitree.com/products/unitree-go2.json",
+          "quote": "\"title\":\"Go2 Air（with controller）\",\"price\":\"1850.00\"",
+          "seller": "Unitree official store (shop.unitree.com)",
+          "availability": "in_stock",
+          "note": "with controller"
+        },
+        {
+          "amount": 1600,
+          "currency": "USD",
+          "url": "https://www.unitree.com/go2",
+          "quote": "Price（Tax and freight excluded） $1600 $2800 $4500",
+          "seller": "Unitree (vendor page)",
+          "note": "Air column (first); tax and freight excluded"
+        }
+      ],
+      "note": "Entry Go2 edition. The Go2 page's spec table has four columns (AIR, PRO, X, EDU); the Air lacks the joint-torque and computing rows. Peak joint torque for the Go2 is about 45 N·m (largest joint motor) where listed."
+    },
+    {
+      "vendor": "Unitree Robotics",
+      "model": "Go2",
+      "variant": "Pro",
+      "type": "quadruped",
+      "product_url": "https://www.unitree.com/go2",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://shop.unitree.com/products/unitree-go2.js",
+        "quote": "\"available\":true,\"name\":\"Unitree Go2 - Go2 Pro（without controller）\""
+      },
+      "claims": [
+        {
+          "key": "height_mm",
+          "value": 400,
+          "stated_unit": "cm",
+          "vendor_term": "Dimension of standing",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Dimension of standing 70cm x 31cm x 40cm",
+          "conditions": "standing, length x width x height; same for every Go2 edition"
+        },
+        {
+          "key": "mass_kg",
+          "value": 15,
+          "stated_unit": "kg",
+          "vendor_term": "Weight (with battery)",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Weight (with battery) About 15kg",
+          "conditions": "with battery; same for every Go2 edition"
+        },
+        {
+          "key": "dof",
+          "value": 12,
+          "stated_unit": "count",
+          "vendor_term": "Aluminum knee joint motor",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Aluminum knee joint motor 12 set",
+          "note": "12 joint motors (3 per leg)"
+        },
+        {
+          "key": "payload_kg",
+          "value": 8,
+          "stated_unit": "kg",
+          "vendor_term": "Payload",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Payload ≈7kg （MAX ~ 10kg） ≈8kg （MAX ~ 10kg）",
+          "conditions": "Pro column (second); max about 10 kg"
+        },
+        {
+          "key": "walking_speed_m_s",
+          "value": 3.5,
+          "stated_unit": "m/s",
+          "vendor_term": "Speed",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Speed 0 ~ 2.5m/s 0 ~ 3.5m/s",
+          "conditions": "Pro column (second); top of the stated 0-3.5 m/s range"
+        },
+        {
+          "key": "runtime_h",
+          "value": 2,
+          "stated_unit": "h",
+          "vendor_term": "Battery life",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Battery life About 1-2h About 1-2h",
+          "conditions": "standard 8000 mAh battery; vendor gives about 1-2 h, upper end taken"
+        },
+        {
+          "key": "peak_joint_torque_nm",
+          "value": 45,
+          "stated_unit": "N·m",
+          "vendor_term": "Max Joint Torque",
+          "url": "https://www.unitree.com/go2",
+          "source_type": "vendor",
+          "quote": "Max Joint Torque[1] ○ About 45N·m",
+          "conditions": "Pro column (second; the Air shows ○); footnote 1: the largest joint motor's maximum torque"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 2800,
+          "currency": "USD",
+          "url": "https://shop.unitree.com/products/unitree-go2.json",
+          "quote": "\"title\":\"Go2 Pro（without controller）\",\"price\":\"2800.00\"",
+          "seller": "Unitree official store (shop.unitree.com)",
+          "availability": "in_stock",
+          "note": "without controller; Shopify reports available=true"
+        },
+        {
+          "amount": 3050,
+          "currency": "USD",
+          "url": "https://shop.unitree.com/products/unitree-go2.json",
+          "quote": "\"title\":\"Go2 Pro（with controller）\",\"price\":\"3050.00\"",
+          "seller": "Unitree official store (shop.unitree.com)",
+          "availability": "in_stock",
+          "note": "with controller"
+        },
+        {
+          "amount": 2800,
+          "currency": "USD",
+          "url": "https://www.unitree.com/go2",
+          "quote": "Price（Tax and freight excluded） $1600 $2800 $4500",
+          "seller": "Unitree (vendor page)",
+          "note": "Pro column (second); tax and freight excluded"
+        }
+      ],
+      "note": "Go2 Pro adds the 8-core CPU, 4G, voice and ISS 2.0 side-follow over the Air. A Go2 X ($4,500) and Go2 EDU (contact sales) also exist."
+    },
+    {
+      "vendor": "Unitree Robotics",
+      "model": "B2",
+      "variant": null,
+      "type": "quadruped",
+      "product_url": "https://www.unitree.com/b2",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://top3dshop.com/product/unitree-robotics-b2",
+        "quote": "Price $76,900.00 $85,900.00 + - Add to Cart"
+      },
+      "claims": [
+        {
+          "key": "height_mm",
+          "value": 645,
+          "stated_unit": "mm",
+          "vendor_term": "Size(Standing)",
+          "url": "https://www.unitree.com/b2",
+          "source_type": "vendor",
+          "quote": "Size(Standing) ≈ 1098mm×450mm×645mm",
+          "conditions": "standing, length x width x height"
+        },
+        {
+          "key": "mass_kg",
+          "value": 60,
+          "stated_unit": "kg",
+          "vendor_term": "Weight",
+          "url": "https://www.unitree.com/b2",
+          "source_type": "vendor",
+          "quote": "Weight ≈ 60kg Total weight (battery included)",
+          "conditions": "battery included"
+        },
+        {
+          "key": "battery_wh",
+          "value": 2250,
+          "stated_unit": "Wh",
+          "vendor_term": "Battery capacity",
+          "url": "https://www.unitree.com/b2",
+          "source_type": "vendor",
+          "quote": "Battery capacity 45Ah(2250Wh)，voltage 58V"
+        },
+        {
+          "key": "runtime_h",
+          "value": 5,
+          "stated_unit": "h",
+          "vendor_term": "Walking without load",
+          "url": "https://www.unitree.com/b2",
+          "source_type": "vendor",
+          "quote": "Walking without load > 5h, and the mileage > 20km",
+          "conditions": "walking without load; more than 5 h. With 20 kg load more than 4 h; overall battery life given as 4-6 h"
+        },
+        {
+          "key": "payload_kg",
+          "value": 40,
+          "stated_unit": "kg",
+          "vendor_term": "Load(Walking)",
+          "url": "https://www.unitree.com/b2",
+          "source_type": "vendor",
+          "quote": "Load(Standing) ≥ 120kg Load(Walking) > 40kg",
+          "conditions": "walking load, more than 40 kg; standing load at least 120 kg"
+        },
+        {
+          "key": "walking_speed_m_s",
+          "value": 6,
+          "stated_unit": "m/s",
+          "vendor_term": "Running Speed",
+          "url": "https://www.unitree.com/b2",
+          "source_type": "vendor",
+          "quote": "Running Speed > 6m/s [1]",
+          "conditions": "running, more than 6 m/s; footnote 1: realized in special configurations, speed-limited in practice"
+        },
+        {
+          "key": "peak_joint_torque_nm",
+          "value": 360,
+          "stated_unit": "N.m",
+          "vendor_term": "Max Joint Torque",
+          "url": "https://www.unitree.com/b2",
+          "source_type": "vendor",
+          "quote": "Max Joint Torque About 360N.m"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 76900,
+          "currency": "USD",
+          "url": "https://top3dshop.com/product/unitree-robotics-b2",
+          "quote": "Price $76,900.00 $85,900.00 + - Add to Cart Talk to an expert Lead time is 4-8 weeks.",
+          "seller": "Top3DShop",
+          "availability": "backorder",
+          "note": "page also shows $85,900 (presumably the pre-discount price); marked Available on backorder, lead time 4-8 weeks"
+        },
+        {
+          "amount": 49000,
+          "currency": "EUR",
+          "url": "https://www.generationrobots.com/en/404198-b2-quadruped-robot-dog.html",
+          "quote": "From €58,800.00 VAT incl. €49,000.00 VAT excl.",
+          "seller": "Génération Robots",
+          "note": "from-price excluding VAT (€58,800 incl. VAT); no-LiDAR configuration; Add to cart, delivery time on request"
+        },
+        {
+          "amount": 47999.99,
+          "currency": "GBP",
+          "url": "https://www.scan.co.uk/products/unitree-b2",
+          "quote": "UNITREE-B2-STANDARD £ 47,999. 99 Stock arrives 6-8 weeks from time of order Pre Order",
+          "seller": "Scan Computers",
+          "availability": "preorder",
+          "note": "B2 Standard; stock 6-8 weeks from order"
+        }
+      ],
+      "note": "Industrial quadruped. Unitree's own store lists the B2 as unavailable (placeholder $100,000) and its product page has no price; it is sold through dealers."
+    },
+    {
+      "vendor": "Unitree Robotics",
+      "model": "A2",
+      "variant": null,
+      "type": "quadruped",
+      "product_url": "https://www.unitree.com/A2",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://www.scan.co.uk/products/unitree-a2-standard-industrial-quadruped-robot-3d-lidar-hd-camera-wifi6-bt-dual-hot-swap-batteries",
+        "quote": "UNITREE-A2-STANDARD £ 22,319. 99 Add To Basket"
+      },
+      "claims": [
+        {
+          "key": "height_mm",
+          "value": 570,
+          "stated_unit": "mm",
+          "vendor_term": "Size (Standing)",
+          "url": "https://www.unitree.com/A2",
+          "source_type": "vendor",
+          "quote": "Size (Standing) 820mm x 440mm x 570mm",
+          "conditions": "standing, length x width x height"
+        },
+        {
+          "key": "mass_kg",
+          "value": 42,
+          "stated_unit": "kg",
+          "vendor_term": "Weight (with battery)",
+          "url": "https://www.unitree.com/A2",
+          "source_type": "vendor",
+          "quote": "Weight (with battery) Approx. 42kg",
+          "conditions": "with battery; about 35 kg without"
+        },
+        {
+          "key": "dof",
+          "value": 12,
+          "stated_unit": "count",
+          "vendor_term": "Degrees of Freedom (Joint Motors)",
+          "url": "https://www.unitree.com/A2",
+          "source_type": "vendor",
+          "quote": "Degrees of Freedom (Joint Motors) 12"
+        },
+        {
+          "key": "peak_joint_torque_nm",
+          "value": 180,
+          "stated_unit": "N·m",
+          "vendor_term": "Max Joint Torque",
+          "url": "https://www.unitree.com/A2",
+          "source_type": "vendor",
+          "quote": "Max Joint Torque Approx. 180 N·m"
+        },
+        {
+          "key": "battery_wh",
+          "value": 907.2,
+          "stated_unit": "Wh",
+          "vendor_term": "Battery Capacity",
+          "url": "https://www.unitree.com/A2",
+          "source_type": "vendor",
+          "quote": "Single Battery 9000mAh（453.6Wh） Dual Batteries 18000mAh（907.2Wh）",
+          "conditions": "two batteries fitted (dual slots); 453.6 Wh each"
+        },
+        {
+          "key": "payload_kg",
+          "value": 25,
+          "stated_unit": "kg",
+          "vendor_term": "Continuous Walking Load",
+          "url": "https://www.unitree.com/A2",
+          "source_type": "vendor",
+          "quote": "Continuous Walking Load Approx. 25kg (Ideally, it can reach approximately 35 kg)",
+          "conditions": "continuous walking; ideally about 35 kg; max standing load about 100 kg"
+        },
+        {
+          "key": "walking_speed_m_s",
+          "value": 3.7,
+          "stated_unit": "m/s",
+          "vendor_term": "Speed",
+          "url": "https://www.unitree.com/A2",
+          "source_type": "vendor",
+          "quote": "Speed 0~3.7 m/s (Up to ~5 m/s)",
+          "conditions": "top of the stated 0-3.7 m/s range; up to about 5 m/s"
+        },
+        {
+          "key": "runtime_h",
+          "value": 5,
+          "stated_unit": "h",
+          "vendor_term": "Battery Life",
+          "url": "https://www.unitree.com/A2",
+          "source_type": "vendor",
+          "quote": "No Load： >5 hours continuous walking, approx. 20km",
+          "conditions": "no load, continuous walking, more than 5 h; with 25 kg load more than 3 h"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 22319.99,
+          "currency": "GBP",
+          "url": "https://www.scan.co.uk/products/unitree-a2-standard-industrial-quadruped-robot-3d-lidar-hd-camera-wifi6-bt-dual-hot-swap-batteries",
+          "quote": "UNITREE-A2-STANDARD £ 22,319. 99 Add To Basket",
+          "seller": "Scan Computers",
+          "availability": "in_stock",
+          "note": "A2 Standard; page showed In stock"
+        },
+        {
+          "amount": 31900,
+          "currency": "USD",
+          "url": "https://www.roboticscenter.ai/store/product/unitree-a2",
+          "quote": "Unitree A2 Quadruped Robot $31,900.00 Backorder Buy",
+          "seller": "Robotics Center",
+          "availability": "backorder"
+        }
+      ],
+      "note": "Mid-size industrial quadruped. Unitree's page lists A2 as Contact Sales and A2-PRO as custom industry solutions; its own store shows it unavailable."
+    },
+    {
+      "vendor": "Boston Dynamics",
+      "model": "Spot",
+      "variant": null,
+      "type": "quadruped",
+      "product_url": "https://bostondynamics.com/products/spot/",
+      "availability": {
+        "status": "announced",
+        "url": "https://bostondynamics.com/products/spot/",
+        "quote": "Spot® - The Agile Mobile Robot Automate sensing and inspection, capture limitless data, and explore without boundaries. Contact Sales"
+      },
+      "claims": [
+        {
+          "key": "height_mm",
+          "value": 840,
+          "stated_unit": "mm",
+          "vendor_term": "Height (standing)",
+          "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/about_spot.md",
+          "source_type": "vendor",
+          "quote": "| Height (standing)  | 840 mm (33.1 in)          |",
+          "conditions": "standing; Spot SDK docs table for robot type Spot Gamma"
+        },
+        {
+          "key": "mass_kg",
+          "value": 32.5,
+          "stated_unit": "kg",
+          "vendor_term": "Net weight",
+          "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/about_spot.md",
+          "source_type": "vendor",
+          "quote": "| Net weight         | 32.5 kg (71.7 lbs)        |"
+        },
+        {
+          "key": "dof",
+          "value": 12,
+          "stated_unit": "count",
+          "vendor_term": "Degrees of freedom",
+          "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/about_spot.md",
+          "source_type": "vendor",
+          "quote": "| Degrees of freedom | 12                        |"
+        },
+        {
+          "key": "walking_speed_m_s",
+          "value": 1.6,
+          "stated_unit": "m/s",
+          "vendor_term": "Maximum speed",
+          "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/about_spot.md",
+          "source_type": "vendor",
+          "quote": "| Maximum speed      | 1.6 m/s                   |"
+        },
+        {
+          "key": "battery_wh",
+          "value": 605,
+          "stated_unit": "Wh",
+          "vendor_term": "Battery capacity",
+          "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/about_spot.md",
+          "source_type": "vendor",
+          "quote": "| Battery capacity    | 605 Wh      |"
+        },
+        {
+          "key": "runtime_h",
+          "value": 1.5,
+          "stated_unit": "minutes",
+          "vendor_term": "Typical runtime",
+          "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/about_spot.md",
+          "source_type": "vendor",
+          "quote": "| Typical runtime     | 90 minutes  |"
+        },
+        {
+          "key": "payload_kg",
+          "value": 14,
+          "stated_unit": "kg",
+          "vendor_term": "Max weight",
+          "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/about_spot.md",
+          "source_type": "vendor",
+          "quote": "| Max weight         | 14 kg (30.9 lbs) |",
+          "conditions": "payload section of the SDK docs"
+        },
+        {
+          "key": "payload_kg",
+          "value": 20.43,
+          "stated_unit": "kg",
+          "vendor_term": "payload capacity",
+          "url": "https://bostondynamics.com/products/spot/",
+          "source_type": "vendor",
+          "quote": "Spot's 20.43kg of payload capacity, robust API, and comprehensive documentation",
+          "note": "product-page figure; conflicts with the SDK docs' 14 kg max payload weight"
+        }
+      ],
+      "note": "Sold through Boston Dynamics sales (no public price or cart, hence 'announced' here although Spot has shipped commercially since 2020). Two payload figures: 14 kg (SDK docs, Spot Gamma) and 20.43 kg (product page)."
+    },
+    {
+      "vendor": "DEEP Robotics",
+      "model": "Lite3",
+      "variant": null,
+      "type": "quadruped",
+      "product_url": "https://www.deeprobotics.cn/en/products/detail/7.html",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://aifitlab.com/products/deep-robotics-lite3-robot",
+        "quote": "DEEP Robotics Lite3 Robot - Basic / Without controller is backordered and will ship as soon as it is back in stock. Qty Decrease quantity Increase quantity Add to cart"
+      },
+      "claims": [
+        {
+          "key": "height_mm",
+          "value": 406,
+          "stated_unit": "mm",
+          "vendor_term": "Standing dimensions",
+          "url": "https://www.deeprobotics.cn/en/products/detail/7.html",
+          "source_type": "vendor",
+          "quote": "Standing dimensions approx.610mm×370mm×406mm",
+          "conditions": "Trial Version (first column), length x width x height; 445-496 mm on the other editions"
+        },
+        {
+          "key": "mass_kg",
+          "value": 12,
+          "stated_unit": "kg",
+          "vendor_term": "Weight (with battery)",
+          "url": "https://www.deeprobotics.cn/en/products/detail/7.html",
+          "source_type": "vendor",
+          "quote": "approx.610mm×370mm×406mm Weight (with battery) approx. 12 kg",
+          "conditions": "Trial Version, with battery; 12.2-13.5 kg on the other editions"
+        },
+        {
+          "key": "payload_kg",
+          "value": 5,
+          "stated_unit": "kg",
+          "vendor_term": "Continuous payload",
+          "url": "https://www.deeprobotics.cn/en/products/detail/7.html",
+          "source_type": "vendor",
+          "quote": "approx. 12 kg Continuous payload 5 kg",
+          "conditions": "Trial Version; 4.5 kg Discovery, 4 kg Pro, 2.5 kg Laser"
+        },
+        {
+          "key": "walking_speed_m_s",
+          "value": 2.5,
+          "stated_unit": "m/s",
+          "vendor_term": "Max operating speed",
+          "url": "https://www.deeprobotics.cn/en/products/detail/7.html",
+          "source_type": "vendor",
+          "quote": "Max operating speed 2.5m/s",
+          "conditions": "all editions"
+        },
+        {
+          "key": "runtime_h",
+          "value": 2,
+          "stated_unit": "h",
+          "vendor_term": "Unloaded runtime",
+          "url": "https://www.deeprobotics.cn/en/products/detail/7.html",
+          "source_type": "vendor",
+          "quote": "Unloaded runtime approx. 1.5~2h",
+          "conditions": "unloaded; vendor gives about 1.5-2 h, upper end taken"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 4250,
+          "currency": "USD",
+          "url": "https://aifitlab.com/products/deep-robotics-lite3-robot.json",
+          "quote": "\"title\":\"Basic \\/ Without controller\",\"price\":\"4250.00\"",
+          "seller": "AIFitLab",
+          "availability": "backorder",
+          "note": "Basic edition without controller; product page says it is backordered (still orderable)"
+        },
+        {
+          "amount": 4900,
+          "currency": "USD",
+          "url": "https://aifitlab.com/products/deep-robotics-lite3-robot.json",
+          "quote": "\"title\":\"Basic \\/ With controller\",\"price\":\"4900.00\"",
+          "seller": "AIFitLab",
+          "note": "Basic edition with controller",
+          "availability": "backorder"
+        },
+        {
+          "amount": 17500,
+          "currency": "USD",
+          "url": "https://aifitlab.com/products/deep-robotics-lite3-robot.json",
+          "quote": "\"title\":\"Pro \\/ Without controller\",\"price\":\"17500.00\"",
+          "seller": "AIFitLab",
+          "note": "Pro edition (adds NVIDIA Xavier NX and depth camera) without controller",
+          "availability": "backorder"
+        }
+      ],
+      "note": "Research/education quadruped (Jueying Lite3). DEEP Robotics' page lists four editions (Trial, Discovery, Pro, Laser); resellers name them Basic, Venture, Pro, LiDAR. Specs here are the first (Trial) column."
+    },
+    {
+      "vendor": "DEEP Robotics",
+      "model": "X30",
+      "variant": "Pro",
+      "type": "quadruped",
+      "product_url": "https://www.deeprobotics.cn/en/products/detail/6.html",
+      "availability": {
+        "status": "announced",
+        "url": "https://www.maverickdrone.com/products/deep-robotics-x30-robot-dog",
+        "quote": "Special order Authorized dealer $63,000 List price, USD. Request a quote with a short form."
+      },
+      "claims": [
+        {
+          "key": "height_mm",
+          "value": 715,
+          "stated_unit": "mm",
+          "vendor_term": "Standing dimensions",
+          "url": "https://www.deeprobotics.cn/en/products/detail/6.html",
+          "source_type": "vendor",
+          "quote": "Standing dimensions approx.1000mm×470mm×715mm",
+          "conditions": "X30 Pro column, length x width x height (base X30: 695 mm)"
+        },
+        {
+          "key": "mass_kg",
+          "value": 59,
+          "stated_unit": "kg",
+          "vendor_term": "Weight (with battery)",
+          "url": "https://www.deeprobotics.cn/en/products/detail/6.html",
+          "source_type": "vendor",
+          "quote": "approx.1000mm×470mm×715mm Weight (with battery) approx. 59 kg",
+          "conditions": "X30 Pro, with battery (base X30: about 56 kg)"
+        },
+        {
+          "key": "payload_kg",
+          "value": 20,
+          "stated_unit": "kg",
+          "vendor_term": "Continuous payload",
+          "url": "https://www.deeprobotics.cn/en/products/detail/6.html",
+          "source_type": "vendor",
+          "quote": "approx. 59 kg Continuous payload 20 kg",
+          "conditions": "continuous payload"
+        },
+        {
+          "key": "runtime_h",
+          "value": 4,
+          "stated_unit": "h",
+          "vendor_term": "Unloaded runtime",
+          "url": "https://www.deeprobotics.cn/en/products/detail/6.html",
+          "source_type": "vendor",
+          "quote": "Unloaded runtime approx. 4h Loaded runtime approx. 2.5h",
+          "conditions": "unloaded; about 2.5 h loaded"
+        },
+        {
+          "key": "walking_speed_m_s",
+          "value": 2.5,
+          "stated_unit": "m/s",
+          "vendor_term": "Max operating speed",
+          "url": "https://www.deeprobotics.cn/en/products/detail/6.html",
+          "source_type": "vendor",
+          "quote": "Max tested speed [1] 4.5m/s Max operating speed 2.5m/s",
+          "conditions": "max operating speed; 4.5 m/s max tested under extreme lab conditions (footnote 1)"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 63000,
+          "currency": "USD",
+          "url": "https://www.maverickdrone.com/products/deep-robotics-x30-robot-dog",
+          "quote": "Special order Authorized dealer $63,000 List price, USD.",
+          "seller": "Maverick Drone Systems",
+          "availability": "unknown",
+          "note": "dealer list price; special order, placed by quote request"
+        }
+      ],
+      "note": "Industrial inspection quadruped (Jueying X30), IP67. Sold by quote through DEEP Robotics and dealers (no cart), hence 'announced' here although it is in commercial deployment. A base X30 also exists (695 mm, 56 kg)."
+    },
+    {
+      "vendor": "ANYbotics",
+      "model": "ANYmal",
+      "variant": "D",
+      "type": "quadruped",
+      "product_url": "https://www.anybotics.com/robotics/anymal/",
+      "availability": {
+        "status": "announced",
+        "url": "https://robotsguide.com/robots/anymal",
+        "quote": "Two new models, ANYmal D and ANYmal X , were unveiled in in subsequent years."
+      },
+      "claims": [
+        {
+          "key": "height_mm",
+          "value": 890,
+          "stated_unit": "cm",
+          "vendor_term": "Height",
+          "url": "https://robotsguide.com/robots/anymal",
+          "source_type": "third_party",
+          "quote": "Width 53 cm Height 89 cm Length 93 cm Weight 55.7 kg",
+          "conditions": "IEEE Robots Guide specs for ANYmal Generation D"
+        },
+        {
+          "key": "mass_kg",
+          "value": 55.7,
+          "stated_unit": "kg",
+          "vendor_term": "Weight",
+          "url": "https://robotsguide.com/robots/anymal",
+          "source_type": "third_party",
+          "quote": "Weight 55.7 kg Speed 4.68 km/h",
+          "conditions": "IEEE Robots Guide specs for ANYmal Generation D"
+        },
+        {
+          "key": "walking_speed_m_s",
+          "value": 1.3,
+          "stated_unit": "km/h",
+          "vendor_term": "Speed",
+          "url": "https://robotsguide.com/robots/anymal",
+          "source_type": "third_party",
+          "quote": "Weight 55.7 kg Speed 4.68 km/h",
+          "conditions": "4.68 km/h = 1.3 m/s"
+        },
+        {
+          "key": "dof",
+          "value": 12,
+          "stated_unit": "count",
+          "vendor_term": "Degrees of Freedom (DoF)",
+          "url": "https://robotsguide.com/robots/anymal",
+          "source_type": "third_party",
+          "quote": "Degrees of Freedom (DoF) 12 DoF"
+        },
+        {
+          "key": "payload_kg",
+          "value": 10,
+          "stated_unit": "kg",
+          "vendor_term": "Payload platform",
+          "url": "https://robotsguide.com/robots/anymal",
+          "source_type": "third_party",
+          "quote": "Expandable modular payload (up to 10 kg) for integration of inspection sensors."
+        }
+      ],
+      "actuators": [
+        {
+          "label": "ANYdrive",
+          "where": null,
+          "url": "https://robotsguide.com/robots/anymal",
+          "quote": "Twelve custom series-elastic actuators (ANYdrive) with accurate torque-control"
+        }
+      ],
+      "note": "Industrial inspection quadruped, IP67. anybotics.com (product pages and spec PDFs) answers the site's fetcher with HTTP 403, so values come from IEEE Robots Guide; sold by quote, no public price. ANYmal X is the explosion-proof (Ex) sibling."
+    },
+    {
+      "vendor": "MangDang",
+      "model": "Mini Pupper 2",
+      "variant": null,
+      "type": "quadruped",
+      "product_url": "https://mangdang.store/products/mp2",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://ozrobotics.com/shop/mini-pupper-2-quadruped-open-source-educational-ai-robot-pre-assembled-kit/",
+        "quote": "Pre-Assembled Kit Mini Pupper 2 quantity Add to cart"
+      },
+      "claims": [
+        {
+          "key": "height_mm",
+          "value": 140,
+          "stated_unit": "mm",
+          "vendor_term": "Dimensions",
+          "url": "https://www.cnx-software.com/2022/10/19/mini-pupper-2-raspberry-pi-4-cm4-robot-dog-esp32-ros2-servo-feedback/",
+          "source_type": "third_party",
+          "quote": "Raspberry CM4 model – 210 x 110 x 140 mm",
+          "conditions": "CM4 model, length x width x height (Raspberry Pi 4 model 165 mm)"
+        },
+        {
+          "key": "mass_kg",
+          "value": 0.45,
+          "stated_unit": "g",
+          "vendor_term": "Weight",
+          "url": "https://www.cnx-software.com/2022/10/19/mini-pupper-2-raspberry-pi-4-cm4-robot-dog-esp32-ros2-servo-feedback/",
+          "source_type": "third_party",
+          "quote": "Weight – 450 grams"
+        },
+        {
+          "key": "dof",
+          "value": 12,
+          "stated_unit": "count",
+          "vendor_term": "DOF",
+          "url": "https://www.cnx-software.com/2022/10/19/mini-pupper-2-raspberry-pi-4-cm4-robot-dog-esp32-ros2-servo-feedback/",
+          "source_type": "third_party",
+          "quote": "12 DOF via MangDang’s custom servos"
+        },
+        {
+          "key": "payload_kg",
+          "value": 0.2,
+          "stated_unit": "g",
+          "vendor_term": "Payload",
+          "url": "https://www.cnx-software.com/2022/10/19/mini-pupper-2-raspberry-pi-4-cm4-robot-dog-esp32-ros2-servo-feedback/",
+          "source_type": "third_party",
+          "quote": "Payload – Up to 200 grams"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 649,
+          "currency": "USD",
+          "url": "https://ozrobotics.com/shop/mini-pupper-2-quadruped-open-source-educational-ai-robot-pre-assembled-kit/",
+          "quote": "Pre-Assembled Kit Mini Pupper 2 $ 649.00",
+          "seller": "Oz Robotics (MangDang Technology Store)",
+          "note": "pre-assembled kit; ships from Hong Kong"
+        },
+        {
+          "amount": 649,
+          "currency": "USD",
+          "url": "https://mangdang.store/products/mp2",
+          "quote": "Mini Pupper 2 Pre-assembled Kit $649.00 Sale price $649.00 Regular price $649.00 Sold out",
+          "seller": "MangDang store",
+          "availability": "out_of_stock",
+          "note": "maker's own store; all three Mini Pupper 2 kits sold out"
+        }
+      ],
+      "note": "Open-source ROS 2 desktop quadruped (Raspberry Pi CM4 + ESP32), descended from Stanford Pupper. Specs from CNX Software's 2022 launch write-up; MangDang's own spec table is an image (it gives 465 g and 209x109x145 mm). The maker's store is sold out; Oz Robotics still offers it."
+    },
+    {
+      "vendor": "Petoi",
+      "model": "Bittle X",
+      "variant": "V2",
+      "type": "quadruped",
+      "product_url": "https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled.js",
+        "quote": "\"available\":true,\"name\":\"Bittle X V2 Robot Dog, Coding Robot Kit - Bittle X V2 - construction - lite servos\""
+      },
+      "claims": [
+        {
+          "key": "mass_kg",
+          "value": 0.269,
+          "stated_unit": "g",
+          "vendor_term": "Robot weight",
+          "url": "https://petoi.com/pages/robot-dog-bittle-x-technical-specifications",
+          "source_type": "vendor",
+          "quote": "Robot weight 269 - 353 grams(9.5 - 12.5oz)",
+          "conditions": "lower end of the stated 269-353 g range (varies with servo type and options)"
+        },
+        {
+          "key": "dof",
+          "value": 9,
+          "stated_unit": "count",
+          "vendor_term": "Number of joints powered by servos",
+          "url": "https://petoi.com/pages/robot-dog-bittle-x-technical-specifications",
+          "source_type": "vendor",
+          "quote": "Number of joints powered by servos 9"
+        },
+        {
+          "key": "battery_wh",
+          "value": 7.4,
+          "stated_unit": "mAh",
+          "vendor_term": "Capacity",
+          "url": "https://petoi.com/pages/robot-dog-bittle-x-technical-specifications",
+          "source_type": "vendor",
+          "quote": "Capacity 7.4V 1000mAh",
+          "note": "computed: 7.4 V x 1.0 Ah = 7.4 Wh"
+        },
+        {
+          "key": "runtime_h",
+          "value": 1,
+          "stated_unit": "h",
+          "vendor_term": "Battery life",
+          "url": "https://petoi.com/pages/robot-dog-bittle-x-technical-specifications",
+          "source_type": "vendor",
+          "quote": "Battery life 1 hour"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 238.99,
+          "currency": "USD",
+          "url": "https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled.json",
+          "quote": "\"title\":\"Bittle X V2 - construction - lite servos\",\"price\":\"238.99\"",
+          "seller": "Petoi",
+          "availability": "in_stock",
+          "note": "construction kit, lite (plastic) servos; holiday sale price, regular $319.00"
+        },
+        {
+          "amount": 253.99,
+          "currency": "USD",
+          "url": "https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled.json",
+          "quote": "\"title\":\"Bittle X V2 - pre-assembled - lite servos\",\"price\":\"253.99\"",
+          "seller": "Petoi",
+          "availability": "in_stock",
+          "note": "pre-assembled, lite servos; sale price"
+        }
+      ],
+      "actuators": [
+        {
+          "label": "Petoi P1S",
+          "where": "all 9 joints (alloy-servo option)",
+          "url": "https://petoi.com/pages/robot-dog-bittle-x-technical-specifications",
+          "quote": "Digital Servo Alloy servo P1S or Lite(plastic) servo P1L"
+        },
+        {
+          "label": "Petoi P1L",
+          "where": "all 9 joints (lite plastic-servo option)",
+          "url": "https://petoi.com/pages/robot-dog-bittle-x-technical-specifications",
+          "quote": "Digital Servo Alloy servo P1S or Lite(plastic) servo P1L"
+        }
+      ],
+      "note": "Palm-sized open-source (OpenCat) robot dog kit on an ESP32 BiBoard, 9 servo joints (2 per leg plus neck). The spec page is titled for the Bittle X robot dog kit; the store now sells the V2. Alloy-servo variants were sold out."
+    }
+  ]
+}

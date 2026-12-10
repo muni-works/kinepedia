@@ -1,0 +1,95 @@
+schema_version: 0
+id: petoi/bittle-x-v2
+vendor: Petoi
+model: Bittle X
+variant: V2
+type: quadruped
+availability:
+  status: on_sale
+  source: petoi_com
+  quote: '"available":true,"name":"Bittle X V2 Robot Dog, Coding Robot Kit - Bittle X V2 - construction - lite servos"'
+sources:
+  petoi_com:
+    url: https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled.js
+    type: vendor
+    retrieved: 2026-12-10
+  petoi_com_2:
+    url: https://petoi.com/pages/robot-dog-bittle-x-technical-specifications
+    type: vendor
+    retrieved: 2026-12-10
+  petoi_com_3:
+    url: https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled.json
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_kg:
+    - value: 0.269
+      kind: claimed
+      source: petoi_com_2
+      vendor_term: Robot weight
+      stated_unit: g
+      quote: Robot weight 269 - 353 grams(9.5 - 12.5oz)
+      conditions:
+        note: lower end of the stated 269-353 g range (varies with servo type and options)
+  dof:
+    - value: 9
+      kind: claimed
+      source: petoi_com_2
+      vendor_term: Number of joints powered by servos
+      stated_unit: count
+      quote: Number of joints powered by servos 9
+  battery_wh:
+    - value: 7.4
+      kind: claimed
+      source: petoi_com_2
+      vendor_term: Capacity
+      stated_unit: mAh
+      quote: Capacity 7.4V 1000mAh
+      note: "computed: 7.4 V x 1.0 Ah = 7.4 Wh"
+  runtime_h:
+    - value: 1
+      kind: claimed
+      source: petoi_com_2
+      vendor_term: Battery life
+      stated_unit: h
+      quote: Battery life 1 hour
+prices:
+  - amount: 238.99
+    currency: USD
+    source: petoi_com_3
+    quote: '"title":"Bittle X V2 - construction - lite servos","price":"238.99"'
+    seller: Petoi
+    availability: in_stock
+    note: construction kit, lite (plastic) servos; holiday sale price, regular $319.00
+  - amount: 253.99
+    currency: USD
+    source: petoi_com_3
+    quote: '"title":"Bittle X V2 - pre-assembled - lite servos","price":"253.99"'
+    seller: Petoi
+    availability: in_stock
+    note: pre-assembled, lite servos; sale price
+actuators:
+  - label: Petoi P1S
+    where: all 9 joints (alloy-servo option)
+    source: petoi_com_2
+    quote: Digital Servo Alloy servo P1S or Lite(plastic) servo P1L
+  - label: Petoi P1L
+    where: all 9 joints (lite plastic-servo option)
+    source: petoi_com_2
+    quote: Digital Servo Alloy servo P1S or Lite(plastic) servo P1L
+documents:
+  - kind: manual
+    title: Petoi Doc Center
+    url: https://docs.petoi.com/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: Product documentation hub covering Bittle X and Nybble.
+  - kind: repository
+    title: OpenCat-Quadruped-Robot
+    url: https://github.com/PetoiCamp/OpenCat-Quadruped-Robot
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+    note: OpenCat open-source framework that runs Petoi's Bittle and Nybble.
+notes: Palm-sized open-source (OpenCat) robot dog kit on an ESP32 BiBoard, 9 servo joints (2 per leg plus neck). The spec page is titled for the Bittle X robot dog kit; the store now sells the V2. Alloy-servo variants were sold out.
