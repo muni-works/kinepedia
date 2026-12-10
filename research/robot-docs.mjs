@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
 import { fetchable } from "./verify.mjs";
+import { USER_AGENT } from "../scripts/fetch/fetcher.mjs";
 
 const repo = join(dirname(new URL(import.meta.url).pathname), "..");
 const { parse, stringify } = createRequire(join(repo, "package.json"))("yaml");
@@ -18,7 +19,7 @@ const dry = process.argv.includes("--dry-run");
 const RETRIEVED = new Date().toISOString().slice(0, 10);
 const KINDS = ["datasheet", "manual", "paper", "repository", "model"];
 const FORMATS = ["pdf", "html", "repository", "urdf", "mjcf", "step", "other"];
-const UA = { "user-agent": "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/130 Safari/537.36" };
+const UA = { "user-agent": USER_AGENT };
 
 // one request at a time per host, spaced out, and patient with hosts that throttle (GitHub
 // answers 429 or 503, some shops 202 with an empty body) so a busy host is not a rejected link

@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node
 import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { createHash } from "node:crypto";
+import { USER_AGENT } from "../scripts/fetch/fetcher.mjs";
 
 const repo = join(dirname(new URL(import.meta.url).pathname), "..");
 const cacheDir = join(repo, "cad-src/.page-cache");
@@ -56,7 +57,7 @@ export const pageText = async (url) => {
   const target = fetchable(url);
   const file = join(cacheDir, createHash("sha1").update(target).digest("hex"));
   if (existsSync(file)) return readFileSync(file, "utf8");
-  const res = await fetch(target, { redirect: "follow", signal: AbortSignal.timeout(30000) });
+  const res = await fetch(target, { headers: { "user-agent": USER_AGENT }, redirect: "follow", signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   // datasheets are often PDFs: read their text with pdftotext (poppler)
   const isPdf = (res.headers.get("content-type") ?? "").includes("pdf") || /\.pdf($|\?)/i.test(target);

@@ -9,6 +9,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 
 import { join, dirname } from "node:path";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
+import { USER_AGENT } from "../scripts/fetch/fetcher.mjs";
 
 const repo = join(dirname(new URL(import.meta.url).pathname), "..");
 const require = createRequire(join(repo, "package.json"));
@@ -19,7 +20,7 @@ mkdirSync(cacheDir, { recursive: true });
 const page = async (url) => {
   const file = join(cacheDir, createHash("sha1").update(url).digest("hex"));
   if (existsSync(file)) return readFileSync(file, "utf8");
-  const res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(30000) });
+  const res = await fetch(url, { headers: { "user-agent": USER_AGENT }, redirect: "follow", signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const html = (await res.text()).replace(/\s+/g, " ");
   writeFileSync(file, html);

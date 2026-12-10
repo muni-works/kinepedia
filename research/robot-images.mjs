@@ -6,32 +6,28 @@
 // public/images/robots/<slug>.webp, at most 1600 px wide, keeping its own framing (robot photos
 // aren't studio shots, so they aren't trimmed or padded).
 //
-// Run: node research/robot-images.mjs
+// Runs are incremental (research/hosted.mjs): only new or edited research, missing files and
+// named slugs are fetched, through the project's fetcher (scripts/fetch/fetcher.mjs, honest user
+// agent, robots.txt obeyed). A failed fetch keeps the photo already hosted.
+//
+// Run: node research/robot-images.mjs [slug ...] [--dry-run]
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
 import { fetchable } from "./verify.mjs";
 import { photoFacts } from "./photo-facts.mjs";
+import { get, getBytes } from "../scripts/fetch/fetcher.mjs";
+import { runHosted } from "./hosted.mjs";
 
 const repo = join(dirname(new URL(import.meta.url).pathname), "..");
 const sharp = createRequire(join(repo, "package.json"))("sharp");
 const dir = join(repo, "research/raw-robot-images");
-const entries = readdirSync(dir)
+// one entry per slug, the first researched; notes stay in the raw files
+const entries = [];
+for (const e of readdirSync(dir)
   .filter((f) => f.endsWith(".json"))
-  .flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")).images);
-const UA = { "user-agent": "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/130 Safari/537.36" };
-const get = async (url, headers = {}, tries = 3) => {
-  for (let i = 1; ; i++) {
-    try {
-      const res = await fetch(url, { headers: { ...UA, ...headers }, redirect: "follow", signal: AbortSignal.timeout(30000) });
-      if (res.ok || i >= tries) return res;
-      await res.body?.cancel();
-    } catch (err) {
-      if (i >= tries) throw err;
-    }
-    await new Promise((r) => setTimeout(r, 2500 * i));
-  }
-};
+  .flatMap((f) => JSON.parse(readFileSync(join(dir, f), "utf8")).images))
+  if (!entries.some((x) => x.id === e.slug)) entries.push({ id: e.slug, source: { image: e.image, page: e.page } });
 const safe = (s) => {
   try {
     return decodeURIComponent(s);
@@ -40,29 +36,31 @@ const safe = (s) => {
   }
 };
 const stem = (url) => safe(new URL(url).pathname.split("/").pop()).replace(/\.\w+$/, "");
+const fileOf = (slug) => join(repo, "public/images/robots", `${slug}.webp`);
 
-const out = {};
-let dropped = 0;
-mkdirSync(join(repo, "public/images/robots"), { recursive: true });
-for (const e of entries) {
-  const html = await get(fetchable(e.page)).then((r) => (r.ok ? r.text() : "")).catch(() => "");
-  const onPage = safe(html.replace(/\\\//g, "/")).includes(stem(e.image));
-  const res = await get(e.image, { referer: e.page }).catch(() => null);
-  const isImage = !!res?.ok && (res.headers.get("content-type") ?? "").startsWith("image/");
-  if (!onPage || !isImage) {
-    dropped++;
-    console.log(`drop ${e.slug}: ${!onPage ? "not on page" : `image ${res?.status ?? "unreachable"}`}`);
-    await res?.body?.cancel();
-    continue;
-  }
-  const file = `images/robots/${e.slug}.webp`;
-  await sharp(Buffer.from(await res.arrayBuffer()))
-    .flatten({ background: "#ffffff" })
-    .resize(1600, 1200, { fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 82 })
-    .toFile(join(repo, "public", file));
-  // research notes stay in research/raw-robot-images; the site only needs the photo and its credit
-  out[e.slug] = { src: `/${file}`, page: e.page, ...(await photoFacts(join(repo, "public", file))) };
-}
-writeFileSync(join(repo, "src/data/robot-images.json"), JSON.stringify(out, null, 2) + "\n");
-console.log(`${Object.keys(out).length} robot photos kept, ${dropped} dropped`);
+await runHosted({
+  label: "robot photos",
+  outFile: join(repo, "src/data/robot-images.json"),
+  manifestFile: join(repo, "research/robot-images-hosted.json"),
+  about:
+    "Written by research/robot-images.mjs: the research/raw-robot-images entry each hosted photo in public/images/robots was made from, or hosted: false where none could be hosted. An id whose entry here matches the research is not fetched again; name it on the command line to try again.",
+  entries,
+  fileOf,
+  fetchOne: async (slug, e) => {
+    const page = await get(fetchable(e.page));
+    if (!(page.ok ? safe(page.body.replace(/\\\//g, "/")) : "").includes(stem(e.image)))
+      return { fail: page.ok ? "not on page" : `page ${page.status || page.skipped}` };
+    const res = await getBytes(e.image);
+    if (!res.ok || !res.type.startsWith("image/"))
+      return { fail: `image ${res.status || res.skipped}${res.ok ? ` (${res.type})` : ""}` };
+    const webp = await sharp(res.bytes)
+      .flatten({ background: "#ffffff" })
+      .resize(1600, 1200, { fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 82 })
+      .toBuffer();
+    mkdirSync(dirname(fileOf(slug)), { recursive: true });
+    writeFileSync(fileOf(slug), webp);
+    // the site only needs the photo and its credit
+    return { entry: { src: `/images/robots/${slug}.webp`, page: e.page, ...(await photoFacts(fileOf(slug))) } };
+  },
+});
