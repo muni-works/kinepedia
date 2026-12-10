@@ -1,0 +1,1175 @@
+{
+ "hands": [
+  {
+   "vendor": "Inspire Robots",
+   "vendor_slug": "inspire",
+   "model": "RH56DFX",
+   "variant": null,
+   "kind": "dexterous_hand",
+   "product_url": "https://en.inspire-robots.com/product/rh56dfx/",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://inspire-robots.store/products/the-dexterous-hands-rh56dfx-series.js",
+    "source_type": "reseller",
+    "quote": "\"available\":true,\"name\":\"The Dexterous Hands RH56DFX - Left side \\/ Without Wrist\""
+   },
+   "interfaces": {
+    "list": [
+     "rs485"
+    ],
+    "url": "https://en.inspire-robots.com/product/rh56dfx/",
+    "quote": "Control interface RS485 RS485 Degrees of freedom 6 6+2"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 12,
+     "stated_unit": "joints",
+     "vendor_term": "Numbers of joints",
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "source_type": "vendor",
+     "quote": "Degrees of freedom 6 6+2 Numbers of joints 12 12",
+     "note": "Inspire prints 6 degrees of freedom and 12 joints; the 6 is not called active/actuated, so only the joint count is recorded here. The manual says the hand is equipped with six linear servo actuators."
+    },
+    {
+     "key": "mass_g",
+     "value": 540,
+     "stated_unit": "g",
+     "vendor_term": "Weight",
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "source_type": "vendor",
+     "quote": "Weight 540g 650g",
+     "conditions": {
+      "note": "without wrist; RH56DFXW with wrist 650g"
+     }
+    },
+    {
+     "key": "voltage_min_v",
+     "value": 12,
+     "stated_unit": "V",
+     "vendor_term": "Operating voltage",
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "source_type": "vendor",
+     "quote": "Operating voltage DC12V‑48V",
+     "note": "The Chinese product page and the manual give DC24V±10% / 24 V"
+    },
+    {
+     "key": "voltage_max_v",
+     "value": 48,
+     "stated_unit": "V",
+     "vendor_term": "Operating voltage",
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "source_type": "vendor",
+     "quote": "Operating voltage DC12V‑48V"
+    },
+    {
+     "key": "nominal_voltage_v",
+     "value": 24,
+     "stated_unit": "V",
+     "vendor_term": "Operating voltage",
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/INSPIRE-ROBOTS-THE-DEXTEROUS-HAND-RH56-SERIES-USER-MANUAL.pdf",
+     "source_type": "vendor",
+     "quote": "Operating voltage 24 V"
+    },
+    {
+     "key": "peak_current_a",
+     "value": 2,
+     "stated_unit": "A",
+     "vendor_term": "Peak current",
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "source_type": "vendor",
+     "quote": "Peak current 2A@24V",
+     "conditions": {
+      "note": "24 V"
+     }
+    },
+    {
+     "key": "repeatability_mm",
+     "value": 0.2,
+     "stated_unit": "mm",
+     "vendor_term": "Repeated fingertip positioning accuracy",
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/INSPIRE-ROBOTS-THE-DEXTEROUS-HAND-RH56-SERIES-USER-MANUAL.pdf",
+     "source_type": "vendor",
+     "quote": "Repeated fingertip positioning accuracy 0.2 mm"
+    },
+    {
+     "key": "fingertip_force_n",
+     "value": 15,
+     "stated_unit": "N",
+     "vendor_term": "Thumb Fingertip Strength",
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "source_type": "vendor",
+     "quote": "Thumb Fingertip Strength 15N 15N",
+     "conditions": {
+      "note": "thumb"
+     }
+    },
+    {
+     "key": "fingertip_force_n",
+     "value": 10,
+     "stated_unit": "N",
+     "vendor_term": "Fingertip Strength",
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "source_type": "vendor",
+     "quote": "Fingertip Strength 10N 10N",
+     "conditions": {
+      "note": "four fingers"
+     }
+    },
+    {
+     "key": "joint_speed_deg_s",
+     "value": 260,
+     "stated_unit": "°/s",
+     "vendor_term": "Flexion speed of four finger",
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "source_type": "vendor",
+     "quote": "Flexion speed of four finger 260°/s",
+     "conditions": {
+      "note": "four-finger flexion"
+     }
+    },
+    {
+     "key": "joint_speed_deg_s",
+     "value": 70,
+     "stated_unit": "°/s",
+     "vendor_term": "Flexion speed of thumb",
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "source_type": "vendor",
+     "quote": "Flexion speed of thumb 70°/s",
+     "conditions": {
+      "note": "thumb flexion"
+     }
+    },
+    {
+     "key": "joint_speed_deg_s",
+     "value": 107,
+     "stated_unit": "°/s",
+     "vendor_term": "Lateral rotation speed of thumb",
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "source_type": "vendor",
+     "quote": "Lateral rotation speed of thumb 107°/s",
+     "conditions": {
+      "note": "thumb lateral rotation"
+     }
+    }
+   ],
+   "attributes": [
+    {
+     "key": "position_sensing",
+     "value": "absolute position sensors",
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "quote": "Equipped with absolute position and force sensors, it provides real-time force feedback."
+    }
+   ],
+   "prices": [
+    {
+     "amount": 20599.99,
+     "currency": "USD",
+     "url": "https://inspire-robots.store/products/the-dexterous-hands-rh56dfx-series.json",
+     "source_type": "reseller",
+     "quote": "\"title\":\"Left side \\/ Without Wrist\",\"price\":\"20599.99\",\"sku\":\"RH56DFX-2L+WH2\" ... \"price_currency\":\"USD\"",
+     "seller": "inspire-robots.store",
+     "availability": "in_stock",
+     "quantity": 1,
+     "note": "one hand, without wrist; same price for right hand (RH56DFX-2R+WH2)"
+    },
+    {
+     "amount": 24399.99,
+     "currency": "USD",
+     "url": "https://inspire-robots.store/products/the-dexterous-hands-rh56dfx-series.json",
+     "source_type": "reseller",
+     "quote": "\"title\":\"Left side \\/ With Wrist\",\"price\":\"24399.99\",\"sku\":\"RH56DFX-2L\" ... \"price_currency\":\"USD\"",
+     "seller": "inspire-robots.store",
+     "availability": "in_stock",
+     "quantity": 1,
+     "includes": "wrist module",
+     "note": "one hand with wrist (6+2 DOF version)"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "linear servo actuators",
+     "where": "fingers",
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/INSPIRE-ROBOTS-THE-DEXTEROUS-HAND-RH56-SERIES-USER-MANUAL.pdf",
+     "quote": "It is equipped with six linear servo actuators."
+    }
+   ],
+   "sensors": [
+    {
+     "label": "force sensors",
+     "kind": "force",
+     "where": "fingers",
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/INSPIRE-ROBOTS-THE-DEXTEROUS-HAND-RH56-SERIES-USER-MANUAL.pdf",
+     "quote": "Number of force sensors 6"
+    }
+   ],
+   "documents": [
+    {
+     "kind": "manual",
+     "title": "INSPIRE ROBOTS-THE DEXTEROUS HAND RH56 SERIES USER MANUAL",
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/INSPIRE-ROBOTS-THE-DEXTEROUS-HAND-RH56-SERIES-USER-MANUAL.pdf",
+     "format": "pdf",
+     "publisher": "vendor",
+     "page": "https://en.inspire-robots.com/download/"
+    }
+   ],
+   "note": "Inspire prints '6 DOF' and '12 joints' for the hand (6+2 with the optional wrist, RH56DFXW). The vendor's English page gives DC12V-48V operating voltage; the Chinese page and the RH56 manual give 24 V. inspire-robots.store (Shopify; its product vendor field reads Beijing Inspire Robots Technology Co.,LTD, but en.inspire-robots.com does not link to it, so it is tagged reseller) lists the hand with and without a wrist; prices are printed in USD (price_currency USD)."
+  },
+  {
+   "vendor": "Inspire Robots",
+   "vendor_slug": "inspire",
+   "model": "RH56DFTP",
+   "variant": null,
+   "kind": "dexterous_hand",
+   "product_url": "https://robosavvy.co.uk/rh56dftphands.html",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://robosavvy.co.uk/rh56dftphands.html",
+    "source_type": "reseller",
+    "quote": "Inspire Robots - RH56DFTP Dexterous Hands In stock"
+   },
+   "interfaces": {
+    "list": [
+     "can",
+     "modbus_tcp",
+     "rs485"
+    ],
+    "url": "https://robosavvy.co.uk/rh56dftphands.html",
+    "quote": "2. Control interface CAN + ModbusTCP (Optional: RS485)"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 12,
+     "stated_unit": "joints",
+     "vendor_term": "Number of joints",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "4. Number of joints 12 12 12",
+     "note": "Same table prints Degree of freedom 6; not called active/actuated, so only the joint count is recorded"
+    },
+    {
+     "key": "mass_g",
+     "value": 790,
+     "stated_unit": "g",
+     "vendor_term": "Weight",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "5. Weight 790±10g 540g 540g"
+    },
+    {
+     "key": "nominal_voltage_v",
+     "value": 24,
+     "stated_unit": "V",
+     "vendor_term": "Operation Voltage",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "6. Operation Voltage DC24V±10%"
+    },
+    {
+     "key": "peak_current_a",
+     "value": 4,
+     "stated_unit": "A",
+     "vendor_term": "Peak Current",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "7. Peak Current 4A 2A 2A"
+    },
+    {
+     "key": "repeatability_mm",
+     "value": 0.2,
+     "stated_unit": "mm",
+     "vendor_term": "Repeatability",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "8. Repeatability ±0.2mm"
+    },
+    {
+     "key": "fingertip_force_n",
+     "value": 30,
+     "stated_unit": "N",
+     "vendor_term": "Max finger grip force",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "9. Max finger grip force 30N 4N 10N"
+    },
+    {
+     "key": "tactile_sensors",
+     "value": 17,
+     "stated_unit": "sensors",
+     "vendor_term": "Number of tactile sensors",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "11. Number of tactile sensors 17"
+    },
+    {
+     "key": "joint_speed_deg_s",
+     "value": 130,
+     "stated_unit": "°/s",
+     "vendor_term": "Angular velocity of thumb movement",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "14. Angular velocity of thumb movement 130°/s",
+     "conditions": {
+      "note": "thumb"
+     }
+    },
+    {
+     "key": "joint_speed_deg_s",
+     "value": 200,
+     "stated_unit": "°/s",
+     "vendor_term": "Angular velocity of four-finger movement",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "15. Angular velocity of four-finger movement 200°/s",
+     "conditions": {
+      "note": "four fingers"
+     }
+    }
+   ],
+   "prices": [
+    {
+     "amount": 6218.06,
+     "currency": "GBP",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "1 x Inspire-Robots - RH56DFTP Dexterous Hand (right) + £6,218.06 £5,181.72",
+     "seller": "RoboSavvy",
+     "availability": "in_stock",
+     "quantity": 1,
+     "note": "one hand; the page prints £6,218.06 and £5,181.72 side by side without labels (ratio 1.2, consistent with incl./excl. UK VAT)"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "micro actuator",
+     "count": 6,
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "16. Actuator 6PCS micro actuator"
+    }
+   ],
+   "sensors": [
+    {
+     "part": "sensors/tactile-sensor",
+     "label": "tactile sensor",
+     "kind": "tactile",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "The FTP series integrates 17 tactile sensor in a single hand"
+    },
+    {
+     "label": "force sensors",
+     "kind": "force",
+     "url": "https://robosavvy.co.uk/rh56dftphands.html",
+     "source_type": "reseller",
+     "quote": "10. Number of force sensors 6"
+    }
+   ],
+   "note": "Tactile version of the RH56DFX. Inspire's own Chinese page at /dexterous hands/rh56dftp-series/ and its store listing with handle the-dexterous-hands-rh56dftp now show the same specs (790±10g, 30N, ModbusTCP+CAN) under the name RH56E2, which suggests the vendor now sells it as RH56E2, but no page states that the two are the same product, so nothing from those pages is recorded here. Specs are from the RoboSavvy listing, which names RH56DFTP. The Inspire store lists RH56E2 at the RH56DFX price with RH56DFX SKUs, which looks like a template, so that price is not used."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "vendor_slug": "unitree",
+   "model": "Dex3-1",
+   "variant": null,
+   "kind": "dexterous_hand",
+   "product_url": "https://www.unitree.com/Dex3-1",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://robosavvy.co.uk/unitree-dex3-1-force-control-three-finger-dexterity-hand.html",
+    "source_type": "reseller",
+    "quote": "Unitree Dex3-1 Force Control Three Finger Dexterity Hand In stock"
+   },
+   "drive": {
+    "type": "direct",
+    "url": "https://www.unitree.com/Dex3-1",
+    "quote": "Transmission Mechanism 6 Motors Drive Directly 1 Motor Drive with Gears",
+    "note": "6 joints direct drive, 1 joint geared"
+   },
+   "interfaces": {
+    "list": [
+     "usb"
+    ],
+    "url": "https://www.unitree.com/Dex3-1",
+    "quote": "Communication Interface USB2.0"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 7,
+     "stated_unit": "DOF",
+     "vendor_term": "degrees of freedom",
+     "url": "https://www.unitree.com/Dex3-1",
+     "source_type": "vendor",
+     "quote": "Dex3-1 three-finger dexterous hand, with 7 degrees of freedom"
+    },
+    {
+     "key": "actuated_dof",
+     "value": 7,
+     "stated_unit": "DOF",
+     "vendor_term": "Single Hand Degrees of Freedom",
+     "url": "https://www.unitree.com/g1",
+     "source_type": "vendor",
+     "quote": "Single Hand Degrees of Freedom / 7（Optional Force control of three-fingered hand） ... Dex3-1 Parameter: The thumb has 3 active degrees of freedom; the index finger has 2 active degrees of freedom; the middle finger has 2 active degrees of freedom",
+     "note": "G1 page: 7 hand DOF, each listed as active (3+2+2)"
+    },
+    {
+     "key": "mass_g",
+     "value": 710,
+     "stated_unit": "g",
+     "vendor_term": "Weight",
+     "url": "https://www.unitree.com/Dex3-1",
+     "source_type": "vendor",
+     "quote": "Weight 710g"
+    },
+    {
+     "key": "repeatability_mm",
+     "value": 2,
+     "stated_unit": "mm",
+     "vendor_term": "Fingertip Repeat Positioning Accuracy",
+     "url": "https://www.unitree.com/Dex3-1",
+     "source_type": "vendor",
+     "quote": "Fingertip Repeat Positioning Accuracy ±2mm"
+    },
+    {
+     "key": "voltage_min_v",
+     "value": 12,
+     "stated_unit": "V",
+     "vendor_term": "Working Voltage",
+     "url": "https://www.unitree.com/Dex3-1",
+     "source_type": "vendor",
+     "quote": "Working Voltage 12~58V"
+    },
+    {
+     "key": "voltage_max_v",
+     "value": 58,
+     "stated_unit": "V",
+     "vendor_term": "Working Voltage",
+     "url": "https://www.unitree.com/Dex3-1",
+     "source_type": "vendor",
+     "quote": "Working Voltage 12~58V"
+    },
+    {
+     "key": "peak_current_a",
+     "value": 10,
+     "stated_unit": "A",
+     "vendor_term": "Maximum Current",
+     "url": "https://www.unitree.com/Dex3-1",
+     "source_type": "vendor",
+     "quote": "Maximum Current 10A"
+    },
+    {
+     "key": "payload_kg",
+     "value": 0.5,
+     "stated_unit": "g",
+     "vendor_term": "Load Conditions",
+     "url": "https://www.unitree.com/Dex3-1",
+     "source_type": "vendor",
+     "quote": "Load Conditions ( Palm Facing Down At Room Temperature, Grasping A 5cm Round Hard Object) The Maximum Weight is 500g",
+     "conditions": {
+      "note": "palm facing down, 5cm round hard object"
+     },
+     "converted": true
+    },
+    {
+     "key": "tactile_sensors",
+     "value": 33,
+     "stated_unit": "sensors",
+     "vendor_term": "tactile sensors",
+     "url": "https://www.unitree.com/Dex3-1",
+     "source_type": "vendor",
+     "quote": "one hand with 33 tactile sensors",
+     "note": "Tactile arrays are optional (G1 page: Dex3-1 can optionally be installed with tactile sensor arrays)"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 6846.1,
+     "currency": "GBP",
+     "url": "https://robosavvy.co.uk/unitree-dex3-1-force-control-three-finger-dexterity-hand.html",
+     "source_type": "reseller",
+     "quote": "Unitree Dex3-1 Single Hand with Tactile Sensors + £6,846.10 £5,705.08",
+     "seller": "RoboSavvy",
+     "availability": "in_stock",
+     "quantity": 1,
+     "note": "single hand with tactile sensors; the page prints £6,846.10 and £5,705.08 side by side without labels (ratio 1.2, consistent with incl./excl. UK VAT)"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "micro brushless force control joint",
+     "where": "direct drive joints",
+     "count": 6,
+     "url": "https://www.unitree.com/Dex3-1",
+     "quote": "6 micro brushless force control joint direct drive"
+    },
+    {
+     "label": "micro brushless force control joint",
+     "where": "geared joint",
+     "count": 1,
+     "url": "https://www.unitree.com/Dex3-1",
+     "quote": "1 micro brushless force control joint gear drive"
+    }
+   ],
+   "sensors": [
+    {
+     "part": "sensors/tactile-sensor",
+     "label": "tactile sensors",
+     "kind": "tactile",
+     "where": "palm, finger pads and fingertips",
+     "url": "https://www.unitree.com/Dex3-1",
+     "quote": "one hand with 33 tactile sensors"
+    }
+   ],
+   "documents": [
+    {
+     "kind": "manual",
+     "title": "User Manual",
+     "url": "https://marketing.unitree.com/article/en/Dex3-1/User_Manual.html",
+     "format": "html",
+     "publisher": "vendor",
+     "page": "https://www.unitree.com/Dex3-1"
+    }
+   ],
+   "note": "Joint motors listed on the product page: F-1515-108 and F-1515-214 miniature brushless force control joints (not in the database). Unitree prints the size as 175mm x 88mm x 77mm in the flat state without naming the axes, so dimensions are left out."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "vendor_slug": "unitree",
+   "model": "Dex5-1",
+   "variant": null,
+   "kind": "dexterous_hand",
+   "product_url": "https://www.unitree.com/Dex5-1",
+   "availability": {
+    "status": "announced",
+    "url": "https://robostore.com/products/unitree-dex5-1",
+    "source_type": "reseller",
+    "quote": "Note: The Dex5-1 Hands are not yet available for purchase and do not have a confirmed release date."
+   },
+   "interfaces": {
+    "list": [
+     "usb"
+    ],
+    "url": "https://www.unitree.com/Dex5-1",
+    "quote": "Communication Interface USB2.0 USB2.0"
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 20,
+     "stated_unit": "DOF",
+     "vendor_term": "Degrees of freedom",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "20 Degrees of freedom (16 active+4)"
+    },
+    {
+     "key": "actuated_dof",
+     "value": 16,
+     "stated_unit": "DOF",
+     "vendor_term": "active",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "20 Degrees of freedom (16 active+4)"
+    },
+    {
+     "key": "fingers",
+     "value": 5,
+     "stated_unit": "fingers",
+     "vendor_term": "pieces",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "5 pieces All five fingers can be replaced independently"
+    },
+    {
+     "key": "mass_g",
+     "value": 1100,
+     "stated_unit": "g",
+     "vendor_term": "Weight",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "Weight 1100g 1100g"
+    },
+    {
+     "key": "fingertip_force_n",
+     "value": 10,
+     "stated_unit": "N",
+     "vendor_term": "Fingertip strength",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "Fingertip strength 10N 10N"
+    },
+    {
+     "key": "repeatability_mm",
+     "value": 1,
+     "stated_unit": "mm",
+     "vendor_term": "Fingertip Repeat Positioning Accuracy",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "Fingertip Repeat Positioning Accuracy ±1mm ±1mm"
+    },
+    {
+     "key": "voltage_min_v",
+     "value": 24,
+     "stated_unit": "V",
+     "vendor_term": "Working Voltage",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "Working Voltage 24V~60V 24V~60V"
+    },
+    {
+     "key": "voltage_max_v",
+     "value": 60,
+     "stated_unit": "V",
+     "vendor_term": "Working Voltage",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "Working Voltage 24V~60V 24V~60V"
+    },
+    {
+     "key": "peak_current_a",
+     "value": 4,
+     "stated_unit": "A",
+     "vendor_term": "Maximum Current",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "Maximum Current 58V@4A 58V@4A",
+     "conditions": {
+      "note": "58 V"
+     }
+    },
+    {
+     "key": "payload_kg",
+     "value": 3.5,
+     "stated_unit": "kg",
+     "vendor_term": "Load Conditions",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "Load Conditions ( Palm Facing Down At Room Temperature, Grasping A 5cm Round Hard Object) The Maximum Weight is 3.5kg",
+     "conditions": {
+      "note": "palm facing down, 5cm round hard object"
+     }
+    },
+    {
+     "key": "payload_kg",
+     "value": 4.5,
+     "stated_unit": "kg",
+     "vendor_term": "Load Condition",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "Load Condition (Palm Facing Left At Room Temperature, Grasping A 5cm Round Hard Object) The Maximum Weight is 4.5kg",
+     "conditions": {
+      "note": "palm facing left, 5cm round hard object"
+     }
+    },
+    {
+     "key": "tactile_sensors",
+     "value": 94,
+     "stated_unit": "sensors",
+     "vendor_term": "tactile sensors",
+     "url": "https://www.unitree.com/Dex5-1",
+     "source_type": "vendor",
+     "quote": "94 tactile sensors per hand",
+     "conditions": {
+      "note": "Dex5-1P; the Dex5-1 column lists no pressure sensors"
+     }
+    }
+   ],
+   "prices": [
+    {
+     "amount": 25000,
+     "currency": "USD",
+     "url": "https://robostore.com/products/unitree-dex5-1",
+     "source_type": "reseller",
+     "quote": "Unitree Dex5-1 Robotic Hand (Individual) $25,000.00",
+     "seller": "RoboStore",
+     "availability": "out_of_stock",
+     "quantity": 1,
+     "note": "listed price; the same page says the hands are not yet available for purchase. Dex5-1P is listed at $29,000.00"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "micro force-controlled composite transmission joints",
+     "count": 12,
+     "url": "https://www.unitree.com/Dex5-1",
+     "quote": "12 self-developed micro force-controlled composite transmission joints"
+    },
+    {
+     "label": "micro force-controlled joint gear transmission",
+     "count": 4,
+     "url": "https://www.unitree.com/Dex5-1",
+     "quote": "4 micro force-controlled joint gear transmission"
+    }
+   ],
+   "sensors": [
+    {
+     "part": "sensors/tactile-sensor",
+     "label": "tactile sensors",
+     "kind": "tactile",
+     "where": "Dex5-1P only: palm, finger pads, fingertips, finger roots",
+     "url": "https://www.unitree.com/Dex5-1",
+     "quote": "94 tactile sensors per hand"
+    }
+   ],
+   "note": "Unitree's page covers Dex5-1 and Dex5-1P (the tactile version) in one table. Availability: RoboStore lists it but says it is not yet available; other resellers show sold out or on-demand. Size 217.3mm x 127.5mm x 72.1mm is printed without naming the axes, so dimensions are left out. Not the same product as the Dex5-S."
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "vendor_slug": "unitree",
+   "model": "Dex1-1",
+   "variant": null,
+   "kind": "parallel_gripper",
+   "product_url": "https://www.unitree.com/Dex1-1",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://shop.unitree.com/products/unitree-dex1-1.js",
+    "source_type": "vendor",
+    "quote": "\"available\":true,\"name\":\"Unitree Dex1-1 Gripper - Dex1-1 Standard Gripper\""
+   },
+   "interfaces": {
+    "list": [
+     "rs485"
+    ],
+    "url": "https://www.unitree.com/Dex1-1",
+    "quote": "Communication Protocol High-speed 485 Communication Baud Rate 6Mbps"
+   },
+   "claims": [
+    {
+     "key": "mass_g",
+     "value": 550,
+     "stated_unit": "g",
+     "vendor_term": "Weight",
+     "url": "https://www.unitree.com/Dex1-1",
+     "source_type": "vendor",
+     "quote": "Weight 550g"
+    },
+    {
+     "key": "stroke_mm",
+     "value": 85,
+     "stated_unit": "mm",
+     "vendor_term": "Stroke",
+     "url": "https://www.unitree.com/Dex1-1",
+     "source_type": "vendor",
+     "quote": "Stroke 0 - 85mm"
+    },
+    {
+     "key": "grip_force_n",
+     "value": 120,
+     "stated_unit": "N",
+     "vendor_term": "Gripping Force (Adjustable)",
+     "url": "https://www.unitree.com/Dex1-1",
+     "source_type": "vendor",
+     "quote": "Gripping Force (Adjustable) 5~120N",
+     "conditions": {
+      "note": "adjustable 5-120 N; measured at 24-60 V by tuning motor stiffness, damping and torque"
+     }
+    },
+    {
+     "key": "closing_speed_mm_s",
+     "value": 375,
+     "stated_unit": "mm/s",
+     "vendor_term": "Speed (Adjustable)",
+     "url": "https://www.unitree.com/Dex1-1",
+     "source_type": "vendor",
+     "quote": "Speed (Adjustable) 50~375 mm/s",
+     "conditions": {
+      "note": "adjustable 50-375 mm/s"
+     }
+    },
+    {
+     "key": "closing_time_s",
+     "value": 0.24,
+     "stated_unit": "s",
+     "vendor_term": "Full-stroke Shortest Closing Time",
+     "url": "https://www.unitree.com/Dex1-1",
+     "source_type": "vendor",
+     "quote": "Full-stroke Shortest Closing Time 0.24s"
+    },
+    {
+     "key": "payload_kg",
+     "value": 20,
+     "stated_unit": "kg",
+     "vendor_term": "Grasp Load (Form-fitting)",
+     "url": "https://www.unitree.com/Dex1-1",
+     "source_type": "vendor",
+     "quote": "Grasp Load (Form-fitting) 20kg",
+     "conditions": {
+      "note": "form-fitting, maximum horizontal load"
+     }
+    },
+    {
+     "key": "payload_kg",
+     "value": 5,
+     "stated_unit": "kg",
+     "vendor_term": "Grasp Load (Friction)",
+     "url": "https://www.unitree.com/Dex1-1",
+     "source_type": "vendor",
+     "quote": "Grasp Load (Friction) 5kg",
+     "conditions": {
+      "note": "friction, maximum vertical load, square steel block"
+     }
+    },
+    {
+     "key": "width_mm",
+     "value": 78,
+     "stated_unit": "mm",
+     "vendor_term": "width",
+     "url": "https://www.unitree.com/Dex1-1",
+     "source_type": "vendor",
+     "quote": "The gripper's width is 78mm when half-open.",
+     "conditions": {
+      "note": "half-open; 120mm fully open, 124.5mm fully closed with side rails extended"
+     }
+    },
+    {
+     "key": "voltage_min_v",
+     "value": 24,
+     "stated_unit": "V",
+     "vendor_term": "Operating Voltage",
+     "url": "https://www.unitree.com/Dex1-1",
+     "source_type": "vendor",
+     "quote": "Operating Voltage 24V~64V (24/48VDC recommended)"
+    },
+    {
+     "key": "voltage_max_v",
+     "value": 64,
+     "stated_unit": "V",
+     "vendor_term": "Operating Voltage",
+     "url": "https://www.unitree.com/Dex1-1",
+     "source_type": "vendor",
+     "quote": "Operating Voltage 24V~64V (24/48VDC recommended)"
+    },
+    {
+     "key": "peak_current_a",
+     "value": 3.5,
+     "stated_unit": "A",
+     "vendor_term": "Peak Line Current",
+     "url": "https://www.unitree.com/Dex1-1",
+     "source_type": "vendor",
+     "quote": "Peak Line Current 3.5A"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 300,
+     "currency": "USD",
+     "url": "https://shop.unitree.com/products/unitree-dex1-1.json",
+     "quote": "\"title\":\"Dex1-1 Standard Gripper\",\"price\":\"300.00\"",
+     "seller": "Unitree official store (shop.unitree.com)",
+     "availability": "in_stock",
+     "quantity": 1,
+     "note": "Standard version"
+    },
+    {
+     "amount": 450,
+     "currency": "USD",
+     "url": "https://shop.unitree.com/products/unitree-dex1-1.json",
+     "quote": "\"title\":\"Dex1-1 Advanced Gripper(with camera)\",\"price\":\"450.00\"",
+     "seller": "Unitree official store (shop.unitree.com)",
+     "availability": "in_stock",
+     "quantity": 1,
+     "includes": "camera",
+     "note": "Advanced version with camera"
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Motor",
+     "url": "https://www.unitree.com/Dex1-1",
+     "quote": "Motor Peak Torque 5N.m Motor Maximum Speed 27rad/s (with 64V power supply)"
+    }
+   ],
+   "sensors": [
+    {
+     "part": "sensors/camera",
+     "label": "Camera",
+     "kind": "camera",
+     "where": "Advanced Version only",
+     "url": "https://www.unitree.com/Dex1-1",
+     "quote": "Dex1-1 Gripper - Advanced Version (with Camera) 1080P"
+    },
+    {
+     "part": "sensors/encoder",
+     "label": "Absolute encoder",
+     "kind": "position",
+     "where": "motor",
+     "url": "https://www.unitree.com/Dex1-1",
+     "quote": "Motor Encoder Resolution 15bit Motor Encoder Type Absolute encoder"
+    }
+   ],
+   "note": "Unitree calls it a gripper with a 0-85 mm stroke and 80 mm jaws; Unitree's page does not use the word 'parallel'; RoboStore's listing (https://robostore.com/products/unitree-dex1-1-v1-standard-gripper) describes its parallel jaw design. The 300/450 USD store prices are as printed on shop.unitree.com."
+  },
+  {
+   "vendor": "Shadow Robot Company",
+   "vendor_slug": "shadow-robot",
+   "model": "Shadow Dexterous Hand",
+   "variant": null,
+   "kind": "dexterous_hand",
+   "product_url": "https://www.shadowrobot.com/dexterous-hand-series/",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+    "source_type": "vendor",
+    "quote": "The following options may be selected at the time of ordering."
+   },
+   "drive": {
+    "type": "tendon",
+    "url": "https://www.shadowrobot.com/dexterous-hand-series/",
+    "quote": "Containing 20 motors, the Hand is tendon driven, allowing adduct and abduct movement with 24 degrees of freedom."
+   },
+   "interfaces": {
+    "list": [
+     "ethercat"
+    ],
+    "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+    "quote": "All versions of the Hand use an EtherCAT bus."
+   },
+   "claims": [
+    {
+     "key": "dof",
+     "value": 24,
+     "stated_unit": "joints",
+     "vendor_term": "Degrees of Freedom (DOF)",
+     "url": "https://www.shadowrobot.com/dexterous-hand-series/",
+     "source_type": "vendor",
+     "quote": "20 actuated DOF and a further 4 under-actuated movements for a total of 24 joints"
+    },
+    {
+     "key": "actuated_dof",
+     "value": 20,
+     "stated_unit": "DOF",
+     "vendor_term": "actuated DOF",
+     "url": "https://www.shadowrobot.com/dexterous-hand-series/",
+     "source_type": "vendor",
+     "quote": "20 actuated DOF and a further 4 under-actuated movements for a total of 24 joints"
+    },
+    {
+     "key": "mass_g",
+     "value": 4300,
+     "stated_unit": "kg",
+     "vendor_term": "total weight",
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+     "source_type": "vendor",
+     "quote": "The Hand and forearm have a total weight of 4.3 kg.",
+     "conditions": {
+      "note": "hand and forearm"
+     },
+     "converted": true
+    },
+    {
+     "key": "payload_kg",
+     "value": 4,
+     "stated_unit": "kg",
+     "vendor_term": "hold",
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+     "source_type": "vendor",
+     "quote": "The Hand, while in a power grasp, can hold up to 4 kg.",
+     "conditions": {
+      "note": "power grasp"
+     }
+    },
+    {
+     "key": "nominal_voltage_v",
+     "value": 48,
+     "stated_unit": "V",
+     "vendor_term": "Power",
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+     "source_type": "vendor",
+     "quote": "Power supplies are provided with the Hand: 48 V @ 2.5",
+     "note": "supplied power supply"
+    },
+    {
+     "key": "tactile_sensors",
+     "value": 2,
+     "stated_unit": "STFs",
+     "vendor_term": "No. of STFs fitted as standard",
+     "url": "https://www.shadowrobot.com/dexterous-hand-series/",
+     "source_type": "vendor",
+     "quote": "No. of STFs fitted as standard 2 2 1 1 Max No. of STFs 5 4 3 2",
+     "conditions": {
+      "note": "as standard; up to 5"
+     }
+    }
+   ],
+   "attributes": [
+    {
+     "key": "material",
+     "value": "aluminium, brass, acetyl, polycarbonate and polyurethane flesh",
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+     "quote": "The entire system is built with a combination of metals and plastics, including aluminium, brass, acetyl, polycarbonate and polyurethane flesh."
+    },
+    {
+     "key": "position_sensing",
+     "value": "Hall effect sensor at each joint, about 0.2 degree resolution",
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+     "quote": "A Hall effect sensor senses the rotation of each joint locally with a typical resolution of 0.2 degrees."
+    },
+    {
+     "key": "tactile",
+     "value": "Shadow Tactile Fingertips (17 x 3-DoF taxels) on thumb and index finger as standard; others optional",
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+     "quote": "All Shadow Hands come with two Shadow Tactile Fingertips (STFs) fitted on the thumb and index finger as standard. Additional sensors can be purchased. The STF has 17 x 3 DoF taxels."
+    }
+   ],
+   "actuators": [
+    {
+     "label": "Smart Motor",
+     "where": "hand base (forearm)",
+     "count": 20,
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+     "quote": "integrate position and force* control electronics, motor drive electronics, motor, gearbox, force sensing and communications into a compact module, 20 of which are packed into the Hand base."
+    },
+    {
+     "label": "DC motors",
+     "count": 20,
+     "url": "https://www.shadowrobot.com/dexterous-hand-series/",
+     "quote": "No. of Actuators 20 DC motors 13 DC motors 10 DC motors 7 DC motors"
+    }
+   ],
+   "sensors": [
+    {
+     "part": "sensors/tactile-sensor",
+     "label": "Shadow Tactile Fingertip (STF)",
+     "kind": "tactile",
+     "where": "thumb and index finger as standard",
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+     "quote": "All Shadow Hands come with two Shadow Tactile Fingertips (STFs) fitted on the thumb and index finger as standard."
+    },
+    {
+     "label": "Tendon Load Sensors",
+     "kind": "force",
+     "where": "tendons",
+     "url": "https://www.shadowrobot.com/dexterous-hand-series/",
+     "quote": "No. of Tendon Load Sensors 40 26 20 14"
+    },
+    {
+     "part": "sensors/imu",
+     "label": "Inertial Measurement Units (IMU)",
+     "kind": "other",
+     "url": "https://www.shadowrobot.com/dexterous-hand-series/",
+     "quote": "No. Inertial Measurement Units (IMU) 1 1 1 1"
+    },
+    {
+     "label": "Hall effect sensor",
+     "kind": "position",
+     "where": "each joint",
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+     "quote": "A Hall effect sensor senses the rotation of each joint locally with a typical resolution of 0.2 degrees."
+    }
+   ],
+   "documents": [
+    {
+     "kind": "datasheet",
+     "title": "Technical Specification: Shadow Dexterous Hand",
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+     "format": "pdf",
+     "publisher": "vendor",
+     "page": "https://www.shadowrobot.com/dexterous-hand-series/"
+    }
+   ],
+   "note": "Sold on quote (contact for pricing, demo); also offered for hire. Mass is hand plus forearm, where the 20 Smart Motor units sit. Each Smart Motor drives a Maxon motor (tech spec)."
+  }
+ ],
+ "robot_hands": [
+  {
+   "robot": "unitree/g1",
+   "hand": "unitree/dex3-1",
+   "label": "Dex3-1",
+   "fit": "option",
+   "url": "https://www.unitree.com/g1",
+   "quote": "Single Hand Degrees of Freedom / 7（Optional Force control of three-fingered hand） + 2(Optional 2 additional wrist degrees of freedom) *Three-fingered dexterous hand Dex3-1 Parameter",
+   "price": {
+    "amount": 74137.5,
+    "currency": "USD",
+    "basis": "robot_with_hand",
+    "url": "https://stemfinity.com/products/unitree-g1-edu-ultimate-robotic-humanoid.json",
+    "quote": "\"title\":\"G1 Edu Ultimate A\",\"price\":\"74137.50\"",
+    "note": "STEMfinity (reseller): G1 EDU Ultimate A, equipped with 2 Dex3-1 hands; Ultimate B with tactile Dex3-1 is 76387.50"
+   },
+   "note": "G1 EDU only (the G1 column shows no hand)"
+  },
+  {
+   "robot": "unitree/g1",
+   "hand": "inspire/rh56dftp",
+   "label": "Inspire RH56DFTP",
+   "fit": "option",
+   "url": "https://stemfinity.com/products/unitree-g1-edu-ultimate-robotic-humanoid",
+   "quote": "G1 EDU Ultimate D ... Equipped with 2 Inspire 5-finger dexterous hands (RH56DFTP-2R，RH56DFTP-2L)",
+   "price": {
+    "amount": 83137.5,
+    "currency": "USD",
+    "basis": "robot_with_hand",
+    "url": "https://stemfinity.com/products/unitree-g1-edu-ultimate-robotic-humanoid.json",
+    "quote": "\"title\":\"G1 Edu Ultimate D\",\"price\":\"83137.50\"",
+    "note": "STEMfinity (reseller): G1 EDU Ultimate D with 2 RH56DFTP hands"
+   },
+   "note": "reseller configuration (STEMfinity)"
+  },
+  {
+   "robot": "unitree/g1",
+   "label": "Inspire RH56DFQ",
+   "fit": "option",
+   "url": "https://stemfinity.com/products/unitree-g1-edu-ultimate-robotic-humanoid",
+   "quote": "G1 EDU Ultimate C ... Equipped with 2 Inspire 5-finger dexterous hands (RH56DFQ-2R, RH56DFQ-2L)",
+   "price": {
+    "amount": 76387.5,
+    "currency": "USD",
+    "basis": "robot_with_hand",
+    "url": "https://stemfinity.com/products/unitree-g1-edu-ultimate-robotic-humanoid.json",
+    "quote": "\"title\":\"G1 Edu Ultimate C\",\"price\":\"76387.50\"",
+    "note": "STEMfinity (reseller): G1 EDU Ultimate C with 2 RH56DFQ hands"
+   },
+   "note": "reseller configuration (STEMfinity); RH56DFQ has no hand record"
+  },
+  {
+   "robot": "unitree/g1",
+   "hand": "unitree/dex1-1",
+   "label": "Dex1-1",
+   "fit": "option",
+   "url": "https://www.unitree.com/Dex1-1",
+   "quote": "Standalone use Unitree's G1 humanoid robots Unitree's H2 humanoid robots Unitree's R1 humanoid robots",
+   "price": {
+    "amount": 300,
+    "currency": "USD",
+    "basis": "add_on",
+    "url": "https://shop.unitree.com/products/unitree-dex1-1.json",
+    "quote": "\"title\":\"Dex1-1 Standard Gripper\",\"price\":\"300.00\"",
+    "note": "Dex1-1 Standard Gripper on shop.unitree.com; Advanced (with camera) 450.00"
+   }
+  },
+  {
+   "robot": "unitree/h2",
+   "hand": "unitree/dex1-1",
+   "label": "Dex1-1",
+   "fit": "option",
+   "url": "https://www.unitree.com/Dex1-1",
+   "quote": "Standalone use Unitree's G1 humanoid robots Unitree's H2 humanoid robots Unitree's R1 humanoid robots",
+   "price": {
+    "amount": 300,
+    "currency": "USD",
+    "basis": "add_on",
+    "url": "https://shop.unitree.com/products/unitree-dex1-1.json",
+    "quote": "\"title\":\"Dex1-1 Standard Gripper\",\"price\":\"300.00\"",
+    "note": "Dex1-1 Standard Gripper on shop.unitree.com; Advanced (with camera) 450.00"
+   }
+  },
+  {
+   "robot": "unitree/r1",
+   "hand": "unitree/dex1-1",
+   "label": "Dex1-1",
+   "fit": "option",
+   "url": "https://www.unitree.com/Dex1-1",
+   "quote": "Standalone use Unitree's G1 humanoid robots Unitree's H2 humanoid robots Unitree's R1 humanoid robots",
+   "price": {
+    "amount": 300,
+    "currency": "USD",
+    "basis": "add_on",
+    "url": "https://shop.unitree.com/products/unitree-dex1-1.json",
+    "quote": "\"title\":\"Dex1-1 Standard Gripper\",\"price\":\"300.00\"",
+    "note": "Dex1-1 Standard Gripper on shop.unitree.com; Advanced (with camera) 450.00"
+   }
+  }
+ ]
+}

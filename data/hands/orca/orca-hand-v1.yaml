@@ -1,0 +1,91 @@
+schema_version: 0
+id: orca/orca-hand-v1
+vendor: ORCA Dexterity
+model: ORCA Hand
+variant: v1
+kind: dexterous_hand
+availability:
+  status: open_source
+  source: srl_ethz_ch
+  quote: All design files (STLs), control software, material lists, and step-by-step assembly instructions (including videos) are publicly available
+drive:
+  type: tendon
+  source: arxiv_org
+  quote: We present the open-source ORCA hand, a reliable and anthropomorphic 17-DoF tendon-driven robotic hand with integrated tactile sensors
+sources:
+  srl_ethz_ch:
+    url: https://srl.ethz.ch/orcahand
+    type: vendor
+    retrieved: 2026-12-10
+  arxiv_org:
+    url: https://arxiv.org/html/2504.04259v2
+    type: vendor
+    retrieved: 2026-12-10
+  ifixit_com:
+    url: https://www.ifixit.com/Device/ORCA_v1
+    type: independent
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 17
+      kind: claimed
+      source: srl_ethz_ch
+      quote: It features 17 degrees of freedom
+      conditions:
+        note: 16 in the fingers and 1 in the wrist
+  mass_g:
+    - value: 1200
+      kind: claimed
+      source: arxiv_org
+      stated_unit: kg
+      quote: The total weight of the hand is approximately 1.2 kg.
+attributes:
+  license:
+    - value: MIT and Creative Commons (non-commercial)
+      kind: claimed
+      source: srl_ethz_ch
+      quote: Released under permissive MIT and Creative Commons licenses for non-commercial use
+actuators:
+  - label: DYNAMIXEL XC330-T288-T
+    where: fingers
+    count: 16
+    source: ifixit_com
+    quote: "Fingers: 16 x DYNAMIXEL XC330-T288-T"
+  - label: DYNAMIXEL XC430-T240BB-T
+    where: wrist
+    count: 1
+    source: ifixit_com
+    quote: "Wrist: 1 x DYNAMIXEL XC430-T240BB-T"
+sensors:
+  - part: sensors/force-sensitive-resistor
+    label: FSR sensors
+    kind: tactile
+    where: fingertips
+    source: arxiv_org
+    quote: Although the FSR sensors used are rated for a minimum trigger force of 0.29
+documents:
+  - kind: repository
+    title: orca_core
+    url: https://github.com/orcahand/orca_core
+    format: repository
+    publisher: vendor
+    page: https://github.com/orcahand/orca_core
+    retrieved: 2026-12-10
+  - kind: manual
+    title: dashboard
+    url: https://www.orcahand.com/dashboard
+    format: html
+    publisher: vendor
+    page: https://srl.ethz.ch/orcahand
+    retrieved: 2026-12-10
+    note: assembly guide, design files and bill of materials, per the SRL page
+  - kind: paper
+    title: "ORCA: An Open-Source, Reliable, Cost-Effective, Anthropomorphic Robotic Hand for Uninterrupted Dexterous Task Learning"
+    url: https://arxiv.org/abs/2504.04259
+    format: html
+    publisher: vendor
+    page: https://github.com/orcahand/orca_core
+    retrieved: 2026-12-10
+aliases:
+  - ORCA v1
+notes: 'Developed at the Soft Robotics Lab, ETH Zurich. Build cost, from the paper: "built for a material cost below 2,000 CHF". Knoxlabs lists the later orcahand v2.1 (Dynamixel or Feetech) as quote-only, so no price is recorded.'

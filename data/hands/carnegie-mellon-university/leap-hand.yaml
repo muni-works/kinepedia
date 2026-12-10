@@ -1,0 +1,114 @@
+schema_version: 0
+id: carnegie-mellon-university/leap-hand
+vendor: Carnegie Mellon University
+model: LEAP Hand
+variant: null
+kind: dexterous_hand
+availability:
+  status: open_source
+  source: leaphand_com
+  quote: We release the URDF model, 3D CAD files, tuned simulation environment, and a development platform with useful APIs on our website
+drive:
+  type: direct
+  source: arxiv_org
+  quote: In LEAP Hand, we propose a new kinematic mechanism to facilitate universal abduction-adduction for direct-driven hands that retain all degrees of freedom in all finger positions.
+  note: motors sit in the finger joints
+interfaces:
+  - usb
+sources:
+  leaphand_com:
+    url: https://leaphand.com/
+    type: vendor
+    retrieved: 2026-12-10
+  arxiv_org:
+    url: https://arxiv.org/html/2309.06440
+    type: vendor
+    retrieved: 2026-12-10
+  github_com:
+    url: https://github.com/leap-hand/LEAP_Hand_API/blob/main/readme.md
+    type: vendor
+    retrieved: 2026-12-10
+  leaphand_com_2:
+    url: https://leaphand.com/cad_request
+    type: vendor
+    retrieved: 2026-12-10
+  leaphand_com_3:
+    url: https://leaphand.com/parts
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 595
+      kind: claimed
+      source: arxiv_org
+      stated_unit: g
+      quote: The 4-finger LEAP Hand weighs 595g
+  fingers:
+    - value: 4
+      kind: claimed
+      source: arxiv_org
+      quote: The 4-finger LEAP Hand weighs 595g
+  nominal_voltage_v:
+    - value: 5
+      kind: claimed
+      source: github_com
+      stated_unit: V
+      quote: Connect 5 V power to the hand
+attributes:
+  license:
+    - value: CC BY-SA 4.0
+      kind: claimed
+      source: leaphand_com_2
+      quote: you agree to our CC BY-SA 4.0 Attribution-ShareAlike license
+actuators:
+  - label: DYNAMIXEL XC330-M288-T
+    where: every finger joint (Full)
+    source: leaphand_com_3
+    quote: DYNAMIXEL XC330-M288-T
+documents:
+  - kind: repository
+    title: LEAP_Hand_API
+    url: https://github.com/leap-hand/LEAP_Hand_API
+    format: repository
+    publisher: vendor
+    page: https://leaphand.com/
+    retrieved: 2026-12-10
+  - kind: repository
+    title: LEAP_Hand_Sim
+    url: https://github.com/leap-hand/LEAP_Hand_Sim
+    format: repository
+    publisher: vendor
+    page: https://leaphand.com/
+    retrieved: 2026-12-10
+    note: URDF, Isaac Gym environment and sim2real code
+  - kind: model
+    title: Download Right URDF
+    url: https://leaphand.com/static/cad/urdf/leap_right.zip
+    format: urdf
+    publisher: vendor
+    page: https://leaphand.com/leap_cad
+    retrieved: 2026-12-10
+    note: zip; left hand at /static/cad/urdf/leap_left.zip
+  - kind: model
+    title: 3D Printed Parts
+    url: https://leaphand.com/leap_cad
+    format: step
+    publisher: vendor
+    page: https://leaphand.com/cad_request
+    retrieved: 2026-12-10
+    note: CAD download page (STL and STEP parts, left and right URDF and STEP assemblies), reached after a short request form
+  - kind: manual
+    title: Assembly
+    url: https://leaphand.com/assembly
+    format: html
+    publisher: vendor
+    page: https://leaphand.com/
+    retrieved: 2026-12-10
+  - kind: paper
+    title: "LEAP Hand: Low-Cost, Efficient, and Anthropomorphic Hand for Robot Learning"
+    url: https://arxiv.org/abs/2309.06440
+    format: html
+    publisher: vendor
+    page: https://leaphand.com/
+    retrieved: 2026-12-10
+notes: 'Build cost, from leaphand.com/parts: "LEAP Hand Full costs under $2000." A Dynamixel-only part kit is sold by Robotis and full parts kits are offered by email; no hand price is listed.'

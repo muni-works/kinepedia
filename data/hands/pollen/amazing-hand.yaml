@@ -1,0 +1,82 @@
+schema_version: 0
+id: pollen/amazing-hand
+vendor: Pollen Robotics
+model: Amazing Hand
+variant: null
+kind: dexterous_hand
+availability:
+  status: open_source
+  source: github_com
+  quote: STL and Steps files can be found here
+drive:
+  type: linkage
+  source: github_com
+  quote: Each finger is driven by a parallel mechanism.
+interfaces:
+  - ttl
+sources:
+  github_com:
+    url: https://github.com/pollen-robotics/AmazingHand
+    type: vendor
+    retrieved: 2026-12-10
+  seeedstudio_com:
+    url: https://www.seeedstudio.com/Amazing-Hand-Right-Hand-The-Open-Source-Robotic-Hand-Developer-Kit.html
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 8
+      kind: claimed
+      source: github_com
+      quote: 8 dofs humanoid hand with 4 fingers
+  actuated_dof:
+    - value: 8
+      kind: claimed
+      source: seeedstudio_com
+      quote: humanoid hand with 8 degrees of freedom and four fingers. Fully actuated internally
+  fingers:
+    - value: 4
+      kind: claimed
+      source: github_com
+      quote: 8 dofs humanoid hand with 4 fingers
+  mass_g:
+    - value: 400
+      kind: claimed
+      source: github_com
+      stated_unit: g
+      quote: 400g weight
+attributes:
+  license:
+    - value: Apache 2.0 (software); CC BY 4.0 (mechanical design)
+      kind: claimed
+      source: github_com
+      quote: Project is licensed under Apache 2.0
+prices:
+  - amount: 99
+    currency: USD
+    source: seeedstudio_com
+    quote: Amazing Hand Right Amazing Hand Left USD $99.00
+    seller: Seeed Studio
+    includes: "developer kit to assemble: 8 SCS0009 servos, servo driver board, 5 V power adapter, structural parts"
+actuators:
+  - actuator: feetech/scs0009
+    label: Feetech SCS0009
+    where: inside the hand, 2 per finger
+    count: 8
+    source: seeedstudio_com
+    quote: "Feetech Servo Model: SCS0009 8"
+documents:
+  - kind: repository
+    title: AmazingHand
+    url: https://github.com/pollen-robotics/AmazingHand
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: manual
+    title: Assembly Guide
+    url: https://github.com/pollen-robotics/AmazingHand/blob/main/docs/AmazingHand_Assembly.pdf
+    format: pdf
+    publisher: vendor
+    page: https://github.com/pollen-robotics/AmazingHand
+    retrieved: 2026-12-10
+notes: "Build cost, from the README: \"low-cost (<200€)\". The Seeed Studio developer kit is a parts kit for self-assembly. STL and STEP files are in the repository's cad folder and an Onshape document; neither link can be checked by the fetcher (robots.txt), so they are not listed."

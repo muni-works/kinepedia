@@ -1,0 +1,171 @@
+schema_version: 0
+id: inspire/rh56dfx
+vendor: Inspire Robots
+model: RH56DFX
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: inspire_robots_store
+  quote: '"available":true,"name":"The Dexterous Hands RH56DFX - Left side \/ Without Wrist"'
+interfaces:
+  - rs485
+sources:
+  inspire_robots_store:
+    url: https://inspire-robots.store/products/the-dexterous-hands-rh56dfx-series.js
+    type: reseller
+    retrieved: 2026-12-10
+  en_inspire_robots_com:
+    url: https://en.inspire-robots.com/product/rh56dfx/
+    type: vendor
+    retrieved: 2026-12-10
+  en_inspire_robots_com_2:
+    url: https://en.inspire-robots.com/wp-content/uploads/2026/09/INSPIRE-ROBOTS-THE-DEXTEROUS-HAND-RH56-SERIES-USER-MANUAL.pdf
+    type: vendor
+    retrieved: 2026-12-10
+  inspire_robots_store_2:
+    url: https://inspire-robots.store/products/the-dexterous-hands-rh56dfx-series.json
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 12
+      kind: claimed
+      source: en_inspire_robots_com
+      vendor_term: Numbers of joints
+      stated_unit: joints
+      quote: Degrees of freedom 6 6+2 Numbers of joints 12 12
+      note: Inspire prints 6 degrees of freedom and 12 joints; the 6 is not called active/actuated, so only the joint count is recorded here. The manual says the hand is equipped with six linear servo actuators.
+  mass_g:
+    - value: 540
+      kind: claimed
+      source: en_inspire_robots_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 540g 650g
+      conditions:
+        note: without wrist; RH56DFXW with wrist 650g
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: en_inspire_robots_com
+      vendor_term: Operating voltage
+      stated_unit: V
+      quote: Operating voltage DC12V‑48V
+      note: The Chinese product page and the manual give DC24V±10% / 24 V
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: en_inspire_robots_com
+      vendor_term: Operating voltage
+      stated_unit: V
+      quote: Operating voltage DC12V‑48V
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: en_inspire_robots_com_2
+      vendor_term: Operating voltage
+      stated_unit: V
+      quote: Operating voltage 24 V
+  peak_current_a:
+    - value: 2
+      kind: claimed
+      source: en_inspire_robots_com
+      vendor_term: Peak current
+      stated_unit: A
+      quote: Peak current 2A@24V
+      conditions:
+        note: 24 V
+  repeatability_mm:
+    - value: 0.2
+      kind: claimed
+      source: en_inspire_robots_com_2
+      vendor_term: Repeated fingertip positioning accuracy
+      stated_unit: mm
+      quote: Repeated fingertip positioning accuracy 0.2 mm
+  fingertip_force_n:
+    - value: 15
+      kind: claimed
+      source: en_inspire_robots_com
+      vendor_term: Thumb Fingertip Strength
+      stated_unit: N
+      quote: Thumb Fingertip Strength 15N 15N
+      conditions:
+        note: thumb
+    - value: 10
+      kind: claimed
+      source: en_inspire_robots_com
+      vendor_term: Fingertip Strength
+      stated_unit: N
+      quote: Fingertip Strength 10N 10N
+      conditions:
+        note: four fingers
+  joint_speed_deg_s:
+    - value: 260
+      kind: claimed
+      source: en_inspire_robots_com
+      vendor_term: Flexion speed of four finger
+      stated_unit: °/s
+      quote: Flexion speed of four finger 260°/s
+      conditions:
+        note: four-finger flexion
+    - value: 70
+      kind: claimed
+      source: en_inspire_robots_com
+      vendor_term: Flexion speed of thumb
+      stated_unit: °/s
+      quote: Flexion speed of thumb 70°/s
+      conditions:
+        note: thumb flexion
+    - value: 107
+      kind: claimed
+      source: en_inspire_robots_com
+      vendor_term: Lateral rotation speed of thumb
+      stated_unit: °/s
+      quote: Lateral rotation speed of thumb 107°/s
+      conditions:
+        note: thumb lateral rotation
+attributes:
+  position_sensing:
+    - value: absolute position sensors
+      kind: claimed
+      source: en_inspire_robots_com
+      quote: Equipped with absolute position and force sensors, it provides real-time force feedback.
+prices:
+  - amount: 20599.99
+    currency: USD
+    source: inspire_robots_store_2
+    quote: '"title":"Left side \/ Without Wrist","price":"20599.99","sku":"RH56DFX-2L+WH2" ... "price_currency":"USD"'
+    quantity: 1
+    seller: inspire-robots.store
+    availability: in_stock
+    note: one hand, without wrist; same price for right hand (RH56DFX-2R+WH2)
+  - amount: 24399.99
+    currency: USD
+    source: inspire_robots_store_2
+    quote: '"title":"Left side \/ With Wrist","price":"24399.99","sku":"RH56DFX-2L" ... "price_currency":"USD"'
+    quantity: 1
+    seller: inspire-robots.store
+    availability: in_stock
+    includes: wrist module
+    note: one hand with wrist (6+2 DOF version)
+actuators:
+  - label: linear servo actuators
+    where: fingers
+    source: en_inspire_robots_com_2
+    quote: It is equipped with six linear servo actuators.
+sensors:
+  - label: force sensors
+    kind: force
+    where: fingers
+    source: en_inspire_robots_com_2
+    quote: Number of force sensors 6
+documents:
+  - kind: manual
+    title: INSPIRE ROBOTS-THE DEXTEROUS HAND RH56 SERIES USER MANUAL
+    url: https://en.inspire-robots.com/wp-content/uploads/2026/09/INSPIRE-ROBOTS-THE-DEXTEROUS-HAND-RH56-SERIES-USER-MANUAL.pdf
+    format: pdf
+    publisher: vendor
+    page: https://en.inspire-robots.com/download/
+    retrieved: 2026-12-10
+notes: Inspire prints '6 DOF' and '12 joints' for the hand (6+2 with the optional wrist, RH56DFXW). The vendor's English page gives DC12V-48V operating voltage; the Chinese page and the RH56 manual give 24 V. inspire-robots.store (Shopify; its product vendor field reads Beijing Inspire Robots Technology Co.,LTD, but en.inspire-robots.com does not link to it, so it is tagged reseller) lists the hand with and without a wrist; prices are printed in USD (price_currency USD).

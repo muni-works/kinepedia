@@ -1,0 +1,132 @@
+schema_version: 0
+id: shadow-robot/shadow-dexterous-hand
+vendor: Shadow Robot Company
+model: Shadow Dexterous Hand
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: shadowrobot_com
+  quote: The following options may be selected at the time of ordering.
+drive:
+  type: tendon
+  source: shadowrobot_com_2
+  quote: Containing 20 motors, the Hand is tendon driven, allowing adduct and abduct movement with 24 degrees of freedom.
+interfaces:
+  - ethercat
+sources:
+  shadowrobot_com:
+    url: https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf
+    type: vendor
+    retrieved: 2026-12-10
+  shadowrobot_com_2:
+    url: https://www.shadowrobot.com/dexterous-hand-series/
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 24
+      kind: claimed
+      source: shadowrobot_com_2
+      vendor_term: Degrees of Freedom (DOF)
+      stated_unit: joints
+      quote: 20 actuated DOF and a further 4 under-actuated movements for a total of 24 joints
+  actuated_dof:
+    - value: 20
+      kind: claimed
+      source: shadowrobot_com_2
+      vendor_term: actuated DOF
+      stated_unit: DOF
+      quote: 20 actuated DOF and a further 4 under-actuated movements for a total of 24 joints
+  mass_g:
+    - value: 4300
+      kind: claimed
+      source: shadowrobot_com
+      vendor_term: total weight
+      stated_unit: kg
+      quote: The Hand and forearm have a total weight of 4.3 kg.
+      conditions:
+        note: hand and forearm
+  payload_kg:
+    - value: 4
+      kind: claimed
+      source: shadowrobot_com
+      vendor_term: hold
+      stated_unit: kg
+      quote: The Hand, while in a power grasp, can hold up to 4 kg.
+      conditions:
+        note: power grasp
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: shadowrobot_com
+      vendor_term: Power
+      stated_unit: V
+      quote: "Power supplies are provided with the Hand: 48 V @ 2.5"
+      note: supplied power supply
+  tactile_sensors:
+    - value: 2
+      kind: claimed
+      source: shadowrobot_com_2
+      vendor_term: No. of STFs fitted as standard
+      stated_unit: STFs
+      quote: No. of STFs fitted as standard 2 2 1 1 Max No. of STFs 5 4 3 2
+      conditions:
+        note: as standard; up to 5
+attributes:
+  material:
+    - value: aluminium, brass, acetyl, polycarbonate and polyurethane flesh
+      kind: claimed
+      source: shadowrobot_com
+      quote: The entire system is built with a combination of metals and plastics, including aluminium, brass, acetyl, polycarbonate and polyurethane flesh.
+  position_sensing:
+    - value: Hall effect sensor at each joint, about 0.2 degree resolution
+      kind: claimed
+      source: shadowrobot_com
+      quote: A Hall effect sensor senses the rotation of each joint locally with a typical resolution of 0.2 degrees.
+  tactile:
+    - value: Shadow Tactile Fingertips (17 x 3-DoF taxels) on thumb and index finger as standard; others optional
+      kind: claimed
+      source: shadowrobot_com
+      quote: All Shadow Hands come with two Shadow Tactile Fingertips (STFs) fitted on the thumb and index finger as standard. Additional sensors can be purchased. The STF has 17 x 3 DoF taxels.
+actuators:
+  - label: Smart Motor
+    where: hand base (forearm)
+    count: 20
+    source: shadowrobot_com
+    quote: integrate position and force* control electronics, motor drive electronics, motor, gearbox, force sensing and communications into a compact module, 20 of which are packed into the Hand base.
+  - label: DC motors
+    count: 20
+    source: shadowrobot_com_2
+    quote: No. of Actuators 20 DC motors 13 DC motors 10 DC motors 7 DC motors
+sensors:
+  - part: sensors/tactile-sensor
+    label: Shadow Tactile Fingertip (STF)
+    kind: tactile
+    where: thumb and index finger as standard
+    source: shadowrobot_com
+    quote: All Shadow Hands come with two Shadow Tactile Fingertips (STFs) fitted on the thumb and index finger as standard.
+  - label: Tendon Load Sensors
+    kind: force
+    where: tendons
+    source: shadowrobot_com_2
+    quote: No. of Tendon Load Sensors 40 26 20 14
+  - part: sensors/imu
+    label: Inertial Measurement Units (IMU)
+    kind: other
+    source: shadowrobot_com_2
+    quote: No. Inertial Measurement Units (IMU) 1 1 1 1
+  - label: Hall effect sensor
+    kind: position
+    where: each joint
+    source: shadowrobot_com
+    quote: A Hall effect sensor senses the rotation of each joint locally with a typical resolution of 0.2 degrees.
+documents:
+  - kind: datasheet
+    title: "Technical Specification: Shadow Dexterous Hand"
+    url: https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.shadowrobot.com/dexterous-hand-series/
+    retrieved: 2026-12-10
+notes: Sold on quote (contact for pricing, demo); also offered for hire. Mass is hand plus forearm, where the 20 Smart Motor units sit. Each Smart Motor drives a Maxon motor (tech spec).

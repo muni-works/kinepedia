@@ -1,0 +1,115 @@
+schema_version: 0
+id: franka/franka-hand
+vendor: Franka Robotics
+model: Franka Hand
+variant: null
+kind: parallel_gripper
+availability:
+  status: on_sale
+  source: vention_io
+  quote: Unit Price $1,777.00 USD Weight 0.73 kg Dimensions (L x W x H) 205 x 63 x 127 mm $ 1,777 USD Ships next day Quantity Add to cart Sold by Vention
+sources:
+  vention_io:
+    url: https://vention.io/parts/franka-robotics-fr3-franka-hand-4422
+    type: reseller
+    retrieved: 2026-12-10
+  franka_de:
+    url: https://franka.de/hubfs/Product%20Manual%20Franka%20Hand_R50010_1.2_EN.pdf
+    type: vendor
+    retrieved: 2026-12-10
+  franka_de_2:
+    url: https://franka.de/franka-hand
+    type: vendor
+    retrieved: 2026-12-10
+  generationrobots_com:
+    url: https://www.generationrobots.com/en/403318-fe-gripper-for-panda-robotic-arm.html
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  grip_force_n:
+    - value: 70
+      kind: claimed
+      source: franka_de
+      vendor_term: Grasping (continuous) force adjustable
+      stated_unit: N
+      quote: Grasping (continuous) force adjustable [N] 30-70
+      conditions:
+        note: min 30 N; continuous force
+  stroke_mm:
+    - value: 80
+      kind: claimed
+      source: franka_de
+      vendor_term: Travel Range
+      stated_unit: mm
+      quote: Travel Range [mm] 80
+  closing_speed_mm_s:
+    - value: 50
+      kind: claimed
+      source: franka_de
+      vendor_term: Travel Speed (per finger)
+      stated_unit: mm/s
+      quote: Travel Speed (per finger) [mm/s] 50
+      conditions:
+        note: per finger
+  mass_g:
+    - value: 730
+      kind: claimed
+      source: franka_de_2
+      vendor_term: Weight
+      stated_unit: g
+      quote: "Weight : 730 g"
+  length_mm:
+    - value: 205
+      kind: claimed
+      source: franka_de_2
+      vendor_term: Length
+      stated_unit: mm
+      quote: "Outer Dimensions : Width: 63 mm Length: 205 mm Height: 127 mm"
+      conditions:
+        note: vendor label Length; the axis is not defined
+  width_mm:
+    - value: 63
+      kind: claimed
+      source: franka_de_2
+      vendor_term: Width
+      stated_unit: mm
+      quote: "Outer Dimensions : Width: 63 mm Length: 205 mm Height: 127 mm"
+      conditions:
+        note: vendor label Width
+  height_mm:
+    - value: 127
+      kind: claimed
+      source: franka_de_2
+      vendor_term: Height
+      stated_unit: mm
+      quote: "Outer Dimensions : Width: 63 mm Length: 205 mm Height: 127 mm"
+      conditions:
+        note: vendor label Height
+prices:
+  - amount: 1777
+    currency: USD
+    source: vention_io
+    quote: Unit Price $1,777.00 USD
+    seller: Vention
+    availability: in_stock
+    note: listed as Franka Robotics FR3 Franka Hand; ships next day
+  - amount: 1420.06
+    currency: EUR
+    source: generationrobots_com
+    quote: €1,420.06 VAT excl.
+    seller: Generation Robots
+    note: listed as FE Gripper for FRANKA ROBOTICS Arm FR3; €1,704.00 VAT incl.; delivery within 8 weeks
+documents:
+  - kind: manual
+    title: Product Manual Franka Hand R50010 1.2 EN
+    url: https://franka.de/hubfs/Product%20Manual%20Franka%20Hand_R50010_1.2_EN.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: manual
+    title: Quick Connecting Guide Franka Hand R50040 1.1 ML
+    url: https://download.franka.de/documents/Quick%20Connecting%20Guide%20Franka%20Hand_R50040_1.1_ML.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+notes: Powered and controlled through the Franka arm's flange connector; no separate controller.

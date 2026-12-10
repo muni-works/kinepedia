@@ -1,0 +1,120 @@
+schema_version: 0
+id: robotis/rh-p12-rn
+vendor: ROBOTIS
+model: RH-P12-RN
+variant: null
+kind: adaptive_gripper
+availability:
+  status: on_sale
+  source: robosavvy_co_uk
+  quote: "ROBOTIS Hand RH-P12-RN Be the first to review this product £2,835.42 £2,362.85 Hand, Gripper SKU R-905-0022-000 Qty: Add to Cart"
+interfaces:
+  - rs485
+sources:
+  robosavvy_co_uk:
+    url: https://robosavvy.co.uk/robotis-hand-rh-p12-rn.html
+    type: reseller
+    retrieved: 2026-12-10
+  emanual_robotis_com:
+    url: https://emanual.robotis.com/docs/en/platform/rh_p12_rn/
+    type: vendor
+    retrieved: 2026-12-10
+  emanual_robotis_com_2:
+    url: https://emanual.robotis.com/docs/en/platform/rh_p12_rna/
+    type: vendor
+    retrieved: 2026-12-10
+  robotis_us:
+    url: https://www.robotis.us/robotis-hand-rh-p12-rn/
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 500
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 500 g
+  stroke_mm:
+    - value: 106
+      kind: claimed
+      source: emanual_robotis_com_2
+      vendor_term: Stroke
+      stated_unit: mm
+      quote: Stroke 0 ~ 106 mm
+      conditions:
+        note: hardware revision 1 (Nov 2019); the RH-P12-RN page and revision 0 give 0 ~ 109 mm
+  closing_speed_mm_s:
+    - value: 75
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Max Closing Speed
+      stated_unit: mm/s
+      quote: Max Closing Speed 75 mm/s
+  grip_force_n:
+    - value: 170
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Maximum Gripping Force
+      stated_unit: N
+      quote: Maximum Gripping Force 170 N
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Recommended Payload
+      stated_unit: kg
+      quote: Recommended Payload 5 kg
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Nominal Voltage
+      stated_unit: V
+      quote: Nominal Voltage 24V
+  peak_current_a:
+    - value: 3.33
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Peak Current
+      stated_unit: A
+      quote: Peak Current 3.33 A
+attributes:
+  position_sensing:
+    - value: contactless absolute encoder, 12 bit (ams AS5045)
+      kind: claimed
+      source: emanual_robotis_com
+      quote: "Position Sensor Contactless Absolute Encoder (12 bit, 360°) Maker : ams(www.ams.com), Part No : AS5045"
+  material:
+    - value: full metal gear, metal body
+      kind: claimed
+      source: emanual_robotis_com
+      quote: Material Full Metal Gear, Metal Body
+prices:
+  - amount: 2835.42
+    currency: GBP
+    source: robosavvy_co_uk
+    quote: ROBOTIS Hand RH-P12-RN Be the first to review this product £2,835.42 £2,362.85
+    seller: RoboSavvy
+    availability: unknown
+    note: two unlabelled prices shown (£2,835.42 and £2,362.85), with Add to Cart
+  - amount: 3663.9
+    currency: USD
+    source: robotis_us
+    quote: ROBOTIS Hand RH-P12-RN $3,663.90 $3,663.90 Sold out
+    seller: ROBOTIS
+    availability: out_of_stock
+documents:
+  - kind: manual
+    title: RH-P12-RN e-Manual
+    url: https://emanual.robotis.com/docs/en/platform/rh_p12_rn/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: manual
+    title: RH-P12-RN(A) e-Manual
+    url: https://emanual.robotis.com/docs/en/platform/rh_p12_rna/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+notes: ROBOTIS documents RH-P12-RN and RH-P12-RN(A) on separate e-manual pages as two firmware versions of the hand ("You can choose the desired firmware version by using Firmware Recovery"), with identical spec tables apart from the stroke hardware revision, so they share this record. On-sale status rests on one UK reseller (RoboSavvy) with Add to Cart; ROBOTIS US shows it sold out.

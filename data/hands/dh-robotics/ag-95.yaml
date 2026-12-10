@@ -1,0 +1,94 @@
+schema_version: 0
+id: dh-robotics/ag-95
+vendor: DH-Robotics
+model: AG-95
+variant: null
+kind: adaptive_gripper
+availability:
+  status: on_sale
+  source: kingbarcode_com
+  quote: Standard Price 1 $5,350.00
+drive:
+  type: linkage
+  source: kingbarcode_com
+  quote: "Adaptive Gripping: Automatically adjusts to various shapes and sizes using a linkage mechanism."
+interfaces:
+  - rs485
+  - io
+  - ethercat
+sources:
+  kingbarcode_com:
+    url: https://www.kingbarcode.com/dh-robotics-ag-95-adaptive-gripper
+    type: reseller
+    retrieved: 2026-12-10
+  universal_robots_com:
+    url: https://www.universal-robots.com/marketplace/products/01tP40000071NMyIAM
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Max. Payload
+      stated_unit: kg
+      quote: Max. Payload:3kg
+  stroke_mm:
+    - value: 95
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Opening Stoke
+      stated_unit: mm
+      quote: Opening Stoke:0~95mm
+    - value: 95
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Maximum opening stroke
+      stated_unit: mm
+      quote: Maximum opening stroke 95mm
+  grip_force_n:
+    - value: 160
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Gripping Force
+      stated_unit: N
+      quote: Gripping Force:45~160N
+      conditions:
+        note: min 45 N
+  closing_time_s:
+    - value: 0.7
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Max Open/Close Speed
+      stated_unit: s
+      quote: "Max Open/Close Speed: 0.7s/0.7s"
+      conditions:
+        note: open and close each 0.7 s
+  repeatability_mm:
+    - value: 0.03
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Repeated Accuracy
+      stated_unit: mm
+      quote: "Repeated Accuracy: ±0.03mm"
+  mass_g:
+    - value: 1000
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: "Weight: 1kg"
+attributes:
+  ip_rating:
+    - value: IP54
+      kind: claimed
+      source: kingbarcode_com
+      quote: "Compact & Lightweight: Weighs only 1 kg with an IP54 protection rating."
+prices:
+  - amount: 5350
+    currency: USD
+    source: kingbarcode_com
+    quote: Standard Price 1 $5,350.00
+    seller: King Barcode
+    availability: backorder
+notes: DH-Robotics' own site refused the fetcher (403); values come from a reseller listing and the Universal Robots marketplace.

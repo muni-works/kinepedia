@@ -1,0 +1,134 @@
+schema_version: 0
+id: unitree/dex3-1
+vendor: Unitree Robotics
+model: Dex3-1
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: robosavvy_co_uk
+  quote: Unitree Dex3-1 Force Control Three Finger Dexterity Hand In stock
+drive:
+  type: direct
+  source: unitree_com
+  quote: Transmission Mechanism 6 Motors Drive Directly 1 Motor Drive with Gears
+  note: 6 joints direct drive, 1 joint geared
+interfaces:
+  - usb
+sources:
+  robosavvy_co_uk:
+    url: https://robosavvy.co.uk/unitree-dex3-1-force-control-three-finger-dexterity-hand.html
+    type: reseller
+    retrieved: 2026-12-10
+  unitree_com:
+    url: https://www.unitree.com/Dex3-1
+    type: vendor
+    retrieved: 2026-12-10
+  unitree_com_2:
+    url: https://www.unitree.com/g1
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 7
+      kind: claimed
+      source: unitree_com
+      vendor_term: degrees of freedom
+      stated_unit: DOF
+      quote: Dex3-1 three-finger dexterous hand, with 7 degrees of freedom
+  actuated_dof:
+    - value: 7
+      kind: claimed
+      source: unitree_com_2
+      vendor_term: Single Hand Degrees of Freedom
+      stated_unit: DOF
+      quote: "Single Hand Degrees of Freedom / 7（Optional Force control of three-fingered hand） ... Dex3-1 Parameter: The thumb has 3 active degrees of freedom; the index finger has 2 active degrees of freedom; the middle finger has 2 active degrees of freedom"
+      note: "G1 page: 7 hand DOF, each listed as active (3+2+2)"
+  mass_g:
+    - value: 710
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 710g
+  repeatability_mm:
+    - value: 2
+      kind: claimed
+      source: unitree_com
+      vendor_term: Fingertip Repeat Positioning Accuracy
+      stated_unit: mm
+      quote: Fingertip Repeat Positioning Accuracy ±2mm
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: unitree_com
+      vendor_term: Working Voltage
+      stated_unit: V
+      quote: Working Voltage 12~58V
+  voltage_max_v:
+    - value: 58
+      kind: claimed
+      source: unitree_com
+      vendor_term: Working Voltage
+      stated_unit: V
+      quote: Working Voltage 12~58V
+  peak_current_a:
+    - value: 10
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum Current
+      stated_unit: A
+      quote: Maximum Current 10A
+  payload_kg:
+    - value: 0.5
+      kind: claimed
+      source: unitree_com
+      vendor_term: Load Conditions
+      stated_unit: g
+      quote: Load Conditions ( Palm Facing Down At Room Temperature, Grasping A 5cm Round Hard Object) The Maximum Weight is 500g
+      conditions:
+        note: palm facing down, 5cm round hard object
+  tactile_sensors:
+    - value: 33
+      kind: claimed
+      source: unitree_com
+      vendor_term: tactile sensors
+      stated_unit: sensors
+      quote: one hand with 33 tactile sensors
+      note: "Tactile arrays are optional (G1 page: Dex3-1 can optionally be installed with tactile sensor arrays)"
+prices:
+  - amount: 6846.1
+    currency: GBP
+    source: robosavvy_co_uk
+    quote: Unitree Dex3-1 Single Hand with Tactile Sensors + £6,846.10 £5,705.08
+    quantity: 1
+    seller: RoboSavvy
+    availability: in_stock
+    note: single hand with tactile sensors; the page prints £6,846.10 and £5,705.08 side by side without labels (ratio 1.2, consistent with incl./excl. UK VAT)
+actuators:
+  - label: micro brushless force control joint
+    where: direct drive joints
+    count: 6
+    source: unitree_com
+    quote: 6 micro brushless force control joint direct drive
+  - label: micro brushless force control joint
+    where: geared joint
+    count: 1
+    source: unitree_com
+    quote: 1 micro brushless force control joint gear drive
+sensors:
+  - part: sensors/tactile-sensor
+    label: tactile sensors
+    kind: tactile
+    where: palm, finger pads and fingertips
+    source: unitree_com
+    quote: one hand with 33 tactile sensors
+documents:
+  - kind: manual
+    title: User Manual
+    url: https://marketing.unitree.com/article/en/Dex3-1/User_Manual.html
+    format: html
+    publisher: vendor
+    page: https://www.unitree.com/Dex3-1
+    retrieved: 2026-12-10
+notes: "Joint motors listed on the product page: F-1515-108 and F-1515-214 miniature brushless force control joints (not in the database). Unitree prints the size as 175mm x 88mm x 77mm in the flat state without naming the axes, so dimensions are left out."

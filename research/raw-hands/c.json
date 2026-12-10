@@ -1,0 +1,732 @@
+{
+  "hands": [
+    {
+      "vendor": "Carnegie Mellon University",
+      "vendor_slug": "carnegie-mellon-university",
+      "model": "LEAP Hand",
+      "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://leaphand.com/",
+      "availability": {
+        "status": "open_source",
+        "url": "https://leaphand.com/",
+        "quote": "We release the URDF model, 3D CAD files, tuned simulation environment, and a development platform with useful APIs on our website"
+      },
+      "drive": {
+        "type": "direct",
+        "url": "https://arxiv.org/html/2309.06440",
+        "quote": "In LEAP Hand, we propose a new kinematic mechanism to facilitate universal abduction-adduction for direct-driven hands that retain all degrees of freedom in all finger positions.",
+        "note": "motors sit in the finger joints"
+      },
+      "interfaces": {
+        "list": [
+          "usb"
+        ],
+        "url": "https://arxiv.org/html/2309.06440",
+        "quote": "The hand interfaces with the computer using a USB cable and ROS, Python, or C++."
+      },
+      "claims": [
+        {
+          "key": "mass_g",
+          "value": 595,
+          "stated_unit": "g",
+          "url": "https://arxiv.org/html/2309.06440",
+          "source_type": "vendor",
+          "quote": "The 4-finger LEAP Hand weighs 595g"
+        },
+        {
+          "key": "fingers",
+          "value": 4,
+          "url": "https://arxiv.org/html/2309.06440",
+          "source_type": "vendor",
+          "quote": "The 4-finger LEAP Hand weighs 595g"
+        },
+        {
+          "key": "nominal_voltage_v",
+          "value": 5,
+          "stated_unit": "V",
+          "url": "https://github.com/leap-hand/LEAP_Hand_API/blob/main/readme.md",
+          "source_type": "vendor",
+          "quote": "Connect 5 V power to the hand"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "license",
+          "value": "CC BY-SA 4.0",
+          "url": "https://leaphand.com/cad_request",
+          "quote": "you agree to our CC BY-SA 4.0 Attribution-ShareAlike license"
+        }
+      ],
+      "actuators": [
+        {
+          "label": "DYNAMIXEL XC330-M288-T",
+          "where": "every finger joint (Full)",
+          "url": "https://leaphand.com/parts",
+          "source_type": "vendor",
+          "quote": "DYNAMIXEL XC330-M288-T"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "LEAP_Hand_API",
+          "url": "https://github.com/leap-hand/LEAP_Hand_API",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://leaphand.com/"
+        },
+        {
+          "kind": "repository",
+          "title": "LEAP_Hand_Sim",
+          "url": "https://github.com/leap-hand/LEAP_Hand_Sim",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://leaphand.com/",
+          "note": "URDF, Isaac Gym environment and sim2real code"
+        },
+        {
+          "kind": "model",
+          "title": "Download Right URDF",
+          "url": "https://leaphand.com/static/cad/urdf/leap_right.zip",
+          "format": "urdf",
+          "publisher": "vendor",
+          "page": "https://leaphand.com/leap_cad",
+          "note": "zip; left hand at /static/cad/urdf/leap_left.zip"
+        },
+        {
+          "kind": "model",
+          "title": "3D Printed Parts",
+          "url": "https://leaphand.com/leap_cad",
+          "format": "step",
+          "publisher": "vendor",
+          "page": "https://leaphand.com/cad_request",
+          "note": "CAD download page (STL and STEP parts, left and right URDF and STEP assemblies), reached after a short request form"
+        },
+        {
+          "kind": "manual",
+          "title": "Assembly",
+          "url": "https://leaphand.com/assembly",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://leaphand.com/"
+        },
+        {
+          "kind": "paper",
+          "title": "LEAP Hand: Low-Cost, Efficient, and Anthropomorphic Hand for Robot Learning",
+          "url": "https://arxiv.org/abs/2309.06440",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://leaphand.com/"
+        }
+      ],
+      "note": "Build cost, from leaphand.com/parts: \"LEAP Hand Full costs under $2000.\" A Dynamixel-only part kit is sold by Robotis and full parts kits are offered by email; no hand price is listed."
+    },
+    {
+      "vendor": "Carnegie Mellon University",
+      "vendor_slug": "carnegie-mellon-university",
+      "model": "LEAP Hand",
+      "variant": "Lite",
+      "kind": "dexterous_hand",
+      "product_url": "https://leaphand.com/parts",
+      "availability": {
+        "status": "open_source",
+        "url": "https://leaphand.com/",
+        "quote": "We release the URDF model, 3D CAD files, tuned simulation environment, and a development platform with useful APIs on our website"
+      },
+      "drive": {
+        "type": "direct",
+        "url": "https://arxiv.org/html/2309.06440",
+        "quote": "In LEAP Hand, we propose a new kinematic mechanism to facilitate universal abduction-adduction for direct-driven hands that retain all degrees of freedom in all finger positions.",
+        "note": "Lite is built like the Full hand with weaker motors"
+      },
+      "interfaces": {
+        "list": [
+          "usb"
+        ],
+        "url": "https://arxiv.org/html/2309.06440",
+        "quote": "The hand interfaces with the computer using a USB cable and ROS, Python, or C++."
+      },
+      "claims": [
+        {
+          "key": "fingers",
+          "value": 4,
+          "url": "https://arxiv.org/html/2309.06440",
+          "source_type": "vendor",
+          "quote": "The 4-finger LEAP Hand weighs 595g"
+        },
+        {
+          "key": "nominal_voltage_v",
+          "value": 5,
+          "stated_unit": "V",
+          "url": "https://github.com/leap-hand/LEAP_Hand_API/blob/main/readme.md",
+          "source_type": "vendor",
+          "quote": "Connect 5 V power to the hand"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "license",
+          "value": "CC BY-SA 4.0",
+          "url": "https://leaphand.com/cad_request",
+          "quote": "you agree to our CC BY-SA 4.0 Attribution-ShareAlike license"
+        }
+      ],
+      "actuators": [
+        {
+          "actuator": "robotis/xl330-m288-t",
+          "label": "DYNAMIXEL XL330-M288-T",
+          "where": "every finger joint (Lite)",
+          "url": "https://leaphand.com/parts",
+          "source_type": "vendor",
+          "quote": "For Lite, substitute Full Motors with weaker motors DYNAMIXEL XL330-M288-T"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "LEAP_Hand_API",
+          "url": "https://github.com/leap-hand/LEAP_Hand_API",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://leaphand.com/"
+        },
+        {
+          "kind": "model",
+          "title": "Download Right URDF",
+          "url": "https://leaphand.com/static/cad/urdf/leap_right.zip",
+          "format": "urdf",
+          "publisher": "vendor",
+          "page": "https://leaphand.com/leap_cad"
+        },
+        {
+          "kind": "model",
+          "title": "3D Printed Parts",
+          "url": "https://leaphand.com/leap_cad",
+          "format": "step",
+          "publisher": "vendor",
+          "page": "https://leaphand.com/cad_request",
+          "note": "CAD download page (STL and STEP parts, left and right URDF and STEP assemblies), reached after a short request form"
+        },
+        {
+          "kind": "manual",
+          "title": "Assembly",
+          "url": "https://leaphand.com/assembly",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://leaphand.com/"
+        }
+      ],
+      "note": "From leaphand.com/parts: \"Lite is identical in construction, assembly and control. It has weaker, less durable motors. Good for education or demos and costs ~$700.\""
+    },
+    {
+      "vendor": "Carnegie Mellon University",
+      "vendor_slug": "carnegie-mellon-university",
+      "model": "LEAP Hand",
+      "variant": "v2 Advanced",
+      "kind": "dexterous_hand",
+      "product_url": "https://v2-adv.leaphand.com/",
+      "availability": {
+        "status": "open_source",
+        "url": "https://leaphand.com/",
+        "quote": "visit v2-adv.leaphand.com for our new fully-released advanced robot hand"
+      },
+      "drive": {
+        "type": "tendon",
+        "url": "https://v2-adv.leaphand.com/",
+        "quote": "The MCP joints have a strong rigid structure, while the PIP and DIP joints are coupled via a single tendon.",
+        "note": "hybrid: motor-driven MCP joints, tendon-coupled PIP and DIP"
+      },
+      "claims": [
+        {
+          "key": "dof",
+          "value": 21,
+          "url": "https://v2-adv.leaphand.com/",
+          "source_type": "vendor",
+          "quote": "In total LEAP Hand v2 has 21 DOF with 17 powered motors."
+        },
+        {
+          "key": "actuated_dof",
+          "value": 17,
+          "url": "https://v2-adv.leaphand.com/",
+          "source_type": "vendor",
+          "quote": "In total LEAP Hand v2 has 21 DOF with 17 powered motors."
+        }
+      ],
+      "attributes": [
+        {
+          "key": "license",
+          "value": "CC BY-NC-SA",
+          "url": "https://v2-adv.leaphand.com/cad_request",
+          "quote": "you agree to our CC BY-NC-SA Attribution-NonCommercial-ShareAlike license"
+        }
+      ],
+      "actuators": [
+        {
+          "label": "DYNAMIXEL XM430-W210-T",
+          "count": 6,
+          "url": "https://v2-adv.leaphand.com/parts",
+          "source_type": "vendor",
+          "quote": "DYNAMIXEL XM430-W210-T 6"
+        },
+        {
+          "actuator": "robotis/xm430-w350-t",
+          "label": "DYNAMIXEL XM430-W350-T",
+          "count": 6,
+          "url": "https://v2-adv.leaphand.com/parts",
+          "source_type": "vendor",
+          "quote": "DYNAMIXEL XM430-W350-T 6"
+        },
+        {
+          "label": "DYNAMIXEL XC330-T288-T",
+          "count": 5,
+          "url": "https://v2-adv.leaphand.com/parts",
+          "source_type": "vendor",
+          "quote": "DYNAMIXEL XC330-T288-T 5"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "LEAP_Hand_V2_Adv_API",
+          "url": "https://github.com/leap-hand/LEAP_Hand_V2_Adv_API",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://v2-adv.leaphand.com/"
+        },
+        {
+          "kind": "manual",
+          "title": "Assembly",
+          "url": "https://v2-adv.leaphand.com/assembly",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://v2-adv.leaphand.com/"
+        }
+      ],
+      "note": "From v2-adv.leaphand.com/parts: \"LEAP Hand with metal palm and gears costs around $4000.\" CAD files are given through a request form at v2-adv.leaphand.com/cad_request."
+    },
+    {
+      "vendor": "ORCA Dexterity",
+      "vendor_slug": "orca",
+      "model": "ORCA Hand",
+      "variant": "v1",
+      "kind": "dexterous_hand",
+      "product_url": "https://srl.ethz.ch/orcahand",
+      "availability": {
+        "status": "open_source",
+        "url": "https://srl.ethz.ch/orcahand",
+        "quote": "All design files (STLs), control software, material lists, and step-by-step assembly instructions (including videos) are publicly available"
+      },
+      "drive": {
+        "type": "tendon",
+        "url": "https://arxiv.org/html/2504.04259v2",
+        "quote": "We present the open-source ORCA hand, a reliable and anthropomorphic 17-DoF tendon-driven robotic hand with integrated tactile sensors"
+      },
+      "claims": [
+        {
+          "key": "dof",
+          "value": 17,
+          "url": "https://srl.ethz.ch/orcahand",
+          "source_type": "vendor",
+          "quote": "It features 17 degrees of freedom",
+          "conditions": {
+            "note": "16 in the fingers and 1 in the wrist"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 1200,
+          "stated_unit": "kg",
+          "converted": true,
+          "url": "https://arxiv.org/html/2504.04259v2",
+          "source_type": "vendor",
+          "quote": "The total weight of the hand is approximately 1.2 kg."
+        }
+      ],
+      "attributes": [
+        {
+          "key": "license",
+          "value": "MIT and Creative Commons (non-commercial)",
+          "url": "https://srl.ethz.ch/orcahand",
+          "quote": "Released under permissive MIT and Creative Commons licenses for non-commercial use"
+        }
+      ],
+      "actuators": [
+        {
+          "label": "DYNAMIXEL XC330-T288-T",
+          "where": "fingers",
+          "count": 16,
+          "url": "https://www.ifixit.com/Device/ORCA_v1",
+          "source_type": "independent",
+          "quote": "Fingers: 16 x DYNAMIXEL XC330-T288-T"
+        },
+        {
+          "label": "DYNAMIXEL XC430-T240BB-T",
+          "where": "wrist",
+          "count": 1,
+          "url": "https://www.ifixit.com/Device/ORCA_v1",
+          "source_type": "independent",
+          "quote": "Wrist: 1 x DYNAMIXEL XC430-T240BB-T"
+        }
+      ],
+      "sensors": [
+        {
+          "part": "sensors/force-sensitive-resistor",
+          "label": "FSR sensors",
+          "kind": "tactile",
+          "where": "fingertips",
+          "url": "https://arxiv.org/html/2504.04259v2",
+          "source_type": "vendor",
+          "quote": "Although the FSR sensors used are rated for a minimum trigger force of 0.29"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "orca_core",
+          "url": "https://github.com/orcahand/orca_core",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://github.com/orcahand/orca_core"
+        },
+        {
+          "kind": "manual",
+          "title": "dashboard",
+          "url": "https://www.orcahand.com/dashboard",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://srl.ethz.ch/orcahand",
+          "note": "assembly guide, design files and bill of materials, per the SRL page"
+        },
+        {
+          "kind": "paper",
+          "title": "ORCA: An Open-Source, Reliable, Cost-Effective, Anthropomorphic Robotic Hand for Uninterrupted Dexterous Task Learning",
+          "url": "https://arxiv.org/abs/2504.04259",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://github.com/orcahand/orca_core"
+        }
+      ],
+      "aliases": [
+        "ORCA v1"
+      ],
+      "note": "Developed at the Soft Robotics Lab, ETH Zurich. Build cost, from the paper: \"built for a material cost below 2,000 CHF\". Knoxlabs lists the later orcahand v2.1 (Dynamixel or Feetech) as quote-only, so no price is recorded."
+    },
+    {
+      "vendor": "Pollen Robotics",
+      "vendor_slug": "pollen",
+      "model": "Amazing Hand",
+      "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://github.com/pollen-robotics/AmazingHand",
+      "availability": {
+        "status": "open_source",
+        "url": "https://github.com/pollen-robotics/AmazingHand",
+        "quote": "STL and Steps files can be found here"
+      },
+      "drive": {
+        "type": "linkage",
+        "url": "https://github.com/pollen-robotics/AmazingHand",
+        "quote": "Each finger is driven by a parallel mechanism."
+      },
+      "interfaces": {
+        "list": [
+          "ttl"
+        ],
+        "url": "https://github.com/pollen-robotics/AmazingHand",
+        "quote": "Use an Arduino + Feetech TTL Linker"
+      },
+      "claims": [
+        {
+          "key": "dof",
+          "value": 8,
+          "url": "https://github.com/pollen-robotics/AmazingHand",
+          "source_type": "vendor",
+          "quote": "8 dofs humanoid hand with 4 fingers"
+        },
+        {
+          "key": "actuated_dof",
+          "value": 8,
+          "url": "https://www.seeedstudio.com/Amazing-Hand-Right-Hand-The-Open-Source-Robotic-Hand-Developer-Kit.html",
+          "source_type": "reseller",
+          "quote": "humanoid hand with 8 degrees of freedom and four fingers. Fully actuated internally"
+        },
+        {
+          "key": "fingers",
+          "value": 4,
+          "url": "https://github.com/pollen-robotics/AmazingHand",
+          "source_type": "vendor",
+          "quote": "8 dofs humanoid hand with 4 fingers"
+        },
+        {
+          "key": "mass_g",
+          "value": 400,
+          "stated_unit": "g",
+          "url": "https://github.com/pollen-robotics/AmazingHand",
+          "source_type": "vendor",
+          "quote": "400g weight"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "license",
+          "value": "Apache 2.0 (software); CC BY 4.0 (mechanical design)",
+          "url": "https://github.com/pollen-robotics/AmazingHand",
+          "quote": "Project is licensed under Apache 2.0"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 99,
+          "currency": "USD",
+          "url": "https://www.seeedstudio.com/Amazing-Hand-Right-Hand-The-Open-Source-Robotic-Hand-Developer-Kit.html",
+          "source_type": "reseller",
+          "seller": "Seeed Studio",
+          "quote": "Amazing Hand Right Amazing Hand Left USD $99.00",
+          "includes": "developer kit to assemble: 8 SCS0009 servos, servo driver board, 5 V power adapter, structural parts"
+        }
+      ],
+      "actuators": [
+        {
+          "actuator": "feetech/scs0009",
+          "label": "Feetech SCS0009",
+          "where": "inside the hand, 2 per finger",
+          "count": 8,
+          "url": "https://www.seeedstudio.com/Amazing-Hand-Right-Hand-The-Open-Source-Robotic-Hand-Developer-Kit.html",
+          "source_type": "reseller",
+          "quote": "Feetech Servo Model: SCS0009 8"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "AmazingHand",
+          "url": "https://github.com/pollen-robotics/AmazingHand",
+          "format": "repository",
+          "publisher": "vendor"
+        },
+        {
+          "kind": "manual",
+          "title": "Assembly Guide",
+          "url": "https://github.com/pollen-robotics/AmazingHand/blob/main/docs/AmazingHand_Assembly.pdf",
+          "format": "pdf",
+          "publisher": "vendor",
+          "page": "https://github.com/pollen-robotics/AmazingHand"
+        }
+      ],
+      "note": "Build cost, from the README: \"low-cost (<200€)\". The Seeed Studio developer kit is a parts kit for self-assembly. STL and STEP files are in the repository's cad folder and an Onshape document; neither link can be checked by the fetcher (robots.txt), so they are not listed."
+    },
+    {
+      "vendor": "Stanford University",
+      "vendor_slug": "stanford-university",
+      "model": "UMI gripper",
+      "variant": null,
+      "kind": "parallel_gripper",
+      "product_url": "https://umi-gripper.github.io/",
+      "availability": {
+        "status": "open_source",
+        "url": "https://arxiv.org/html/2402.10329",
+        "quote": "We open-source the hardware and software system at https://umi-gripper.github.io"
+      },
+      "drive": {
+        "type": "other",
+        "url": "https://arxiv.org/html/2402.10329",
+        "quote": "UMI’s data collection hardware takes the form of a trigger-activated, handheld 3D printed parallel jaw gripper with soft fingers",
+        "note": "hand-held, closed by a trigger; no motor"
+      },
+      "claims": [
+        {
+          "key": "mass_g",
+          "value": 780,
+          "stated_unit": "g",
+          "url": "https://arxiv.org/html/2402.10329",
+          "source_type": "vendor",
+          "quote": "The UMI gripper weighs 780g"
+        },
+        {
+          "key": "stroke_mm",
+          "value": 80,
+          "stated_unit": "mm",
+          "url": "https://arxiv.org/html/2402.10329",
+          "source_type": "vendor",
+          "quote": "finger stroke of 80"
+        },
+        {
+          "key": "length_mm",
+          "value": 310,
+          "stated_unit": "mm",
+          "url": "https://arxiv.org/html/2402.10329",
+          "source_type": "vendor",
+          "quote": "with an external dimension of L 310",
+          "conditions": {
+            "note": "external dimension"
+          }
+        },
+        {
+          "key": "width_mm",
+          "value": 175,
+          "stated_unit": "mm",
+          "url": "https://arxiv.org/html/2402.10329",
+          "source_type": "vendor",
+          "quote": "× W 175",
+          "conditions": {
+            "note": "external dimension"
+          }
+        },
+        {
+          "key": "height_mm",
+          "value": 210,
+          "stated_unit": "mm",
+          "url": "https://arxiv.org/html/2402.10329",
+          "source_type": "vendor",
+          "quote": "× H 210",
+          "conditions": {
+            "note": "external dimension"
+          }
+        }
+      ],
+      "sensors": [
+        {
+          "part": "sensors/camera",
+          "label": "GoPro camera",
+          "kind": "camera",
+          "where": "wrist",
+          "url": "https://arxiv.org/html/2402.10329",
+          "source_type": "vendor",
+          "quote": "mounted with a GoPro camera as the only sensor and recording device"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "universal_manipulation_interface",
+          "url": "https://github.com/real-stanford/universal_manipulation_interface",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://umi-gripper.github.io/"
+        },
+        {
+          "kind": "paper",
+          "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+          "url": "https://arxiv.org/abs/2402.10329",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://umi-gripper.github.io/"
+        },
+        {
+          "kind": "manual",
+          "title": "Hardware Guide",
+          "url": "https://docs.google.com/document/d/1TPYwV9sNVPAi0ZlAupDMkXZ4CA1hsZx7YDMSmcEy6EU/edit?usp=sharing",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://umi-gripper.github.io/"
+        }
+      ],
+      "aliases": [
+        "Universal Manipulation Interface"
+      ],
+      "note": "A hand-held data-collection gripper; robots use a matching gripper with the same 3D-printed fingers. Developed with Columbia University and Toyota Research Institute. From the paper: \"The 3D printed gripper has a BoM cost of $73 , while the GoPro camera and accessories total $298 .\""
+    },
+    {
+      "vendor": "AgileX Robotics",
+      "vendor_slug": "agilex",
+      "model": "PiPER gripper",
+      "variant": null,
+      "kind": "parallel_gripper",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://www.generationrobots.com/en/404354-gripper-for-piper-robotic-arm-agilex.html",
+        "source_type": "reseller",
+        "quote": "Delivery within 4 to 6 weeks Add to cart"
+      },
+      "interfaces": {
+        "list": [
+          "can"
+        ],
+        "url": "https://www.mybotshop.de/AgileX-Piper-Gripper",
+        "quote": "Communication: CAN"
+      },
+      "claims": [
+        {
+          "key": "stroke_mm",
+          "value": 70,
+          "stated_unit": "mm",
+          "vendor_term": "Open-and-close Distance",
+          "url": "https://www.mybotshop.de/AgileX-Piper-Gripper",
+          "source_type": "reseller",
+          "quote": "Open-and-close Distance: 0-70mm"
+        },
+        {
+          "key": "stroke_mm",
+          "value": 70,
+          "stated_unit": "mm",
+          "url": "https://www.generationrobots.com/en/404354-gripper-for-piper-robotic-arm-agilex.html",
+          "source_type": "reseller",
+          "quote": "capable of opening up to 70 mm"
+        },
+        {
+          "key": "grip_force_n",
+          "value": 40,
+          "stated_unit": "N",
+          "vendor_term": "Rated Clamping Force",
+          "url": "https://www.mybotshop.de/AgileX-Piper-Gripper",
+          "source_type": "reseller",
+          "quote": "Rated Clamping Force: 40N",
+          "conditions": {
+            "note": "rated"
+          }
+        },
+        {
+          "key": "grip_force_n",
+          "value": 50,
+          "stated_unit": "N",
+          "vendor_term": "Max Clamping Force",
+          "url": "https://www.mybotshop.de/AgileX-Piper-Gripper",
+          "source_type": "reseller",
+          "quote": "Max Clamping Force: 50N",
+          "conditions": {
+            "note": "maximum"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 500,
+          "stated_unit": "g",
+          "url": "https://www.mybotshop.de/AgileX-Piper-Gripper",
+          "source_type": "reseller",
+          "quote": "Weight: 500g"
+        },
+        {
+          "key": "nominal_voltage_v",
+          "value": 24,
+          "stated_unit": "V",
+          "vendor_term": "Supply Voltage",
+          "url": "https://www.mybotshop.de/AgileX-Piper-Gripper",
+          "source_type": "reseller",
+          "quote": "Supply Voltage: DC24V"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 300,
+          "currency": "EUR",
+          "url": "https://www.generationrobots.com/en/404354-gripper-for-piper-robotic-arm-agilex.html",
+          "source_type": "reseller",
+          "seller": "Generation Robots",
+          "quote": "€300.00 VAT incl.",
+          "note": "VAT included; €250.00 excl. VAT"
+        },
+        {
+          "amount": 349.95,
+          "currency": "EUR",
+          "url": "https://www.mybotshop.de/AgileX-Piper-Gripper",
+          "source_type": "reseller",
+          "seller": "MYBOTSHOP.DE",
+          "quote": "€ 349,95"
+        }
+      ],
+      "note": "Fits the PiPER and NERO arms. No AgileX page with the gripper's specs could be read; values are from resellers. Generation Robots' spec list also prints \"Opening range: 0 to 100 mm\", which conflicts with the 70 mm stated in its own summary and by MYBOTSHOP.",
+      "documents": []
+    }
+  ]
+}

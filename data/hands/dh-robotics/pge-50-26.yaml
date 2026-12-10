@@ -1,0 +1,92 @@
+schema_version: 0
+id: dh-robotics/pge-50-26
+vendor: DH-Robotics
+model: PGE-50-26
+variant: null
+kind: parallel_gripper
+availability:
+  status: on_sale
+  source: kingbarcode_com
+  quote: Standard Price 1 $960.00
+interfaces:
+  - rs485
+  - modbus_rtu
+  - io
+sources:
+  kingbarcode_com:
+    url: https://www.kingbarcode.com/dh-robotics-pge-50-26-electric-gripper
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  stroke_mm:
+    - value: 26
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Stroke
+      stated_unit: mm
+      quote: "Stroke: 26 mm"
+  grip_force_n:
+    - value: 50
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Gripping Force
+      stated_unit: N
+      quote: "Gripping Force: 15–50 N (±0.1 N repeatability)"
+      conditions:
+        note: min 15 N
+  repeatability_mm:
+    - value: 0.02
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Position Repeatability
+      stated_unit: mm
+      quote: "Position Repeatability: ±0.02 mm"
+  closing_time_s:
+    - value: 0.45
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Open/close time
+      stated_unit: s
+      quote: "Fast Operation: Open/close time of 0.45 s"
+  mass_g:
+    - value: 400
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Lightweight
+      stated_unit: kg
+      quote: "Lightweight: 0.4 kg"
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Voltage
+      stated_unit: V
+      quote: "Voltage: 24V DC ±10%"
+  rated_current_a:
+    - value: 0.25
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Current
+      stated_unit: A
+      quote: "Current: 0.25 A (peak 0.5 A)"
+  peak_current_a:
+    - value: 0.5
+      kind: claimed
+      source: kingbarcode_com
+      vendor_term: Current (peak)
+      stated_unit: A
+      quote: "Current: 0.25 A (peak 0.5 A)"
+attributes:
+  ip_rating:
+    - value: IP40
+      kind: claimed
+      source: kingbarcode_com
+      quote: "IP Rating: IP40"
+prices:
+  - amount: 960
+    currency: USD
+    source: kingbarcode_com
+    quote: Standard Price 1 $960.00
+    seller: King Barcode
+    availability: backorder
+notes: PGE is a series; this is the PGE-50-26 (50 N, 26 mm stroke). DH-Robotics' own site refused the fetcher (403); values come from a reseller listing.

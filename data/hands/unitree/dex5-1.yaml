@@ -1,0 +1,139 @@
+schema_version: 0
+id: unitree/dex5-1
+vendor: Unitree Robotics
+model: Dex5-1
+variant: null
+kind: dexterous_hand
+availability:
+  status: announced
+  source: robostore_com
+  quote: "Note: The Dex5-1 Hands are not yet available for purchase and do not have a confirmed release date."
+interfaces:
+  - usb
+sources:
+  robostore_com:
+    url: https://robostore.com/products/unitree-dex5-1
+    type: reseller
+    retrieved: 2026-12-10
+  unitree_com:
+    url: https://www.unitree.com/Dex5-1
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 20
+      kind: claimed
+      source: unitree_com
+      vendor_term: Degrees of freedom
+      stated_unit: DOF
+      quote: 20 Degrees of freedom (16 active+4)
+  actuated_dof:
+    - value: 16
+      kind: claimed
+      source: unitree_com
+      vendor_term: active
+      stated_unit: DOF
+      quote: 20 Degrees of freedom (16 active+4)
+  fingers:
+    - value: 5
+      kind: claimed
+      source: unitree_com
+      vendor_term: pieces
+      stated_unit: fingers
+      quote: 5 pieces All five fingers can be replaced independently
+  mass_g:
+    - value: 1100
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 1100g 1100g
+  fingertip_force_n:
+    - value: 10
+      kind: claimed
+      source: unitree_com
+      vendor_term: Fingertip strength
+      stated_unit: N
+      quote: Fingertip strength 10N 10N
+  repeatability_mm:
+    - value: 1
+      kind: claimed
+      source: unitree_com
+      vendor_term: Fingertip Repeat Positioning Accuracy
+      stated_unit: mm
+      quote: Fingertip Repeat Positioning Accuracy ±1mm ±1mm
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: unitree_com
+      vendor_term: Working Voltage
+      stated_unit: V
+      quote: Working Voltage 24V~60V 24V~60V
+  voltage_max_v:
+    - value: 60
+      kind: claimed
+      source: unitree_com
+      vendor_term: Working Voltage
+      stated_unit: V
+      quote: Working Voltage 24V~60V 24V~60V
+  peak_current_a:
+    - value: 4
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum Current
+      stated_unit: A
+      quote: Maximum Current 58V@4A 58V@4A
+      conditions:
+        note: 58 V
+  payload_kg:
+    - value: 3.5
+      kind: claimed
+      source: unitree_com
+      vendor_term: Load Conditions
+      stated_unit: kg
+      quote: Load Conditions ( Palm Facing Down At Room Temperature, Grasping A 5cm Round Hard Object) The Maximum Weight is 3.5kg
+      conditions:
+        note: palm facing down, 5cm round hard object
+    - value: 4.5
+      kind: claimed
+      source: unitree_com
+      vendor_term: Load Condition
+      stated_unit: kg
+      quote: Load Condition (Palm Facing Left At Room Temperature, Grasping A 5cm Round Hard Object) The Maximum Weight is 4.5kg
+      conditions:
+        note: palm facing left, 5cm round hard object
+  tactile_sensors:
+    - value: 94
+      kind: claimed
+      source: unitree_com
+      vendor_term: tactile sensors
+      stated_unit: sensors
+      quote: 94 tactile sensors per hand
+      conditions:
+        note: Dex5-1P; the Dex5-1 column lists no pressure sensors
+prices:
+  - amount: 25000
+    currency: USD
+    source: robostore_com
+    quote: Unitree Dex5-1 Robotic Hand (Individual) $25,000.00
+    quantity: 1
+    seller: RoboStore
+    availability: out_of_stock
+    note: listed price; the same page says the hands are not yet available for purchase. Dex5-1P is listed at $29,000.00
+actuators:
+  - label: micro force-controlled composite transmission joints
+    count: 12
+    source: unitree_com
+    quote: 12 self-developed micro force-controlled composite transmission joints
+  - label: micro force-controlled joint gear transmission
+    count: 4
+    source: unitree_com
+    quote: 4 micro force-controlled joint gear transmission
+sensors:
+  - part: sensors/tactile-sensor
+    label: tactile sensors
+    kind: tactile
+    where: "Dex5-1P only: palm, finger pads, fingertips, finger roots"
+    source: unitree_com
+    quote: 94 tactile sensors per hand
+notes: "Unitree's page covers Dex5-1 and Dex5-1P (the tactile version) in one table. Availability: RoboStore lists it but says it is not yet available; other resellers show sold out or on-demand. Size 217.3mm x 127.5mm x 72.1mm is printed without naming the axes, so dimensions are left out. Not the same product as the Dex5-S."

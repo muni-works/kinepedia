@@ -1,0 +1,77 @@
+schema_version: 0
+id: agilex/piper-gripper
+vendor: AgileX Robotics
+model: PiPER gripper
+variant: null
+kind: parallel_gripper
+availability:
+  status: on_sale
+  source: generationrobots_com
+  quote: Delivery within 4 to 6 weeks Add to cart
+interfaces:
+  - can
+sources:
+  generationrobots_com:
+    url: https://www.generationrobots.com/en/404354-gripper-for-piper-robotic-arm-agilex.html
+    type: reseller
+    retrieved: 2026-12-10
+  mybotshop_de:
+    url: https://www.mybotshop.de/AgileX-Piper-Gripper
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  stroke_mm:
+    - value: 70
+      kind: claimed
+      source: mybotshop_de
+      vendor_term: Open-and-close Distance
+      stated_unit: mm
+      quote: "Open-and-close Distance: 0-70mm"
+    - value: 70
+      kind: claimed
+      source: generationrobots_com
+      stated_unit: mm
+      quote: capable of opening up to 70 mm
+  grip_force_n:
+    - value: 40
+      kind: claimed
+      source: mybotshop_de
+      vendor_term: Rated Clamping Force
+      stated_unit: N
+      quote: "Rated Clamping Force: 40N"
+      conditions:
+        note: rated
+    - value: 50
+      kind: claimed
+      source: mybotshop_de
+      vendor_term: Max Clamping Force
+      stated_unit: N
+      quote: "Max Clamping Force: 50N"
+      conditions:
+        note: maximum
+  mass_g:
+    - value: 500
+      kind: claimed
+      source: mybotshop_de
+      stated_unit: g
+      quote: "Weight: 500g"
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: mybotshop_de
+      vendor_term: Supply Voltage
+      stated_unit: V
+      quote: "Supply Voltage: DC24V"
+prices:
+  - amount: 300
+    currency: EUR
+    source: generationrobots_com
+    quote: €300.00 VAT incl.
+    seller: Generation Robots
+    note: VAT included; €250.00 excl. VAT
+  - amount: 349.95
+    currency: EUR
+    source: mybotshop_de
+    quote: € 349,95
+    seller: MYBOTSHOP.DE
+notes: "Fits the PiPER and NERO arms. No AgileX page with the gripper's specs could be read; values are from resellers. Generation Robots' spec list also prints \"Opening range: 0 to 100 mm\", which conflicts with the 70 mm stated in its own summary and by MYBOTSHOP."

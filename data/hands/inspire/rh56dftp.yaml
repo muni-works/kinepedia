@@ -1,0 +1,112 @@
+schema_version: 0
+id: inspire/rh56dftp
+vendor: Inspire Robots
+model: RH56DFTP
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: robosavvy_co_uk
+  quote: Inspire Robots - RH56DFTP Dexterous Hands In stock
+interfaces:
+  - can
+  - modbus_tcp
+  - rs485
+sources:
+  robosavvy_co_uk:
+    url: https://robosavvy.co.uk/rh56dftphands.html
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 12
+      kind: claimed
+      source: robosavvy_co_uk
+      vendor_term: Number of joints
+      stated_unit: joints
+      quote: 4. Number of joints 12 12 12
+      note: Same table prints Degree of freedom 6; not called active/actuated, so only the joint count is recorded
+  mass_g:
+    - value: 790
+      kind: claimed
+      source: robosavvy_co_uk
+      vendor_term: Weight
+      stated_unit: g
+      quote: 5. Weight 790±10g 540g 540g
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: robosavvy_co_uk
+      vendor_term: Operation Voltage
+      stated_unit: V
+      quote: 6. Operation Voltage DC24V±10%
+  peak_current_a:
+    - value: 4
+      kind: claimed
+      source: robosavvy_co_uk
+      vendor_term: Peak Current
+      stated_unit: A
+      quote: 7. Peak Current 4A 2A 2A
+  repeatability_mm:
+    - value: 0.2
+      kind: claimed
+      source: robosavvy_co_uk
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: 8. Repeatability ±0.2mm
+  fingertip_force_n:
+    - value: 30
+      kind: claimed
+      source: robosavvy_co_uk
+      vendor_term: Max finger grip force
+      stated_unit: N
+      quote: 9. Max finger grip force 30N 4N 10N
+  tactile_sensors:
+    - value: 17
+      kind: claimed
+      source: robosavvy_co_uk
+      vendor_term: Number of tactile sensors
+      stated_unit: sensors
+      quote: 11. Number of tactile sensors 17
+  joint_speed_deg_s:
+    - value: 130
+      kind: claimed
+      source: robosavvy_co_uk
+      vendor_term: Angular velocity of thumb movement
+      stated_unit: °/s
+      quote: 14. Angular velocity of thumb movement 130°/s
+      conditions:
+        note: thumb
+    - value: 200
+      kind: claimed
+      source: robosavvy_co_uk
+      vendor_term: Angular velocity of four-finger movement
+      stated_unit: °/s
+      quote: 15. Angular velocity of four-finger movement 200°/s
+      conditions:
+        note: four fingers
+prices:
+  - amount: 6218.06
+    currency: GBP
+    source: robosavvy_co_uk
+    quote: 1 x Inspire-Robots - RH56DFTP Dexterous Hand (right) + £6,218.06 £5,181.72
+    quantity: 1
+    seller: RoboSavvy
+    availability: in_stock
+    note: one hand; the page prints £6,218.06 and £5,181.72 side by side without labels (ratio 1.2, consistent with incl./excl. UK VAT)
+actuators:
+  - label: micro actuator
+    count: 6
+    source: robosavvy_co_uk
+    quote: 16. Actuator 6PCS micro actuator
+sensors:
+  - part: sensors/tactile-sensor
+    label: tactile sensor
+    kind: tactile
+    source: robosavvy_co_uk
+    quote: The FTP series integrates 17 tactile sensor in a single hand
+  - label: force sensors
+    kind: force
+    source: robosavvy_co_uk
+    quote: 10. Number of force sensors 6
+notes: Tactile version of the RH56DFX. Inspire's own Chinese page at /dexterous hands/rh56dftp-series/ and its store listing with handle the-dexterous-hands-rh56dftp now show the same specs (790±10g, 30N, ModbusTCP+CAN) under the name RH56E2, which suggests the vendor now sells it as RH56E2, but no page states that the two are the same product, so nothing from those pages is recorded here. Specs are from the RoboSavvy listing, which names RH56DFTP. The Inspire store lists RH56E2 at the RH56DFX price with RH56DFX SKUs, which looks like a template, so that price is not used.

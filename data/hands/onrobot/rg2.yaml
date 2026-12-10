@@ -1,0 +1,134 @@
+schema_version: 0
+id: onrobot/rg2
+vendor: OnRobot
+model: RG2
+variant: null
+kind: parallel_gripper
+availability:
+  status: on_sale
+  source: roboticscenter_ai
+  quote: OnRobot RG2 $6,342.00 Backorder Buy
+sources:
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/onrobot-rg2-gripper/
+    type: reseller
+    retrieved: 2026-12-10
+  onrobot_com:
+    url: https://onrobot.com/en/products/rg2-gripper
+    type: vendor
+    retrieved: 2026-12-10
+  onrobot_com_2:
+    url: https://onrobot.com/storage/datasheets/rg2/datasheet_rg2_v1.8_en.pdf
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  fingers:
+    - value: 2
+      kind: claimed
+      source: onrobot_com
+      vendor_term: 2-finger
+      stated_unit: fingers
+      quote: 2-finger · Electric · 110 mm stroke
+  stroke_mm:
+    - value: 110
+      kind: claimed
+      source: onrobot_com
+      vendor_term: adjustable stroke
+      stated_unit: mm
+      quote: 110 mm adjustable stroke - adapt quickly to different part sizes and shapes
+  grip_force_n:
+    - value: 40
+      kind: claimed
+      source: onrobot_com
+      vendor_term: adjustable gripping force
+      stated_unit: N
+      quote: 3–40 N adjustable gripping force - tune the hold to the workpiece
+      conditions:
+        note: min 3 N
+  payload_kg:
+    - value: 2
+      kind: claimed
+      source: onrobot_com
+      vendor_term: force-fit payload
+      stated_unit: kg
+      quote: Up to 2 kg force-fit or 5 kg form-fit payload
+      conditions:
+        note: force fit
+    - value: 5
+      kind: claimed
+      source: onrobot_com
+      vendor_term: form-fit payload
+      stated_unit: kg
+      quote: Up to 2 kg force-fit or 5 kg form-fit payload
+      conditions:
+        note: form fit
+  closing_speed_mm_s:
+    - value: 127
+      kind: claimed
+      source: onrobot_com_2
+      vendor_term: Gripping speed
+      stated_unit: mm/s
+      quote: Gripping speed * 38 - 127 [mm/s]
+      conditions:
+        note: min 38 mm/s; speed is linearly proportional to force
+  mass_g:
+    - value: 780
+      kind: claimed
+      source: onrobot_com_2
+      vendor_term: Weight
+      stated_unit: kg
+      quote: 0.78 [kg] 1.72 [lb] Weight
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: onrobot_com_2
+      vendor_term: Power supply
+      stated_unit: V
+      quote: Power supply 20 24 25 [V]
+      conditions:
+        note: typical
+  voltage_min_v:
+    - value: 20
+      kind: claimed
+      source: onrobot_com_2
+      vendor_term: Power supply
+      stated_unit: V
+      quote: Power supply 20 24 25 [V]
+      conditions:
+        note: minimum
+  voltage_max_v:
+    - value: 25
+      kind: claimed
+      source: onrobot_com_2
+      vendor_term: Power supply
+      stated_unit: V
+      quote: Power supply 20 24 25 [V]
+      conditions:
+        note: maximum
+attributes:
+  ip_rating:
+    - value: IP54
+      kind: claimed
+      source: onrobot_com_2
+      quote: IP Classification IP54
+prices:
+  - amount: 6342
+    currency: USD
+    source: roboticscenter_ai
+    quote: OnRobot RG2 $6,342.00 Backorder Buy
+    seller: Robotics Center
+    availability: backorder
+    note: the seller says prices are for reference; ships in 4–6 weeks
+documents:
+  - kind: datasheet
+    title: RG2 datasheet v1.8
+    url: https://onrobot.com/storage/datasheets/rg2/datasheet_rg2_v1.8_en.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: model
+    title: RG2 step file
+    url: https://onrobot.com/storage/303_rg2_tool.step
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-10

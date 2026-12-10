@@ -1,0 +1,106 @@
+schema_version: 0
+id: robotiq/hand-e
+vendor: Robotiq
+model: Hand-E
+variant: null
+kind: parallel_gripper
+availability:
+  status: on_sale
+  source: robotiq_com
+  quote: The Robotiq Hand-E Gripper is production-ready. By opting for an off-the-shelf solution, you can achieve a faster return on investment and experience a quicker transformation and improvement in your operations. The product is delivered within 14 days of ordering.
+interfaces:
+  - modbus_rtu
+  - rs485
+sources:
+  robotiq_com:
+    url: https://robotiq.com/products/adaptive-grippers
+    type: vendor
+    retrieved: 2026-12-10
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/robotiq-hand-e-gripper/
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  stroke_mm:
+    - value: 50
+      kind: claimed
+      source: robotiq_com
+      vendor_term: Stroke
+      stated_unit: mm
+      quote: Stroke 50 mm (2 in) or 100 mm (3.94 in)
+      conditions:
+        note: standard Hand-E; a 100 mm stroke version is also offered
+  payload_kg:
+    - value: 7
+      kind: claimed
+      source: robotiq_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Payload 7 kg (15 lb)
+  mass_g:
+    - value: 1000
+      kind: claimed
+      source: robotiq_com
+      vendor_term: Gripper weight
+      stated_unit: kg
+      quote: Gripper weight 1 kg (2 lb) or 1.1 kg (2.4 lb)
+      conditions:
+        note: 50 mm stroke version; 1.1 kg for the 100 mm version per the product sheet
+  grip_force_n:
+    - value: 185
+      kind: claimed
+      source: robotiq_com
+      vendor_term: Grip force
+      stated_unit: N
+      quote: Grip force 20 to 185 N (4.5 to 41 lbf)
+      conditions:
+        note: min 20 N; the product sheet calls this closing force per finger (40 to 370 N total)
+  closing_speed_mm_s:
+    - value: 150
+      kind: claimed
+      source: robotiq_com
+      vendor_term: Closing speed
+      stated_unit: mm/s
+      quote: Closing speed 150 mm/s (5.9 in/s)
+  repeatability_mm:
+    - value: 0.025
+      kind: claimed
+      source: robotiq_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: Repeatability 0.025 mm (0.001 in)
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: robotiq_com
+      vendor_term: Energy source
+      stated_unit: V
+      quote: Electricity, connected to robot wrist (24 V, 2 A)
+attributes:
+  ip_rating:
+    - value: IP67
+      kind: claimed
+      source: robotiq_com
+      quote: Ingress protection (IP) rating IP67
+prices:
+  - amount: 5500
+    currency: USD
+    source: roboticscenter_ai
+    quote: Robotiq Hand-E Adaptive Gripper $5,500.00 Backorder Buy
+    seller: Robotics Center
+    availability: backorder
+    note: the seller says prices are for reference; ships in 4–6 weeks
+documents:
+  - kind: manual
+    title: Hand-E instruction manual
+    url: https://robotiq.com/hubfs/support-files/Hand-E_Manual_Generic_PDF_20240402.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: datasheet
+    title: Hand-E product sheet
+    url: https://robotiq.com/hubfs/Hand-E_Adaptive_Gripper_ProductSheet_EN_2024-11_WEB.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+notes: Hand-E comes in 50 mm and 100 mm stroke versions; this record follows the 50 mm version that resellers list. Hand-E C10 (concentric) is a separate product.

@@ -1,0 +1,120 @@
+schema_version: 0
+id: robotiq/2f-140
+vendor: Robotiq
+model: 2F-140
+variant: null
+kind: adaptive_gripper
+availability:
+  status: on_sale
+  source: roboticscenter_ai
+  quote: Robotiq 2F-140 Adaptive Gripper $5,995.00 Backorder Buy
+interfaces:
+  - modbus_rtu
+  - rs485
+sources:
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/robotiq-2f-140-gripper/
+    type: reseller
+    retrieved: 2026-12-10
+  robotiq_com:
+    url: https://robotiq.com/products/adaptive-grippers
+    type: vendor
+    retrieved: 2026-12-10
+  robotiq_com_2:
+    url: https://robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  fingers:
+    - value: 2
+      kind: claimed
+      source: robotiq_com
+      vendor_term: 2-Finger Grippers
+      stated_unit: fingers
+      quote: Discover the 2F-85 and 2F-140 adaptive grippers The Robotiq 2-Finger Grippers stand out because of their exceptional adaptability and versatility.
+  stroke_mm:
+    - value: 140
+      kind: claimed
+      source: robotiq_com_2
+      vendor_term: Stroke (adjustable)
+      stated_unit: mm
+      quote: Stroke (adjustable) 85 mm 140 mm
+      conditions:
+        note: 2F-140 column
+  grip_force_n:
+    - value: 125
+      kind: claimed
+      source: robotiq_com
+      vendor_term: Grip force
+      stated_unit: N
+      quote: Grip force 10 to 125 N (2 to 25 lbf)
+      conditions:
+        note: min 10 N
+  payload_kg:
+    - value: 2.5
+      kind: claimed
+      source: robotiq_com_2
+      vendor_term: Form-fit grip payload
+      stated_unit: kg
+      quote: Form-fit grip payload 5 kg 2.5 kg
+      conditions:
+        note: form-fit and friction grip; 2F-140 column
+  mass_g:
+    - value: 1000
+      kind: claimed
+      source: robotiq_com_2
+      vendor_term: Gripper mass
+      stated_unit: kg
+      quote: Gripper mass 0.9 kg 1 kg
+      conditions:
+        note: 2F-140 column
+  closing_speed_mm_s:
+    - value: 250
+      kind: claimed
+      source: robotiq_com_2
+      vendor_term: Closing speed (adjustable)
+      stated_unit: mm/s
+      quote: Closing speed (adjustable) 20 to 150 mm/s 30 to 250 mm/s
+      conditions:
+        note: min 30 mm/s; 2F-140 column
+  repeatability_mm:
+    - value: 0.08
+      kind: claimed
+      source: robotiq_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: Repeatability 0.08 mm (0.003 in)
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: robotiq_com
+      vendor_term: Energy source
+      stated_unit: V
+      quote: Electricity, connected to robot wrist (24 V, 2 A)
+attributes:
+  ip_rating:
+    - value: IP40
+      kind: claimed
+      source: robotiq_com
+      quote: Ingress protection (IP) rating IP40
+prices:
+  - amount: 5995
+    currency: USD
+    source: roboticscenter_ai
+    quote: Robotiq 2F-140 Adaptive Gripper $5,995.00 Backorder Buy
+    seller: Robotics Center
+    availability: backorder
+    note: the seller says prices are for reference; ships in 4–6 weeks
+documents:
+  - kind: manual
+    title: 2F-85 / 2F-140 user manual
+    url: https://blog.robotiq.com/hubfs/support-files/2F-85_2F-140_General_PDF_20210623.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: datasheet
+    title: Product sheet (2F-85 and 2F-140)
+    url: https://robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-10

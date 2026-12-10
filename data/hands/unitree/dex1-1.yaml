@@ -1,0 +1,148 @@
+schema_version: 0
+id: unitree/dex1-1
+vendor: Unitree Robotics
+model: Dex1-1
+variant: null
+kind: parallel_gripper
+availability:
+  status: on_sale
+  source: shop_unitree_com
+  quote: '"available":true,"name":"Unitree Dex1-1 Gripper - Dex1-1 Standard Gripper"'
+interfaces:
+  - rs485
+sources:
+  shop_unitree_com:
+    url: https://shop.unitree.com/products/unitree-dex1-1.js
+    type: vendor
+    retrieved: 2026-12-10
+  unitree_com:
+    url: https://www.unitree.com/Dex1-1
+    type: vendor
+    retrieved: 2026-12-10
+  shop_unitree_com_2:
+    url: https://shop.unitree.com/products/unitree-dex1-1.json
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 550
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 550g
+  stroke_mm:
+    - value: 85
+      kind: claimed
+      source: unitree_com
+      vendor_term: Stroke
+      stated_unit: mm
+      quote: Stroke 0 - 85mm
+  grip_force_n:
+    - value: 120
+      kind: claimed
+      source: unitree_com
+      vendor_term: Gripping Force (Adjustable)
+      stated_unit: N
+      quote: Gripping Force (Adjustable) 5~120N
+      conditions:
+        note: adjustable 5-120 N; measured at 24-60 V by tuning motor stiffness, damping and torque
+  closing_speed_mm_s:
+    - value: 375
+      kind: claimed
+      source: unitree_com
+      vendor_term: Speed (Adjustable)
+      stated_unit: mm/s
+      quote: Speed (Adjustable) 50~375 mm/s
+      conditions:
+        note: adjustable 50-375 mm/s
+  closing_time_s:
+    - value: 0.24
+      kind: claimed
+      source: unitree_com
+      vendor_term: Full-stroke Shortest Closing Time
+      stated_unit: s
+      quote: Full-stroke Shortest Closing Time 0.24s
+  payload_kg:
+    - value: 20
+      kind: claimed
+      source: unitree_com
+      vendor_term: Grasp Load (Form-fitting)
+      stated_unit: kg
+      quote: Grasp Load (Form-fitting) 20kg
+      conditions:
+        note: form-fitting, maximum horizontal load
+    - value: 5
+      kind: claimed
+      source: unitree_com
+      vendor_term: Grasp Load (Friction)
+      stated_unit: kg
+      quote: Grasp Load (Friction) 5kg
+      conditions:
+        note: friction, maximum vertical load, square steel block
+  width_mm:
+    - value: 78
+      kind: claimed
+      source: unitree_com
+      vendor_term: width
+      stated_unit: mm
+      quote: The gripper's width is 78mm when half-open.
+      conditions:
+        note: half-open; 120mm fully open, 124.5mm fully closed with side rails extended
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: unitree_com
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 24V~64V (24/48VDC recommended)
+  voltage_max_v:
+    - value: 64
+      kind: claimed
+      source: unitree_com
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 24V~64V (24/48VDC recommended)
+  peak_current_a:
+    - value: 3.5
+      kind: claimed
+      source: unitree_com
+      vendor_term: Peak Line Current
+      stated_unit: A
+      quote: Peak Line Current 3.5A
+prices:
+  - amount: 300
+    currency: USD
+    source: shop_unitree_com_2
+    quote: '"title":"Dex1-1 Standard Gripper","price":"300.00"'
+    quantity: 1
+    seller: Unitree official store (shop.unitree.com)
+    availability: in_stock
+    note: Standard version
+  - amount: 450
+    currency: USD
+    source: shop_unitree_com_2
+    quote: '"title":"Dex1-1 Advanced Gripper(with camera)","price":"450.00"'
+    quantity: 1
+    seller: Unitree official store (shop.unitree.com)
+    availability: in_stock
+    includes: camera
+    note: Advanced version with camera
+actuators:
+  - label: Motor
+    source: unitree_com
+    quote: Motor Peak Torque 5N.m Motor Maximum Speed 27rad/s (with 64V power supply)
+sensors:
+  - part: sensors/camera
+    label: Camera
+    kind: camera
+    where: Advanced Version only
+    source: unitree_com
+    quote: Dex1-1 Gripper - Advanced Version (with Camera) 1080P
+  - part: sensors/encoder
+    label: Absolute encoder
+    kind: position
+    where: motor
+    source: unitree_com
+    quote: Motor Encoder Resolution 15bit Motor Encoder Type Absolute encoder
+notes: Unitree calls it a gripper with a 0-85 mm stroke and 80 mm jaws; Unitree's page does not use the word 'parallel'; RoboStore's listing (https://robostore.com/products/unitree-dex1-1-v1-standard-gripper) describes its parallel jaw design. The 300/450 USD store prices are as printed on shop.unitree.com.

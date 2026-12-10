@@ -1,0 +1,89 @@
+schema_version: 0
+id: stanford-university/umi-gripper
+vendor: Stanford University
+model: UMI gripper
+variant: null
+kind: parallel_gripper
+availability:
+  status: open_source
+  source: arxiv_org
+  quote: We open-source the hardware and software system at https://umi-gripper.github.io
+drive:
+  type: other
+  source: arxiv_org
+  quote: UMI’s data collection hardware takes the form of a trigger-activated, handheld 3D printed parallel jaw gripper with soft fingers
+  note: hand-held, closed by a trigger; no motor
+sources:
+  arxiv_org:
+    url: https://arxiv.org/html/2402.10329
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 780
+      kind: claimed
+      source: arxiv_org
+      stated_unit: g
+      quote: The UMI gripper weighs 780g
+  stroke_mm:
+    - value: 80
+      kind: claimed
+      source: arxiv_org
+      stated_unit: mm
+      quote: finger stroke of 80
+  length_mm:
+    - value: 310
+      kind: claimed
+      source: arxiv_org
+      stated_unit: mm
+      quote: with an external dimension of L 310
+      conditions:
+        note: external dimension
+  width_mm:
+    - value: 175
+      kind: claimed
+      source: arxiv_org
+      stated_unit: mm
+      quote: × W 175
+      conditions:
+        note: external dimension
+  height_mm:
+    - value: 210
+      kind: claimed
+      source: arxiv_org
+      stated_unit: mm
+      quote: × H 210
+      conditions:
+        note: external dimension
+sensors:
+  - part: sensors/camera
+    label: GoPro camera
+    kind: camera
+    where: wrist
+    source: arxiv_org
+    quote: mounted with a GoPro camera as the only sensor and recording device
+documents:
+  - kind: repository
+    title: universal_manipulation_interface
+    url: https://github.com/real-stanford/universal_manipulation_interface
+    format: repository
+    publisher: vendor
+    page: https://umi-gripper.github.io/
+    retrieved: 2026-12-10
+  - kind: paper
+    title: "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots"
+    url: https://arxiv.org/abs/2402.10329
+    format: html
+    publisher: vendor
+    page: https://umi-gripper.github.io/
+    retrieved: 2026-12-10
+  - kind: manual
+    title: Hardware Guide
+    url: https://docs.google.com/document/d/1TPYwV9sNVPAi0ZlAupDMkXZ4CA1hsZx7YDMSmcEy6EU/edit?usp=sharing
+    format: html
+    publisher: vendor
+    page: https://umi-gripper.github.io/
+    retrieved: 2026-12-10
+aliases:
+  - Universal Manipulation Interface
+notes: 'A hand-held data-collection gripper; robots use a matching gripper with the same 3D-printed fingers. Developed with Columbia University and Toyota Research Institute. From the paper: "The 3D printed gripper has a BoM cost of $73 , while the GoPro camera and accessories total $298 ."'

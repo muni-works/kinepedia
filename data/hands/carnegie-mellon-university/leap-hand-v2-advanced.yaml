@@ -1,0 +1,79 @@
+schema_version: 0
+id: carnegie-mellon-university/leap-hand-v2-advanced
+vendor: Carnegie Mellon University
+model: LEAP Hand
+variant: v2 Advanced
+kind: dexterous_hand
+availability:
+  status: open_source
+  source: leaphand_com
+  quote: visit v2-adv.leaphand.com for our new fully-released advanced robot hand
+drive:
+  type: tendon
+  source: v2_adv_leaphand_com
+  quote: The MCP joints have a strong rigid structure, while the PIP and DIP joints are coupled via a single tendon.
+  note: "hybrid: motor-driven MCP joints, tendon-coupled PIP and DIP"
+sources:
+  leaphand_com:
+    url: https://leaphand.com/
+    type: vendor
+    retrieved: 2026-12-10
+  v2_adv_leaphand_com:
+    url: https://v2-adv.leaphand.com/
+    type: vendor
+    retrieved: 2026-12-10
+  v2_adv_leaphand_com_2:
+    url: https://v2-adv.leaphand.com/cad_request
+    type: vendor
+    retrieved: 2026-12-10
+  v2_adv_leaphand_com_3:
+    url: https://v2-adv.leaphand.com/parts
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 21
+      kind: claimed
+      source: v2_adv_leaphand_com
+      quote: In total LEAP Hand v2 has 21 DOF with 17 powered motors.
+  actuated_dof:
+    - value: 17
+      kind: claimed
+      source: v2_adv_leaphand_com
+      quote: In total LEAP Hand v2 has 21 DOF with 17 powered motors.
+attributes:
+  license:
+    - value: CC BY-NC-SA
+      kind: claimed
+      source: v2_adv_leaphand_com_2
+      quote: you agree to our CC BY-NC-SA Attribution-NonCommercial-ShareAlike license
+actuators:
+  - label: DYNAMIXEL XM430-W210-T
+    count: 6
+    source: v2_adv_leaphand_com_3
+    quote: DYNAMIXEL XM430-W210-T 6
+  - actuator: robotis/xm430-w350-t
+    label: DYNAMIXEL XM430-W350-T
+    count: 6
+    source: v2_adv_leaphand_com_3
+    quote: DYNAMIXEL XM430-W350-T 6
+  - label: DYNAMIXEL XC330-T288-T
+    count: 5
+    source: v2_adv_leaphand_com_3
+    quote: DYNAMIXEL XC330-T288-T 5
+documents:
+  - kind: repository
+    title: LEAP_Hand_V2_Adv_API
+    url: https://github.com/leap-hand/LEAP_Hand_V2_Adv_API
+    format: repository
+    publisher: vendor
+    page: https://v2-adv.leaphand.com/
+    retrieved: 2026-12-10
+  - kind: manual
+    title: Assembly
+    url: https://v2-adv.leaphand.com/assembly
+    format: html
+    publisher: vendor
+    page: https://v2-adv.leaphand.com/
+    retrieved: 2026-12-10
+notes: 'From v2-adv.leaphand.com/parts: "LEAP Hand with metal palm and gears costs around $4000." CAD files are given through a request form at v2-adv.leaphand.com/cad_request.'
