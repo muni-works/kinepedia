@@ -1,0 +1,106 @@
+schema_version: 0
+id: contact-ci/maestro
+vendor: Contact CI
+model: Maestro
+variant: null
+type: glove
+availability:
+  status: announced
+  source: contact_ci
+  quote: "Built on patented exotendon technology, Maestro gives Physical AI teams access to the missing layer of human manipulation: force."
+sources:
+  contact_ci:
+    url: https://contact.ci/
+    type: vendor
+    retrieved: 2026-12-10
+  contact_ci_2:
+    url: https://contact.ci/faq
+    type: vendor
+    retrieved: 2026-12-10
+  contact_ci_3:
+    url: https://contact.ci/pages/maestro-ep
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 400
+      kind: claimed
+      source: contact_ci_2
+      stated_unit: g
+      quote: The complete wearable is approximately 400 g.
+      conditions:
+        note: approximate; the complete wearable
+  tracked_dof:
+    - value: 15
+      kind: claimed
+      source: contact_ci_2
+      vendor_term: degrees of freedom
+      quote: The glove reports 15 degrees of freedom in alpha production, and 23 degrees of freedom have been proven in lab.
+      conditions:
+        note: alpha production; 23 shown in the lab
+  haptic_actuators:
+    - value: 10
+      kind: claimed
+      source: contact_ci_2
+      vendor_term: haptic channels
+      quote: "There are ten haptic channels in total: five force-feedback exotendons and five vibrotactile actuators at the fingertips."
+  runtime_h:
+    - value: 5
+      kind: claimed
+      source: contact_ci_2
+      stated_unit: hours
+      quote: Battery runtime is 5 to 8 hours depending on use.
+      conditions:
+        note: stated as 5 to 8 hours; lower bound recorded
+    - value: 8
+      kind: claimed
+      source: contact_ci_2
+      stated_unit: hours
+      quote: Battery runtime is 5 to 8 hours depending on use.
+      conditions:
+        note: stated as 5 to 8 hours; upper bound recorded
+  latency_ms:
+    - value: 50
+      kind: claimed
+      source: contact_ci_2
+      vendor_term: end-to-end teleoperation loop
+      stated_unit: ms
+      quote: The end-to-end teleoperation loop is sub-50 ms.
+      conditions:
+        note: upper bound, end to end; the force envelope loop runs in under 15 ms
+  battery_mah:
+    - value: 2600
+      kind: claimed
+      source: contact_ci_3
+      stated_unit: mAh
+      quote: Tenergy Li-ion 11.1V 2600mAh rechargeable battery pack will last up to 6 hours depending on use
+      conditions:
+        note: Maestro EP battery pack, 11.1 V
+tracking:
+  - method: other
+    label: Exotendons (tendon length and tension)
+    source: contact_ci_2
+    quote: The recommended telemetry stream is timestamp, joint angles, tendon length, tendon tension, motor current and contact state.
+  - method: camera
+    label: Ultraleap, Varjo and Meta Quest hand tracking
+    source: contact_ci_2
+    quote: Maestro is tracking-agnostic and compatible with Ultraleap, Varjo and Meta Quest hand tracking.
+haptics:
+  - kind: force_feedback
+    label: Five exotendons, 10 N per finger
+    source: contact_ci_2
+    quote: "10 N of dynamic tension per finger. There are ten haptic channels in total: five force-feedback exotendons"
+  - kind: vibrotactile
+    label: Five fingertip vibrotactile actuators
+    source: contact_ci_2
+    quote: five vibrotactile actuators at the fingertips
+software:
+  - kind: sdk
+    label: "Maestro SDK: Unity, Unreal, C and C++"
+    source: contact_ci_2
+    quote: "There are four integration paths: Unity, Unreal, C and C++."
+connectivity:
+  - label: Bluetooth Low Energy, optional USB
+    source: contact_ci_2
+    quote: The glove connects over Bluetooth Low Energy, with an optional USB path.
+notes: Sold by inquiry ("Talk to CONTACT" on the maker's site); no public price or order page. Drives a robot hand in teleoperation with force returned to the operator; no specific hand is named. Contact CI is also written Contact Control Interfaces.
