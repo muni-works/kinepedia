@@ -161,4 +161,28 @@ export const get = async (url, { maxAge = 12 * 3600 * 1000 } = {}) => {
   });
 };
 
-export const blockedHosts = () => [...refused].map(([host, status]) => ({ host, status }));
+/** a file's bytes (photos), under the same rules as get but never cached: { ok, status, bytes, type } */
+export const getBytes = async (url) => {
+  const u = new URL(url);
+  const none = (status, skipped) => ({ ok: false, status, bytes: null, type: "", skipped });
+  if (refused.has(u.host)) return none(refused.get(u.host), "host refused earlier this run");
+  const rules = await robotsFor(u.origin, u.host);
+  if (!allowedBy(rules, u.pathname + u.search)) return none(0, "robots.txt disallows it");
+  return politely(u.host, async () => {
+    let res;
+    try {
+      res = await raw(url);
+    } catch (e) {
+      return none(0, `network: ${e.message}`);
+    }
+    if (REFUSED.has(res.status)) refused.set(u.host, res.status);
+    const type = res.headers.get("content-type") ?? "";
+    if (!res.ok) {
+      await res.body?.cancel();
+      return { ok: false, status: res.status, bytes: null, type };
+    }
+    return { ok: true, status: res.status, bytes: Buffer.from(await res.arrayBuffer()), type };
+  });
+};
+
+export const blockedHosts =() => [...refused].map(([host, status]) => ({ host, status }));
