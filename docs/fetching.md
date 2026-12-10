@@ -24,9 +24,16 @@ One `get(url, { maxAge })` with the house rules built in:
 - Bodies are cached in `cad-src/.page-cache/raw` (git-ignored) for 12 hours by default.
 
 Adapters read one kind of page: `scripts/fetch/shopify.mjs` reads a Shopify store's own product
-data (`/products/<handle>.js`: every variant's price and whether it can be bought). PDFs, GitHub
-files and plain HTML still go through `research/verify.mjs`; moving them onto this fetcher is the
-next step (below).
+data (`/products/<handle>.js`: every variant's price and whether it can be bought), and
+`scripts/fetch/structured.mjs` reads the schema.org product data in other shops' pages.
+
+Everything else reads through the fetcher too: the claim check (`research/verify.mjs`'s
+`pageText`, used by `check-claims.mjs` on pull requests and by the weekly drift job, for HTML,
+PDFs and GitHub files) and the research scripts (`research/prices.mjs`, `research/robot-docs.mjs`).
+`getBytes(url)` is the uncached variant for PDFs and photos. Nothing in the repo calls `fetch`
+on a page directly any more. A store that refuses is now skipped for the rest of the run in the
+drift job too, and its claims come out as "couldn't fetch: a reviewer should check it" warnings,
+not errors.
 
 ## Price re-check: `npm run fetch:prices`
 
@@ -120,8 +127,5 @@ Nothing is drawn until a page's price has really changed once.
 
 ## Next
 
-1. Move `research/verify.mjs` (claim checks, research scripts) onto the shared fetcher, so they
-   get the same user agent, robots.txt and refusal handling. Today it sends Node's default
-   headers.
-2. Let the weekly drift job (`drift.yml`) open a pull request too, not only upload a report.
-3. Move the research scripts onto one claim format, one at a time.
+1. Let the weekly drift job (`drift.yml`) open a pull request too, not only upload a report.
+2. Move the research scripts onto one claim format, one at a time.

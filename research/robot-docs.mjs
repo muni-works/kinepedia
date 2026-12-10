@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createRequire } from "node:module";
 import { fetchable } from "./verify.mjs";
-import { USER_AGENT } from "../scripts/fetch/fetcher.mjs";
+import { getBytes } from "../scripts/fetch/fetcher.mjs";
 
 const repo = join(dirname(new URL(import.meta.url).pathname), "..");
 const { parse, stringify } = createRequire(join(repo, "package.json"))("yaml");
@@ -19,31 +19,13 @@ const dry = process.argv.includes("--dry-run");
 const RETRIEVED = new Date().toISOString().slice(0, 10);
 const KINDS = ["datasheet", "manual", "paper", "repository", "model"];
 const FORMATS = ["pdf", "html", "repository", "urdf", "mjcf", "step", "other"];
-const UA = { "user-agent": USER_AGENT };
 
-// one request at a time per host, spaced out, and patient with hosts that throttle (GitHub
-// answers 429 or 503, some shops 202 with an empty body) so a busy host is not a rejected link
-const last = new Map();
-const get = async (url, tries = 4) => {
-  const host = new URL(url).host;
-  for (let i = 1; ; i++) {
-    const wait = (last.get(host) ?? 0) + 1500 - Date.now();
-    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-    last.set(host, Date.now());
-    try {
-      const res = await fetch(url, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(40000) });
-      const busy = res.status === 429 || res.status === 503 || res.status === 202;
-      if ((res.ok && !busy) || i >= tries || (!res.ok && !busy)) return busy ? { ok: false, status: res.status, body: res.body } : res;
-      await res.body?.cancel();
-    } catch (err) {
-      if (i >= tries) return null;
-    }
-    await new Promise((r) => setTimeout(r, 4000 * i));
-  }
-};
+// the shared fetcher keeps the house rules (user agent, robots.txt, one request per host at a
+// time); a host that refuses (403, 429, 503) isn't retried, and its links are left for a person
+// to check rather than rejected as broken
 const pages = new Map();
 const pageHtml = async (url) => {
-  if (!pages.has(url)) pages.set(url, await get(fetchable(url)).then((r) => (r?.ok ? r.text() : "")).catch(() => ""));
+  if (!pages.has(url)) pages.set(url, await getBytes(fetchable(url)).then((r) => (r.ok ? r.bytes.toString("utf8") : "")).catch(() => ""));
   return pages.get(url);
 };
 const loose = (s) => decodeURIComponent(s.replace(/\\\//g, "/")).replace(/&amp;/g, "&");
@@ -58,12 +40,10 @@ for (const d of raw) {
   if (!existsSync(path)) { reject("no such robot record"); continue; }
   if (!KINDS.includes(d.kind) || !FORMATS.includes(d.format) || !d.title || !/^https?:\/\//.test(d.url ?? "")) { reject("bad kind, format, title or url"); continue; }
   if (!d.login_required) {
-    const res = await get(d.url);
-    if (!res?.ok) { reject(`link ${res?.status ?? "unreachable"}`); await res?.body?.cancel(); continue; }
-    if (d.format === "pdf") {
-      const head = Buffer.from(await res.arrayBuffer()).subarray(0, 5).toString("latin1");
-      if (!head.startsWith("%PDF")) { reject("not a PDF"); continue; }
-    } else await res.body?.cancel();
+    const res = await getBytes(d.url);
+    if (res.skipped || [403, 429, 503].includes(res.status)) { reject(`couldn't check the link (${res.skipped ?? `HTTP ${res.status}`}): check it by hand`); continue; }
+    if (!res.ok) { reject(`link ${res.status || "unreachable"}`); continue; }
+    if (d.format === "pdf" && !res.bytes.subarray(0, 5).toString("latin1").startsWith("%PDF")) { reject("not a PDF"); continue; }
   }
   if (d.page && d.page !== d.url) {
     const html = await pageHtml(d.page);
