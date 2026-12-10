@@ -1,0 +1,78 @@
+// The watch alerts' feed (docs/alerts.md): the recent change-log events, worded as /changes/
+// words them, plus the rows of the three tables a filter can be watched on, and the name and page
+// of everything that can be watched. The alerts Worker reads it from its own assets on each run;
+// `npm run alerts` reads it from dist/. Built from the same records and log as the pages, so the
+// Worker never parses records or words a change itself.
+import type { APIRoute } from "astro";
+import { createHash } from "node:crypto";
+import { actuators, parts, vendors, shortVendor } from "../../lib/data";
+import { events, recordOf, sentence, sourceOf } from "../../lib/changes";
+import { robots } from "../../lib/robots";
+import { ACTUATOR_FACETS, ROBOT_FACETS, VENDOR_FACETS, actuatorRows, robotRows, vendorRows } from "../../lib/tables";
+import { actuatorHref, partHref, robotHref, vendorHref } from "../../lib/routes";
+import type { Facet, Row } from "../../lib/kit";
+import type { Feed, FeedEvent, FeedTable } from "../../../worker/core";
+
+/** how far back the feed reaches; the Worker runs daily and never sends an event twice */
+const DAYS = 60;
+
+const slugOf = new Map(robots.map((r) => [r.record!.id, r.slug]));
+const partIds = new Set(parts.map((p) => p.id));
+
+const table = (rows: Row[], facets: Facet[], href: (id: string) => string): FeedTable => ({
+  facets: facets.map((f) => ({ key: f.key, kind: f.kind, label: f.label, unit: f.kind === "range" ? f.unit : undefined })),
+  rows: rows.map((r) => ({ id: r.id, name: r.name ?? r.id, href: href(r.id), data: Object.fromEntries(Object.entries(r.data ?? {}).filter(([, v]) => v !== undefined && v !== null && v !== "")) as Record<string, string | number> })),
+});
+
+export const GET: APIRoute = () => {
+  const latest = events.reduce((m, e) => (e.date > m ? e.date : m), "");
+  const from = new Date(Date.parse(`${latest || "1970-01-01"}T00:00:00Z`) - DAYS * 864e5).toISOString().slice(0, 10);
+  const seen = new Map<string, number>();
+  const list: FeedEvent[] = [];
+  for (const e of events) {
+    // the key is the logged line itself, so it survives --forget dropping other lines
+    const line = JSON.stringify(e);
+    const n = (seen.get(line) ?? 0) + 1;
+    seen.set(line, n);
+    if (e.date < from) continue;
+    const key = createHash("sha256").update(n > 1 ? `${line}#${n}` : line).digest("hex").slice(0, 20);
+    const rec = recordOf(e.kind, e.id);
+    const tableName = e.kind === "robot" ? "robots" : e.kind === "actuator" ? "actuators" : "vendors";
+    const row = e.kind === "robot" ? (slugOf.get(e.id) ?? e.id.replace("/", "-")) : e.id;
+    // an on-board entry linked to a part record: "chips[chips/jetson-nano]"
+    const listKey = e.path?.match(/^(?:chips|sensors|models|software)\[(.+)\]$/)?.[1];
+    list.push({
+      key,
+      date: e.date,
+      kind: e.kind,
+      table: tableName,
+      row,
+      vendor: e.id.split("/")[0],
+      part: listKey && partIds.has(listKey) ? listKey : undefined,
+      type: e.type,
+      name: rec.name,
+      href: rec.href,
+      text: sentence(e),
+      source: sourceOf(e),
+      group: e.path?.startsWith("graph[") ? "graph" : undefined,
+    });
+  }
+
+  const pages: Feed["pages"] = {};
+  for (const r of robots) pages[`robot:${r.slug}`] = { name: `${shortVendor(r.record!.vendor)} ${r.name}`, href: robotHref(r.slug) };
+  for (const a of actuators) pages[`actuator:${a.id}`] = { name: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`, href: actuatorHref(a.id) };
+  for (const v of vendors) pages[`vendor:${v.slug}`] = { name: shortVendor(v.name), href: vendorHref(v.slug) };
+  for (const p of parts) pages[`part:${p.id}`] = { name: p.name, href: partHref(p.id) };
+
+  const feed: Feed = {
+    latest,
+    events: list,
+    pages,
+    tables: {
+      robots: table(robotRows(), ROBOT_FACETS, robotHref),
+      actuators: table(actuatorRows(actuators), ACTUATOR_FACETS, actuatorHref),
+      vendors: table(vendorRows(), VENDOR_FACETS, vendorHref),
+    },
+  };
+  return new Response(JSON.stringify(feed), { headers: { "content-type": "application/json" } });
+};

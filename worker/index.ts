@@ -1,0 +1,321 @@
+// The watch alerts Worker (docs/alerts.md). Static files are served by Workers assets without
+// running this; only /api/* reaches it (run_worker_first in wrangler.watch.jsonc), plus the daily
+// cron.
+//   POST /api/watch          signup: email, target, frequency, Turnstile token. Sends one confirm email.
+//   GET  /api/confirm?t=w_…  a page with a Confirm button (mail scanners open links; only the POST acts)
+//   POST /api/confirm        confirms the watch
+//   GET  /api/stop?t=…       a page with a Stop button: w_… one watch, s_… every watch
+//   POST /api/stop?t=…       stops it; also the List-Unsubscribe one-click target
+//   cron                     reads new change-log events from /alerts/feed.json, files lines for
+//                            each confirmed watch, sends the digests that are due
+// With DRY_RUN = "1" (the default in wrangler.watch.jsonc) no email is sent: each is logged.
+import {
+  FREQUENCIES,
+  collect,
+  confirmMail,
+  digestMail,
+  due,
+  parseTarget,
+  targetHref,
+  targetKey,
+  targetLabel,
+  token,
+  validEmail,
+  type AlertItem,
+  type DigestGroup,
+  type Feed,
+  type Frequency,
+  type Mail,
+  type Site,
+} from "./core";
+
+export interface Env {
+  ASSETS: Fetcher;
+  DB: D1Database;
+  EMAIL: SendEmail;
+  SITE_URL: string;
+  MAIL_FROM: string;
+  DRY_RUN?: string;
+  TURNSTILE_SECRET?: string;
+  /** "1" only in .dev.vars: POST /api/dev/run runs the daily job now (wrangler's cron test route
+   * doesn't reach the Worker with assets in front). Never set where it deploys. */
+  DEV_RUN?: string;
+}
+
+const SITE = (env: Env): Site => ({ url: env.SITE_URL.replace(/\/$/, ""), name: "Kinepedia", steward: "Municipal Robotics" });
+const now = () => new Date().toISOString();
+
+// ---------- the feed, from our own assets ----------
+
+let cached: { at: number; feed: Feed } | null = null;
+const loadFeed = async (env: Env): Promise<Feed> => {
+  if (cached && Date.now() - cached.at < 5 * 60e3) return cached.feed;
+  const res = await env.ASSETS.fetch(new Request("https://assets.local/alerts/feed.json"));
+  if (!res.ok) throw new Error(`feed: ${res.status}`);
+  cached = { at: Date.now(), feed: (await res.json()) as Feed };
+  return cached.feed;
+};
+
+// ---------- sending ----------
+
+const send = async (env: Env, mail: Mail) => {
+  if (env.DRY_RUN !== "0") {
+    console.log(`[dry run] would send to ${mail.to}: ${mail.subject}\n${mail.text}`);
+    return;
+  }
+  await env.EMAIL.send({ from: { email: env.MAIL_FROM, name: "Kinepedia" }, to: mail.to, subject: mail.subject, text: mail.text, html: mail.html, headers: mail.headers });
+};
+
+// ---------- pages the links open ----------
+
+const page = (env: Env, title: string, body: string, status = 200) =>
+  new Response(
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} | Kinepedia</title>
+<style>
+:root{--bg:#f3eee4;--surface:#fbf8f2;--line:#d9cfbf;--text:#1a140e;--label:#655644;--sel:#d45500}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/24px "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:560px;margin:64px auto;padding:0 16px}
+h1{font:400 40px/46px "IBM Plex Serif",Georgia,serif;margin:0 0 12px}
+p{margin:0 0 16px}
+a{color:var(--text)}a:hover{color:var(--sel)}
+button{font:500 14px/20px "IBM Plex Sans",system-ui,sans-serif;padding:9px 16px;border:1px solid var(--text);background:var(--text);color:var(--surface);cursor:pointer;border-radius:0}
+button:hover,button:focus-visible{background:var(--sel);border-color:var(--sel);outline:none}
+.lbl{font:12px/18px "IBM Plex Mono",ui-monospace,monospace;color:var(--label)}
+</style></head><body><main>${body}<p class="lbl"><a href="${esc(SITE(env).url)}/">Kinepedia</a></p></main></body></html>`,
+    { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } },
+  );
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+const json = (body: object, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+
+// ---------- signup ----------
+
+const sha = async (s: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+const turnstile = async (env: Env, tokenValue: string, ip: string | null) => {
+  if (!env.TURNSTILE_SECRET) return false;
+  const form = new FormData();
+  form.append("secret", env.TURNSTILE_SECRET);
+  form.append("response", tokenValue);
+  if (ip) form.append("remoteip", ip);
+  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+  const out = (await res.json()) as { success?: boolean };
+  return out.success === true;
+};
+
+/** the same answer whether or not the address or watch is new, so the form reveals nothing */
+const CHECK_INBOX = "Check your inbox: we sent a link to confirm. Nothing else is sent until you press it.";
+
+const signup = async (req: Request, env: Env) => {
+  const wantsHtml = !(req.headers.get("accept") ?? "").includes("application/json");
+  const reply = (ok: boolean, message: string, status = 200) =>
+    wantsHtml ? page(env, ok ? "Check your inbox" : "Not watched", `<h1>${ok ? "Check your inbox" : "Not watched"}</h1><p>${esc(message)}</p>`, status) : json({ ok, message }, status);
+
+  const form = await req.formData().catch(() => null);
+  if (!form) return reply(false, "That request didn't come through. Try again.", 400);
+  const field = (k: string) => String(form.get(k) ?? "").trim();
+  // the honeypot: people never see this field, so anything in it is a bot. Answer as if it worked.
+  if (field("website")) return reply(true, CHECK_INBOX);
+
+  const email = field("email").toLowerCase();
+  if (!validEmail(email)) return reply(false, "That doesn't look like an email address.", 400);
+  const frequency = (FREQUENCIES as readonly string[]).includes(field("frequency")) ? (field("frequency") as Frequency) : "daily";
+  const feed = await loadFeed(env);
+  const target = parseTarget(field("target"), feed);
+  if (!target) return reply(false, "That isn't something we can watch.", 400);
+
+  const ip = req.headers.get("cf-connecting-ip");
+  if (!(await turnstile(env, field("cf-turnstile-response"), ip))) return reply(false, "The check that you're a person didn't pass. Reload the page and try again.", 403);
+
+  // at most 10 signups an hour from one network
+  const day = now().slice(0, 10);
+  const ipKey = await sha(`${ip ?? "?"}|${day}|${env.TURNSTILE_SECRET}`);
+  const hourAgo = new Date(Date.now() - 3600e3).toISOString();
+  const recent = await env.DB.prepare("SELECT count(*) AS n FROM signups WHERE ip = ? AND at > ?").bind(ipKey, hourAgo).first<{ n: number }>();
+  if ((recent?.n ?? 0) >= 10) return reply(false, "Too many signups from here just now. Try again in an hour.", 429);
+  await env.DB.prepare("INSERT INTO signups (ip, at) VALUES (?, ?)").bind(ipKey, now()).run();
+
+  const key = targetKey(target, feed);
+  const label = targetLabel(target, feed);
+  const href = targetHref(target, feed);
+
+  await env.DB.prepare("INSERT INTO subscribers (email, token, frequency, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(email) DO NOTHING").bind(email, token("s"), frequency, now()).run();
+  const sub = (await env.DB.prepare("SELECT id FROM subscribers WHERE email = ?").bind(email).first<{ id: number }>())!;
+  // at most 3 confirm emails a day to one address, whoever asks
+  const sentToday = await env.DB.prepare("SELECT count(*) AS n FROM watches WHERE subscriber_id = ? AND confirm_sent_at > ?").bind(sub.id, new Date(Date.now() - 864e5).toISOString()).first<{ n: number }>();
+  const had = await env.DB.prepare("SELECT id, token, confirmed_at, removed_at FROM watches WHERE subscriber_id = ? AND target = ?").bind(sub.id, key).first<{ id: number; token: string; confirmed_at: string | null; removed_at: string | null }>();
+  if (had?.confirmed_at && !had.removed_at) return reply(true, CHECK_INBOX);
+  if ((sentToday?.n ?? 0) >= 3) return reply(true, CHECK_INBOX);
+
+  let watchToken: string;
+  if (had) {
+    // asked again: a new link (the old one stops working), and the frequency asked for this time
+    watchToken = token("w");
+    await env.DB.prepare("UPDATE watches SET token = ?, frequency = ?, label = ?, href = ?, confirmed_at = NULL, removed_at = NULL, matched = NULL, created_at = ?, confirm_sent_at = ? WHERE id = ?")
+      .bind(watchToken, frequency, label, href, now(), now(), had.id)
+      .run();
+  } else {
+    watchToken = token("w");
+    await env.DB.prepare("INSERT INTO watches (subscriber_id, target, label, href, frequency, token, created_at, confirm_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(sub.id, key, label, href, frequency, watchToken, now(), now())
+      .run();
+  }
+  const site = SITE(env);
+  await send(env, confirmMail({ site, to: email, label, href, frequency, confirmUrl: `${site.url}/api/confirm?t=${watchToken}` }));
+  return reply(true, CHECK_INBOX);
+};
+
+// ---------- confirm and stop ----------
+
+type WatchRow = { id: number; subscriber_id: number; target: string; label: string; href: string; frequency: Frequency; confirmed_at: string | null; removed_at: string | null; created_at: string };
+
+const tokenOf = async (req: Request, url: URL) => {
+  if (url.searchParams.get("t")) return url.searchParams.get("t")!;
+  if (req.method !== "POST") return "";
+  const form = await req.clone().formData().catch(() => null);
+  return String(form?.get("t") ?? "");
+};
+
+const confirm = async (req: Request, env: Env, url: URL) => {
+  const t = await tokenOf(req, url);
+  const w = /^w_[0-9a-f]{32}$/.test(t) ? await env.DB.prepare("SELECT * FROM watches WHERE token = ?").bind(t).first<WatchRow>() : null;
+  const site = SITE(env);
+  if (!w || w.removed_at) return page(env, "Link expired", `<h1>That link has expired</h1><p>Watch it again from its page on <a href="${esc(site.url)}/">Kinepedia</a>.</p>`, 404);
+  const watchLink = `<a href="${esc(site.url + w.href)}">${esc(w.label)}</a>`;
+  if (req.method !== "POST") {
+    if (w.confirmed_at) return page(env, "Watching", `<h1>You're watching this</h1><p>${watchLink}</p>`);
+    return page(
+      env,
+      "Confirm your watch",
+      `<h1>Confirm your watch</h1><p>Email me ${w.frequency === "daily" ? "at most once a day" : "at most once a week"} when this changes:</p><p>${watchLink}</p><form method="post"><input type="hidden" name="t" value="${esc(t)}"><button type="submit">Confirm</button></form>`,
+    );
+  }
+  if (!w.confirmed_at) {
+    const feed = await loadFeed(env);
+    const target = parseTarget(w.target, feed);
+    const matched = target?.kind === "filter" ? JSON.stringify(collect(target, [], feed, null).matched) : null;
+    await env.DB.batch([
+      env.DB.prepare("UPDATE watches SET confirmed_at = ?, matched = ? WHERE id = ?").bind(now(), matched, w.id),
+      env.DB.prepare("UPDATE subscribers SET confirmed_at = coalesce(confirmed_at, ?), frequency = ? WHERE id = ?").bind(now(), w.frequency, w.subscriber_id),
+    ]);
+  }
+  return page(env, "Watching", `<h1>You're watching this</h1><p>${watchLink}</p><p>We'll email you ${w.frequency === "daily" ? "at most once a day" : "at most once a week"}, only when it changes. Every email has a link to stop.</p>`);
+};
+
+const stop = async (req: Request, env: Env, url: URL) => {
+  const t = await tokenOf(req, url);
+  const site = SITE(env);
+  const gone = page(env, "Link expired", `<h1>Nothing to stop</h1><p>That link doesn't match a watch, or it was already stopped.</p>`, 404);
+  const all = /^s_[0-9a-f]{32}$/.test(t);
+  if (!all && !/^w_[0-9a-f]{32}$/.test(t)) return gone;
+  const w = all ? null : await env.DB.prepare("SELECT * FROM watches WHERE token = ?").bind(t).first<WatchRow>();
+  const sub = all ? await env.DB.prepare("SELECT id FROM subscribers WHERE token = ?").bind(t).first<{ id: number }>() : null;
+  if (!w && !sub) return gone;
+  if (req.method !== "POST") {
+    const what = w ? `<a href="${esc(site.url + w.href)}">${esc(w.label)}</a>` : "every watch for this address";
+    return page(env, "Stop watching", `<h1>Stop watching</h1><p>Stop emails about ${what}?</p><form method="post"><input type="hidden" name="t" value="${esc(t)}"><button type="submit">Stop</button></form>`);
+  }
+  if (sub) {
+    // every watch: the address and everything about it is deleted
+    await env.DB.prepare("DELETE FROM subscribers WHERE id = ?").bind(sub.id).run();
+    return page(env, "Stopped", `<h1>Stopped</h1><p>No more emails. Your address and its watches are deleted.</p>`);
+  }
+  await env.DB.batch([
+    env.DB.prepare("UPDATE watches SET removed_at = ? WHERE id = ?").bind(now(), w!.id),
+    env.DB.prepare("DELETE FROM outbox WHERE watch_id = ?").bind(w!.id),
+  ]);
+  return page(env, "Stopped", `<h1>Stopped</h1><p>No more emails about <a href="${esc(site.url + w!.href)}">${esc(w!.label)}</a>.</p>`);
+};
+
+// ---------- the daily run ----------
+
+type Watching = { watch_id: number; subscriber_id: number; target: string; matched: string | null };
+type Due = { subscriber_id: number; email: string; token: string; frequency: Frequency; last_sent_at: string | null };
+
+export const run = async (env: Env, at = new Date()) => {
+  const stamp = at.toISOString();
+  const weekAgo = new Date(at.getTime() - 7 * 864e5).toISOString();
+  // unconfirmed signups go after 7 days; so do addresses left with nothing confirmed
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM watches WHERE confirmed_at IS NULL AND created_at < ?").bind(weekAgo),
+    env.DB.prepare("DELETE FROM subscribers WHERE confirmed_at IS NULL AND created_at < ? AND id NOT IN (SELECT subscriber_id FROM watches)").bind(weekAgo),
+    env.DB.prepare("DELETE FROM signups WHERE at < ?").bind(new Date(at.getTime() - 864e5).toISOString()),
+  ]);
+
+  const feed = await loadFeed(env);
+  const seen = new Set((await env.DB.prepare("SELECT key FROM seen_events").all<{ key: string }>()).results.map((r) => r.key));
+  const fresh = feed.events.filter((e) => !seen.has(e.key));
+  const primed = seen.size === 0;
+  for (let i = 0; i < fresh.length; i += 50) {
+    await env.DB.batch(fresh.slice(i, i + 50).map((e) => env.DB.prepare("INSERT OR IGNORE INTO seen_events (key, date, seen_at) VALUES (?, ?, ?)").bind(e.key, e.date, stamp)));
+  }
+  // the first run only learns what is already logged
+  const events = primed ? [] : fresh;
+
+  const watching = (
+    await env.DB.prepare("SELECT w.id AS watch_id, w.subscriber_id, w.target, w.matched FROM watches w WHERE w.confirmed_at IS NOT NULL AND w.removed_at IS NULL").all<Watching>()
+  ).results;
+  const writes: D1PreparedStatement[] = [];
+  for (const w of watching) {
+    const target = parseTarget(w.target, feed);
+    if (!target) continue;
+    const { items, matched } = collect(target, events, feed, w.matched ? (JSON.parse(w.matched) as string[]) : null);
+    for (const item of items) writes.push(env.DB.prepare("INSERT INTO outbox (subscriber_id, watch_id, item, created_at) VALUES (?, ?, ?, ?)").bind(w.subscriber_id, w.watch_id, JSON.stringify(item), stamp));
+    if (matched) writes.push(env.DB.prepare("UPDATE watches SET matched = ? WHERE id = ?").bind(JSON.stringify(matched), w.watch_id));
+  }
+  for (let i = 0; i < writes.length; i += 50) await env.DB.batch(writes.slice(i, i + 50));
+
+  const site = SITE(env);
+  const waiting = (
+    await env.DB.prepare(
+      "SELECT DISTINCT s.id AS subscriber_id, s.email, s.token, s.frequency, s.last_sent_at FROM subscribers s JOIN outbox o ON o.subscriber_id = s.id WHERE s.confirmed_at IS NOT NULL",
+    ).all<Due>()
+  ).results;
+  let sent = 0;
+  for (const s of waiting.filter((s) => due(s.frequency, s.last_sent_at, at))) {
+    const rows = (
+      await env.DB.prepare("SELECT o.id, o.item, w.id AS watch_id, w.label, w.href, w.token FROM outbox o JOIN watches w ON w.id = o.watch_id WHERE o.subscriber_id = ? ORDER BY w.id, o.id")
+        .bind(s.subscriber_id)
+        .all<{ id: number; item: string; watch_id: number; label: string; href: string; token: string }>()
+    ).results;
+    const groups = new Map<number, DigestGroup>();
+    for (const r of rows) {
+      const g = groups.get(r.watch_id) ?? { label: r.label, href: r.href, items: [] as AlertItem[], unsubscribeUrl: `${site.url}/api/stop?t=${r.token}` };
+      g.items.push(JSON.parse(r.item) as AlertItem);
+      groups.set(r.watch_id, g);
+    }
+    await send(env, digestMail({ site, to: s.email, frequency: s.frequency, groups: [...groups.values()], unsubscribeAllUrl: `${site.url}/api/stop?t=${s.token}` }));
+    await env.DB.batch([
+      env.DB.prepare(`DELETE FROM outbox WHERE id IN (${rows.map(() => "?").join(",")})`).bind(...rows.map((r) => r.id)),
+      env.DB.prepare("UPDATE subscribers SET last_sent_at = ? WHERE id = ?").bind(stamp, s.subscriber_id),
+    ]);
+    sent++;
+  }
+  console.log(`alerts: ${primed ? `primed with ${fresh.length} logged events` : `${events.length} new events`}, ${watching.length} watches, ${writes.length} writes, ${sent} digests${env.DRY_RUN !== "0" ? " (dry run)" : ""}`);
+};
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    try {
+      if (url.pathname === "/api/watch" && req.method === "POST") return await signup(req, env);
+      if (url.pathname === "/api/confirm" && (req.method === "GET" || req.method === "POST")) return await confirm(req, env, url);
+      if (url.pathname === "/api/stop" && (req.method === "GET" || req.method === "POST")) return await stop(req, env, url);
+      if (url.pathname === "/api/dev/run" && req.method === "POST" && env.DEV_RUN === "1" && url.hostname === "localhost") {
+        await run(env, url.searchParams.get("at") ? new Date(url.searchParams.get("at")!) : new Date());
+        return json({ ok: true });
+      }
+    } catch (e) {
+      console.error(e);
+      return json({ ok: false, message: "Something went wrong on our side. Try again later." }, 500);
+    }
+    return json({ ok: false, message: "Not found" }, 404);
+  },
+  async scheduled(_controller, env, ctx) {
+    ctx.waitUntil(
+      run(env).catch((e) => {
+        console.error("alerts run failed:", e instanceof Error ? (e.stack ?? e.message) : e);
+        throw e;
+      }),
+    );
+  },
+} satisfies ExportedHandler<Env>;

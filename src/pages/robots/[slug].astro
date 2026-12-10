@@ -30,6 +30,7 @@ import Datasheet from "../../components/kit/Datasheet.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import ActuatorPreview from "../../components/ActuatorPreview.astro";
 import Plate from "../../components/Plate.astro";
+import Watch from "../../components/kit/Watch.astro";
 import { robotPhoto } from "../../lib/robot-photos";
 
 export function getStaticPaths() {
@@ -162,6 +163,7 @@ const robotLd = {
     summary={description}
   >
     <Gallery alt={robot.name} robot={{ slug: robot.slug, photo }} drawing={plate ? "#inside" : undefined} />
+    <Watch slot="watch" target={`robot:${robot.slug}`} label={`${vendorName} ${robot.name}`} align="left" />
   </ProductTop>
 
   <nav class="contents" aria-label="On this page">

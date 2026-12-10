@@ -8,6 +8,7 @@
 import GuidesAbout from "../../components/learn/GuidesAbout.astro";
 import Base from "../../layouts/Base.astro";
 import ProductTop from "../../components/product/ProductTop.astro";
+import Watch from "../../components/kit/Watch.astro";
 import Gallery from "../../components/product/Gallery.astro";
 import LinkPanel from "../../components/product/LinkPanel.astro";
 import EditLine from "../../components/product/EditLine.astro";
@@ -95,6 +96,7 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
     kinds={kinds.map((g) => ({ label: g.name, href: partHref(g.id) }))}
   >
     <Gallery alt={`${p.maker ? `${p.maker} ` : ""}${p.name}`} photo={photo} none={p.generic ? "a kind, not one thing to picture" : undefined} />
+    <Watch slot="watch" target={`part:${p.id}`} label={p.name} align="left" />
   </ProductTop>
 
   {

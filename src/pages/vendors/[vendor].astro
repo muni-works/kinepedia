@@ -7,6 +7,7 @@ import GuidesAbout from "../../components/learn/GuidesAbout.astro";
 import Base from "../../layouts/Base.astro";
 import { vendorSummary } from "../../lib/summary";
 import PageTitle from "../../components/kit/PageTitle.astro";
+import Watch from "../../components/kit/Watch.astro";
 import Section from "../../components/kit/Section.astro";
 import KeySpecs from "../../components/kit/KeySpecs.astro";
 import Cards from "../../components/kit/Cards.astro";
@@ -138,6 +139,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
         </a>
       ))
     }
+    <Watch slot="actions" target={`vendor:${slug}`} label={`${name} or anything it makes`} />
   </PageTitle>
 
   <div class="facts">

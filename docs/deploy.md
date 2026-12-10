@@ -12,6 +12,12 @@ Astro), and Cloudflare Workers serves `dist/` as static assets with no Worker co
 - **Limits:** Workers assets allow 20,000 files of up to 25 MiB each. The site is about 2,200
   files and 73 MB, with nothing near the per-file limit.
 
+## Watch alerts
+
+Built but off: `wrangler.watch.jsonc` is the same Worker plus the alerts script on `/api/*`, a D1
+database, the email binding and a daily cron. The deploy below uses `wrangler.jsonc` and stays
+static until alerts are turned on; see [alerts.md](alerts.md).
+
 ## Automatic deploys
 
 `.github/workflows/deploy.yml` (run by forgejo's runner) builds and deploys every push to `main`.
