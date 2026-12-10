@@ -44,8 +44,12 @@ updates its `amount`, `availability` and the source's `retrieved` date. Two read
   "available" flag.
 - **Page data** (`structured.mjs`): the schema.org `Product` JSON-LD many other shops put in their
   pages for search engines (WooCommerce, Magento, hand-built shops: Westwood, CubeMars, OZ Robotics,
-  roboticscenter.ai, robotlab, top3dshop, robosavvy). A price range (`AggregateOffer`, Seeed), no
-  currency, or a zero price (price on request) isn't used. Microdata (`itemprop="price"`) isn't
+  roboticscenter.ai, robotlab, top3dshop, robosavvy). A `/products/` url that turns out not to be
+  Shopify (its `.js` is a 404) is read this way too. A price range (`AggregateOffer`), no
+  currency, or a zero price (price on request) isn't used. Seeed's range is one offer per
+  warehouse (RS00: $125 from CN and DE, $139.99 from US; stock differs by warehouse too), which is
+  the country problem again, and its data isn't reliable (the reBot arm, $1,599 on the page, is
+  $9.90 in every warehouse), so Seeed stays hand-checked. Microdata (`itemprop="price"`) isn't
   read: Generation Robots' gave prices on another basis than its page text (×1.176 on every
   ROBOTIS item) and €0 for robots.
 
