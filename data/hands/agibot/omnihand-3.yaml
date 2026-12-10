@@ -1,0 +1,141 @@
+schema_version: 0
+id: agibot/omnihand-3
+vendor: AgiBot
+model: OmniHand 3
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: store_agibot_com
+  quote: AGIBOT OmniHand 3 Sale price $6,599.00 USD
+drive:
+  type: linkage
+  source: store_agibot_com
+  quote: Transmission Linkage mechanism Drive Method Motor + Gear
+interfaces:
+  - can_fd
+  - rs485
+sources:
+  store_agibot_com:
+    url: https://store.agibot.com/products/omnihand-2025-w-tactile
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 550
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight ≤ 550g Size 180 × 85 × 38.5 mm
+      note: at most (≤)
+  length_mm:
+    - value: 180
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Weight ≤ 550g Size 180 × 85 × 38.5 mm
+  width_mm:
+    - value: 85
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Weight ≤ 550g Size 180 × 85 × 38.5 mm
+  height_mm:
+    - value: 38.5
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Weight ≤ 550g Size 180 × 85 × 38.5 mm
+  actuated_dof:
+    - value: 10
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Active DoF
+      quote: Active DoF 10 Total DoF 16
+  dof:
+    - value: 16
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Total DoF
+      quote: Active DoF 10 Total DoF 16
+  closing_time_s:
+    - value: 0.7
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Minimum Closing Time (typ.)
+      stated_unit: s
+      quote: Minimum Closing Time (typ.) 0.7s
+  repeatability_mm:
+    - value: 0.5
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Finger Reposition Accuracy (typ.)
+      stated_unit: mm
+      quote: Finger Reposition Accuracy (typ.) 0.5mm
+  fingertip_force_n:
+    - value: 5
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Max Fingertip Force (typ.)
+      stated_unit: N
+      quote: Max Fingertip Force (typ.) 5N
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 24V Idle Current 0.2A Max Current 3.5A
+  peak_current_a:
+    - value: 3.5
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Max Current
+      stated_unit: A
+      quote: Operating Voltage 24V Idle Current 0.2A Max Current 3.5A
+  payload_kg:
+    - value: 1
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Grasping load
+      stated_unit: kg
+      quote: Grasping load (rigid round object, 5 cm diameter, palm facing up) 1 kg
+      conditions:
+        note: rigid round object, 5 cm diameter, palm up
+  tactile_sensors:
+    - value: 300
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Sensor Array
+      quote: Sensor Array 300+ tactile points
+      note: 300+
+attributes:
+  tactile:
+    - value: 300+ force-sensing taxels (0.1 N resolution, 0–20 N range)
+      kind: claimed
+      source: store_agibot_com
+      quote: 300+ force-sensing taxels enable responsive force perception. ... Sensor Array 300+ tactile points Tactile sensor array force resolution 0.1 N Sensing Range 0~20N
+  material:
+    - value: PA + Silicone
+      kind: claimed
+      source: store_agibot_com
+      quote: Material PA + Silicone Active DoF 10
+prices:
+  - amount: 6599
+    currency: USD
+    source: store_agibot_com
+    quote: AGIBOT OmniHand 3 Sale price $6,599.00 USD
+    seller: AGIBOT Store
+    availability: in_stock
+    note: One hand; shipping $500–$3000 extra
+sensors:
+  - part: sensors/tactile-sensor
+    label: Sensor Array 300+ tactile points
+    kind: tactile
+    source: store_agibot_com
+    quote: Sensor Array 300+ tactile points Tactile sensor array force resolution 0.1 N Sensing Range 0~20N
+notes: Store handle is omnihand-2025-w-tactile; the page includes legacy OmniHand 2025 documentation.

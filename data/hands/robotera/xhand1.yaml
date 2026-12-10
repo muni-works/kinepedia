@@ -1,0 +1,174 @@
+schema_version: 0
+id: robotera/xhand1
+vendor: RobotEra
+model: XHAND1
+variant: null
+kind: dexterous_hand
+availability:
+  status: preorder
+  source: aifitlab_com
+  quote: ROBOTERA XHAND 1 - XHAND 1 (With Tactile Sensor) / Left is backordered and will ship as soon as it is back in stock.
+drive:
+  type: geared
+  source: aifitlab_com
+  quote: Thumb Actuation/Transmission 3 gear-driven force-controlled joint module Four-finger Actuation/Transmission 9 gear-driven force-controlled joint module
+  note: "RobotEra calls it 'full direct-drive': a geared joint module at every joint, no linkages or tendons"
+interfaces:
+  - rs485
+  - ethercat
+sources:
+  aifitlab_com:
+    url: https://aifitlab.com/products/robotera-xhand-1
+    type: reseller
+    retrieved: 2026-12-10
+  cdn_robotshop_com:
+    url: https://cdn.robotshop.com/media/E/ERA/RB-Era-01/pdf/robotera-xhand1-brochure.pdf
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  actuated_dof:
+    - value: 12
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Active DoF (Total)
+      quote: Active DoF (Total) 12 Passive DOF (Total) 0
+  dof:
+    - value: 12
+      kind: claimed
+      source: cdn_robotshop_com
+      vendor_term: fully active DoF in total
+      quote: 12 fully active DoF in total
+      note: RobotEra brochure hosted by RobotShop; no passive joints
+  mass_g:
+    - value: 1100
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 1100 g
+  length_mm:
+    - value: 191
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Dimensions (L x W x T)
+      stated_unit: mm
+      quote: Dimensions (L x W x T) 191 mm x 94 mm x 47 mm
+  width_mm:
+    - value: 94
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Dimensions (L x W x T)
+      stated_unit: mm
+      quote: Dimensions (L x W x T) 191 mm x 94 mm x 47 mm
+  height_mm:
+    - value: 47
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Dimensions (L x W x T)
+      stated_unit: mm
+      quote: Dimensions (L x W x T) 191 mm x 94 mm x 47 mm
+  fingertip_force_n:
+    - value: 15
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Fingertip Force
+      stated_unit: N
+      quote: Fingertip Force 15N
+  grip_force_n:
+    - value: 80
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Maximum Grip Strength (whole hand)
+      stated_unit: N
+      quote: Maximum Grip Strength (whole hand) 80N
+  payload_kg:
+    - value: 25
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Maximum Grasp Weight (palm up)
+      stated_unit: kg
+      quote: Maximum Grasp Weight (palm up) 25 Kg
+      conditions:
+        note: palm up
+    - value: 16
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Maximum Grasp Weight (palm left)
+      stated_unit: kg
+      quote: Maximum Grasp Weight (palm left) 16 Kg
+      conditions:
+        note: palm sideways
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Working Voltage
+      stated_unit: V
+      quote: Working Voltage 24V ~ 72V
+  voltage_max_v:
+    - value: 72
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Working Voltage
+      stated_unit: V
+      quote: Working Voltage 24V ~ 72V
+  peak_current_a:
+    - value: 2.5
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Maximum Current
+      stated_unit: A
+      quote: Maximum Current 2.5A@48V,120W
+      conditions:
+        voltage_v: 48
+attributes:
+  tactile:
+    - value: 270° wraparound 3D tactile array on each of the five fingertips (12x10 per fingertip), sensing 3D force including tangential X and Y
+      kind: claimed
+      source: aifitlab_com
+      quote: Tactile Resolution (whole hand) 12x10 (270° encircling per fingertip) x 5 Tactile Sensing Dimensions Three-dimensional force sensing (Including tangential forces X and Y)
+prices:
+  - amount: 16800
+    currency: USD
+    source: aifitlab_com
+    quote: ROBOTERA XHAND 1 Regular price $16,800.00
+    seller: AIFITLAB
+    availability: backorder
+    note: XHAND 1 with tactile sensor, left hand (the default selection)
+actuators:
+  - label: gear-driven force-controlled joint module
+    where: thumb
+    count: 3
+    source: aifitlab_com
+    quote: Thumb Actuation/Transmission 3 gear-driven force-controlled joint module
+  - label: gear-driven force-controlled joint module
+    where: four fingers
+    count: 9
+    source: aifitlab_com
+    quote: Four-finger Actuation/Transmission 9 gear-driven force-controlled joint module
+sensors:
+  - part: sensors/tactile-sensor
+    label: 270° three-dimensional encircling tactile array sensors
+    kind: tactile
+    where: five fingertips
+    source: aifitlab_com
+    quote: Number Of Tactile Sensors Five 270° three-dimensional encircling tactile array sensors on five fingertips
+documents:
+  - kind: manual
+    title: X-Hand_1_Product_Manual_1.0.pdf
+    url: https://cdn.shopify.com/s/files/1/0673/6848/5000/files/X-Hand_1_Product_Manual_1.0.pdf?v=1759911652
+    format: pdf
+    publisher: vendor
+    page: https://aifitlab.com/products/robotera-xhand-1
+    retrieved: 2026-12-10
+  - kind: model
+    title: MH2.25_right_stp.zip
+    url: https://cdn.shopify.com/s/files/1/0673/6848/5000/files/MH2.25_right_stp.zip?v=1759911985
+    format: step
+    publisher: vendor
+    page: https://aifitlab.com/products/robotera-xhand-1
+    retrieved: 2026-12-10
+aliases:
+  - XHAND 1
+  - XHand-1
+notes: RobotEra's site is rendered by JavaScript and could not be read; values are from the AIFITLAB listing and RobotEra's brochure. The listing also sells a version without tactile sensors and an XHAND Lite.

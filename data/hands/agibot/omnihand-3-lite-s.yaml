@@ -1,0 +1,131 @@
+schema_version: 0
+id: agibot/omnihand-3-lite-s
+vendor: AgiBot
+model: OmniHand 3 Lite-S
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: store_agibot_com
+  quote: AGIBOT OmniHand 3 Lite-S Sale price $699.00 USD
+interfaces:
+  - can_fd
+  - rs485
+sources:
+  store_agibot_com:
+    url: https://store.agibot.com/products/omnihand3-lite-s
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 350
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight ≤350 g Dimensions 140 × 71 × 32.5 mm
+      note: at most (≤)
+  length_mm:
+    - value: 140
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Weight ≤350 g Dimensions 140 × 71 × 32.5 mm
+  width_mm:
+    - value: 71
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Weight ≤350 g Dimensions 140 × 71 × 32.5 mm
+  height_mm:
+    - value: 32.5
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Weight ≤350 g Dimensions 140 × 71 × 32.5 mm
+  actuated_dof:
+    - value: 4
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Degrees of freedom (active)
+      quote: Degrees of freedom 4 active / 11 total Open / close time 0.5 s Vertical grasp 1 kg
+  dof:
+    - value: 11
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Degrees of freedom (total)
+      quote: Degrees of freedom 4 active / 11 total Open / close time 0.5 s Vertical grasp 1 kg
+  closing_time_s:
+    - value: 0.5
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Open / close time
+      stated_unit: s
+      quote: Degrees of freedom 4 active / 11 total Open / close time 0.5 s Vertical grasp 1 kg
+  payload_kg:
+    - value: 1
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Vertical grasp
+      stated_unit: kg
+      quote: Degrees of freedom 4 active / 11 total Open / close time 0.5 s Vertical grasp 1 kg
+  fingertip_force_n:
+    - value: 7.5
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Maximum fingertip force
+      stated_unit: N
+      quote: Maximum fingertip force 7.5 N Repeatability ±0.5 mm
+  repeatability_mm:
+    - value: 0.5
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: Maximum fingertip force 7.5 N Repeatability ±0.5 mm
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Operating voltage
+      stated_unit: V
+      quote: Operating voltage 24 V (18–30 V)
+  voltage_min_v:
+    - value: 18
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Operating voltage
+      stated_unit: V
+      quote: Operating voltage 24 V (18–30 V)
+  voltage_max_v:
+    - value: 30
+      kind: claimed
+      source: store_agibot_com
+      vendor_term: Operating voltage
+      stated_unit: V
+      quote: Operating voltage 24 V (18–30 V)
+attributes:
+  tactile:
+    - value: None in the standard configuration; the w. Tactile version adds fingertip and palm tactile sensing
+      kind: claimed
+      source: store_agibot_com
+      quote: The standard configuration is supplied without tactile sensors.
+  material:
+    - value: Aerospace-grade alloy frame with full-hand silicone cover
+      kind: claimed
+      source: store_agibot_com
+      quote: An aerospace-grade alloy frame keeps the hand light and structurally strong.
+prices:
+  - amount: 699
+    currency: USD
+    source: store_agibot_com
+    quote: AGIBOT OmniHand 3 Lite-S Sale price $699.00 USD
+    seller: AGIBOT Store
+    availability: in_stock
+    note: One hand, standard configuration without tactile sensors; the w. Tactile version is $999
+aliases:
+  - OmniHand 3 Lite
+notes: The tactile version (OmniHand 3 Lite-S w. Tactile, $999) is a separate store listing and has no record here.

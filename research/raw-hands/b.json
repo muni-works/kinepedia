@@ -1,0 +1,549 @@
+{
+  "hands": [
+    {
+      "vendor": "PSYONIC", "vendor_slug": "psyonic", "model": "Ability Hand", "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://www.psyonic.io/robots",
+      "availability": { "status": "on_sale", "url": "https://www.universal-robots.com/marketplace/products/01tTt00000BlAFJIA3/", "source_type": "reseller", "quote": "Availability United States What's in the box? The Ability Hand mounts to the robot’s tool flange with the included UR mount" },
+      "interfaces": { "list": ["uart", "rs485"], "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "quote": "Communication Interfaces I2C, BLE, UART, 5V RS485" },
+      "claims": [
+        { "key": "mass_g", "value": 470, "stated_unit": "g", "vendor_term": "Weight", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Large 470 g / 1.04 lb", "conditions": { "note": "large size" } },
+        { "key": "mass_g", "value": 440, "stated_unit": "g", "vendor_term": "Weight", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Small 440 g / 0.97 lb", "conditions": { "note": "small size" } },
+        { "key": "length_mm", "value": 186, "stated_unit": "mm", "vendor_term": "Dimensions", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Dimensions Large 186 mm (L) 1 × 85 mm (W) 3", "conditions": { "note": "large size" } },
+        { "key": "length_mm", "value": 180, "stated_unit": "mm", "vendor_term": "Dimensions", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Small 180 mm (L) 2 × 85 mm (W) 3", "conditions": { "note": "small size" } },
+        { "key": "width_mm", "value": 85, "stated_unit": "mm", "vendor_term": "Dimensions", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Dimensions Large 186 mm (L) 1 × 85 mm (W) 3", "note": "Both sizes are 85 mm wide" },
+        { "key": "grip_force_n", "value": 78, "stated_unit": "N", "vendor_term": "Max Grip Force (Power Grasp)", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Max Grip Force (Power Grasp) 78 N (17.5 lbf)", "conditions": { "note": "power grasp" } },
+        { "key": "grip_force_n", "value": 8, "stated_unit": "N", "vendor_term": "Max Grip Force (Pinch Grasp)", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Max Grip Force (Pinch Grasp) 8 N (1.8 lbf)", "conditions": { "note": "pinch grasp" } },
+        { "key": "grip_force_n", "value": 17, "stated_unit": "N", "vendor_term": "Max Grip Force (Key Grasp)", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Max Grip Force (Key Grasp) 17 N (3.8 lbf)", "conditions": { "note": "key grasp" } },
+        { "key": "closing_time_s", "value": 0.2, "stated_unit": "s", "vendor_term": "Finger Closing Speed", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Finger Closing Speed 0.2 s" },
+        { "key": "joint_speed_deg_s", "value": 462, "stated_unit": "°/s", "vendor_term": "Max Speed", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Max Speed 462 °/s (Fingers), 1848 °/s (Thumb)", "conditions": { "note": "fingers" } },
+        { "key": "joint_speed_deg_s", "value": 1848, "stated_unit": "°/s", "vendor_term": "Max Speed", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Max Speed 462 °/s (Fingers), 1848 °/s (Thumb)", "conditions": { "note": "thumb" } },
+        { "key": "payload_kg", "value": 45.4, "stated_unit": "kg", "vendor_term": "Axial Load Capacity", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Axial Load Capacity 45.4 kg (100 lb)", "conditions": { "note": "axial load on the hand, not a grasped payload" } },
+        { "key": "dof", "value": 6, "vendor_term": "Degrees of Freedom (DoF)", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Degrees of Freedom (DoF) 6-DoF (1 per finger, 2 for the thumb)", "note": "The spec sheet does not say active; the hand has one motor per DoF (see actuated_dof)" },
+        { "key": "actuated_dof", "value": 6, "vendor_term": "DoF driven by BLDC motors", "url": "https://www.knoxlabs.com/products/psyonic-ability-hand-robotics-edition", "source_type": "reseller", "quote": "6 DoF driven by 6 BLDC motors, with torque, velocity and position control" },
+        { "key": "voltage_min_v", "value": 6, "stated_unit": "V", "vendor_term": "Operating Voltage", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Operating Voltage 6-12 V" },
+        { "key": "voltage_max_v", "value": 12, "stated_unit": "V", "vendor_term": "Operating Voltage", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Operating Voltage 6-12 V" },
+        { "key": "peak_current_a", "value": 14, "stated_unit": "A", "vendor_term": "Current (Max)", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Current 14 A (Max), 74 mA (Quiescent)" },
+        { "key": "tactile_sensors", "value": 30, "vendor_term": "Touch Sensing", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Touch Sensing 30 force-sensing resistors (6 per digit)" },
+        { "key": "fingers", "value": 5, "url": "https://www.psyonic.io/ability-hand", "source_type": "vendor", "quote": "Multi-articulated All 5 fingers flex and extend , and the thumb rotates electrically and manually.", "note": "From the prosthetic product page; the robotics edition is the same hand" }
+      ],
+      "attributes": [
+        { "key": "tactile", "value": "30 force-sensing resistors, 6 per digit", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Touch Sensing 30 force-sensing resistors (6 per digit)" },
+        { "key": "ip_rating", "value": "IP64", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Water Ingress IP64 (Protected against" },
+        { "key": "material", "value": "Carbon-fiber palm", "url": "https://www.universal-robots.com/marketplace/products/01tTt00000BlAFJIA3/", "source_type": "reseller", "quote": "Materials: Carbon-fiber palm" }
+      ],
+      "actuators": [
+        { "label": "brushless DC motors", "where": "fingers and thumb", "count": 6, "url": "https://www.psyonic.io/robots", "source_type": "vendor", "quote": "Torque, velocity, and position control of the 6 brushless DC motors as well as streaming of all 6 encoder values and 30 touch sensor values over BLE, I2C, UART, or RS485." }
+      ],
+      "sensors": [
+        { "part": "sensors/force-sensitive-resistor", "label": "30 force-sensing resistors (6 per digit)", "kind": "tactile", "where": "all five digits", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "source_type": "vendor", "quote": "Touch Sensing 30 force-sensing resistors (6 per digit)" }
+      ],
+      "documents": [
+        { "kind": "datasheet", "title": "Robotics Spec Sheet", "url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf", "format": "pdf", "publisher": "vendor", "page": "https://www.psyonic.io/robots" },
+        { "kind": "manual", "title": "ABILITY-HAND-ICD.pdf", "url": "https://github.com/psyonicinc/ability-hand-api/blob/master/Documentation/ABILITY-HAND-ICD.pdf", "format": "pdf", "publisher": "vendor", "page": "https://www.psyonic.io/robots" },
+        { "kind": "repository", "title": "Ability Hand API", "url": "https://github.com/psyonicinc/ability-hand-api", "format": "repository", "publisher": "vendor", "page": "https://www.psyonic.io/robots" }
+      ],
+      "note": "Robotics edition of the PSYONIC prosthetic hand. PSYONIC's robots page offers 'Book a call' only; availability is from the Universal Robots UR+ marketplace listing (one-time purchase, available in the United States). No public price: Knoxlabs lists it as quote-only and unavailable. Interfaces also include I2C and BLE (not in the schema's list)."
+    },
+
+    {
+      "vendor": "Wonik Robotics", "vendor_slug": "wonik", "model": "Allegro Hand", "variant": "V4",
+      "kind": "dexterous_hand",
+      "product_url": "https://www.allegrohand.com/sub/product/p.php?idx=1",
+      "availability": { "status": "on_sale", "url": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4", "source_type": "reseller", "quote": "Allegro Hand V4 is a four-finger robotic hand designed as a cost-effective platform for grasping, manipulation research, and education. From Original price Current price $ 9,910.00" },
+      "interfaces": { "list": ["can"], "url": "https://www.allegrohand.com/sub/product/p.php?idx=1", "quote": "Communication Type CAN Frequency 333 Hz" },
+      "claims": [
+        { "key": "fingers", "value": 4, "vendor_term": "Number of Fingers", "url": "https://www.allegrohand.com/sub/product/p.php?idx=1", "source_type": "vendor", "quote": "Number of Fingers 3 Fingers + 1 Thumb = 4" },
+        { "key": "actuated_dof", "value": 16, "vendor_term": "Degrees of Freedom", "url": "https://www.allegrohand.com/sub/product/p.php?idx=1", "source_type": "vendor", "quote": "Degrees of Freedom 4 Fingers × 4 = 16 (Active)" },
+        { "key": "mass_g", "value": 1080, "stated_unit": "kg", "converted": true, "vendor_term": "Weight Total", "url": "https://www.allegrohand.com/sub/product/p.php?idx=1", "source_type": "vendor", "quote": "Thumb 0.19 kg Total 1.08 kg" },
+        { "key": "payload_kg", "value": 5, "stated_unit": "kg", "vendor_term": "Payload", "url": "https://www.allegrohand.com/sub/product/p.php?idx=1", "source_type": "vendor", "quote": "Frequency 333 Hz Payload 5 kg" },
+        { "key": "nominal_voltage_v", "value": 24, "stated_unit": "V", "vendor_term": "Power Requirement", "url": "https://www.allegrohand.com/sub/product/p.php?idx=1", "source_type": "vendor", "quote": "Power Requirement 24V / 100W" }
+      ],
+      "attributes": [
+        { "key": "position_sensing", "value": "Potentiometer, 0.002 deg nominal resolution", "url": "https://www.allegrohand.com/sub/product/p.php?idx=1", "source_type": "vendor", "quote": "Joint Resolution Measurement Potentiometer Resolution (nominal) 0.002 deg" }
+      ],
+      "prices": [
+        { "amount": 9910, "currency": "USD", "url": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4", "source_type": "reseller", "seller": "Knoxlabs", "availability": "unknown", "quote": "Current price $ 9,910.00", "note": "Per hand, including provisional import allowance; freight and brokerage separate" }
+      ],
+      "actuators": [
+        { "label": "DC Motor", "where": "each joint", "url": "https://www.allegrohand.com/sub/product/p.php?idx=1", "source_type": "vendor", "quote": "Actuation Type DC Motor Gear Ratio 1:369" }
+      ],
+      "note": "Wonik also lists V5, V5 Plus, V5 Sense, V6 F and V6 V; V4 is the 16-DoF torque-controlled research hand without tactile sensors."
+    },
+
+    {
+      "vendor": "Wonik Robotics", "vendor_slug": "wonik", "model": "Allegro Hand", "variant": "V5 Plus",
+      "kind": "dexterous_hand",
+      "product_url": "https://www.allegrohand.com/sub/product/p.php?idx=4",
+      "availability": { "status": "on_sale", "url": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5-plus", "source_type": "reseller", "quote": "Allegro Hand V5 Plus is a four-finger, 16-DoF robotic hand designed for precise control and stable grasping across varied object shapes. From Original price Current price $ 12,040.00" },
+      "interfaces": { "list": ["can"], "url": "https://www.allegrohand.com/sub/product/p.php?idx=4", "quote": "Communication Type CAN Frequency 500 Hz (CAN)" },
+      "claims": [
+        { "key": "fingers", "value": 4, "vendor_term": "Number of Fingers", "url": "https://www.allegrohand.com/sub/product/p.php?idx=4", "source_type": "vendor", "quote": "Number of Fingers 3 Fingers + 1 Thumb = 4" },
+        { "key": "actuated_dof", "value": 16, "vendor_term": "Degrees of Freedom", "url": "https://www.allegrohand.com/sub/product/p.php?idx=4", "source_type": "vendor", "quote": "Degrees of Freedom 4 Fingers × 4 = 16 (Active)" },
+        { "key": "mass_g", "value": 1024, "stated_unit": "g", "vendor_term": "Weight", "url": "https://www.allegrohand.com/sub/product/p.php?idx=4", "source_type": "vendor", "quote": "Weight 1,024 g" },
+        { "key": "payload_kg", "value": 15, "stated_unit": "kg", "vendor_term": "Payload", "url": "https://www.allegrohand.com/sub/product/p.php?idx=4", "source_type": "vendor", "quote": "Payload 15 kg (depending on the measurement method)" },
+        { "key": "nominal_voltage_v", "value": 24, "stated_unit": "V", "vendor_term": "Power Requirement", "url": "https://www.allegrohand.com/sub/product/p.php?idx=4", "source_type": "vendor", "quote": "Power Requirement 24.0 V / 5.0 A / 120 W" }
+      ],
+      "attributes": [
+        { "key": "tactile", "value": "360° omnidirectional pneumatic tactile sensor on each fingertip", "url": "https://www.allegrohand.com/sub/product/p.php?idx=4", "source_type": "vendor", "quote": "Its key components have been enhanced with the latest technology and are equipped with 360° omnidirectional pneumatic tactile sensors that detect pressure." },
+        { "key": "position_sensing", "value": "0.088 deg joint resolution", "url": "https://www.allegrohand.com/sub/product/p.php?idx=4", "source_type": "vendor", "quote": "Joint Resolution 0.088 deg" }
+      ],
+      "prices": [
+        { "amount": 12040, "currency": "USD", "url": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5-plus", "source_type": "reseller", "seller": "Knoxlabs", "availability": "unknown", "quote": "Current price $ 12,040.00", "note": "Per hand, including provisional import allowance; freight and brokerage separate" }
+      ],
+      "actuators": [
+        { "label": "DC Motor", "where": "each joint", "url": "https://www.allegrohand.com/sub/product/p.php?idx=4", "source_type": "vendor", "quote": "Actuation Type DC Motor Gear Ratio 288.35:1 / 576.7:1 (2 nd joint of the finger excluding the thumb)" }
+      ],
+      "sensors": [
+        { "part": "sensors/tactile-sensor", "label": "360° omnidirectional pressure-sensitive tactile sensor", "kind": "tactile", "where": "each fingertip", "url": "https://www.allegrohand.com/sub/product/p.php?idx=4", "source_type": "vendor", "quote": "A 360° omnidirectional pressure-sensitive tactile sensor in the shape of a finger" }
+      ]
+    },
+
+    {
+      "vendor": "Wonik Robotics", "vendor_slug": "wonik", "model": "Allegro Hand", "variant": "V6 F",
+      "kind": "dexterous_hand",
+      "product_url": "https://www.allegrohand.com/sub/product/p.php?idx=25",
+      "availability": { "status": "on_sale", "url": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v6-f", "source_type": "reseller", "quote": "Allegro Hand V6 F is a five-finger, 20-DoF robotic hand that combines pressure sensing across key contact areas with precise, configurable control. ... Current price $ 16,560.00" },
+      "interfaces": { "list": ["rs485", "ethernet", "modbus_rtu", "modbus_tcp"], "url": "https://www.allegrohand.com/sub/product/p.php?idx=25", "quote": "Communication Interface RS-485, Ethernet Protocol Modbus (RTU, TCP), RS-485 Custom" },
+      "claims": [
+        { "key": "fingers", "value": 5, "vendor_term": "Number of Fingers", "url": "https://www.allegrohand.com/sub/product/p.php?idx=25", "source_type": "vendor", "quote": "Number of Fingers 4 Fingers + 1 Thumb = 5" },
+        { "key": "actuated_dof", "value": 20, "vendor_term": "Degrees of Freedom", "url": "https://www.allegrohand.com/sub/product/p.php?idx=25", "source_type": "vendor", "quote": "Degrees of Freedom 5 Fingers × 4 = 20 (Active)" },
+        { "key": "mass_g", "value": 1150, "stated_unit": "g", "vendor_term": "Weight", "url": "https://www.allegrohand.com/sub/product/p.php?idx=25", "source_type": "vendor", "quote": "Weight 1,150 g" },
+        { "key": "payload_kg", "value": 15, "stated_unit": "kg", "vendor_term": "Payload", "url": "https://www.allegrohand.com/sub/product/p.php?idx=25", "source_type": "vendor", "quote": "Payload Max. 15 kg" },
+        { "key": "nominal_voltage_v", "value": 24, "stated_unit": "V", "vendor_term": "Power Requirement", "url": "https://www.allegrohand.com/sub/product/p.php?idx=25", "source_type": "vendor", "quote": "Power Requirement 24.0 V / 5.0 A / 120 W" }
+      ],
+      "attributes": [
+        { "key": "tactile", "value": "Pressure sensors on the fingertips, finger joints and palm", "url": "https://www.allegrohand.com/sub/product/p.php?idx=25", "source_type": "vendor", "quote": "Pressure sensors are strategically placed on key contact areas, including the Fingertips, Finger Joints, and Palm, to detect various types of contact that occur during grasping and manipulation." },
+        { "key": "position_sensing", "value": "0.088 deg joint resolution", "url": "https://www.allegrohand.com/sub/product/p.php?idx=25", "source_type": "vendor", "quote": "Joint Resolution 0.088 deg" }
+      ],
+      "prices": [
+        { "amount": 16560, "currency": "USD", "url": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v6-f", "source_type": "reseller", "seller": "Knoxlabs", "availability": "unknown", "quote": "Current price $ 16,560.00", "note": "Per hand, including provisional import allowance; freight and brokerage separate" }
+      ],
+      "actuators": [
+        { "label": "DC Motor", "where": "each joint", "url": "https://www.allegrohand.com/sub/product/p.php?idx=25", "source_type": "vendor", "quote": "Actuation Type DC Motor Gear Ratio 288.35:1 Stall Torque 0.92 Nm" }
+      ],
+      "sensors": [
+        { "part": "sensors/tactile-sensor", "label": "Pressure sensors at key contact areas", "kind": "tactile", "where": "fingertips, finger joints and palm", "url": "https://www.allegrohand.com/sub/product/p.php?idx=25", "source_type": "vendor", "quote": "Pressure sensing across key contact areas - the Fingertips, Joints, and Palm" }
+      ]
+    },
+
+    {
+      "vendor": "Linkerbot", "vendor_slug": "linkerbot", "model": "Linker Hand O6", "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://www.linkerbot.cn/",
+      "availability": { "status": "preorder", "url": "https://aifitlab.com/products/linkerbot-linker-hand-o6", "source_type": "reseller", "quote": "LINKERBOT Linker Hand O6 - Linker Hand O6 (Left) / RS-485 Interface / Black is backordered and will ship as soon as it is back in stock." },
+      "drive": { "type": "linkage", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "自由度：6个主自由度 + 5个被动自由度 传动方式：连杆传动 控制接口：CAN/CAN FD/RS485/ECAT", "note": "The reseller page says worm gear transmission" },
+      "interfaces": { "list": ["can", "can_fd", "rs485", "ethercat"], "url": "https://www.linkerbot.cn/", "quote": "自由度：6个主自由度 + 5个被动自由度 传动方式：连杆传动 控制接口：CAN/CAN FD/RS485/ECAT" },
+      "claims": [
+        { "key": "actuated_dof", "value": 6, "vendor_term": "主动自由度", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "6主动自由度+5被动自由度设计，兼具360g超轻自重和50kg超强负载" },
+        { "key": "dof", "value": 11, "vendor_term": "Number of Joints", "url": "https://aifitlab.com/products/linkerbot-linker-hand-o6", "source_type": "reseller", "quote": "Number of Joints 11 (6 Active + 5 Passive)" },
+        { "key": "mass_g", "value": 360, "stated_unit": "g", "vendor_term": "重量", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "重量：360g 最大负载：50kg" },
+        { "key": "mass_g", "value": 370, "stated_unit": "g", "vendor_term": "Weight", "url": "https://aifitlab.com/products/linkerbot-linker-hand-o6", "source_type": "reseller", "quote": "Weight 370g Maximum Load 30kg" },
+        { "key": "payload_kg", "value": 50, "stated_unit": "kg", "vendor_term": "最大负载", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "重量：360g 最大负载：50kg" },
+        { "key": "payload_kg", "value": 30, "stated_unit": "kg", "vendor_term": "Maximum Load", "url": "https://aifitlab.com/products/linkerbot-linker-hand-o6", "source_type": "reseller", "quote": "Weight 370g Maximum Load 30kg" },
+        { "key": "voltage_min_v", "value": 24, "stated_unit": "V", "vendor_term": "工作电压", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "最大负载：50kg 工作电压：24V-48V" },
+        { "key": "voltage_max_v", "value": 48, "stated_unit": "V", "vendor_term": "工作电压", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "最大负载：50kg 工作电压：24V-48V" },
+        { "key": "repeatability_mm", "value": 0.2, "stated_unit": "mm", "vendor_term": "Repeat Positioning Accuracy", "url": "https://aifitlab.com/products/linkerbot-linker-hand-o6", "source_type": "reseller", "quote": "Repeat Positioning Accuracy ±0.2mm" },
+        { "key": "fingertip_force_n", "value": 20, "stated_unit": "N", "vendor_term": "拇指最大指尖力", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "触觉传感器：选配 拇指最大指尖力：20N 四指最大指尖力：25N 五指最大抓握力：70N", "conditions": { "note": "thumb" } },
+        { "key": "fingertip_force_n", "value": 25, "stated_unit": "N", "vendor_term": "四指最大指尖力", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "触觉传感器：选配 拇指最大指尖力：20N 四指最大指尖力：25N 五指最大抓握力：70N", "conditions": { "note": "four fingers" } },
+        { "key": "grip_force_n", "value": 70, "stated_unit": "N", "vendor_term": "五指最大抓握力", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "触觉传感器：选配 拇指最大指尖力：20N 四指最大指尖力：25N 五指最大抓握力：70N" },
+        { "key": "fingertip_force_n", "value": 28, "stated_unit": "N", "vendor_term": "Maximum Thumb Tip Force", "url": "https://aifitlab.com/products/linkerbot-linker-hand-o6", "source_type": "reseller", "quote": "Maximum Thumb Tip Force 28N", "conditions": { "note": "thumb" } },
+        { "key": "fingertip_force_n", "value": 33, "stated_unit": "N", "vendor_term": "Maximum Force of Four Fingers' Tips", "url": "https://aifitlab.com/products/linkerbot-linker-hand-o6", "source_type": "reseller", "quote": "Maximum Force of Four Fingers' Tips 33N", "conditions": { "note": "four fingers" } },
+        { "key": "grip_force_n", "value": 130, "stated_unit": "N", "vendor_term": "Maximum Grip Force of Five Fingers", "url": "https://aifitlab.com/products/linkerbot-linker-hand-o6", "source_type": "reseller", "quote": "Maximum Grip Force of Five Fingers 130N" },
+        { "key": "joint_speed_deg_s", "value": 74.75, "stated_unit": "°/s", "vendor_term": "四指弯曲速度", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "四指弯曲速度：1.30rad/s(74.75°/s)", "conditions": { "note": "four-finger flexion" } },
+        { "key": "joint_speed_deg_s", "value": 38, "stated_unit": "°/s", "vendor_term": "拇指弯曲速度", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "四指弯曲速度：1.30rad/s(74.75°/s) 拇指弯曲速度：0.66rad/s(38°/s)", "conditions": { "note": "thumb flexion" } }
+      ],
+      "attributes": [
+        { "key": "tactile", "value": "Tactile sensors optional", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "重复定位精度：<±0.20mm 触觉传感器：选配 拇指最大指尖力：20N" },
+        { "key": "material", "value": "Aerospace aluminium", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "广泛采用新型航空铝材料，轻量化设计降低臂末端负载" }
+      ],
+      "prices": [
+        { "amount": 1499, "currency": "USD", "url": "https://aifitlab.com/products/linkerbot-linker-hand-o6", "source_type": "reseller", "seller": "AIFITLAB", "availability": "backorder", "quote": "LINKERBOT Linker Hand O6 Regular price $1,499.00" }
+      ],
+      "documents": [
+        { "kind": "manual", "title": "Linker_Hand_O6_Product_Manual.pdf", "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Linker_Hand_O6_Product_Manual-1.pdf?v=1762917228", "format": "pdf", "publisher": "vendor", "page": "https://aifitlab.com/products/linkerbot-linker-hand-o6" }
+      ],
+      "note": "Vendor (linkerbot.cn) and reseller (AIFITLAB) figures differ for weight, payload, forces and transmission; both are kept."
+    },
+
+    {
+      "vendor": "Linkerbot", "vendor_slug": "linkerbot", "model": "Linker Hand L6", "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://www.linkerbot.cn/",
+      "availability": { "status": "preorder", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l6", "source_type": "reseller", "quote": "LINKERBOT Linker Hand L6 - Linker Hand L6 (Left) / RS-485 Interface is backordered and will ship as soon as it is back in stock." },
+      "drive": { "type": "linkage", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "自由度：6个主自由度 + 5个被动自由度 传动方式：连杆传动 控制接口：CAN/RS485 重量：607g", "note": "Fingers are driven by in-house electric cylinders (brushless motor + ball screw) through linkages" },
+      "interfaces": { "list": ["can", "rs485"], "url": "https://www.linkerbot.cn/", "quote": "传动方式：连杆传动 控制接口：CAN/RS485 重量：607g" },
+      "claims": [
+        { "key": "actuated_dof", "value": 6, "vendor_term": "主动自由度", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "6主动自由度+5被动自由度设计，驱控一体化高度集成" },
+        { "key": "dof", "value": 11, "vendor_term": "Number of Joints", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l6", "source_type": "reseller", "quote": "Number of Joints 11 (6 Active + 5 Passive)" },
+        { "key": "mass_g", "value": 607, "stated_unit": "g", "vendor_term": "重量", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "重量：607g 最大负载：28kg" },
+        { "key": "mass_g", "value": 623.5, "stated_unit": "g", "vendor_term": "Weight", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l6", "source_type": "reseller", "quote": "Weight 623.5g Maximum Load 28kg" },
+        { "key": "payload_kg", "value": 28, "stated_unit": "kg", "vendor_term": "最大负载", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "重量：607g 最大负载：28kg" },
+        { "key": "nominal_voltage_v", "value": 24, "stated_unit": "V", "vendor_term": "工作电压", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "工作电压：DC24V±10% 静态电流：0.2A 空载运动平均电流：0.6A 最大电流：5.6A", "note": "DC24V ±10%" },
+        { "key": "peak_current_a", "value": 5.6, "stated_unit": "A", "vendor_term": "最大电流", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "工作电压：DC24V±10% 静态电流：0.2A 空载运动平均电流：0.6A 最大电流：5.6A" },
+        { "key": "peak_current_a", "value": 1.4, "stated_unit": "A", "vendor_term": "Maximum Current", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l6", "source_type": "reseller", "quote": "Maximum Current 1.4A" },
+        { "key": "repeatability_mm", "value": 0.2, "stated_unit": "mm", "vendor_term": "重复定位精度", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "最大电流：5.6A 重复定位精度：<±0.2mm" },
+        { "key": "fingertip_force_n", "value": 12, "stated_unit": "N", "vendor_term": "拇指最大指尖力", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "拇指最大指尖力：12N 四指最大指尖力：15N 五指最大抓握力：50N", "conditions": { "note": "thumb" } },
+        { "key": "fingertip_force_n", "value": 15, "stated_unit": "N", "vendor_term": "四指最大指尖力", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "拇指最大指尖力：12N 四指最大指尖力：15N 五指最大抓握力：50N", "conditions": { "note": "four fingers" } },
+        { "key": "grip_force_n", "value": 50, "stated_unit": "N", "vendor_term": "五指最大抓握力", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "拇指最大指尖力：12N 四指最大指尖力：15N 五指最大抓握力：50N" },
+        { "key": "fingertip_force_n", "value": 10, "stated_unit": "N", "vendor_term": "Maximum Tip Force of Thumb", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l6", "source_type": "reseller", "quote": "Maximum Tip Force of Thumb 10N", "conditions": { "note": "thumb" } },
+        { "key": "fingertip_force_n", "value": 8, "stated_unit": "N", "vendor_term": "Maximum Tip Force of Four Fingers", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l6", "source_type": "reseller", "quote": "Maximum Tip Force of Four Fingers 8N", "conditions": { "note": "four fingers" } },
+        { "key": "joint_speed_deg_s", "value": 201, "stated_unit": "°/s", "vendor_term": "四指弯曲速度", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "四指弯曲速度：3.5rad/s(201°/s)", "conditions": { "note": "four-finger flexion" } },
+        { "key": "joint_speed_deg_s", "value": 131, "stated_unit": "°/s", "vendor_term": "拇指弯曲速度", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "拇指弯曲速度：2.28rad/s(131°/s)", "conditions": { "note": "thumb flexion" } }
+      ],
+      "prices": [
+        { "amount": 3999, "currency": "USD", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l6", "source_type": "reseller", "seller": "AIFITLAB", "availability": "backorder", "quote": "LINKERBOT Linker Hand L6 Regular price $3,999.00" }
+      ],
+      "actuators": [
+        { "label": "自研超强电缸 (in-house electric cylinder: brushless motor + ball screw)", "where": "finger drives", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "自研超强电缸采用“无刷电机+滚珠丝杠”方案，驱动效率高达90%，丝杠末端推力可达200N" }
+      ],
+      "documents": [
+        { "kind": "manual", "title": "Linker_Hand_L6_Product_Manual.pdf", "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Linker_Hand_L6_Product_Manual.pdf?v=1762950330", "format": "pdf", "publisher": "vendor", "page": "https://aifitlab.com/products/linkerbot-linker-hand-l6" }
+      ],
+      "note": "Vendor (linkerbot.cn) and reseller (AIFITLAB) figures differ for weight, current and forces; both are kept."
+    },
+
+    {
+      "vendor": "Linkerbot", "vendor_slug": "linkerbot", "model": "Linker Hand L20", "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://www.linkerbot.cn/",
+      "availability": { "status": "preorder", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l20", "source_type": "reseller", "quote": "LINKERBOT Linker Hand L20 - Linker Hand L20 (Left) / RS-485 Interface is backordered and will ship as soon as it is back in stock." },
+      "drive": { "type": "linkage", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "自由度：16个主自由度 + 5个被动自由度 传动方式：连杆传动 驱动方式：自研关节模块" },
+      "interfaces": { "list": ["can", "rs485"], "url": "https://www.linkerbot.cn/", "quote": "驱动方式：自研关节模块 控制接口：CAN/RS485 重量：≈1200g" },
+      "claims": [
+        { "key": "dof", "value": 21, "vendor_term": "自由度", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "21个自由度融合高性能无刷电机与精密滚珠丝杠，全手装备自研电机近20个" },
+        { "key": "actuated_dof", "value": 16, "vendor_term": "Number of Joints (Active)", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l20", "source_type": "reseller", "quote": "Number of Joints 21 (16 Active + 5 Passive)" },
+        { "key": "mass_g", "value": 1200, "stated_unit": "g", "vendor_term": "重量", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "重量：≈1200g 最大负载：20kg", "note": "approximate (≈)" },
+        { "key": "mass_g", "value": 1100, "stated_unit": "g", "vendor_term": "Weight", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l20", "source_type": "reseller", "quote": "Weight 1100g Maximum Load 10kg" },
+        { "key": "payload_kg", "value": 20, "stated_unit": "kg", "vendor_term": "最大负载", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "重量：≈1200g 最大负载：20kg" },
+        { "key": "payload_kg", "value": 10, "stated_unit": "kg", "vendor_term": "Maximum Load", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l20", "source_type": "reseller", "quote": "Weight 1100g Maximum Load 10kg" },
+        { "key": "voltage_min_v", "value": 24, "stated_unit": "V", "vendor_term": "工作电压", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "最大负载：20kg 工作电压：DC 24V—48V" },
+        { "key": "voltage_max_v", "value": 48, "stated_unit": "V", "vendor_term": "工作电压", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "最大负载：20kg 工作电压：DC 24V—48V" },
+        { "key": "peak_current_a", "value": 1.8, "stated_unit": "A", "vendor_term": "最大电流", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "静态电流：0.3A 空载运动平均电流：0.4A 最大电流：1.8A" },
+        { "key": "fingertip_force_n", "value": 15, "stated_unit": "N", "vendor_term": "拇指最大指尖力", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "拇指最大指尖力：15N 四指最大指尖力：20N 五指最大抓握力：100N", "conditions": { "note": "thumb" } },
+        { "key": "fingertip_force_n", "value": 20, "stated_unit": "N", "vendor_term": "四指最大指尖力", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "拇指最大指尖力：15N 四指最大指尖力：20N 五指最大抓握力：100N", "conditions": { "note": "four fingers" } },
+        { "key": "grip_force_n", "value": 100, "stated_unit": "N", "vendor_term": "五指最大抓握力", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "拇指最大指尖力：15N 四指最大指尖力：20N 五指最大抓握力：100N" },
+        { "key": "fingertip_force_n", "value": 18, "stated_unit": "N", "vendor_term": "Maximum Tip Force of Thumb", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l20", "source_type": "reseller", "quote": "Maximum Tip Force of Thumb 18N", "conditions": { "note": "thumb" } },
+        { "key": "closing_time_s", "value": 1.2, "stated_unit": "s", "vendor_term": "Opening and closing time", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l20", "source_type": "reseller", "quote": "Opening and closing time 1.2s" },
+        { "key": "joint_speed_deg_s", "value": 200.47, "stated_unit": "°/s", "vendor_term": "四指弯曲速度", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "四指弯曲速度：3.5rad/s(200.47°/s)", "conditions": { "note": "four-finger flexion" } },
+        { "key": "joint_speed_deg_s", "value": 87.36, "stated_unit": "°/s", "vendor_term": "拇指弯曲速度", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "拇指弯曲速度：1.52rad/s(87.36°/s)", "conditions": { "note": "thumb flexion" } }
+      ],
+      "prices": [
+        { "amount": 9999, "currency": "USD", "url": "https://aifitlab.com/products/linkerbot-linker-hand-l20", "source_type": "reseller", "seller": "AIFITLAB", "availability": "backorder", "quote": "LINKERBOT Linker Hand L20 Regular price $9,999.00" }
+      ],
+      "actuators": [
+        { "label": "自研电机 (in-house brushless motors with ball screws)", "where": "joint modules", "url": "https://www.linkerbot.cn/", "source_type": "vendor", "quote": "21个自由度融合高性能无刷电机与精密滚珠丝杠，全手装备自研电机近20个" }
+      ],
+      "documents": [
+        { "kind": "manual", "title": "Linker_Hand_L20_Product_Manual.pdf", "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Linker_Hand_L20_Product_Manual-1.pdf?v=1774931741", "format": "pdf", "publisher": "vendor", "page": "https://aifitlab.com/products/linkerbot-linker-hand-l20" }
+      ],
+      "note": "Vendor (linkerbot.cn) and reseller (AIFITLAB) figures differ for weight, payload and forces; both are kept. The vendor says the hand carries nearly 20 in-house motors (近20个), so no exact count is recorded."
+    },
+
+    {
+      "vendor": "BrainCo", "vendor_slug": "brainco", "model": "Revo 2", "variant": "Basic",
+      "kind": "dexterous_hand",
+      "product_url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html",
+      "availability": { "status": "on_sale", "url": "https://www.knoxlabs.com/products/brainco-revo2-basic-dexterous-hands", "source_type": "reseller", "quote": "BrainCo Revo2 Basic Dexterous Hand By ... Current price $ 8,999.99" },
+      "interfaces": { "list": ["rs485", "can_fd"], "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "quote": "The basic version of the second-generation hand can communicate and control via the 485 or CAN FD communication interface." },
+      "claims": [
+        { "key": "dof", "value": 11, "vendor_term": "degree of freedom", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "It provides 6 active joints and 11 degrees of freedom" },
+        { "key": "actuated_dof", "value": 6, "vendor_term": "active joints", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "It provides 6 active joints and 11 degrees of freedom" },
+        { "key": "mass_g", "value": 383, "stated_unit": "g", "vendor_term": "Weight", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Weight 383 g Height (from the base of the palm to the tip of the middle finger) 160 mm" },
+        { "key": "length_mm", "value": 160, "stated_unit": "mm", "vendor_term": "Height (from the base of the palm to the tip of the middle finger)", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Weight 383 g Height (from the base of the palm to the tip of the middle finger) 160 mm" },
+        { "key": "grip_force_n", "value": 50, "stated_unit": "N", "vendor_term": "Full fist grip force", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Full fist grip force ≥50N", "note": "at least (≥)" },
+        { "key": "fingertip_force_n", "value": 15, "stated_unit": "N", "vendor_term": "Pinch force", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Pinch force ≥15N", "conditions": { "note": "pinch" }, "note": "at least (≥)" },
+        { "key": "payload_kg", "value": 20, "stated_unit": "kg", "vendor_term": "Max Payload", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Max Payload ≥20kg" },
+        { "key": "closing_time_s", "value": 0.65, "stated_unit": "s", "vendor_term": "Flexion/Extension Speed", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Flexion/Extension Speed ≤0.65s" },
+        { "key": "voltage_min_v", "value": 12, "stated_unit": "V", "vendor_term": "Supply voltage", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Supply voltage 12-28V 12-64V 12-64V", "note": "Table columns are BASIC, PRO, TOUCH; the first value is BASIC" },
+        { "key": "voltage_max_v", "value": 28, "stated_unit": "V", "vendor_term": "Supply voltage", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Supply voltage 12-28V 12-64V 12-64V", "note": "Table columns are BASIC, PRO, TOUCH; the first value is BASIC" },
+        { "key": "peak_current_a", "value": 4.6, "stated_unit": "A", "vendor_term": "Maximum Current", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Maximum Current 4.6 A @24V 4.65A @24V 4.65A @24V", "conditions": { "voltage_v": 24 }, "note": "Table columns are BASIC, PRO, TOUCH; the first value is BASIC" }
+      ],
+      "attributes": [
+        { "key": "tactile", "value": "None on the Basic edition (the Touch edition adds fingertip tactile sensing)", "url": "https://www.knoxlabs.com/products/brainco-revo2-basic-dexterous-hands", "source_type": "reseller", "quote": "Need fingertip tactile sensing? See Revo2 Touch." },
+        { "key": "position_sensing", "value": "0.1° repetitive control precision", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Repetitive control precision 0.1° 0.1° 0.1°" }
+      ],
+      "prices": [
+        { "amount": 8999.99, "currency": "USD", "url": "https://www.knoxlabs.com/products/brainco-revo2-basic-dexterous-hands", "source_type": "reseller", "seller": "Knoxlabs", "availability": "unknown", "quote": "Current price $ 8,999.99", "note": "Per hand; US freight and customs of $2,220 per hand added at checkout" }
+      ],
+      "actuators": [
+        { "label": "coreless motors", "where": "6 active joints", "count": 6, "url": "https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo-2-Product-Manual-V2.1EN.pdf", "source_type": "vendor", "quote": "Revo 2 Dexterous Hand features 6 built-in coreless-motors, 6 active joints, and 11 degrees of freedom (DoF)." }
+      ],
+      "documents": [
+        { "kind": "manual", "title": "Product Manual (PDF)", "url": "https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo-2-Product-Manual-V2.1EN.pdf", "format": "pdf", "publisher": "vendor", "page": "https://brainco.tech/docs/revolimb-hand/en/revo2/download.html" },
+        { "kind": "repository", "title": "Stark SDK Repo", "url": "https://github.com/BrainCoTech/brainco-hand-sdk", "format": "repository", "publisher": "vendor", "page": "https://brainco.tech/docs/revolimb-hand/en/revo2/download.html" },
+        { "kind": "model", "title": "ROS 2 URDF", "url": "https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo2_URDF_Description_ROS2.zip", "format": "urdf", "publisher": "vendor", "page": "https://brainco.tech/docs/revolimb-hand/en/revo2/download.html" },
+        { "kind": "model", "title": "MuJoCo XML Model", "url": "https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo2_xml.zip", "format": "mjcf", "publisher": "vendor", "page": "https://brainco.tech/docs/revolimb-hand/en/revo2/download.html" }
+      ],
+      "note": "Revo 2 comes in Basic, Pro and Touch editions (version codes XRL/XRR, XEL/XER, XTL/XTR). Pro (adds EtherCAT, no tactile) has no record here: no seller listing was found."
+    },
+
+    {
+      "vendor": "BrainCo", "vendor_slug": "brainco", "model": "Revo 2", "variant": "Touch",
+      "kind": "dexterous_hand",
+      "product_url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html",
+      "availability": { "status": "on_sale", "url": "https://www.knoxlabs.com/products/brainco-revo2-touch-dexterous-hand", "source_type": "reseller", "quote": "Robotic Hand BrainCo Revo2 Touch Dexterous Hand By ... Current price $ 14,999.99" },
+      "interfaces": { "list": ["rs485", "can_fd", "ethercat"], "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "quote": "The second generation hand advanced version and tactile version support three communication interfaces: 485/CAN FD/EtherCAT for communication and control" },
+      "claims": [
+        { "key": "dof", "value": 11, "vendor_term": "degree of freedom", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "It provides 6 active joints and 11 degrees of freedom" },
+        { "key": "actuated_dof", "value": 6, "vendor_term": "active joints", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "It provides 6 active joints and 11 degrees of freedom" },
+        { "key": "mass_g", "value": 383, "stated_unit": "g", "vendor_term": "Weight", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Weight 383 g Height (from the base of the palm to the tip of the middle finger) 160 mm", "note": "The table gives one weight for all three editions" },
+        { "key": "length_mm", "value": 160, "stated_unit": "mm", "vendor_term": "Height (from the base of the palm to the tip of the middle finger)", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Weight 383 g Height (from the base of the palm to the tip of the middle finger) 160 mm" },
+        { "key": "grip_force_n", "value": 50, "stated_unit": "N", "vendor_term": "Full fist grip force", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Full fist grip force ≥50N", "note": "at least (≥)" },
+        { "key": "fingertip_force_n", "value": 15, "stated_unit": "N", "vendor_term": "Pinch force", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Pinch force ≥15N", "conditions": { "note": "pinch" }, "note": "at least (≥)" },
+        { "key": "payload_kg", "value": 20, "stated_unit": "kg", "vendor_term": "Max Payload", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Max Payload ≥20kg" },
+        { "key": "closing_time_s", "value": 0.65, "stated_unit": "s", "vendor_term": "Flexion/Extension Speed", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Flexion/Extension Speed ≤0.65s" },
+        { "key": "voltage_min_v", "value": 12, "stated_unit": "V", "vendor_term": "Supply voltage", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Supply voltage 12-28V 12-64V 12-64V", "note": "Table columns are BASIC, PRO, TOUCH; the third value is TOUCH" },
+        { "key": "voltage_max_v", "value": 64, "stated_unit": "V", "vendor_term": "Supply voltage", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Supply voltage 12-28V 12-64V 12-64V", "note": "Table columns are BASIC, PRO, TOUCH; the third value is TOUCH" },
+        { "key": "peak_current_a", "value": 4.65, "stated_unit": "A", "vendor_term": "Maximum Current", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Maximum Current 4.6 A @24V 4.65A @24V 4.65A @24V", "conditions": { "voltage_v": 24 }, "note": "Table columns are BASIC, PRO, TOUCH; the third value is TOUCH" }
+      ],
+      "attributes": [
+        { "key": "tactile", "value": "Multi-dimensional fingertip tactile module; capacitive (six channels per finger, 3D force and proximity) or piezoresistive (9 sampling points per finger) versions", "url": "https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo-2-Product-Manual-V2.1EN.pdf", "source_type": "vendor", "quote": "each finger collects data through six channels, outputting a set of three-dimensional force and proximity force measurements" },
+        { "key": "position_sensing", "value": "0.1° repetitive control precision", "url": "https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html", "source_type": "vendor", "quote": "Repetitive control precision 0.1° 0.1° 0.1°" }
+      ],
+      "prices": [
+        { "amount": 14999.99, "currency": "USD", "url": "https://www.knoxlabs.com/products/brainco-revo2-touch-dexterous-hand", "source_type": "reseller", "seller": "Knoxlabs", "availability": "unknown", "quote": "Current price $ 14,999.99", "note": "Per hand; US freight and customs of $2,220 per hand added at checkout" }
+      ],
+      "actuators": [
+        { "label": "coreless motors", "where": "6 active joints", "count": 6, "url": "https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo-2-Product-Manual-V2.1EN.pdf", "source_type": "vendor", "quote": "Revo 2 Dexterous Hand features 6 built-in coreless-motors, 6 active joints, and 11 degrees of freedom (DoF)." }
+      ],
+      "sensors": [
+        { "part": "sensors/tactile-sensor", "label": "capacitive tactile sensor", "kind": "tactile", "where": "each fingertip", "url": "https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo-2-Product-Manual-V2.1EN.pdf", "source_type": "vendor", "quote": "The fingertips of the capacitive Revo 2 Tactile Dexterous Hand are each equipped with a capacitive tactile sensor." },
+        { "part": "sensors/tactile-sensor", "label": "piezoresistive sensor, 9 sampling points per finger", "kind": "tactile", "where": "finger surface, fingertip to finger base", "url": "https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo-2-Product-Manual-V2.1EN.pdf", "source_type": "vendor", "quote": "The Piezoresistive Revo 2 Tactile Dexterous Hand is equipped with 9 sampling points on each finger, distributed along the direction from the fingertip to the finger base." }
+      ],
+      "documents": [
+        { "kind": "manual", "title": "Product Manual (PDF)", "url": "https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo-2-Product-Manual-V2.1EN.pdf", "format": "pdf", "publisher": "vendor", "page": "https://brainco.tech/docs/revolimb-hand/en/revo2/download.html" },
+        { "kind": "repository", "title": "Stark SDK Repo", "url": "https://github.com/BrainCoTech/brainco-hand-sdk", "format": "repository", "publisher": "vendor", "page": "https://brainco.tech/docs/revolimb-hand/en/revo2/download.html" },
+        { "kind": "model", "title": "ROS 2 URDF", "url": "https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo2_URDF_Description_ROS2.zip", "format": "urdf", "publisher": "vendor", "page": "https://brainco.tech/docs/revolimb-hand/en/revo2/download.html" },
+        { "kind": "model", "title": "MuJoCo XML Model", "url": "https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo2_xml.zip", "format": "mjcf", "publisher": "vendor", "page": "https://brainco.tech/docs/revolimb-hand/en/revo2/download.html" }
+      ],
+      "note": "Touch edition of Revo 2. The manual describes capacitive and piezoresistive tactile versions; the seller listing does not say which one it ships."
+    },
+
+    {
+      "vendor": "Tesollo", "vendor_slug": "tesollo", "model": "DG-5F-M", "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://www.tesollo.com/products/grippers/dg-5f-m",
+      "availability": { "status": "on_sale", "url": "https://unchainedrobotics.de/en/products/end-of-arm-effectors/grippers/finger-grippers/tesollo-dg-5f-m", "source_type": "reseller", "quote": "ROI Calculator €14,000.00 excl. VAT. Add to cart Get a Quote" },
+      "interfaces": { "list": ["modbus_rtu", "modbus_tcp", "ethernet"], "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "quote": "Communication Modbus (RTU, TCP), Ethernet (TCP/IP)" },
+      "claims": [
+        { "key": "fingers", "value": 5, "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "A 20-DoF, 5-finger anthropomorphic robotic hand with high-torque actuation" },
+        { "key": "dof", "value": 20, "vendor_term": "Degrees of Freedom", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Degrees of Freedom 20 DoF (4 DoF per finger)" },
+        { "key": "actuated_dof", "value": 20, "vendor_term": "fully actuated", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "The DG-5F-M is a fully actuated, 5-finger anthropomorphic robotic hand with 20 degrees of freedom (DoF)" },
+        { "key": "mass_g", "value": 1763, "stated_unit": "g", "vendor_term": "Weight", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Weight 1,763 g" },
+        { "key": "payload_kg", "value": 20, "stated_unit": "kg", "vendor_term": "Envelop Payload (Rated / Max)", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Envelop Payload (Rated / Max) : 10 / 20 kg", "conditions": { "note": "enveloping grasp, max" } },
+        { "key": "payload_kg", "value": 10, "stated_unit": "kg", "vendor_term": "Envelop Payload (Rated / Max)", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Envelop Payload (Rated / Max) : 10 / 20 kg", "conditions": { "note": "enveloping grasp, rated" } },
+        { "key": "payload_kg", "value": 5, "stated_unit": "kg", "vendor_term": "Pinching Payload (Rated / Max)", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Pinching Payload (Rated / Max) : 2.5 / 5 kg", "conditions": { "note": "pinch, max" } },
+        { "key": "nominal_voltage_v", "value": 24, "stated_unit": "V", "vendor_term": "Input Voltage", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Input Voltage 24 V Max. Current Consumption Max. 10 A" },
+        { "key": "peak_current_a", "value": 10, "stated_unit": "A", "vendor_term": "Max. Current Consumption", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Input Voltage 24 V Max. Current Consumption Max. 10 A" }
+      ],
+      "attributes": [
+        { "key": "position_sensing", "value": "Absolute encoder", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Control Frequency 250 Hz Encoder Absolute Encoder" },
+        { "key": "tactile", "value": "Optional fingertip tactile sensors (also optional 6-axis F/T or 3-axis force fingertips)", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Optional 6-axis F/T, 3-axis force, and tactile sensors can be integrated at the fingertips according to application requirements." }
+      ],
+      "prices": [
+        { "amount": 14000, "currency": "EUR", "url": "https://unchainedrobotics.de/en/products/end-of-arm-effectors/grippers/finger-grippers/tesollo-dg-5f-m", "source_type": "reseller", "seller": "Unchained Robotics", "quote": "€14,000.00 excl. VAT.", "note": "Excluding VAT" }
+      ],
+      "actuators": [
+        { "label": "integrated actuator", "where": "each joint", "count": 20, "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Each of the 20 joints is driven by its own integrated actuator, enabling fully independent joint control without inter-joint mechanical coupling." }
+      ],
+      "sensors": [
+        { "part": "sensors/force-torque-sensor", "label": "Fingertip Sensor (6-axis F/T Sensor)", "kind": "force_torque", "where": "fingertips (optional)", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Fingertip Sensor (6-axis F/T Sensor)" },
+        { "label": "Fingertip Sensor (3-axis Force Sensor)", "kind": "force", "where": "fingertips (optional)", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Fingertip Sensor (3-axis Force Sensor)" },
+        { "part": "sensors/tactile-sensor", "label": "Fingertip Sensor (Tactile Sensor)", "kind": "tactile", "where": "fingertips (optional)", "url": "https://www.tesollo.com/products/grippers/dg-5f-m", "source_type": "vendor", "quote": "Fingertip Sensor (Tactile Sensor)" }
+      ],
+      "documents": [
+        { "kind": "manual", "title": "DG-5F-M Hardware User Manual (v2.0.0)", "url": "https://cdn.tesollo.com/site/docs/2026/08/738c9abb-7714-4abf-bd38-4e6734cd544b.pdf", "format": "pdf", "publisher": "vendor", "page": "https://www.tesollo.com/products/grippers/dg-5f-m" },
+        { "kind": "model", "title": "Robot Models – URDF, USD, XML", "url": "https://github.com/tesollodelto/tesollo_model", "format": "repository", "publisher": "vendor", "page": "https://www.tesollo.com/products/grippers/dg-5f-m" }
+      ],
+      "note": "A Short Wrist version is also offered. Tesollo's own page has 'Contact sales' only; price and availability are from Unchained Robotics (Germany)."
+    },
+
+    {
+      "vendor": "Tesollo", "vendor_slug": "tesollo", "model": "DG-5F-S", "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://www.tesollo.com/products/grippers/dg-5f-s",
+      "availability": { "status": "on_sale", "url": "https://unchainedrobotics.de/en/products/end-of-arm-effectors/grippers/finger-grippers/tesollo-dg-5f-s", "source_type": "reseller", "quote": "ROI Calculator €5,950.00 - €6,950.00 excl. VAT. Add to cart Get a Quote" },
+      "interfaces": { "list": ["ethernet", "modbus_tcp"], "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "quote": "Communication Ethernet (TCP/IP), Modbus (TCP)" },
+      "claims": [
+        { "key": "dof", "value": 20, "vendor_term": "Degrees of Freedom", "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "Degrees of Freedom 20 DoF (4 DoF per finger)" },
+        { "key": "actuated_dof", "value": 20, "vendor_term": "joints driven by integrated actuators", "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "Each of the 20 joints is driven by its own integrated actuator, enabling fully independent joint control without inter-joint mechanical coupling. This architecture supports precise finger-by-finger motion" },
+        { "key": "mass_g", "value": 880, "stated_unit": "g", "vendor_term": "Weight", "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "Weight 880 g" },
+        { "key": "payload_kg", "value": 12, "stated_unit": "kg", "vendor_term": "Enveloping payload (rated / max)", "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "Enveloping payload (rated / max): 7 / 12 kg", "conditions": { "note": "enveloping grasp, max" } },
+        { "key": "payload_kg", "value": 7, "stated_unit": "kg", "vendor_term": "Enveloping payload (rated / max)", "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "Enveloping payload (rated / max): 7 / 12 kg", "conditions": { "note": "enveloping grasp, rated" } },
+        { "key": "payload_kg", "value": 2, "stated_unit": "kg", "vendor_term": "Pinching payload (rated / max)", "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "Pinching payload (rated / max): 1 / 2 kg", "conditions": { "note": "pinch, max" } },
+        { "key": "nominal_voltage_v", "value": 24, "stated_unit": "V", "vendor_term": "Input Voltage", "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "Input Voltage 24 V Max. Current Consumption Max. 10 A" },
+        { "key": "peak_current_a", "value": 10, "stated_unit": "A", "vendor_term": "Max. Current Consumption", "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "Input Voltage 24 V Max. Current Consumption Max. 10 A" }
+      ],
+      "attributes": [
+        { "key": "position_sensing", "value": "Absolute encoder", "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "Control Frequency 500 Hz Encoder Absolute Encoder" },
+        { "key": "tactile", "value": "Optional fingertip tactile sensors", "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "The DG-5F-S offers optional fingertip tactile sensors and a compact five-finger, 15-degree-of-freedom (DoF) configuration" }
+      ],
+      "prices": [
+        { "amount": 5950, "currency": "EUR", "url": "https://unchainedrobotics.de/en/products/end-of-arm-effectors/grippers/finger-grippers/tesollo-dg-5f-s", "source_type": "reseller", "seller": "Unchained Robotics", "quote": "€5,950.00 - €6,950.00 excl. VAT.", "note": "Lowest price of a €5,950–€6,950 range across configurations; excluding VAT" }
+      ],
+      "actuators": [
+        { "label": "integrated actuator", "where": "each joint", "count": 20, "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "Each of the 20 joints is driven by its own integrated actuator, enabling fully independent joint control without inter-joint mechanical coupling. This architecture supports precise finger-by-finger motion" }
+      ],
+      "sensors": [
+        { "part": "sensors/tactile-sensor", "label": "Fingertip Sensor (Tactile Sensor)", "kind": "tactile", "where": "fingertips (optional)", "url": "https://www.tesollo.com/products/grippers/dg-5f-s", "source_type": "vendor", "quote": "The tactile sensors support contact sensing and grasping research, while the compact configuration is suitable for platforms that require a smaller robotic hand." }
+      ],
+      "documents": [
+        { "kind": "model", "title": "Robot Models – URDF, USD, XML", "url": "https://github.com/tesollodelto/tesollo_model", "format": "repository", "publisher": "vendor", "page": "https://www.tesollo.com/products/grippers/dg-5f-s" }
+      ],
+      "note": "A compact 5-finger / 15-DoF configuration is optional. Tesollo's own page has 'Contact sales' only; price and availability are from Unchained Robotics (Germany)."
+    },
+
+    {
+      "vendor": "RobotEra", "vendor_slug": "robotera", "model": "XHAND1", "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://aifitlab.com/products/robotera-xhand-1",
+      "availability": { "status": "preorder", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "ROBOTERA XHAND 1 - XHAND 1 (With Tactile Sensor) / Left is backordered and will ship as soon as it is back in stock." },
+      "drive": { "type": "geared", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Thumb Actuation/Transmission 3 gear-driven force-controlled joint module Four-finger Actuation/Transmission 9 gear-driven force-controlled joint module", "note": "RobotEra calls it 'full direct-drive': a geared joint module at every joint, no linkages or tendons" },
+      "interfaces": { "list": ["rs485", "ethercat"], "url": "https://aifitlab.com/products/robotera-xhand-1", "quote": "Communication Interface RS485(USB), EtherCAT" },
+      "claims": [
+        { "key": "actuated_dof", "value": 12, "vendor_term": "Active DoF (Total)", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Active DoF (Total) 12 Passive DOF (Total) 0" },
+        { "key": "dof", "value": 12, "vendor_term": "fully active DoF in total", "url": "https://cdn.robotshop.com/media/E/ERA/RB-Era-01/pdf/robotera-xhand1-brochure.pdf", "source_type": "reseller", "quote": "12 fully active DoF in total", "note": "RobotEra brochure hosted by RobotShop; no passive joints" },
+        { "key": "mass_g", "value": 1100, "stated_unit": "g", "vendor_term": "Weight", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Weight 1100 g" },
+        { "key": "length_mm", "value": 191, "stated_unit": "mm", "vendor_term": "Dimensions (L x W x T)", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Dimensions (L x W x T) 191 mm x 94 mm x 47 mm" },
+        { "key": "width_mm", "value": 94, "stated_unit": "mm", "vendor_term": "Dimensions (L x W x T)", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Dimensions (L x W x T) 191 mm x 94 mm x 47 mm" },
+        { "key": "height_mm", "value": 47, "stated_unit": "mm", "vendor_term": "Dimensions (L x W x T)", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Dimensions (L x W x T) 191 mm x 94 mm x 47 mm" },
+        { "key": "fingertip_force_n", "value": 15, "stated_unit": "N", "vendor_term": "Fingertip Force", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Fingertip Force 15N" },
+        { "key": "grip_force_n", "value": 80, "stated_unit": "N", "vendor_term": "Maximum Grip Strength (whole hand)", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Maximum Grip Strength (whole hand) 80N" },
+        { "key": "payload_kg", "value": 25, "stated_unit": "kg", "vendor_term": "Maximum Grasp Weight (palm up)", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Maximum Grasp Weight (palm up) 25 Kg", "conditions": { "note": "palm up" } },
+        { "key": "payload_kg", "value": 16, "stated_unit": "kg", "vendor_term": "Maximum Grasp Weight (palm left)", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Maximum Grasp Weight (palm left) 16 Kg", "conditions": { "note": "palm sideways" } },
+        { "key": "voltage_min_v", "value": 24, "stated_unit": "V", "vendor_term": "Working Voltage", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Working Voltage 24V ~ 72V" },
+        { "key": "voltage_max_v", "value": 72, "stated_unit": "V", "vendor_term": "Working Voltage", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Working Voltage 24V ~ 72V" },
+        { "key": "peak_current_a", "value": 2.5, "stated_unit": "A", "vendor_term": "Maximum Current", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Maximum Current 2.5A@48V,120W", "conditions": { "voltage_v": 48 } }
+      ],
+      "attributes": [
+        { "key": "tactile", "value": "270° wraparound 3D tactile array on each of the five fingertips (12x10 per fingertip), sensing 3D force including tangential X and Y", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Tactile Resolution (whole hand) 12x10 (270° encircling per fingertip) x 5 Tactile Sensing Dimensions Three-dimensional force sensing (Including tangential forces X and Y)" }
+      ],
+      "prices": [
+        { "amount": 16800, "currency": "USD", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "seller": "AIFITLAB", "availability": "backorder", "quote": "ROBOTERA XHAND 1 Regular price $16,800.00", "note": "XHAND 1 with tactile sensor, left hand (the default selection)" }
+      ],
+      "actuators": [
+        { "label": "gear-driven force-controlled joint module", "where": "thumb", "count": 3, "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Thumb Actuation/Transmission 3 gear-driven force-controlled joint module" },
+        { "label": "gear-driven force-controlled joint module", "where": "four fingers", "count": 9, "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Four-finger Actuation/Transmission 9 gear-driven force-controlled joint module" }
+      ],
+      "sensors": [
+        { "part": "sensors/tactile-sensor", "label": "270° three-dimensional encircling tactile array sensors", "kind": "tactile", "where": "five fingertips", "url": "https://aifitlab.com/products/robotera-xhand-1", "source_type": "reseller", "quote": "Number Of Tactile Sensors Five 270° three-dimensional encircling tactile array sensors on five fingertips" }
+      ],
+      "documents": [
+        { "kind": "manual", "title": "X-Hand_1_Product_Manual_1.0.pdf", "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/X-Hand_1_Product_Manual_1.0.pdf?v=1759911652", "format": "pdf", "publisher": "vendor", "page": "https://aifitlab.com/products/robotera-xhand-1" },
+        { "kind": "model", "title": "MH2.25_right_stp.zip", "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/MH2.25_right_stp.zip?v=1759911985", "format": "step", "publisher": "vendor", "page": "https://aifitlab.com/products/robotera-xhand-1" }
+      ],
+      "aliases": ["XHAND 1", "XHand-1"],
+      "note": "RobotEra's site is rendered by JavaScript and could not be read; values are from the AIFITLAB listing and RobotEra's brochure. The listing also sells a version without tactile sensors and an XHAND Lite."
+    },
+
+    {
+      "vendor": "AgiBot", "vendor_slug": "agibot", "model": "OmniHand 3", "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://store.agibot.com/products/omnihand-2025-w-tactile",
+      "availability": { "status": "on_sale", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "AGIBOT OmniHand 3 Sale price $6,599.00 USD" },
+      "drive": { "type": "linkage", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Transmission Linkage mechanism Drive Method Motor + Gear" },
+      "interfaces": { "list": ["can_fd", "rs485"], "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "quote": "Communication Interface CANFD/RS485" },
+      "claims": [
+        { "key": "mass_g", "value": 550, "stated_unit": "g", "vendor_term": "Weight", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Weight ≤ 550g Size 180 × 85 × 38.5 mm", "note": "at most (≤)" },
+        { "key": "length_mm", "value": 180, "stated_unit": "mm", "vendor_term": "Size", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Weight ≤ 550g Size 180 × 85 × 38.5 mm" },
+        { "key": "width_mm", "value": 85, "stated_unit": "mm", "vendor_term": "Size", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Weight ≤ 550g Size 180 × 85 × 38.5 mm" },
+        { "key": "height_mm", "value": 38.5, "stated_unit": "mm", "vendor_term": "Size", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Weight ≤ 550g Size 180 × 85 × 38.5 mm" },
+        { "key": "actuated_dof", "value": 10, "vendor_term": "Active DoF", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Active DoF 10 Total DoF 16" },
+        { "key": "dof", "value": 16, "vendor_term": "Total DoF", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Active DoF 10 Total DoF 16" },
+        { "key": "closing_time_s", "value": 0.7, "stated_unit": "s", "vendor_term": "Minimum Closing Time (typ.)", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Minimum Closing Time (typ.) 0.7s" },
+        { "key": "repeatability_mm", "value": 0.5, "stated_unit": "mm", "vendor_term": "Finger Reposition Accuracy (typ.)", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Finger Reposition Accuracy (typ.) 0.5mm" },
+        { "key": "fingertip_force_n", "value": 5, "stated_unit": "N", "vendor_term": "Max Fingertip Force (typ.)", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Max Fingertip Force (typ.) 5N" },
+        { "key": "nominal_voltage_v", "value": 24, "stated_unit": "V", "vendor_term": "Operating Voltage", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Operating Voltage 24V Idle Current 0.2A Max Current 3.5A" },
+        { "key": "peak_current_a", "value": 3.5, "stated_unit": "A", "vendor_term": "Max Current", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Operating Voltage 24V Idle Current 0.2A Max Current 3.5A" },
+        { "key": "payload_kg", "value": 1, "stated_unit": "kg", "vendor_term": "Grasping load", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Grasping load (rigid round object, 5 cm diameter, palm facing up) 1 kg", "conditions": { "note": "rigid round object, 5 cm diameter, palm up" } },
+        { "key": "tactile_sensors", "value": 300, "vendor_term": "Sensor Array", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Sensor Array 300+ tactile points", "note": "300+" }
+      ],
+      "attributes": [
+        { "key": "tactile", "value": "300+ force-sensing taxels (0.1 N resolution, 0–20 N range)", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "300+ force-sensing taxels enable responsive force perception. ... Sensor Array 300+ tactile points Tactile sensor array force resolution 0.1 N Sensing Range 0~20N" },
+        { "key": "material", "value": "PA + Silicone", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Material PA + Silicone Active DoF 10" }
+      ],
+      "prices": [
+        { "amount": 6599, "currency": "USD", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "seller": "AGIBOT Store", "availability": "in_stock", "quote": "AGIBOT OmniHand 3 Sale price $6,599.00 USD", "note": "One hand; shipping $500–$3000 extra" }
+      ],
+      "sensors": [
+        { "part": "sensors/tactile-sensor", "label": "Sensor Array 300+ tactile points", "kind": "tactile", "url": "https://store.agibot.com/products/omnihand-2025-w-tactile", "source_type": "vendor", "quote": "Sensor Array 300+ tactile points Tactile sensor array force resolution 0.1 N Sensing Range 0~20N" }
+      ],
+      "note": "Store handle is omnihand-2025-w-tactile; the page includes legacy OmniHand 2025 documentation."
+    },
+
+    {
+      "vendor": "AgiBot", "vendor_slug": "agibot", "model": "OmniHand 3 Lite-S", "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://store.agibot.com/products/omnihand3-lite-s",
+      "availability": { "status": "on_sale", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "AGIBOT OmniHand 3 Lite-S Sale price $699.00 USD" },
+      "interfaces": { "list": ["can_fd", "rs485"], "url": "https://store.agibot.com/products/omnihand3-lite-s", "quote": "Communication interfaces CAN FD / RS485" },
+      "claims": [
+        { "key": "mass_g", "value": 350, "stated_unit": "g", "vendor_term": "Weight", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Weight ≤350 g Dimensions 140 × 71 × 32.5 mm", "note": "at most (≤)" },
+        { "key": "length_mm", "value": 140, "stated_unit": "mm", "vendor_term": "Dimensions", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Weight ≤350 g Dimensions 140 × 71 × 32.5 mm" },
+        { "key": "width_mm", "value": 71, "stated_unit": "mm", "vendor_term": "Dimensions", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Weight ≤350 g Dimensions 140 × 71 × 32.5 mm" },
+        { "key": "height_mm", "value": 32.5, "stated_unit": "mm", "vendor_term": "Dimensions", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Weight ≤350 g Dimensions 140 × 71 × 32.5 mm" },
+        { "key": "actuated_dof", "value": 4, "vendor_term": "Degrees of freedom (active)", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Degrees of freedom 4 active / 11 total Open / close time 0.5 s Vertical grasp 1 kg" },
+        { "key": "dof", "value": 11, "vendor_term": "Degrees of freedom (total)", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Degrees of freedom 4 active / 11 total Open / close time 0.5 s Vertical grasp 1 kg" },
+        { "key": "closing_time_s", "value": 0.5, "stated_unit": "s", "vendor_term": "Open / close time", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Degrees of freedom 4 active / 11 total Open / close time 0.5 s Vertical grasp 1 kg" },
+        { "key": "payload_kg", "value": 1, "stated_unit": "kg", "vendor_term": "Vertical grasp", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Degrees of freedom 4 active / 11 total Open / close time 0.5 s Vertical grasp 1 kg" },
+        { "key": "fingertip_force_n", "value": 7.5, "stated_unit": "N", "vendor_term": "Maximum fingertip force", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Maximum fingertip force 7.5 N Repeatability ±0.5 mm" },
+        { "key": "repeatability_mm", "value": 0.5, "stated_unit": "mm", "vendor_term": "Repeatability", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Maximum fingertip force 7.5 N Repeatability ±0.5 mm" },
+        { "key": "nominal_voltage_v", "value": 24, "stated_unit": "V", "vendor_term": "Operating voltage", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Operating voltage 24 V (18–30 V)" },
+        { "key": "voltage_min_v", "value": 18, "stated_unit": "V", "vendor_term": "Operating voltage", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Operating voltage 24 V (18–30 V)" },
+        { "key": "voltage_max_v", "value": 30, "stated_unit": "V", "vendor_term": "Operating voltage", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "Operating voltage 24 V (18–30 V)" }
+      ],
+      "attributes": [
+        { "key": "tactile", "value": "None in the standard configuration; the w. Tactile version adds fingertip and palm tactile sensing", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "The standard configuration is supplied without tactile sensors." },
+        { "key": "material", "value": "Aerospace-grade alloy frame with full-hand silicone cover", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "quote": "An aerospace-grade alloy frame keeps the hand light and structurally strong." }
+      ],
+      "prices": [
+        { "amount": 699, "currency": "USD", "url": "https://store.agibot.com/products/omnihand3-lite-s", "source_type": "vendor", "seller": "AGIBOT Store", "availability": "in_stock", "quote": "AGIBOT OmniHand 3 Lite-S Sale price $699.00 USD", "note": "One hand, standard configuration without tactile sensors; the w. Tactile version is $999" }
+      ],
+      "aliases": ["OmniHand 3 Lite"],
+      "note": "The tactile version (OmniHand 3 Lite-S w. Tactile, $999) is a separate store listing and has no record here."
+    },
+
+    {
+      "vendor": "Sharpa", "vendor_slug": "sharpa", "model": "Wave", "variant": null,
+      "kind": "dexterous_hand",
+      "product_url": "https://www.sharpa.com/pages/w01",
+      "availability": { "status": "on_sale", "url": "https://www.roboticscenter.ai/store/product/sharpa-wave-right", "source_type": "reseller", "quote": "Sharpa Wave (Right) $55,000.00 In stock Buy" },
+      "interfaces": { "list": ["ethernet"], "url": "https://www.sharpa.com/pages/w01", "quote": "Communication Interface 1000 BASE-T Ethernet" },
+      "claims": [
+        { "key": "mass_g", "value": 1300, "stated_unit": "kg", "converted": true, "vendor_term": "Weight", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Weight 1.3 kg Dimensions 208 mm × 90 mm × 50 mm" },
+        { "key": "length_mm", "value": 208, "stated_unit": "mm", "vendor_term": "Dimensions", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Weight 1.3 kg Dimensions 208 mm × 90 mm × 50 mm" },
+        { "key": "width_mm", "value": 90, "stated_unit": "mm", "vendor_term": "Dimensions", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Weight 1.3 kg Dimensions 208 mm × 90 mm × 50 mm" },
+        { "key": "height_mm", "value": 50, "stated_unit": "mm", "vendor_term": "Dimensions", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Weight 1.3 kg Dimensions 208 mm × 90 mm × 50 mm" },
+        { "key": "actuated_dof", "value": 22, "vendor_term": "Active Degrees of Freedom", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Active Degrees of Freedom 22 Actuation System 22 Proprietary Actuation Modules" },
+        { "key": "payload_kg", "value": 40, "stated_unit": "kg", "vendor_term": "Payload", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Payload 40 kg 24 kg", "note": "The spec table has two columns for this row, headed (in HTML order) by images named W01 then W01-SE; 40 kg is the W01 column, 24 kg the W01 SE" },
+        { "key": "grip_force_n", "value": 150, "stated_unit": "N", "vendor_term": "Grip Force", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Grip Force 150 N 90 N", "note": "Two-column row (W01 / W01 SE, per the column header images); 150 N is the first column" },
+        { "key": "fingertip_force_n", "value": 20, "stated_unit": "N", "vendor_term": "Fingertip Force", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Fingertip Force 20 N 12 N", "note": "Two-column row (W01 / W01 SE, per the column header images); 20 N is the first column" },
+        { "key": "voltage_min_v", "value": 18, "stated_unit": "V", "vendor_term": "Operating Voltage", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Operating Voltage 18 – 28 V" },
+        { "key": "voltage_max_v", "value": 28, "stated_unit": "V", "vendor_term": "Operating Voltage", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Operating Voltage 18 – 28 V" },
+        { "key": "repeatability_mm", "value": 1, "stated_unit": "mm", "vendor_term": "Fingertip Position Repeatability", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Fingertip Position Repeatability ±1 mm" }
+      ],
+      "attributes": [
+        { "key": "tactile", "value": "Dynamic Tactile Array at the fingertips: detects pressure, slip, force changes and contact location; 6-dimensional force/torque sensing", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Groundbreaking Dynamic Tactile Array (DTA) Real-time contact sensing Detects pressure, slip, force changes, and contact location at the fingertip. ... Sensing Dimensions 6-dimensional Force/Torque: Fx, Fy, Fz, Mx, My, Mz" }
+      ],
+      "prices": [
+        { "amount": 55000, "currency": "USD", "url": "https://www.roboticscenter.ai/store/product/sharpa-wave-right", "source_type": "reseller", "seller": "Robotics Center", "availability": "in_stock", "quote": "Sharpa Wave (Right) $55,000.00 In stock Buy", "note": "Right hand" }
+      ],
+      "actuators": [
+        { "label": "Proprietary Actuation Modules", "where": "each active joint", "count": 22, "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Actuation System 22 Proprietary Actuation Modules" }
+      ],
+      "sensors": [
+        { "part": "sensors/tactile-sensor", "label": "Dynamic Tactile Array (DTA)", "kind": "tactile", "where": "fingertips", "url": "https://www.sharpa.com/pages/w01", "source_type": "vendor", "quote": "Groundbreaking Dynamic Tactile Array (DTA) Real-time contact sensing Detects pressure, slip, force changes, and contact location at the fingertip." }
+      ],
+      "aliases": ["SharpaWave", "W01"],
+      "note": "Sharpa's page compares the W01 with a W01 SE in two unlabelled text columns (the headers are images named W01 and W01-SE); only first-column values are kept. Sharpa's own page offers enquiry only; price and availability are from Robotics Center. Sharpa also sells a smaller W02 (21 active DoF), not recorded here."
+    }
+  ],
+
+  "robot_hands": [
+    { "robot": "agibot/x2-neo", "hand": "agibot/omnihand-3", "label": "OmniHand Dexterous Hand", "fit": "option", "url": "https://store.agibot.com/products/x2", "quote": "OmniHand Dexterous Hand More expressive gestures View product ↗ Flexible fingers support expressive gestures and exploration of manipulation tasks.", "note": "Listed under Accessories; the page says accessories shown are not standard inclusions." },
+    { "robot": "agibot/x2-neo", "hand": "agibot/omnihand-3-lite-s", "label": "OmniHand 3 Lite", "fit": "option", "url": "https://store.agibot.com/products/x2", "quote": "OmniHand 3 Lite Made for compact robots View product ↗ Compact and lightweight. 4 active + 7 passive DOF, with optional tactile sensing.", "note": "Listed under Accessories; links to the OmniHand 3 Lite-S product." },
+    { "robot": "robotera/l7", "hand": "robotera/xhand1", "label": "XHAND", "fit": "option", "url": "https://a.storyblok.com/f/298593/x/b1a97fd4c5/l7-brochure-robotera-en.pdf", "quote": "XHAND (Fully Direct-driven, Active ... DOF, Humanoid Five-finger", "note": "The L7 brochure's spec table lists the XHAND dexterous hand; its digits do not extract from the PDF, so the quote reads 'XHAND' without the '1' and the DOF count. Fit 'option': no page says it is standard, and the L7 record gives weight without dexterous hands." },
+    { "robot": "robotera/q5", "label": "XHAND Lite", "fit": "standard", "url": "https://a.storyblok.com/f/298593/x/5695abe67b/q5-brochure-en-robotera.pdf", "quote": "Equipped with XHAND Lite", "note": "XHAND Lite is a different hand from XHAND1 and has no record yet." }
+  ]
+}

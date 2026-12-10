@@ -1,0 +1,132 @@
+schema_version: 0
+id: sharpa/wave
+vendor: Sharpa
+model: Wave
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: roboticscenter_ai
+  quote: Sharpa Wave (Right) $55,000.00 In stock Buy
+interfaces:
+  - ethernet
+sources:
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/sharpa-wave-right
+    type: reseller
+    retrieved: 2026-12-10
+  sharpa_com:
+    url: https://www.sharpa.com/pages/w01
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 1300
+      kind: claimed
+      source: sharpa_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 1.3 kg Dimensions 208 mm × 90 mm × 50 mm
+  length_mm:
+    - value: 208
+      kind: claimed
+      source: sharpa_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Weight 1.3 kg Dimensions 208 mm × 90 mm × 50 mm
+  width_mm:
+    - value: 90
+      kind: claimed
+      source: sharpa_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Weight 1.3 kg Dimensions 208 mm × 90 mm × 50 mm
+  height_mm:
+    - value: 50
+      kind: claimed
+      source: sharpa_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Weight 1.3 kg Dimensions 208 mm × 90 mm × 50 mm
+  actuated_dof:
+    - value: 22
+      kind: claimed
+      source: sharpa_com
+      vendor_term: Active Degrees of Freedom
+      quote: Active Degrees of Freedom 22 Actuation System 22 Proprietary Actuation Modules
+  payload_kg:
+    - value: 40
+      kind: claimed
+      source: sharpa_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Payload 40 kg 24 kg
+      note: The spec table has two columns for this row, headed (in HTML order) by images named W01 then W01-SE; 40 kg is the W01 column, 24 kg the W01 SE
+  grip_force_n:
+    - value: 150
+      kind: claimed
+      source: sharpa_com
+      vendor_term: Grip Force
+      stated_unit: N
+      quote: Grip Force 150 N 90 N
+      note: Two-column row (W01 / W01 SE, per the column header images); 150 N is the first column
+  fingertip_force_n:
+    - value: 20
+      kind: claimed
+      source: sharpa_com
+      vendor_term: Fingertip Force
+      stated_unit: N
+      quote: Fingertip Force 20 N 12 N
+      note: Two-column row (W01 / W01 SE, per the column header images); 20 N is the first column
+  voltage_min_v:
+    - value: 18
+      kind: claimed
+      source: sharpa_com
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 18 – 28 V
+  voltage_max_v:
+    - value: 28
+      kind: claimed
+      source: sharpa_com
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 18 – 28 V
+  repeatability_mm:
+    - value: 1
+      kind: claimed
+      source: sharpa_com
+      vendor_term: Fingertip Position Repeatability
+      stated_unit: mm
+      quote: Fingertip Position Repeatability ±1 mm
+attributes:
+  tactile:
+    - value: "Dynamic Tactile Array at the fingertips: detects pressure, slip, force changes and contact location; 6-dimensional force/torque sensing"
+      kind: claimed
+      source: sharpa_com
+      quote: "Groundbreaking Dynamic Tactile Array (DTA) Real-time contact sensing Detects pressure, slip, force changes, and contact location at the fingertip. ... Sensing Dimensions 6-dimensional Force/Torque: Fx, Fy, Fz, Mx, My, Mz"
+prices:
+  - amount: 55000
+    currency: USD
+    source: roboticscenter_ai
+    quote: Sharpa Wave (Right) $55,000.00 In stock Buy
+    seller: Robotics Center
+    availability: in_stock
+    note: Right hand
+actuators:
+  - label: Proprietary Actuation Modules
+    where: each active joint
+    count: 22
+    source: sharpa_com
+    quote: Actuation System 22 Proprietary Actuation Modules
+sensors:
+  - part: sensors/tactile-sensor
+    label: Dynamic Tactile Array (DTA)
+    kind: tactile
+    where: fingertips
+    source: sharpa_com
+    quote: Groundbreaking Dynamic Tactile Array (DTA) Real-time contact sensing Detects pressure, slip, force changes, and contact location at the fingertip.
+aliases:
+  - SharpaWave
+  - W01
+notes: Sharpa's page compares the W01 with a W01 SE in two unlabelled text columns (the headers are images named W01 and W01-SE); only first-column values are kept. Sharpa's own page offers enquiry only; price and availability are from Robotics Center. Sharpa also sells a smaller W02 (21 active DoF), not recorded here.

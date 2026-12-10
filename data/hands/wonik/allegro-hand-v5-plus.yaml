@@ -1,0 +1,86 @@
+schema_version: 0
+id: wonik/allegro-hand-v5-plus
+vendor: Wonik Robotics
+model: Allegro Hand
+variant: V5 Plus
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: knoxlabs_com
+  quote: Allegro Hand V5 Plus is a four-finger, 16-DoF robotic hand designed for precise control and stable grasping across varied object shapes. From Original price Current price $ 12,040.00
+interfaces:
+  - can
+sources:
+  knoxlabs_com:
+    url: https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5-plus
+    type: reseller
+    retrieved: 2026-12-10
+  allegrohand_com:
+    url: https://www.allegrohand.com/sub/product/p.php?idx=4
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  fingers:
+    - value: 4
+      kind: claimed
+      source: allegrohand_com
+      vendor_term: Number of Fingers
+      quote: Number of Fingers 3 Fingers + 1 Thumb = 4
+  actuated_dof:
+    - value: 16
+      kind: claimed
+      source: allegrohand_com
+      vendor_term: Degrees of Freedom
+      quote: Degrees of Freedom 4 Fingers × 4 = 16 (Active)
+  mass_g:
+    - value: 1024
+      kind: claimed
+      source: allegrohand_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 1,024 g
+  payload_kg:
+    - value: 15
+      kind: claimed
+      source: allegrohand_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Payload 15 kg (depending on the measurement method)
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: allegrohand_com
+      vendor_term: Power Requirement
+      stated_unit: V
+      quote: Power Requirement 24.0 V / 5.0 A / 120 W
+attributes:
+  tactile:
+    - value: 360° omnidirectional pneumatic tactile sensor on each fingertip
+      kind: claimed
+      source: allegrohand_com
+      quote: Its key components have been enhanced with the latest technology and are equipped with 360° omnidirectional pneumatic tactile sensors that detect pressure.
+  position_sensing:
+    - value: 0.088 deg joint resolution
+      kind: claimed
+      source: allegrohand_com
+      quote: Joint Resolution 0.088 deg
+prices:
+  - amount: 12040
+    currency: USD
+    source: knoxlabs_com
+    quote: Current price $ 12,040.00
+    seller: Knoxlabs
+    availability: unknown
+    note: Per hand, including provisional import allowance; freight and brokerage separate
+actuators:
+  - label: DC Motor
+    where: each joint
+    source: allegrohand_com
+    quote: Actuation Type DC Motor Gear Ratio 288.35:1 / 576.7:1 (2 nd joint of the finger excluding the thumb)
+sensors:
+  - part: sensors/tactile-sensor
+    label: 360° omnidirectional pressure-sensitive tactile sensor
+    kind: tactile
+    where: each fingertip
+    source: allegrohand_com
+    quote: A 360° omnidirectional pressure-sensitive tactile sensor in the shape of a finger

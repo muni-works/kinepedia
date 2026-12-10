@@ -1,0 +1,75 @@
+schema_version: 0
+id: wonik/allegro-hand-v4
+vendor: Wonik Robotics
+model: Allegro Hand
+variant: V4
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: knoxlabs_com
+  quote: Allegro Hand V4 is a four-finger robotic hand designed as a cost-effective platform for grasping, manipulation research, and education. From Original price Current price $ 9,910.00
+interfaces:
+  - can
+sources:
+  knoxlabs_com:
+    url: https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4
+    type: reseller
+    retrieved: 2026-12-10
+  allegrohand_com:
+    url: https://www.allegrohand.com/sub/product/p.php?idx=1
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  fingers:
+    - value: 4
+      kind: claimed
+      source: allegrohand_com
+      vendor_term: Number of Fingers
+      quote: Number of Fingers 3 Fingers + 1 Thumb = 4
+  actuated_dof:
+    - value: 16
+      kind: claimed
+      source: allegrohand_com
+      vendor_term: Degrees of Freedom
+      quote: Degrees of Freedom 4 Fingers × 4 = 16 (Active)
+  mass_g:
+    - value: 1080
+      kind: claimed
+      source: allegrohand_com
+      vendor_term: Weight Total
+      stated_unit: kg
+      quote: Thumb 0.19 kg Total 1.08 kg
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: allegrohand_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Frequency 333 Hz Payload 5 kg
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: allegrohand_com
+      vendor_term: Power Requirement
+      stated_unit: V
+      quote: Power Requirement 24V / 100W
+attributes:
+  position_sensing:
+    - value: Potentiometer, 0.002 deg nominal resolution
+      kind: claimed
+      source: allegrohand_com
+      quote: Joint Resolution Measurement Potentiometer Resolution (nominal) 0.002 deg
+prices:
+  - amount: 9910
+    currency: USD
+    source: knoxlabs_com
+    quote: Current price $ 9,910.00
+    seller: Knoxlabs
+    availability: unknown
+    note: Per hand, including provisional import allowance; freight and brokerage separate
+actuators:
+  - label: DC Motor
+    where: each joint
+    source: allegrohand_com
+    quote: Actuation Type DC Motor Gear Ratio 1:369
+notes: Wonik also lists V5, V5 Plus, V5 Sense, V6 F and V6 V; V4 is the 16-DoF torque-controlled research hand without tactile sensors.

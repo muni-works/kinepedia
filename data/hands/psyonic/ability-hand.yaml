@@ -1,0 +1,233 @@
+schema_version: 0
+id: psyonic/ability-hand
+vendor: PSYONIC
+model: Ability Hand
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: universal_robots_com
+  quote: Availability United States What's in the box? The Ability Hand mounts to the robot’s tool flange with the included UR mount
+interfaces:
+  - uart
+  - rs485
+sources:
+  universal_robots_com:
+    url: https://www.universal-robots.com/marketplace/products/01tTt00000BlAFJIA3/
+    type: reseller
+    retrieved: 2026-12-10
+  psyonic_io:
+    url: https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf
+    type: vendor
+    retrieved: 2026-12-10
+  knoxlabs_com:
+    url: https://www.knoxlabs.com/products/psyonic-ability-hand-robotics-edition
+    type: reseller
+    retrieved: 2026-12-10
+  psyonic_io_2:
+    url: https://www.psyonic.io/ability-hand
+    type: vendor
+    retrieved: 2026-12-10
+  psyonic_io_3:
+    url: https://www.psyonic.io/robots
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 470
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Weight
+      stated_unit: g
+      quote: Large 470 g / 1.04 lb
+      conditions:
+        note: large size
+    - value: 440
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Weight
+      stated_unit: g
+      quote: Small 440 g / 0.97 lb
+      conditions:
+        note: small size
+  length_mm:
+    - value: 186
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Dimensions Large 186 mm (L) 1 × 85 mm (W) 3
+      conditions:
+        note: large size
+    - value: 180
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Small 180 mm (L) 2 × 85 mm (W) 3
+      conditions:
+        note: small size
+  width_mm:
+    - value: 85
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Dimensions Large 186 mm (L) 1 × 85 mm (W) 3
+      note: Both sizes are 85 mm wide
+  grip_force_n:
+    - value: 78
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Max Grip Force (Power Grasp)
+      stated_unit: N
+      quote: Max Grip Force (Power Grasp) 78 N (17.5 lbf)
+      conditions:
+        note: power grasp
+    - value: 8
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Max Grip Force (Pinch Grasp)
+      stated_unit: N
+      quote: Max Grip Force (Pinch Grasp) 8 N (1.8 lbf)
+      conditions:
+        note: pinch grasp
+    - value: 17
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Max Grip Force (Key Grasp)
+      stated_unit: N
+      quote: Max Grip Force (Key Grasp) 17 N (3.8 lbf)
+      conditions:
+        note: key grasp
+  closing_time_s:
+    - value: 0.2
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Finger Closing Speed
+      stated_unit: s
+      quote: Finger Closing Speed 0.2 s
+  joint_speed_deg_s:
+    - value: 462
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Max Speed
+      stated_unit: °/s
+      quote: Max Speed 462 °/s (Fingers), 1848 °/s (Thumb)
+      conditions:
+        note: fingers
+    - value: 1848
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Max Speed
+      stated_unit: °/s
+      quote: Max Speed 462 °/s (Fingers), 1848 °/s (Thumb)
+      conditions:
+        note: thumb
+  payload_kg:
+    - value: 45.4
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Axial Load Capacity
+      stated_unit: kg
+      quote: Axial Load Capacity 45.4 kg (100 lb)
+      conditions:
+        note: axial load on the hand, not a grasped payload
+  dof:
+    - value: 6
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Degrees of Freedom (DoF)
+      quote: Degrees of Freedom (DoF) 6-DoF (1 per finger, 2 for the thumb)
+      note: The spec sheet does not say active; the hand has one motor per DoF (see actuated_dof)
+  actuated_dof:
+    - value: 6
+      kind: claimed
+      source: knoxlabs_com
+      vendor_term: DoF driven by BLDC motors
+      quote: 6 DoF driven by 6 BLDC motors, with torque, velocity and position control
+  voltage_min_v:
+    - value: 6
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 6-12 V
+  voltage_max_v:
+    - value: 12
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 6-12 V
+  peak_current_a:
+    - value: 14
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Current (Max)
+      stated_unit: A
+      quote: Current 14 A (Max), 74 mA (Quiescent)
+  tactile_sensors:
+    - value: 30
+      kind: claimed
+      source: psyonic_io
+      vendor_term: Touch Sensing
+      quote: Touch Sensing 30 force-sensing resistors (6 per digit)
+  fingers:
+    - value: 5
+      kind: claimed
+      source: psyonic_io_2
+      quote: Multi-articulated All 5 fingers flex and extend , and the thumb rotates electrically and manually.
+      note: From the prosthetic product page; the robotics edition is the same hand
+attributes:
+  tactile:
+    - value: 30 force-sensing resistors, 6 per digit
+      kind: claimed
+      source: psyonic_io
+      quote: Touch Sensing 30 force-sensing resistors (6 per digit)
+  ip_rating:
+    - value: IP64
+      kind: claimed
+      source: psyonic_io
+      quote: Water Ingress IP64 (Protected against
+  material:
+    - value: Carbon-fiber palm
+      kind: claimed
+      source: universal_robots_com
+      quote: "Materials: Carbon-fiber palm"
+actuators:
+  - label: brushless DC motors
+    where: fingers and thumb
+    count: 6
+    source: psyonic_io_3
+    quote: Torque, velocity, and position control of the 6 brushless DC motors as well as streaming of all 6 encoder values and 30 touch sensor values over BLE, I2C, UART, or RS485.
+sensors:
+  - part: sensors/force-sensitive-resistor
+    label: 30 force-sensing resistors (6 per digit)
+    kind: tactile
+    where: all five digits
+    source: psyonic_io
+    quote: Touch Sensing 30 force-sensing resistors (6 per digit)
+documents:
+  - kind: datasheet
+    title: Robotics Spec Sheet
+    url: https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.psyonic.io/robots
+    retrieved: 2026-12-10
+  - kind: manual
+    title: ABILITY-HAND-ICD.pdf
+    url: https://github.com/psyonicinc/ability-hand-api/blob/master/Documentation/ABILITY-HAND-ICD.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.psyonic.io/robots
+    retrieved: 2026-12-10
+  - kind: repository
+    title: Ability Hand API
+    url: https://github.com/psyonicinc/ability-hand-api
+    format: repository
+    publisher: vendor
+    page: https://www.psyonic.io/robots
+    retrieved: 2026-12-10
+notes: "Robotics edition of the PSYONIC prosthetic hand. PSYONIC's robots page offers 'Book a call' only; availability is from the Universal Robots UR+ marketplace listing (one-time purchase, available in the United States). No public price: Knoxlabs lists it as quote-only and unavailable. Interfaces also include I2C and BLE (not in the schema's list)."

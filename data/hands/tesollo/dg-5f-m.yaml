@@ -1,0 +1,145 @@
+schema_version: 0
+id: tesollo/dg-5f-m
+vendor: Tesollo
+model: DG-5F-M
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: unchainedrobotics_de
+  quote: ROI Calculator €14,000.00 excl. VAT. Add to cart Get a Quote
+interfaces:
+  - modbus_rtu
+  - modbus_tcp
+  - ethernet
+sources:
+  unchainedrobotics_de:
+    url: https://unchainedrobotics.de/en/products/end-of-arm-effectors/grippers/finger-grippers/tesollo-dg-5f-m
+    type: reseller
+    retrieved: 2026-12-10
+  tesollo_com:
+    url: https://www.tesollo.com/products/grippers/dg-5f-m
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  fingers:
+    - value: 5
+      kind: claimed
+      source: tesollo_com
+      quote: A 20-DoF, 5-finger anthropomorphic robotic hand with high-torque actuation
+  dof:
+    - value: 20
+      kind: claimed
+      source: tesollo_com
+      vendor_term: Degrees of Freedom
+      quote: Degrees of Freedom 20 DoF (4 DoF per finger)
+  actuated_dof:
+    - value: 20
+      kind: claimed
+      source: tesollo_com
+      vendor_term: fully actuated
+      quote: The DG-5F-M is a fully actuated, 5-finger anthropomorphic robotic hand with 20 degrees of freedom (DoF)
+  mass_g:
+    - value: 1763
+      kind: claimed
+      source: tesollo_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 1,763 g
+  payload_kg:
+    - value: 20
+      kind: claimed
+      source: tesollo_com
+      vendor_term: Envelop Payload (Rated / Max)
+      stated_unit: kg
+      quote: "Envelop Payload (Rated / Max) : 10 / 20 kg"
+      conditions:
+        note: enveloping grasp, max
+    - value: 10
+      kind: claimed
+      source: tesollo_com
+      vendor_term: Envelop Payload (Rated / Max)
+      stated_unit: kg
+      quote: "Envelop Payload (Rated / Max) : 10 / 20 kg"
+      conditions:
+        note: enveloping grasp, rated
+    - value: 5
+      kind: claimed
+      source: tesollo_com
+      vendor_term: Pinching Payload (Rated / Max)
+      stated_unit: kg
+      quote: "Pinching Payload (Rated / Max) : 2.5 / 5 kg"
+      conditions:
+        note: pinch, max
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: tesollo_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: Input Voltage 24 V Max. Current Consumption Max. 10 A
+  peak_current_a:
+    - value: 10
+      kind: claimed
+      source: tesollo_com
+      vendor_term: Max. Current Consumption
+      stated_unit: A
+      quote: Input Voltage 24 V Max. Current Consumption Max. 10 A
+attributes:
+  position_sensing:
+    - value: Absolute encoder
+      kind: claimed
+      source: tesollo_com
+      quote: Control Frequency 250 Hz Encoder Absolute Encoder
+  tactile:
+    - value: Optional fingertip tactile sensors (also optional 6-axis F/T or 3-axis force fingertips)
+      kind: claimed
+      source: tesollo_com
+      quote: Optional 6-axis F/T, 3-axis force, and tactile sensors can be integrated at the fingertips according to application requirements.
+prices:
+  - amount: 14000
+    currency: EUR
+    source: unchainedrobotics_de
+    quote: €14,000.00 excl. VAT.
+    seller: Unchained Robotics
+    note: Excluding VAT
+actuators:
+  - label: integrated actuator
+    where: each joint
+    count: 20
+    source: tesollo_com
+    quote: Each of the 20 joints is driven by its own integrated actuator, enabling fully independent joint control without inter-joint mechanical coupling.
+sensors:
+  - part: sensors/force-torque-sensor
+    label: Fingertip Sensor (6-axis F/T Sensor)
+    kind: force_torque
+    where: fingertips (optional)
+    source: tesollo_com
+    quote: Fingertip Sensor (6-axis F/T Sensor)
+  - label: Fingertip Sensor (3-axis Force Sensor)
+    kind: force
+    where: fingertips (optional)
+    source: tesollo_com
+    quote: Fingertip Sensor (3-axis Force Sensor)
+  - part: sensors/tactile-sensor
+    label: Fingertip Sensor (Tactile Sensor)
+    kind: tactile
+    where: fingertips (optional)
+    source: tesollo_com
+    quote: Fingertip Sensor (Tactile Sensor)
+documents:
+  - kind: manual
+    title: DG-5F-M Hardware User Manual (v2.0.0)
+    url: https://cdn.tesollo.com/site/docs/2026/08/738c9abb-7714-4abf-bd38-4e6734cd544b.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.tesollo.com/products/grippers/dg-5f-m
+    retrieved: 2026-12-10
+  - kind: model
+    title: Robot Models – URDF, USD, XML
+    url: https://github.com/tesollodelto/tesollo_model
+    format: repository
+    publisher: vendor
+    page: https://www.tesollo.com/products/grippers/dg-5f-m
+    retrieved: 2026-12-10
+notes: A Short Wrist version is also offered. Tesollo's own page has 'Contact sales' only; price and availability are from Unchained Robotics (Germany).

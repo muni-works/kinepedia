@@ -1,0 +1,166 @@
+schema_version: 0
+id: brainco/revo-2-basic
+vendor: BrainCo
+model: Revo 2
+variant: Basic
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: knoxlabs_com
+  quote: BrainCo Revo2 Basic Dexterous Hand By ... Current price $ 8,999.99
+interfaces:
+  - rs485
+  - can_fd
+sources:
+  knoxlabs_com:
+    url: https://www.knoxlabs.com/products/brainco-revo2-basic-dexterous-hands
+    type: reseller
+    retrieved: 2026-12-10
+  brainco_tech:
+    url: https://brainco.tech/docs/revolimb-hand/en/revo2/parameters.html
+    type: vendor
+    retrieved: 2026-12-10
+  brainco_cloud_us_s3_us_east_1_amazonaws_com:
+    url: https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo-2-Product-Manual-V2.1EN.pdf
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 11
+      kind: claimed
+      source: brainco_tech
+      vendor_term: degree of freedom
+      quote: It provides 6 active joints and 11 degrees of freedom
+  actuated_dof:
+    - value: 6
+      kind: claimed
+      source: brainco_tech
+      vendor_term: active joints
+      quote: It provides 6 active joints and 11 degrees of freedom
+  mass_g:
+    - value: 383
+      kind: claimed
+      source: brainco_tech
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 383 g Height (from the base of the palm to the tip of the middle finger) 160 mm
+  length_mm:
+    - value: 160
+      kind: claimed
+      source: brainco_tech
+      vendor_term: Height (from the base of the palm to the tip of the middle finger)
+      stated_unit: mm
+      quote: Weight 383 g Height (from the base of the palm to the tip of the middle finger) 160 mm
+  grip_force_n:
+    - value: 50
+      kind: claimed
+      source: brainco_tech
+      vendor_term: Full fist grip force
+      stated_unit: N
+      quote: Full fist grip force ≥50N
+      note: at least (≥)
+  fingertip_force_n:
+    - value: 15
+      kind: claimed
+      source: brainco_tech
+      vendor_term: Pinch force
+      stated_unit: N
+      quote: Pinch force ≥15N
+      conditions:
+        note: pinch
+      note: at least (≥)
+  payload_kg:
+    - value: 20
+      kind: claimed
+      source: brainco_tech
+      vendor_term: Max Payload
+      stated_unit: kg
+      quote: Max Payload ≥20kg
+  closing_time_s:
+    - value: 0.65
+      kind: claimed
+      source: brainco_tech
+      vendor_term: Flexion/Extension Speed
+      stated_unit: s
+      quote: Flexion/Extension Speed ≤0.65s
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: brainco_tech
+      vendor_term: Supply voltage
+      stated_unit: V
+      quote: Supply voltage 12-28V 12-64V 12-64V
+      note: Table columns are BASIC, PRO, TOUCH; the first value is BASIC
+  voltage_max_v:
+    - value: 28
+      kind: claimed
+      source: brainco_tech
+      vendor_term: Supply voltage
+      stated_unit: V
+      quote: Supply voltage 12-28V 12-64V 12-64V
+      note: Table columns are BASIC, PRO, TOUCH; the first value is BASIC
+  peak_current_a:
+    - value: 4.6
+      kind: claimed
+      source: brainco_tech
+      vendor_term: Maximum Current
+      stated_unit: A
+      quote: Maximum Current 4.6 A @24V 4.65A @24V 4.65A @24V
+      conditions:
+        voltage_v: 24
+      note: Table columns are BASIC, PRO, TOUCH; the first value is BASIC
+attributes:
+  tactile:
+    - value: None on the Basic edition (the Touch edition adds fingertip tactile sensing)
+      kind: claimed
+      source: knoxlabs_com
+      quote: Need fingertip tactile sensing? See Revo2 Touch.
+  position_sensing:
+    - value: 0.1° repetitive control precision
+      kind: claimed
+      source: brainco_tech
+      quote: Repetitive control precision 0.1° 0.1° 0.1°
+prices:
+  - amount: 8999.99
+    currency: USD
+    source: knoxlabs_com
+    quote: Current price $ 8,999.99
+    seller: Knoxlabs
+    availability: unknown
+    note: Per hand; US freight and customs of $2,220 per hand added at checkout
+actuators:
+  - label: coreless motors
+    where: 6 active joints
+    count: 6
+    source: brainco_cloud_us_s3_us_east_1_amazonaws_com
+    quote: Revo 2 Dexterous Hand features 6 built-in coreless-motors, 6 active joints, and 11 degrees of freedom (DoF).
+documents:
+  - kind: manual
+    title: Product Manual (PDF)
+    url: https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo-2-Product-Manual-V2.1EN.pdf
+    format: pdf
+    publisher: vendor
+    page: https://brainco.tech/docs/revolimb-hand/en/revo2/download.html
+    retrieved: 2026-12-10
+  - kind: repository
+    title: Stark SDK Repo
+    url: https://github.com/BrainCoTech/brainco-hand-sdk
+    format: repository
+    publisher: vendor
+    page: https://brainco.tech/docs/revolimb-hand/en/revo2/download.html
+    retrieved: 2026-12-10
+  - kind: model
+    title: ROS 2 URDF
+    url: https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo2_URDF_Description_ROS2.zip
+    format: urdf
+    publisher: vendor
+    page: https://brainco.tech/docs/revolimb-hand/en/revo2/download.html
+    retrieved: 2026-12-10
+  - kind: model
+    title: MuJoCo XML Model
+    url: https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo2_xml.zip
+    format: mjcf
+    publisher: vendor
+    page: https://brainco.tech/docs/revolimb-hand/en/revo2/download.html
+    retrieved: 2026-12-10
+notes: "Revo 2 comes in Basic, Pro and Touch editions (version codes XRL/XRR, XEL/XER, XTL/XTR). Pro (adds EtherCAT, no tactile) has no record here: no seller listing was found."
