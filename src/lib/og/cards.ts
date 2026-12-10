@@ -158,11 +158,12 @@ const build = (): Map<string, Card> => {
     const p = previews[vendorHref(v.slug)];
     const theirRobots = robots.filter((r) => r.vendor === v.slug);
     const theirActuators = actuators.filter((a) => vendorSlug(a) === v.slug);
-    const pics = some([...theirRobots.map((r) => robotPic(r.slug)), ...theirActuators.map((a) => actuatorPic(a.id))], 6);
+    const theirTeleop = teleop.filter((t) => t.id.split("/")[0] === v.slug);
+    const pics = some([...theirRobots.map((r) => robotPic(r.slug)), ...theirActuators.map((a) => actuatorPic(a.id)), ...theirTeleop.map(teleopPic)], 6);
     cards.push({
       path: vendorHref(v.slug),
       kicker: "vendors",
-      eyebrow: dot(theirRobots.length ? "Robot maker" : null, theirActuators.length ? "Actuator maker" : null) || "Vendor",
+      eyebrow: dot(theirRobots.length ? "Robot maker" : null, theirActuators.length ? "Actuator maker" : null, theirTeleop.length ? "Teleop maker" : null) || "Vendor",
       title: englishName(v.name),
       // "Atlanta, United States" is too long for a phone-sized card
       specs: p?.specs.map((x) => ({ ...x, v: x.v.replace(/United States$/, "US").replace(/United Kingdom$/, "UK") })),

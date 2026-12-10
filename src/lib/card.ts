@@ -113,6 +113,7 @@ const vendorPreview = (v: (typeof vendors)[number]): Preview => {
   const year = facts?.founded?.[0]?.value.match(/\b(1[89]|20)\d{2}\b/)?.[0];
   const made = actuators.filter((a) => vendorSlug(a) === v.slug).length;
   const built = robots.filter((r) => r.vendor === v.slug).length;
+  const gear = teleop.filter((t) => t.id.split("/")[0] === v.slug).length;
   return {
     title: englishName(v.name),
     photo: null,
@@ -123,7 +124,7 @@ const vendorPreview = (v: (typeof vendors)[number]): Preview => {
       { k: "Actuators", v: made ? String(made) : "", u: "" },
       { k: "Robots", v: built ? String(built) : "", u: "" },
     ],
-    tags: [made && "actuators", built && "robots"].filter((x): x is string => !!x).map((label) => ({ label })),
+    tags: [made && "actuators", built && "robots", gear && "teleop"].filter((x): x is string => !!x).map((label) => ({ label })),
   };
 };
 

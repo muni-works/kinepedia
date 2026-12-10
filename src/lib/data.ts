@@ -144,9 +144,18 @@ export const robotRecords: RobotRecord[] = Object.values(robotFiles)
   .map((raw) => parse(raw) as RobotRecord)
   .sort((a, b) => a.id.localeCompare(b.id));
 
-/** every vendor: makers of actuators, of robots, or both (Unitree sells both) */
+// teleop records' makers (data/teleop, read in full by lib/teleop): only the id and vendor here,
+// so this file needn't import lib/teleop, which imports it
+const teleopFiles = import.meta.glob("../../data/teleop/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const teleopMakers = Object.values(teleopFiles).map((raw) => parse(raw) as { id: string; vendor: string });
+
+/** every vendor: makers of actuators, of robots, of teleop gear, or several (Unitree sells robots and actuators) */
 export const vendors = [
-  ...new Map([...actuators.map((a) => [vendorSlug(a), a.vendor] as const), ...robotRecords.map((r) => [r.id.split("/")[0], r.vendor] as const)]).entries(),
+  ...new Map([
+    ...actuators.map((a) => [vendorSlug(a), a.vendor] as const),
+    ...robotRecords.map((r) => [r.id.split("/")[0], r.vendor] as const),
+    ...teleopMakers.map((t) => [t.id.split("/")[0], t.vendor] as const),
+  ]).entries(),
 ].map(([slug, name]) => ({ slug, name }));
 
 export type VendorClaim = { value: string; url: string; source_type: "vendor" | "third_party"; quote: string; retrieved: string; note?: string };

@@ -132,7 +132,7 @@ const ld = {
 <Base
   section="teleop"
   edit={path}
-  crumbs={[{ label: "Teleop", href: TELEOP }, shortVendor(t.vendor), name]}
+  crumbs={[{ label: "Teleop", href: TELEOP }, vhref ? { label: shortVendor(t.vendor), href: vhref } : shortVendor(t.vendor), name]}
   title={`${t.vendor} ${name}: specs, price and the robots it drives`}
   description={summary}
 >

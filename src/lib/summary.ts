@@ -70,7 +70,7 @@ export const partSummary = (p: Part, robots: string[]): string => {
 };
 
 /** a vendor with no written summary: what it makes that is on record */
-export const vendorSummary = (name: string, actuators: number, robots: number): string => {
-  const makes = [actuators && count(actuators, "actuator"), robots && count(robots, "robot")].filter(Boolean) as string[];
+export const vendorSummary = (name: string, actuators: number, robots: number, teleop = 0): string => {
+  const makes = [actuators && count(actuators, "actuator"), robots && count(robots, "robot"), teleop && count(teleop, "teleop device")].filter(Boolean) as string[];
   return `${name} makes ${list(makes)} in the database, listed here with prices, specs and sources.`;
 };

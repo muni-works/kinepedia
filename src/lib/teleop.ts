@@ -66,11 +66,13 @@ export const SOFTWARE_KIND: Record<string, string> = { sdk: "SDK", ros: "ROS", p
 export const photoSlug = (t: TeleopRecord) => `teleop-${t.id.replace("/", "-")}`;
 export const teleopPic = (t: TeleopRecord) => robotPic(photoSlug(t));
 
-/** the vendor's page, when the vendor makes actuators or robots too (only those have one yet) */
+/** the vendor's page (every maker of a teleop record has one, lib/data vendors) */
 export const vendorPage = (t: TeleopRecord) => {
   const slug = t.id.split("/")[0];
   return vendors.some((v) => v.slug === slug) ? vendorHref(slug) : undefined;
 };
+/** the teleop gear a vendor makes */
+export const teleopOf = (vendorSlug: string) => teleop.filter((t) => t.id.split("/")[0] === vendorSlug);
 
 // ---------- specs ----------
 

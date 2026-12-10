@@ -11,6 +11,7 @@ import { lowestPrice, lowestUsd, money } from "./price";
 import { roundText } from "./round";
 import { INTERFACES } from "./specs";
 import { actuatorHref, robotHref, vendorHref } from "./routes";
+import { teleopOf } from "./teleop";
 import { actuatorTile, robotTile, type Column, type Row, type Facet, type SortOption, type ActuatorTile, type RobotTile } from "./kit";
 
 const num = (v: number | undefined | null) => (v === undefined || v === null ? null : roundText(v));
@@ -278,7 +279,7 @@ export const vendorRows = (): Row[] =>
     const year = record?.facts?.founded?.[0]?.value.match(/\b(1[89]|20)\d{2}\b/)?.[0];
     const usd = items.map((a) => lowestUsd(a.prices)).filter((x): x is number => x !== undefined);
     const from = usd.length ? Math.min(...usd) : undefined;
-    const makes = [items.length && "actuators", made && "robots"].filter((x): x is string => !!x);
+    const makes = [items.length && "actuators", made && "robots", teleopOf(v.slug).length && "teleop"].filter((x): x is string => !!x);
     const name = englishName(v.name);
     return {
       id: v.slug,
