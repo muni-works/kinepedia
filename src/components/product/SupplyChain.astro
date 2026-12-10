@@ -24,6 +24,8 @@ const cols: { key: "is" | "design" | "supply"; label: string }[] = [
   { key: "supply", label: "Supplied or processed by" },
 ];
 const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
+// the left column, named and unnamed together, top to bottom, so Tab walks it as it is drawn
+const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unnamed.map((o) => ({ ...o, unnamed: true }))].sort((a, b) => a.y - b.y) : [];
 ---
 
 {
@@ -34,17 +36,17 @@ const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
       <section class="k-panel chain">
         <div class="k-bar">
           Who makes what
-          <span class="k-bar-note">hover a name to trace it</span>
+          <span class="k-bar-note">hover or tab to a name to trace it</span>
         </div>
         <div class="scroll">
-          <svg viewBox={`0 0 ${f.w} ${f.h}`} role="img" aria-label={`Suppliers of the ${name}, by part. The table below says the same.`}>
+          <svg viewBox={`0 0 ${f.w} ${f.h}`} role="group" aria-label={`Suppliers of the ${name}, by part. The table below says the same.`}>
             <g class="links">
               {f.links.map((l) => (
                 <path d={l.d} class={l.grade} data-from={l.from} data-to={l.to} />
               ))}
             </g>
-            {f.orgs.map((o) => (
-              <g class="node org" data-id={o.id}>
+            {lefts.map((o) => (
+              <g class:list={["node", o.unnamed ? "unnamed" : "org"]} data-id={o.id} tabindex={o.href ? undefined : "0"}>
                 <circle cx={o.x + 8} cy={o.y} r="3" />
                 {o.href ? (
                   <a href={o.href}>
@@ -55,19 +57,13 @@ const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
                 )}
               </g>
             ))}
-            {f.unnamed.map((o) => (
-              <g class="node unnamed" data-id={o.id}>
-                <circle cx={o.x + 8} cy={o.y} r="3" />
-                <text x={o.x} y={o.y} text-anchor="end" dominant-baseline="central">{o.label}</text>
-              </g>
-            ))}
             {f.parts.map((p) => (
-              <g class="node part" data-id={p.id}>
+              <g class="node part" data-id={p.id} tabindex="0">
                 <rect x={p.x} y={p.y - 11} width="200" height="22" />
                 <text x={p.x + 10} y={p.y} dominant-baseline="central">{p.label}</text>
               </g>
             ))}
-            <g class="node robot" data-id="robot">
+            <g class="node robot" data-id="robot" tabindex="0">
               <rect x="760" y={f.robotY - 22} width="180" height="44" />
               <text x="850" y={f.robotY - 7} text-anchor="middle" dominant-baseline="central" class="big">{name}</text>
               <text x="850" y={f.robotY + 10} text-anchor="middle" dominant-baseline="central" class="sub">{view.built[0]?.place ? `built in ${view.built[0].place.split(",")[0]}` : vendor}</text>
@@ -205,7 +201,11 @@ const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
     for (const n of svg.querySelectorAll<SVGGElement>(".node")) {
       n.addEventListener("pointerenter", () => light(n.dataset.id!));
       n.addEventListener("pointerleave", () => light(null));
-      n.addEventListener("focusin", () => light(n.dataset.id!));
+      n.addEventListener("focusin", () => {
+        light(n.dataset.id!);
+        // on a narrow screen the figure scrolls sideways, and the browser does not follow a focused SVG node
+        n.scrollIntoView({ block: "nearest", inline: "nearest" });
+      });
       n.addEventListener("focusout", () => light(null));
     }
   }
@@ -287,6 +287,29 @@ const tip = (e: Entry) => `${GRADE_LABEL[e.grade]}: “${e.quote}”`;
   }
   .node.on:not(.robot) text {
     fill: var(--sel);
+  }
+  /* keyboard focus: the name itself in orange, its box or underline marked */
+  .node:focus,
+  .node a:focus {
+    outline: none;
+  }
+  .node:focus-visible text,
+  .node a:focus-visible text {
+    fill: var(--sel);
+  }
+  .node.robot:focus-visible text {
+    fill: var(--bg);
+  }
+  .node:focus-visible rect {
+    stroke: var(--sel);
+    stroke-width: 2;
+  }
+  .node a:focus-visible text,
+  .node:not(.robot):focus-visible > text {
+    text-decoration: underline;
+    text-decoration-color: var(--sel);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
   }
   .key {
     display: flex;
