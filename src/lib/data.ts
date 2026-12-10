@@ -116,7 +116,7 @@ export type RobotRecord = {
   sources: Record<string, Source>;
   specs?: Record<string, Claim[]>;
   prices?: Price[];
-  actuators?: { actuator?: string; label: string; where?: string; source: string; quote: string }[];
+  actuators?: { actuator?: string; label: string; where?: string; count?: number; source: string; quote: string }[];
   chips?: RobotPart[];
   sensors?: RobotPart[];
   models?: RobotPart[];

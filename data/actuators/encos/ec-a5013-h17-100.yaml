@@ -1,0 +1,187 @@
+schema_version: 0
+id: encos/ec-a5013-h17-100
+vendor: Encos
+model: EC-A5013-H17-100
+variant: null
+class: integrated_rotary
+transmission:
+  type: harmonic
+  source: encos_cn
+  quote: 第一代谐波系列
+  note: the vendor's breadcrumb puts this model in its first-generation harmonic series
+interfaces:
+  - can
+sources:
+  encos_cn:
+    url: https://www.encos.cn/productinfo/55393.html?templateId=6217
+    type: vendor
+    retrieved: 2026-12-09
+  aifitlab_com:
+    url: https://aifitlab.com/products/encos-ec-a5013-h17-100-motor
+    type: reseller
+    retrieved: 2026-12-09
+specs:
+  outer_diameter_mm:
+    - value: 63
+      kind: claimed
+      source: encos_cn
+      vendor_term: 直径 (diameter)
+      stated_unit: mm
+      quote: 直径：63mm
+    - value: 63
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size	63x81.5 mm
+      note: stated as "63x81.5 mm"; AIFITLAB spec table, EC-A5013-H17-100 listing
+  length_mm:
+    - value: 81.5
+      kind: claimed
+      source: encos_cn
+      vendor_term: 厚度 (thickness/length)
+      stated_unit: mm
+      quote: 厚度：81.5mm
+    - value: 81.5
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size	63x81.5 mm
+      note: stated as "63x81.5 mm"; AIFITLAB spec table, EC-A5013-H17-100 listing
+  rated_torque_nm:
+    - value: 35
+      kind: claimed
+      source: encos_cn
+      vendor_term: 额定堵转扭矩 (rated stall torque)
+      stated_unit: Nm
+      quote: 额定堵转扭矩：35Nm
+    - value: 30
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Torque
+      stated_unit: Nm
+      quote: Rated Torque	30 Nm
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+  peak_torque_nm:
+    - value: 90
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值扭矩 (peak torque)
+      stated_unit: Nm
+      quote: 峰值扭矩：90Nm
+    - value: 90
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Torque
+      stated_unit: Nm
+      quote: Peak Torque	90 Nm
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+  no_load_speed_rpm:
+    - value: 38
+      kind: claimed
+      source: encos_cn
+      vendor_term: 峰值转速 (peak speed)
+      stated_unit: rpm
+      quote: 峰值转速：38rpm
+    - value: 38
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Speed
+      stated_unit: RPM
+      quote: Peak Speed	38 RPM
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+  mass_g:
+    - value: 630
+      kind: claimed
+      source: encos_cn
+      vendor_term: 重量 (weight)
+      stated_unit: g
+      quote: 重量：630g
+    - value: 630
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight	630 g
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+  gear_ratio:
+    - value: 100
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio	100
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage	48 V
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+  rated_current_a:
+    - value: 3
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Phase Current
+      stated_unit: A
+      quote: Rated Phase Current	3 A
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+  rated_speed_rpm:
+    - value: 33
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Speed
+      stated_unit: RPM
+      quote: Rated Speed	33 RPM
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+  peak_current_a:
+    - value: 20
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Phase Current
+      stated_unit: A
+      quote: Peak Phase Current	20 A
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+  torque_constant_nm_per_a:
+    - value: 5.9
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Torque Constant
+      stated_unit: Nm/A
+      quote: Torque Constant	5.9 Nm/A
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+  rated_power_w:
+    - value: 120
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Power
+      stated_unit: W
+      quote: Rated Power	120 W
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+  backlash_arcmin:
+    - value: 0.1667
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Backlash
+      stated_unit: arcsec
+      quote: Backlash	10 Arcsec
+      note: stated as "10 Arcsec"; converted from arcseconds (÷60); AIFITLAB spec table, EC-A5013-H17-100 listing
+  inertia_kg_m2:
+    - value: 0.00001
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: The Rotor Inertia Of The Motor
+      stated_unit: kg·mm²
+      quote: The Rotor Inertia Of The Motor	10 kgmm²
+      note: AIFITLAB spec table, EC-A5013-H17-100 listing
+prices:
+  - amount: 1500
+    currency: USD
+    source: aifitlab_com
+    quote: |-
+      Regular price
+      $1,500.00
+    note: AIFITLAB listing, base version (EC-A5013-H17-100 (CAN & Dual Encoder)), accessory kit 'NOT Include'; seen 2026-12-09
+notes: "Vendor breadcrumb '第一代谐波系列'. Datasheet download https://www.encos.cn/filedownload/3063753 - not opened. Vendor page read in a browser (the page is built by JavaScript); its spec-table image was not transcribed. Interface: AIFITLAB lists 'Communication Mode CAN'. CONFLICTS vendor vs AIFITLAB: rated torque 35 Nm (vendor 'rated stall torque') vs 30 Nm (AIFITLAB 'Rated Torque'). Size, weight and peak speed agree; peak torque agrees."

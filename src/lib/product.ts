@@ -213,10 +213,29 @@ export const jointActuators = (robot: Robot): JointActuator[] => {
 /** One line of what a builder buys: an actuator a source ties to the robot, how many when the
  * source's quote says, and the lowest listed dollar price. Two revisions of one model that carry the same quote
  * (the source does not tell them apart) are one line with a price range. */
-export type BuildLine = { options: { name: string; href: string }[]; where?: string; count?: number; each?: [number, number]; subtotal?: [number, number] };
+export type BuildLine = { options: { name: string; href?: string }[]; where?: string; count?: number; each?: [number, number]; subtotal?: [number, number] };
 export type BuildList = { lines: BuildLine[]; total?: [number, number]; counted: number };
 export const buildList = (robot: Robot): BuildList | null => {
-  if (!robot.uses.length) return null;
+  const listed = robot.record?.actuators ?? [];
+  if (!robot.uses.length && !listed.length) return null;
+  const priceOf = (id?: string): [number, number] | undefined => {
+    const usd = id ? lowestUsd(actuators.find((a) => a.id === id)?.prices) : undefined;
+    return usd === undefined ? undefined : [usd, usd];
+  };
+  // the robot's own record first: each actuator its sources list, with or without a record of its own
+  const own = listed.map((x): BuildLine => {
+    const a = x.actuator ? actuators.find((y) => y.id === x.actuator) : undefined;
+    const each = priceOf(x.actuator);
+    return {
+      options: [{ name: a ? `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}` : x.label, href: a ? actuatorHref(a.id) : undefined }],
+      where: x.where,
+      count: x.count,
+      each,
+      subtotal: x.count && each ? [each[0] * x.count, each[1] * x.count] : undefined,
+    };
+  });
+  const ownIds = new Set(listed.flatMap((x) => (x.actuator ? [x.actuator] : [])));
+  // then what actuator records say of the robot, where the robot's record does not already
   // one line per quote and model: revisions of one model that carry the same quote merge; two
   // models a single quote names ("uses DM4310 and DM4340") are two lines, both needed
   const model = (id: string) => {
@@ -224,11 +243,11 @@ export const buildList = (robot: Robot): BuildList | null => {
     return a ? `${a.vendor} ${a.model}` : id;
   };
   const groups = new Map<string, typeof robot.uses>();
-  for (const u of robot.uses) {
+  for (const u of robot.uses.filter((u) => !ownIds.has(u.id))) {
     const key = `${u.quote}\n${model(u.id)}`;
     groups.set(key, [...(groups.get(key) ?? []), u]);
   }
-  const lines = [...groups.values()].map((all): BuildLine => {
+  const used = [...groups.values()].map((all): BuildLine => {
     // where the source's count sits on one revision only (the one its quote names), that revision is the line
     const us = all.some((u) => u.count) ? all.filter((u) => u.count) : all;
     const usd = us.flatMap((u) => lowestUsd(actuators.find((a) => a.id === u.id)?.prices) ?? []);
@@ -236,6 +255,7 @@ export const buildList = (robot: Robot): BuildList | null => {
     const count = us.every((u) => u.count === us[0].count) ? us[0].count : undefined;
     return { options: us.map((u) => ({ name: u.actuator, href: actuatorHref(u.id) })), where: us[0].where, count, each, subtotal: count && each ? [each[0] * count, each[1] * count] : undefined };
   });
+  const lines = [...own, ...used];
   const summed = lines.filter((l) => l.subtotal);
   const total: [number, number] | undefined = summed.length ? [summed.reduce((n, l) => n + l.subtotal![0], 0), summed.reduce((n, l) => n + l.subtotal![1], 0)] : undefined;
   return { lines, total, counted: summed.length };

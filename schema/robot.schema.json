@@ -198,6 +198,11 @@
           "where": {
             "type": "string"
           },
+          "count": {
+            "description": "How many of this actuator the whole robot uses, only when the quote itself states that number.",
+            "type": "integer",
+            "minimum": 1
+          },
           "source": {
             "$ref": "#/definitions/sourceKey"
           },

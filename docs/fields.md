@@ -77,6 +77,8 @@ All torques and speeds are at the output shaft unless `conditions.side` says `mo
 An actuator's `used_in` lists the robots a source ties it to: the robot, the page, and the quote
 that names the actuator. `where` is the joints, as the source puts it.
 
+A robot record's own `actuators` list takes the same `count`, under the same rule.
+
 `count` is how many the whole robot uses, and it is the source's number, not ours: the quote has
 to print it (the validator checks). Leave it out when the source counts per leg or per arm, counts
 a different variant than this record, or you would have to add lines up yourself. A robot page

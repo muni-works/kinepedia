@@ -32,15 +32,19 @@ const range = ([lo, hi]: [number, number]) => (lo === hi ? money(lo, "USD") : `$
               {l.options.map((o, i) => (
                 <>
                   {i > 0 && " or "}
-                  <a class="k-a" href={o.href}>
-                    {o.name}
-                  </a>
+                  {o.href ? (
+                    <a class="k-a" href={o.href}>
+                      {o.name}
+                    </a>
+                  ) : (
+                    o.name
+                  )}
                 </>
               ))}
               {l.where && <small>{l.where}</small>}
             </span>
             <span class="k-dv">
-              {l.each ? `${range(l.each)}${l.count ? " each" : ""}` : <span class="k-z" title="no price on record">·</span>}
+              {l.each ? `${range(l.each)}${l.count ? " each" : ""}` : <small>{l.options.some((o) => o.href) ? "no price on record" : "not in the database yet"}</small>}
               {l.subtotal && <small>{range(l.subtotal)} for {l.count}</small>}
             </span>
           </div>
@@ -48,10 +52,8 @@ const range = ([lo, hi]: [number, number]) => (lo === hi ? money(lo, "USD") : `$
         {list.total && (
           <div class="k-dr sum">
             <span>
-              Actuators with a stated count
-              <small>
-                {list.counted} of the {list.lines.length} {list.lines.length === 1 ? "line" : "lines"} above, which may not be every actuator in the robot. The frame, electronics, battery and any line without a stated count are not in this sum.
-              </small>
+              Actuators with a count and a price
+              <small>{`${list.counted} of the ${list.lines.length} ${list.lines.length === 1 ? "line" : "lines"} above, which may not be every actuator in the robot. The frame, electronics, battery and any line missing a count or a price are not in this sum.`}</small>
             </span>
             <span class="k-dv">{range(list.total)}</span>
           </div>
