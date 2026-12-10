@@ -17,7 +17,7 @@ import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
 import { pageText, found, norm } from "../research/verify.mjs";
-import { USER_AGENT } from "./fetch/fetcher.mjs";
+import { get, getBytes } from "./fetch/fetcher.mjs";
 
 const repo = join(dirname(new URL(import.meta.url).pathname), "..");
 const require = createRequire(join(repo, "package.json"));
@@ -75,8 +75,8 @@ const layouts = new Map();
 const layoutText = async (url) => {
   if (!layouts.has(url))
     layouts.set(url, (async () => {
-      const res = await fetch(url, { headers: { "user-agent": USER_AGENT }, redirect: "follow", signal: AbortSignal.timeout(60000) });
-      const bytes = Buffer.from(await res.arrayBuffer());
+      const res = await getBytes(url);
+      const bytes = res.bytes;
       if (!res.ok || bytes.subarray(0, 5).toString() !== "%PDF-") return "";
       const dir = mkdtempSync(join(tmpdir(), "claims-"));
       try {
@@ -119,7 +119,7 @@ for (const file of changed) {
       if (c.graph ? graphFound(c.quote, text) || graphFound(c.quote, await layoutText(c.url)) : found(c.quote, text)) continue;
       // shop prices often live only in the page's structured data, which the text view strips
       if (c.amount !== undefined) {
-        const html = await (await fetch(c.url, { headers: { "user-agent": USER_AGENT }, redirect: "follow", signal: AbortSignal.timeout(30000) })).text();
+        const html = (await get(c.url)).body;
         const fixed = c.amount.toFixed(2);
         if ([c.quote, fixed, fixed.replace(".", ","), `"price":${Math.round(c.amount * 100)}`].some((f) => html.includes(f))) continue;
       }
