@@ -5,9 +5,9 @@
 // it is shown, or at once when there is no photo), and a robot's drawing, which lives in the
 // "Inside" section further down, so its thumbnail links there.
 //
-// Clicking a photo opens it in a lightbox: the photos alone, as large as the screen allows, on
-// ink, with the next and previous a key, a button or a swipe away, and where each came from.
+// Clicking a photo (or the enlarge button in the frame's corner) opens the photos in Lightbox.
 import RobotPhoto from "../RobotPhoto.astro";
+import Lightbox, { type Shot } from "./Lightbox.astro";
 import { host } from "../../lib/product";
 import { robotPhotos } from "../../lib/robot-photos";
 
@@ -36,9 +36,9 @@ const first = start3d ? "3d" : robotShots.length ? "p0" : "photo";
 const views = robotShots.length + (photo ? 1 : 0) + (glb ? 1 : 0);
 const thumbs = views + (drawing ? 1 : 0) > 1;
 // the lightbox's photos, in the order the thumbnails show them; data-v names the view each is
-const shots = [
-  ...robotShots.map((s, i) => ({ v: `p${i}`, src: s.src, alt: i ? `${alt}, photo ${i + 1}` : alt, page: s.page, credit: host(s.page), studio: false })),
-  ...(photo ? [{ v: "photo", src: photo.src, alt, page: photo.page, credit: credit ?? "", studio: photo.kind !== "example" }] : []),
+const shots: Shot[] = [
+  ...robotShots.map((s, i) => ({ v: `p${i}`, src: s.src, alt: i ? `${alt}, photo ${i + 1}` : alt, page: s.page, credit: host(s.page), w: s.w, h: s.h, tint: s.top })),
+  ...(photo ? [{ v: "photo", src: photo.src, alt, page: photo.page, credit: credit ?? "" }] : []),
 ];
 ---
 
@@ -102,47 +102,7 @@ const shots = [
       </figcaption>
     )
   }
-  {
-    shots.length > 0 && (
-      <dialog class="lightbox" aria-label={`${alt}: photos`}>
-        <script type="application/json" set:html={JSON.stringify(shots)} />
-        <div class="lb-top">
-          <span class="lb-name">{alt}</span>
-          <span class="lb-count" aria-live="polite" />
-          <button type="button" class="lb-btn lb-close" aria-label="Close">
-            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8" /></svg>
-          </button>
-        </div>
-        <div class="lb-stage">
-          {shots.length > 1 && (
-            <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">
-              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1 3 6l5 5" /></svg>
-            </button>
-          )}
-          <div class="lb-fig">
-            <img class="lb-img" alt="" decoding="async" />
-          </div>
-          {shots.length > 1 && (
-            <button type="button" class="lb-btn lb-next" aria-label="Next photo">
-              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 1 5 5-5 5" /></svg>
-            </button>
-          )}
-        </div>
-        <div class="lb-foot">
-          <a class="lb-src" rel="noopener" />
-          {shots.length > 1 && (
-            <div class="lb-strip" role="group" aria-label="Photos">
-              {shots.map((s, i) => (
-                <button type="button" class:list={["lb-thumb", { studio: s.studio }]} data-i={i} aria-label={`Photo ${i + 1}`}>
-                  <img src={s.src} alt="" loading="lazy" />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </dialog>
-    )
-  }
+  {shots.length > 0 && <Lightbox shots={shots} name={alt} />}
 </figure>
 
 <style>
@@ -323,8 +283,7 @@ const shots = [
   .frame:not(:has(.photo.on)) .enlarge {
     display: none;
   }
-  .enlarge svg,
-  .lb-btn svg {
+  .enlarge svg {
     width: 12px;
     height: 12px;
     fill: none;
@@ -337,217 +296,6 @@ const shots = [
     }
   }
 
-  /* the lightbox: the whole screen in ink, the photo as large as fits, a bar above and the
-     source and every photo below */
-  .lightbox {
-    --lb-ink: #14100c;
-    --lb-text: #f3eee4;
-    --lb-dim: rgb(243 238 228 / 0.55);
-    --lb-rule: rgb(243 238 228 / 0.18);
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100dvh;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: rgb(20 16 12 / 0.96);
-    color: var(--lb-text);
-    overflow: hidden;
-  }
-  .lightbox[open] {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    animation: lb-in 200ms var(--ease);
-  }
-  .lightbox::backdrop {
-    background: transparent;
-  }
-  @keyframes lb-in {
-    from {
-      opacity: 0;
-    }
-  }
-  .lb-top {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 12px 12px 12px 20px;
-    border-bottom: 1px solid var(--lb-rule);
-    font: 400 12px/20px var(--mono);
-  }
-  .lb-name {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font: 500 14px/20px var(--sans);
-  }
-  .lb-count {
-    color: var(--lb-dim);
-    font-variant-numeric: tabular-nums;
-  }
-  .lb-btn {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border: 1px solid var(--lb-rule);
-    background: transparent;
-    color: var(--lb-text);
-    cursor: pointer;
-  }
-  .lb-btn:hover,
-  .lb-btn:focus-visible {
-    border-color: var(--sel);
-    color: var(--sel);
-    outline: none;
-  }
-  .lb-stage {
-    position: relative;
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1fr) 64px;
-    grid-template-rows: minmax(0, 1fr);
-    align-items: center;
-    justify-items: center;
-    min-height: 0;
-    padding: 20px 0;
-  }
-  .lb-prev {
-    grid-column: 1;
-  }
-  .lb-next {
-    grid-column: 3;
-  }
-  .lb-fig {
-    position: relative;
-    grid-column: 2;
-    grid-row: 1;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    touch-action: pan-y;
-  }
-  /* centred in the space between the bars, as large as fits it */
-  .lb-img {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    user-select: none;
-    transition: opacity 160ms var(--ease);
-  }
-  .lb-img.loading {
-    opacity: 0;
-  }
-  .lb-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px 20px 14px;
-    border-top: 1px solid var(--lb-rule);
-  }
-  .lb-src {
-    min-width: 0;
-    font: 400 12px/16px var(--mono);
-    color: var(--lb-dim);
-    text-decoration: none;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .lb-src:hover {
-    color: var(--sel);
-  }
-  .lb-strip {
-    display: flex;
-    gap: 6px;
-    flex: none;
-    max-width: 60%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .lb-thumb {
-    flex: none;
-    width: 56px;
-    height: 42px;
-    padding: 0;
-    border: 1px solid var(--lb-rule);
-    background: transparent;
-    cursor: pointer;
-    opacity: 0.55;
-    transition: opacity 120ms var(--ease);
-  }
-  .lb-thumb.studio {
-    background: var(--surface);
-  }
-  .lb-thumb img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .lb-thumb.studio img {
-    object-fit: contain;
-    mix-blend-mode: multiply;
-  }
-  .lb-thumb:hover,
-  .lb-thumb[aria-current="true"] {
-    opacity: 1;
-  }
-  .lb-thumb[aria-current="true"] {
-    border-color: var(--lb-text);
-  }
-  .lb-thumb:hover {
-    border-color: var(--sel);
-  }
-  @media (max-width: 640px) {
-    .lb-stage {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 12px 0;
-    }
-    .lb-fig {
-      grid-column: 1;
-    }
-    /* on a phone the arrows sit over the photo's edges; a swipe does the same */
-    .lb-prev,
-    .lb-next {
-      position: absolute;
-      top: 50%;
-      z-index: 1;
-      transform: translateY(-50%);
-      background: rgb(20 16 12 / 0.6);
-    }
-    .lb-prev {
-      left: 8px;
-    }
-    .lb-next {
-      right: 8px;
-    }
-    .lb-foot {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .lb-strip {
-      max-width: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .lightbox[open] {
-      animation: none;
-    }
-    .lb-img {
-      transition: none;
-    }
-  }
   figcaption {
     display: flex;
     flex-wrap: wrap;
@@ -607,76 +355,16 @@ const shots = [
     g.querySelectorAll<HTMLButtonElement>("[data-show]").forEach((b) => b.addEventListener("click", () => show(b.dataset.show!)));
     if (g.hasAttribute("data-start3d")) show("3d");
 
-    // the lightbox
-    const box = g.querySelector<HTMLDialogElement>(".lightbox");
-    if (!box) return;
-    type Shot = { v: string; src: string; alt: string; page: string; credit: string; studio: boolean };
-    const shots = JSON.parse(box.querySelector('script[type="application/json"]')!.textContent!) as Shot[];
-    const img = box.querySelector<HTMLImageElement>(".lb-img")!;
-    const count = box.querySelector<HTMLElement>(".lb-count")!;
-    const src = box.querySelector<HTMLAnchorElement>(".lb-src")!;
-    const strip = [...box.querySelectorAll<HTMLButtonElement>(".lb-thumb")];
-    let at = 0;
-    const go = (i: number) => {
-      at = (i + shots.length) % shots.length;
-      const s = shots[at];
-      img.classList.add("loading");
-      img.alt = s.alt;
-      img.onload = () => img.classList.remove("loading");
-      img.src = s.src;
-      if (img.complete) img.classList.remove("loading");
-      count.textContent = shots.length > 1 ? `${at + 1} / ${shots.length}` : "";
-      src.href = s.page;
-      src.textContent = `${s.credit} ↗`;
-      strip.forEach((b, j) => b.setAttribute("aria-current", String(j === at)));
-      strip[at]?.scrollIntoView({ block: "nearest", inline: "nearest" });
-      // the neighbours load behind it, so the next press is instant
-      for (const n of [at + 1, at - 1]) new Image().src = shots[(n + shots.length) % shots.length].src;
-    };
-    const open = () => {
-      const on = frame.querySelector<HTMLElement>(".photo.on");
-      if (!on) return;
-      go(Math.max(0, shots.findIndex((s) => s.v === on.dataset.v)));
-      box.showModal();
-    };
-    const close = () => {
-      box.close();
-      // the gallery shows the photo the lightbox ended on
-      show(shots[at].v);
-    };
-    frame.addEventListener("click", (e) => {
-      if (!(e.target as Element).closest(".stage")) open();
-    });
-    box.querySelector(".lb-close")!.addEventListener("click", close);
-    box.querySelector(".lb-prev")?.addEventListener("click", () => go(at - 1));
-    box.querySelector(".lb-next")?.addEventListener("click", () => go(at + 1));
-    strip.forEach((b) => b.addEventListener("click", () => go(Number(b.dataset.i))));
-    box.addEventListener("cancel", (e) => {
-      e.preventDefault();
-      close();
-    });
-    box.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") go(at + 1);
-      else if (e.key === "ArrowLeft") go(at - 1);
-    });
-    // a click on the ink around the photo closes it
-    box.addEventListener("click", (e) => {
-      const t = e.target as Element;
-      if (swiped) return void (swiped = false);
-      if (t === box || t.classList.contains("lb-stage") || t.classList.contains("lb-fig")) close();
-    });
-    // a swipe sideways turns the photo (and the click that ends it doesn't close the box)
-    let x0: number | null = null;
-    let swiped = false;
-    const fig = box.querySelector<HTMLElement>(".lb-fig")!;
-    fig.addEventListener("pointerdown", (e) => (x0 = e.clientX));
-    fig.addEventListener("pointerup", (e) => {
-      if (x0 === null) return;
-      const dx = e.clientX - x0;
-      x0 = null;
-      if (Math.abs(dx) <= 40 || shots.length < 2) return;
-      swiped = true;
-      go(dx < 0 ? at + 1 : at - 1);
-    });
+    // the lightbox (Lightbox.astro): a photo opens it there, and it hands back the photo it ended on
+    if (g.querySelector(".lightbox")) {
+      const open = () => {
+        const on = frame.querySelector<HTMLElement>(".photo.on");
+        if (on) g.dispatchEvent(new CustomEvent("lightbox:open", { detail: on.dataset.v }));
+      };
+      frame.addEventListener("click", (e) => {
+        if (!(e.target as Element).closest(".stage")) open();
+      });
+      g.addEventListener("lightbox:show", (e) => show((e as CustomEvent<string>).detail));
+    }
   });
 </script>

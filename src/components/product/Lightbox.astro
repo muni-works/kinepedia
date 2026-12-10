@@ -1,0 +1,456 @@
+---
+// A product gallery's photos, full screen and instant: no transitions anywhere, so it opens,
+// turns and closes as fast as a key press. The photo sits in a dark room lit faintly by its own
+// edge colours. Arrows, keys, the strip of photos or a swipe turn it; a click on a large photo
+// shows it at its own pixels, following the pointer; a swipe down on a phone puts it away. Under
+// the photo, its name and where it came from.
+//
+// Placed inside Gallery's figure, which tells it to open with a "lightbox:open" event (detail: the
+// view to start on) and hears back "lightbox:show" (the view it ended on), so the frame behind
+// shows the same photo the lightbox closes on.
+
+export type Shot = {
+  /** the gallery view this photo is (data-v) */
+  v: string;
+  src: string;
+  alt: string;
+  page: string;
+  credit: string;
+  /** natural size, when known */
+  w?: number;
+  h?: number;
+  /** a colour from the photo's edges, to light the room with */
+  tint?: string;
+};
+
+interface Props {
+  shots: Shot[];
+  name: string;
+}
+const { shots, name } = Astro.props;
+---
+
+<dialog class="lightbox" aria-label={`${name}: photos`}>
+  <script type="application/json" set:html={JSON.stringify(shots)} />
+  <div class="lb-room"></div>
+  <div class="lb-count" aria-live="polite"></div>
+  <button type="button" class="lb-btn lb-close" aria-label="Close">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" /></svg>
+  </button>
+  <img class="lb-img" alt="" draggable="false" />
+  <div class="lb-cap">
+    <span class="lb-name"></span>
+    <a class="lb-src" rel="noopener" target="_blank"></a>
+  </div>
+  {
+    shots.length > 1 && (
+      <>
+        <button type="button" class="lb-btn lb-side lb-prev" aria-label="Previous photo">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+        </button>
+        <button type="button" class="lb-btn lb-side lb-next" aria-label="Next photo">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+        </button>
+        <div class="lb-strip" role="group" aria-label="Photos">
+          {shots.map((s, i) => (
+            <button type="button" class="lb-thumb" data-i={i} aria-label={`Photo ${i + 1} of ${shots.length}`}>
+              <img src={s.src} alt="" loading="lazy" draggable="false" />
+            </button>
+          ))}
+        </div>
+      </>
+    )
+  }
+</dialog>
+
+<style>
+  .lightbox {
+    --ink: #0f0c09;
+    --light: #f3eee4;
+    --dim: rgb(243 238 228 / 0.56);
+    --rule: rgb(243 238 228 / 0.16);
+    --tint: #14100c;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    color: var(--light);
+    background: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .lightbox[open] {
+    display: block;
+  }
+  .lightbox::backdrop {
+    background: transparent;
+  }
+  /* the dark room, lit from the middle by the photo's own colour */
+  .lb-room {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(70% 60% at 50% 46%, color-mix(in srgb, var(--tint) 26%, transparent), transparent 72%),
+      var(--ink);
+  }
+  .lb-side {
+    opacity: 0.7;
+  }
+  .lb-side:hover,
+  .lb-side:focus-visible {
+    opacity: 1;
+  }
+  /* looking closer: only the photo */
+  .lightbox.zoomed .lb-count,
+  .lightbox.zoomed .lb-cap,
+  .lightbox.zoomed .lb-side,
+  .lightbox.zoomed .lb-strip {
+    visibility: hidden;
+  }
+
+  .lb-count {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    font: 400 12px/20px var(--mono);
+    letter-spacing: 0.06em;
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .lb-count b {
+    font-weight: 500;
+    color: var(--light);
+  }
+  .lb-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--light);
+    cursor: pointer;
+  }
+  .lb-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+  }
+  .lb-btn:hover,
+  .lb-btn:focus-visible {
+    color: var(--sel);
+    border-color: var(--sel);
+    outline: none;
+  }
+  .lb-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+  }
+  .lb-side {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 48px;
+    height: 64px;
+    margin-top: -32px;
+    border-color: var(--rule);
+    background: rgb(15 12 9 / 0.35);
+    backdrop-filter: blur(6px);
+  }
+  .lb-prev {
+    left: 20px;
+  }
+  .lb-next {
+    right: 20px;
+  }
+
+  /* the photo: placed and sized by the script, so it can grow out of the frame it was in */
+  .lb-img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    max-width: none;
+    transform-origin: 0 0;
+    cursor: default;
+    touch-action: none;
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+  }
+  .lb-img.can-zoom {
+    cursor: zoom-in;
+  }
+  .lightbox.zoomed .lb-img {
+    cursor: zoom-out;
+    box-shadow: none;
+  }
+  /* the caption hangs from the photo's lower edge, as wide as the photo */
+  .lb-cap {
+    position: absolute;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 14px;
+    pointer-events: none;
+  }
+  .lb-name {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font: 500 14px/20px var(--sans);
+  }
+  .lb-src {
+    flex: none;
+    font: 400 12px/20px var(--mono);
+    color: var(--dim);
+    text-decoration: none;
+    pointer-events: auto;
+  }
+  .lb-src:hover,
+  .lb-src:focus-visible {
+    color: var(--sel);
+    outline: none;
+  }
+
+  .lb-strip {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    display: flex;
+    gap: 8px;
+    max-width: calc(100% - 48px);
+    padding: 4px;
+    overflow-x: auto;
+    transform: translateX(-50%);
+    scrollbar-width: none;
+  }
+  .lb-thumb {
+    flex: none;
+    width: 52px;
+    height: 39px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.4;
+    outline: 1px solid transparent;
+    outline-offset: 3px;
+  }
+  .lb-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lb-thumb:hover {
+    opacity: 0.8;
+  }
+  .lb-thumb[aria-current="true"] {
+    opacity: 1;
+    outline-color: var(--light);
+  }
+  .lb-thumb:focus-visible {
+    opacity: 1;
+    outline-color: var(--sel);
+  }
+
+  @media (max-width: 640px) {
+    .lb-count {
+      top: 14px;
+      left: 16px;
+    }
+    .lb-close {
+      top: 4px;
+      right: 4px;
+    }
+    /* a phone turns photos with a swipe; the arrows only take up the photo's edges */
+    .lb-side {
+      display: none;
+    }
+    .lb-strip {
+      bottom: 14px;
+    }
+    .lb-thumb {
+      width: 44px;
+      height: 33px;
+    }
+  }
+  @media (hover: none) {
+    .lb-side {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  type Shot = { v: string; src: string; alt: string; page: string; credit: string; w?: number; h?: number; tint?: string };
+  type Box = { x: number; y: number; w: number; h: number };
+
+  document.querySelectorAll<HTMLDialogElement>(".gallery .lightbox").forEach((box) => {
+    const gallery = box.closest<HTMLElement>(".gallery")!;
+    const shots = JSON.parse(box.querySelector('script[type="application/json"]')!.textContent!) as Shot[];
+    const img = box.querySelector<HTMLImageElement>(".lb-img")!;
+    const room = box.querySelector<HTMLElement>(".lb-room")!;
+    const count = box.querySelector<HTMLElement>(".lb-count")!;
+    const cap = box.querySelector<HTMLElement>(".lb-cap")!;
+    const name = box.querySelector<HTMLElement>(".lb-name")!;
+    const src = box.querySelector<HTMLAnchorElement>(".lb-src")!;
+    const strip = [...box.querySelectorAll<HTMLButtonElement>(".lb-thumb")];
+    const many = shots.length > 1;
+    let at = 0;
+    let fitted: Box = { x: 0, y: 0, w: 0, h: 0 };
+    let zoomed = false;
+
+    /** the space a photo may take: the screen less room for the chrome around it */
+    const space = (): Box => {
+      const W = box.clientWidth;
+      const H = box.clientHeight;
+      const phone = W <= 640;
+      const side = phone ? 0 : 96;
+      const top = phone ? 56 : 72;
+      const bottom = (many ? (phone ? 64 : 76) : 16) + 44;
+      return { x: side, y: top, w: W - side * 2, h: H - top - bottom };
+    };
+    const natural = () => {
+      const s = shots[at];
+      return { w: s.w || img.naturalWidth || 1200, h: s.h || img.naturalHeight || 1200 };
+    };
+    const at0 = () => `translate(${fitted.x}px, ${fitted.y}px)`;
+    /** the photo whole in the space, never larger than its own pixels; the caption under it */
+    const layout = () => {
+      const { w, h } = natural();
+      const r = space();
+      const k = Math.min(r.w / w, r.h / h, 1);
+      fitted = { w: w * k, h: h * k, x: r.x + (r.w - w * k) / 2, y: r.y + (r.h - h * k) / 2 };
+      Object.assign(img.style, { width: `${fitted.w}px`, height: `${fitted.h}px`, transform: at0() });
+      Object.assign(cap.style, { left: `${fitted.x}px`, top: `${fitted.y + fitted.h}px`, width: `${fitted.w}px` });
+      // looking closer only helps where the photo has more pixels than the screen shows
+      img.classList.toggle("can-zoom", w > fitted.w * 1.2);
+    };
+    const show = (i: number) => {
+      at = (i + shots.length) % shots.length;
+      const s = shots[at];
+      zoomed = false;
+      box.classList.remove("zoomed");
+      img.src = s.src;
+      img.alt = s.alt;
+      count.innerHTML = many ? `<b>${String(at + 1).padStart(2, "0")}</b> / ${String(shots.length).padStart(2, "0")}` : "";
+      name.textContent = s.alt;
+      src.href = s.page;
+      src.textContent = `${s.credit} ↗`;
+      room.style.setProperty("--tint", s.tint ?? "#14100c");
+      strip.forEach((b, j) => b.setAttribute("aria-current", String(j === at)));
+      strip[at]?.scrollIntoView({ block: "nearest", inline: "center" });
+      layout();
+      // the neighbours load behind it, so the next turn is instant too
+      if (many) for (const n of [at + 1, at - 1]) new Image().src = shots[(n + shots.length) % shots.length].src;
+    };
+    // a photo without a stated size is laid out again once it has one
+    img.addEventListener("load", () => !shots[at].w && layout());
+
+    const open = (v: string) => {
+      // the page keeps still behind, and keeps its width where the scrollbar was
+      const html = document.documentElement;
+      html.style.paddingRight = `${innerWidth - html.clientWidth}px`;
+      html.style.overflow = "hidden";
+      box.showModal();
+      show(Math.max(0, shots.findIndex((s) => s.v === v)));
+    };
+    const close = () => {
+      if (!box.open) return;
+      box.close();
+      document.documentElement.style.overflow = "";
+      document.documentElement.style.paddingRight = "";
+      // the gallery behind shows the photo the lightbox ended on
+      gallery.dispatchEvent(new CustomEvent("lightbox:show", { detail: shots[at].v }));
+    };
+
+    // a closer look: the photo at its own pixels, the pointer's place on the screen picking the
+    // place on the photo
+    const pan = (e: { clientX: number; clientY: number }) => {
+      const { w, h } = natural();
+      const W = box.clientWidth;
+      const H = box.clientHeight;
+      const x = w > W ? -(w - W) * Math.min(1, Math.max(0, e.clientX / W)) : (W - w) / 2;
+      const y = h > H ? -(h - H) * Math.min(1, Math.max(0, e.clientY / H)) : (H - h) / 2;
+      img.style.transform = `translate(${x}px, ${y}px) scale(${w / fitted.w})`;
+    };
+    const zoom = (on: boolean, e?: { clientX: number; clientY: number }) => {
+      zoomed = on;
+      box.classList.toggle("zoomed", on);
+      if (on && e) pan(e);
+      else img.style.transform = at0();
+    };
+
+    gallery.addEventListener("lightbox:open", (e) => open((e as CustomEvent<string>).detail));
+    box.querySelector(".lb-close")!.addEventListener("click", close);
+    box.querySelector(".lb-prev")?.addEventListener("click", () => show(at - 1));
+    box.querySelector(".lb-next")?.addEventListener("click", () => show(at + 1));
+    strip.forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.i))));
+    box.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      zoomed ? zoom(false) : close();
+    });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" && many) show(at + 1);
+      else if (e.key === "ArrowLeft" && many) show(at - 1);
+    });
+    // a click on the dark around the photo closes
+    box.addEventListener("click", (e) => {
+      if (e.target === room || e.target === box) zoomed ? zoom(false) : close();
+    });
+    box.addEventListener("pointermove", (e) => zoomed && e.pointerType === "mouse" && pan(e));
+    addEventListener("resize", () => box.open && (zoom(false), layout()));
+
+    // the photo itself: a click looks closer (and back); a drag sideways turns it, down puts it away
+    let drag: { x: number; y: number; id: number; moved: boolean } | null = null;
+    img.addEventListener("pointerdown", (e) => {
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false };
+      img.setPointerCapture(e.pointerId);
+    });
+    img.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id || zoomed) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+      drag.moved = true;
+      // the photo follows the finger: sideways (stiffer with one photo), or down
+      const side = Math.abs(dx) > Math.max(0, dy);
+      img.style.transform = side
+        ? `translate(${fitted.x + (many ? dx : dx * 0.25)}px, ${fitted.y}px)`
+        : `translate(${fitted.x}px, ${fitted.y + Math.max(0, dy)}px)`;
+    });
+    const release = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) {
+        if (zoomed) zoom(false);
+        else if (img.classList.contains("can-zoom") && e.pointerType === "mouse") zoom(true, e);
+        return;
+      }
+      img.style.transform = at0();
+      if (dy > 110 && dy > Math.abs(dx)) close();
+      else if (Math.abs(dx) > 70 && many) show(dx < 0 ? at + 1 : at - 1);
+    };
+    img.addEventListener("pointerup", release);
+    img.addEventListener("pointercancel", () => {
+      drag = null;
+      img.style.transform = at0();
+    });
+  });
+</script>
