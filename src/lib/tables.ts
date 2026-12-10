@@ -4,6 +4,7 @@
 // Row ids are record ids (actuator id, robot slug, vendor slug); chart points use the same ids,
 // which is how the chart fades what the filter bar hides.
 import { actuators, shortVendor, vendorSlug, vendors, vendorRecords, type Actuator } from "./data";
+import { actuatorPic, robotPic } from "./pics";
 import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_WORD, AVAILABILITY_LABEL } from "./robots";
 import { headline, nominalVoltages, topTorque, torqueDensity, fmt, isQdd, QDD_NOTE } from "./headline";
 import { lowestPrice, lowestUsd, money } from "./price";
@@ -101,7 +102,7 @@ export const actuatorRows = (items: Actuator[]): Row[] => {
       name: model,
       cells: {
         vendor: { text: vendor, href: vendorHref(vendorSlug(a)), title: vendor !== a.vendor ? a.vendor : undefined },
-        name: { text: model, href: actuatorHref(a.id), card: a.id },
+        name: { text: model, href: actuatorHref(a.id), card: a.id, thumb: actuatorPic(a.id) },
         price: price ? money(price.amount, price.currency) : null,
         density: d ? { bar: top ? d.value / top : 0, text: roundText(d.value).replace("~", "") } : null,
         drive: drive || qdd ? { text: [drive, qdd && "QDD"].filter(Boolean).join(" · "), title: qdd ? QDD_NOTE : undefined } : null,
@@ -204,7 +205,7 @@ export const robotRows = (): Row[] =>
       name: `${vendor} ${r.name}`,
       cells: {
         vendor: r.vendor ? { text: vendor, href: vendorHref(r.vendor), title: vendor !== rec.vendor ? rec.vendor : undefined } : vendor,
-        name: { text: r.name, href: robotHref(r.slug) },
+        name: { text: r.name, href: robotHref(r.slug), thumb: robotPic(r.slug) },
         price: price ? money(price.amount, price.currency) : null,
         type: { icon: TYPE_ICON[rec.type] ?? TYPE_ICON.other, text: type },
         status: { chips: [word], live: status === "on_sale" ? [word] : [], good: status === "open_source" ? [word] : [] },

@@ -6,6 +6,7 @@
 // letterboxed in a different colour. Sizes and edge colours are measured at import
 // (research/photo-facts.mjs).
 import { robotImage } from "../lib/robot-photos";
+import { backdrop, robotImagePic } from "../lib/pics";
 
 interface Props {
   /** the photo's id in robot-images.json: the robot's slug for its main photo, <slug>--2 … for the rest */
@@ -17,15 +18,12 @@ interface Props {
 const { slug, alt, lazy } = Astro.props;
 const photo = robotImage(slug);
 const ratio = 4 / 3;
-// a photo narrower than the frame leaves space at its sides, which takes the colours of the
-// photo's side edges from top to bottom; a wider one leaves space above and below, which takes
-// the colour of its top edge above and its bottom edge below
-const backdrop = !photo ? "none" : photo.w / photo.h < ratio ? `linear-gradient(${photo.side.join(",")})` : `linear-gradient(${photo.top} 50%,${photo.bottom} 50%)`;
+const backdropCss = photo ? (backdrop(robotImagePic(photo), ratio) ?? "none") : "none";
 ---
 
 {
   photo && (
-    <div class="robot-photo" style={`aspect-ratio:${ratio.toFixed(4)};background:${backdrop}`}>
+    <div class="robot-photo" style={`aspect-ratio:${ratio.toFixed(4)};background:${backdropCss}`}>
       <img src={photo.src} alt={alt} width={photo.w} height={photo.h} loading={lazy ? "lazy" : "eager"} decoding="async" />
     </div>
   )

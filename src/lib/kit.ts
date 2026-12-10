@@ -11,6 +11,7 @@ import { roundText } from "./round";
 import { SPECS, SPEC_GROUPS } from "./specs";
 import { actuatorHref, robotHref, slugify, termHref } from "./routes";
 import { robotPhoto } from "./robot-photos";
+import type { Pic } from "./pics";
 
 // ---------- shared ----------
 
@@ -175,7 +176,7 @@ export type Column = {
 };
 
 /** a cell: text, a number, a link, chips (live: inked, good: green), an icon that stands for a word, a bar or a list of links; null or "" is the muted dot */
-export type Cell = string | number | null | undefined | { text: string; href?: string; title?: string; card?: string } | { chips: string[]; live?: string[]; good?: string[] } | { icon: string; text: string } | { bar: number; text: string } | { links: { text: string; href: string; title?: string }[] };
+export type Cell = string | number | null | undefined | { text: string; href?: string; title?: string; card?: string; thumb?: Pic | null } | { chips: string[]; live?: string[]; good?: string[] } | { icon: string; text: string } | { bar: number; text: string } | { links: { text: string; href: string; title?: string }[] };
 
 export type Row = {
   /** stable id: the compare tick's value and the FilterBar event's ids (a record id) */

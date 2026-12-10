@@ -8,8 +8,9 @@
   },
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "npm run validate && astro build",
+    "dev": "npm run thumbs && astro dev",
+    "thumbs": "node scripts/thumbs.mjs",
+    "build": "npm run validate && npm run thumbs && astro build",
     "preview": "astro preview",
     "validate": "tsx scripts/validate.ts",
     "typecheck": "tsc",

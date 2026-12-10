@@ -16,7 +16,7 @@ sources:
   store_westwoodrobotics_io:
     url: https://store.westwoodrobotics.io/product/panda-bear-2/
     type: vendor
-    retrieved: 2026-12-09
+    retrieved: 2026-12-10
   westwoodrobotics_io:
     url: https://www.westwoodrobotics.io/bearseries/
     type: vendor
@@ -97,13 +97,12 @@ specs:
       stated_unit: rpm/V
       quote: Speed Constant K V | 14 RPM/V | 14 RPM/V | 23.63 RPM/V | 8.19 RPM/V | 12.34 RPM/V | 7.38 RPM/V | 3.16 RPM/V | 2.89 RPM/V
       note: Product manual Table 1; quote is the full row of the manual's comparison table; the value is this model's column
-    - value: 14.3
+    - value: 12.34
       kind: claimed
       source: store_westwoodrobotics_io
       vendor_term: Speed Constant (Kv)
       stated_unit: rpm/V
-      quote: Speed Constant (Kv) 14.3 RPM/V
-      note: CONFLICTS with manual 12.34
+      quote: Speed Constant (Kv) 12.34 RPM/V
   torque_constant_nm_per_a:
     - value: 0.67
       kind: claimed
@@ -131,15 +130,14 @@ specs:
         duration_s: 1.5
       quote: Stall Torque 1.5sec | 14 Nm | 14 Nm | 10.5 Nm | 35 Nm | 33.5 Nm | 56 Nm | 130 Nm | ≥ 350 Nm
       note: Product manual Table 1; quote is the full row of the manual's comparison table; the value is this model's column
-    - value: 13.4
+    - value: 13.5
       kind: claimed
       source: store_westwoodrobotics_io
       vendor_term: Stall Torque (15s)
       stated_unit: N.m
       conditions:
         duration_s: 15
-      quote: Stall Torque (15s) 13.4 Nm
-      note: manual 13.5
+      quote: Stall Torque (15s) 13.5 Nm
     - value: 33.5
       kind: claimed
       source: store_westwoodrobotics_io
@@ -229,4 +227,4 @@ prices:
     currency: USD
     source: store_westwoodrobotics_io
     quote: $ 1,189.00
-notes: "CONFLICTS: weight is 685 g (manual and store) vs 650 g (website). Supply voltage is 9-50.4 V (manual, 3-12S) vs 9-48 V (store, still saying 3-12S). Kv is 12.34 vs 14.3. The manual says PB02 has battery-backed absolute encoders. Website (bearseries) is responsive: desktop and mobile layouts carry DIFFERENT numbers. Desktop values match the product manual. Mobile-only (hidden on desktop) values are recorded with conditions 'mobile layout block' and look like older figures. Transmission is not named in the manual table, which only gives a gear ratio. The manual calls Mountain BEAR a 'quasi-direct drive (QDD)' actuator. The 'planetary' label is NOT stated on any page fetched. Encoder resolution is not published. The SDK manual says Panda/Mountain/Kodiak have 'battery-backed encoders'. Brochure PDF not read: https://docs.westwoodrobotics.io/files/bear/BEAR-Brochure-EN.pdf. Spec-table quotes: where a quote spans table cells, the label cell and value cell(s) are joined with ' | ' (or, for store.westwoodrobotics.io rows and shop price lines, a single space); each cell's text is verbatim."
+notes: "CONFLICTS: weight is 685 g (manual and store) vs 650 g (website). Supply voltage is 9-50.4 V (manual, 3-12S) vs 9-48 V (store, still saying 3-12S). Kv and 15 s stall torque: the store gave 14.3 RPM/V and 13.4 Nm until 2026-12-09; since 2026-12-10 it gives 12.34 RPM/V and 13.5 Nm, as the manual does. The manual says PB02 has battery-backed absolute encoders. Website (bearseries) is responsive: desktop and mobile layouts carry DIFFERENT numbers. Desktop values match the product manual. Mobile-only (hidden on desktop) values are recorded with conditions 'mobile layout block' and look like older figures. Transmission is not named in the manual table, which only gives a gear ratio. The manual calls Mountain BEAR a 'quasi-direct drive (QDD)' actuator. The 'planetary' label is NOT stated on any page fetched. Encoder resolution is not published. The SDK manual says Panda/Mountain/Kodiak have 'battery-backed encoders'. Brochure PDF not read: https://docs.westwoodrobotics.io/files/bear/BEAR-Brochure-EN.pdf. Spec-table quotes: where a quote spans table cells, the label cell and value cell(s) are joined with ' | ' (or, for store.westwoodrobotics.io rows and shop price lines, a single space); each cell's text is verbatim."

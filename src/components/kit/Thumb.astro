@@ -1,0 +1,33 @@
+---
+// Thumb: a record's picture, small and square, the same way everywhere (table rows, lists, chips).
+//   <Thumb pic={robotPic("unitree-g1")} />            24 px, for a compact table row
+//   <Thumb pic={actuatorPic(a.id)} size="m" />        40 px
+//   <Thumb pic={null} />                              the empty frame: no picture on record
+// A studio shot is inset and multiplied into the frame's tile; a photo sits whole on a backdrop of
+// its own edge colours, which also shows while it loads. Nothing is cropped. Inside a link, the
+// frame's hairline takes the hover colour with the link. Sizes are set by --tn, so a container can
+// resize every thumb it holds (a roomy table does). Pictures come from lib/pics.
+import { backdrop, thumbSrc, type Pic } from "../../lib/pics";
+
+interface Props {
+  pic: Pic | null | undefined;
+  /** s 24 px (default), m 40 px, l 56 px */
+  size?: "s" | "m" | "l";
+  /** leave empty when a name beside it says what it is (the default) */
+  alt?: string;
+}
+const { pic, size = "s", alt = "" } = Astro.props;
+const ground = pic && !pic.studio ? backdrop(pic, 1) : undefined;
+---
+
+{
+  pic ? (
+    <span class:list={["k-tn", size, { studio: pic.studio }]} style={ground ? `background:${ground}` : undefined}>
+      <img src={thumbSrc(pic.src)} alt={alt} loading="lazy" decoding="async" width="56" height="56" />
+    </span>
+  ) : (
+    <span class:list={["k-tn", size, "none"]} title="no picture on record">
+      <span class="k-z" aria-hidden="true">·</span>
+    </span>
+  )
+}

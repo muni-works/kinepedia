@@ -12,6 +12,7 @@
 // Client contract (docs/design/KIT.md): each <tr data-row data-id> carries data-<key> for every
 // key in row.data; a header with column.sort is a button that sends "kit:sort" {key} to the table.
 import type { Column, Row, Cell } from "../../lib/kit";
+import Thumb from "./Thumb.astro";
 
 interface Props {
   /** the table's id: FilterBar and CompareTray find it by this */
@@ -128,6 +129,19 @@ const cls = (c: Column) => [c.align === "text" && "l", c.role === "vendor" && "v
                         <span class="k-db" style={`width: ${Math.round(Math.max(0, Math.min(1, v.bar)) * 56)}px`} />
                         {v.text}
                       </>
+                    ) : typeof v === "object" && v && "thumb" in v ? (
+                      // a name with its picture: the frame is inside the link, so it opens the row and its preview too
+                      v.href ? (
+                        <a class="k-tn-row" href={v.href} title={v.title} data-card={v.card}>
+                          <Thumb pic={v.thumb} />
+                          <span>{v.text}</span>
+                        </a>
+                      ) : (
+                        <span class="k-tn-row" title={v.title}>
+                          <Thumb pic={v.thumb} />
+                          <span>{v.text}</span>
+                        </span>
+                      )
                     ) : typeof v === "object" && v ? (
                       v.href ? (
                         <a href={v.href} title={v.title} data-card={v.card}>

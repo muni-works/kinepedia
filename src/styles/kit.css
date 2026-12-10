@@ -636,6 +636,74 @@ table.k-table .n {
 table.k-table .n a {
   text-decoration: none;
 }
+/* ---------- Thumb: a record's picture, small and square ---------- */
+.k-tn {
+  --tn: 24px;
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tn);
+  height: var(--tn);
+  overflow: hidden;
+  background: var(--raised);
+  vertical-align: middle;
+}
+.k-tn.m {
+  --tn: 40px;
+}
+.k-tn.l {
+  --tn: 56px;
+}
+.k-tn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* a product on white: inset, and the white multiplied away into the tile */
+.k-tn.studio img {
+  box-sizing: border-box;
+  padding: calc(var(--tn) / 12);
+  mix-blend-mode: multiply;
+}
+/* a hairline over the picture, so a light photo keeps its edge; it takes the link's hover colour */
+.k-tn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
+  pointer-events: none;
+}
+a:hover > .k-tn::after,
+a:focus-visible > .k-tn::after {
+  box-shadow: inset 0 0 0 1px var(--sel);
+}
+.k-tn.none {
+  background: transparent;
+}
+.k-tn.none::after {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* a table name with its picture: one row of frame and name; roomy rows take the larger frame */
+.k-tn-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+}
+table.k-table.roomy .k-tn {
+  --tn: 40px;
+}
+table.k-table td:has(> .k-tn-row) {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+table.k-table.roomy td:has(> .k-tn-row) {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
 table.k-table .k-chip + .k-chip {
   margin-left: 3px;
 }

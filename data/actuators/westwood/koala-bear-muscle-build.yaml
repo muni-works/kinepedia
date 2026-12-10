@@ -16,7 +16,7 @@ sources:
   store_westwoodrobotics_io:
     url: https://store.westwoodrobotics.io/product/panda-bear/
     type: vendor
-    retrieved: 2026-12-09
+    retrieved: 2026-12-10
   westwoodrobotics_io:
     url: https://www.westwoodrobotics.io/bearseries/
     type: vendor
@@ -76,13 +76,12 @@ specs:
       stated_unit: rpm/V
       quote: Speed Constant K V | 14 RPM/V | 14 RPM/V | 23.63 RPM/V | 8.19 RPM/V | 12.34 RPM/V | 7.38 RPM/V | 3.16 RPM/V | 2.89 RPM/V
       note: Product manual Table 1; quote is the full row of the manual's comparison table; the value is this model's column
-    - value: 9
+    - value: 8.19
       kind: claimed
       source: store_westwoodrobotics_io
       vendor_term: Speed Constant (Kv)
       stated_unit: rpm/V
-      quote: Speed Constant (Kv) 9 RPM/V
-      note: CONFLICTS with manual 8.19
+      quote: Speed Constant (Kv) 8.19 RPM/V
   torque_constant_nm_per_a:
     - value: 1.17
       kind: claimed
@@ -91,13 +90,12 @@ specs:
       stated_unit: N.m/A
       quote: Torque Constant K T | 0.59 Nm/A | 0.59 Nm/A | 0.35 Nm/A | 1.17 Nm/A | 0.67 Nm/A | 1.12 Nm/A | 2.61 Nm/A | 2.86 Nm/A
       note: Product manual Table 1; quote is the full row of the manual's comparison table; the value is this model's column
-    - value: 1.16
+    - value: 1.17
       kind: claimed
       source: store_westwoodrobotics_io
       vendor_term: Torque Constant (Kt)
       stated_unit: N.m/A
-      quote: Torque Constant (Kt) 1.16 Nm/A
-      note: "manual: 1.17"
+      quote: Torque Constant (Kt) 1.17 Nm/A
   stall_torque_nm:
     - value: 11.67
       kind: claimed
@@ -117,24 +115,22 @@ specs:
         duration_s: 1.5
       quote: Stall Torque 1.5sec | 14 Nm | 14 Nm | 10.5 Nm | 35 Nm | 33.5 Nm | 56 Nm | 130 Nm | ≥ 350 Nm
       note: Product manual Table 1; quote is the full row of the manual's comparison table; the value is this model's column
-    - value: 8
+    - value: 11.67
       kind: claimed
       source: store_westwoodrobotics_io
       vendor_term: Stall Torque (15s)
       stated_unit: N.m
       conditions:
         duration_s: 15
-      quote: Stall Torque (15s) 8 Nm
-      note: CONFLICTS with manual 11.67
-    - value: 20
+      quote: Stall Torque (15s) 11.67 Nm
+    - value: 35
       kind: claimed
       source: store_westwoodrobotics_io
       vendor_term: Stall Torque (1.5s)
       stated_unit: N.m
       conditions:
         duration_s: 1.5
-      quote: Stall Torque (1.5s) 20 Nm
-      note: CONFLICTS with manual 35
+      quote: Stall Torque (1.5s) 35 Nm
   rated_torque_nm:
     - value: 6
       kind: claimed
@@ -237,4 +233,4 @@ prices:
     source: store_westwoodrobotics_io
     quote: $ 388.00
     note: store URL slug is 'panda-bear' but product is Koala BEAR Muscle Build (SKU KBMB02)
-notes: "BIG CONFLICT: the manual and website desktop give 11.67 Nm (15 s) and 35 Nm (1.5 s). The store and website mobile (KBMB01 text) give 8 Nm and 20 Nm. The manual also says KBMB02's 'overall performance specifications remain identical' to KBMB01, which contradicts the different numbers. Liquid cooling is not available. The store URL slug is misleading ('/product/panda-bear/' is KBMB02). Website (bearseries) is responsive: desktop and mobile layouts carry DIFFERENT numbers. Desktop values match the product manual. Mobile-only (hidden on desktop) values are recorded with conditions 'mobile layout block' and look like older figures. Transmission is not named in the manual table, which only gives a gear ratio. The manual calls Mountain BEAR a 'quasi-direct drive (QDD)' actuator. The 'planetary' label is NOT stated on any page fetched. Encoder resolution is not published. The SDK manual says Panda/Mountain/Kodiak have 'battery-backed encoders'. Brochure PDF not read: https://docs.westwoodrobotics.io/files/bear/BEAR-Brochure-EN.pdf. Spec-table quotes: where a quote spans table cells, the label cell and value cell(s) are joined with ' | ' (or, for store.westwoodrobotics.io rows and shop price lines, a single space); each cell's text is verbatim."
+notes: "CONFLICT: the manual, website desktop and store (since 2026-12-10, 'Current Version KBMB02') give 11.67 Nm (15 s) and 35 Nm (1.5 s). The website mobile block (KBMB01 text) gives 8 Nm and 20 Nm. The manual also says KBMB02's 'overall performance specifications remain identical' to KBMB01, which contradicts the different numbers. Until 2026-12-09 the store gave 8 Nm / 20 Nm, Kv 9 RPM/V and Kt 1.16 Nm/A for the same SKU; it now matches the manual. Liquid cooling is not available. The store URL slug is misleading ('/product/panda-bear/' is KBMB02). Website (bearseries) is responsive: desktop and mobile layouts carry DIFFERENT numbers. Desktop values match the product manual. Mobile-only (hidden on desktop) values are recorded with conditions 'mobile layout block' and look like older figures. Transmission is not named in the manual table, which only gives a gear ratio. The manual calls Mountain BEAR a 'quasi-direct drive (QDD)' actuator. The 'planetary' label is NOT stated on any page fetched. Encoder resolution is not published. The SDK manual says Panda/Mountain/Kodiak have 'battery-backed encoders'. Brochure PDF not read: https://docs.westwoodrobotics.io/files/bear/BEAR-Brochure-EN.pdf. Spec-table quotes: where a quote spans table cells, the label cell and value cell(s) are joined with ' | ' (or, for store.westwoodrobotics.io rows and shop price lines, a single space); each cell's text is verbatim."

@@ -5,6 +5,7 @@ import { parts, robotRecords, type Part, type PartKind, type RobotPart } from ".
 import { robots } from "./robots";
 import { partHref, robotHref } from "./routes";
 import type { Column, Facet, Row, SortOption } from "./kit";
+import { partPic, type Pic } from "./pics";
 
 export const PART_KINDS: { kind: PartKind; title: string; one: string; lede: string }[] = [
   { kind: "chips", title: "Chips", one: "chip", lede: "A robot's chips are its computers: the processors, GPU modules and microcontrollers that run its software and control its joints. Here's each one makers name, and the robots that carry it." },
@@ -40,7 +41,7 @@ export const usesOf = (part: Part) =>
 
 type Use = { rec: (typeof robotRecords)[number]; entry: RobotPart };
 
-const rowOf = (id: string, name: string, maker: string | undefined, uses: Use[], generic = false, href?: string): Row => {
+const rowOf = (id: string, name: string, maker: string | undefined, uses: Use[], generic = false, href?: string, thumb: Pic | null = null): Row => {
   // one link per robot, its tooltip the labels and places its sources give
   const byRobot = new Map<string, { text: string; href: string; title: string }>();
   for (const { rec, entry } of uses) {
@@ -57,14 +58,14 @@ const rowOf = (id: string, name: string, maker: string | undefined, uses: Use[],
   return {
     id,
     name,
-    cells: { name: href ? { text: name, href } : name, maker: maker ?? null, named: generic ? { chips: ["generic"] } : null, robots: links.length || null, used: links.length ? { links: shown } : null },
+    cells: { name: href ? { text: name, href, thumb } : { text: name, thumb }, maker: maker ?? null, named: generic ? { chips: ["generic"] } : null, robots: links.length || null, used: links.length ? { links: shown } : null },
     data: { name: [name, maker, ...links.map((l) => l.text)].filter(Boolean).join(" "), maker: maker ?? "", named: generic ? "generic" : "named", robots: links.length },
   };
 };
 
 /** One row per part record, then one per label no part record claims (grouped by the label as written). */
 export const partRows = (kind: PartKind): Row[] => {
-  const known = parts.filter((p) => p.kind === kind).map((p) => rowOf(p.id, p.name, p.maker, usesOf(p), p.generic === true, partHref(p.id)));
+  const known = parts.filter((p) => p.kind === kind).map((p) => rowOf(p.id, p.name, p.maker, usesOf(p), p.generic === true, partHref(p.id), partPic(p)));
   const loose = new Map<string, Use[]>();
   for (const rec of robotRecords)
     for (const entry of (rec[kind] ?? []) as RobotPart[]) {

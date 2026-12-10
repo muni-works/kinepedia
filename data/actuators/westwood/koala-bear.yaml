@@ -16,7 +16,7 @@ sources:
   store_westwoodrobotics_io:
     url: https://store.westwoodrobotics.io/product/koala-bear/
     type: vendor
-    retrieved: 2026-12-09
+    retrieved: 2026-12-10
   westwoodrobotics_io:
     url: https://www.westwoodrobotics.io/bearseries/
     type: vendor
@@ -84,13 +84,12 @@ specs:
       stated_unit: rpm/V
       quote: Speed Constant K V | 14 RPM/V | 14 RPM/V | 23.63 RPM/V | 8.19 RPM/V | 12.34 RPM/V | 7.38 RPM/V | 3.16 RPM/V | 2.89 RPM/V
       note: Product manual Table 1; quote is the full row of the manual's comparison table; the value is this model's column
-    - value: 27.3
+    - value: 23.63
       kind: claimed
       source: store_westwoodrobotics_io
       vendor_term: Speed Constant (Kv)
       stated_unit: rpm/V
-      quote: Speed Constant (Kv) 27.3 RPM/V
-      note: CONFLICTS with manual 23.63
+      quote: Speed Constant (Kv) 23.63 RPM/V
   torque_constant_nm_per_a:
     - value: 0.35
       kind: claimed
@@ -226,4 +225,4 @@ prices:
     currency: USD
     source: store_westwoodrobotics_io
     quote: $ 362.00
-notes: "CONFLICT: Kv is 23.63 RPM/V in the manual but 27.3 RPM/V on the store. The website mobile layout shows 14 Nm for 1.5 s, while desktop, manual and store show 10.5 Nm. The store prints the inertia unit as 'kg/m²', which is wrong; the manual has kg⋅m². Website (bearseries) is responsive: desktop and mobile layouts carry DIFFERENT numbers. Desktop values match the product manual. Mobile-only (hidden on desktop) values are recorded with conditions 'mobile layout block' and look like older figures. Transmission is not named in the manual table, which only gives a gear ratio. The manual calls Mountain BEAR a 'quasi-direct drive (QDD)' actuator. The 'planetary' label is NOT stated on any page fetched. Encoder resolution is not published. The SDK manual says Panda/Mountain/Kodiak have 'battery-backed encoders'. Brochure PDF not read: https://docs.westwoodrobotics.io/files/bear/BEAR-Brochure-EN.pdf. Spec-table quotes: where a quote spans table cells, the label cell and value cell(s) are joined with ' | ' (or, for store.westwoodrobotics.io rows and shop price lines, a single space); each cell's text is verbatim."
+notes: "Kv: the store gave 27.3 RPM/V until 2026-12-09; since 2026-12-10 it gives 23.63 RPM/V, as the manual does. The website mobile layout shows 14 Nm for 1.5 s, while desktop, manual and store show 10.5 Nm. The store prints the inertia unit as 'kg/m²', which is wrong; the manual has kg⋅m². Website (bearseries) is responsive: desktop and mobile layouts carry DIFFERENT numbers. Desktop values match the product manual. Mobile-only (hidden on desktop) values are recorded with conditions 'mobile layout block' and look like older figures. Transmission is not named in the manual table, which only gives a gear ratio. The manual calls Mountain BEAR a 'quasi-direct drive (QDD)' actuator. The 'planetary' label is NOT stated on any page fetched. Encoder resolution is not published. The SDK manual says Panda/Mountain/Kodiak have 'battery-backed encoders'. Brochure PDF not read: https://docs.westwoodrobotics.io/files/bear/BEAR-Brochure-EN.pdf. Spec-table quotes: where a quote spans table cells, the label cell and value cell(s) are joined with ' | ' (or, for store.westwoodrobotics.io rows and shop price lines, a single space); each cell's text is verbatim."
