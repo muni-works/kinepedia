@@ -135,10 +135,11 @@ const partPreview = (p: (typeof parts)[number]): Preview => {
 };
 
 /** every record page's preview, keyed by its address */
+let previews: Record<string, Preview> | undefined;
 export const allPreviews = (): Record<string, Preview> =>
-  Object.fromEntries([
+  (previews ??= Object.fromEntries([
     ...actuators.map((a) => [actuatorHref(a.id), actuatorPreview(cardData(a))] as const),
     ...robots.filter((r) => r.record).map((r) => [robotHref(r.slug), robotPreview(r)] as const),
     ...vendors.map((v) => [vendorHref(v.slug), vendorPreview(v)] as const),
     ...parts.map((p) => [partHref(p.id), partPreview(p)] as const),
-  ]);
+  ]));

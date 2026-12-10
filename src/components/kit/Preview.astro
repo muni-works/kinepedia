@@ -1,0 +1,56 @@
+---
+// A record's preview card placed in the page: the hover card (HoverCard) for any actuator, robot,
+// vendor or part, from the same data (lib/card allPreviews) and the same look (.k-pv in
+// styles/kit.css), so a card on a shelf and the card a table link pops up always match.
+//   <Preview href={robotHref("unitree-g1")} />
+//   <Preview href={actuatorHref(a.id)} fill />     as wide as its container, not the hover card's 300 px
+import { allPreviews } from "../../lib/card";
+
+interface Props {
+  /** the record page's address, the key in allPreviews */
+  href: string;
+  /** fill the container's width */
+  fill?: boolean;
+}
+const { href, fill = false } = Astro.props;
+const p = allPreviews()[href];
+---
+
+{
+  p && (
+    <a class:list={["k-pv", { fill }]} href={href}>
+      <div class="k-pv-bar">{p.title}</div>
+      {p.stage && (
+        <div class="k-pv-stage">
+          {p.photo ? (
+            <img class:list={["k-pv-photo", { photo: !p.photo.blend }]} src={p.photo.src} alt="" loading="lazy" decoding="async" />
+          ) : (
+            <p class="k-pv-status">no photo published</p>
+          )}
+        </div>
+      )}
+      <dl class="k-pv-specs">
+        {p.specs.map((s) => (
+          <div>
+            <dt>{s.k}</dt>
+            <dd>
+              {s.v ? s.v : <span class="k-z" style="display: inline">·</span>}
+              {s.v && s.u && <small>{s.u}</small>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div class="k-pv-foot">
+        <ul class="k-pv-tags">
+          {p.tags.map((t) => (
+            <li class="chip">
+              {t.icon && <svg viewBox={`0 0 ${t.box ?? 12} ${t.box ?? 12}`} aria-hidden="true" set:html={t.icon} />}
+              {t.label}
+            </li>
+          ))}
+        </ul>
+        <span class="k-pv-go">open →</span>
+      </div>
+    </a>
+  )
+}
