@@ -14,7 +14,9 @@ import { lowestUsd, money } from "../lib/price";
 // the robot drawn: the first of these that has a plate
 const FIRST = ["unitree-g1", ...Object.keys(plates)];
 const robot = FIRST.map((slug) => robots.find((r) => r.slug === slug && slug in plates)).find(Boolean);
-const plate = robot && (plates as unknown as Record<string, { glb: string; links: PlateLink[]; joints: number; source: { path: string; license: string } }>)[robot.slug];
+const plate = robot && (plates as unknown as Record<string, { glb: string; lite?: string; links: PlateLink[]; joints: number; source: { path: string; license: string } }>)[robot.slug];
+// the lighter copy of the model made for this small drawing (research/plates.mjs), when there is one
+const glb = plate && (plate.lite ?? plate.glb);
 
 const rec = robot?.record;
 const at = (key: string, scale = 1) => {
@@ -53,7 +55,10 @@ const placed = [
   {
     robot && plate && (
       <figure class="sheet" data-href={robotHref(robot.slug)} aria-label={`${shortVendor(rec!.vendor)} ${robot.name}, drawn from its maker's model`}>
+        {/* the model starts downloading with the page, not once three.js has loaded */}
+        <link rel="preload" href={glb} as="fetch" type="model/gltf-binary" crossorigin="anonymous" />
         <div class="stage" />
+        <p class="wait" aria-hidden="true">drawing…</p>
         {height && (
           <div class="dim" aria-hidden="true">
             <span>{height} cm</span>
@@ -74,7 +79,7 @@ const placed = [
             {modelFile} · {plate.source.license}
           </span>
         </figcaption>
-        <script type="application/json" set:html={JSON.stringify({ glb: plate.glb, links: plate.links, placed })} />
+        <script type="application/json" set:html={JSON.stringify({ glb, links: plate.links, placed })} />
       </figure>
     )
   }
@@ -144,6 +149,27 @@ const placed = [
   }
   .sheet:global(.ready) .stage {
     opacity: 1;
+  }
+  /* while the model loads: a word in the middle of the sheet, gone once it is drawn */
+  .wait {
+    position: absolute;
+    inset: 0 0 auto;
+    height: clamp(340px, 40vw, 520px);
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font: 400 12px/16px var(--mono);
+    color: var(--faint);
+    pointer-events: none;
+    animation: wait 1.4s ease-in-out infinite alternate;
+  }
+  .sheet:global(.ready) .wait {
+    display: none;
+  }
+  @keyframes wait {
+    from {
+      opacity: 0.35;
+    }
   }
   .stage :global(canvas) {
     display: block;
@@ -249,7 +275,8 @@ const placed = [
     .sheet {
       max-width: 420px;
     }
-    .stage {
+    .stage,
+    .wait {
       height: 360px;
     }
   }
@@ -294,8 +321,10 @@ const placed = [
       dim.style.setProperty("--len", `${bottom - top}px`);
       sheet.classList.add("fitted");
     };
-    const draw = () =>
-      import("../lib/plate").then(({ mountPlate }) => mountPlate(sheet, data, { margin: 0.1, onPart, onFit, spin: true, assemble: true }));
+    // three.js starts loading at once; the drawing is put together once the page is idle, or
+    // after half a second at most
+    const plate = import("../lib/plate");
+    const draw = () => plate.then(({ mountPlate }) => mountPlate(sheet, data, { margin: 0.1, onPart, onFit, spin: true, assemble: true }));
     // a click opens the robot's page; a drag turns it
     let down: { x: number; y: number } | null = null;
     const stage = sheet.querySelector<HTMLElement>(".stage")!;
@@ -304,6 +333,6 @@ const placed = [
       if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) location.href = sheet.dataset.href!;
       down = null;
     });
-    "requestIdleCallback" in window ? requestIdleCallback(draw, { timeout: 1500 }) : setTimeout(draw, 300);
+    "requestIdleCallback" in window ? requestIdleCallback(draw, { timeout: 500 }) : setTimeout(draw, 100);
   }
 </script>

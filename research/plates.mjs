@@ -22,6 +22,9 @@ if (!checkout || !existsSync(checkout)) throw new Error("set UNITREE_ROS to a ch
 const commit = execFileSync("git", ["-C", checkout, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 const SOURCE = { repo: "unitreerobotics/unitree_ros", license: "BSD-3-Clause", holder: "Unitree Robotics", commit };
 
+// the robot the front page draws (components/Hero.astro), which gets a lighter copy too
+const HERO = "unitree-g1";
+
 // robot slug → the description it is drawn from
 const PLATES = {
   "unitree-h2": "robots/h2_description/H2.urdf",
@@ -138,11 +141,20 @@ for (const [slug, path] of Object.entries(PLATES)) {
     cwd: repo,
     stdio: ["ignore", "ignore", "inherit"],
   });
+  // the front page's drawing is small, so it gets a lighter copy: simplified to a sixth of the
+  // triangles (an edge may move 0.5% of the part's size), a fifth of the bytes, the same at that size
+  const lite = slug === HERO ? join(repo, "public/plates", `${slug}.lite.glb`) : null;
+  if (lite) {
+    const simple = join(repo, "cad-src/plates", `${slug}.lite.glb`);
+    execFileSync("npx", ["gltf-transform", "simplify", glb, simple, "--ratio", "0.15", "--error", "0.005"], { cwd: repo, stdio: ["ignore", "ignore", "inherit"] });
+    execFileSync("npx", ["gltf-transform", "meshopt", simple, lite], { cwd: repo, stdio: ["ignore", "ignore", "inherit"] });
+  }
   manifest[slug] = {
     glb: `/plates/${slug}.glb`,
     source: { ...SOURCE, path },
     joints: joints.filter((j) => j.type === "revolute" || j.type === "continuous" || j.type === "prismatic").length,
     links: out,
+    ...(lite ? { lite: `/plates/${slug}.lite.glb` } : {}),
   };
   console.log(`${slug}\t${out.filter((l) => l.drawn).length} parts, ${manifest[slug].joints} joints\t${(statSync(raw).size / 1e6).toFixed(1)} MB → ${(statSync(glb).size / 1e3).toFixed(0)} KB`);
 }
