@@ -21,6 +21,10 @@ sources:
     url: https://github.com/kscalelabs/kos-kbot/blob/00fea353dd058a4d84c6897bfc27fde92c165f6e/README.md
     type: vendor
     retrieved: 2026-12-07
+  github_com_docs_mechanical:
+    url: https://github.com/kscalelabs/docs/blob/d4ca00ddc760197661d66495d0793b85dd31bea8/docs/robots/k-bot/mechanical.md
+    type: vendor
+    retrieved: 2026-12-09
 specs: {}
 sensors:
   - part: sensors/hiwonder-imu
@@ -28,6 +32,31 @@ sensors:
     where: 'default IMU feature in the K-Scale OS build; imu_hexmove and imu_bno055 are alternatives'
     source: github_com_kos_kbot_cargo
     quote: 'default = ["imu_hiwonder"]'
+actuators:
+  - actuator: robstride/rs00
+    label: Robstride RS00
+    where: left and right wrist
+    count: 2
+    source: github_com_docs_mechanical
+    quote: "| Robstride RS00 | 2 | 5 Nm | 14 Nm | 0.31 kg | 10:1 |"
+  - actuator: robstride/rs02
+    label: Robstride RS02
+    where: left and right shoulder yaw, elbow and ankle
+    count: 6
+    source: github_com_docs_mechanical
+    quote: "| Robstride RS02 | 6 | 6 Nm | 17 Nm | 0.38 kg | 7.75:1 |"
+  - actuator: robstride/rs03
+    label: Robstride RS03
+    where: left and right shoulder pitch, shoulder roll, hip roll and hip yaw
+    count: 8
+    source: github_com_docs_mechanical
+    quote: "| Robstride RS03 | 8 | 20 Nm | 60 Nm | 0.88 kg | 9:1 |"
+  - actuator: robstride/rs04
+    label: Robstride RS04
+    where: left and right hip pitch and knee
+    count: 4
+    source: github_com_docs_mechanical
+    quote: "| Robstride RS04 | 4 | 40 Nm | 120 Nm | 1.42 kg | 9:1 |"
 software:
   - part: software/k-scale-os
     label: K-Scale OS
@@ -49,4 +78,4 @@ documents:
     page: https://github.com/kscalelabs/kbot/tree/master/mechanical
     retrieved: 2026-12-01
     note: Public Onshape publication of the full robot CAD; JS viewer, opened without sign-in in a browser.
-notes: Hardware CERN-OHL-S, software GPL v3 per the repo. kscale.dev returned empty pages, so no store or spec page could be cited.
+notes: 'Actuator counts are the Count column of the Actuators table in the maker''s docs (mechanical.md). The joints per model follow the maker''s driver map, ACTUATOR_ID_TO_SERVO_TYPE in https://github.com/kscalelabs/robstride/blob/master/python/robstride_driver/cli.py, which puts RS02 at both ankles (35: "RS02", # dof_left_ankle_02); the docs'' Joint Range table names the ankles dof_left_ankle_00 and dof_right_ankle_00, but its own Actuators table counts only 2 RS00, which matches the driver map (wrists only). Hardware CERN-OHL-S, software GPL v3 per the repo. kscale.dev returned empty pages, so no store or spec page could be cited.'
