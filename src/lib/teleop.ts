@@ -130,8 +130,9 @@ export const teleopDrivingHand = (handId: string) => teleop.filter((t) => t.driv
 
 export const teleopSummary = (t: TeleopRecord) => {
   const what = TELEOP_TYPE[t.type];
-  const how = trackingWords(t);
-  const feel = hapticWords(t);
+  // "other" is a bucket, not a way of tracking or feeling: it reads as nonsense in a sentence
+  const how = trackingWords(t).filter((w) => w !== "other");
+  const feel = hapticWords(t).filter((w) => w !== "other");
   const drives = (t.drives ?? []).map((d) => d.label);
   const parts = [
     `The ${fullName(t)} is a ${t.open_source ? "open-source " : ""}${what} for robot teleoperation${how.length ? ` that tracks with ${how.join(" and ")}` : ""}${feel.length ? `, with ${feel.join(" and ")}` : ""}.`,
