@@ -17,6 +17,14 @@ sources:
     url: https://openelab.io/products/feetech-sts3215-c044-servo-7
     type: reseller
     retrieved: 2026-11-29
+  aifitlab_com:
+    url: https://aifitlab.com/products/feetech-sts3215-servo-motor?variant=43455639552136
+    type: reseller
+    retrieved: 2026-12-10
+  openelab_io_2:
+    url: https://openelab.io/products/feetech-sts3215-c001-servo
+    type: reseller
+    retrieved: 2026-12-10
 specs:
   voltage_min_v:
     - value: 6
@@ -195,4 +203,17 @@ attributes:
       source: web_archive_org
       quote: 12 bit high precision magnetic coding sensor
       note: 12-bit
+prices:
+  - amount: 23
+    currency: USD
+    source: aifitlab_com
+    quote: |-
+      Regular price
+      $23.00
+    note: AIFITLAB listing, version 'ST-3215-C001(7.4V19KG)', servo only; seen 2026-12-10
+  - amount: 26.39
+    currency: EUR
+    source: openelab_io_2
+    quote: STS3215-C001 Servo - 26,39 €
+    note: OpenELAB EU, incl. VAT, servo only (the listing's other option is a URT2 test board)
 notes: "Quotes are whitespace-normalised innerText (table cells joined). Vendor page read via Internet Archive snapshot (live feetechrc.com failed DNS resolution from both WebFetch and the browser pane this session); source_type 'vendor' refers to the vendor's own content, url is the archive snapshot actually read. Which suffixes the LeRobot SO-100/SO-101 use was not verified from a fetched page this session (OpenELAB only says to use C044 'where specified in an SO-ARM101'). Vendor page is internally inconsistent: title/description say 'plastic case', 'core motor', 'metal gearbox', but table says Case 'aluminium alloy', Motor 'Coreless motor', Gear type 'Copper'. CONFLICT: OpenELAB lists C001 stall 19.5 kg·cm at 7.4 V; vendor lists 19.5kg.cm at 6V. OpenELAB rated 5 kg·cm @7.4V vs vendor 6.5kg.cm @6V (rated torque lower at higher voltage is suspicious). Vendor spec PDF (not opened): https://www.feetechrc.com/Data/feetechrc/upload/file/20260622/6391772523943436695270694.pdf (ST-3215-C001.pdf). Gear ratio only from reseller. No vendor price."

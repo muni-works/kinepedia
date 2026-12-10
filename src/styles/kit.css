@@ -141,6 +141,18 @@ button[data-filter]:focus-visible {
   color: var(--sel);
   border-color: var(--sel);
 }
+/* under a paged table: how many of the matches are showing, and the button for more */
+.k-more {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font: 500 12px/20px var(--mono);
+  color: var(--muted);
+}
+.k-more[hidden] {
+  display: none;
+}
 /* the one primary button per view */
 .k-btn.k-ink {
   background: var(--text);

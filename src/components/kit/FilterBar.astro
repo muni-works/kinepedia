@@ -21,6 +21,8 @@
 //               sort: { key, dir } | null, filters: Record<key, string[] | { min?: number; max?: number }>, q: string }
 //   in        dispatch "kit:set" on the table: { key, values?: string[] } | { key, min?, max? } | { q } | { clear: true }
 //             (a chart sets a range this way); the latest detail is also on table.kitFilter; "kit:sort" { key } sorts by that key (DataTable headers send it)
+//   page      with `page`, only the first N matching rows are shown and a "show more" line under the table
+//             adds N at a time; any filter or sort change starts again at N. ids and shown still mean every match
 import type { Facet, SortOption } from "../../lib/kit";
 
 interface Props {
@@ -35,9 +37,11 @@ interface Props {
   sorts?: SortOption[];
   /** the sort the rows start in (match DataTable's sort) */
   sort?: { key: string; dir: "asc" | "desc" };
+  /** show this many matching rows at a time, with "show more" under the table; leave out to show them all */
+  page?: number;
 }
-const { for: target, noun, placeholder, facets = [], sorts = [], sort } = Astro.props;
-const config = { target, noun, facets, sorts, sort: sort ?? null };
+const { for: target, noun, placeholder, facets = [], sorts = [], sort, page } = Astro.props;
+const config = { target, noun, facets, sorts, sort: sort ?? null, page: page ?? null };
 ---
 
 <div class="k-fb" data-kit-filter={JSON.stringify(config)}>
@@ -84,7 +88,7 @@ const config = { target, noun, facets, sorts, sort: sort ?? null };
 
 <script>
   type Facet = { key: string; label: string; kind: "set" | "range"; unit?: string; options?: { value: string; label: string }[] };
-  type Config = { target: string; noun: string; facets: Facet[]; sorts: { key: string; first?: string }[]; sort: { key: string; dir: "asc" | "desc" } | null };
+  type Config = { target: string; noun: string; facets: Facet[]; sorts: { key: string; first?: string }[]; sort: { key: string; dir: "asc" | "desc" } | null; page: number | null };
   type Range = { min?: number; max?: number };
 
   document.querySelectorAll<HTMLElement>("[data-kit-filter]").forEach((bar) => {
@@ -100,6 +104,23 @@ const config = { target, noun, facets, sorts, sort: sort ?? null };
     const sets = new Map<string, Set<string>>();
     const ranges = new Map<string, Range>();
     let sort = cfg.sort;
+
+    // a paged table shows its first `limit` matches; the line under it adds a page at a time
+    let limit = cfg.page ?? Infinity;
+    const more = cfg.page ? document.createElement("p") : null;
+    const moreText = document.createElement("span");
+    const moreBtn = document.createElement("button");
+    if (more) {
+      more.className = "k-more";
+      moreBtn.type = "button";
+      moreBtn.className = "k-btn";
+      more.append(moreText, moreBtn);
+      (table.closest(".k-table-box") ?? table).after(more);
+      moreBtn.addEventListener("click", () => {
+        limit += cfg.page!;
+        apply(true);
+      });
+    }
 
     // data-<key> read by attribute name, so any key works ("peak", "price-usd")
     const attr = (row: Element, key: string) => row.getAttribute(`data-${key}`) ?? "";
@@ -223,14 +244,16 @@ const config = { target, noun, facets, sorts, sort: sort ?? null };
       }
     };
 
-    const apply = () => {
+    // every change starts a paged table at its first page again; only "show more" passes true
+    const apply = (grow?: unknown) => {
+      if (grow !== true) limit = cfg.page ?? Infinity;
       const words = (q?.value ?? "").toLowerCase().split(/\s+/).filter(Boolean);
       order();
       let shown = 0;
       const ids: string[] = [];
       body.querySelectorAll<HTMLTableRowElement>("tr[data-row]").forEach((row) => {
         const ok = matches(row, words);
-        row.hidden = !ok;
+        row.hidden = !ok || shown >= limit;
         if (ok) {
           shown++;
           ids.push(row.dataset.id ?? "");
@@ -244,6 +267,11 @@ const config = { target, noun, facets, sorts, sort: sort ?? null };
       });
       const active = words.length > 0 || sets.size > 0 || ranges.size > 0;
       clear.hidden = !active;
+      if (more) {
+        more.hidden = shown <= limit;
+        moreText.textContent = `${limit} of ${shown} shown`;
+        moreBtn.textContent = `Show ${Math.min(cfg.page!, shown - limit)} more`;
+      }
       count.textContent = active ? `${shown} of ${rows.length} ${cfg.noun}` : `${rows.length} ${cfg.noun}`;
       const filters: Record<string, string[] | Range> = {};
       sets.forEach((v, k) => (filters[k] = [...v]));

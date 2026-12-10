@@ -17,7 +17,71 @@ sources:
     url: https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/assets/BOM_EN.md
     type: vendor
     retrieved: 2026-12-09
-specs: {}
+  roboparty_com:
+    url: https://roboparty.com/products/RPO
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  height_mm:
+    - value: 1250
+      kind: claimed
+      source: roboparty_com
+      vendor_term: Height
+      stated_unit: m
+      quote: |-
+        Height
+        1.25 m
+  mass_kg:
+    - value: 34
+      kind: claimed
+      source: roboparty_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: |-
+        Weight
+        34 kg
+  dof:
+    - value: 23
+      kind: claimed
+      source: roboparty_com
+      vendor_term: Total degrees of freedom
+      stated_unit: DOF
+      quote: |-
+        Total degrees of freedom
+        23
+      conditions:
+        note: each arm 5 (shoulder 3, elbow 1, wrist 1), each leg 6 (hip 3, knee 1, ankle 2), waist 1
+  walking_speed_m_s:
+    - value: 3
+      kind: claimed
+      source: roboparty_com
+      vendor_term: Movement speed
+      stated_unit: m/s
+      quote: |-
+        Movement speed
+        3 m/s
+  runtime_h:
+    - value: 2
+      kind: claimed
+      source: roboparty_com
+      vendor_term: Operating time
+      stated_unit: hours
+      quote: |-
+        Operating time
+        More than 2 hours
+      conditions:
+        note: stated as more than 2 hours; the page adds that it varies with load, configuration and operating conditions
+  peak_joint_torque_nm:
+    - value: 120
+      kind: claimed
+      source: roboparty_com
+      vendor_term: Leg joint peak torque
+      stated_unit: N·m
+      quote: |-
+        Leg joint peak torque
+        120 N·m
+      conditions:
+        note: leg joints; arm joints are stated as 27 N·m
 actuators:
   - label: DM 4340P (48V)
     count: 14
@@ -55,7 +119,7 @@ documents:
     page: https://github.com/Roboparty/roboto_origin/blob/d94afba45ef029c5f77a268751ee638cc64c84d0/README.md
     retrieved: 2026-12-09
     note: URDF/MJCF model files, per the README's module table. Not opened.
-notes: "Names: the README calls the robot ROBOTO_ORIGIN; its BOM is headed 'Version: | ATOM 01 v1.0.1' and every part number starts ATOM-01; the README says some internal names 'may still contain historical Atom01/atom01 names', and its module table calls the robot RPO. Maker: the README says 'We are **RoboParty**, Shanghai RoboParty Technology Co., Ltd., founded on February 21, 2025.' Actuators: the BOM's 'ATOM 01 Actuators' table lists 'DM 4340P (48V)' x 14 and 'DM 10010L' x 9 at 949 and 1989 CNY each (Taobao links); the BOM total is 'TOTAL:49713CNY'. The BOM does not name the actuators' maker; both lines are joined to Damiao by model number only. 'DM 10010L' is joined to the Damiao DM-J10010L-2EC record by model number. 'DM 4340P (48V)' is listed by label only: Damiao lists two revisions, DM-J4340P-2EC and DM-J4340P-2EC V1.1 (records damiao/dm-j4340p-2ec and damiao/dm-j4340p-2ec-v1-1, 9/27 Nm and 12/40 Nm), and the BOM does not say which one; the '(48V)' is the voltage option both revisions offer. Joint placement per motor is not stated in the BOM. The repository is a daily snapshot; this record cites commit d94afba of 2026-11-01."
+notes: "Names: the README calls the robot ROBOTO_ORIGIN; its BOM is headed 'Version: | ATOM 01 v1.0.1' and every part number starts ATOM-01; the README says some internal names 'may still contain historical Atom01/atom01 names', and its module table calls the robot RPO. Maker: the README says 'We are **RoboParty**, Shanghai RoboParty Technology Co., Ltd., founded on February 21, 2025.' Actuators: the BOM's 'ATOM 01 Actuators' table lists 'DM 4340P (48V)' x 14 and 'DM 10010L' x 9 at 949 and 1989 CNY each (Taobao links); the BOM total is 'TOTAL:49713CNY'. The BOM does not name the actuators' maker; both lines are joined to Damiao by model number only. 'DM 10010L' is joined to the Damiao DM-J10010L-2EC record by model number. 'DM 4340P (48V)' is listed by label only: Damiao lists two revisions, DM-J4340P-2EC and DM-J4340P-2EC V1.1 (records damiao/dm-j4340p-2ec and damiao/dm-j4340p-2ec-v1-1, 9/27 Nm and 12/40 Nm), and the BOM does not say which one; the '(48V)' is the voltage option both revisions offer. The rpo_hardware, rpo_description and roboparty_deploy READMEs (read 2026-12-10) do not name the motors, and the BOM's Taobao link was not opened. Joint placement per motor is not stated in the BOM. The repository is a daily snapshot; this record cites commit d94afba of 2026-11-01. Specs: from RoboParty's product page (roboparty.com/products/RPO, built by JavaScript, read in a browser 2026-12-10). It also gives 'Battery voltage 48 V' and 'Battery capacity 15 Ah'; no watt-hour figure is stated, so battery energy is left empty. Its 'Arm joint peak torque 27 N·m' and 'Leg joint peak torque 120 N·m' equal the peak torques on record for DM-J4340P-2EC (not V1.1) and DM-J10010L-2EC, but the page does not name the motors, so the DM 4340P line stays unjoined."
 aliases:
   - Roboto Origin
   - ATOM 01

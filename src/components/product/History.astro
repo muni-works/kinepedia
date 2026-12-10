@@ -1,6 +1,7 @@
 ---
 // A record's history block: its change log events (lib/changes), newest first, as a kit table.
-// Nothing is drawn while the log has nothing to say beyond the record being added.
+// Nothing is drawn while the log has nothing to say beyond the record being added. Only the
+// latest few are listed; the link opens the change log filtered to this record, where all of them are.
 //   <History kind="robot" id={rec.id} />
 import Section from "../kit/Section.astro";
 import DataTable from "../kit/DataTable.astro";
@@ -14,8 +15,11 @@ interface Props {
 }
 const { kind, id } = Astro.props;
 const show = hasHistory(kind, id);
+const LATEST = 8;
+const all = show ? historyOf(kind, id) : [];
+const cut = all.length > LATEST;
 const rows: Row[] = show
-  ? historyOf(kind, id).map((e, i) => {
+  ? all.slice(0, LATEST).map((e, i) => {
       const src = sourceOf(e);
       let host = "";
       try {
@@ -39,7 +43,7 @@ const rows: Row[] = show
 {
   show && (
     <>
-      <Section title="History" id="history" note="sourced values as they changed, newest first" link={{ label: "All changes →", href: `${CHANGES}?kind=${kind}` }} />
+      <Section title="History" id="history" note={cut ? "the latest sourced changes, newest first" : "sourced values as they changed, newest first"} link={{ label: cut ? "All its changes →" : "In the change log →", href: `${CHANGES}?q=${encodeURIComponent(`[${id}]`)}` }} />
       <div class="history">
         <DataTable
           id="history-table"

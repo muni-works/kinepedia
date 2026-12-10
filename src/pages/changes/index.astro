@@ -13,7 +13,10 @@ import { editHref } from "../../lib/wiki";
 import { CHANGES_FEED } from "../../lib/routes";
 
 // the newest events; older ones stay in the log files on GitHub
-const LIMIT = 500;
+// (every record page links here filtered to its own id, so the cut has to sit past the whole log for now)
+const LIMIT = 5000;
+// rows on screen at a time; the filters and a record's History link still reach every row
+const PAGE = 200;
 const shown = newest().slice(0, LIMIT);
 const order = new Map(events.map((e, i) => [e, i]));
 
@@ -56,7 +59,8 @@ const rows: Row[] = shown.map((e) => {
       now: valueText(e.kind, e.path, e.new),
       source: src ? { text: `${host} ↗`, href: src, title: src } : null,
     },
-    data: { name: `${rec.name} ${e.id} ${fieldLabel(e.kind, e.path)}`.toLowerCase(), date: order.get(e)!, kind: e.kind, type: TYPE_LABEL[e.type], field: fieldGroup(e.path) },
+    // [id] in brackets is what a record page's History link searches for: one record exactly, not every id that starts the same
+    data: { name: `${rec.name} ${e.id} [${e.id}] ${fieldLabel(e.kind, e.path)}`.toLowerCase(), date: order.get(e)!, kind: e.kind, type: TYPE_LABEL[e.type], field: fieldGroup(e.path) },
   };
 });
 const since = events[0]?.date;
@@ -69,7 +73,7 @@ const since = events[0]?.date;
   <link slot="head" rel="alternate" type="application/atom+xml" title="Kinepedia changes" href={CHANGES_FEED} />
 
   <div class="tp-filters">
-    <FilterBar for="changes" noun="changes" placeholder="record or field" facets={facets} sorts={sorts} sort={sort} />
+    <FilterBar for="changes" noun="changes" placeholder="record or field" facets={facets} sorts={sorts} sort={sort} page={PAGE} />
     <UrlFilters for="changes" facets={facets} sort={sort} />
   </div>
 

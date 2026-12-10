@@ -146,6 +146,11 @@ Contract:
   sets ranges this way. `kit:sort` `{ key }` sorts by a key (DataTable's headers send it; same key
   again flips direction). A header sort the select doesn't offer is added to it, named after
   the header.
+- **Paging** `page={200}` (optional): only the first 200 matching rows are shown, and a line
+  under the table (`.k-more`: "200 of 1394 shown" and a "Show 200 more" button) adds a page at a
+  time. Any filter or sort change starts again at the first page. Every row is still in the
+  page, so filters, counts and `kit:filter`'s `ids`/`shown` cover every match, not the rows on
+  screen. The change log uses it.
 
 ```astro
 <FilterBar for="robots" noun="robots" placeholder="name or vendor"

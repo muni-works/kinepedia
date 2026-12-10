@@ -1,0 +1,151 @@
+schema_version: 0
+id: feetech/sm8512bl
+vendor: Feetech
+model: SM8512BL
+variant: 12V
+class: smart_servo
+transmission:
+  type: unknown
+interfaces:
+  - rs485
+sources:
+  feetechrc_com:
+    url: https://www.feetechrc.com/12v-85-kgcm-serial-rs485-bus-steering-gear
+    type: vendor
+    retrieved: 2026-12-10
+  aifitlab_com:
+    url: https://aifitlab.com/products/feetech-sm8512bl-servo-motor?variant=43967386386568
+    type: reseller
+    retrieved: 2026-12-10
+specs:
+  nominal_voltage_v:
+    - value: 12
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Operating Voltage Range
+      stated_unit: V
+      quote: "工作电压Operating Voltage Range: 12V"
+  stall_torque_nm:
+    - value: 8.3356525
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Peak stall torque
+      stated_unit: kg.cm
+      conditions: &a1
+        voltage_v: 12
+      quote: "堵转扭矩 Peak stall torque: 85kg.cm@12V"
+      note: at 12V
+  rated_torque_nm:
+    - value: 2.745862
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Rated torque
+      stated_unit: kg.cm
+      conditions: *a1
+      quote: "额定扭矩 Rated torque: 28kg.cm@12V"
+      note: at 12V
+  no_load_speed_rpm:
+    - value: 59.88023952
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: No load speed
+      stated_unit: s/60deg
+      conditions: *a1
+      quote: "空载速度 No load speed: 0.167sec/60degree@12V"
+      note: at 12V
+  no_load_current_a:
+    - value: 0.54
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Runnig current(at no load)
+      stated_unit: mA
+      conditions: *a1
+      quote: "空载电流 Runnig current(at no load) : 540 mA@12V"
+      note: at 12V
+  stall_current_a:
+    - value: 7.9
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Stall current
+      stated_unit: A
+      conditions: *a1
+      quote: "堵转电流 Stall current: 7.9A@12V"
+      note: at 12V
+  mass_g:
+    - value: 215
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Weight
+      stated_unit: g
+      tolerance: ±1 g
+      quote: "重量 Weight: 215± 1g"
+      note: ±1 g
+  width_mm:
+    - value: 62
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：62mm B：34mm C：47mm
+      note: stated as "62 x 34 x 47"; A x B x C
+  height_mm:
+    - value: 34
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：62mm B：34mm C：47mm
+      note: stated as "62 x 34 x 47"; A x B x C
+  length_mm:
+    - value: 47
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: A：62mm B：34mm C：47mm
+      note: stated as "62 x 34 x 47"; A x B x C
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Operating Temperature Range
+      stated_unit: degC
+      quote: "运行温度 Operating Temperature Range: -20℃～70℃"
+      note: stated as "-20 to 70"
+  operating_temp_max_c:
+    - value: 70
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Operating Temperature Range
+      stated_unit: degC
+      quote: "运行温度 Operating Temperature Range: -20℃～70℃"
+      note: stated as "-20 to 70"
+  encoder_counts_per_rev:
+    - value: 4096
+      kind: claimed
+      source: feetechrc_com
+      vendor_term: Running degree
+      stated_unit: counts per 360°
+      quote: "旋转角度 Running degree: 360° (when 0~ 4095)"
+      note: 0 to 4095 is 4096 steps
+attributes:
+  motor_type:
+    - value: Brushless Motor
+      kind: claimed
+      source: feetechrc_com
+      quote: "马达 Motor: Brushless Motor"
+  encoder:
+    - value: 12 bit magnetic coding sensor
+      kind: claimed
+      source: feetechrc_com
+      quote: 12 bit high precision magnetic coding sensor
+      note: 12-bit
+prices:
+  - amount: 212
+    currency: USD
+    source: aifitlab_com
+    quote: |-
+      Regular price
+      $212.00
+    note: AIFITLAB listing, version 'SM-8512-C001', servo only; the MODBUS-RTU and Custom protocol options are the same price; seen 2026-12-10
+notes: "Naming: Feetech's own page calls this servo 'SM-8512-C001' and never writes 'SM8512BL'; the reseller AIFITLAB sells it as 'FEETECH SM8512BL Servo Motor' with the version 'SM-8512-C001', which is what ties the two names. Feetech lists a second 12V 85kg.cm RS485 servo, SM-85CL-C001 (0.27sec/60° at 12V), on its own page; it is a different model and is not recorded. Gear ratio is not stated on the vendor page; gears are 'Steel'. The vendor page links a detailed specification PDF (SM-8512-C001.pdf, not opened). Quotes are whitespace-normalised page text (label and value cells joined)."

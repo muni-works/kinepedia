@@ -37,7 +37,8 @@ actuators:
     count: 4
     source: github_com_arm_bom
     quote: "| STS3215 Feetech 12V | 4        |"
-  - label: SM8512BL Feetech
+  - actuator: feetech/sm8512bl
+    label: SM8512BL Feetech
     where: shoulder pitch (arm)
     count: 1
     source: github_com_arm_bom
@@ -64,7 +65,7 @@ documents:
     publisher: vendor
     page: https://github.com/TheRobotStudio/HOPEJr/tree/0a60df1e326b092436edfb011b833fb9a3bc397b/Arm/STEP
     retrieved: 2026-12-09
-notes: "Scope: the arm with its hand, as built from the Arm folder's BOM ('BOM for HopeJr/Homunculus', section 'HopeJr', table 'Motors'). The teleoperation exoskeleton in the same BOM uses encoders, not motors, and is not part of this record; neither is the full humanoid in the repository's Humanoid folder, whose README mentions 'updates for new motors, Robstride 02' but publishes no motor list. CONFLICT on the shoulder motor: the BOM lists 'SM8512BL Feetech' x 1 for 'shoulder pitch (arm)', while the Arm README says 'the arm using a bulkier STS8215 to handle the extra load'. The BOM's model is the one listed; SM8512BL has no actuator record. The 12V STS3215 is joined to the 12V STS3215 record (ST-3215-C018); the BOM row says only 'STS3215 Feetech 12V' and links an Alibaba URL whose path reads 'SOARM100-Robotic-Arm-12V-30KG-STS3215' (the listing was not opened), so which 12V suffix is meant is not stated. Maker: the repository belongs to the GitHub account that links www.therobotstudio.com; its README credits the latest Arm work to Hugging Face. Rated loads, mass and DOF are not stated in the Arm README or BOM."
+notes: "Scope: the arm with its hand, as built from the Arm folder's BOM ('BOM for HopeJr/Homunculus', section 'HopeJr', table 'Motors'). The teleoperation exoskeleton in the same BOM uses encoders, not motors, and is not part of this record; neither is the full humanoid in the repository's Humanoid folder, whose README mentions 'updates for new motors, Robstride 02' but publishes no motor list. CONFLICT on the shoulder motor: the BOM lists 'SM8512BL Feetech' x 1 for 'shoulder pitch (arm)', while the Arm README says 'the arm using a bulkier STS8215 to handle the extra load'. The BOM's model is the one listed, joined to the SM8512BL record by model number. The 12V STS3215 is joined to the 12V STS3215 record (ST-3215-C018); the BOM row says only 'STS3215 Feetech 12V' and links an Alibaba URL whose path reads 'SOARM100-Robotic-Arm-12V-30KG-STS3215' (the listing was not opened), so which 12V suffix is meant is not stated. Maker: the repository belongs to the GitHub account that links www.therobotstudio.com; its README credits the latest Arm work to Hugging Face. Rated loads, mass and DOF are not stated in the Arm README or BOM."
 aliases:
   - HopeJr
   - HOPEJr

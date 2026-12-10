@@ -17,6 +17,10 @@ sources:
     url: https://web.archive.org/web/20250125063633/https://www.feetechrc.com/Data/feetechrc/upload/file/20220915/6379883463905538176347522.pdf
     type: vendor
     retrieved: 2026-11-30
+  aifitlab_com:
+    url: https://aifitlab.com/products/feetech-scs0009-servo-motor?variant=43457621131400
+    type: reseller
+    retrieved: 2026-12-10
 specs:
   voltage_min_v:
     - value: 4
@@ -190,4 +194,12 @@ attributes:
       source: web_archive_org
       quote: "位置传感器分辨率 Position Sensor Resolution: 0.293°(300°/1024)"
       note: 300°/1024
-notes: "Quotes are whitespace-normalised innerText (table cells joined). Vendor page read via Internet Archive snapshot (live feetechrc.com failed DNS resolution from both WebFetch and the browser pane this session); source_type 'vendor' refers to the vendor's own content, url is the archive snapshot actually read. Snapshot dated 2025-01-25. Page description calls it 'SCS009'; model row 'SCS0009'. Internal conflicts: description says '25T output shaft' but spline row says 20T/OD3.95mm; 'Limit angle: No limit' vs 300° effective control angle. A dual-axis variant page exists (https://www.feetechrc.com/6v-23kg-cm-dual-axis-serial-bus-steering-gear.html, not read). Vendor spec PDF (not opened): https://www.feetechrc.com/Data/feetechrc/upload/file/20220915/6379883463905538176347522.pdf. No price captured."
+prices:
+  - amount: 15
+    currency: USD
+    source: aifitlab_com
+    quote: |-
+      Regular price
+      $15.00
+    note: AIFITLAB listing, version 'SC-0090-C001 (6V 2.3kg·cm Single-Axis)', servo only; the dual-axis SC-0090-C013 is the same price; seen 2026-12-10
+notes: "Quotes are whitespace-normalised innerText (table cells joined). Vendor page read via Internet Archive snapshot (live feetechrc.com failed DNS resolution from both WebFetch and the browser pane this session); source_type 'vendor' refers to the vendor's own content, url is the archive snapshot actually read. Snapshot dated 2025-01-25. Page description calls it 'SCS009'; model row 'SCS0009'. Internal conflicts: description says '25T output shaft' but spline row says 20T/OD3.95mm; 'Limit angle: No limit' vs 300° effective control angle. A dual-axis variant page exists (https://www.feetechrc.com/6v-23kg-cm-dual-axis-serial-bus-steering-gear.html, not read). Vendor spec PDF (not opened): https://www.feetechrc.com/Data/feetechrc/upload/file/20220915/6379883463905538176347522.pdf."
