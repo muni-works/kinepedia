@@ -2,7 +2,8 @@
 // What a robot carries besides its actuators: chips, sensors, AI models and software, one
 // framed panel each, in the Datasheet's look. Each row is the part as its source names it, where
 // on the robot (or which edition) it applies, and the number of the source that states it; the
-// quoted words are the row's tooltip. An entry with options is a choice the buyer makes: each
+// quoted words are the row's tooltip, and "Show the quotes" prints them under every row for
+// readers with no pointer to hover with. An entry with options is a choice the buyer makes: each
 // option links to its part. Panels with nothing on record are left out.
 //   <OnBoard record={rec} />
 import type { RobotRecord, RobotPart } from "../../lib/data";
@@ -25,6 +26,11 @@ const groups = (
 
 {
   groups.length > 0 && (
+    <>
+    <p class="tools">
+      <button type="button" class="k-btn" data-onboard-quotes aria-pressed="false">Show the quotes</button>
+      <span class="k-lbl">each line's words as its source prints them</span>
+    </p>
     <div class="k-sheet">
       {groups.map(([title, rows]) => (
         <div class="k-panel">
@@ -53,6 +59,7 @@ const groups = (
                   {x.options && <small class="mk">choose one</small>}
                   {x.maker && <small class="mk"> {x.maker}</small>}
                   {x.where && <small class="wh">{x.where}</small>}
+                  <q class="quote">{x.quote}</q>
                 </span>
                 <span class="k-dv">
                   {n > 0 && (
@@ -69,6 +76,7 @@ const groups = (
         </div>
       ))}
     </div>
+    </>
   )
 }
 
@@ -84,4 +92,35 @@ const groups = (
     display: block;
     line-height: 16px;
   }
+  /* the source's own words under each row: off until asked for, as in the supply chain */
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+  .quote {
+    display: none;
+    margin-top: 3px;
+    padding-left: 8px;
+    border-left: 1px solid var(--line);
+    font: 400 12px/18px var(--sans);
+    color: var(--label);
+    quotes: "“" "”";
+    overflow-wrap: anywhere;
+  }
+  :global(body[data-onboard-quotes]) .quote {
+    display: block;
+  }
 </style>
+
+<script>
+  // "Show the quotes": every row's quote, printed under it
+  const button = document.querySelector<HTMLButtonElement>("button[data-onboard-quotes]");
+  button?.addEventListener("click", () => {
+    const on = document.body.toggleAttribute("data-onboard-quotes");
+    button.setAttribute("aria-pressed", String(on));
+    button.textContent = on ? "Hide the quotes" : "Show the quotes";
+  });
+</script>
