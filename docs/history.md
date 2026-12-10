@@ -67,6 +67,7 @@ three read the log through `src/lib/changes.ts`.
 ## Drift
 
 `.github/workflows/drift.yml` runs `node scripts/check-claims.mjs --all` every Monday and on
-demand: every quote against the page it cites. The report is uploaded as the `claims-report`
+demand: every quote against the page it cites, a robot's `availability` quote included (a maker
+that stops selling or shuts down shows up as a failed availability quote). The report is uploaded as the `claims-report`
 artifact; the workflow commits nothing, opens no issue and sends nothing. Locally, pages come
 from `cad-src/.page-cache`, so clear it to see today's pages.

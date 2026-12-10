@@ -97,6 +97,22 @@ Nominal voltage is the exception: a unit rated at two voltages lists both, and n
 
 "Top torque" is peak torque, or stall torque where no peak figure is published; it is labelled as stall when so. Torque density is top torque divided by mass, computed at build time and labelled as derived.
 
+## Checked quotes
+
+`scripts/check-claims.mjs` holds every quote below to the page it cites, with the same matching
+(normalised text, pieces of 6+ characters, `research/rendered-checks.json` for pages built with
+JavaScript, image sources left to a reviewer): changed ones on a pull request, all of them in the
+weekly drift job. Add a new quoted field to `claimsOf` there, or it is never re-read.
+
+| Record | Quoted fields |
+|---|---|
+| actuator | `specs.*`, `attributes.*`, `prices`, `transmission`, `used_in` |
+| robot | `specs.*`, `prices`, `availability`, `actuators`, `chips`, `sensors`, `models`, `software` |
+| vendor | `facts.*` |
+| graph | `edges` (and their `more`), `nodes[].place_source` |
+
+A price's `availability` (e.g. `in_stock`) is a label, not a quote, and is not checked.
+
 ## Known gaps in v0
 
 - **Current basis.** Phase vs supply and peak vs rms are free text, not fields.

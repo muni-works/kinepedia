@@ -8,6 +8,11 @@
 //      node scripts/check-claims.mjs --all    every claim in every record and every graph edge, for
 //                                             drift (the weekly drift workflow); needs no git history
 //
+// Every quoted field is a claim: specs, attributes, prices, transmission, a robot's availability and
+// its actuators/chips/sensors/models/software lists, an actuator's used_in, a vendor's facts, and a
+// graph file's edges and node places (docs/fields.md, "Checked quotes"). A field with a quote that
+// isn't in claimsOf below is never re-read, so a stale "on sale" can sit for weeks.
+//
 // Graph edges (data/graph, docs/graph.md) are claims too. The build already holds their quotes to
 // the saved text under research/bom/ (scripts/graph-text.ts); here they are held to the live page,
 // so a filing or page that changed or vanished since it was read shows up.
@@ -46,11 +51,22 @@ const claimsOf = (doc) => {
   for (const group of ["specs", "attributes"])
     for (const [field, list] of Object.entries(doc[group] ?? {}))
       for (const c of list) if (c.quote && src(c.source)) out.push({ where: `${group}.${field}`, url: src(c.source).url, quote: c.quote, image: src(c.source).extraction === "image" });
+  // a single quoted value: whether the thing is on sale, and the actuator's gear type
+  for (const field of ["availability", "transmission"]) {
+    const c = doc[field];
+    if (c?.quote && src(c.source)) out.push({ where: field, url: src(c.source).url, quote: c.quote, image: src(c.source).extraction === "image" });
+  }
+  // a robot's parts lists: the actuators it uses and the chips, sensors, models and software it carries
+  for (const group of ["actuators", "chips", "sensors", "models", "software"])
+    for (const x of Array.isArray(doc[group]) ? doc[group] : [])
+      if (x.quote && src(x.source)) out.push({ where: `${group} (${x.label ?? x.part ?? x.model ?? "?"})`, url: src(x.source).url, quote: x.quote, image: src(x.source).extraction === "image" });
   for (const p of doc.prices ?? []) if (p.quote && src(p.source)) out.push({ where: "prices", url: src(p.source).url, quote: p.quote, amount: p.amount });
   for (const u of doc.used_in ?? []) out.push({ where: `used_in (${u.robot})`, url: u.url, quote: u.quote });
   for (const [field, list] of Object.entries(doc.facts ?? {})) for (const c of list) out.push({ where: `facts.${field}`, url: c.url, quote: c.quote });
   // a graph file's edges (an edge moved to other ends with the same page and quote isn't re-fetched)
   for (const e of doc.edges ?? []) for (const quote of [e.quote, ...(e.more ?? []).map((m) => m.quote)]) if (quote && src(e.source)) out.push({ where: `edges (${e.from} ${e.relation}${e.to ? ` ${e.to}` : ""})`, url: src(e.source).url, quote, graph: true, image: src(e.source).extraction === "image" });
+  // a graph node's place: the company's address on its own site
+  for (const n of doc.nodes ?? []) if (n.place_source?.quote) out.push({ where: `nodes (${n.id}) place`, url: n.place_source.url, quote: n.place_source.quote, graph: true });
   return out;
 };
 const key = (c) => `${c.url}\n${c.quote}`;
