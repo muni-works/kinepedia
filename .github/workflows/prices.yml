@@ -5,9 +5,12 @@ name: prices
 # Nothing lands on main without a person merging it. docs/fetching.md.
 #
 # Runs on forgejo (git.pedersen.garden), where the repo now lives; bifrost mirrors it to GitHub.
-# The pull request is opened with an AGit push (refs/for/main), which needs only the job's own
-# token. Optional: a forgejo token with repository write saved as DATA_PR_TOKEN, so the pull
-# request is opened as that user and validate.yml runs on it.
+#
+# Setup, once: a forgejo access token (scope write:repository) of a user with write access,
+# saved as the repo secret DATA_PR_TOKEN. The pull request is opened with an AGit push
+# (refs/for/main) as that user, so validate.yml runs on it. Forgejo's job token can push but
+# can't open a pull request, so without the secret the run pushes a data/prices-* branch and
+# fails, to be noticed.
 on:
   schedule:
     - cron: "37 5 * * 1"
@@ -41,6 +44,8 @@ jobs:
       - name: Validate
         run: npm run validate
       - name: Open a pull request
+        env:
+          HAS_PR_TOKEN: ${{ secrets.DATA_PR_TOKEN != '' }}
         run: |
           # a run that only moved read dates isn't worth a pull request; they ride along with the next real change
           if [ -z "$(git diff -U0 -- data | grep -E '^[-+] ' | grep -v -E '^[-+] +retrieved:')" ]; then
@@ -54,10 +59,17 @@ jobs:
           git config user.email "actions@git.pedersen.garden"
           git add data
           git commit -m "prices: weekly re-check $day"
+          cat price-report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$HAS_PR_TOKEN" != true ]; then
+            branch="data/prices-$(date -u +%F-%H%M)"
+            git push origin "HEAD:refs/heads/$branch"
+            echo "::error::DATA_PR_TOKEN is not set, so no pull request was opened. The changes are on $branch: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...$branch"
+            exit 1
+          fi
           # AGit: pushing to refs/for/main opens (or, for the same topic, updates) a pull request
-          # without creating a branch. The body is the report, cut to stay well inside push-option limits.
+          # without creating a branch. Push options can't hold newlines, hence the {base64} form;
+          # the report is cut to keep the option small.
           git push origin "HEAD:refs/for/main" \
             -o topic="prices-$day" \
             -o title="Prices: weekly re-check $day" \
-            -o description="$(head -c 3000 price-report.md)"
-          cat price-report.md >> "$GITHUB_STEP_SUMMARY"
+            -o description="{base64}$(head -c 3000 price-report.md | base64 -w0)"

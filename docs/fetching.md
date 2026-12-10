@@ -97,17 +97,17 @@ First run in CI, 2026-12-09 (Shopify reader only): the same result as locally (7
 skipped, no change), so it opened nothing. RobotShop refused from GitHub as it does from home; no
 other store did.
 
-Setup, once:
+The job runs on forgejo (git.pedersen.garden), which is where the repo lives now; bifrost mirrors
+it to GitHub.
 
-- The muni-works organization doesn't allow Actions to create pull requests, so the repo setting
-  can't be turned on (the API answers 409). Either an org owner allows it (org settings →
-  Actions → General → Workflow permissions), or use the token below, which the workflow prefers.
-- A fine-grained token (or GitHub App token) with contents and pull-requests write,
-  saved as the secret `DATA_PR_TOKEN`. A pull request opened with the default `GITHUB_TOKEN`
-  doesn't trigger other workflows, so `validate.yml` won't run on it.
+Setup, once: a forgejo access token (scope `write:repository`) of a user with write access, saved
+as the repo secret `DATA_PR_TOKEN`. The workflow opens the pull request with an AGit push to
+`refs/for/main` as that user, so `validate.yml` runs on it. Forgejo's job token can push but can't
+open a pull request, so without the secret a run with changes pushes a `data/prices-*` branch and
+fails, so it gets noticed.
 
-GitHub's runners come from data-center addresses, which some stores block more readily than a
-home connection. Those show up under "Stores that refused"; run the job locally or check them by
+The runner is on the home connection, so stores that block data-center addresses should refuse
+less often than they did on GitHub's runners. Those show up under "Stores that refused"; run the job locally or check them by
 hand.
 
 ## Price history on the site
