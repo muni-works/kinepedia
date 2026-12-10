@@ -170,12 +170,14 @@ export type Column = {
   role?: "vendor" | "name";
   /** a header tooltip */
   title?: string;
+  /** chip and icon cells are buttons that filter the table to that row's value (needs a FilterBar set facet with this key) */
+  filter?: boolean;
   /** header can be clicked to sort (needs a FilterBar on the same table): "asc" or "desc" first */
   sort?: "asc" | "desc";
 };
 
-/** a cell: text, a number, a link, chips, a bar or a list of links; null or "" is the muted dot */
-export type Cell = string | number | null | undefined | { text: string; href?: string; title?: string; card?: string } | { chips: string[]; live?: string[] } | { bar: number; text: string } | { links: { text: string; href: string; title?: string }[] };
+/** a cell: text, a number, a link, chips (live: inked, good: green), an icon that stands for a word, a bar or a list of links; null or "" is the muted dot */
+export type Cell = string | number | null | undefined | { text: string; href?: string; title?: string; card?: string } | { chips: string[]; live?: string[]; good?: string[] } | { icon: string; text: string } | { bar: number; text: string } | { links: { text: string; href: string; title?: string }[] };
 
 export type Row = {
   /** stable id: the compare tick's value and the FilterBar event's ids (a record id) */
