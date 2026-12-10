@@ -143,8 +143,13 @@ for (const file of files) {
       url: src.url,
       was: `${p.amount} ${p.currency}`,
     };
-    const shopify = isShopifyUrl(src.url);
-    const prod = shopify ? await readProduct(src.url, { maxAge: 0 }) : await readOffers(src.url);
+    let shopify = isShopifyUrl(src.url);
+    let prod = shopify ? await readProduct(src.url, { maxAge: 0 }) : await readOffers(src.url);
+    // a /products/ url that isn't a Shopify store (myactuator.us, robstride.com): read its page data
+    if (shopify && prod.status === 404) {
+      shopify = false;
+      prod = await readOffers(src.url);
+    }
     if (!shopify && prod.error && !prod.status && !/refused|robots/.test(prod.error)) {
       results.manual++; // no shop data, or none we trust: a news story, a maker's page, a price range
       if (prod.error !== "no shop data on the page") results.unread.push({ ...where, why: prod.error });
