@@ -1003,6 +1003,10 @@ table.k-table tr[hidden] {
 .k-pv-bar + .k-pv-note {
   border-top: 0;
 }
+/* straight under a picture (no specs between), the picture's own rule is enough */
+.k-pv-stage + .k-pv-foot {
+  border-top: 0;
+}
 .k-pv-foot {
   display: flex;
   justify-content: space-between;
