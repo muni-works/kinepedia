@@ -22,7 +22,8 @@ const pins = new Map(arg("--pin").map((p) => [p.slice(0, p.lastIndexOf("=")), p.
 
 const rows = (file: string) => readFileSync(join(dir, file), "utf8").split("\n").filter((l) => l && !l.startsWith("#")).map((l) => l.split("\t"));
 const key = (s: string) => s.trim().toLowerCase();
-const countryCode = new Map(rows("countryInfo.txt").map((r) => [key(r[4]), r[0]] as const));
+// a country by its GeoNames name, or that name without a leading "The" ("The Netherlands" is "Netherlands" in a record)
+const countryCode = new Map(rows("countryInfo.txt").flatMap((r) => [[key(r[4]), r[0]] as const, [key(r[4]).replace(/^the /, ""), r[0]] as const]));
 const regionName = new Map(rows("admin1CodesASCII.txt").flatMap((r) => [[r[0], key(r[1])] as const, [`${r[0]}~ascii`, key(r[2])] as const]));
 type City = { id: string; name: string; names: Set<string>; country: string; admin1: string; lat: number; lon: number; pop: number };
 const cities: City[] = rows("cities5000.txt").map((r) => ({ id: r[0], name: r[1], names: new Set([r[1], r[2], ...r[3].split(",")].map(key)), country: r[8], admin1: r[10], lat: Number(r[4]), lon: Number(r[5]), pop: Number(r[14]) }));

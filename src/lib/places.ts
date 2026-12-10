@@ -4,6 +4,7 @@
 import { parse } from "yaml";
 import { actuators, vendorRecords, vendorSlug, vendors } from "./data";
 import { robots } from "./robots";
+import { teleopOf } from "./teleop";
 import { VENDORS, vendorHref } from "./routes";
 import type { MapDot, MapGroup } from "./kit";
 
@@ -20,7 +21,7 @@ const located = () =>
     const value = vendorRecords[v.slug]?.facts?.headquarters?.[0]?.value;
     const place = value ? places[value] : undefined;
     if (!place) return [];
-    const records = actuators.filter((a) => vendorSlug(a) === v.slug).length + robots.filter((r) => r.vendor === v.slug).length;
+    const records = actuators.filter((a) => vendorSlug(a) === v.slug).length + robots.filter((r) => r.vendor === v.slug).length + teleopOf(v.slug).length;
     return [{ slug: v.slug, name: englishName(v.name), place, records }];
   });
 
