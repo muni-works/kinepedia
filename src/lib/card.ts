@@ -12,6 +12,8 @@ import { topTorque, headline, torqueDensity } from "./headline";
 import { tagsOf } from "./tags";
 import { roundText } from "./round";
 import { lowestPrice, money } from "./price";
+import { teleop, teleopPic, fullName, specText, trackingWords, hapticWords, TELEOP_TYPE, TELEOP_ICON, STATUS_LABEL } from "./teleop";
+import { teleopHref } from "./routes";
 import models from "../data/models.json";
 import images from "../data/images.json";
 
@@ -140,6 +142,27 @@ const partPreview = (p: (typeof parts)[number]): Preview => {
   };
 };
 
+const teleopPreview = (t: (typeof teleop)[number]): Preview => {
+  const pic = teleopPic(t);
+  const blend = !!pic && onWhite(pic);
+  const cover = !!pic && fills(pic);
+  const price = lowestPrice(t.prices);
+  const how = trackingWords(t);
+  const feel = hapticWords(t);
+  return {
+    title: fullName(t),
+    photo: pic ? { src: pic.src, blend, cover, ground: blend || cover ? undefined : backdrop(pic, STAGE) } : null,
+    stage: true,
+    specs: [
+      { k: "Price, from", v: price ? money(price.amount, price.currency) : "", u: "" },
+      { k: "Tracking", v: how.join(", "), u: "" },
+      { k: "Haptics", v: feel.join(", "), u: "" },
+      { k: "Drives", v: t.drives?.length ? String(t.drives.length) : "", u: t.drives?.length ? (t.drives.length === 1 ? "robot or hand" : "robots, hands") : "" },
+    ],
+    tags: [{ label: TELEOP_TYPE[t.type], icon: TELEOP_ICON[t.type], box: 16 }, { label: STATUS_LABEL[t.availability.status] ?? t.availability.status }],
+  };
+};
+
 /** every record page's preview, keyed by its address */
 let previews: Record<string, Preview> | undefined;
 export const allPreviews = (): Record<string, Preview> =>
@@ -148,4 +171,5 @@ export const allPreviews = (): Record<string, Preview> =>
     ...robots.filter((r) => r.record).map((r) => [robotHref(r.slug), robotPreview(r)] as const),
     ...vendors.map((v) => [vendorHref(v.slug), vendorPreview(v)] as const),
     ...parts.map((p) => [partHref(p.id), partPreview(p)] as const),
+    ...teleop.map((t) => [teleopHref(t.id), teleopPreview(t)] as const),
   ]));

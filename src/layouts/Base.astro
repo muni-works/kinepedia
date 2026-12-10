@@ -1,7 +1,7 @@
 ---
 import { SITE } from "../lib/site";
 import { DISCLOSURE } from "../lib/affiliate";
-import { ABOUT, ACTUATORS, VENDORS, CHANGES, ROBOTS, COMPARE, LEARN, GLOSSARY, HOME, FIND_INDEX, partsHref } from "../lib/routes";
+import { ABOUT, ACTUATORS, VENDORS, CHANGES, ROBOTS, TELEOP, COMPARE, LEARN, GLOSSARY, HOME, FIND_INDEX, partsHref } from "../lib/routes";
 // Styled with Pilot Light (web register): paper ground, IBM Plex, no rounded corners,
 // one orange (--sel) used only for focus rings, sentence case, no needless rules.
 import "@fontsource/ibm-plex-sans/latin-400.css";
@@ -26,7 +26,7 @@ interface Props {
   /** the site's front page: its title leads with the site's name */
   home?: boolean;
   /** the section of the site this page belongs to, lit in the navigation */
-  section?: "actuators" | "vendors" | "robots" | "chips" | "sensors" | "models" | "software" | "learn";
+  section?: "actuators" | "vendors" | "robots" | "teleop" | "chips" | "sensors" | "models" | "software" | "learn";
 }
 const { title, description, crumbs = [], edit = "data/actuators", section, home = false } = Astro.props;
 const trail = crumbs.length >= 2 ? crumbs : [];
@@ -42,6 +42,7 @@ const ogImage = new URL(og.href, Astro.site).href;
 const SECTIONS = [
   { key: "actuators", label: "Actuators", href: ACTUATORS },
   { key: "robots", label: "Robots", href: ROBOTS },
+  { key: "teleop", label: "Teleop", href: TELEOP },
   { key: "chips", label: "Chips", href: partsHref("chips") },
   { key: "sensors", label: "Sensors", href: partsHref("sensors") },
   { key: "models", label: "Models", href: partsHref("models") },
@@ -127,6 +128,7 @@ import HoverCard from "../components/HoverCard.astro";
         <div class="k-foot-k">Data</div>
         <a href={ACTUATORS}>Actuators</a>
         <a href={ROBOTS}>Robots</a>
+        <a href={TELEOP}>Teleop</a>
         <a href={partsHref("chips")}>Chips</a>
         <a href={partsHref("sensors")}>Sensors</a>
         <a href={partsHref("models")}>Models</a>

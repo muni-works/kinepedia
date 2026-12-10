@@ -1,0 +1,105 @@
+schema_version: 0
+id: university-of-california-berkeley/gello
+vendor: University of California, Berkeley
+model: GELLO
+variant: null
+type: leader_arm
+availability:
+  status: open_source
+  source: wuphilipp_github_io
+  quote: All software and hardware are open sourced.
+open_source:
+  what: hardware and software
+  source: wuphilipp_github_io
+  quote: All software and hardware are open sourced.
+sources:
+  wuphilipp_github_io:
+    url: https://wuphilipp.github.io/gello_site/
+    type: vendor
+    retrieved: 2026-12-10
+  arxiv_org:
+    url: https://arxiv.org/html/2309.13037v2
+    type: independent
+    retrieved: 2026-12-10
+  github_com:
+    url: https://github.com/wuphilipp/gello_software
+    type: independent
+    retrieved: 2026-12-10
+  github_com_2:
+    url: https://github.com/wuphilipp/gello_mechanical
+    type: independent
+    retrieved: 2026-12-10
+specs:
+  resolution_deg:
+    - value: 0.088
+      kind: claimed
+      source: arxiv_org
+      stated_unit: °
+      quote: high-resolution 12-bit encoders, enabling joint measurements within 0.088
+      note: Encoder resolution of the Dynamixel XL330 servos GELLO is built from
+tracking:
+  - method: encoder
+    label: Dynamixel XL330 servo encoders
+    source: arxiv_org
+    quote: joint angles are read directly from the GELLO device using the Dynamixel provided Python API
+sensors:
+  - measures: joint angle
+    label: Dynamixel XL330 series servos
+    source: arxiv_org
+    quote: we used the Dynamixel XL330 series
+software:
+  - kind: sdk
+    label: DynamixelSDK
+    source: github_com
+    quote: uv pip install -e third_party/DynamixelSDK/python
+  - kind: ros
+    label: ROS 2 Humble
+    source: github_com
+    quote: GELLO also supports ROS 2 Humble for the Franka FR3 robot
+connectivity:
+  - label: U2D2 (Dynamixel USB interface)
+    source: github_com
+    quote: Connect a single motor to the U2D2 controller
+drives:
+  - robot: i2rt-yam
+    label: I2RT YAM
+    source: github_com
+    quote: The recommended setup for GELLO is with the I2RT YAM robot arm
+  - label: Franka FR3
+    source: github_com
+    quote: GELLO also supports ROS 2 Humble for the Franka FR3 robot
+  - label: Franka FER (Panda)
+    source: github_com_2
+    quote: Franka FER from Franka Robotics
+  - label: UR5
+    source: github_com_2
+    quote: UR5 from Universal Robotics
+  - label: xArm7
+    source: github_com_2
+    quote: xArm7 from UFactory
+  - label: Lite6
+    source: github_com_2
+    quote: Lite6 from UFactory
+  - label: AR4
+    source: github_com_2
+    quote: AR4 from Annin Robotics
+documents:
+  - kind: repository
+    title: gello_software
+    url: https://github.com/wuphilipp/gello_software
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: repository
+    title: gello_mechanical (STL files and build instructions)
+    url: https://github.com/wuphilipp/gello_mechanical
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: paper
+    title: "GELLO: A General, Low-Cost, and Intuitive Teleoperation Framework for Robot Manipulators"
+    url: https://arxiv.org/abs/2309.13037
+    format: html
+    publisher: third_party
+    retrieved: 2026-12-10
+notes: A scaled, kinematically matched replica of a target arm; each supported robot has its own GELLO design.

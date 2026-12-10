@@ -4,6 +4,7 @@
 import { createHash } from "node:crypto";
 import { SITE } from "../site";
 import { robots, TYPE_LABEL, AVAILABILITY_LABEL } from "../robots";
+import { teleop, teleopPic, fullName, TELEOP_TYPE, STATUS_LABEL as TELEOP_STATUS } from "../teleop";
 import { actuators, vendors, parts, vendorSlug, shortVendor } from "../data";
 import { PART_KINDS, robotsOf as partRobots, guidePlain } from "../parts";
 import { allPreviews } from "../card";
@@ -15,7 +16,7 @@ import { GUIDES, GUIDE_CATEGORIES } from "../guides";
 import { published, intro } from "../topics";
 import { TERMS, TERM_TOPICS } from "../glossary";
 import { DISCLOSURE } from "../affiliate";
-import { robotHref, actuatorHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref } from "../routes";
+import { robotHref, actuatorHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref, teleopHref, TELEOP } from "../routes";
 
 export type Card = {
   /** the page's address */
@@ -184,6 +185,19 @@ const build = (): Map<string, Card> => {
       pic,
       alt: pic ? `${shortVendor(rec.vendor)} ${r.name}` : "",
     });
+  }
+  cards.push({
+    path: TELEOP,
+    kicker: "teleop",
+    title: "Gloves, leader arms and headsets for driving robots",
+    lede: `${teleop.length} devices people drive robots and record their training data with, and the hands and robots each one drives, with a source for every value.`,
+    mosaic: some(teleop.map(teleopPic), 6),
+    alt: "Teleop devices on record at Kinepedia",
+  });
+  for (const t of teleop) {
+    const p = previews[teleopHref(t.id)];
+    const pic = teleopPic(t);
+    cards.push({ path: teleopHref(t.id), kicker: "teleop", eyebrow: cap(dot(TELEOP_TYPE[t.type], TELEOP_STATUS[t.availability.status])), title: p?.title ?? fullName(t), sources: Object.keys(t.sources).length, specs: p?.specs, pic, alt: pic ? fullName(t) : "" });
   }
   for (const a of actuators) {
     const p = previews[actuatorHref(a.id)];

@@ -1,0 +1,272 @@
+---
+// One teleop device (glove, leader arm, headset, handheld gripper), on the product template the
+// robot and actuator pages share: gallery and buying column, key specs, the datasheet with what
+// it tracks and how, the feedback it gives and the software it works with, then the hands and
+// robots its sources show it driving, the sources and the edit line. Values come from lib/teleop.
+import Base from "../../../layouts/Base.astro";
+import ProductTop from "../../../components/product/ProductTop.astro";
+import Gallery from "../../../components/product/Gallery.astro";
+import LinkPanel from "../../../components/product/LinkPanel.astro";
+import Sources from "../../../components/product/Sources.astro";
+import EditLine from "../../../components/product/EditLine.astro";
+import Section from "../../../components/kit/Section.astro";
+import Datasheet from "../../../components/kit/Datasheet.astro";
+import Preview from "../../../components/kit/Preview.astro";
+import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
+import { datasheet, sourceNumbers } from "../../../lib/kit";
+import { listings, priceBlock, robotDownloads, robotLinks, sourceList, storeLink, STOCK, termFor } from "../../../lib/product";
+import { money } from "../../../lib/price";
+import { robotPhoto } from "../../../lib/robot-photos";
+import { allPreviews } from "../../../lib/card";
+import { TELEOP, teleopHref } from "../../../lib/routes";
+import { shortVendor, type RobotRecord } from "../../../lib/data";
+import {
+  teleop,
+  drivesOf,
+  fullName,
+  hapticWords,
+  nameOf,
+  photoSlug,
+  specText,
+  teleopSummary,
+  trackingWords,
+  vendorPage,
+  HAPTIC_LABEL,
+  SOFTWARE_KIND,
+  STATUS_LABEL,
+  TELEOP_SPECS,
+  TELEOP_SPEC_GROUPS,
+  TELEOP_TYPE,
+  TRACKING_LABEL,
+  type TeleopRecord,
+} from "../../../lib/teleop";
+
+export function getStaticPaths() {
+  return teleop.map((t) => {
+    const [vendor, model] = t.id.split("/");
+    return { params: { vendor, model }, props: { t } };
+  });
+}
+
+const { t } = Astro.props as { t: TeleopRecord };
+const name = nameOf(t);
+const slug = photoSlug(t);
+const photo = robotPhoto(slug);
+const vhref = vendorPage(t);
+const numbers = sourceNumbers(t.sources);
+const n = (key: string) => numbers.get(key);
+
+const how = trackingWords(t);
+const feel = hapticWords(t);
+const specs = [
+  { label: "Tracking", value: how.length ? how.join(", ") : null, span: 2 as const },
+  { label: "Haptics", value: feel.length ? feel.join(", ") : null },
+  { label: "Tracked DOF", value: specText(t, "tracked_dof"), href: termFor("Degrees of freedom") },
+  { label: "Update rate", value: specText(t, "update_rate_hz"), unit: "Hz" },
+  { label: "Mass", value: specText(t, "mass_g"), unit: "g" },
+].map((k) => ({ ...k, href: k.href ?? termFor(k.label) }));
+
+const avSource = t.sources[t.availability.source];
+const chips = [
+  { label: TELEOP_TYPE[t.type] },
+  { label: STATUS_LABEL[t.availability.status], live: t.availability.status === "on_sale", href: avSource?.url, title: `“${t.availability.quote}”` },
+  ...(t.open_source && t.availability.status !== "open_source" ? [{ label: "open source", href: t.sources[t.open_source.source]?.url, title: `“${t.open_source.quote}”` }] : []),
+];
+
+// lib/product's helpers take a robot-shaped record; a teleop record has the same sources, prices and documents
+const asRobot = t as unknown as RobotRecord;
+const sheet = datasheet(t, { specs: TELEOP_SPECS, groups: TELEOP_SPEC_GROUPS, terms: false });
+const sellers = listings(t).map((l) => ({
+  title: l.seller,
+  href: l.url,
+  meta: [l.kind, l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  value: money(l.amount, l.currency),
+  source: l.n,
+  sponsored: l.sponsored,
+}));
+const downloads = robotDownloads(asRobot);
+
+// the quoted lists, each a datasheet panel: what it is on the left, the source's wording on hover
+type Line = { left: string | null; right: string; source: string; quote: string };
+const panels: { title: string; lines: Line[] }[] = [
+  { title: "How it tracks", lines: (t.tracking ?? []).map((x) => ({ left: TRACKING_LABEL[x.method] ?? x.method, right: x.label, source: x.source, quote: x.quote })) },
+  { title: "Feedback", lines: (t.haptics ?? []).map((x) => ({ left: HAPTIC_LABEL[x.kind] ?? x.kind, right: x.label, source: x.source, quote: x.quote })) },
+  { title: "Sensors", lines: (t.sensors ?? []).map((x) => ({ left: x.where ?? x.measures ?? null, right: `${x.count ? `${x.count} × ` : ""}${x.label}${x.where && x.measures ? `, ${x.measures}` : ""}`, source: x.source, quote: x.quote })) },
+  { title: "Software", lines: (t.software ?? []).map((x) => ({ left: SOFTWARE_KIND[x.kind] || null, right: x.label, source: x.source, quote: x.quote })) },
+  { title: "Connection", lines: (t.connectivity ?? []).map((x) => ({ left: null, right: x.label, source: x.source, quote: x.quote })) },
+  ...(t.open_source ? [{ title: "Open source", lines: [{ left: "published", right: t.open_source.what ?? "yes", source: t.open_source.source, quote: t.open_source.quote }] }] : []),
+].filter((p) => p.lines.length);
+
+// what it drives: a card for each hand or robot with a page, a quoted line for each without
+const drives = drivesOf(t);
+const previews = allPreviews();
+const carded = drives.filter((d) => d.href && previews[d.href]);
+const plain = drives.filter((d) => !(d.href && previews[d.href]));
+
+const summary = teleopSummary(t);
+const path = `data/teleop/${t.id}.yaml`;
+const contents = [
+  { label: "Datasheet", id: "datasheet" },
+  drives.length > 0 && { label: "Drives", id: "drives" },
+  { label: "Sources", id: "sources" },
+].filter((c): c is { label: string; id: string } => !!c);
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: fullName(t),
+  description: summary,
+  brand: { "@type": "Brand", name: t.vendor },
+  ...(photo && { image: new URL(photo.src, Astro.site).href }),
+  url: new URL(teleopHref(t.id), Astro.site).href,
+};
+---
+
+<Base
+  section="teleop"
+  edit={path}
+  crumbs={[{ label: "Teleop", href: TELEOP }, shortVendor(t.vendor), name]}
+  title={`${t.vendor} ${name}: specs, price and the robots it drives`}
+  description={summary}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <ProductTop
+    vendor={{ name: t.vendor, href: vhref }}
+    title={t.model}
+    variant={t.variant}
+    chips={chips}
+    price={priceBlock(t)}
+    versions={[]}
+    store={storeLink(t, t.vendor)}
+    links={robotLinks(asRobot)}
+    compare={{ label: "All teleop", href: TELEOP }}
+    specs={specs}
+    summary={summary}
+  >
+    <Gallery alt={fullName(t)} robot={{ slug, photo }} />
+  </ProductTop>
+
+  <nav class="contents" aria-label="On this page">
+    <span class="k-lbl">On this page</span>
+    {contents.map((c) => <a href={`#${c.id}`}>{c.label}</a>)}
+  </nav>
+
+  <Section title="Datasheet" id="datasheet" />
+  <Datasheet groups={sheet}>
+    {
+      panels.map((p) => (
+        <div class="k-panel">
+          <div class="k-bar">{p.title}</div>
+          {p.lines.map((l) => (
+            <div class="k-dr" title={`“${l.quote}”`}>
+              <span>{l.left ?? <span class="k-z">·</span>}</span>
+              <span class="k-dv">
+                {l.right}
+                {n(l.source) && (
+                  <sup>
+                    <a href={`#source-${n(l.source)}`} aria-label={`source ${n(l.source)}`}>
+                      {n(l.source)}
+                    </a>
+                  </sup>
+                )}
+              </span>
+            </div>
+          ))}
+        </div>
+      ))
+    }
+    <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
+    <LinkPanel title="Downloads" rows={downloads} />
+  </Datasheet>
+  {sheet.length === 0 && panels.length === 0 && sellers.length === 0 && <p class="k-lbl">No specs on record yet.</p>}
+
+  {
+    drives.length > 0 && (
+      <>
+        <Section title="Drives" id="drives" note="hands and robots its sources show it controlling" />
+        {carded.length > 0 && (
+          <div class="k-cards drives-cards">
+            {carded.map((d) => (
+              <Preview href={d.href!} fill />
+            ))}
+          </div>
+        )}
+        <ul class="drives">
+          {drives.map((d) => (
+            <li>
+              <span class="what">{d.href ? <a class="k-a" href={d.href}>{d.label}</a> : d.label}</span>
+              <q>{d.quote}</q>
+              {n(d.source) && (
+                <sup>
+                  <a href={`#source-${n(d.source)}`} aria-label={`source ${n(d.source)}`}>
+                    {n(d.source)}
+                  </a>
+                </sup>
+              )}
+            </li>
+          ))}
+        </ul>
+        {plain.length > 0 && <p class="k-lbl none">{plain.length === drives.length ? "None of these has a page here yet." : `${plain.length} of these ${plain.length === 1 ? "has" : "have"} no page here yet.`}</p>}
+      </>
+    )
+  }
+
+  <GuidesAbout path={Astro.url.pathname} />
+  <Sources items={sourceList(t.sources)} />
+  <EditLine path={path} record={t.id} />
+</Base>
+
+<style>
+  .contents {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 18px;
+    margin-top: 28px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font: 400 13px/24px var(--mono);
+  }
+  .contents a {
+    text-decoration: none;
+  }
+  .contents a:hover {
+    color: var(--sel);
+  }
+  .drives-cards {
+    margin-top: 20px;
+  }
+  .drives {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .drives li {
+    display: grid;
+    grid-template-columns: minmax(140px, 220px) 1fr auto;
+    gap: 4px 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font: 400 13px/20px var(--sans);
+  }
+  .drives .what {
+    font-family: var(--mono);
+  }
+  .drives q {
+    color: var(--label);
+  }
+  .none {
+    margin-top: 8px;
+  }
+  @media (max-width: 640px) {
+    .drives li {
+      grid-template-columns: 1fr auto;
+    }
+    .drives q {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

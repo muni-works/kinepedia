@@ -1,0 +1,386 @@
+{
+ "items": [
+  {
+   "vendor": "University of California, Berkeley",
+   "model": "GELLO",
+   "type": "leader_arm",
+   "product_url": "https://wuphilipp.github.io/gello_site/",
+   "availability": {
+    "status": "open_source",
+    "url": "https://wuphilipp.github.io/gello_site/",
+    "quote": "All software and hardware are open sourced."
+   },
+   "open_source": {
+    "what": "hardware and software",
+    "url": "https://wuphilipp.github.io/gello_site/",
+    "quote": "All software and hardware are open sourced."
+   },
+   "claims": [
+    {
+     "key": "resolution_deg",
+     "value": 0.088,
+     "stated_unit": "°",
+     "url": "https://arxiv.org/html/2309.13037v2",
+     "quote": "high-resolution 12-bit encoders, enabling joint measurements within 0.088",
+     "note": "Encoder resolution of the Dynamixel XL330 servos GELLO is built from"
+    }
+   ],
+   "tracking": [
+    {
+     "method": "encoder",
+     "label": "Dynamixel XL330 servo encoders",
+     "url": "https://arxiv.org/html/2309.13037v2",
+     "quote": "joint angles are read directly from the GELLO device using the Dynamixel provided Python API"
+    }
+   ],
+   "sensors": [
+    {
+     "label": "Dynamixel XL330 series servos",
+     "measures": "joint angle",
+     "url": "https://arxiv.org/html/2309.13037v2",
+     "quote": "we used the Dynamixel XL330 series"
+    }
+   ],
+   "software": [
+    {
+     "kind": "sdk",
+     "label": "DynamixelSDK",
+     "url": "https://github.com/wuphilipp/gello_software",
+     "quote": "uv pip install -e third_party/DynamixelSDK/python"
+    },
+    {
+     "kind": "ros",
+     "label": "ROS 2 Humble",
+     "url": "https://github.com/wuphilipp/gello_software",
+     "quote": "GELLO also supports ROS 2 Humble for the Franka FR3 robot"
+    }
+   ],
+   "connectivity": [
+    {
+     "label": "U2D2 (Dynamixel USB interface)",
+     "url": "https://github.com/wuphilipp/gello_software",
+     "quote": "Connect a single motor to the U2D2 controller"
+    }
+   ],
+   "drives": [
+    {
+     "label": "I2RT YAM",
+     "robot": "i2rt-yam",
+     "url": "https://github.com/wuphilipp/gello_software",
+     "quote": "The recommended setup for GELLO is with the I2RT YAM robot arm"
+    },
+    {
+     "label": "Franka FR3",
+     "url": "https://github.com/wuphilipp/gello_software",
+     "quote": "GELLO also supports ROS 2 Humble for the Franka FR3 robot"
+    },
+    {
+     "label": "Franka FER (Panda)",
+     "url": "https://github.com/wuphilipp/gello_mechanical",
+     "quote": "Franka FER from Franka Robotics"
+    },
+    {
+     "label": "UR5",
+     "url": "https://github.com/wuphilipp/gello_mechanical",
+     "quote": "UR5 from Universal Robotics"
+    },
+    {
+     "label": "xArm7",
+     "url": "https://github.com/wuphilipp/gello_mechanical",
+     "quote": "xArm7 from UFactory"
+    },
+    {
+     "label": "Lite6",
+     "url": "https://github.com/wuphilipp/gello_mechanical",
+     "quote": "Lite6 from UFactory"
+    },
+    {
+     "label": "AR4",
+     "url": "https://github.com/wuphilipp/gello_mechanical",
+     "quote": "AR4 from Annin Robotics"
+    }
+   ],
+   "prices": [],
+   "documents": [
+    {
+     "kind": "repository",
+     "title": "gello_software",
+     "url": "https://github.com/wuphilipp/gello_software",
+     "format": "html",
+     "publisher": "Philipp Wu (GitHub)"
+    },
+    {
+     "kind": "repository",
+     "title": "gello_mechanical (STL files and build instructions)",
+     "url": "https://github.com/wuphilipp/gello_mechanical",
+     "format": "html",
+     "publisher": "Philipp Wu (GitHub)"
+    },
+    {
+     "kind": "paper",
+     "title": "GELLO: A General, Low-Cost, and Intuitive Teleoperation Framework for Robot Manipulators",
+     "url": "https://arxiv.org/abs/2309.13037",
+     "format": "html",
+     "publisher": "arXiv"
+    }
+   ],
+   "note": "A scaled, kinematically matched replica of a target arm; each supported robot has its own GELLO design."
+  },
+  {
+   "vendor": "The Robot Studio",
+   "model": "SO-101 Leader Arm",
+   "type": "leader_arm",
+   "product_url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/TheRobotStudio/SO-ARM100",
+    "quote": "All the parts for the leader or follower are for easy 3D printing already contained in a single file"
+   },
+   "open_source": {
+    "what": "hardware (3D-printable parts and bill of materials)",
+    "url": "https://github.com/TheRobotStudio/SO-ARM100",
+    "quote": "All the parts for the leader or follower are for easy 3D printing already contained in a single file"
+   },
+   "tracking": [
+    {
+     "method": "encoder",
+     "label": "Feetech STS3215 servos",
+     "url": "https://huggingface.co/docs/lerobot/so101",
+     "quote": "The leader however uses three differently geared motors to make sure it can both sustain its own weight and it can be moved without requiring much force"
+    }
+   ],
+   "sensors": [
+    {
+     "label": "Feetech STS3215 servos (1/147, 1/191 and 1/345 gearing)",
+     "measures": "joint angle",
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "quote": "all six STS3215 servos needed for the SO-101 leader arm"
+    }
+   ],
+   "claims": [
+    {
+     "key": "tracked_dof",
+     "value": 6,
+     "vendor_term": "servos",
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "quote": "all six STS3215 servos needed for the SO-101 leader arm",
+     "note": "One servo per joint, gripper trigger included"
+    }
+   ],
+   "software": [
+    {
+     "kind": "framework",
+     "label": "LeRobot",
+     "url": "https://huggingface.co/docs/lerobot/so101",
+     "quote": "lerobot-calibrate --teleop.type=so101_leader"
+    }
+   ],
+   "connectivity": [
+    {
+     "label": "USB via motor control board (Waveshare serial bus servo board)",
+     "url": "https://huggingface.co/docs/lerobot/so101",
+     "quote": "Remove the USB cable from your MotorsBus and press Enter when done"
+    }
+   ],
+   "drives": [
+    {
+     "label": "SO-101 follower arm",
+     "robot": "the-robot-studio-so-101",
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "quote": "Parts For Two Arms (Follower and Leader Setup)"
+    }
+   ],
+   "prices": [
+    {
+     "amount": 259,
+     "currency": "USD",
+     "url": "https://shop.wowrobo.com/products/so-arm101-diy-kit-assembled-version-1.json",
+     "quote": "\"title\":\"Package 2: Unassembled Kit for the SO-101 Arms(1 Leader + 1 Follower +1 camera) \\/ Black\",\"price\":\"259.00\"",
+     "seller": "WowRobo",
+     "availability": "on_sale",
+     "note": "Leader + follower kit, unassembled (1 leader, 1 follower, 1 camera)"
+    },
+    {
+     "amount": 299,
+     "currency": "USD",
+     "url": "https://shop.wowrobo.com/products/so-arm101-diy-kit-assembled-version-1.json",
+     "quote": "\"title\":\"Package 3: Assembled SO-101 Arm (1 Leader + 1 Follower +1 camera) \\/ Black\",\"price\":\"299.00\"",
+     "seller": "WowRobo",
+     "availability": "on_sale",
+     "note": "Leader + follower kit, assembled (1 leader, 1 follower, 1 camera)"
+    }
+   ],
+   "documents": [
+    {
+     "kind": "repository",
+     "title": "SO-ARM100 / SO-101 (STL files and bill of materials)",
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "format": "html",
+     "publisher": "The Robot Studio (GitHub)"
+    },
+    {
+     "kind": "manual",
+     "title": "SO-101 assembly and setup (LeRobot docs)",
+     "url": "https://huggingface.co/docs/lerobot/so101",
+     "format": "html",
+     "publisher": "Hugging Face"
+    }
+   ]
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "model": "WidowX ALOHA Leader Arm",
+   "type": "leader_arm",
+   "product_url": "https://www.trossenrobotics.com/widowx-aloha-set",
+   "availability": {
+    "status": "discontinued",
+    "url": "https://www.trossenrobotics.com/widowx-aloha-set",
+    "quote": "This product has been discontinued WidowX ALOHA Leader Arm"
+   },
+   "claims": [
+    {
+     "key": "tracked_dof",
+     "value": 6,
+     "vendor_term": "degrees of freedom",
+     "url": "https://www.trossenrobotics.com/widowx-aloha-set",
+     "quote": "6 Degrees of Freedom"
+    },
+    {
+     "key": "update_rate_hz",
+     "value": 50,
+     "url": "https://arxiv.org/pdf/2304.13705",
+     "quote": "Both the teleoperation and data recording happen at 50Hz",
+     "conditions": {
+      "note": "Original ALOHA system (Stanford) using WidowX leader arms"
+     }
+    }
+   ],
+   "tracking": [
+    {
+     "method": "encoder",
+     "label": "Dynamixel servo joint positions",
+     "url": "https://arxiv.org/pdf/2304.13705",
+     "quote": "we record the joint positions of the leader robots"
+    }
+   ],
+   "software": [
+    {
+     "kind": "ros",
+     "label": "ROS and ROS 2 packages",
+     "url": "https://www.trossenrobotics.com/widowx-aloha-set",
+     "quote": "Packages for ROS and ROS 2 make it easy to get started with the arm"
+    }
+   ],
+   "drives": [
+    {
+     "label": "ViperX 300 S (ALOHA version)",
+     "robot": "trossen-viperx-300-s",
+     "url": "https://docs.trossenrobotics.com/aloha_docs/2.0/specifications.html",
+     "quote": "Follower Arms ViperX 300 S (ALOHA Version)"
+    },
+    {
+     "label": "ALOHA (ViperX follower)",
+     "robot": "stanford-university-aloha",
+     "url": "https://arxiv.org/pdf/2304.13705",
+     "quote": "the user teleoperates by backdriving the smaller WidowX (the leader), whose joints are synchronized with the larger ViperX (the follower)"
+    }
+   ],
+   "prices": [],
+   "documents": [
+    {
+     "kind": "manual",
+     "title": "ALOHA documentation: specifications",
+     "url": "https://docs.trossenrobotics.com/aloha_docs/2.0/specifications.html",
+     "format": "html",
+     "publisher": "Trossen Robotics"
+    },
+    {
+     "kind": "repository",
+     "title": "ALOHA teleoperation and data collection code",
+     "url": "https://github.com/tonyzhaozh/aloha",
+     "format": "html",
+     "publisher": "Tony Zhao (GitHub)"
+    },
+    {
+     "kind": "paper",
+     "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+     "url": "https://arxiv.org/abs/2304.13705",
+     "format": "html",
+     "publisher": "arXiv"
+    }
+   ],
+   "note": "The leader arms of ALOHA kits: WidowX 250 S (ALOHA version), sold as a matched pair."
+  },
+  {
+   "vendor": "Jess Moss",
+   "model": "Koch v1.1 Leader Arm",
+   "type": "leader_arm",
+   "product_url": "https://github.com/jess-moss/koch-v1-1",
+   "availability": {
+    "status": "open_source",
+    "url": "https://github.com/jess-moss/koch-v1-1",
+    "quote": "print one of each of parts found in hardware/leader/stl and hardware/follower/stl"
+   },
+   "claims": [
+    {
+     "key": "tracked_dof",
+     "value": 6,
+     "vendor_term": "servos",
+     "url": "https://github.com/jess-moss/koch-v1-1",
+     "quote": "Dynamixel XL330-M077-T | 6 |",
+     "note": "Six servos in the leader arm parts list, one per joint"
+    }
+   ],
+   "tracking": [
+    {
+     "method": "encoder",
+     "label": "Dynamixel XL330-M077-T servos",
+     "url": "https://github.com/jess-moss/koch-v1-1",
+     "quote": "Dynamixel XL330-M077-T | 6 |"
+    }
+   ],
+   "sensors": [
+    {
+     "label": "Dynamixel XL330-M077-T servos",
+     "measures": "joint angle",
+     "count": 6,
+     "url": "https://github.com/jess-moss/koch-v1-1",
+     "quote": "Dynamixel XL330-M077-T | 6 |"
+    }
+   ],
+   "software": [
+    {
+     "kind": "framework",
+     "label": "LeRobot",
+     "url": "https://github.com/jess-moss/koch-v1-1",
+     "quote": "it is suggested to use with LeRobot"
+    }
+   ],
+   "connectivity": [
+    {
+     "label": "Waveshare Serial Bus Servo Driver Board",
+     "url": "https://github.com/jess-moss/koch-v1-1",
+     "quote": "Waveshare Serial Bus Servo Driver Board | 1 |"
+    }
+   ],
+   "drives": [
+    {
+     "label": "Koch v1.1 follower arm",
+     "url": "https://github.com/jess-moss/koch-v1-1",
+     "quote": "added a platform for the leader arm. While not strictly necessary, this platform allows the follower arm to pick objects off the ground"
+    }
+   ],
+   "prices": [],
+   "documents": [
+    {
+     "kind": "repository",
+     "title": "Koch v1.1 low-cost robot arm",
+     "url": "https://github.com/jess-moss/koch-v1-1",
+     "format": "html",
+     "publisher": "Jess Moss (GitHub)"
+    }
+   ],
+   "note": "An improved version of Alexander Koch's low-cost robot arm."
+  }
+ ]
+}

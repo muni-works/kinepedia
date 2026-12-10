@@ -1,0 +1,45 @@
+---
+// Every teleop device on record, on the table-page template: gloves, leader arms, headsets and
+// handheld grippers, with how they track, whether they push back, and the hands and robots their
+// sources show them driving. Rows and facets come from lib/teleop.
+import GuidesAbout from "../../components/learn/GuidesAbout.astro";
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import FilterBar from "../../components/kit/FilterBar.astro";
+import DataTable from "../../components/kit/DataTable.astro";
+import UrlFilters from "../../components/tables/UrlFilters.astro";
+import { teleop, TELEOP_COLUMNS, TELEOP_FACETS, TELEOP_SORT, TELEOP_SORTS, teleopRows } from "../../lib/teleop";
+
+const rows = teleopRows();
+---
+
+<Base
+  section="teleop"
+  crumbs={["Teleop"]}
+  title="Teleop: data gloves, leader arms and headsets for driving robots"
+  description={`${teleop.length} devices people use to drive robots and record their training data: data and haptic gloves, leader arms, headsets and handheld grippers, with how they track, their feedback, price and the hands and robots they drive, each with a source.`}
+>
+  <PageTitle title="Teleop" lede="Gloves, leader arms, headsets and handheld grippers: how a person's motion becomes a robot's, for driving hands from a distance and for recording the demonstrations robots learn from." />
+
+  <div class="tp-filters">
+    <FilterBar for="teleop" noun="devices" placeholder="name or vendor" facets={TELEOP_FACETS} sorts={TELEOP_SORTS} sort={TELEOP_SORT} />
+    <UrlFilters for="teleop" facets={TELEOP_FACETS} sort={TELEOP_SORT} />
+  </div>
+
+  <div class="tp-table">
+    <DataTable id="teleop" label="Teleop devices" columns={TELEOP_COLUMNS} rows={rows} sort={TELEOP_SORT} />
+  </div>
+  <GuidesAbout path={Astro.url.pathname} />
+</Base>
+
+<style>
+  .tp-filters {
+    margin-top: 28px;
+  }
+  .tp-table {
+    margin-top: 20px;
+  }
+  .tp-table :global(td.v a) {
+    text-decoration: none;
+  }
+</style>
