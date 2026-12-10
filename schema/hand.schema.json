@@ -1,0 +1,665 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kinepedia.com/schema/hand.schema.json",
+  "title": "Hand",
+  "description": "One robot hand or gripper SKU: a dexterous hand, a parallel or adaptive gripper, and room for suction cups and tool changers. Each variant (left/right is not a variant; a different force sensor, motor or size is) is its own record. Same provenance rules as actuators: every value is a claim with a source and a verbatim quote.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "vendor",
+    "model",
+    "kind",
+    "availability",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 0
+    },
+    "id": {
+      "description": "<vendor-slug>/<model-slug>; must match the file path under data/hands/. The page is /hands/<id>/.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "vendor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Model name exactly as the vendor writes it."
+    },
+    "variant": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "dexterous_hand",
+        "parallel_gripper",
+        "adaptive_gripper",
+        "suction",
+        "tool_changer"
+      ],
+      "description": "dexterous_hand: fingers with joints of their own. parallel_gripper: jaws that move in parallel. adaptive_gripper: linked fingers that wrap around an object. suction and tool_changer: room for later."
+    },
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source",
+        "quote"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "on_sale",
+            "preorder",
+            "announced",
+            "discontinued",
+            "open_source",
+            "research"
+          ],
+          "description": "on_sale: can be ordered for delivery now. preorder: a deposit or order is taken for later delivery. announced: shown but not yet orderable. open_source: designs published for anyone to build. research: built for a study and not offered."
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
+    },
+    "drive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "source",
+        "quote"
+      ],
+      "description": "How the motors move the fingers, as a source says.",
+      "properties": {
+        "type": {
+          "enum": [
+            "linkage",
+            "tendon",
+            "direct",
+            "geared",
+            "screw",
+            "belt",
+            "pneumatic",
+            "hydraulic",
+            "other"
+          ]
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "can",
+          "can_fd",
+          "ethercat",
+          "rs485",
+          "rs232",
+          "modbus_rtu",
+          "modbus_tcp",
+          "ethernet",
+          "ethernet_ip",
+          "profinet",
+          "ttl",
+          "uart",
+          "usb",
+          "io",
+          "pwm"
+        ]
+      }
+    },
+    "sources": {
+      "description": "Pages the values in this record were read from, keyed by a short local name.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/source"
+      }
+    },
+    "specs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fingers": {
+          "$ref": "#/definitions/claims",
+          "description": "Fingers, thumb included; jaws for a gripper"
+        },
+        "dof": {
+          "$ref": "#/definitions/claims",
+          "description": "Total joints: every joint that moves, driven or coupled"
+        },
+        "actuated_dof": {
+          "$ref": "#/definitions/claims",
+          "description": "Actuated joints: joints with a motor of their own. Makers often print only one DOF figure; it goes here only when the source says the joints are active, motorised or actuated"
+        },
+        "fingertip_force_n": {
+          "$ref": "#/definitions/claims",
+          "description": "Force one fingertip can push with"
+        },
+        "grip_force_n": {
+          "$ref": "#/definitions/claims",
+          "description": "Grip or gripping force: the whole hand, or the jaws of a gripper"
+        },
+        "payload_kg": {
+          "$ref": "#/definitions/claims",
+          "description": "Load the hand or gripper can hold or lift"
+        },
+        "closing_time_s": {
+          "$ref": "#/definitions/claims",
+          "description": "Time to close fully, or from open to closed"
+        },
+        "closing_speed_mm_s": {
+          "$ref": "#/definitions/claims",
+          "description": "Speed of the fingers or jaws"
+        },
+        "joint_speed_deg_s": {
+          "$ref": "#/definitions/claims",
+          "description": "Speed of a finger joint"
+        },
+        "stroke_mm": {
+          "$ref": "#/definitions/claims",
+          "description": "A gripper's total opening, jaw to jaw"
+        },
+        "repeatability_mm": {
+          "$ref": "#/definitions/claims",
+          "description": "Position repeatability"
+        },
+        "mass_g": {
+          "$ref": "#/definitions/claims",
+          "description": "Mass of the hand or gripper"
+        },
+        "length_mm": {
+          "$ref": "#/definitions/claims",
+          "description": "Length, wrist flange to fingertip"
+        },
+        "width_mm": {
+          "$ref": "#/definitions/claims",
+          "description": "Width"
+        },
+        "height_mm": {
+          "$ref": "#/definitions/claims",
+          "description": "Height or thickness"
+        },
+        "nominal_voltage_v": {
+          "$ref": "#/definitions/claims",
+          "description": "Supply voltage the maker calls nominal or working"
+        },
+        "voltage_min_v": {
+          "$ref": "#/definitions/claims",
+          "description": "Lowest supply voltage"
+        },
+        "voltage_max_v": {
+          "$ref": "#/definitions/claims",
+          "description": "Highest supply voltage"
+        },
+        "rated_current_a": {
+          "$ref": "#/definitions/claims",
+          "description": "Current drawn in normal use"
+        },
+        "peak_current_a": {
+          "$ref": "#/definitions/claims",
+          "description": "Peak or maximum current"
+        },
+        "tactile_sensors": {
+          "$ref": "#/definitions/claims",
+          "description": "How many tactile sensing elements or sensor pads, as the source counts them"
+        }
+      }
+    },
+    "attributes": {
+      "description": "Non-numeric facts, with the same provenance rules as specs.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ip_rating": {
+          "$ref": "#/definitions/textClaims"
+        },
+        "license": {
+          "$ref": "#/definitions/textClaims"
+        },
+        "tactile": {
+          "$ref": "#/definitions/textClaims"
+        },
+        "position_sensing": {
+          "$ref": "#/definitions/textClaims"
+        },
+        "material": {
+          "$ref": "#/definitions/textClaims"
+        }
+      }
+    },
+    "prices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "amount",
+          "currency",
+          "source"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "seller": {
+            "description": "Store name as the seller presents itself.",
+            "type": "string"
+          },
+          "availability": {
+            "enum": [
+              "in_stock",
+              "out_of_stock",
+              "backorder",
+              "preorder",
+              "discontinued",
+              "unknown"
+            ]
+          },
+          "includes": {
+            "description": "What the listing includes when it is more than the bare actuator.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "actuators": {
+      "type": "array",
+      "description": "Actuators inside the hand, as its sources state.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "actuator": {
+            "type": "string",
+            "description": "An actuator id in data/actuators when the actuator is in the database."
+          },
+          "label": {
+            "type": "string",
+            "description": "The actuator as the source names it."
+          },
+          "where": {
+            "type": "string"
+          },
+          "count": {
+            "description": "How many of this actuator the hand uses, only when the quote itself states that number.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sensors": {
+      "type": "array",
+      "description": "Tactile, force and other sensing in the hand, as its sources state. part points at a record under data/parts/sensors/.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "part": {
+            "type": "string",
+            "description": "A record id in data/parts: the part this entry is. Left out when the entry is a choice (see options)."
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "description": "A choice the buyer makes, as on a product page: the robot comes with one of these parts. Each is a part record and the name the source gives it; the entry's label is the source's whole wording.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "part",
+                "label"
+              ],
+              "properties": {
+                "part": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "label": {
+            "type": "string",
+            "description": "The sensor as the source names it."
+          },
+          "maker": {
+            "type": "string",
+            "description": "Who makes it, when the source says and the label does not."
+          },
+          "where": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "tactile",
+              "force",
+              "force_torque",
+              "position",
+              "camera",
+              "other"
+            ],
+            "description": "What the sensing is."
+          }
+        }
+      }
+    },
+    "documents": {
+      "description": "Published documents about this hand: datasheet, manual, paper, repository, or model (URDF, CAD). Links only.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "title",
+          "url",
+          "format",
+          "publisher",
+          "retrieved"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "datasheet",
+              "manual",
+              "paper",
+              "repository",
+              "model"
+            ]
+          },
+          "title": {
+            "description": "The document's own title, as written on it or on its link.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Direct link to the document.",
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "format": {
+            "enum": [
+              "pdf",
+              "html",
+              "repository",
+              "urdf",
+              "mjcf",
+              "step",
+              "other"
+            ]
+          },
+          "publisher": {
+            "enum": [
+              "vendor",
+              "third_party"
+            ]
+          },
+          "page": {
+            "description": "Page the link was found on.",
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "login_required": {
+            "type": "boolean"
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Other names the hand goes by in sources."
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "sourceKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "type",
+        "retrieved"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "type": {
+          "enum": [
+            "vendor",
+            "reseller",
+            "independent"
+          ]
+        },
+        "retrieved": {
+          "type": "string",
+          "format": "date"
+        },
+        "title": {
+          "type": "string"
+        },
+        "extraction": {
+          "description": "text: quotes are copied from page text. image: values were read from an image on the page, so quotes are transcriptions.",
+          "enum": [
+            "text",
+            "image"
+          ]
+        },
+        "page": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "For a source that is an image or file, the page it appears on. Shown as the source name; url stays what the quote was read from."
+        }
+      }
+    },
+    "claims": {
+      "description": "Every statement found for this spec. Several entries are normal: one per voltage, per source, or claimed next to measured.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/claim"
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "kind",
+        "source"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "kind": {
+          "description": "claimed: stated by the vendor or a reseller (unit conversion to the canonical unit does not change this). measured: independent test. derived: computed from other values.",
+          "enum": [
+            "claimed",
+            "measured",
+            "derived"
+          ]
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "vendor_term": {
+          "description": "The label the source uses, verbatim.",
+          "type": "string"
+        },
+        "stated_unit": {
+          "description": "Unit as the source writes it, before conversion to the canonical unit in the field name. Carries meaning the canonical unit drops, e.g. Apk vs Arms.",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Verbatim text from the source containing the number.",
+          "type": "string"
+        },
+        "conditions": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "voltage_v": {
+              "type": "number"
+            },
+            "current_a": {
+              "type": "number"
+            },
+            "speed_rpm": {
+              "type": "number"
+            },
+            "duration_s": {
+              "type": "number"
+            },
+            "temperature_c": {
+              "type": "number"
+            },
+            "side": {
+              "enum": [
+                "output",
+                "motor"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "tolerance": {
+          "description": "Tolerance as the source states it, e.g. \"± 10%\".",
+          "type": "string"
+        }
+      }
+    },
+    "textClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "kind",
+          "source"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "claimed",
+              "measured",
+              "derived"
+            ]
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -165,6 +165,50 @@ for (const { file, doc } of partDocs) {
 }
 if (partFiles.length) console.log(`${partFiles.length - partFailures}/${partFiles.length} part files valid`);
 
+// hand records: schema check, id matches path, every source referenced and every reference known,
+// actuator ids and sensor parts that exist, counts and values printed in their quotes
+const handDir = join(root, "data", "hands");
+const validateHand = ajv.compile(JSON.parse(readFileSync(join(root, "schema", "hand.schema.json"), "utf8")));
+const handFiles = process.argv[2] ? [] : (() => {
+  try {
+    return yamlFiles(handDir);
+  } catch {
+    return [];
+  }
+})();
+const handIds = new Set(handFiles.map((f) => relative(handDir, f).replace(/\.yaml$/, "")));
+const actuatorIds = new Set(files.map((f) => relative(dataDir, f).replace(/\.yaml$/, "")));
+let handFailures = 0;
+for (const file of handFiles) {
+  type H = { id: string; sources: Record<string, unknown>; availability: { source: string }; drive?: { source: string }; specs?: Record<string, Claim[]>; attributes?: Record<string, Claim[]>; prices?: { source: string }[]; actuators?: { actuator?: string; source: string; count?: number; quote: string }[]; sensors?: { part?: string; label: string; source: string }[] };
+  const doc = parse(readFileSync(file, "utf8")) as H;
+  const errors = validateHand(doc) ? [] : (validateHand.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
+  if (!errors.length) {
+    const expected = relative(handDir, file).replace(/\.yaml$/, "");
+    if (doc.id !== expected) errors.push(`id "${doc.id}" does not match path (expected "${expected}")`);
+    const known = new Set(Object.keys(doc.sources));
+    const used = new Set<string>();
+    const ref = (k: string, where: string) => (used.add(k), known.has(k) || errors.push(`${where}: unknown source "${k}"`));
+    ref(doc.availability.source, "availability");
+    if (doc.drive) ref(doc.drive.source, "drive");
+    for (const group of ["specs", "attributes"] as const) for (const [k, cs] of Object.entries(doc[group] ?? {})) cs.forEach((c, i) => (ref(c.source, `${group}.${k}[${i}]`), c.kind === "claimed" && !c.quote && errors.push(`${group}.${k}[${i}]: claimed value needs a quote`)));
+    (doc.prices ?? []).forEach((p, i) => ref(p.source, `prices[${i}]`));
+    (doc.actuators ?? []).forEach((x, i) => {
+      ref(x.source, `actuators[${i}]`);
+      if (x.actuator && !actuatorIds.has(x.actuator)) errors.push(`actuators[${i}]: unknown actuator "${x.actuator}"`);
+      if (x.count !== undefined && !new RegExp(`(^|[^0-9.])${x.count}([^0-9.]|$)`).test(x.quote)) errors.push(`actuators[${i}]: count ${x.count} is not in the quote; leave count out unless the quote states it`);
+    });
+    (doc.sensors ?? []).forEach((x, i) => (ref(x.source, `sensors[${i}]`), x.part && !(partIds.has(x.part) && x.part.startsWith("sensors/")) && errors.push(`sensors[${i}]: unknown sensor part "${x.part}"`)));
+    for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
+  }
+  if (errors.length) {
+    handFailures++;
+    console.error(`✗ ${relative(root, file)}`);
+    for (const error of errors) console.error(`    ${error}`);
+  }
+}
+if (handFiles.length) console.log(`${handFiles.length - handFailures}/${handFiles.length} hand files valid`);
+
 // robot records: schema check, id matches path, every source referenced and every reference known
 const robotDir = join(root, "data", "robots");
 const validateRobot = ajv.compile(JSON.parse(readFileSync(join(root, "schema", "robot.schema.json"), "utf8")));
@@ -196,6 +240,8 @@ for (const file of robotFiles) {
     });
     for (const kind of ["chips", "sensors", "models", "software"] as const) (doc[kind] ?? []).forEach((x, i) => (ref(x.source, `${kind}[${i}]`), x.options ? x.options.forEach((o) => !(partIds.has(o.part) && o.part.startsWith(`${kind}/`)) && errors.push(`${kind}[${i}]: unknown part "${o.part}" among the options`)) : !x.part ? errors.push(`${kind}[${i}]: "${x.label}" has no part; add a record under data/parts/${kind}/ (generic: true if the source names no make or model) and run scripts/link-parts.ts`) : !(partIds.has(x.part) && x.part.startsWith(`${kind}/`)) && errors.push(`${kind}[${i}]: unknown part "${x.part}"`)));
     for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
+    // a hand option points at a hand on record, when it names one
+    ((doc as { hands?: { hand?: string; label: string }[] }).hands ?? []).forEach((h, i) => h.hand && !handIds.has(h.hand) && errors.push(`hands[${i}]: unknown hand "${h.hand}"`));
   }
   if (errors.length) {
     robotFailures++;
@@ -392,4 +438,4 @@ events.forEach(({ at, e }, i) => {
 });
 if (historyFiles.length) console.log(`${events.length - historyErrors}/${events.length} change log events valid`);
 
-if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || graphFailures > 0 || historyErrors > 0) process.exit(1);
+if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || handFailures > 0 || graphFailures > 0 || historyErrors > 0) process.exit(1);

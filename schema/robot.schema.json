@@ -519,6 +519,95 @@
         "type": "string"
       },
       "description": "Other names the robot goes by in sources, such as the name an actuator record uses for it."
+    },
+    "hands": {
+      "type": "array",
+      "description": "Hands and grippers the robot comes with or can be ordered with, each backed by a page that says so. Its own url and quote, like an actuator's used_in, so the list stands apart from the record's sources.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "fit",
+          "url",
+          "quote",
+          "retrieved"
+        ],
+        "properties": {
+          "hand": {
+            "type": "string",
+            "description": "A hand id in data/hands when the hand has a record."
+          },
+          "label": {
+            "type": "string",
+            "description": "The hand as the source names it."
+          },
+          "fit": {
+            "enum": [
+              "standard",
+              "option"
+            ],
+            "description": "standard: comes with the robot. option: ordered with it at a choice or extra cost."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Verbatim text from the source naming the hand on this robot."
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          },
+          "price": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "amount",
+              "currency",
+              "url",
+              "quote"
+            ],
+            "description": "What the option costs, where a page prints it: the robot with this hand, or the hand added on.",
+            "properties": {
+              "amount": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "basis": {
+                "enum": [
+                  "robot_with_hand",
+                  "add_on"
+                ],
+                "description": "robot_with_hand: the robot's price with this hand. add_on: the hand's own price on top."
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "definitions": {
