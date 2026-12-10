@@ -5,7 +5,7 @@
 
 // ---------- the feed (/alerts/feed.json, built by src/pages/alerts/feed.json.ts) ----------
 
-export type TableName = "robots" | "actuators" | "vendors";
+export type TableName = "robots" | "actuators" | "hands" | "vendors";
 export type FeedFacet = { key: string; kind: "set" | "range"; label: string; unit?: string };
 export type FeedRow = { id: string; name: string; href: string; data: Record<string, string | number> };
 export type FeedTable = { facets: FeedFacet[]; rows: FeedRow[] };
@@ -13,7 +13,7 @@ export type FeedEvent = {
   /** a hash of the logged line: the same event always has the same key */
   key: string;
   date: string;
-  kind: "robot" | "actuator" | "vendor";
+  kind: "robot" | "actuator" | "hand" | "vendor";
   table: TableName;
   /** the record's row id in its table (a robot's slug, an actuator's id, a vendor's slug) */
   row: string;
@@ -38,7 +38,7 @@ export type Feed = {
   tables: Record<TableName, FeedTable>;
 };
 
-export const TABLES: TableName[] = ["robots", "actuators", "vendors"];
+export const TABLES: TableName[] = ["robots", "actuators", "hands", "vendors"];
 export const FREQUENCIES = ["daily", "weekly"] as const;
 export type Frequency = (typeof FREQUENCIES)[number];
 
@@ -48,13 +48,13 @@ export type Frequency = (typeof FREQUENCIES)[number];
 export type Filter = { q: string; sets: Record<string, string[]>; ranges: Record<string, { min?: number; max?: number }> };
 
 export type Target =
-  | { kind: "robot" | "actuator" | "vendor" | "part"; id: string }
+  | { kind: "robot" | "actuator" | "hand" | "vendor" | "part"; id: string }
   | { kind: "filter"; table: TableName; filter: Filter };
 
 /** "robot:unitree-g1", "part:chips/jetson-orin-nx", "filter:robots?type=humanoid&price_max=50000" */
 export const parseTarget = (raw: string, feed: Feed): Target | null => {
   if (raw.length > 400) return null;
-  const m = raw.trim().match(/^(robot|actuator|vendor|part|filter):(.+)$/);
+  const m = raw.trim().match(/^(robot|actuator|hand|vendor|part|filter):(.+)$/);
   if (!m) return null;
   const [, kind, rest] = m;
   if (kind !== "filter") return feed.pages[`${kind}:${rest}`] ? { kind: kind as "robot", id: rest } : null;
@@ -185,6 +185,7 @@ export const fold = (items: AlertItem[]): AlertItem[] => {
 export const collect = (t: Target, events: FeedEvent[], feed: Feed, matched: string[] | null): { items: AlertItem[]; matched: string[] | null } => {
   if (t.kind === "robot") return { items: events.filter((e) => e.kind === "robot" && e.row === t.id).map(item), matched: null };
   if (t.kind === "actuator") return { items: events.filter((e) => e.kind === "actuator" && e.row === t.id).map(item), matched: null };
+  if (t.kind === "hand") return { items: events.filter((e) => e.kind === "hand" && e.row === t.id).map(item), matched: null };
   if (t.kind === "vendor") return { items: events.filter((e) => e.vendor === t.id).map(item), matched: null };
   if (t.kind !== "filter") return { items: events.filter((e) => e.part === t.id).map(item), matched: null };
   const now = matching(t.table, t.filter, feed);

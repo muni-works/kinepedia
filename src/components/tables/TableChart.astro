@@ -3,7 +3,7 @@
 // rows' numbers against each other on log axes, inside a ChartBand. It follows the table's
 // FilterBar ("kit:filter"): shown rows stay solid, the rest fade. Dragging across it sets the
 // two axes' range filters ("kit:set") where the filter bar has a range facet with that key.
-// Pointing at a dot shows its card in the side panel; clicking opens its page.
+// Pointing at a dot shows its card in the side panel (a hand's is drawn as a robot's); clicking opens its page.
 //   <TableChart table="robots" kind="robot" points={robotPoints(rows)} metrics={ROBOT_METRICS}
 //     x="mass" y="price" tiles={robotTiles()} noun="robots" />
 // Points come from lib/tables, with the same ids as the table rows and values from row.data.
@@ -14,7 +14,7 @@ import type { ActuatorTile, RobotTile } from "../../lib/kit";
 interface Props {
   /** id of the table (and its FilterBar) the chart follows */
   table: string;
-  kind: "actuator" | "robot";
+  kind: "actuator" | "robot" | "hand";
   points: ChartPoint[];
   metrics: Record<string, ChartMetric>;
   x: string;
@@ -131,7 +131,7 @@ const dragText = dragKeys.length ? ` Drag across it to set the ${listed} filters
   import type { ActuatorTile, RobotTile } from "../../lib/kit";
 
   type Detail = { ids: string[] };
-  type Cfg = { table: string; kind: "actuator" | "robot"; x: string; y: string; ranges: string[] };
+  type Cfg = { table: string; kind: "actuator" | "robot" | "hand"; x: string; y: string; ranges: string[] };
 
   // log axes snapped to 1, 2, 5 steps so the end labels are round
   const STEPS = [1, 2, 5, 10];

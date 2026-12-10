@@ -24,6 +24,9 @@ import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
 import Section from "../../../components/kit/Section.astro";
 import Datasheet from "../../../components/kit/Datasheet.astro";
 import DataTable from "../../../components/kit/DataTable.astro";
+import Watch from "../../../components/kit/Watch.astro";
+import PriceHistory from "../../../components/product/PriceHistory.astro";
+import History from "../../../components/product/History.astro";
 
 export function getStaticPaths() {
   return hands.map((h) => {
@@ -155,6 +158,7 @@ const productLd = {
     summary={summary}
   >
     <Gallery alt={name} photo={photo ? { src: photo.src, page: photo.page } : undefined} />
+    <Watch slot="watch" target={`hand:${h.id}`} label={name} align="left" />
   </ProductTop>
 
   <Section title="Datasheet" id="datasheet" />
@@ -242,6 +246,7 @@ const productLd = {
       )
     }
     <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
+    <PriceHistory kind="hand" id={h.id} sources={h.sources} />
     <LinkPanel title="Downloads" rows={downloads} />
   </Datasheet>
   {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && <p class="k-lbl">No specs on record yet.</p>}
@@ -270,6 +275,7 @@ const productLd = {
   }
 
   <GuidesAbout path={Astro.url.pathname} />
+  <History kind="hand" id={h.id} />
   <Sources items={sourceList(h.sources)} />
   <EditLine path={path} record={h.id} />
 </Base>

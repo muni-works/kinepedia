@@ -23,7 +23,7 @@ import { diff, facts, fileRecord, graphFacts, graphRobot, recordKey, sortSnapsho
 const root = resolve(import.meta.dirname, "..");
 const dir = join(root, "data", "history");
 const snapPath = join(dir, "snapshot.json");
-const DATA_DIRS = ["data/robots", "data/actuators", "data/vendors"];
+const DATA_DIRS = ["data/robots", "data/actuators", "data/hands", "data/vendors"];
 // graph files add their edges to their robot's facts; they are not records of their own
 const GRAPH_DIR = "data/graph";
 

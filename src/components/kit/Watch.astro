@@ -8,12 +8,12 @@
 // The Turnstile check loads only when the form is first opened, so no third-party script runs on
 // a page nobody watches.
 interface Props {
-  /** what is watched: robot:<slug>, actuator:<vendor/model>, vendor:<slug>, part:<kind/id> */
+  /** what is watched: robot:<slug>, actuator:<vendor/model>, hand:<vendor/model>, vendor:<slug>, part:<kind/id> */
   target?: string;
   /** what it is called in the form ("Unitree G1") */
   label?: string;
-  /** a table's id (robots, actuators, vendors): watch the filter it has when the form opens */
-  table?: "robots" | "actuators" | "vendors";
+  /** a table's id (robots, actuators, hands, vendors): watch the filter it has when the form opens */
+  table?: "robots" | "actuators" | "hands" | "vendors";
   /** which edge of the button the form lines up with (default right) */
   align?: "left" | "right";
   /** on its own line at the right (a table's, under its filter bar) */

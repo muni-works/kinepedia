@@ -32,9 +32,9 @@ const columns: Column[] = [
 ];
 const opts = (xs: string[]) => xs.map((x) => ({ value: x, label: x }));
 const facets: Facet[] = [
-  { key: "kind", label: "Kind", kind: "set", options: opts(["robot", "actuator", "vendor"]) },
+  { key: "kind", label: "Kind", kind: "set", options: opts(["robot", "actuator", "hand", "vendor"]) },
   { key: "type", label: "Change", kind: "set", options: opts(Object.values(TYPE_LABEL)) },
-  { key: "field", label: "Field", kind: "set", options: opts(["record", "spec", "price", "availability", "actuators", "on board", "used in", "vendor fact"]) },
+  { key: "field", label: "Field", kind: "set", options: opts(["record", "spec", "price", "availability", "actuators", "hands", "on board", "used in", "vendor fact"]) },
 ];
 const sorts: SortOption[] = [{ key: "date", label: "Date", first: "desc" }];
 const sort = { key: "date", dir: "desc" } as const;
@@ -66,7 +66,7 @@ const rows: Row[] = shown.map((e) => {
 const since = events[0]?.date;
 ---
 
-<Base crumbs={["Changes"]} edit="data/history" title="Changes to the records" description="Every spec, price, availability and source change in Kinepedia's robot, actuator and vendor records, dated, with what each value was before.">
+<Base crumbs={["Changes"]} edit="data/history" title="Changes to the records" description="Every spec, price, availability and source change in Kinepedia's robot, actuator, hand and vendor records, dated, with what each value was before.">
   <PageTitle title="Changes" lede={`Every sourced value that was added, changed or removed${since ? ` since ${since}` : ""}, with what it was before.`}>
     <a slot="actions" class="k-btn" href={CHANGES_FEED}>Atom feed</a>
   </PageTitle>

@@ -1,5 +1,5 @@
 // The watch alerts' feed (docs/alerts.md): the recent change-log events, worded as /changes/
-// words them, plus the rows of the three tables a filter can be watched on, and the name and page
+// words them, plus the rows of the four tables a filter can be watched on, and the name and page
 // of everything that can be watched. The alerts Worker reads it from its own assets on each run;
 // `npm run alerts` reads it from dist/. Built from the same records and log as the pages, so the
 // Worker never parses records or words a change itself.
@@ -8,8 +8,9 @@ import { createHash } from "node:crypto";
 import { actuators, parts, vendors, shortVendor } from "../../lib/data";
 import { events, recordOf, sentence, sourceOf } from "../../lib/changes";
 import { robots } from "../../lib/robots";
-import { ACTUATOR_FACETS, ROBOT_FACETS, VENDOR_FACETS, actuatorRows, robotRows, vendorRows } from "../../lib/tables";
-import { actuatorHref, partHref, robotHref, vendorHref } from "../../lib/routes";
+import { ACTUATOR_FACETS, HAND_FACETS, ROBOT_FACETS, VENDOR_FACETS, actuatorRows, handRows, robotRows, vendorRows } from "../../lib/tables";
+import { hands, handName } from "../../lib/hands";
+import { actuatorHref, handHref, partHref, robotHref, vendorHref } from "../../lib/routes";
 import type { Facet, Row } from "../../lib/kit";
 import type { Feed, FeedEvent, FeedTable } from "../../../worker/core";
 
@@ -37,7 +38,7 @@ export const GET: APIRoute = () => {
     if (e.date < from) continue;
     const key = createHash("sha256").update(n > 1 ? `${line}#${n}` : line).digest("hex").slice(0, 20);
     const rec = recordOf(e.kind, e.id);
-    const tableName = e.kind === "robot" ? "robots" : e.kind === "actuator" ? "actuators" : "vendors";
+    const tableName = e.kind === "robot" ? "robots" : e.kind === "actuator" ? "actuators" : e.kind === "hand" ? "hands" : "vendors";
     const row = e.kind === "robot" ? (slugOf.get(e.id) ?? e.id.replace("/", "-")) : e.id;
     // an on-board entry linked to a part record: "chips[chips/jetson-nano]"
     const listKey = e.path?.match(/^(?:chips|sensors|models|software)\[(.+)\]$/)?.[1];
@@ -61,6 +62,7 @@ export const GET: APIRoute = () => {
   const pages: Feed["pages"] = {};
   for (const r of robots) pages[`robot:${r.slug}`] = { name: `${shortVendor(r.record!.vendor)} ${r.name}`, href: robotHref(r.slug) };
   for (const a of actuators) pages[`actuator:${a.id}`] = { name: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`, href: actuatorHref(a.id) };
+  for (const h of hands) pages[`hand:${h.id}`] = { name: handName(h), href: handHref(h.id) };
   for (const v of vendors) pages[`vendor:${v.slug}`] = { name: shortVendor(v.name), href: vendorHref(v.slug) };
   for (const p of parts) pages[`part:${p.id}`] = { name: p.name, href: partHref(p.id) };
 
@@ -71,6 +73,7 @@ export const GET: APIRoute = () => {
     tables: {
       robots: table(robotRows(), ROBOT_FACETS, robotHref),
       actuators: table(actuatorRows(actuators), ACTUATOR_FACETS, actuatorHref),
+      hands: table(handRows(hands), HAND_FACETS, handHref),
       vendors: table(vendorRows(), VENDOR_FACETS, vendorHref),
     },
   };

@@ -1,8 +1,8 @@
 // The change log's two pure halves, shared by `npm run history` and its one-off backfill:
 //   facts(kind, doc)      a record's sourced facts as { path: { v, u } } (value, source url)
 //   diff(before, after)   the events that turn one snapshot into the other
-// Only sourced facts count: specs, attributes, transmission, prices and stock, availability,
-// actuator lists, on-board entries, used_in, vendor facts, and a robot's graph edges (graphFacts). Photos, links, aliases, notes,
+// Only sourced facts count: specs, attributes, transmission (a hand's drive), prices and stock, availability,
+// actuator lists, a robot's hands, on-board entries, used_in, vendor facts, and a robot's graph edges (graphFacts). Photos, links, aliases, notes,
 // `about`, quote wording and `retrieved` dates are left out, so editing them is not an event.
 //
 // Paths never hold an array index (an insert would make every later entry "change"). Lists
@@ -10,7 +10,7 @@
 // only ever get added or removed. A spec with several claims is one path whose value and url are
 // arrays in file order.
 
-export type Kind = "robot" | "actuator" | "vendor";
+export type Kind = "robot" | "actuator" | "hand" | "vendor";
 export type Scalar = string | number;
 export type Value = Scalar | Scalar[];
 export type Url = string | string[];
@@ -110,8 +110,18 @@ export const facts = (kind: Kind, doc: Doc): Facts => {
     return out;
   }
 
-  // robot
+  // a robot's and a hand's own on/off-sale status
   if (doc.availability?.status) put("availability", fact([{ v: doc.availability.status, u: src(doc.availability.source) }]));
+  if (kind === "hand") {
+    if (doc.drive?.type) put("drive", fact([{ v: doc.drive.type, u: src(doc.drive.source) }]));
+    if (Array.isArray(doc.actuators))
+      setOf(out, "actuators", doc.actuators.filter((a: Doc) => a.actuator || a.label).map((a: Doc) => ({ key: a.actuator ?? a.label, label: a.label ?? a.actuator, u: src(a.source) ?? "" })));
+    if (Array.isArray(doc.sensors))
+      setOf(out, "sensors", doc.sensors.filter((x: Doc) => x.part || x.label).map((x: Doc) => ({ key: x.part ?? x.label, label: x.label ?? x.part, u: src(x.source) ?? "" })));
+    return out;
+  }
+
+  // robot
   if (Array.isArray(doc.actuators))
     setOf(out, "actuators", doc.actuators.filter((a: Doc) => a.actuator || a.label).map((a: Doc) => ({ key: a.actuator ?? a.label, label: a.label ?? a.actuator, u: src(a.source) ?? "" })));
   for (const group of ["chips", "sensors", "models", "software"])
@@ -123,6 +133,15 @@ export const facts = (kind: Kind, doc: Doc): Facts => {
           .filter((x: Doc) => x.part || x.options || x.label)
           .map((x: Doc) => ({ key: x.part ?? (Array.isArray(x.options) ? x.options.map((o: Doc) => o.part).join("+") : x.label), label: x.label ?? x.part, u: src(x.source) ?? "" })),
       );
+  // the hands it ships with or offers: one entry per hand, its fit and option price in the value
+  if (Array.isArray(doc.hands))
+    setOf(
+      out,
+      "hands",
+      doc.hands
+        .filter((h: Doc) => h.hand || h.label)
+        .map((h: Doc) => ({ key: h.hand ?? h.label, label: [h.label ?? h.hand, h.fit, h.price && money(h.price)].filter(Boolean).join(" · "), u: h.url ?? "" })),
+    );
   return out;
 };
 
@@ -213,10 +232,10 @@ export const diff = (before: Snapshot, after: Snapshot, date: string): HistoryEv
 
 /** which kind a data file is, and its record id, from its path under data/ */
 export const fileRecord = (path: string, doc: Doc): { kind: Kind; id: string } | undefined => {
-  const m = path.match(/^data\/(robots|actuators|vendors)\/(.+)\.yaml$/);
+  const m = path.match(/^data\/(robots|actuators|hands|vendors)\/(.+)\.yaml$/);
   if (!m) return undefined;
   if (m[1] === "vendors") return { kind: "vendor", id: typeof doc?.slug === "string" ? doc.slug : m[2] };
-  return { kind: m[1] === "robots" ? "robot" : "actuator", id: typeof doc?.id === "string" ? doc.id : m[2] };
+  return { kind: m[1] === "robots" ? "robot" : m[1] === "hands" ? "hand" : "actuator", id: typeof doc?.id === "string" ? doc.id : m[2] };
 };
 
 /** a snapshot with sorted keys, so writing it twice gives the same bytes */

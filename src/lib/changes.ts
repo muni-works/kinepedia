@@ -6,7 +6,8 @@ import { SPECS } from "./specs";
 import { ROBOT_SPECS } from "./kit";
 import { AVAILABILITY_LABEL } from "./robots";
 import { STOCK } from "./product";
-import { actuatorHref, robotHref, vendorHref } from "./routes";
+import { HAND_SPECS, handName, hands } from "./hands";
+import { actuatorHref, handHref, robotHref, vendorHref } from "./routes";
 import type { HistoryEvent, Kind, Value, Url } from "../../scripts/history-core";
 
 export type { HistoryEvent, Kind };
@@ -30,16 +31,18 @@ export const newest = (list: HistoryEvent[] = events) => list.map((e, i) => ({ e
 
 const robotName = new Map(robotRecords.map((r) => [r.id, `${shortVendor(r.vendor)} ${r.model}${r.variant ? ` ${r.variant}` : ""}`]));
 const actuatorName = new Map(actuators.map((a) => [a.id, `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`]));
+const handNames = new Map(hands.map((h) => [h.id, handName(h)]));
 const vendorName = new Map(vendors.map((v) => [v.slug, shortVendor(v.name)]));
 
 /** the record's name and page; no page for a record no longer on record */
 export const recordOf = (kind: Kind, id: string): { name: string; href?: string } => {
   if (kind === "robot") return robotName.has(id) ? { name: robotName.get(id)!, href: robotHref(id.replace("/", "-")) } : { name: id };
   if (kind === "actuator") return actuatorName.has(id) ? { name: actuatorName.get(id)!, href: actuatorHref(id) } : { name: id };
+  if (kind === "hand") return handNames.has(id) ? { name: handNames.get(id)!, href: handHref(id) } : { name: id };
   return vendorName.has(id) ? { name: vendorName.get(id)!, href: vendorHref(id) } : { name: id };
 };
 
-export const KIND_LABEL: Record<Kind, string> = { robot: "robot", actuator: "actuator", vendor: "vendor" };
+export const KIND_LABEL: Record<Kind, string> = { robot: "robot", actuator: "actuator", hand: "hand", vendor: "vendor" };
 export const TYPE_LABEL: Record<HistoryEvent["type"], string> = { "record-added": "new record", "record-removed": "record removed", added: "added", changed: "changed", removed: "removed" };
 
 // ---- the fact an event names ----
@@ -55,24 +58,26 @@ const host = (u: string) => {
     return u;
   }
 };
-const LIST_LABEL: Record<string, string> = { actuators: "Actuator", chips: "Chip", sensors: "Sensor", models: "Model", software: "Software", used_in: "Used in", "facts.product_lines": "Product line", prices: "Price", stock: "Stock" };
-const FACT_LABEL: Record<string, string> = { availability: "Availability", transmission: "Drive", "facts.legal_name": "Legal name", "facts.parent": "Parent", "facts.headquarters": "Headquarters", "facts.founded": "Founded" };
+const LIST_LABEL: Record<string, string> = { actuators: "Actuator", chips: "Chip", sensors: "Sensor", models: "Model", software: "Software", used_in: "Used in", hands: "Hand", "facts.product_lines": "Product line", prices: "Price", stock: "Stock" };
+const FACT_LABEL: Record<string, string> = { availability: "Availability", transmission: "Drive", drive: "Drive", "facts.legal_name": "Legal name", "facts.parent": "Parent", "facts.headquarters": "Headquarters", "facts.founded": "Founded" };
 
 /** the group a path belongs to, for the table's filter: spec, price, stock, … */
 export const fieldGroup = (path?: string) => {
   if (!path) return "record";
-  if (path.startsWith("specs.") || path.startsWith("attributes.") || path === "transmission") return "spec";
+  if (path.startsWith("specs.") || path.startsWith("attributes.") || path === "transmission" || path === "drive") return "spec";
   if (path.startsWith("prices[")) return "price";
   if (path.startsWith("stock[") || path === "availability") return "availability";
   if (path.startsWith("facts.")) return "vendor fact";
   if (path.startsWith("used_in[")) return "used in";
   if (path.startsWith("actuators[")) return "actuators";
+  if (path.startsWith("hands[")) return "hands";
   return "on board";
 };
 
 /** a spec's label and unit, as the record's own page labels it */
 const specOf = (kind: Kind, key: string) => {
   if (kind === "robot" && ROBOT_SPECS[key]) return ROBOT_SPECS[key];
+  if (kind === "hand" && HAND_SPECS[key]) return { label: HAND_SPECS[key].label, unit: HAND_SPECS[key].unit, scale: undefined };
   if (SPECS[key]) return { label: SPECS[key].label, unit: SPECS[key].unit, scale: undefined };
   return { label: words(key.replace(/_(nm|kg|mm|v|a|w|rpm|h|wh|m_s|g)$/, "")), unit: "", scale: undefined };
 };
@@ -105,6 +110,8 @@ const scalar = (kind: Kind, path: string, v: string | number) => {
     const n = Number(amount);
     return Number.isFinite(n) ? `${n.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${currency ?? ""}`.trim() : String(v);
   }
+  // a robot's hand option: "Dex3-1 · option · 74137.5 USD" → "… · 74,137.5 USD"
+  if (path.startsWith("hands[")) return String(v).replace(/(\d+(?:\.\d+)?) ([A-Z]{3})$/, (_, n, c) => `${Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${c}`);
   return String(v);
 };
 

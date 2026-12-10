@@ -46,9 +46,10 @@ D1      worker/schema.sql
 | --- | --- |
 | `robot:<slug>` | events about that robot |
 | `actuator:<vendor/model>` | events about that actuator |
-| `vendor:<slug>` | events about the vendor and everything under it (its robots and actuators) |
+| `hand:<vendor/model>` | events about that hand or gripper (a robot's hand options are the robot's events) |
+| `vendor:<slug>` | events about the vendor and everything under it (its robots, actuators and hands) |
 | `part:<kind/id>` | robots' on-board events naming that part record (`chips[chips/jetson-orin-nx]`); parts log nothing of their own. An entry that names the part only as one of a buyer's options, or by a label not linked to the record, isn't caught |
-| `filter:<table>?<query>` | the table's address query (`type=humanoid&price_max=50000`, as `UrlFilters` writes it), matched against the feed's rows the way `FilterBar` matches them |
+| `filter:<table>?<query>` | `robots`, `actuators`, `hands` or `vendors`: the table's address query (`type=humanoid&price_max=50000`, as `UrlFilters` writes it), matched against the feed's rows the way `FilterBar` matches them |
 
 A filter target is checked before it is stored: set values must be ones some row has, the name
 box keeps only letters, digits and `- . +` (at most 40), and the whole target is at most 400

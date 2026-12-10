@@ -9,10 +9,13 @@ import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import CompareTray from "../../components/kit/CompareTray.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
+import Watch from "../../components/kit/Watch.astro";
+import TableChart from "../../components/tables/TableChart.astro";
 import { hands } from "../../lib/hands";
-import { HAND_COLUMNS, HAND_FACETS, HAND_SORT, HAND_SORTS, handRows } from "../../lib/tables";
+import { HAND_COLUMNS, HAND_FACETS, HAND_METRICS, HAND_SORT, HAND_SORTS, handPoints, handRows, handTiles } from "../../lib/tables";
 
 const rows = handRows();
+const ranges = HAND_FACETS.filter((f) => f.kind === "range").map((f) => f.key);
 ---
 
 <Base section="hands" crumbs={["Hands"]} title="Hands and grippers" description={`${hands.length} robot hands and grippers, from dexterous hands to parallel grippers: fingers, actuated and total joints, fingertip and grip force, mass, price and the robots that use them, each with a source.`}>
@@ -21,6 +24,11 @@ const rows = handRows();
   <div class="tp-filters">
     <FilterBar for="hands" noun="hands" placeholder="name or vendor" facets={HAND_FACETS} sorts={HAND_SORTS} sort={HAND_SORT} />
     <UrlFilters for="hands" facets={HAND_FACETS} sort={HAND_SORT} />
+    <Watch table="hands" row />
+  </div>
+
+  <div class="tp-band">
+    <TableChart table="hands" kind="hand" points={handPoints(rows)} metrics={HAND_METRICS} x="mass" y="price" tiles={handTiles()} noun="hands and grippers" ranges={ranges} />
   </div>
 
   <div class="tp-table">
@@ -34,6 +42,9 @@ const rows = handRows();
 <style>
   .tp-filters {
     margin-top: 28px;
+  }
+  .tp-band {
+    margin-top: 16px;
   }
   .tp-table {
     margin-top: 20px;

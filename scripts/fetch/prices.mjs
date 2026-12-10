@@ -1,4 +1,4 @@
-// Price re-check: re-reads every robot and actuator listing whose store is a Shopify shop or puts
+// Price re-check: re-reads every robot, actuator and hand listing whose store is a Shopify shop or puts
 // schema.org product data (JSON-LD) in its pages, and updates its price, stock and read date in the
 // record. Run `npm run history` after it so the
 // change log (and the price charts built from it) picks the changes up. docs/fetching.md.
@@ -120,7 +120,7 @@ const results = {
   unread: [],
   manual: 0,
 };
-const files = ["data/robots", "data/actuators"].flatMap(yamlUnder).sort();
+const files = ["data/robots", "data/actuators", "data/hands"].flatMap(yamlUnder).sort();
 
 for (const file of files) {
   const text = readFileSync(join(repo, file), "utf8");

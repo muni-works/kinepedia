@@ -13,7 +13,7 @@
   },
   "properties": {
     "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "UTC day the change was logged (backfilled events: the commit's day)" },
-    "kind": { "enum": ["robot", "actuator", "vendor"] },
+    "kind": { "enum": ["robot", "actuator", "hand", "vendor"] },
     "id": { "type": "string", "minLength": 1, "description": "record id (robots, actuators) or vendor slug" },
     "type": { "enum": ["added", "changed", "removed", "record-added", "record-removed"] },
     "path": { "type": "string", "minLength": 1, "description": "the fact: specs.<key>, attributes.<key>, transmission, availability, prices[<url>], stock[<url>], actuators[<id or label>], chips|sensors|models|software[<part id or label>], used_in[<robot>], facts.<key>, facts.product_lines[<value>]" },

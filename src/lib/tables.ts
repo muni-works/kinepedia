@@ -5,7 +5,8 @@
 // which is how the chart fades what the filter bar hides.
 import { actuators, shortVendor, vendorSlug, vendors, vendorRecords, type Actuator } from "./data";
 import { actuatorPic, robotPic, handPic } from "./pics";
-import { hands, handModel, spec as handSpec, forcePerKg, gripPerKg, dofPerKusd, busLabels as handBuses, ratioText, HAND_KIND_LABEL, HAND_KIND_ICON, DRIVE_LABEL } from "./hands";
+import { handPhoto } from "./hand-photos";
+import { hands, handName, handModel, spec as handSpec, forcePerKg, gripPerKg, dofPerKusd, busLabels as handBuses, ratioText, HAND_KIND_LABEL, HAND_KIND_ICON, DRIVE_LABEL, type Hand } from "./hands";
 import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_WORD, AVAILABILITY_LABEL } from "./robots";
 import { headline, nominalVoltages, topTorque, torqueDensity, fmt, isQdd, QDD_NOTE } from "./headline";
 import { lowestPrice, lowestUsd, money } from "./price";
@@ -332,6 +333,32 @@ export const handRows = (items = hands): Row[] => {
     };
   });
 };
+
+export const HAND_METRICS: Record<string, ChartMetric> = {
+  mass: { label: "Mass", unit: "g" },
+  price: { label: "Price", unit: "USD" },
+  actuated: { label: "Actuated joints", unit: "joints" },
+  tip: { label: "Fingertip force", unit: "N" },
+  grip: { label: "Grip force", unit: "N" },
+  stroke: { label: "Stroke", unit: "mm" },
+};
+
+export const handPoints = (rows: Row[]) => pointsOf(rows, Object.keys(HAND_METRICS), (r) => r.name ?? r.id, (r) => handHref(r.id));
+
+/** a hand as a card tile, robot-style: photo, name, price and the joints, force and mass on record */
+export const handTiles = (items: Hand[] = hands): Record<string, RobotTile> =>
+  Object.fromEntries(
+    items.map((h) => {
+      const v = (k: string) => handSpec(h, k)?.value;
+      const price = lowestPrice(h.prices);
+      const act = v("actuated_dof");
+      const force = v("fingertip_force_n");
+      const grip = v("grip_force_n");
+      const mass = v("mass_g");
+      const meta = [act && `${roundText(act)} actuated`, force ? `${roundText(force)} N tip` : grip && `${roundText(grip)} N grip`, mass && `${roundText(mass)} g`].filter(Boolean).join(" · ");
+      return [h.id, { name: handName(h), href: handHref(h.id), photo: handPhoto(h.id)?.src ?? null, price: price ? money(price.amount, price.currency) : null, meta }];
+    }),
+  );
 
 // ---------- vendors ----------
 

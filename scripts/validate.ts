@@ -408,6 +408,7 @@ const historyFiles = process.argv[2] ? [] : (() => {
 const ids = {
   robot: new Set(robotFiles.map((f) => relative(robotDir, f).replace(/\.yaml$/, ""))),
   actuator: new Set(files.map((f) => relative(dataDir, f).replace(/\.yaml$/, ""))),
+  hand: handIds,
   vendor: new Set(vendorFiles.map((f) => relative(vendorDir, f).replace(/\.yaml$/, ""))),
 } as Record<string, Set<string>>;
 type Ev = { date: string; kind: string; id: string; type: string };
