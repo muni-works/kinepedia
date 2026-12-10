@@ -11,7 +11,7 @@
     "html_handling": "force-trailing-slash",
     // unknown addresses get the site's own 404 page, with a 404 status
     "not_found_handling": "404-page"
-  }
-  // The custom domain (kinepedia.com) is added once the zone is on Cloudflare:
-  // "routes": [{ "pattern": "kinepedia.com", "custom_domain": true }]
+  },
+  // kinepedia.com as a Workers custom domain: Cloudflare makes the DNS record and certificate
+  "routes": [{ "pattern": "kinepedia.com", "custom_domain": true }]
 }
