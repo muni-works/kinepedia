@@ -122,8 +122,20 @@ export type RobotRecord = {
   models?: RobotPart[];
   software?: RobotPart[];
   documents?: RobotDocument[];
+  /** hands and grippers it comes with or can be ordered with, each with its own page and quote */
+  hands?: RobotHand[];
   aliases?: string[];
   notes?: string;
+};
+export type RobotHand = {
+  hand?: string;
+  label: string;
+  fit: "standard" | "option";
+  url: string;
+  quote: string;
+  retrieved: string;
+  price?: { amount: number; currency: string; basis?: "robot_with_hand" | "add_on"; url: string; quote: string; note?: string };
+  note?: string;
 };
 /** a chip, sensor, AI model or piece of software a robot carries, as its source names it */
 /** an on-board entry: one part, or a choice between parts the buyer makes (options) */
@@ -144,9 +156,38 @@ export const robotRecords: RobotRecord[] = Object.values(robotFiles)
   .map((raw) => parse(raw) as RobotRecord)
   .sort((a, b) => a.id.localeCompare(b.id));
 
-/** every vendor: makers of actuators, of robots, or both (Unitree sells both) */
+/** a robot hand or gripper (data/hands/<vendor>/<model>.yaml), as hand.schema.json */
+export type HandRecord = {
+  id: string;
+  vendor: string;
+  model: string;
+  variant?: string | null;
+  kind: "dexterous_hand" | "parallel_gripper" | "adaptive_gripper" | "suction" | "tool_changer";
+  availability: RobotRecord["availability"];
+  drive?: { type: string; source: string; quote: string; note?: string };
+  interfaces?: string[];
+  sources: Record<string, Source>;
+  specs?: Record<string, Claim[]>;
+  attributes?: Record<string, TextClaim[]>;
+  prices?: Price[];
+  actuators?: RobotRecord["actuators"];
+  sensors?: (RobotPart & { kind?: string })[];
+  documents?: RobotDocument[];
+  aliases?: string[];
+  notes?: string;
+};
+const handFiles = import.meta.glob("../../data/hands/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+export const handRecords: HandRecord[] = Object.values(handFiles)
+  .map((raw) => parse(raw) as HandRecord)
+  .sort((a, b) => a.id.localeCompare(b.id));
+
+/** every vendor: makers of actuators, of robots, of hands, or several (Unitree sells all three) */
 export const vendors = [
-  ...new Map([...actuators.map((a) => [vendorSlug(a), a.vendor] as const), ...robotRecords.map((r) => [r.id.split("/")[0], r.vendor] as const)]).entries(),
+  ...new Map([
+    ...actuators.map((a) => [vendorSlug(a), a.vendor] as const),
+    ...robotRecords.map((r) => [r.id.split("/")[0], r.vendor] as const),
+    ...handRecords.map((h) => [h.id.split("/")[0], h.vendor] as const),
+  ]).entries(),
 ].map(([slug, name]) => ({ slug, name }));
 
 export type VendorClaim = { value: string; url: string; source_type: "vendor" | "third_party"; quote: string; retrieved: string; note?: string };

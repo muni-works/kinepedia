@@ -3,7 +3,7 @@
 // Robot-v2 and Actuator-v2): gallery and buying column, key specs, the datasheet (one value per
 // spec, the headline value, with its source number), the drawing with the actuators inside it,
 // the robots nearest in price, the sources the numbers point to, and the edit line.
-import { actuatorHref, compareRobotsHref, robotHref, vendorHref, ROBOTS } from "../../lib/routes";
+import { actuatorHref, compareRobotsHref, handHref, robotHref, vendorHref, ROBOTS } from "../../lib/routes";
 import Base from "../../layouts/Base.astro";
 import { robotSummary } from "../../lib/summary";
 import { robots, TYPE_LABEL, AVAILABILITY_LABEL, type Robot } from "../../lib/robots";
@@ -32,6 +32,7 @@ import ActuatorPreview from "../../components/ActuatorPreview.astro";
 import Plate from "../../components/Plate.astro";
 import Watch from "../../components/kit/Watch.astro";
 import { robotPhoto } from "../../lib/robot-photos";
+import { handById, handName } from "../../lib/hands";
 
 export function getStaticPaths() {
   return robots.map((r) => ({ params: { slug: r.slug }, props: { robot: r } }));
@@ -208,6 +209,43 @@ const robotLd = {
         </div>
       ) : null
     }
+    {
+      rec.hands?.length ? (
+        <div class="k-panel" id="hands">
+          <div class="k-bar">Hands</div>
+          {rec.hands.map((x) => {
+            const hand = x.hand ? handById(x.hand) : undefined;
+            return (
+              <div class="k-dr">
+                <span>
+                  {hand ? (
+                    <a class="k-a" href={handHref(hand.id)} style="text-decoration: none">
+                      {handName(hand)}
+                    </a>
+                  ) : (
+                    x.label
+                  )}
+                </span>
+                <span class="k-dv">
+                  <a class="k-a fit" href={x.url} rel="noopener" title={`“${x.quote}”`}>
+                    {x.fit === "standard" ? "standard" : "option"}
+                  </a>
+                  {x.price && (
+                    <small>
+                      {" "}
+                      <a href={x.price.url} rel="noopener" title={`“${x.price.quote}”`}>
+                        {money(x.price.amount, x.price.currency)}
+                      </a>
+                      {x.price.basis === "add_on" ? " extra" : x.price.basis === "robot_with_hand" ? " with robot" : ""}
+                    </small>
+                  )}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ) : null
+    }
     <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
     <PriceHistory kind="robot" id={rec.id} sources={rec.sources} />
     <LinkPanel title="Downloads" rows={downloads} />
@@ -313,6 +351,9 @@ const robotLd = {
   }
   .table {
     margin-top: 20px;
+  }
+  .fit {
+    text-decoration: none;
   }
   .all {
     margin: 10px 0 0;

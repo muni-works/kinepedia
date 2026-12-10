@@ -1,0 +1,48 @@
+---
+// Every hand and gripper, on the table-page template (as /robots/): title, filter bar, then the
+// table. Rows and facets come from lib/tables. No score: force per kilogram and actuated joints per
+// $1,000 are each one division of two sourced values, shown as plain columns.
+import GuidesAbout from "../../components/learn/GuidesAbout.astro";
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import FilterBar from "../../components/kit/FilterBar.astro";
+import DataTable from "../../components/kit/DataTable.astro";
+import CompareTray from "../../components/kit/CompareTray.astro";
+import UrlFilters from "../../components/tables/UrlFilters.astro";
+import { hands } from "../../lib/hands";
+import { HAND_COLUMNS, HAND_FACETS, HAND_SORT, HAND_SORTS, handRows } from "../../lib/tables";
+
+const rows = handRows();
+---
+
+<Base section="hands" crumbs={["Hands"]} title="Hands and grippers" description={`${hands.length} robot hands and grippers, from dexterous hands to parallel grippers: fingers, actuated and total joints, fingertip and grip force, mass, price and the robots that use them, each with a source.`}>
+  <PageTitle title="Hands and grippers" lede="Dexterous hands and grippers, with their joints (the ones with motors apart from the ones that just follow), force, mass, price and the robots they fit." />
+
+  <div class="tp-filters">
+    <FilterBar for="hands" noun="hands" placeholder="name or vendor" facets={HAND_FACETS} sorts={HAND_SORTS} sort={HAND_SORT} />
+    <UrlFilters for="hands" facets={HAND_FACETS} sort={HAND_SORT} />
+  </div>
+
+  <div class="tp-table">
+    <DataTable id="hands" label="Hands and grippers" compare columns={HAND_COLUMNS} rows={rows} sort={HAND_SORT} />
+    <CompareTray for="hands" kind="hand" />
+  </div>
+  <p class="k-lbl tp-note">Actuated joints are counted only where the maker says the joints have motors of their own; a single “DOF” figure goes under total joints. Force/kg uses fingertip force, or grip force (marked) where no fingertip force is published.</p>
+  <GuidesAbout path={Astro.url.pathname} />
+</Base>
+
+<style>
+  .tp-filters {
+    margin-top: 28px;
+  }
+  .tp-table {
+    margin-top: 20px;
+  }
+  .tp-note {
+    margin-top: 12px;
+    max-width: 72ch;
+  }
+  .tp-table :global(td.v a) {
+    text-decoration: none;
+  }
+</style>

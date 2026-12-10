@@ -3,7 +3,8 @@
 // Actuator-v2 and Robot-v2): gallery and buying column, key specs, the datasheet (one value per
 // spec, the headline value, with its source number), the actuators closest in torque density,
 // the sources the numbers point to, and the edit line.
-import { actuatorHref, compareHref, vendorHref, ACTUATORS } from "../../../lib/routes";
+import { actuatorHref, compareHref, handHref, vendorHref, ACTUATORS } from "../../../lib/routes";
+import { handsWithActuator, handName } from "../../../lib/hands";
 import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
 import Base from "../../../layouts/Base.astro";
 import { actuators, shortVendor, vendorSlug, type Actuator } from "../../../lib/data";
@@ -61,6 +62,7 @@ const specs = [
 
 const sheet = [...datasheet(a, { terms: true }), ...actuatorExtras(a)];
 const uses = usedIn(a);
+const inHands = handsWithActuator(a.id);
 const summary = actuatorSummary(a, uses.map((u) => u.robot));
 const sellers = listings(a).map((l) => ({
   title: l.seller,
@@ -156,6 +158,21 @@ const path = `data/actuators/${a.id}.yaml`;
             <div class="k-dr">
               <span>{u.href ? <a class="k-a" href={u.href} style="text-decoration: none">{u.robot}</a> : u.robot}</span>
               <span class="k-dv where">{u.where ?? <span class="k-z">·</span>}</span>
+            </div>
+          ))}
+        </div>
+      )
+    }
+    {
+      inHands.length > 0 && (
+        <div class="k-panel">
+          <div class="k-bar">Used in hands</div>
+          {inHands.map((h) => (
+            <div class="k-dr">
+              <span>
+                <a class="k-a" href={handHref(h.id)} style="text-decoration: none">{handName(h)}</a>
+              </span>
+              <span class="k-dv where">{h.actuators!.find((x) => x.actuator === a.id)?.where ?? <span class="k-z">·</span>}</span>
             </div>
           ))}
         </div>

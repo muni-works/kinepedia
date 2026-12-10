@@ -4,13 +4,14 @@
 // Row ids are record ids (actuator id, robot slug, vendor slug); chart points use the same ids,
 // which is how the chart fades what the filter bar hides.
 import { actuators, shortVendor, vendorSlug, vendors, vendorRecords, type Actuator } from "./data";
-import { actuatorPic, robotPic } from "./pics";
+import { actuatorPic, robotPic, handPic } from "./pics";
+import { hands, handModel, spec as handSpec, forcePerKg, dofPerKusd, busLabels as handBuses, HAND_KIND_LABEL, HAND_KIND_ICON, DRIVE_LABEL } from "./hands";
 import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_WORD, AVAILABILITY_LABEL } from "./robots";
 import { headline, nominalVoltages, topTorque, torqueDensity, fmt, isQdd, QDD_NOTE } from "./headline";
 import { lowestPrice, lowestUsd, money } from "./price";
 import { roundText } from "./round";
 import { INTERFACES } from "./specs";
-import { actuatorHref, robotHref, vendorHref } from "./routes";
+import { actuatorHref, handHref, robotHref, vendorHref } from "./routes";
 import { actuatorTile, robotTile, type Column, type Row, type Facet, type SortOption, type ActuatorTile, type RobotTile } from "./kit";
 
 const num = (v: number | undefined | null) => (v === undefined || v === null ? null : roundText(v));
@@ -234,6 +235,99 @@ export const robotPoints = (rows: Row[]) => pointsOf(rows, Object.keys(ROBOT_MET
 
 export const robotTiles = (): Record<string, RobotTile> => Object.fromEntries(robots.map((r) => [r.slug, robotTile(r)]));
 
+// ---------- hands ----------
+
+export const HAND_COLUMNS: Column[] = [
+  { key: "vendor", label: "Vendor", role: "vendor", align: "text", sort: "asc" },
+  { key: "name", label: "Hand", align: "text", role: "name" },
+  { key: "price", label: "Price", unit: "from", sort: "asc" },
+  { key: "kind", label: "Kind", align: "text", sort: "asc", filter: true },
+  { key: "fingers", label: "Fingers", sort: "desc" },
+  { key: "actuated", label: "Actuated", unit: "joints", sort: "desc", title: "Joints with a motor of their own, where the maker says so" },
+  { key: "dof", label: "Total", unit: "joints", sort: "desc", title: "Every joint that moves, driven or coupled" },
+  { key: "tip", label: "Fingertip", unit: "N", sort: "desc", title: "Fingertip force" },
+  { key: "grip", label: "Grip", unit: "N", sort: "desc", title: "Grip force" },
+  { key: "fpk", label: "Force/kg", unit: "N/kg", align: "text", sort: "desc", title: "Fingertip force per kilogram of hand; grip force where no fingertip force is published" },
+  { key: "dpk", label: "Joints/$1k", unit: "actuated", sort: "desc", title: "Actuated joints per $1,000 of the lowest dollar listing" },
+  { key: "stroke", label: "Stroke", unit: "mm", sort: "desc" },
+  { key: "mass", label: "Mass", unit: "g", sort: "asc" },
+  { key: "bus", label: "Bus", unit: "interface", align: "text" },
+];
+
+export const HAND_FACETS: Facet[] = [
+  { key: "kind", label: "Kind", kind: "set" },
+  { key: "status", label: "Status", kind: "set" },
+  { key: "drive", label: "Drive", kind: "set" },
+  { key: "bus", label: "Bus", kind: "set" },
+  { key: "price", label: "Price", kind: "range", unit: "$" },
+  { key: "mass", label: "Mass", kind: "range", unit: "g" },
+];
+
+export const HAND_SORTS: SortOption[] = [
+  { key: "price", label: "Price", first: "asc" },
+  { key: "actuated", label: "Actuated joints", first: "desc" },
+  { key: "tip", label: "Fingertip force", first: "desc" },
+  { key: "grip", label: "Grip force", first: "desc" },
+  { key: "fpk", label: "Force/kg", first: "desc" },
+  { key: "dpk", label: "Joints/$1k", first: "desc" },
+  { key: "mass", label: "Mass", first: "asc" },
+];
+export const HAND_SORT = { key: "price", dir: "asc" } as const;
+
+export const handRows = (items = hands): Row[] => {
+  const top = Math.max(0, ...items.map((h) => forcePerKg(h)?.value ?? 0));
+  return items.map((h) => {
+    const v = (k: string) => handSpec(h, k)?.value;
+    const price = lowestPrice(h.prices);
+    const fpk = forcePerKg(h);
+    const dpk = dofPerKusd(h);
+    const buses = handBuses(h);
+    const vendor = shortVendor(h.vendor);
+    const model = handModel(h);
+    const kind = HAND_KIND_LABEL[h.kind] ?? h.kind;
+    const status = h.availability.status;
+    const word = AVAILABILITY_WORD[status] ?? status;
+    return {
+      id: h.id,
+      name: `${vendor} ${model}`,
+      cells: {
+        vendor: { text: vendor, href: vendorHref(h.id.split("/")[0]), title: vendor !== h.vendor ? h.vendor : undefined },
+        name: { text: model, href: handHref(h.id), thumb: handPic(h.id) },
+        price: price ? money(price.amount, price.currency) : null,
+        kind: { icon: HAND_KIND_ICON[h.kind] ?? HAND_KIND_ICON.dexterous_hand, text: kind },
+        fingers: num(v("fingers")),
+        actuated: num(v("actuated_dof")),
+        dof: num(v("dof")),
+        tip: num(v("fingertip_force_n")),
+        grip: num(v("grip_force_n")),
+        fpk: fpk ? { bar: top ? fpk.value / top : 0, text: roundText(fpk.value).replace("~", "") + (fpk.basis === "grip" ? " grip" : "") } : null,
+        dpk: dpk ? roundText(dpk) : null,
+        stroke: num(v("stroke_mm")),
+        mass: num(v("mass_g")),
+        bus: buses.length ? { chips: buses } : null,
+      },
+      data: {
+        name: `${h.vendor} ${vendor} ${model} ${(h.aliases ?? []).join(" ")}`.toLowerCase(),
+        vendor: vendor.toLowerCase(),
+        price: lowestUsd(h.prices),
+        kind,
+        status: AVAILABILITY_LABEL[status] ?? word,
+        drive: h.drive ? DRIVE_LABEL[h.drive.type] ?? h.drive.type : undefined,
+        bus: buses.join("|"),
+        fingers: v("fingers"),
+        actuated: v("actuated_dof"),
+        dof: v("dof"),
+        tip: v("fingertip_force_n"),
+        grip: v("grip_force_n"),
+        fpk: fpk?.value,
+        dpk: dpk ?? undefined,
+        stroke: v("stroke_mm"),
+        mass: v("mass_g"),
+      },
+    };
+  });
+};
+
 // ---------- vendors ----------
 
 export const VENDOR_COLUMNS: Column[] = [
@@ -271,6 +365,7 @@ export const vendorRows = (): Row[] =>
     const record = vendorRecords[v.slug];
     const items = actuators.filter((a) => vendorSlug(a) === v.slug);
     const made = robots.filter((r) => r.vendor === v.slug).length;
+    const handsMade = hands.filter((h) => h.id.split("/")[0] === v.slug).length;
     const based = record?.facts?.headquarters?.[0]?.value;
     // the country is the last part of the headquarters on record ("Nanchang, Jiangxi, China")
     const country = based?.split(",").at(-1)?.trim();
@@ -278,7 +373,7 @@ export const vendorRows = (): Row[] =>
     const year = record?.facts?.founded?.[0]?.value.match(/\b(1[89]|20)\d{2}\b/)?.[0];
     const usd = items.map((a) => lowestUsd(a.prices)).filter((x): x is number => x !== undefined);
     const from = usd.length ? Math.min(...usd) : undefined;
-    const makes = [items.length && "actuators", made && "robots"].filter((x): x is string => !!x);
+    const makes = [items.length && "actuators", made && "robots", handsMade && "hands"].filter((x): x is string => !!x);
     const name = englishName(v.name);
     return {
       id: v.slug,

@@ -3,6 +3,8 @@
 
 /** a product page, by record id ("robstride/rs03") */
 export const actuatorHref = (id: string) => `/actuators/${id}/`;
+/** a hand or gripper's page, by record id ("inspire/rh56dfx") */
+export const handHref = (id: string) => `/hands/${id}/`;
 /** a vendor's page, by vendor slug */
 export const vendorHref = (slug: string) => `/vendors/${slug}/`;
 /** a robot's page, by robot slug */
@@ -28,6 +30,9 @@ export const compareHref = (ids: string[] = []) => (ids.length ? `/compare/?ids=
 /** the robots compare page, with these robot slugs chosen */
 export const compareRobotsHref = (slugs: string[] = []) => (slugs.length ? `/compare/robots/?ids=${slugs.join(",")}` : "/compare/robots/");
 
+/** the hands compare page, with these hand ids chosen */
+export const compareHandsHref = (ids: string[] = []) => (ids.length ? `/compare/hands/?ids=${ids.join(",")}` : "/compare/hands/");
+
 /** a page's link-preview card (src/pages/og): "/robots/unitree-g1/" → "/og/robots/unitree-g1.png" */
 export const ogHref = (path: string) => `/og/${path.replace(/^\/|\/$/g, "") || "index"}.png`;
 
@@ -36,6 +41,8 @@ export const HOME = "/";
 export const ACTUATORS = "/actuators/";
 export const VENDORS = "/vendors/";
 export const ROBOTS = "/robots/";
+/** the hands and grippers table */
+export const HANDS = "/hands/";
 export const COMPARE = "/compare/";
 /** the change log table; its Atom feed is CHANGES_FEED */
 export const CHANGES = "/changes/";

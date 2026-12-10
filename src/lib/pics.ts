@@ -6,6 +6,7 @@
 //     its own edge colours (measured at import), so the space around it reads as more of the photo.
 import images from "../data/images.json";
 import { robotPhoto, type RobotImage } from "./robot-photos";
+import { handPhoto } from "./hand-photos";
 import type { Part } from "./data";
 
 export type Pic = {
@@ -29,6 +30,12 @@ export const robotPic = (slug: string): Pic | null => {
   return p ? fromRobotImage(p) : null;
 };
 export { fromRobotImage as robotImagePic };
+
+/** a hand's main photo, measured like a robot's */
+export const handPic = (id: string): Pic | null => {
+  const p = handPhoto(id);
+  return p ? fromRobotImage(p) : null;
+};
 
 /** an actuator's product shot (all are studio shots on white) */
 export const actuatorPic = (id: string): Pic | null => (actuatorImages[id] ? { src: actuatorImages[id].src, studio: true } : null);

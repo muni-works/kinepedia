@@ -1,0 +1,280 @@
+---
+// One hand or gripper, on the product template shared with robot and actuator pages: gallery and
+// buying column, key specs, the datasheet (one value per spec, the headline value, with its source
+// number), the actuators and sensors inside, the robots that use it, the hands nearest in price,
+// the sources the numbers point to, and the edit line.
+import { actuatorHref, compareHandsHref, handHref, partHref, robotHref, vendorHref, HANDS } from "../../../lib/routes";
+import Base from "../../../layouts/Base.astro";
+import { type RobotRecord } from "../../../lib/data";
+import { hands, handModel, handName, handSummary, spec, forcePerKg, dofPerKusd, robotsWithHand, busLabels, HAND_SPECS, HAND_SPEC_GROUPS, HAND_KIND_LABEL, DRIVE_LABEL, type Hand } from "../../../lib/hands";
+import { actuators, shortVendor } from "../../../lib/data";
+import { topTorque, fmt } from "../../../lib/headline";
+import { lowestPrice, lowestUsd, money } from "../../../lib/price";
+import { roundText } from "../../../lib/round";
+import { AVAILABILITY_LABEL } from "../../../lib/robots";
+import { datasheet, sourceNumbers, type Row, type SheetGroup } from "../../../lib/kit";
+import { listings, priceBlock, robotDownloads, robotLinks, sourceList, storeLink, STOCK, termFor } from "../../../lib/product";
+import { handPhoto } from "../../../lib/hand-photos";
+import ProductTop from "../../../components/product/ProductTop.astro";
+import Gallery from "../../../components/product/Gallery.astro";
+import LinkPanel from "../../../components/product/LinkPanel.astro";
+import Sources from "../../../components/product/Sources.astro";
+import EditLine from "../../../components/product/EditLine.astro";
+import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
+import Section from "../../../components/kit/Section.astro";
+import Datasheet from "../../../components/kit/Datasheet.astro";
+import DataTable from "../../../components/kit/DataTable.astro";
+
+export function getStaticPaths() {
+  return hands.map((h) => {
+    const [vendor, model] = h.id.split("/");
+    return { params: { vendor, model }, props: { h } };
+  });
+}
+
+const { h } = Astro.props as { h: Hand };
+const slug = h.id.split("/")[0];
+const vendorName = shortVendor(h.vendor);
+const photo = handPhoto(h.id);
+// the product helpers read a record's id, sources, prices and documents, which a hand has in the robot's shape
+const asRecord = h as unknown as RobotRecord;
+
+const val = (key: string) => {
+  const x = spec(h, key);
+  return x ? fmt(x.value) : null;
+};
+const fpk = forcePerKg(h);
+const dpk = dofPerKusd(h);
+const grip = h.kind !== "dexterous_hand";
+const specs = [
+  grip ? { label: "Grip force", value: val("grip_force_n"), unit: "N" } : { label: "Fingertip force", value: val("fingertip_force_n"), unit: "N" },
+  grip ? { label: "Stroke", value: val("stroke_mm"), unit: "mm" } : { label: "Actuated joints", value: val("actuated_dof"), unit: "" },
+  grip ? { label: "Payload", value: val("payload_kg"), unit: "kg" } : { label: "Total joints", value: val("dof"), unit: "" },
+  { label: "Mass", value: val("mass_g"), unit: "g" },
+  { label: "Force per kg", value: fpk ? roundText(fpk.value).replace("~", "") : null, unit: "N/kg", note: fpk ? `${fpk.basis} force ÷ mass` : undefined },
+  { label: "Actuated joints per $1k", value: dpk ? roundText(dpk).replace("~", "") : null, unit: "", note: dpk ? "lowest dollar listing" : undefined },
+].map((k) => ({ ...k, href: termFor(k.label) }));
+
+const availabilitySource = h.sources[h.availability.source];
+const chips = [
+  { label: HAND_KIND_LABEL[h.kind] ?? h.kind },
+  { label: AVAILABILITY_LABEL[h.availability.status], live: h.availability.status === "on_sale", href: availabilitySource?.url, title: `“${h.availability.quote}”` },
+];
+
+const numbers = sourceNumbers(h.sources);
+const n = (key?: string) => {
+  const x = key ? numbers.get(key) : undefined;
+  return x ? { source: x, sourceHref: `#source-${x}` } : {};
+};
+const build: SheetGroup = {
+  title: "Build",
+  rows: [
+    ...(h.drive ? [{ label: "Drive", value: DRIVE_LABEL[h.drive.type] ?? h.drive.type, ...n(h.drive.source) }] : []),
+    ...(h.interfaces?.length ? [{ label: "Bus", value: busLabels(h).join(", ") }] : []),
+    ...Object.entries(h.attributes ?? {}).flatMap(([k, list]) => (list[0] ? [{ label: k.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()), value: list[0].value, ...n(list[0].source) }] : [])),
+  ],
+};
+const sheet = [...datasheet(h, { specs: HAND_SPECS, groups: HAND_SPEC_GROUPS, terms: false }), ...(build.rows.length ? [build] : [])];
+const sellers = listings(h).map((l) => ({
+  title: l.seller,
+  href: l.url,
+  meta: [l.kind, l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  value: money(l.amount, l.currency),
+  source: l.n,
+  sponsored: l.sponsored,
+}));
+const downloads = robotDownloads(asRecord);
+const fits = robotsWithHand(h.id);
+
+// hands of the same kind nearest in dollar price, this one picked
+const me = lowestUsd(h.prices);
+const near =
+  me === undefined
+    ? []
+    : hands
+        .filter((x) => x.kind === h.kind && lowestUsd(x.prices) !== undefined)
+        .map((x) => ({ x, usd: lowestUsd(x.prices)! }))
+        .sort((p, q) => Math.abs(Math.log(p.usd / me)) - Math.abs(Math.log(q.usd / me)) || Number(q.x === h) - Number(p.x === h))
+        .slice(0, 5)
+        .sort((p, q) => p.usd - q.usd)
+        .map((e) => e.x);
+const num = (x: Hand, k: string) => {
+  const v = spec(x, k);
+  return v ? roundText(v.value) : null;
+};
+const nearRows: Row[] = near.map((x) => {
+  const p = lowestPrice(x.prices);
+  return {
+    id: x.id,
+    name: handName(x),
+    picked: x === h,
+    cells: {
+      vendor: shortVendor(x.vendor),
+      name: { text: handModel(x), href: handHref(x.id) },
+      price: p ? money(p.amount, p.currency) : null,
+      actuated: num(x, "actuated_dof"),
+      force: num(x, grip ? "grip_force_n" : "fingertip_force_n"),
+      mass: num(x, "mass_g"),
+    },
+  };
+});
+
+const summary = handSummary(h);
+const name = `${h.vendor} ${handModel(h)}`;
+const path = `data/hands/${h.id}.yaml`;
+const usd = (h.prices ?? []).filter((p) => p.currency === "USD");
+const productLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name,
+  description: summary,
+  brand: { "@type": "Brand", name: h.vendor },
+  ...(photo && { image: new URL(photo.src, Astro.site).href }),
+  url: new URL(handHref(h.id), Astro.site).href,
+  ...(usd.length && {
+    offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...usd.map((p) => p.amount)), highPrice: Math.max(...usd.map((p) => p.amount)), offerCount: usd.length },
+  }),
+};
+---
+
+<Base section="hands" edit={path} crumbs={[{ label: "Hands", href: HANDS }, { label: vendorName, href: vendorHref(slug) }, handModel(h)]} title={`${name}: specs, price and robots`} description={summary}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
+
+  <ProductTop
+    vendor={{ name: h.vendor, href: vendorHref(slug) }}
+    title={h.model}
+    variant={h.variant}
+    chips={chips}
+    price={priceBlock(h)}
+    versions={[]}
+    store={storeLink(h, h.vendor)}
+    links={robotLinks(asRecord)}
+    compare={{ label: "Compare", href: compareHandsHref([h.id]) }}
+    specs={specs}
+    summary={summary}
+  >
+    <Gallery alt={name} photo={photo ? { src: photo.src, page: photo.page } : undefined} />
+  </ProductTop>
+
+  <Section title="Datasheet" id="datasheet" />
+  <Datasheet groups={sheet}>
+    {
+      h.actuators?.length ? (
+        <div class="k-panel">
+          <div class="k-bar">Actuators inside</div>
+          {h.actuators.map((x) => {
+            const a = x.actuator ? actuators.find((y) => y.id === x.actuator) : undefined;
+            const t = a ? topTorque(a) : null;
+            const s = numbers.get(x.source);
+            return (
+              <div class="k-dr">
+                <span>{x.where ?? <span class="k-z">·</span>}</span>
+                <span class="k-dv">
+                  {x.count && <>{x.count} × </>}
+                  {a ? (
+                    <a class="k-a" href={actuatorHref(a.id)} data-card={a.id} style="text-decoration: none">
+                      {x.label}
+                    </a>
+                  ) : (
+                    x.label
+                  )}
+                  {t && <small> {roundText(t.value)} N·m</small>}
+                  {s && (
+                    <sup>
+                      <a href={`#source-${s}`} aria-label={`source ${s}`}>{s}</a>
+                    </sup>
+                  )}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ) : null
+    }
+    {
+      h.sensors?.length ? (
+        <div class="k-panel">
+          <div class="k-bar">Sensing</div>
+          {h.sensors.map((x) => {
+            const s = numbers.get(x.source);
+            return (
+              <div class="k-dr">
+                <span>{x.where ?? x.kind ?? <span class="k-z">·</span>}</span>
+                <span class="k-dv">
+                  {x.part ? (
+                    <a class="k-a" href={partHref(x.part)} style="text-decoration: none">
+                      {x.label}
+                    </a>
+                  ) : (
+                    x.label
+                  )}
+                  {s && (
+                    <sup>
+                      <a href={`#source-${s}`} aria-label={`source ${s}`}>{s}</a>
+                    </sup>
+                  )}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ) : null
+    }
+    {
+      fits.length > 0 && (
+        <div class="k-panel" id="robots">
+          <div class="k-bar">On robots</div>
+          {fits.map((r) => (
+            <div class="k-dr">
+              <span>
+                <a class="k-a" href={robotHref(r.slug)} style="text-decoration: none">
+                  {r.vendor} {r.name}
+                </a>
+              </span>
+              <span class="k-dv">
+                {r.fit === "standard" ? "standard" : "option"}
+                {r.price && <small> {money(r.price.amount, r.price.currency)}{r.price.basis === "add_on" ? " extra" : r.price.basis === "robot_with_hand" ? " with robot" : ""}</small>}
+              </span>
+            </div>
+          ))}
+        </div>
+      )
+    }
+    <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
+    <LinkPanel title="Downloads" rows={downloads} />
+  </Datasheet>
+  {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && <p class="k-lbl">No specs on record yet.</p>}
+
+  {
+    nearRows.length > 1 && (
+      <>
+        <Section title="Nearest in price" id="nearest-in-price" note={`${HAND_KIND_LABEL[h.kind]}s`} link={{ label: "Compare these →", href: compareHandsHref(near.slice(0, 4).map((x) => x.id)) }} />
+        <div class="table">
+          <DataTable
+            id="nearest"
+            label="Hands nearest in price"
+            columns={[
+              { key: "vendor", label: "Vendor", role: "vendor" },
+              { key: "name", label: "Hand", align: "text", role: "name" },
+              { key: "price", label: "Price", unit: "from", align: "text" },
+              { key: "actuated", label: "Actuated", unit: "joints" },
+              { key: "force", label: grip ? "Grip" : "Fingertip", unit: "N" },
+              { key: "mass", label: "Mass", unit: "g" },
+            ]}
+            rows={nearRows}
+          />
+        </div>
+      </>
+    )
+  }
+
+  <GuidesAbout path={Astro.url.pathname} />
+  <Sources items={sourceList(h.sources)} />
+  <EditLine path={path} record={h.id} />
+</Base>
+
+<style>
+  .table {
+    margin-top: 20px;
+  }
+</style>

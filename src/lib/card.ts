@@ -6,8 +6,9 @@ import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_WORD } from "./robots";
 import { vendors, vendorRecords, parts, actuators, vendorSlug, shortVendor } from "./data";
 import { PART_KINDS, robotsOf } from "./parts";
 import { TAG_ICON } from "./tags";
-import { actuatorHref, robotHref, vendorHref, partHref } from "./routes";
-import { robotPic, onWhite, fills, backdrop } from "./pics";
+import { actuatorHref, handHref, robotHref, vendorHref, partHref } from "./routes";
+import { hands, handName, spec as handSpec, forcePerKg, HAND_KIND_LABEL, HAND_KIND_ICON, type Hand } from "./hands";
+import { robotPic, handPic, onWhite, fills, backdrop } from "./pics";
 import { topTorque, headline, torqueDensity } from "./headline";
 import { tagsOf } from "./tags";
 import { roundText } from "./round";
@@ -105,12 +106,41 @@ const robotPreview = (r: (typeof robots)[number]): Preview => {
   };
 };
 
+const handPreview = (h: Hand): Preview => {
+  const v = (k: string) => handSpec(h, k);
+  const price = lowestPrice(h.prices);
+  const pic = handPic(h.id);
+  const blend = !!pic && onWhite(pic);
+  const cover = !!pic && fills(pic);
+  const grip = h.kind !== "dexterous_hand";
+  const force = v(grip ? "grip_force_n" : "fingertip_force_n");
+  const joints = v("actuated_dof");
+  const mass = v("mass_g");
+  const fpk = forcePerKg(h);
+  return {
+    title: handName(h),
+    photo: pic ? { src: pic.src, blend, cover, ground: blend || cover ? undefined : backdrop(pic, STAGE) } : null,
+    stage: true,
+    specs: [
+      { k: "Price, from", v: price ? money(price.amount, price.currency) : "", u: "" },
+      grip ? { k: "Grip force", v: force ? roundText(force.value) : "", u: force ? "N" : "" } : { k: "Actuated joints", v: joints ? roundText(joints.value) : "", u: "" },
+      grip ? { k: "Stroke", v: v("stroke_mm") ? roundText(v("stroke_mm")!.value) : "", u: v("stroke_mm") ? "mm" : "" } : { k: "Fingertip force", v: force ? roundText(force.value) : "", u: force ? "N" : "" },
+      mass ? { k: "Mass", v: roundText(mass.value), u: "g" } : { k: "Force per kg", v: fpk ? roundText(fpk.value) : "", u: fpk ? "N/kg" : "" },
+    ],
+    tags: [
+      { label: HAND_KIND_LABEL[h.kind] ?? h.kind, icon: HAND_KIND_ICON[h.kind], box: 16 },
+      { label: AVAILABILITY_WORD[h.availability.status] ?? h.availability.status },
+    ],
+  };
+};
+
 const vendorPreview = (v: (typeof vendors)[number]): Preview => {
   const facts = vendorRecords[v.slug]?.facts;
   const based = facts?.headquarters?.[0]?.value;
   const year = facts?.founded?.[0]?.value.match(/\b(1[89]|20)\d{2}\b/)?.[0];
   const made = actuators.filter((a) => vendorSlug(a) === v.slug).length;
   const built = robots.filter((r) => r.vendor === v.slug).length;
+  const handsMade = hands.filter((h) => h.id.split("/")[0] === v.slug).length;
   return {
     title: englishName(v.name),
     photo: null,
@@ -121,7 +151,7 @@ const vendorPreview = (v: (typeof vendors)[number]): Preview => {
       { k: "Actuators", v: made ? String(made) : "", u: "" },
       { k: "Robots", v: built ? String(built) : "", u: "" },
     ],
-    tags: [made && "actuators", built && "robots"].filter((x): x is string => !!x).map((label) => ({ label })),
+    tags: [made && "actuators", built && "robots", handsMade && "hands"].filter((x): x is string => !!x).map((label) => ({ label })),
   };
 };
 
@@ -146,6 +176,7 @@ export const allPreviews = (): Record<string, Preview> =>
   (previews ??= Object.fromEntries([
     ...actuators.map((a) => [actuatorHref(a.id), actuatorPreview(cardData(a))] as const),
     ...robots.filter((r) => r.record).map((r) => [robotHref(r.slug), robotPreview(r)] as const),
+    ...hands.map((h) => [handHref(h.id), handPreview(h)] as const),
     ...vendors.map((v) => [vendorHref(v.slug), vendorPreview(v)] as const),
     ...parts.map((p) => [partHref(p.id), partPreview(p)] as const),
   ]));

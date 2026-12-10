@@ -18,7 +18,9 @@ import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "..
 import { topTorque, torqueDensity } from "../../lib/headline";
 import { roundText } from "../../lib/round";
 import { lowestUsd, money } from "../../lib/price";
-import { ACTUATOR_COLUMNS, ACTUATOR_SORT, actuatorRows } from "../../lib/tables";
+import { ACTUATOR_COLUMNS, ACTUATOR_SORT, actuatorRows, HAND_COLUMNS, HAND_SORT, handRows } from "../../lib/tables";
+import { handsOf } from "../../lib/hands";
+import { HANDS } from "../../lib/routes";
 import { ACTUATORS, actuatorHref, compareHref, ROBOTS, robotHref, VENDORS } from "../../lib/routes";
 import { robotsOf } from "../../lib/robots";
 import { namedSuppliers } from "../../lib/graph";
@@ -40,7 +42,8 @@ interface Props {
 const { slug, name, items } = Astro.props;
 const record = vendorRecords[slug];
 const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
-const makes = [items.length && plural(items.length, "actuator"), robotsOf(slug).length && plural(robotsOf(slug).length, "robot")].filter(Boolean).join(" and ");
+const ownHands = handsOf(slug);
+const makes = [items.length && plural(items.length, "actuator"), robotsOf(slug).length && plural(robotsOf(slug).length, "robot"), ownHands.length && plural(ownHands.length, "hand")].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1");
 
 // robots, cheapest first; those with no dollar price after, by name
 const robots = [...robotsOf(slug)].sort((x, y) => {
@@ -117,6 +120,7 @@ const facts: KeySpec[] = [
   { label: "Founded", value: fact("founded") },
   { label: "Robots", value: robots.length ? String(robots.length) : null, note: range(robotUsd, dollars)?.replace("–", " to ") ?? undefined, href: robots.length ? "#robots" : undefined },
   { label: "Actuators", value: items.length ? String(items.length) : null, note: items.length ? `${usd.length} with a price` : undefined, href: items.length ? "#actuators" : undefined },
+  ...(ownHands.length ? [{ label: "Hands", value: String(ownHands.length), href: "#hands" }] : []),
   { label: "Top torque", value: range(tops, roundText), unit: "N·m" },
   { label: "Actuator price, from", value: range(usd, dollars) },
 ];
@@ -203,6 +207,17 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
         <Section title="Actuators" id="actuators" note="most torque per kilogram first" link={densest.length > 1 ? { label: "Compare →", href: compareHref(densest.map((a) => a.id)) } : undefined} />
         <div class="table">
           <DataTable id="vendor-actuators" label={`${name} actuators`} sort={ACTUATOR_SORT} columns={columns} rows={rows} />
+        </div>
+      </>
+    )
+  }
+
+  {
+    ownHands.length > 0 && (
+      <>
+        <Section title="Hands and grippers" id="hands" link={{ label: "All hands →", href: HANDS }} />
+        <div class="table">
+          <DataTable id="vendor-hands" label={`${name} hands and grippers`} sort={HAND_SORT} columns={HAND_COLUMNS.filter((c) => c.key !== "vendor")} rows={handRows(ownHands)} />
         </div>
       </>
     )

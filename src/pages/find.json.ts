@@ -1,4 +1,4 @@
-// The masthead's find box index: every actuator, robot, vendor and part with a page, and every
+// The masthead's find box index: every actuator, robot, hand, vendor and part with a page, and every
 // company a robot's supply chain names (it has no page, so it opens the robot's, at its line), as
 // { k: kind, t: title, s: what it is or who makes it, h: its address }. Built from the same
 // records the pages are, fetched by the box the first time it is focused.
@@ -7,9 +7,10 @@ import { actuators, vendors, parts, shortVendor, vendorSlug } from "../lib/data"
 import { namedSuppliers } from "../lib/graph";
 import { PART_KINDS } from "../lib/parts";
 import { robots } from "../lib/robots";
-import { actuatorHref, partHref, robotHref, vendorHref } from "../lib/routes";
+import { actuatorHref, handHref, partHref, robotHref, vendorHref } from "../lib/routes";
+import { hands, handModel, HAND_KIND_LABEL } from "../lib/hands";
 
-export type FindEntry = { k: "actuator" | "robot" | "vendor" | "part" | "supplier"; t: string; s: string; h: string };
+export type FindEntry = { k: "actuator" | "robot" | "hand" | "vendor" | "part" | "supplier"; t: string; s: string; h: string };
 
 export const GET: APIRoute = () => {
   const vendorName = new Map(vendors.map((v) => [v.slug, v.name]));
@@ -27,6 +28,7 @@ export const GET: APIRoute = () => {
   const entries: FindEntry[] = [
     ...actuators.map((a) => ({ k: "actuator" as const, t: `${a.model}${a.variant ? ` ${a.variant}` : ""}`, s: shortVendor(vendorName.get(vendorSlug(a)) ?? a.vendor), h: actuatorHref(a.id) })),
     ...robots.map((r) => ({ k: "robot" as const, t: r.name, s: r.record ? shortVendor(r.record.vendor) : (r.maker ?? ""), h: robotHref(r.slug) })),
+    ...hands.map((x) => ({ k: "hand" as const, t: handModel(x), s: `${shortVendor(x.vendor)}, ${HAND_KIND_LABEL[x.kind] ?? x.kind}`, h: handHref(x.id) })),
     ...vendors.map((v) => ({ k: "vendor" as const, t: v.name, s: "vendor", h: vendorHref(v.slug) })),
     ...parts.map((x) => ({ k: "part" as const, t: x.name, s: [x.maker && shortVendor(x.maker), one.get(x.kind)].filter(Boolean).join(", "), h: partHref(x.id) })),
     ...[...suppliers.values()].map((x) => ({ k: "supplier" as const, t: x.t, s: [x.gloss, `named for the ${x.robots.join(" and ")}`].filter(Boolean).join(", "), h: x.h })),

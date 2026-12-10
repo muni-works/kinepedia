@@ -1,0 +1,77 @@
+---
+// Up to four hands or grippers side by side, on the shared compare sheet (components/Compare.astro).
+// The columns' data: the lowest listed price, every spec on the hand datasheet (headline values, as
+// the hand's page prints them), and the two plain ratios the hands table shows. Only rows where more
+// or less is plainly better mark a best; a hand with more fingers is not a better one.
+import Compare from "../../../components/Compare.astro";
+import { shortVendor } from "../../../lib/data";
+import { hands, handModel, handName, spec, forcePerKg, dofPerKusd, HAND_SPECS, HAND_SPEC_GROUPS, HAND_KIND_LABEL, type Hand } from "../../../lib/hands";
+import { AVAILABILITY_LABEL } from "../../../lib/robots";
+import { fmt } from "../../../lib/headline";
+import { lowestPrice, lowestUsd, money } from "../../../lib/price";
+import { roundText } from "../../../lib/round";
+import { compareHandsHref, compareRobotsHref, handHref } from "../../../lib/routes";
+import { handPhoto } from "../../../lib/hand-photos";
+
+const MAX = 4;
+const BETTER: Record<string, "max" | "min"> = { price: "min", fingertip_force_n: "max", grip_force_n: "max", payload_kg: "max", mass_g: "min", closing_time_s: "min", repeatability_mm: "min", fpk: "max", dpk: "max" };
+const specRows = HAND_SPEC_GROUPS.flatMap((g) => g.keys.map((k) => ({ key: k, group: g.title })));
+
+const data = hands.map((h) => {
+  const price = lowestPrice(h.prices);
+  const v: Record<string, { text: string; raw: number; note?: string }> = {};
+  if (price) v.price = { text: money(price.amount, price.currency), raw: price.currency === "USD" ? price.amount : NaN };
+  for (const { key } of specRows) {
+    const x = spec(h, key);
+    const s = HAND_SPECS[key];
+    if (x) v[key] = { text: `${fmt(x.value)}${s.unit ? ` ${s.unit}` : ""}`, raw: x.value };
+  }
+  const f = forcePerKg(h);
+  if (f) v.fpk = { text: `${roundText(f.value).replace("~", "")} N/kg`, raw: f.value, note: f.basis === "grip" ? "grip force" : undefined };
+  const d = dofPerKusd(h);
+  if (d) v.dpk = { text: roundText(d).replace("~", ""), raw: d };
+  return {
+    id: h.id,
+    href: handHref(h.id),
+    vendor: shortVendor(h.vendor),
+    model: handModel(h),
+    variant: null,
+    photo: handPhoto(h.id)?.src ?? null,
+    tags: [HAND_KIND_LABEL[h.kind] ?? h.kind, AVAILABILITY_LABEL[h.availability.status] ?? h.availability.status],
+    v,
+  };
+});
+const rows = [
+  { key: "price", label: "Price, from", group: "Headline" },
+  { key: "fpk", label: "Force per kg", group: "Headline" },
+  { key: "dpk", label: "Actuated joints per $1,000", group: "Headline" },
+  ...specRows.map((r) => ({ key: r.key, label: HAND_SPECS[r.key].label, group: r.group })),
+].filter((r) => r.key === "price" || data.some((d) => d.v[r.key]));
+
+// comparisons to start from, each worked out from the records
+const of = (pred: (h: Hand) => boolean) => hands.filter(pred);
+const top3 = (xs: Hand[], score: (x: Hand) => number | null | undefined, dir: 1 | -1) =>
+  xs.filter((x) => score(x) != null).sort((x, y) => dir * (score(x)! - score(y)!)).slice(0, 3);
+const dex = of((h) => h.kind === "dexterous_hand");
+const MATCHUPS = [
+  { title: "Lowest-priced dexterous hands", items: top3(dex, (h) => lowestUsd(h.prices), 1) },
+  { title: "Most actuated joints per dollar", items: top3(hands, dofPerKusd, -1) },
+  { title: "Strongest fingertips for their mass", items: top3(dex, (h) => (forcePerKg(h)?.basis === "fingertip" ? forcePerKg(h)!.value : null), -1) },
+  { title: "Lowest-priced grippers", items: top3(of((h) => h.kind !== "dexterous_hand"), (h) => lowestUsd(h.prices), 1) },
+].filter((m) => m.items.length >= 2);
+---
+
+<Compare
+  title="Compare hands and grippers"
+  description="Put robot hands and grippers side by side: price, joints, fingertip and grip force, mass and every sourced spec."
+  lede="Up to four hands or grippers, side by side. The link keeps your picks."
+  noun="hand"
+  home={compareHandsHref()}
+  other={{ label: "Compare robots →", href: compareRobotsHref() }}
+  data={data}
+  rows={rows}
+  better={BETTER}
+  max={MAX}
+  summary={["price", "actuated_dof", "mass_g"]}
+  matchups={MATCHUPS.map((m) => ({ title: m.title, href: compareHandsHref(m.items.map((h) => h.id)), names: m.items.map(handName) }))}
+/>

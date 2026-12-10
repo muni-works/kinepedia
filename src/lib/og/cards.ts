@@ -9,13 +9,14 @@ import { PART_KINDS, robotsOf as partRobots, guidePlain } from "../parts";
 import { allPreviews } from "../card";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { robotPic, actuatorPic, partPic, onWhite, type Pic } from "../pics";
+import { robotPic, actuatorPic, partPic, handPic, onWhite, type Pic } from "../pics";
 import { tagsOf } from "../tags";
 import { GUIDES, GUIDE_CATEGORIES } from "../guides";
 import { published, intro } from "../topics";
 import { TERMS, TERM_TOPICS } from "../glossary";
 import { DISCLOSURE } from "../affiliate";
-import { robotHref, actuatorHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref } from "../routes";
+import { hands, handName, handModel, HAND_KIND_LABEL } from "../hands";
+import { robotHref, actuatorHref, handHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref } from "../routes";
 
 export type Card = {
   /** the page's address */
@@ -183,6 +184,29 @@ const build = (): Map<string, Card> => {
       specs: p?.specs,
       pic,
       alt: pic ? `${shortVendor(rec.vendor)} ${r.name}` : "",
+    });
+  }
+  cards.push({
+    path: "/hands/",
+    kicker: "hands",
+    title: "Hands and grippers",
+    lede: `${hands.length} robot hands and grippers: fingers, actuated and total joints, force, mass, price and the robots they fit, each with its source.`,
+    mosaic: some(hands.map((h) => handPic(h.id))),
+    alt: "Hands and grippers on record at Kinepedia",
+  });
+  cards.push({ path: "/compare/hands/", kicker: "compare", title: "Compare hands and grippers", lede: "Price, joints, fingertip and grip force, mass and every sourced spec, in one table.", mosaic: some(hands.map((h) => handPic(h.id)), 4), alt: "Hands to compare" });
+  for (const h of hands) {
+    const p = previews[handHref(h.id)];
+    const pic = handPic(h.id);
+    const full = p?.title ?? handName(h);
+    cards.push({
+      path: handHref(h.id),
+      kicker: `hands / ${h.id.split("/")[0]}`,
+      ...(full.length > 22 ? { eyebrow: dot(shortVendor(h.vendor), HAND_KIND_LABEL[h.kind]), title: handModel(h) } : { eyebrow: cap(dot(HAND_KIND_LABEL[h.kind], AVAILABILITY_LABEL[h.availability.status])), title: full }),
+      sources: Object.keys(h.sources).length,
+      specs: p?.specs,
+      pic,
+      alt: pic ? handName(h) : "",
     });
   }
   for (const a of actuators) {

@@ -18,6 +18,8 @@ import DataTable from "../../components/kit/DataTable.astro";
 import { parts, shortVendor, type Part } from "../../lib/data";
 import { robotTile } from "../../lib/kit";
 import { PART_KINDS, NAMED_COLUMNS, kindsOf, namedRows, namedUses, robotsOf } from "../../lib/parts";
+import { handsWithPart, handName } from "../../lib/hands";
+import { handHref } from "../../lib/routes";
 import { term } from "../../lib/glossary";
 import { partSummary } from "../../lib/summary";
 import { partHref, partsHref, robotHref, termHref } from "../../lib/routes";
@@ -29,6 +31,7 @@ export function getStaticPaths() {
 const { p } = Astro.props as { p: Part };
 const k = PART_KINDS.find((x) => x.kind === p.kind)!;
 const robots = robotsOf(p);
+const inHands = handsWithPart(p.id);
 const uses = namedUses(p);
 const makers = new Set(robots.map((r) => r.record!.vendor));
 const summary = partSummary(p, robots.map((r) => `${shortVendor(r.record!.vendor)} ${r.name}`));
@@ -153,6 +156,27 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
         ))
       }
     </div>
+    {
+      inHands.length > 0 && (
+        <div class="k-panel">
+          <div class="k-bar">In hands</div>
+          {inHands.map((h) => {
+            const x = h.sensors!.find((y) => y.part === p.id)!;
+            return (
+              <div class="k-dr">
+                <span style="flex: none">
+                  <a class="k-a" href={handHref(h.id)} style="text-decoration: none">{handName(h)}</a>
+                </span>
+                <span class="k-dv">
+                  {x.label}
+                  {x.where && <small> {x.where}</small>}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      )
+    }
     <LinkPanel title={buy ? "Where to buy" : "Where to get it"} rows={rows} />
   </div>
 
