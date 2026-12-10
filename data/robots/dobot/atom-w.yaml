@@ -120,16 +120,16 @@ prices:
     source: openelab_io_page
     quote: Standard Version - 78.497,79 €
     seller: OpenELAB
-    availability: unknown
-    note: Standard Version, incl. VAT (regular 88.953,59 €), as the page answered the project fetcher (accept-language en) on 2026-12-10. OpenELAB prices by market, so other visitors may see another figure. The page text lists both variants as 'Variant sold out' while the store's product data marks both available, so stock is left unknown.
+    availability: in_stock
+    note: "Standard Version, incl. VAT (regular 88.953,59 €), as the page answered the project fetcher (accept-language en) and showed in a browser on 2026-12-10. OpenELAB prices by market, so other visitors may see another figure. Stock: the browser shows an enabled 'Add to cart - 78.497,79 €' button and no stock wording for either variant, and the store's product data marks both available. The page's HTML also carries 'Variant sold out' next to each variant, but in a screen-reader label set to display:none, which the page never shows."
   - amount: 102637.44
     currency: EUR
     source: openelab_io_page
     quote: Education Version - 102.637,44 €
     seller: OpenELAB
-    availability: unknown
+    availability: in_stock
     includes: Education Version
-    note: incl. VAT, same fetch and caveats as the Standard Version
+    note: "incl. VAT, same fetch and caveats as the Standard Version; in a browser the Education Version shows an enabled 'Add to cart - 102.637,44 €' button and no stock wording"
 chips:
   - part: chips/intel-core-i9
     label: Intel i9 (24-core, 32-thread) + Dedicated GPU

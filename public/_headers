@@ -1,0 +1,12 @@
+# Cache rules for Cloudflare Workers assets (same syntax as Pages).
+# Astro's bundled files carry a content hash in their names, so they never change.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Pictures and models keep their names when replaced, so a day, then revalidate.
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/thumbs/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/models/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

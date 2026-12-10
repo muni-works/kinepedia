@@ -13,37 +13,7 @@ sources:
     url: https://www.prnewswire.com/news-releases/worlds-first-commercially-available-hybrid-architecture-humanoid-robot-moves-into-mass-production-kepler-marks-the-start-of-a-new-industrial-era-302568138.html
     type: vendor
     retrieved: 2026-11-30
-  prnewswire_com_2:
-    url: https://www.prnewswire.com/news-releases/kepler-debuts-forerunner-k2-humanoid-robot-accelerating-commercial-deployment-302281546.html
-    type: vendor
-    retrieved: 2026-11-30
-  gotokepler_com:
-    url: https://www.gotokepler.com/productDetailK2?id=2
-    type: vendor
-    retrieved: 2026-12-07
 specs:
-  height_mm:
-    - value: 1750
-      kind: claimed
-      source: gotokepler_com
-      vendor_term: Height Value
-      stated_unit: cm
-      quote: |-
-        175cm
-        Height Value
-      conditions:
-        note: all three versions (Basic, Bipedal Development, Wheeled Development); Forerunner K2 product page, which does not use the Bumblebee name
-  mass_kg:
-    - value: 75
-      kind: claimed
-      source: gotokepler_com
-      vendor_term: Weight Value
-      stated_unit: kg
-      quote: |-
-        75kg
-        Weight Value
-      conditions:
-        note: Bipedal Development and Basic versions (Wheeled Development Version 135kg), as shown under each version's tab; Forerunner K2 product page, which does not use the Bumblebee name
   payload_kg:
     - value: 30
       kind: claimed
@@ -62,24 +32,6 @@ specs:
       quote: allowing for up to eight hours of operation on a single charge
       conditions:
         note: up to
-  battery_wh:
-    - value: 2330
-      kind: claimed
-      source: prnewswire_com_2
-      vendor_term: high-capacity battery
-      stated_unit: kWh
-      quote: It continues to use a 2.33 kWh high-capacity battery, ensuring eight hours of uninterrupted use
-      conditions:
-        note: Forerunner K2 (Oct 2024 release); not restated for K2 Bumblebee
-  dof:
-    - value: 52
-      kind: claimed
-      source: prnewswire_com_2
-      vendor_term: degrees of freedom throughout the body
-      stated_unit: degrees of freedom
-      quote: With 52 degrees of freedom throughout the body, the Forerunner K2
-      conditions:
-        note: Forerunner K2 (Oct 2024 release), includes hands (up to 11 DOF per hand, active and passive)
 prices:
   - amount: 248000
     currency: CNY
@@ -88,42 +40,4 @@ prices:
     seller: Kepler Robotics (press release)
     availability: unknown
     note: per unit
-chips:
-  - part: chips/ai-compute-module
-    label: 100 TOPS GPU Computing Power
-    where: 'Bipedal and Wheeled Development Versions; Forerunner K2 product page, which does not use the Bumblebee name'
-    source: gotokepler_com
-    quote: 100 TOPS GPU Computing Power
-sensors:
-  - part: sensors/force-torque-sensor
-    label: 6-axis force sensors
-    where: '2 on the Bipedal and Wheeled Development Versions; Forerunner K2 product page, which does not use the Bumblebee name'
-    source: gotokepler_com
-    quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
-  - part: sensors/tactile-sensor
-    label: Flexible sensors
-    where: Forerunner K2 product page, which does not use the Bumblebee name
-    source: gotokepler_com
-    quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
-  - part: sensors/camera
-    label: pure vision system
-    where: Forerunner K2 product page, which does not use the Bumblebee name
-    source: gotokepler_com
-    quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
-  - part: sensors/imu
-    label: inertial sensors
-    where: Forerunner K2 product page, which does not use the Bumblebee name
-    source: gotokepler_com
-    quote: Flexible sensors, 6-axis force sensors, pure vision system, inertial sensors
-  - part: sensors/microphone
-    label: Auditory Sensor
-    where: Forerunner K2 product page, which does not use the Bumblebee name
-    source: gotokepler_com
-    quote: Auditory Sensor
-software:
-  - part: software/nebula-system
-    label: Nebula System
-    where: Forerunner K2 product page, which does not use the Bumblebee name
-    source: gotokepler_com
-    quote: Self-developed Nebula System High-fidelity simulation of the real world. Modular integration of motion, vision, and voice functions.
-notes: Legged (bipedal). Vendor site gotokepler.com is JavaScript-only; data from vendor-issued PR Newswire releases. Battery and DOF are from the Oct 2024 Forerunner K2 release and may differ on the Bumblebee.
+notes: "Legged (bipedal). Specs and price from Kepler's vendor-issued PR Newswire release on the K2 'Bumblebee' (Sept 2025). Kepler's own site (gotokepler.com, read in a browser 2026-12-10) and its Oct 2024 release describe the 'Forerunner K2' (175cm, 75kg, 52 DoF, 2.33 kWh battery, 100 TOPS, sensors, Nebula System), and the site's product menu lists only Forerunner K1 and K2, but no Kepler page or release read names the Bumblebee and the Forerunner K2 as one product (the Bumblebee release never says Forerunner), so those values, parts and software are not recorded here."

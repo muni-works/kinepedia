@@ -1,0 +1,16 @@
+// Kinepedia on Cloudflare Workers: static assets only, no Worker code. `npm run build` writes the
+// site to dist/; `wrangler deploy` uploads it. public/_redirects and public/_headers are read by
+// Workers assets too. See docs/deploy.md.
+{
+  "name": "kinepedia",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./dist",
+    // astro.config has trailingSlash: "always"; /robots sends a visitor on to /robots/
+    "html_handling": "force-trailing-slash",
+    // unknown addresses get the site's own 404 page, with a 404 status
+    "not_found_handling": "404-page"
+  }
+  // The custom domain (kinepedia.com) is added once the zone is on Cloudflare:
+  // "routes": [{ "pattern": "kinepedia.com", "custom_domain": true }]
+}
