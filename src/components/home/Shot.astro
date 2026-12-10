@@ -1,0 +1,50 @@
+---
+// One picture in a frame of a fixed shape, the way every picture on the front page is shown. A
+// product shot on white is inset and multiplied into the paper, so all products stand on one
+// ground; a photo with its own background is drawn whole on a backdrop of its edge colours, so the
+// frame reads as more of the photo. Nothing is cropped.
+import { backdrop, onWhite, type Pic } from "../../lib/pics";
+
+interface Props {
+  pic: Pic;
+  /** width / height */
+  ratio: number;
+  alt?: string;
+  /** inset for a shot on white, as a share of the frame */
+  inset?: number;
+  eager?: boolean;
+}
+const { pic, ratio, alt = "", inset = 0.1, eager = false } = Astro.props;
+const white = !pic.edges ? pic.studio : onWhite(pic);
+const ground = white ? undefined : backdrop(pic, ratio);
+const style = [`aspect-ratio:${ratio.toFixed(4)}`, ground && `background:${ground}`, white && `--inset:${(inset * 100).toFixed(1)}%`].filter(Boolean).join(";");
+---
+
+<div class:list={["shot", { white }]} style={style}>
+  <img src={pic.src} alt={alt} width={pic.w} height={pic.h} loading={eager ? "eager" : "lazy"} decoding="async" />
+</div>
+
+<style>
+  .shot {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--raised);
+  }
+  .shot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .shot.white {
+    background: var(--surface);
+  }
+  .shot.white img {
+    inset: var(--inset);
+    width: calc(100% - 2 * var(--inset));
+    height: calc(100% - 2 * var(--inset));
+    mix-blend-mode: multiply;
+  }
+</style>

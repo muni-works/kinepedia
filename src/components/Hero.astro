@@ -1,106 +1,80 @@
 ---
 // The front page's hero: what the site is about, the size of the database, and one robot drawn
-// from its maker's own model (lib/plate.ts), which assembles once the page is idle.
-import { actuators, shortVendor } from "../lib/data";
+// from its maker's own model (lib/plate.ts) on a small drawing sheet. The parts come together once
+// the page is idle, then the robot turns slowly; pointing at a part names it, with the actuator a
+// source places at that joint or else the effort limit the maker's model gives it.
+import { actuators, parts, shortVendor } from "../lib/data";
 import { robots } from "../lib/robots";
-import { ACTUATORS, ROBOTS, robotHref } from "../lib/routes";
+import { ACTUATORS, ROBOTS, robotHref, actuatorHref } from "../lib/routes";
 import plates from "../data/plates.json";
 import type { PlateLink } from "../lib/plate";
-import { headline, fmt } from "../lib/headline";
+import { headline, fmt, topTorque } from "../lib/headline";
 import { lowestUsd, money } from "../lib/price";
-import ActuatorCard from "./ActuatorCard.astro";
 
 // the robot drawn: the first of these that has a plate
 const FIRST = ["unitree-g1", ...Object.keys(plates)];
 const robot = FIRST.map((slug) => robots.find((r) => r.slug === slug && slug in plates)).find(Boolean);
-const plate = robot && (plates as unknown as Record<string, { glb: string; links: PlateLink[]; source: { path: string; license: string } }>)[robot.slug];
+const plate = robot && (plates as unknown as Record<string, { glb: string; links: PlateLink[]; joints: number; source: { path: string; license: string } }>)[robot.slug];
 
-// the drawing's title block: the drawn robot's headline values, each with its source's words
 const rec = robot?.record;
-const ROWS: { key: string; label: string; unit: string; scale?: number }[] = [
-  { key: "height_mm", label: "Height", unit: "cm", scale: 0.1 },
-  { key: "mass_kg", label: "Mass", unit: "kg" },
-  { key: "dof", label: "Joints", unit: "" },
-  { key: "peak_joint_torque_nm", label: "Peak torque", unit: "N·m" },
-];
-const cells = rec ? ROWS.flatMap((r) => {
-  const h = headline(rec, r.key);
-  return h ? [{ ...r, value: fmt(h.value * (r.scale ?? 1)), quote: h.claim.quote }] : [];
-}) : [];
+const at = (key: string, scale = 1) => {
+  const h = rec && headline(rec, key);
+  return h ? fmt(h.value * scale) : null;
+};
+const height = at("height_mm", 0.1);
+const mass = at("mass_kg");
 const usd = rec && lowestUsd(rec.prices);
+const modelFile = plate?.source.path.split("/").at(-1);
 
 // the actuators its sources place at named joints: "hip pitch, hip yaw and waist yaw, in Unitree's
 // simulation config" gives the joints "hip pitch", "hip yaw" and "waist yaw"; pointing at a part
-// whose joint name contains one shows that actuator's card
+// whose joint name contains one names that actuator
 const jointsIn = (where?: string) =>
   (where ?? "").replace(/,\s*in\b.*$/i, "").split(/,\s*|\s+and\s+/).map((x) => x.trim().toLowerCase()).filter(Boolean);
 const placed = [
   ...(rec?.actuators ?? []).map((a) => ({ id: a.actuator, label: a.label, where: a.where })),
   ...(robot?.uses ?? []).map((u) => ({ id: u.id, label: u.actuator, where: u.where })),
-].flatMap((a) => (jointsIn(a.where).length ? [{ ...a, joints: jointsIn(a.where) }] : []));
-const modelFile = plate?.source.path.split("/").at(-1);
+].flatMap((p) => {
+  const joints = jointsIn(p.where);
+  if (!joints.length) return [];
+  const a = p.id ? actuators.find((x) => x.id === p.id) : undefined;
+  const top = a && topTorque(a);
+  return [{ joints, name: a ? `${shortVendor(a.vendor)} ${a.model}` : p.label, torque: top ? fmt(top.value) : null, href: a ? actuatorHref(a.id) : null }];
+});
 ---
 
 <header class="hero">
   <div class="words">
     <h1>What robots are made of.</h1>
     <p class="lede">
-      <a href={ACTUATORS}>{actuators.length} actuators</a> and <a href={ROBOTS}>{robots.length} robots</a>, measured and compared.
+      <a href={ROBOTS}>{robots.length} robots</a>, <a href={ACTUATORS}>{actuators.length} actuators</a> and {parts.length} other parts, measured and compared, with a source for every value.
     </p>
-    {
-      robot && plate && (
-        <dl class="block">
-          <div class="name">
-            <dt>Drawing</dt>
-            <dd><a href={robotHref(robot.slug)}>{shortVendor(rec!.vendor)} {robot.name}</a></dd>
-          </div>
-          {usd !== undefined && (
-            <div>
-              <dt>Price</dt>
-              <dd>{money(usd, "USD")}</dd>
-            </div>
-          )}
-          {cells.map((c) => (
-            <div title={c.quote}>
-              <dt>{c.label}</dt>
-              <dd>{c.value}{c.unit && <small> {c.unit}</small>}</dd>
-            </div>
-          ))}
-          <div class="model">
-            <dt>Model</dt>
-            <dd>{modelFile} · {plate.source.license}</dd>
-          </div>
-          <div class="part-cell">
-            <dt>Part <span class="part-name" aria-live="polite" /></dt>
-            <dd class="part-slot">
-              <p class="hint">point at the drawing</p>
-              {placed.map((a) => (
-                <div class="slot" data-joints={a.joints.join("|")} hidden>
-                  <ActuatorCard id={a.id} label={a.label} where={a.where} />
-                </div>
-              ))}
-              {/* a joint no source names an actuator for: what the maker's model says about it */}
-              <div class="slot joint" hidden>
-                <div class="jbar" />
-                <dl>
-                  <div>
-                    <dt>Effort limit</dt>
-                    <dd class="jeffort" />
-                  </div>
-                </dl>
-                <p class="jfoot">from {modelFile}; no source names its actuator</p>
-              </div>
-            </dd>
-          </div>
-        </dl>
-      )
-    }
   </div>
   {
     robot && plate && (
-      <figure class="figure" data-href={robotHref(robot.slug)} aria-label={`${shortVendor(robot.record!.vendor)} ${robot.name}`}>
+      <figure class="sheet" data-href={robotHref(robot.slug)} aria-label={`${shortVendor(rec!.vendor)} ${robot.name}, drawn from its maker's model`}>
         <div class="stage" />
-        <script type="application/json" set:html={JSON.stringify({ glb: plate.glb, links: plate.links })} />
+        {height && (
+          <div class="dim" aria-hidden="true">
+            <span>{height} cm</span>
+          </div>
+        )}
+        <div class="tag" hidden>
+          <div class="tag-bar" />
+          <div class="tag-line" />
+        </div>
+        <figcaption>
+          <a class="title" href={robotHref(robot.slug)}>
+            {shortVendor(rec!.vendor)} {robot.name}
+          </a>
+          <span class="facts">
+            {[mass && `${mass} kg`, `${plate.joints} joints`, usd !== undefined && usd !== null && money(usd, "USD")].filter(Boolean).join(" · ")}
+          </span>
+          <span class="src">
+            {modelFile} · {plate.source.license}
+          </span>
+        </figcaption>
+        <script type="application/json" set:html={JSON.stringify({ glb: plate.glb, links: plate.links, placed })} />
       </figure>
     )
   }
@@ -109,110 +83,123 @@ const modelFile = plate?.source.path.split("/").at(-1);
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
-    gap: 24px;
-    align-items: end;
-    padding-top: clamp(24px, 4vw, 56px);
-    margin-bottom: clamp(72px, 10vw, 160px);
-  }
-  /* the words open the page at the top and stay put while the robot scrolls past */
-  .words {
-    align-self: start;
-    position: sticky;
-    top: 32px;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: center;
+    padding-top: clamp(24px, 4vw, 48px);
   }
   /* the name is in the masthead; the page opens on what the site is about, set in the serif */
   h1 {
     margin: 0 0 0 -0.03em;
     max-width: 9em;
-    font: 400 clamp(44px, 7.4vw, 104px) / 0.98 var(--serif);
+    font: 400 clamp(44px, 7vw, 96px) / 0.98 var(--serif);
     letter-spacing: -0.03em;
   }
   .lede {
-    margin: clamp(18px, 2.4vw, 30px) 0 0;
-    max-width: 34em;
+    margin: clamp(18px, 2.4vw, 28px) 0 0;
+    max-width: 30em;
     font: 400 clamp(15px, 1.5vw, 18px) / 1.55 var(--sans);
     color: var(--label);
   }
   .lede a {
     color: var(--text);
   }
-  /* the drawing's title block, ruled like the corner of an engineering sheet */
-  .block {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1px;
-    max-width: 32em;
-    margin: clamp(28px, 3.6vw, 48px) 0 0;
-    border: 1px solid var(--text);
-    background: var(--text);
-  }
-  .block > div {
-    padding: 6px 10px 8px;
-    background: var(--bg);
-  }
-  .block .name {
-    grid-column: span 3;
-  }
-  .block .model,
-  .block .part-cell {
-    grid-column: 1 / -1;
-  }
-  dt {
-    font: 500 10px/14px var(--mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--label);
-  }
-  dd {
-    margin: 2px 0 0;
-    font: 500 15px/20px var(--mono);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  dd small {
-    font-size: 11px;
-    color: var(--label);
-  }
-  .name dd {
-    font: 500 17px/22px var(--sans);
-  }
-  .name a {
-    text-decoration: none;
-  }
-  .name a:hover {
-    text-decoration: underline;
-  }
-  .model dd {
-    font: 400 11px/16px var(--mono);
-    color: var(--label);
-  }
-  /* the card for whatever part of the drawing the pointer was last on */
-  .part-name {
-    margin-left: 6px;
-    color: var(--text);
-    text-transform: none;
-    letter-spacing: 0;
-  }
-  .part-slot {
-    margin-top: 6px;
-    overflow: visible;
-    white-space: normal;
-  }
-  .hint {
+
+  /* a small drawing sheet: ruled border with corner ticks, the robot's height dimensioned beside
+     it, and a title strip naming it and the model it is drawn from */
+  .sheet {
+    position: relative;
     margin: 0;
-    font: 400 12px/18px var(--mono);
-    color: var(--faint);
+    border: 1px solid var(--text);
+    --grid: color-mix(in srgb, var(--line) 50%, transparent);
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) -1px -1px / 24px 24px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) -1px -1px / 24px 24px,
+      var(--surface);
   }
-  .joint {
-    width: 220px;
+  .sheet::before,
+  .sheet::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 0 solid var(--text);
+    pointer-events: none;
+  }
+  .sheet::before {
+    top: 6px;
+    left: 6px;
+    border-width: 2px 0 0 2px;
+  }
+  .sheet::after {
+    top: 6px;
+    right: 6px;
+    border-width: 2px 2px 0 0;
+  }
+  .stage {
+    position: relative;
+    height: clamp(340px, 40vw, 520px);
+    opacity: 0;
+    transition: opacity 400ms var(--ease);
+  }
+  .sheet:global(.ready) .stage {
+    opacity: 1;
+  }
+  .stage :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  .stage :global(canvas:active) {
+    cursor: grabbing;
+  }
+  /* the height, dimensioned the way a drawing does: a line with end ticks and the value along it */
+  .dim {
+    position: absolute;
+    left: 22px;
+    top: var(--top, 10%);
+    height: var(--len, 80%);
+    width: 9px;
+    border-top: 1px solid var(--text);
+    border-bottom: 1px solid var(--text);
+    opacity: 0;
+    transition: opacity 400ms var(--ease) 600ms;
+    pointer-events: none;
+  }
+  .dim::before {
+    content: "";
+    position: absolute;
+    inset: 0 4px;
+    background: var(--text);
+    width: 1px;
+  }
+  .dim span {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    padding: 0 6px;
+    background: var(--surface);
+    font: 500 11px/16px var(--mono);
+    white-space: nowrap;
+  }
+  .sheet:global(.fitted) .dim {
+    opacity: 1;
+  }
+  /* the part under the pointer, in a tag beside it */
+  .tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    min-width: 150px;
+    max-width: 220px;
     border: 1px solid var(--text);
     background: var(--surface);
+    pointer-events: none;
   }
-  .jbar {
-    height: 22px;
+  .tag-bar {
     padding: 0 8px;
     background: var(--text);
     color: var(--bg);
@@ -221,93 +208,100 @@ const modelFile = plate?.source.path.split("/").at(-1);
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .joint dl {
-    margin: 0;
-    padding: 5px 8px 4px;
-  }
-  .joint dt {
-    font: 500 10px/14px var(--sans);
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  .joint dd {
-    margin: 0;
-    font: 500 13px/18px var(--mono);
-  }
-  .jfoot {
-    margin: 0;
+  .tag-line {
     padding: 5px 8px 6px;
-    border-top: 1px solid var(--line);
-    font: 400 11px/15px var(--mono);
+    font: 400 12px/16px var(--sans);
     color: var(--label);
   }
-  /* the robot stands beside the words, a little taller than them */
-  .figure {
-    position: relative;
-    margin: 0;
-    /* as tall as the screen allows below the masthead, so the headline stays in view */
-    height: clamp(380px, 64vw, min(920px, 100svh - 110px));
-  }
-  .stage {
-    position: absolute;
-    inset: 0;
-  }
-  .stage :global(canvas) {
+  .tag-line :global(b) {
     display: block;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
+    font: 500 13px/18px var(--mono);
+    color: var(--text);
+  }
+  figcaption {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 12px;
+    padding: 8px 12px 9px;
+    border-top: 1px solid var(--text);
+    background: var(--bg);
+  }
+  .title {
+    font: 500 15px/20px var(--sans);
+    text-decoration: none;
+  }
+  .title:hover {
+    color: var(--sel);
+  }
+  .facts {
+    font: 400 13px/20px var(--mono);
+    text-align: right;
+  }
+  .src {
+    grid-column: 1 / -1;
+    font: 400 11px/16px var(--mono);
+    color: var(--faint);
   }
   @media (max-width: 760px) {
     .hero {
       grid-template-columns: minmax(0, 1fr);
     }
-    .words {
-      position: static;
+    .sheet {
+      max-width: 420px;
     }
-    .figure {
-      height: 340px;
+    .stage {
+      height: 360px;
     }
   }
 </style>
 
 <script>
   import type { PlateData, PlateLink } from "../lib/plate";
+  type Placed = { joints: string[]; name: string; torque: string | null };
   // drawn once the page is idle: three.js and the model are the heaviest things on the page
-  const figure = document.querySelector<HTMLElement>(".hero .figure");
-  if (figure) {
-    const data = JSON.parse(figure.querySelector('script[type="application/json"]')!.textContent!) as PlateData;
-    // drawn over the whole hero, so pointing at a part names it in the title block
-    const hero = figure.closest<HTMLElement>(".hero")!;
-    // the title block shows the card for the part last pointed at: the actuator a source places at
-    // that joint, else what the maker's model says about the joint
+  const sheet = document.querySelector<HTMLElement>(".hero .sheet");
+  if (sheet) {
+    const data = JSON.parse(sheet.querySelector('script[type="application/json"]')!.textContent!) as PlateData & { placed: Placed[] };
+    const tag = sheet.querySelector<HTMLElement>(".tag")!;
+    const dim = sheet.querySelector<HTMLElement>(".dim");
     const human = (s: string) => s.replace(/_(joint|link)$/i, "").replace(/_/g, " ");
-    const slots = [...hero.querySelectorAll<HTMLElement>(".part-slot .slot[data-joints]")];
-    const joint = hero.querySelector<HTMLElement>(".part-slot .joint");
-    const name = hero.querySelector<HTMLElement>(".part-name");
-    const hint = hero.querySelector<HTMLElement>(".part-slot .hint");
     const onPart = (link: PlateLink | null) => {
-      if (!link || !joint || !name) return;
+      tag.hidden = !link;
+      if (!link) return;
       const said = human(link.joint ?? link.name).toLowerCase();
       // the longest joint phrase the part's name contains
-      let best: HTMLElement | undefined;
+      let best: Placed | undefined;
       let len = 0;
-      for (const s of slots) for (const j of s.dataset.joints!.split("|")) if (j.length > len && said.includes(j)) [best, len] = [s, j.length];
-      name.textContent = human(link.joint ?? link.name);
-      hint?.remove();
-      slots.forEach((s) => (s.hidden = s !== best));
-      joint.hidden = !!best;
-      if (!best) {
-        joint.querySelector(".jbar")!.textContent = `${human(link.joint ?? link.name)} joint`;
-        joint.querySelector(".jeffort")!.innerHTML = link.effort ? `${Math.round(link.effort)} <small>N·m</small>` : "not given";
-      }
+      for (const p of data.placed) for (const j of p.joints) if (j.length > len && said.includes(j)) [best, len] = [p, j.length];
+      tag.querySelector(".tag-bar")!.textContent = human(link.joint ?? link.name);
+      tag.querySelector(".tag-line")!.innerHTML = best
+        ? `<b>${best.name}</b>${best.torque ? `${best.torque} N·m peak` : "actuator"}`
+        : link.effort
+          ? `<b>${Math.round(link.effort)} N·m</b>effort limit in the model`
+          : "no joint of its own";
     };
-    const draw = () => import("../lib/plate").then(({ mountPlate }) => mountPlate(hero, data, { margin: 0.02, onPart }));
+    // the tag follows the pointer, kept inside the sheet
+    sheet.addEventListener("pointermove", (e) => {
+      const r = sheet.getBoundingClientRect();
+      const x = e.clientX - r.left + 16;
+      const y = e.clientY - r.top + 16;
+      tag.style.transform = `translate(${Math.min(x, r.width - tag.offsetWidth - 8)}px, ${Math.min(y, r.height - tag.offsetHeight - 8)}px)`;
+    });
+    sheet.addEventListener("pointerleave", () => (tag.hidden = true));
+    const onFit = (top: number, bottom: number) => {
+      if (!dim) return;
+      dim.style.setProperty("--top", `${top}px`);
+      dim.style.setProperty("--len", `${bottom - top}px`);
+      sheet.classList.add("fitted");
+    };
+    const draw = () =>
+      import("../lib/plate").then(({ mountPlate }) => mountPlate(sheet, data, { margin: 0.1, onPart, onFit, spin: true, assemble: true }));
     // a click opens the robot's page; a drag turns it
     let down: { x: number; y: number } | null = null;
-    figure.addEventListener("pointerdown", (e) => (down = { x: e.clientX, y: e.clientY }));
-    figure.addEventListener("pointerup", (e) => {
-      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) location.href = figure.dataset.href!;
+    const stage = sheet.querySelector<HTMLElement>(".stage")!;
+    stage.addEventListener("pointerdown", (e) => (down = { x: e.clientX, y: e.clientY }));
+    stage.addEventListener("pointerup", (e) => {
+      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) location.href = sheet.dataset.href!;
       down = null;
     });
     "requestIdleCallback" in window ? requestIdleCallback(draw, { timeout: 1500 }) : setTimeout(draw, 300);

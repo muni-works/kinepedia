@@ -1,0 +1,300 @@
+---
+// The front page's shelves: robots, actuators, the four kinds of part and the guides to start
+// with, each a row of pictures that leads to its full table. Picked by rule in lib/landing.ts.
+import Shot from "./Shot.astro";
+import { robotItems, actuatorItems, kindItems, guideItems, counts } from "../../lib/landing";
+import { ROBOTS, ACTUATORS, LEARN } from "../../lib/routes";
+
+interface Props {
+  /** which shelves, in order */
+  show?: ("robots" | "actuators" | "parts" | "guides")[];
+  robotCount?: number;
+  actuatorCount?: number;
+}
+const { show = ["robots", "actuators", "parts", "guides"], robotCount = 10, actuatorCount = 12 } = Astro.props;
+const robotsList = robotItems(robotCount);
+const actuatorList = actuatorItems(actuatorCount);
+const kinds = kindItems();
+const guides = guideItems(3);
+---
+
+{
+  show.map((s) => (
+    <>
+      {s === "robots" && (
+        <section class="shelf">
+          <header class="shelf-head">
+            <h2>Robots</h2>
+            <a href={ROBOTS}>All {counts.robots} robots →</a>
+          </header>
+          <ul class="grid robots">
+            {robotsList.map((r, i) => (
+              <li>
+                <a class="card" href={r.href}>
+                  <Shot pic={r.pic} ratio={4 / 5} alt={`${r.maker} ${r.name}`} inset={0.06} eager={i < 5} />
+                  <span class="name">
+                    <span class="maker">{r.maker}</span>{" "}{r.name}
+                  </span>
+                  <span class="meta">
+                    <span>{r.kind}</span>
+                    {r.price && <span class="num">{r.price}</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {s === "actuators" && (
+        <section class="shelf">
+          <header class="shelf-head">
+            <h2>Actuators</h2>
+            <a href={ACTUATORS}>All {counts.actuators} actuators →</a>
+          </header>
+          <ul class="grid actuators">
+            {actuatorList.map((a) => (
+              <li>
+                <a class="card" href={a.href}>
+                  <Shot pic={a.pic} ratio={1} alt={`${a.maker} ${a.name}`} inset={0.14} />
+                  <span class="name">
+                    <span class="maker">{a.maker}</span>{" "}{a.name}
+                  </span>
+                  <span class="meta">
+                    <span class="num">{a.torque ?? <span class="k-z">·</span>}</span>
+                    {a.price && <span class="num">{a.price}</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {s === "parts" && (
+        <section class="shelf">
+          <header class="shelf-head">
+            <h2>What else is on board</h2>
+          </header>
+          <ul class="grid kinds">
+            {kinds.map((k) => (
+              <li>
+                <a class="card kind" href={k.href}>
+                  <span class="collage">
+                    {k.pics.map((p) => (
+                      <Shot pic={p} ratio={1} inset={0.12} />
+                    ))}
+                  </span>
+                  <span class="kind-foot">
+                    <span class="kind-title">{k.title}</span>
+                    <span class="num">{k.count}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {s === "guides" && (
+        <section class="shelf">
+          <header class="shelf-head">
+            <h2>Start here</h2>
+            <a href={LEARN}>All guides →</a>
+          </header>
+          <ul class="grid guides">
+            {guides.map((g) => (
+              <li>
+                <a class="guide" href={g.href}>
+                  <span class="cat">{g.category}</span>
+                  <span class="g-title">{g.title}</span>
+                  <span class="g-desc">{g.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  ))
+}
+
+<style>
+  .shelf {
+    margin-top: clamp(64px, 8vw, 112px);
+  }
+  .shelf-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--text);
+  }
+  .shelf-head h2 {
+    margin: 0;
+    font: 600 clamp(24px, 2.6vw, 32px) / 1.1 var(--sans);
+    letter-spacing: -0.02em;
+  }
+  .shelf-head a {
+    font: 500 13px/20px var(--mono);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .shelf-head a:hover {
+    color: var(--sel);
+  }
+  .grid {
+    display: grid;
+    gap: 28px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .robots {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .actuators {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .kinds {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .guides {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .card :global(.shot) {
+    margin-bottom: 10px;
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    transition: outline-color 120ms var(--ease);
+  }
+  .card:hover :global(.shot),
+  .card:focus-visible :global(.shot) {
+    outline-color: var(--sel);
+  }
+  .card:hover .name {
+    color: var(--sel);
+  }
+  .name {
+    font: 500 15px/20px var(--sans);
+  }
+  .maker {
+    color: var(--label);
+    font-weight: 400;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font: 400 13px/20px var(--sans);
+    color: var(--label);
+  }
+  .num {
+    font-family: var(--mono);
+    color: var(--text);
+  }
+
+  /* a kind of part: four pictures in a square, its name and how many are on record */
+  .collage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 10px;
+  }
+  .collage :global(.shot) {
+    margin: 0;
+    outline: 0;
+  }
+  .kind:hover .collage {
+    border-color: var(--sel);
+  }
+  .kind-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .kind-title {
+    font: 600 18px/24px var(--sans);
+  }
+  .kind:hover .kind-title {
+    color: var(--sel);
+  }
+
+  .guide {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 18px 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+  }
+  .guide:hover {
+    border-color: var(--sel);
+  }
+  .cat {
+    font: 400 12px/16px var(--mono);
+    color: var(--label);
+  }
+  .g-title {
+    font: 400 24px/1.15 var(--serif);
+    letter-spacing: -0.01em;
+  }
+  .g-desc {
+    font: 400 14px/1.45 var(--sans);
+    color: var(--label);
+  }
+
+  @media (max-width: 1000px) {
+    .robots {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .robots li:nth-child(n + 9) {
+      display: none;
+    }
+    .actuators {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .kinds {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .guides {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* on a phone the picture rows scroll sideways, a card and a bit showing */
+  @media (max-width: 640px) {
+    .robots,
+    .actuators {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin: 0 calc(-1 * var(--gutter));
+      padding: 0 var(--gutter) 8px;
+      scrollbar-width: none;
+    }
+    .robots li,
+    .actuators li {
+      flex: 0 0 62%;
+      scroll-snap-align: start;
+    }
+    .actuators li {
+      flex-basis: 44%;
+    }
+    .robots li:nth-child(n + 9) {
+      display: block;
+    }
+  }
+</style>

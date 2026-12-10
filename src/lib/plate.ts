@@ -18,9 +18,15 @@ export type PlateOptions = {
   sides?: number;
   /** called with the part the pointer moves onto, or null when it leaves the robot */
   onPart?: (link: PlateLink | null) => void;
+  /** turn slowly, like a part on a turntable, until the pointer takes it; the scale holds steady as it turns */
+  spin?: boolean;
+  /** the parts come together from apart when the drawing first appears */
+  assemble?: boolean;
+  /** told where the robot's top and bottom fall on the stage, in pixels, each time it is drawn */
+  onFit?: (top: number, bottom: number) => void;
 };
 
-type Part = { link: PlateLink; group: THREE.Group; centre: THREE.Vector3; lines: THREE.LineSegments };
+type Part = { link: PlateLink; group: THREE.Group; centre: THREE.Vector3; lines: THREE.LineSegments; rest: THREE.Vector3 };
 
 const human = (s: string) => s.replace(/_(joint|link)$/i, "").replace(/_/g, " ");
 /** the outline's width, in metres */
@@ -73,7 +79,7 @@ export const mountPlate = async (root: HTMLElement, data: PlateData, options: Pl
     for (let i = 0; i < pos.count; i++) pos.setXYZ(i, pos.getX(i) + nor.getX(i) * by, pos.getY(i) + nor.getY(i) * by, pos.getZ(i) + nor.getZ(i) * by);
     group.add(body, lines, new THREE.Mesh(grown, rim));
     robot.add(group);
-    parts.push({ link, group, centre: new THREE.Box3().setFromObject(group).getCenter(new THREE.Vector3()), lines });
+    parts.push({ link, group, centre: new THREE.Box3().setFromObject(group).getCenter(new THREE.Vector3()), lines, rest: group.position.clone() });
   });
   const byName = new Map(parts.map((p) => [p.link.name, p]));
 
@@ -104,14 +110,18 @@ export const mountPlate = async (root: HTMLElement, data: PlateData, options: Pl
   const reach = box.getSize(new THREE.Vector3()).length() / 2;
   const v = new THREE.Vector3();
   let lit: Part | null = null;
+  /** for a turntable: how far the robot reaches from its upright axis, and its height */
+  const sweep = Math.max(...[0, 1, 2, 3].map((i) => Math.hypot((i & 1 ? box.max.x : box.min.x) - mid.x, (i & 2 ? box.max.y : box.min.y) - mid.y)));
+  const tall = box.max.z - box.min.z;
+  let size = [0, 0];
 
   const frame = () => {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w, h, false);
+    if (size[0] !== w || size[1] !== h) renderer.setSize(w, h, false), (size = [w, h]);
     controls.target.copy(mid);
-    controls.update();
+    controls.update(clock.getDelta());
     // fit the view to the robot's box as the camera sees it, so nothing is cut off from any angle
     camera.updateMatrixWorld();
     let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
@@ -122,8 +132,16 @@ export const mountPlate = async (root: HTMLElement, data: PlateData, options: Pl
     const narrow = w < 720;
     const free = narrow ? 0 : (options.sides ?? 0);
     const aspect = (w * (1 - 2 * free)) / h;
-    const half = Math.max((x1 - x0) / 2 / aspect, (y1 - y0) / 2) * (1 + (options.margin ?? 0.06));
-    const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
+    let half = Math.max((x1 - x0) / 2 / aspect, (y1 - y0) / 2) * (1 + (options.margin ?? 0.06));
+    let [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
+    if (options.spin) {
+      // fit the cylinder the robot sweeps as it turns, centred on its axis, so it doesn't grow
+      // and shrink with the angle
+      const down = Math.abs(camera.getWorldDirection(v).z);
+      const across = Math.sqrt(1 - down * down);
+      half = Math.max(sweep / aspect, (tall * across) / 2 + sweep * down) * (1 + (options.margin ?? 0.06));
+      [cx, cy] = [0, 0];
+    }
     camera.left = cx - (half * w) / h;
     camera.right = cx + (half * w) / h;
     camera.top = cy + half;
@@ -135,6 +153,10 @@ export const mountPlate = async (root: HTMLElement, data: PlateData, options: Pl
     camera.far = dist + reach * 1.2;
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
+    if (options.onFit) {
+      const yAt = (z: number) => ((1 - v.set(mid.x, mid.y, z).project(camera).y) / 2) * h;
+      options.onFit(yAt(box.max.z), yAt(box.min.z));
+    }
 
     // callouts sit in a column on whichever side their part is on, in the order the parts run
     // down the page, so leaders don't cross the figure; on a narrow screen they sit below it
@@ -199,13 +221,73 @@ export const mountPlate = async (root: HTMLElement, data: PlateData, options: Pl
     m.el.addEventListener("pointerenter", on(true));
     m.el.addEventListener("pointerleave", on(false));
   });
-  controls.addEventListener("change", () => requestAnimationFrame(frame));
+  // motion: the parts coming together, then the slow turn; both only while the drawing is on
+  // screen, and neither for a reader who asks for less motion
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clock = new THREE.Clock();
+  let shown = true;
+  let looping = false;
+  let turning = !!options.spin && !still;
+  let resume: ReturnType<typeof setTimeout> | undefined;
+  controls.autoRotateSpeed = -0.8;
+  controls.autoRotate = turning;
+  /** each part's way in: out from the middle along the line from the centre, lower parts first */
+  const order = [...parts].sort((a, b) => a.centre.z - b.centre.z);
+  const away = new Map(order.map((p, i) => [p, { from: p.centre.clone().sub(mid).multiplyScalar(1.6).add(new THREE.Vector3(0, 0, tall * 0.25)), delay: i * 22 }]));
+  let assembling = !!options.assemble && !still ? performance.now() : 0;
+  const DURATION = 900;
+  const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  const place = (now: number) => {
+    let done = true;
+    for (const p of parts) {
+      const a = away.get(p)!;
+      const k = ease((now - assembling - a.delay) / DURATION);
+      if (k < 1) done = false;
+      p.group.position.copy(p.rest).addScaledVector(a.from, 1 - k);
+    }
+    if (done) assembling = 0;
+  };
+  if (assembling) place(assembling);
+  const loop = () => {
+    if (assembling) place(performance.now());
+    frame();
+    looping = shown && (!!assembling || turning);
+    if (looping) requestAnimationFrame(loop);
+  };
+  const go = () => {
+    if (looping || !shown) return;
+    looping = true;
+    clock.getDelta();
+    requestAnimationFrame(loop);
+  };
+  controls.addEventListener("start", () => {
+    turning = false;
+    controls.autoRotate = false;
+    clearTimeout(resume);
+  });
+  controls.addEventListener("end", () => {
+    if (!options.spin || still) return;
+    // takes up turning again a while after it is let go
+    resume = setTimeout(() => {
+      turning = controls.autoRotate = true;
+      go();
+    }, 6000);
+  });
+  controls.addEventListener("change", () => !looping && requestAnimationFrame(frame));
+  const seen = new IntersectionObserver(([e]) => {
+    shown = e.isIntersecting;
+    go();
+  });
+  seen.observe(stage);
   const resized = new ResizeObserver(frame);
   resized.observe(stage);
   frame();
+  go();
   root.classList.add("ready");
   return {
     dispose: () => {
+      seen.disconnect();
+      clearTimeout(resume);
       resized.disconnect();
       controls.dispose();
       renderer.dispose();
