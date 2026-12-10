@@ -5,10 +5,10 @@ the robots, actuators and vendors tables, email a reader when what they watch ch
 change log (`data/history/`, see [history.md](history.md)). Email only, no account. What people
 watch is also demand data: what to read next, and who cares about what.
 
-**Status: built, off.** Nothing is deployed, no database or key exists, and no email has been
-sent. The UI only draws when the site is built with `PUBLIC_WATCH=1`, and the Worker only
-deploys from `wrangler.watch.jsonc`, which the deploy workflow does not use. Turning it on is
-listed at the end.
+**Status (2026-12-10): deployed in dry run.** The Worker, D1 database (`kinepedia-alerts`),
+sending domain and Turnstile widget exist, and the deploy workflow deploys `wrangler.watch.jsonc`
+with `DRY_RUN` `"1"`: every email is logged, none is sent. The UI only draws when the site is
+built with `PUBLIC_WATCH=1`, which production isn't yet. What's left is step 6 at the end.
 
 ## Decisions (cam, 2026-12-10)
 
@@ -141,7 +141,7 @@ signup and confirm parse the ~600 KB feed (cached per isolate for 5 minutes). Ch
 plan for CPU time per invocation, D1 queries per invocation and Email Service's daily quota.
 Hundreds of watchers fit; many thousands would want the digests fanned out through a Queue.
 
-## Turning it on (each step needs cam's go)
+## Turning it on (each step needs cam's go; 1–5 done 2026-12-10)
 
 1. Put the kinepedia.com zone on Cloudflare (still open, see [deploy.md](deploy.md)).
 2. Onboard it for sending: `npx wrangler email sending enable kinepedia.com` (SPF and DKIM
@@ -149,7 +149,7 @@ Hundreds of watchers fit; many thousands would want the digests fanned out throu
 3. `npx wrangler@4.86.0 d1 create kinepedia-alerts`; put its id in `wrangler.watch.jsonc`; apply
    `worker/schema.sql` with `--remote`.
 4. A Turnstile widget for kinepedia.com (managed mode): the site key goes in the build as
-   `PUBLIC_TURNSTILE_SITEKEY`, the secret into the Worker with `wrangler secret put TURNSTILE_SECRET`.
+   `PUBLIC_TURNSTILE_SITEKEY` (in `.env.production`), the secret into the Worker with `wrangler secret put TURNSTILE_SECRET`.
 5. Deploy with `wrangler.watch.jsonc` (in the workflow: `-c wrangler.watch.jsonc`, or make it
    `wrangler.jsonc`), still built **without** `PUBLIC_WATCH` and with `DRY_RUN` `"1"`, and let the
    cron run once: it primes the `seen` list, and no one can sign up yet.

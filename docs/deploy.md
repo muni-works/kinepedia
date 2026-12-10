@@ -1,8 +1,8 @@
 # Deploy: Cloudflare Workers
 
 The site is static. `npm run build` writes it to `dist/` (validation, table thumbnails, then
-Astro), and Cloudflare Workers serves `dist/` as static assets with no Worker code
-(`wrangler.jsonc`).
+Astro), and Cloudflare Workers serves `dist/` as static assets (`wrangler.watch.jsonc`), with a
+Worker only on `/api/*` for watch alerts (below).
 
 - **Addresses:** `html_handling: force-trailing-slash` matches Astro's `trailingSlash: "always"`
   (`/robots` → `/robots/`). An unknown address gets the site's own `404.html` with a 404 status.
@@ -14,9 +14,9 @@ Astro), and Cloudflare Workers serves `dist/` as static assets with no Worker co
 
 ## Watch alerts
 
-Built but off: `wrangler.watch.jsonc` is the same Worker plus the alerts script on `/api/*`, a D1
-database, the email binding and a daily cron. The deploy below uses `wrangler.jsonc` and stays
-static until alerts are turned on; see [alerts.md](alerts.md).
+`wrangler.watch.jsonc` is the same Worker plus the alerts script on `/api/*`, a D1 database, the
+email binding and a daily cron. The deploy below uses it (since 2026-12-10), with `DRY_RUN` on so
+no email is sent; `wrangler.jsonc` is the static-only fallback. See [alerts.md](alerts.md).
 
 ## Automatic deploys
 

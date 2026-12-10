@@ -1,8 +1,7 @@
 // Kinepedia with watch alerts: the same static assets as wrangler.jsonc, plus the alerts Worker
-// (worker/index.ts) on /api/*, its D1 database, the email binding and a daily cron. NOT what
-// deploys: the deploy workflow uses wrangler.jsonc (static only) until cam turns alerts on, which
-// means creating the database, onboarding kinepedia.com for sending, adding the Turnstile secret,
-// then making this the deployed config. See docs/alerts.md. Locally:
+// (worker/index.ts) on /api/*, its D1 database, the email binding and a daily cron. This is what
+// the deploy workflow deploys (since 2026-12-10), with DRY_RUN on: emails are logged, not sent.
+// See docs/alerts.md. Locally:
 //   npm run build && npx wrangler@4.86.0 dev --local -c wrangler.watch.jsonc --test-scheduled
 {
   "name": "kinepedia",
@@ -17,8 +16,7 @@
     "run_worker_first": ["/api/*"]
   },
   "d1_databases": [
-    // database_id is a placeholder until cam creates the database (wrangler d1 create kinepedia-alerts)
-    { "binding": "DB", "database_name": "kinepedia-alerts", "database_id": "00000000-0000-0000-0000-000000000000" }
+    { "binding": "DB", "database_name": "kinepedia-alerts", "database_id": "1fa2ae13-e626-48cf-8da3-239ce2f5fe93" }
   ],
   // never "remote": true here: wrangler dev then logs each email instead of sending it
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["alerts@kinepedia.com"] }],

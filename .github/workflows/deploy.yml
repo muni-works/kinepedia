@@ -70,4 +70,4 @@ jobs:
           path: node_modules/.cache/og
           key: ${{ steps.og-prune.outputs.key }}
       - if: steps.secrets.outputs.ready == 'true'
-        run: npx --yes wrangler@4.86.0 deploy
+        run: npx --yes wrangler@4.86.0 deploy -c wrangler.watch.jsonc
