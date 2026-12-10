@@ -96,7 +96,7 @@ const more = store?.others ? `${store.others} more ${store.others === 1 ? "store
     <div class="buttons">
       {
         store && (
-          <a class="k-btn k-ink buy" href={store.href} rel={storeRel(!!store.sponsored)}>
+          <a class="k-btn k-ink buy" href={store.href} rel={storeRel(!!store.sponsored)} target="_blank">
             {store.label}
           </a>
         )
@@ -122,7 +122,7 @@ const more = store?.others ? `${store.others} more ${store.others === 1 ? "store
       links.length > 0 && (
         <nav class="links" aria-label="Links">
           {links.map((l) => (
-            <a class="k-btn quick" href={l.href} rel="noopener">
+            <a class="k-btn quick" href={l.href} rel="noopener" target="_blank">
               {l.label} ↗
             </a>
           ))}

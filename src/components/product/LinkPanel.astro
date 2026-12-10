@@ -20,7 +20,7 @@ const { title, id, rows } = Astro.props;
       {rows.map((r) => (
         <div class="k-dr link-row">
           <span>
-            <a class="k-a" href={r.href} rel={storeRel(!!r.sponsored)}>
+            <a class="k-a" href={r.href} rel={storeRel(!!r.sponsored)} target="_blank">
               {r.title}
             </a>
             {r.sponsored && (
