@@ -30,9 +30,20 @@ next step (below).
 
 ## Price re-check: `npm run fetch:prices`
 
-`scripts/fetch/prices.mjs` re-reads every robot and actuator listing on a Shopify store (about 70
-of 194 read cleanly today) and updates its `amount`, `availability` and the source's `retrieved` date. The
-other listings (WooCommerce, Magento, press releases) stay hand-checked.
+`scripts/fetch/prices.mjs` re-reads every robot and actuator listing whose store it can read, and
+updates its `amount`, `availability` and the source's `retrieved` date. Two readers:
+
+- **Shopify** (`shopify.mjs`): the store's `/products/<handle>.js`, every variant's price and
+  "available" flag.
+- **Page data** (`structured.mjs`): the schema.org `Product` JSON-LD many other shops put in their
+  pages for search engines (WooCommerce, Magento, hand-built shops: Westwood, CubeMars, OZ Robotics,
+  roboticscenter.ai, robotlab, top3dshop, robosavvy). A price range (`AggregateOffer`, Seeed), no
+  currency, or a zero price (price on request) isn't used. Microdata (`itemprop="price"`) isn't
+  read: Generation Robots' gave prices on another basis than its page text (×1.176 on every
+  ROBOTIS item) and €0 for robots.
+
+About 100 of 194 listings read cleanly today. The rest are news stories and makers' pages with no
+shop data, price ranges, and stores that refuse; they stay hand-checked.
 
 A listing changes only when:
 
@@ -46,14 +57,25 @@ A listing changes only when:
 - exactly one variant is the listing's: by `?variant=` in the url, else the variant title in the
   quote, else the variant the record's `includes` names, else the only variant, else the one at
   the recorded price, else the one within 25% of it (flagged for a reviewer)
-- for a new price, a new quote is found on the cited page itself, written as the page writes it,
-  so the claim check still passes
+- for a new price, a new quote is found on the cited page's visible text (scripts and tag
+  attributes stripped, so the shop data can't confirm itself), written as the page writes it, so
+  the claim check still passes
+- page data only: the old quote is gone from the page. If the data says another price while the
+  page still shows the old one, the data is on another basis (robosavvy's is without VAT, 1.2×
+  lower) and the listing is skipped. The country test above is Shopify-only, so every price change
+  from page data is marked in the report: confirm it in a browser before merging.
 
 Several listings on one page that land on one variant (quantity tiers, bundles) keep their
 prices; only their stock updates. Stock: Shopify's "available" is also true for pre-orders, so
 available becomes `in_stock` only when the cited page's visible text doesn't say pre-order,
 backorder, restock or sold out (English or Japanese), and never over a recorded `preorder` or
-`backorder`; not available becomes `out_of_stock` unless the record says `discontinued`. A
+`backorder`; not available becomes `out_of_stock` unless the record says `discontinued`. Page
+data gives availability directly (`InStock`, `PreOrder`, `BackOrder`, `OutOfStock`,
+`Discontinued`); none given leaves stock alone. It's one offer for the whole product, so it never
+sets `in_stock` over a recorded `out_of_stock`, `backorder`, `preorder` or `discontinued` (read
+by hand, maybe for one option), nor for a listing that names an option in `includes` when the data
+has one offer (CubeMars AK60-6 shows "out of stock" only once "Driver
+Board: NO" is picked, while its page data says InStock). They go in the report to check. A
 source's `retrieved` date moves only when its quote is on the cited page that day.
 
 ```bash
@@ -71,12 +93,16 @@ means the record's free-text note may now be stale.
 Mondays 05:37 UTC, and by hand from the Actions tab. It runs the re-check, `npm run history`
 and `npm run validate`, then opens a pull request with the edits, with the report as its body.
 A run that only moved read dates opens nothing; the dates ride along with the next real change.
-It hasn't run in CI yet.
+First run in CI, 2026-12-09 (Shopify reader only): the same result as locally (71 read, 46
+skipped, no change), so it opened nothing. RobotShop refused from GitHub as it does from home; no
+other store did.
 
-Setup, once, in the repo settings:
+Setup, once:
 
-- Actions → General → Workflow permissions: allow GitHub Actions to create pull requests.
-- Recommended: a fine-grained token (or GitHub App token) with contents and pull-requests write,
+- The muni-works organization doesn't allow Actions to create pull requests, so the repo setting
+  can't be turned on (the API answers 409). Either an org owner allows it (org settings →
+  Actions → General → Workflow permissions), or use the token below, which the workflow prefers.
+- A fine-grained token (or GitHub App token) with contents and pull-requests write,
   saved as the secret `DATA_PR_TOKEN`. A pull request opened with the default `GITHUB_TOKEN`
   doesn't trigger other workflows, so `validate.yml` won't run on it.
 
