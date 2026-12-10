@@ -1,0 +1,166 @@
+schema_version: 0
+id: manus/metagloves-pro
+vendor: MANUS
+model: Metagloves Pro
+variant: null
+type: glove
+availability:
+  status: on_sale
+  source: manus_meta_com
+  quote: Machine-grade precision gloves for every hand movement. Request a quote
+sources:
+  manus_meta_com:
+    url: https://www.manus-meta.com/products/metagloves-pro
+    type: vendor
+    retrieved: 2026-12-10
+  manus_meta_com_2:
+    url: https://www.manus-meta.com/metagloves-pro-specs
+    type: vendor
+    retrieved: 2026-12-10
+  manus_meta_com_3:
+    url: https://www.manus-meta.com/robotics
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  tracked_dof:
+    - value: 25
+      kind: claimed
+      source: manus_meta_com_2
+      vendor_term: Hand articulation
+      stated_unit: DOF
+      quote: "Hand articulation: Full anatomical human hand, 25 DOF"
+  sensor_count:
+    - value: 5
+      kind: claimed
+      source: manus_meta_com_2
+      vendor_term: Fingertip sensors
+      quote: "Technology: 5 EMF sensors with 6 DOF tracking data"
+      conditions:
+        note: per glove; one per fingertip
+  update_rate_hz:
+    - value: 120
+      kind: claimed
+      source: manus_meta_com_2
+      vendor_term: Sampling rate
+      stated_unit: Hz
+      quote: Sampling rate 120Hz
+  latency_ms:
+    - value: 30
+      kind: claimed
+      source: manus_meta_com_2
+      vendor_term: Motion-to-data latency
+      stated_unit: ms
+      quote: Motion-to-data latency (wired) 30ms
+      conditions:
+        note: wired
+    - value: 50
+      kind: claimed
+      source: manus_meta_com_2
+      vendor_term: Motion-to-data latency
+      stated_unit: ms
+      quote: Motion-to-data latency (wireless) 50ms
+      conditions:
+        note: wireless
+  runtime_h:
+    - value: 3
+      kind: claimed
+      source: manus_meta_com_2
+      vendor_term: Battery life
+      stated_unit: hours
+      quote: "Battery life: Up to 3 hours of continuous use"
+      conditions:
+        note: up to; continuous use; swappable battery
+  mass_g:
+    - value: 167
+      kind: claimed
+      source: manus_meta_com_2
+      vendor_term: Weight
+      stated_unit: grams
+      quote: Glove with electronics for a medium hand (incl. battery) 167 grams
+      conditions:
+        note: one glove, medium size, including battery
+  range_m:
+    - value: 15
+      kind: claimed
+      source: manus_meta_com_2
+      vendor_term: Dongle range
+      stated_unit: meters
+      quote: "Dongle range: Up to 15 meters (49 feet) depending on environment"
+      conditions:
+        note: up to; depending on environment
+tracking:
+  - method: emf
+    label: Electromagnetic field (EMF) tracking
+    source: manus_meta_com
+    quote: The Metagloves Pro are powered by advanced Electro Magnetic Field (EMF) tracking, delivering millimeter-level precision
+sensors:
+  - where: fingertips
+    measures: 3-axis position and 3-axis rotation
+    label: EMF fingertip sensors
+    count: 5
+    source: manus_meta_com_2
+    quote: 5 EMF sensors with 6 DOF tracking data (3-axis positional and 3-axis rotational)
+  - where: back of hand (top module)
+    measures: 3-axis rotation
+    label: Hand module sensor
+    source: manus_meta_com_2
+    quote: "Hand module sensor data: Yes (3-axis rotational)"
+software:
+  - kind: app
+    label: MANUS Core
+    source: manus_meta_com
+    quote: Manus Core provides the perfect integration of the glove data into any pipeline
+  - kind: sdk
+    label: MANUS Core SDK (C++, Python, ROS 2)
+    source: manus_meta_com_3
+    quote: integrate with leading robotic hand platforms through the MANUS Core SDK with support for C++, Python and ROS 2
+  - kind: ros
+    label: ROS 2
+    source: manus_meta_com_3
+    quote: with support for C++, Python and ROS 2
+  - kind: plugin
+    label: NVIDIA Isaac Teleop plugin
+    source: manus_meta_com_3
+    quote: MANUS gloves are officially supported in NVIDIA Isaac Teleop via dedicated plugin
+connectivity:
+  - label: USB-C (wired)
+    source: manus_meta_com_2
+    quote: "Wired communication: USB 2.0 Type-C"
+  - label: MANUS wireless dongle (Bluetooth 5.0)
+    source: manus_meta_com_2
+    quote: "Wireless communication: MANUS Wireless Dongle (USB 2.0 Type-A) ... Dongle communication protocol: Bluetooth 5.0"
+drives:
+  - hand: psyonic/ability-hand
+    label: PSYONIC Ability Hand
+    source: manus_meta_com
+    quote: MANUS gloves pair beautifully with the PSYONIC Ability Hand, providing intuitive, high-fidelity teleoperation
+  - hand: robotera/xhand-1-pro
+    label: XHAND 1 Pro
+    source: manus_meta_com_3
+    quote: Proven across more than 50 robotic hand models worldwide ... XHAND 1 Pro
+  - hand: tesollo/dg-5f
+    label: DG-5F
+    source: manus_meta_com_3
+    quote: Proven across more than 50 robotic hand models worldwide ... XHAND 1 Pro DG-5F
+  - hand: agibot/omnihand-pro
+    label: OmniHand Pro
+    source: manus_meta_com_3
+    quote: Proven across more than 50 robotic hand models worldwide ... OmniHand Pro Ability Hand
+  - hand: dexrobot/dexhand021-pro
+    label: DexHand021 Pro
+    source: manus_meta_com_3
+    quote: Proven across more than 50 robotic hand models worldwide ... DexHand021 Pro
+documents:
+  - kind: datasheet
+    title: Metagloves Pro specs
+    url: https://www.manus-meta.com/metagloves-pro-specs
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: manual
+    title: MANUS Knowledge Center
+    url: https://docs.manus-meta.com/latest/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+notes: Sold on request through MANUS and resellers; no public list price found on the maker's site.

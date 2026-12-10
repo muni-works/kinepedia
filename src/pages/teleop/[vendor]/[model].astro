@@ -85,6 +85,14 @@ const sellers = listings(t).map((l) => ({
   sponsored: l.sponsored,
 }));
 const downloads = robotDownloads(asRobot);
+// a price the maker announced (a newsroom post, a press release) is the maker's word, not a store:
+// it shows as the price, but no buy button points at it. Most teleop makers have no vendor record
+// yet, which is what lib/product uses to tell a store from the maker's other pages.
+const press = /\/(newsroom|news|press|blog)\b/i;
+const store = (() => {
+  const s = storeLink(t, t.vendor);
+  return s && !s.via && press.test(s.href) ? null : s;
+})();
 
 // the quoted lists, each a datasheet panel: what it is on the left, the source's wording on hover
 type Line = { left: string | null; right: string; source: string; quote: string };
@@ -137,8 +145,8 @@ const ld = {
     chips={chips}
     price={priceBlock(t)}
     versions={[]}
-    store={storeLink(t, t.vendor)}
-    links={robotLinks(asRobot)}
+    store={store}
+    links={robotLinks(asRobot).filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i)}
     compare={{ label: "All teleop", href: TELEOP }}
     specs={specs}
     summary={summary}

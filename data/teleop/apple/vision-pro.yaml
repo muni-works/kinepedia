@@ -1,0 +1,199 @@
+schema_version: 0
+id: apple/vision-pro
+vendor: Apple
+model: Vision Pro
+variant: null
+type: headset
+availability:
+  status: on_sale
+  source: apple_com
+  quote: Available in the U.S. on apple.com, in the Apple Store app, and at Apple Stores.
+sources:
+  apple_com:
+    url: https://www.apple.com/apple-vision-pro/specs/
+    type: vendor
+    retrieved: 2026-12-10
+  apple_com_2:
+    url: https://www.apple.com/apple-vision-pro/
+    type: vendor
+    retrieved: 2026-12-10
+  github_com:
+    url: https://github.com/Improbable-AI/VisionProTeleop
+    type: independent
+    retrieved: 2026-12-10
+  arxiv_org:
+    url: https://arxiv.org/html/2407.01512
+    type: independent
+    retrieved: 2026-12-10
+  github_com_2:
+    url: https://github.com/unitreerobotics/xr_teleoperate
+    type: independent
+    retrieved: 2026-12-10
+  github_com_3:
+    url: https://github.com/Dingry/BunnyVisionPro
+    type: independent
+    retrieved: 2026-12-10
+  apple_com_3:
+    url: https://www.apple.com/newsroom/2025/10/apple-vision-pro-upgraded-with-the-m5-chip-and-dual-knit-band/
+    type: vendor
+    retrieved: 2026-12-10
+specs:
+  mass_g:
+    - value: 750
+      kind: claimed
+      source: apple_com
+      vendor_term: Device weight
+      stated_unit: grams
+      quote: Device weight 26.4–28.2 ounces (750–800 grams)
+      conditions:
+        note: 750–800 g depending on configuration; includes Light Seal and Dual Knit Band; the separate battery weighs 353 g
+  latency_ms:
+    - value: 12
+      kind: claimed
+      source: apple_com
+      vendor_term: photon-to-photon latency
+      stated_unit: millisecond
+      quote: Apple R1 chip 12-millisecond photon-to-photon latency
+  update_rate_hz:
+    - value: 90
+      kind: claimed
+      source: apple_com_2
+      vendor_term: hand tracking
+      stated_unit: Hz
+      quote: with hand tracking at up to 90Hz
+      conditions:
+        note: up to; stated for visionOS games
+  runtime_h:
+    - value: 2.5
+      kind: claimed
+      source: apple_com
+      vendor_term: general use
+      stated_unit: hours
+      quote: Up to 2.5 hours of general use
+      conditions:
+        note: up to; on the external battery
+    - value: 3
+      kind: claimed
+      source: apple_com
+      vendor_term: Video playback
+      stated_unit: hours
+      quote: Video playback up to 3 hours
+      conditions:
+        note: up to; video playback
+tracking:
+  - method: inside_out
+    label: head and hand tracking
+    source: apple_com_2
+    quote: The system also helps deliver precise head and hand tracking and real-time 3D mapping
+  - method: camera
+    label: eye tracking
+    source: apple_com_2
+    quote: A high-performance eye-tracking system of LEDs and infrared cameras
+sensors:
+  - measures: head and hand tracking
+    label: world-facing tracking cameras
+    source: apple_com
+    quote: Six world-facing tracking cameras
+  - measures: eye gaze
+    label: eye-tracking cameras
+    source: apple_com
+    quote: Four eye-tracking cameras
+  - measures: passthrough video
+    label: high-resolution main cameras
+    source: apple_com
+    quote: Two high-resolution main cameras
+  - measures: head motion
+    label: inertial measurement units (IMUs)
+    source: apple_com
+    quote: Four inertial measurement units (IMUs)
+  - measures: depth
+    label: LiDAR Scanner
+    source: apple_com
+    quote: TrueDepth camera LiDAR Scanner
+software:
+  - kind: app
+    label: VisionProTeleop
+    source: github_com
+    quote: A complete ecosystem for using Apple Vision Pro in robotics research — from real-world teleoperation to simulation teleoperation to egocentric dataset recording.
+  - kind: framework
+    label: Open-TeleVision
+    source: arxiv_org
+    quote: While our system is agnostic to VR device model, we choose Apple VisionPro as our VR device platform in this paper.
+  - kind: framework
+    label: xr_teleoperate
+    source: github_com_2
+    quote: This repository implements teleoperation control of a Unitree humanoid robot using XR (Extended Reality) devices (such as Apple Vision Pro, PICO 4 Ultra Enterprise, or Meta Quest 3).
+  - kind: framework
+    label: Bunny-VisionPro
+    source: github_com_3
+    quote: Initial release with basic usage of bimanual teleoperation with Vision Pro
+connectivity:
+  - label: Wi-Fi 6 (802.11ax)
+    source: apple_com
+    quote: Wi‑Fi 6 (802.11ax)
+  - label: Bluetooth 5.3
+    source: apple_com
+    quote: Bluetooth 5.3
+drives:
+  - robot: unitree-h1
+    label: Unitree H1 with 6-DoF Inspire hands
+    source: arxiv_org
+    quote: Unitree H1 [19] with 6-DoF Inspire [22] hands
+    note: Open-TeleVision (CoRL 2024), which uses Apple Vision Pro as its VR device
+  - label: Fourier GR-1 with jaw gripper
+    source: arxiv_org
+    quote: Fourier GR-1 [20] with jaw gripper
+    note: Open-TeleVision (CoRL 2024), which uses Apple Vision Pro as its VR device
+  - hand: unitree/dex3-1
+    robot: unitree-g1
+    label: Unitree G1 (29 DoF) with Dex3-1 hands
+    source: github_com_2
+    quote: assuming hand tracking with G1 (29 DoF) + Dex3 in simulation ... Wear your XR headset (e.g. Apple Vision Pro, PICO4, etc.)
+    note: Unitree xr_teleoperate
+  - robot: unitree-h1
+    label: Unitree H1 (4-DoF arm)
+    source: github_com_2
+    quote: XR (Extended Reality) devices (such as Apple Vision Pro, PICO 4 Ultra Enterprise, or Meta Quest 3) ... H1 (4‑DoF arm)
+    note: Unitree xr_teleoperate supported-devices table
+  - hand: inspire-robots/rh56dfx
+    label: Inspire dexterous hand
+    source: github_com_2
+    quote: XR (Extended Reality) devices (such as Apple Vision Pro, PICO 4 Ultra Enterprise, or Meta Quest 3) ... Inspire dexterous hand
+    note: Unitree xr_teleoperate supported-devices table; the entry links Unitree's Inspire DFX hand page
+  - hand: psyonic/ability-hand
+    label: xArm7 and Ability Hand
+    source: github_com_3
+    quote: Release of real robot control code for the XArm7 and Ability Hand
+    note: Bunny-VisionPro, a Vision Pro bimanual dexterous teleoperation system
+  - label: Franka
+    source: github_com
+    quote: teleop_osc_franka.py Franka teleoperation
+    note: VisionProTeleop example script
+prices:
+  - amount: 3499
+    currency: USD
+    source: apple_com_3
+    quote: Apple Vision Pro with the M5 chip and Dual Knit Band starts at $3,499 (U.S.)
+    seller: Apple
+    availability: unknown
+    note: starting price (256GB) announced October 2025; the store page shows no price without scripts
+documents:
+  - kind: datasheet
+    title: Apple Vision Pro - Technical Specifications
+    url: https://www.apple.com/apple-vision-pro/specs/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-10
+  - kind: repository
+    title: VisionProTeleop
+    url: https://github.com/Improbable-AI/VisionProTeleop
+    format: repository
+    publisher: third_party
+    retrieved: 2026-12-10
+  - kind: repository
+    title: xr_teleoperate
+    url: https://github.com/unitreerobotics/xr_teleoperate
+    format: repository
+    publisher: third_party
+    retrieved: 2026-12-10
+notes: Specs are for the current Vision Pro with M5 (October 2025); most published teleop work used the original M2 model.
