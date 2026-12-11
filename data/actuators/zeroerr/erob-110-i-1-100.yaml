@@ -1,5 +1,5 @@
 schema_version: 0
-id: zeroerr/erob-110-i
+id: zeroerr/erob-110-i-1-100
 vendor: ZeroErr
 model: eRob 110 I
 variant: 1:100
@@ -54,4 +54,11 @@ specs:
       stated_unit: mm
       quote: Outer diameter*length 110*80.2mm
       note: stated as "110*80.2"
+  gear_ratio:
+    - value: 100
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Reduction ratio
+      quote: "Reduction-ratio selections: 50, 80, 100, 120, or 160."
+      note: this record is the ratio-100 build, one of the ratios the listing offers
 notes: Specs from reseller rcdrone.top table (columns 25-50/80/100; ratio 100 = third value); zeroerr.com page has no spec text.

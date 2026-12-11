@@ -5,7 +5,8 @@ model: XC430-W240-T
 variant: null
 class: smart_servo
 transmission:
-  type: spur
+  type: unknown
+  note: 'No page read gives the gear type: the e-Manual lists only gear material, and the en.robotis.com shop pages (which print "Gear Type") answered 503.'
 interfaces:
   - ttl
 sources:
@@ -170,9 +171,11 @@ specs:
       stated_unit: mA
       quote: Standby Current 46 [mA]
 prices:
-  - amount: 137.89
+  - seller: ROBOTIS America
+    amount: 137.89
     currency: USD
-    source: robotis_us
+    availability: in_stock
     quote: Regular price $137.89
-    note: robotis.us listing; shown as sold out at time of reading
-notes: Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no "Gear Type" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). Price is from the store listing (sold out at time of reading).
+    note: "Store product data (robotis.us .js) on 2026-12-10: available. The page text also carries a 'Sold out' label from its theme."
+    source: robotis_us
+notes: Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so the gear type is left unknown (the e-Manual gives only gear material). Price is from the store listing.

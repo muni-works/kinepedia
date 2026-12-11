@@ -5,7 +5,8 @@ model: MX-28T (2.0)
 variant: null
 class: smart_servo
 transmission:
-  type: spur
+  type: unknown
+  note: 'No page read gives the gear type: the e-Manual lists only gear material, and the en.robotis.com shop pages (which print "Gear Type") answered 503.'
 interfaces:
   - ttl
 sources:
@@ -177,9 +178,11 @@ specs:
       stated_unit: mA
       quote: Standby Current 100 [mA]
 prices:
-  - amount: 298.89
+  - seller: ROBOTIS America
+    amount: 298.89
     currency: USD
-    source: robotis_us
+    availability: in_stock
     quote: Regular price $298.89
-    note: robotis.us listing; shown as sold out at time of reading
-notes: Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no "Gear Type" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). Model named to match the existing MX-106T (2.0) record. e-Manual page is shared by T/R/AT/AR (2.0); weight cell lists per-variant values, the R/T (plastic housing) value is used. Radial/Axial Load cells carry a footnote marker (aluminium-housing products). robotis.us listing is the older MX-28T title without a (2.0) label; price recorded against it, 2.0 firmware not stated in text read.
+    note: "Store product data (robotis.us .js) on 2026-12-10: available. The page text also carries a 'Sold out' label from its theme."
+    source: robotis_us
+notes: Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so the gear type is left unknown (the e-Manual gives only gear material). Model named to match the existing MX-106T (2.0) record. e-Manual page is shared by T/R/AT/AR (2.0); weight cell lists per-variant values, the R/T (plastic housing) value is used. Radial/Axial Load cells carry a footnote marker (aluminium-housing products). robotis.us listing is the older MX-28T title without a (2.0) label; price recorded against it, 2.0 firmware not stated in text read.

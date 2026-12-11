@@ -5,7 +5,8 @@ model: XL430-W250-T
 variant: null
 class: smart_servo
 transmission:
-  type: spur
+  type: unknown
+  note: 'No page read gives the gear type: the e-Manual lists only gear material, and the en.robotis.com shop pages (which print "Gear Type") answered 503.'
 interfaces:
   - ttl
 sources:
@@ -170,9 +171,11 @@ specs:
       stated_unit: mA
       quote: Standby Current 52 [mA]
 prices:
-  - amount: 27.5
+  - seller: ROBOTIS America
+    amount: 27.5
     currency: USD
-    source: robotis_us
+    availability: in_stock
     quote: Regular price $27.50
-    note: robotis.us listing; shown as sold out at time of reading
-notes: 'Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no "Gear Type" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). e-Manual has no Backlash row. robotis.us price $27.50 listed as sold out with a "New pricing: effective June 20th" line; looks low vs. other X430 pricing, treat with care.'
+    note: "Store product data (robotis.us .js) on 2026-12-10: available. The page text also carries a 'Sold out' label from its theme."
+    source: robotis_us
+notes: Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so the gear type is left unknown (the e-Manual gives only gear material). e-Manual has no Backlash row. The robotis.us listing shows a "New pricing" line; $27.50 was confirmed in the store's product data on 2026-12-10.

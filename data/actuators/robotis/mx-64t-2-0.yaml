@@ -5,7 +5,8 @@ model: MX-64T (2.0)
 variant: null
 class: smart_servo
 transmission:
-  type: spur
+  type: unknown
+  note: 'No page read gives the gear type: the e-Manual lists only gear material, and the en.robotis.com shop pages (which print "Gear Type") answered 503.'
 interfaces:
   - ttl
 sources:
@@ -187,4 +188,4 @@ specs:
       vendor_term: Axial Load
       stated_unit: N
       quote: Axial Load 1 20 [N]
-notes: Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no "Gear Type" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). Model named to match the existing MX-106T (2.0) record. e-Manual page is shared by T/R/AT/AR (2.0); weight cell lists per-variant values, the R/T (plastic housing) value is used. Radial/Axial Load cells carry a footnote marker (aluminium-housing products). No working robotis.us page found (the dynamixel-mx-64t URL returned the home page; only the MX-64AT page exists), so no price. en.robotis.com refused.
+notes: Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so the gear type is left unknown (the e-Manual gives only gear material). Model named to match the existing MX-106T (2.0) record. e-Manual page is shared by T/R/AT/AR (2.0); weight cell lists per-variant values, the R/T (plastic housing) value is used. Radial/Axial Load cells carry a footnote marker (aluminium-housing products). No working robotis.us page found (the dynamixel-mx-64t URL returned the home page; only the MX-64AT page exists), so no price. en.robotis.com refused.
