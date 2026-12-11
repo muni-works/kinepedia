@@ -1,0 +1,102 @@
+schema_version: 0
+id: flipsky/75100-pro-v2-0
+vendor: Flipsky
+model: 75100 Pro V2.0
+variant: null
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: flipsky_net
+  quote: Add to cart
+interfaces:
+  list:
+    - usb
+    - can
+    - uart
+  source: flipsky_net
+  quote: Control Interface Ports:USB,CAN,UART
+control:
+  list:
+    - trapezoidal
+    - foc
+  source: flipsky_net
+  quote: Support BLDC square wave mode control and FOC sine wave mode
+feedback:
+  list:
+    - incremental
+    - hall
+    - spi_encoder
+  source: flipsky_net
+  quote: Supported Sensors:ABI，HALL，AS5047，AS5048A
+  note: ABI = incremental encoder; AS5047/AS5048A = SPI magnetic encoders
+motors:
+  list:
+    - bldc
+  source: flipsky_net
+  quote: Support BLDC square wave mode control and FOC sine wave mode
+sources:
+  flipsky_net:
+    url: https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 14
+      kind: claimed
+      source: flipsky_net
+      stated_unit: V
+      quote: Voltage:14-84V (4-20S)
+  voltage_max_v:
+    - value: 84
+      kind: claimed
+      source: flipsky_net
+      stated_unit: V
+      quote: Voltage:14-84V (4-20S)
+  continuous_current_a:
+    - value: 100
+      kind: claimed
+      source: flipsky_net
+      stated_unit: A
+      quote: Current:100A Continuous
+  peak_current_a:
+    - value: 150
+      kind: claimed
+      source: flipsky_net
+      stated_unit: A
+      quote: The maximum peak current is 150A
+      conditions:
+        note: the page recommends setting the absolute maximum current to 200 A
+  length_mm:
+    - value: 103
+      kind: claimed
+      source: flipsky_net
+      stated_unit: mm
+      quote: "Size: L103mm*W58mm*H27.7mm"
+  width_mm:
+    - value: 58
+      kind: claimed
+      source: flipsky_net
+      stated_unit: mm
+      quote: "Size: L103mm*W58mm*H27.7mm"
+  height_mm:
+    - value: 27.7
+      kind: claimed
+      source: flipsky_net
+      stated_unit: mm
+      quote: "Size: L103mm*W58mm*H27.7mm"
+prices:
+  - amount: 98
+    currency: USD
+    source: flipsky_net
+    quote: With Power Button - $98.00 USD
+    seller: Flipsky
+    note: With Power Button option; the key-switch option is $104.00
+documents:
+  - kind: manual
+    title: Instruction manual for 75100 Pro V2.0
+    url: https://cdn.shopify.com/s/files/1/0011/4039/1996/files/75100ProV2.0_with_Alu._PCB_User_Manual_bd5858c6-f661-49e8-b836-41b12e28f167.pdf?v=1741311169
+    format: pdf
+    publisher: vendor
+    page: https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller
+    retrieved: 2026-12-11
+notes: VESC-based single controller on an aluminium PCB, shipped with VESC firmware 7.0.

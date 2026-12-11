@@ -1,0 +1,1319 @@
+{
+  "drivers": [
+    {
+      "vendor": "Elmo Motion Control",
+      "vendor_slug": "elmo",
+      "model": "Gold Twitter",
+      "variant": "R80/80",
+      "kind": "servo_drive",
+      "product_url": "https://www.elmomc.com/product/gold-twitter/",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://www.elmomc.com/product/gold-twitter/",
+        "quote": "Click here to get a quote"
+      },
+      "interfaces": {
+        "list": [
+          "ethercat",
+          "usb",
+          "rs232",
+          "can"
+        ],
+        "url": "https://www.elmomc.com/product/gold-twitter/",
+        "quote": "E - EtherCAT &USB & RS232 S - CAN & RS232",
+        "note": "network is an ordering option: E = EtherCAT + USB + RS232, S = CAN + RS232"
+      },
+      "feedback": {
+        "list": [
+          "biss",
+          "hall",
+          "endat",
+          "incremental",
+          "resolver",
+          "sin_cos",
+          "ssi"
+        ],
+        "url": "https://www.elmomc.com/product/gold-twitter/",
+        "quote": "Feedback BISS, BOSCH, Digital Halls, EnDat 2.2/2.1, EnDat3, HIPERFACE, Hiperface DSL, INCREMENTAL, Other, PANASONIC, RESOLVER, SANYO DENKI, SIN/COS, SSI, TAMAGAWA"
+      },
+      "motors": {
+        "list": [
+          "brushed_dc",
+          "bldc",
+          "linear",
+          "voice_coil"
+        ],
+        "url": "https://www.elmomc.com/product/gold-twitter/",
+        "quote": "Motor Type AC SERVO MOTOR, DC BRUCH, DC BRUCHLESS, LINEAR, VOICE COIL",
+        "note": "vendor spells DC brush / brushless as written"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 10,
+          "stated_unit": "VDC",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 Minimum supply voltage VDC 8 10 10 10 12 20 20",
+          "conditions": {
+            "note": "R-series table, second column = R80/80 (rated for Ti ≤ 85C)"
+          }
+        },
+        {
+          "key": "nominal_voltage_v",
+          "value": 65,
+          "stated_unit": "VDC",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 Minimum supply voltage VDC 8 10 10 10 12 20 20 Nominal supply voltage VDC 48 65 85 85 115 170 170",
+          "conditions": {
+            "note": "R-series table, second column = R80/80 (rated for Ti ≤ 85C)"
+          }
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 75,
+          "stated_unit": "VDC",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 Minimum supply voltage VDC 8 10 10 10 12 20 20 Nominal supply voltage VDC 48 65 85 85 115 170 170 Maximum supply voltage VDC 55 75 95 95 135 195 195",
+          "conditions": {
+            "note": "R-series table, second column = R80/80 (rated for Ti ≤ 85C)"
+          }
+        },
+        {
+          "key": "continuous_power_w",
+          "value": 5000,
+          "stated_unit": "kW",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 … Maximum continuous Electrical power output kW 2.3 5 4.0 5.6 5 2.5 5.6",
+          "converted": true,
+          "vendor_term": "Maximum continuous Electrical power output",
+          "conditions": {
+            "note": "R-series table, second column = R80/80 (rated for Ti ≤ 85C)"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 80,
+          "stated_unit": "A",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 … Amplitude sinusoidal/DC continuous current A 50 80 50 70 45 15 35",
+          "vendor_term": "Amplitude sinusoidal/DC continuous current",
+          "conditions": {
+            "note": "amplitude (crest) value; R-series table, second column = R80/80"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 56.5,
+          "stated_unit": "A rms",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 … Sinusoidal continuous RMS current limit (Ic) A 35.3 56.5 35.3 49.5 32 10.6 24.7",
+          "vendor_term": "Sinusoidal continuous RMS current limit (Ic)",
+          "conditions": {
+            "note": "R-series table, second column = R80/80 (rated for Ti ≤ 85C)"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 22.2,
+          "stated_unit": "g",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "Weight without Heatsink g (oz) EtherCAT Version: 22.2 g (0.78 oz)",
+          "conditions": {
+            "note": "EtherCAT version, without heatsink; all types"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 18.6,
+          "stated_unit": "g",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "CAN Version: 18.6 g (0.66 oz)",
+          "conditions": {
+            "note": "CAN version, without heatsink; all types"
+          }
+        },
+        {
+          "key": "length_mm",
+          "value": 35,
+          "stated_unit": "mm",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "CAN Version Dimension without Heatsink mm (in) 35 x 30 x 11.5 mm",
+          "conditions": {
+            "note": "without heatsink; all types"
+          }
+        },
+        {
+          "key": "width_mm",
+          "value": 30,
+          "stated_unit": "mm",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "CAN Version Dimension without Heatsink mm (in) 35 x 30 x 11.5 mm",
+          "conditions": {
+            "note": "without heatsink; all types"
+          }
+        },
+        {
+          "key": "height_mm",
+          "value": 11.5,
+          "stated_unit": "mm",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "CAN Version Dimension without Heatsink mm (in) 35 x 30 x 11.5 mm",
+          "conditions": {
+            "note": "CAN version, without heatsink"
+          }
+        },
+        {
+          "key": "height_mm",
+          "value": 14.4,
+          "stated_unit": "mm",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "EtherCAT Version Dimension without Heatsink mm (in) 35 x 30 x 14.4 mm",
+          "conditions": {
+            "note": "EtherCAT version, without heatsink"
+          }
+        }
+      ],
+      "attributes": [
+        {
+          "key": "safety",
+          "value": "STO",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "Safety Level STO"
+        },
+        {
+          "key": "ip_rating",
+          "value": "IP00",
+          "url": "https://www.elmomc.com/product/gold-twitter/",
+          "quote": "IP IP00"
+        }
+      ],
+      "note": "Peak current is printed only as \"2 x Ic\" so it is left out. Board-level PCB-mount module."
+    },
+    {
+      "vendor": "maxon",
+      "vendor_slug": "maxon",
+      "model": "EPOS4 Compact 50/8 CAN",
+      "variant": null,
+      "kind": "servo_drive",
+      "product_url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+        "quote": "Start combination Order quantity Add to cart"
+      },
+      "interfaces": {
+        "list": [
+          "rs232",
+          "usb",
+          "can",
+          "canopen"
+        ],
+        "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+        "quote": "Interface RS232 Yes USB (full speed) Yes CAN Yes CANopen Slave"
+      },
+      "control": {
+        "list": [
+          "torque",
+          "velocity",
+          "position"
+        ],
+        "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+        "quote": "Current controller Yes (Torque) Speed controller (closed loop) Yes Position controller Yes"
+      },
+      "feedback": {
+        "list": [
+          "incremental",
+          "hall",
+          "ssi"
+        ],
+        "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+        "quote": "Digital incremental encoder (3-channel, differential) Yes Digital Hall sensors (BLDC motors) Yes SSI Absolut Encoder"
+      },
+      "motors": {
+        "list": [
+          "brushed_dc",
+          "bldc"
+        ],
+        "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+        "quote": "Designed for use with brushed DC motors with encoders and brushless EC motors (BLDC)"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 10,
+          "stated_unit": "V",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Operating voltage V cc (min.) 10 V"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 50,
+          "stated_unit": "V",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Operating voltage V cc (max.) 50 V"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 8,
+          "stated_unit": "A",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Continuous output current I cont 8 A",
+          "vendor_term": "Continuous output current I cont"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 30,
+          "stated_unit": "A",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Max. output current I max 30 A Max. time of peak output current I max 5 s",
+          "vendor_term": "Max. output current I max",
+          "conditions": {
+            "duration_s": 5
+          }
+        },
+        {
+          "key": "continuous_power_w",
+          "value": 400,
+          "stated_unit": "W",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Hall sensors and encoders up to 400 W continuous output power"
+        },
+        {
+          "key": "pwm_frequency_khz",
+          "value": 50,
+          "stated_unit": "kHz",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "PWM clock frequency of power stage 50 kHz"
+        },
+        {
+          "key": "current_loop_khz",
+          "value": 25,
+          "stated_unit": "kHz",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Sampling rate PI current controller 25 kHz"
+        },
+        {
+          "key": "velocity_loop_khz",
+          "value": 2.5,
+          "stated_unit": "kHz",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Sampling rate PI speed controller 2.5 kHz"
+        },
+        {
+          "key": "position_loop_khz",
+          "value": 2.5,
+          "stated_unit": "kHz",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Sampling rate of PI/PID position controller 2.5 kHz"
+        },
+        {
+          "key": "mass_g",
+          "value": 86,
+          "stated_unit": "g",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Mechanical data Weight 86 g"
+        },
+        {
+          "key": "length_mm",
+          "value": 59.5,
+          "stated_unit": "mm",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Dimension (length) 59.5 mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 58.5,
+          "stated_unit": "mm",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Dimension (width) 58.5 mm"
+        },
+        {
+          "key": "height_mm",
+          "value": 33,
+          "stated_unit": "mm",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Dimension (height) 33 mm"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "safety",
+          "value": "STO (not certified)",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "STO (Safe Torque Off) yes (not certified)"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 619.35,
+          "currency": "EUR",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885",
+          "quote": "Prices excluding VAT and shipping costs 1-4 €619.35",
+          "seller": "maxon",
+          "availability": "unknown",
+          "quantity": 1,
+          "note": "price per unit for 1-4 units, excluding VAT and shipping"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "manual",
+          "title": "EPOS4 Module-Compact 50/8 Hardware Reference",
+          "url": "https://www.maxongroup.com/medias/sys_master/root/9444048338974/EPOS4-Module-Compact-50-8-Hardware-Reference-En.pdf",
+          "format": "pdf",
+          "publisher": "vendor",
+          "page": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885"
+        },
+        {
+          "kind": "datasheet",
+          "title": "Catalog page (english)",
+          "url": "https://www.maxongroup.com/medias/sys_master/root/8884194803742/EN-21-506-507-508-513.pdf",
+          "format": "pdf",
+          "publisher": "vendor",
+          "page": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885"
+        },
+        {
+          "kind": "manual",
+          "title": "EPOS4 Firmware Specification",
+          "url": "https://www.maxongroup.com/medias/sys_master/root/9579215585310/EPOS4-Firmware-Specification-En.pdf",
+          "format": "pdf",
+          "publisher": "vendor",
+          "page": "https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885"
+        }
+      ]
+    },
+    {
+      "vendor": "maxon",
+      "vendor_slug": "maxon",
+      "model": "ESCON 50/5",
+      "variant": null,
+      "kind": "servo_drive",
+      "product_url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+        "quote": "NRND (Not Recommended for New Designs): These products continue to be available, but are not recommended for new projects."
+      },
+      "interfaces": {
+        "list": [
+          "pwm",
+          "analog",
+          "usb"
+        ],
+        "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+        "quote": "stop, PWM set value, RC Servo set value, fixed set value Analog inputs 2 … Interface USB (full speed) Yes"
+      },
+      "control": {
+        "list": [
+          "torque",
+          "velocity"
+        ],
+        "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+        "quote": "Current controller Yes Speed controller (open loop) Yes Speed controller (closed loop) Yes",
+        "note": "current controller = torque control"
+      },
+      "feedback": {
+        "list": [
+          "incremental",
+          "hall"
+        ],
+        "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+        "quote": "Digital incremental encoder (3-channel, differential) Yes Digital Hall sensors (BLDC motors) Yes"
+      },
+      "motors": {
+        "list": [
+          "brushed_dc",
+          "bldc"
+        ],
+        "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+        "quote": "permanent magnet-activated brushed DC motors or brushless EC motors"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 10,
+          "stated_unit": "V",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "Operating voltage V cc (min.) 10 V"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 50,
+          "stated_unit": "V",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "Operating voltage V cc (max.) 50 V"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 5,
+          "stated_unit": "A",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "Continuous output current I cont 5 A",
+          "vendor_term": "Continuous output current I cont"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 15,
+          "stated_unit": "A",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "Max. output current I max 15 A Max. time of peak output current I max 20 s",
+          "vendor_term": "Max. output current I max",
+          "conditions": {
+            "duration_s": 20
+          }
+        },
+        {
+          "key": "continuous_power_w",
+          "value": 250,
+          "stated_unit": "W",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "brushless EC motors up to approximately 250 Watts",
+          "conditions": {
+            "note": "approximate motor power class"
+          }
+        },
+        {
+          "key": "pwm_frequency_khz",
+          "value": 53.6,
+          "stated_unit": "kHz",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "PWM clock frequency of power stage 53.6 kHz"
+        },
+        {
+          "key": "current_loop_khz",
+          "value": 53.6,
+          "stated_unit": "kHz",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "Sampling rate PI current controller 53.6 kHz"
+        },
+        {
+          "key": "velocity_loop_khz",
+          "value": 5.36,
+          "stated_unit": "kHz",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "Sampling rate PI speed controller 5.36 kHz"
+        },
+        {
+          "key": "mass_g",
+          "value": 204,
+          "stated_unit": "g",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "Mechanical data Weight 204 g"
+        },
+        {
+          "key": "length_mm",
+          "value": 115,
+          "stated_unit": "mm",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "Dimension (length) 115 mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 75.5,
+          "stated_unit": "mm",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "Dimension (width) 75.5 mm"
+        },
+        {
+          "key": "height_mm",
+          "value": 24,
+          "stated_unit": "mm",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "Dimension (height) 24 mm"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 283.99,
+          "currency": "EUR",
+          "url": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510",
+          "quote": "Prices excluding VAT and shipping costs 1-4 €283.99",
+          "seller": "maxon",
+          "availability": "unknown",
+          "quantity": 1,
+          "note": "price per unit for 1-4 units, excluding VAT and shipping"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "manual",
+          "title": "ESCON 50/5 Hardware Reference",
+          "url": "https://www.maxongroup.com/medias/sys_master/root/9350561792030/409510-ESCON-50-5-Hardware-Reference-En.pdf",
+          "format": "pdf",
+          "publisher": "vendor",
+          "page": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510"
+        },
+        {
+          "kind": "datasheet",
+          "title": "Catalog page (english)",
+          "url": "https://www.maxongroup.com/medias/sys_master/root/8884130873374/EN-21-498-499-503.pdf",
+          "format": "pdf",
+          "publisher": "vendor",
+          "page": "https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510"
+        }
+      ],
+      "note": "Marked NRND (not recommended for new designs) on the maxon shop but still orderable."
+    },
+    {
+      "vendor": "Ingenia",
+      "vendor_slug": "ingenia",
+      "model": "Everest S XCR",
+      "variant": "EtherCAT",
+      "kind": "servo_drive",
+      "product_url": "https://novanta.com/robotics-automation/product/everest/",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+        "quote": "Everest S XCR EtherCAT Ready-to-use servo drive featuring EtherCAT communications. EVS-XCR-E PRODUCTION"
+      },
+      "interfaces": {
+        "list": [
+          "ethercat"
+        ],
+        "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+        "quote": "EtherCAT (EVS-XCR-E) CANopen over EtherCAT (CoE)"
+      },
+      "control": {
+        "list": [
+          "position",
+          "velocity",
+          "torque"
+        ],
+        "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+        "quote": "Control modes Cyclic Synchronous Position Cyclic Synchronous Velocity Cyclic Synchronous Current",
+        "note": "current mode = torque"
+      },
+      "feedback": {
+        "list": [
+          "hall",
+          "incremental",
+          "ssi",
+          "biss"
+        ],
+        "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+        "quote": "Supports Halls, Quadrature encoder, Dual SSI and Dual BiSS-C"
+      },
+      "motors": {
+        "list": [
+          "bldc",
+          "brushed_dc"
+        ],
+        "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+        "quote": "Supported motor types Rotary brushless (SVPWM and Trapezoidal) Rotary brushed (DC)"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 8,
+          "stated_unit": "V DC",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Minimum power supply voltage 8 V DC"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 80,
+          "stated_unit": "V DC",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Maximum absolute power supply voltage 80 V DC (continuous)"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 45,
+          "stated_unit": "A",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Maximum continuous phase current 45 A @ 60 ºC",
+          "vendor_term": "Maximum continuous phase current",
+          "conditions": {
+            "temperature_c": 60,
+            "note": "case temperature; crest value; Ingenia states currents as crest values for a 3-phase motor"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 60,
+          "stated_unit": "A",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Maximum peak phase current 60 A @ 1 sec",
+          "vendor_term": "Maximum peak phase current",
+          "conditions": {
+            "duration_s": 1,
+            "note": "crest value; Ingenia states currents as crest values for a 3-phase motor"
+          }
+        },
+        {
+          "key": "continuous_power_w",
+          "value": 3000,
+          "stated_unit": "kW",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Maximum continuous output power > 3 k W",
+          "converted": true,
+          "conditions": {
+            "note": "stated as more than 3 kW"
+          }
+        },
+        {
+          "key": "current_loop_khz",
+          "value": 50,
+          "stated_unit": "kHz",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Max. Current loop frequency (configurable) 50 kHz"
+        },
+        {
+          "key": "velocity_loop_khz",
+          "value": 25,
+          "stated_unit": "kHz",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Max. servo loops frequency (position, velocity & commutation) (configurable) 25 kHz"
+        },
+        {
+          "key": "position_loop_khz",
+          "value": 25,
+          "stated_unit": "kHz",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Max. servo loops frequency (position, velocity & commutation) (configurable) 25 kHz"
+        },
+        {
+          "key": "pwm_frequency_khz",
+          "value": 100,
+          "stated_unit": "kHz",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Power stage PWM frequency (configurable) 10 kHz, 20 kHz (default), 50 kHz & 100 kHz",
+          "conditions": {
+            "note": "maximum of the configurable steps"
+          }
+        },
+        {
+          "key": "length_mm",
+          "value": 42,
+          "stated_unit": "mm",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Horizontal dimensions 42 mm x 29 mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 29,
+          "stated_unit": "mm",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Horizontal dimensions 42 mm x 29 mm"
+        },
+        {
+          "key": "height_mm",
+          "value": 19.4,
+          "stated_unit": "mm",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Height 19.4 mm Dimensions include mating connectors"
+        },
+        {
+          "key": "mass_g",
+          "value": 31,
+          "stated_unit": "g",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Weight 31 gr"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "safety",
+          "value": "STO (SIL3 PLe)",
+          "url": "https://drives.novantamotion.com/evs-xcr/product-description",
+          "quote": "Safety Torque Off (STO SIL3 Ple) inputs",
+          "note": "manual lists STO certification as pending"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 797.9,
+          "currency": "USD",
+          "url": "https://novanta.com/robotics-automation/product/everest/",
+          "quote": "Everest XCR $797.90 Sample Price (1-9 units)",
+          "seller": "Novanta",
+          "availability": "unknown",
+          "quantity": 1,
+          "note": "sample price for 1-9 units; same price shown for the CANopen and EtherCAT tabs"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "manual",
+          "title": "Everest S XCR - Product manual",
+          "url": "https://drives.novantamotion.com/evs-xcr/everest-s-xcr-product-manual",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://novanta.com/robotics-automation/product/everest/"
+        },
+        {
+          "kind": "manual",
+          "title": "Everest S XCR - Reference manual",
+          "url": "https://drives.novantamotion.com/evs-xcr/everest-s-xcr-reference-manual",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://novanta.com/robotics-automation/product/everest/"
+        }
+      ],
+      "aliases": [
+        "Everest XCR",
+        "EVS-XCR-E"
+      ],
+      "note": "Ingenia is part of Novanta; ingeniamc.com redirects to novanta.com, and the manual is on drives.novantamotion.com. A CANopen version (EVS-XCR-C) also exists."
+    },
+    {
+      "vendor": "Ingenia",
+      "vendor_slug": "ingenia",
+      "model": "Denali XCR",
+      "variant": "EtherCAT",
+      "kind": "servo_drive",
+      "product_url": "https://novanta.com/robotics-automation/product/denali/",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://drives.novantamotion.com/denxcr/product-description",
+        "quote": "Denali XCR EtherCAT Ready-to-use servo drive featuring EtherCAT communications. DEN-XCR-E PRODUCTION"
+      },
+      "interfaces": {
+        "list": [
+          "ethercat"
+        ],
+        "url": "https://drives.novantamotion.com/denxcr/product-description",
+        "quote": "EtherCAT (DEN-XCR-E) CANopen over EtherCAT (CoE)"
+      },
+      "control": {
+        "list": [
+          "position",
+          "velocity",
+          "torque"
+        ],
+        "url": "https://drives.novantamotion.com/denxcr/product-description",
+        "quote": "Control modes Cyclic Synchronous Position Cyclic Synchronous Velocity Cyclic Synchronous Torque"
+      },
+      "feedback": {
+        "list": [
+          "hall",
+          "incremental",
+          "ssi",
+          "biss"
+        ],
+        "url": "https://drives.novantamotion.com/denxcr/product-description",
+        "quote": "Supports Halls, Quadrature encoder, SSI, and Dual BiSS-C"
+      },
+      "motors": {
+        "list": [
+          "bldc",
+          "brushed_dc"
+        ],
+        "url": "https://drives.novantamotion.com/denxcr/product-description",
+        "quote": "Supported motor types Rotary brushless (SVPWM and Trapezoidal) Rotary brushed (DC)"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 7,
+          "stated_unit": "V DC",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Minimum absolute power supply voltage 7 V DC"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 60,
+          "stated_unit": "V DC",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Maximum absolute power supply voltage 60 V DC"
+        },
+        {
+          "key": "nominal_voltage_v",
+          "value": 48,
+          "stated_unit": "V DC",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Ultra-small footprint 48 V DC , 5 A continuous"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 5,
+          "stated_unit": "A",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Maximum continuous phase current 5 A",
+          "vendor_term": "Maximum continuous phase current",
+          "conditions": {
+            "note": "at 48 V with plate under 85 ºC; crest value; Ingenia states currents as crest values for a 3-phase motor"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 10,
+          "stated_unit": "A",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Maximum peak phase current 10 A @ 1 sec",
+          "vendor_term": "Maximum peak phase current",
+          "conditions": {
+            "duration_s": 1,
+            "note": "crest value; Ingenia states currents as crest values for a 3-phase motor"
+          }
+        },
+        {
+          "key": "continuous_power_w",
+          "value": 250,
+          "stated_unit": "W",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Maximum continuous output power > 250 W",
+          "conditions": {
+            "note": "stated as more than 250 W"
+          }
+        },
+        {
+          "key": "current_loop_khz",
+          "value": 50,
+          "stated_unit": "kHz",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Maximum Current loop frequency 50 kHz"
+        },
+        {
+          "key": "velocity_loop_khz",
+          "value": 25,
+          "stated_unit": "kHz",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Maximum servo loops frequency (position, velocity & commutation) 25 kHz"
+        },
+        {
+          "key": "position_loop_khz",
+          "value": 25,
+          "stated_unit": "kHz",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Maximum servo loops frequency (position, velocity & commutation) 25 kHz"
+        },
+        {
+          "key": "pwm_frequency_khz",
+          "value": 200,
+          "stated_unit": "kHz",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Power stage PWM frequency (configurable) 20 kHz, 50 kHz (default), 100 kHz, 200 kHz",
+          "conditions": {
+            "note": "maximum of the configurable steps"
+          }
+        },
+        {
+          "key": "height_mm",
+          "value": 14.73,
+          "stated_unit": "mm",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Mechanical Specifications Dimensions 49. 8 mm x 26.50 mm x 14.73 mm"
+        },
+        {
+          "key": "mass_g",
+          "value": 25.6,
+          "stated_unit": "g",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Weight 25.6 g"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "safety",
+          "value": "STO (SIL3 PLe)",
+          "url": "https://drives.novantamotion.com/denxcr/product-description",
+          "quote": "Safety Torque Off (STO SIL3 Ple) inputs"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 625.63,
+          "currency": "USD",
+          "url": "https://novanta.com/robotics-automation/product/denali/",
+          "quote": "Denali XCR Pluggable $625.63 Sample Price (1-9 units)",
+          "seller": "Novanta",
+          "availability": "unknown",
+          "quantity": 1,
+          "note": "sample price for 1-9 units"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "manual",
+          "title": "Denali XCR - Product manual",
+          "url": "https://drives.novantamotion.com/denxcr/denali-xcr-si-product-manual",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://novanta.com/robotics-automation/product/denali/"
+        },
+        {
+          "kind": "manual",
+          "title": "Denali XCR - Reference manual",
+          "url": "https://drives.novantamotion.com/denxcr/denali-xcr-reference-manual",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://novanta.com/robotics-automation/product/denali/"
+        }
+      ],
+      "aliases": [
+        "DEN-XCR-E"
+      ],
+      "note": "Length (49.8 mm) is printed as \"49. 8 mm\" in the manual and the Novanta overview gives different outer dimensions (49.8 x 23.2 x 14 mm), so only the manual's height is kept (width printed as \"26.50 mm\" in the manual). A CANopen version (DEN-XCR-C) also exists."
+    },
+    {
+      "vendor": "Synapticon",
+      "vendor_slug": "synapticon",
+      "model": "SOMANET Circulo",
+      "variant": "7",
+      "kind": "servo_drive",
+      "product_url": "https://www.synapticon.com/en/products/somanet-circulo",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://www.synapticon.com/en/products/somanet-circulo",
+        "quote": "INTEGRATED BRAKE SYSTEM Integrated brake system (optional) with safe brake control SERVO DRIVE Servo drive with model-predictive field-oriented control and EtherCAT (CiA 402, up to 4 kHz) TO THE SHOP",
+        "note": "sold through Synapticon's online shop (link on the product page); shop page itself not readable"
+      },
+      "interfaces": {
+        "list": [
+          "ethercat"
+        ],
+        "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+        "quote": "Supported Communication Standard EtherCAT"
+      },
+      "control": {
+        "list": [
+          "foc"
+        ],
+        "url": "https://www.synapticon.com/en/products/somanet-circulo",
+        "quote": "Servo drive with model-predictive field-oriented control"
+      },
+      "feedback": {
+        "list": [
+          "incremental",
+          "biss",
+          "ssi"
+        ],
+        "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+        "quote": "Encoder port 2 1 x ABI / Fast ABI [2] / BiSS-C / SSI",
+        "note": "ABI = incremental encoder. Up to two integrated magnetic absolute encoders are optional."
+      },
+      "motors": {
+        "list": [
+          "bldc",
+          "pmsm"
+        ],
+        "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+        "quote": "Supported motors BLDC, PMSM"
+      },
+      "claims": [
+        {
+          "key": "peak_power_w",
+          "value": 750,
+          "stated_unit": "W",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "quote": "Power Specification Circulo 7 Circulo 9 Maximum peak output power 750 W 1850 W",
+          "conditions": {
+            "note": "first column = Circulo 7"
+          }
+        },
+        {
+          "key": "continuous_power_w",
+          "value": 250,
+          "stated_unit": "W",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "quote": "Power Specification Circulo 7 Circulo 9 Maximum peak output power 750 W 1850 W Maximum continuous output power 250 W 630 W",
+          "conditions": {
+            "note": "first column = Circulo 7"
+          }
+        },
+        {
+          "key": "voltage_min_v",
+          "value": 14,
+          "stated_unit": "V DC",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "quote": "Minimum supply voltage * 14 V DC",
+          "conditions": {
+            "note": "same for both sizes"
+          }
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 58,
+          "stated_unit": "V DC",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "quote": "Maximum supply voltage * 58 V DC cont.; 60 V DC peak",
+          "conditions": {
+            "note": "continuous; 60 V DC peak; same for both sizes"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 8,
+          "stated_unit": "A rms",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "quote": "Power Specification Circulo 7 Circulo 9 … Maximum continuous phase current ** 8 A rms 20 A rms",
+          "vendor_term": "Maximum continuous phase current",
+          "conditions": {
+            "note": "first column = Circulo 7"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 24,
+          "stated_unit": "A rms",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "quote": "Power Specification Circulo 7 Circulo 9 … Maximum peak phase current *** 24 A rms 60 A rms",
+          "vendor_term": "Maximum peak phase current",
+          "conditions": {
+            "note": "first column = Circulo 7"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 33.6,
+          "stated_unit": "A",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "quote": "Power Specification Circulo 7 Circulo 9 … Maximum peak phase current (sine amplitude) **** 33.6 A 84 A",
+          "vendor_term": "Maximum peak phase current (sine amplitude)",
+          "conditions": {
+            "note": "sine amplitude; first column = Circulo 7"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 92,
+          "stated_unit": "g",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "quote": "General Specification Circulo 7 Circulo 9 … Weight (without encoder rings) 92 g 133 g",
+          "conditions": {
+            "note": "without encoder rings; first column = Circulo 7"
+          }
+        },
+        {
+          "key": "width_mm",
+          "value": 72.2,
+          "stated_unit": "mm",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "quote": "General Specification Circulo 7 Circulo 9 … Inner diameter: 20 mm Outer diameter: 72.2 mm Height: 21.3 mm",
+          "conditions": {
+            "note": "outer diameter (round drive, 20 mm hollow shaft); first set = Circulo 7"
+          }
+        },
+        {
+          "key": "height_mm",
+          "value": 21.3,
+          "stated_unit": "mm",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "quote": "General Specification Circulo 7 Circulo 9 … Inner diameter: 20 mm Outer diameter: 72.2 mm Height: 21.3 mm",
+          "conditions": {
+            "note": "first set = Circulo 7"
+          }
+        }
+      ],
+      "attributes": [
+        {
+          "key": "safety",
+          "value": "STO/SBC (SIL 3, PL e)",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "quote": "Integrated safety functions STO/SBC according to SIL 3, Pl e"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "manual",
+          "title": "SOMANET Circulo technical specifications",
+          "url": "https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://doc.synapticon.com/"
+        },
+        {
+          "kind": "datasheet",
+          "title": "Circulo brochure (PDF)",
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/654e3ea81972ed5b82f7f4dc_Circulo_Brochure_EN_2023_Web.pdf",
+          "format": "pdf",
+          "publisher": "vendor",
+          "page": "https://www.synapticon.com/en/products/somanet-circulo"
+        }
+      ],
+      "note": "Ordered through Synapticon's online shop, which could not be read. Round servo drive with hollow shaft for robot joints; a safety variant (Circulo 7 SMM) adds safe motion via FSoE."
+    },
+    {
+      "vendor": "Synapticon",
+      "vendor_slug": "synapticon",
+      "model": "SOMANET Node",
+      "variant": "2000",
+      "kind": "servo_drive",
+      "product_url": "https://www.synapticon.com/en/products/somanet-node",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://www.synapticon.com/en/products/somanet-node",
+        "quote": "SOMANET Node simplifies your product design: high power density, fewer cables, and a compact drive per axis. This saves time and money. ORDER NOW",
+        "note": "sold through Synapticon's online shop; shop page itself not readable"
+      },
+      "interfaces": {
+        "list": [
+          "ethercat"
+        ],
+        "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+        "quote": "Supported Communication Standard EtherCAT"
+      },
+      "control": {
+        "list": [
+          "torque",
+          "velocity",
+          "position"
+        ],
+        "url": "https://www.synapticon.com/en/products/somanet-node",
+        "quote": "The control system uses Model Predictive Deadbeat Control to precisely regulate torque, speed, and position",
+        "note": "speed = velocity"
+      },
+      "feedback": {
+        "list": [
+          "incremental",
+          "biss",
+          "ssi"
+        ],
+        "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+        "quote": "Supported Standard Encoder Interfaces Incremental Encoder (ABI), BiSS-C, SSI"
+      },
+      "motors": {
+        "list": [
+          "pmsm",
+          "bldc"
+        ],
+        "url": "https://www.synapticon.com/en/products/somanet-node",
+        "quote": "It controls PMSM, AC synchronous, and BLDC motors up to 60 V"
+      },
+      "claims": [
+        {
+          "key": "peak_power_w",
+          "value": 2080,
+          "stated_unit": "W",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "quote": "Node Size Node 400 Node 1000 Node 2000 Maximum Peak Output Power 415 W 1040 W 2080 W",
+          "conditions": {
+            "note": "third column = Node 2000"
+          }
+        },
+        {
+          "key": "continuous_power_w",
+          "value": 1200,
+          "stated_unit": "W",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "quote": "Node Size Node 400 Node 1000 Node 2000 Maximum Peak Output Power 415 W 1040 W 2080 W Maximum Continuous Output Power* 415 W 1040 W 1,200 W",
+          "conditions": {
+            "note": "third column = Node 2000"
+          }
+        },
+        {
+          "key": "voltage_min_v",
+          "value": 10,
+          "stated_unit": "V DC",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "quote": "Minimum Supply Voltage** 10 V DC",
+          "conditions": {
+            "note": "same for all Node sizes"
+          }
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 55,
+          "stated_unit": "V DC",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "quote": "Maximum Supply Voltage** 55 V DC cont.; 60 V DC peak",
+          "conditions": {
+            "note": "continuous; 60 V DC peak; same for all Node sizes"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 36,
+          "stated_unit": "A RMS",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "quote": "Node Size Node 400 Node 1000 Node 2000 … Maximum Continuous Phase Current RMS* 13.2 A RMS 33 A RMS 36 A RMS",
+          "vendor_term": "Maximum Continuous Phase Current RMS",
+          "conditions": {
+            "note": "third column = Node 2000"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 66,
+          "stated_unit": "A RMS",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "quote": "Node Size Node 400 Node 1000 Node 2000 … Maximum Peak Phase Current RMS 13.2 A RMS 33 A RMS 66 A RMS",
+          "vendor_term": "Maximum Peak Phase Current RMS",
+          "conditions": {
+            "note": "third column = Node 2000"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 93,
+          "stated_unit": "A",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "quote": "Node Size Node 400 Node 1000 Node 2000 … Maximum Peak Phase Current (sine amplitude) *** 18.6 A 46.7 A 93 A",
+          "vendor_term": "Maximum Peak Phase Current (sine amplitude)",
+          "conditions": {
+            "note": "sine amplitude; third column = Node 2000"
+          }
+        },
+        {
+          "key": "length_mm",
+          "value": 70,
+          "stated_unit": "mm",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "quote": "Dimensions 70 x 40 x 23 mm",
+          "conditions": {
+            "note": "single value for all Node sizes"
+          }
+        },
+        {
+          "key": "width_mm",
+          "value": 40,
+          "stated_unit": "mm",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "quote": "Dimensions 70 x 40 x 23 mm",
+          "conditions": {
+            "note": "single value for all Node sizes"
+          }
+        },
+        {
+          "key": "height_mm",
+          "value": 23,
+          "stated_unit": "mm",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "quote": "Dimensions 70 x 40 x 23 mm",
+          "conditions": {
+            "note": "single value for all Node sizes"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 85,
+          "stated_unit": "g",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "quote": "Weight 85 g (incl. Heatsink)",
+          "conditions": {
+            "note": "incl. heatsink; single value for all Node sizes"
+          }
+        }
+      ],
+      "attributes": [
+        {
+          "key": "safety",
+          "value": "STO and SBC (SIL3, PLe), Node Safety variant",
+          "url": "https://www.synapticon.com/en/products/somanet-node",
+          "quote": "The SOMANET Node Safety variant offers TÜV-certified STO and SBC functions (SIL3, PLe)",
+          "note": "only in the Node Safety variant"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "manual",
+          "title": "SOMANET Node technical specifications",
+          "url": "https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://doc.synapticon.com/"
+        },
+        {
+          "kind": "datasheet",
+          "title": "Node Series brochure (PDF)",
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/654e3ea98d5a8b4dce097aa7_NodeSeries_2023_Web.pdf",
+          "format": "pdf",
+          "publisher": "vendor",
+          "page": "https://www.synapticon.com/en/products/somanet-node"
+        }
+      ],
+      "note": "Modular drive (Com + Core + Drive modules); ordered through Synapticon's online shop, which could not be read; Node 400 and Node 1000 are lower-current sizes of the same board."
+    }
+  ]
+}

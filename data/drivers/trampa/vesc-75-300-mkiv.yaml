@@ -1,0 +1,121 @@
+schema_version: 0
+id: trampa/vesc-75-300-mkiv
+vendor: Trampa Boards
+model: VESC 75/300
+variant: MkIV
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: trampaboards_com
+  quote: How many VESC 75/300 do you want? 1x 75/300 = £300+ Tax Each
+interfaces:
+  list:
+    - usb
+    - can
+    - uart
+  source: trampaboards_com
+  quote: "Communication ports: USB, CAN, UART"
+control:
+  list:
+    - foc
+  source: trampaboards_com
+  quote: "Modes: DC, BLDC, FOC (sinusoidal)"
+feedback:
+  list:
+    - incremental
+    - hall
+    - spi_encoder
+    - sin_cos
+  source: trampaboards_com
+  quote: "Supported sensors: ABI, HALL, AS5047, SIN-COS RMB29 (on COMM Port)"
+  note: ABI = incremental encoder; AS5047 = SPI magnetic encoder
+motors:
+  list:
+    - bldc
+    - brushed_dc
+  source: trampaboards_com
+  quote: "Modes: DC, BLDC, FOC (sinusoidal)"
+  note: DC mode drives brushed DC motors
+sources:
+  trampaboards_com:
+    url: https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 14
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: V
+      quote: "Voltage: 14V – 67V (Safe for 3S to 16S LiPo)."
+  voltage_max_v:
+    - value: 67
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: V
+      quote: "Voltage: 14V – 67V (Safe for 3S to 16S LiPo)."
+      conditions:
+        note: the page adds that voltage spikes may not exceed 75 V
+  continuous_current_a:
+    - value: 300
+      kind: claimed
+      source: trampaboards_com
+      vendor_term: Continuous
+      stated_unit: A
+      quote: "Current: Continuous 300A, Burst 450A."
+      conditions:
+        note: depends on mounting, ambient temperature and air/water circulation
+  peak_current_a:
+    - value: 450
+      kind: claimed
+      source: trampaboards_com
+      vendor_term: Burst
+      stated_unit: A
+      quote: "Current: Continuous 300A, Burst 450A."
+  length_mm:
+    - value: 141
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: mm
+      quote: VESC Box Length 141mm
+      conditions:
+        note: aluminium enclosure
+  width_mm:
+    - value: 82
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: mm
+      quote: VESC Box Width 82mm
+      conditions:
+        note: aluminium enclosure
+  height_mm:
+    - value: 18
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: mm
+      quote: VESC Box Height 18mm
+      conditions:
+        note: aluminium enclosure
+  mass_g:
+    - value: 516
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: g
+      quote: "Weight: 516g"
+      conditions:
+        note: as supplied with cables and connectors
+attributes:
+  firmware_license:
+    - value: GPL-3.0
+      kind: claimed
+      source: trampaboards_com
+      quote: The Open source, GPL V3 licensed VESC Firmwares will come pre-installed on the device
+prices:
+  - amount: 300
+    currency: GBP
+    source: trampaboards_com
+    quote: 1x 75/300 = £300+ Tax Each
+    quantity: 1
+    seller: Trampa Boards
+    note: excluding tax
+notes: The 75 V-class high-current original VESC sold by Trampa (current MkIV revision).

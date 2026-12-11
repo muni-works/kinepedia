@@ -1,0 +1,220 @@
+schema_version: 0
+id: odrive/odrive-s1
+vendor: ODrive Robotics
+model: ODrive S1
+variant: null
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: odriverobotics_com
+  quote: Increase quantity for ODrive S1 Add to cart
+interfaces:
+  list:
+    - usb
+    - uart
+    - step_dir
+    - analog
+    - pwm
+    - can
+  source: odriverobotics_com
+  quote: Control over USB, UART (Isolated), STEP/DIR (Isolated), Analog Voltage, PWM, and CAN
+control:
+  list:
+    - torque
+    - velocity
+    - position
+    - foc
+  source: odriverobotics_com_2
+  quote: ODrive S1 With a focus on core functionality … Precision Control - Torque, Velocity, Position & Trajectory control, with model based feed-forward, and FOC current control
+feedback:
+  list:
+    - sensorless
+    - onboard_encoder
+    - incremental
+    - hall
+    - spi_encoder
+  source: odriverobotics_com
+  quote: "Sensorless speed control … On-board magnetic encoder: MA702 Supports offboard quadrature, hall, SPI, and RS485 encoders"
+  note: quadrature = incremental; RS485 absolute encoders also supported
+motors:
+  list:
+    - bldc
+    - pmsm
+  source: odriverobotics_com
+  quote: High performance servo control of BLDC and PMAC motors
+  note: PMAC (permanent magnet AC) mapped to pmsm
+sources:
+  odriverobotics_com:
+    url: https://odriverobotics.com/shop/odrive-s1
+    type: vendor
+    retrieved: 2026-12-11
+  odriverobotics_com_2:
+    url: https://odriverobotics.com/
+    type: vendor
+    retrieved: 2026-12-11
+  docs_odriverobotics_com:
+    url: https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  axes:
+    - value: 1
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: motor
+      quote: Single-axis (controls 1 motor)
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: V
+      quote: 12-48V Operation (50.5V max)
+    - value: 12
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: V
+      quote: DC Voltage 12 16-48 50.5 V
+  voltage_max_v:
+    - value: 50.5
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: V
+      quote: 12-48V Operation (50.5V max)
+      conditions:
+        note: absolute maximum; 48 V top of operating range
+    - value: 50.5
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: V
+      quote: DC Voltage 12 16-48 50.5 V
+  continuous_current_a:
+    - value: 40
+      kind: claimed
+      source: odriverobotics_com
+      vendor_term: Continuous
+      stated_unit: A
+      quote: 40A Continuous (with heat spreader , recommended)
+      conditions:
+        note: with heat spreader plate
+    - value: 20
+      kind: claimed
+      source: docs_odriverobotics_com
+      vendor_term: Operating Motor Current
+      stated_unit: A
+      quote: Operating Motor Current 20 40 40-80 A A A Free air (T A 25°C)
+      conditions:
+        temperature_c: 25
+        note: free air
+    - value: 40
+      kind: claimed
+      source: docs_odriverobotics_com
+      vendor_term: Operating Motor Current
+      stated_unit: A
+      quote: Operating Motor Current 20 40 40-80 A A A Free air (T A 25°C) Heat spreader plate (T A 25°C)
+      conditions:
+        temperature_c: 25
+        note: heat spreader plate
+  peak_current_a:
+    - value: 80
+      kind: claimed
+      source: docs_odriverobotics_com
+      vendor_term: Operating Motor Current (Peak)
+      stated_unit: A
+      quote: Operating Motor Current 20 40 40-80 A A A Free air (T A 25°C) Heat spreader plate (T A 25°C) Peak, see below
+      conditions:
+        note: peak limit 40-80 A depends on DC bus voltage (datasheet curve)
+  continuous_power_w:
+    - value: 2000
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: kW
+      quote: with a 2kW continuous power output
+    - value: 1600
+      kind: claimed
+      source: odriverobotics_com_2
+      stated_unit: W
+      quote: ODrive S1 With a focus on core functionality … 1600W Continuous Power - Supporting 12-50V Input, including 12S Batteries
+  pwm_frequency_khz:
+    - value: 24
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: kHz
+      quote: 24kHz PWM frequency
+  current_loop_khz:
+    - value: 8
+      kind: claimed
+      source: odriverobotics_com
+      vendor_term: control loop frequency
+      stated_unit: kHz
+      quote: 8kHz control loop frequency (24kHz current control loop coming soon)
+  mass_g:
+    - value: 35
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: g
+      quote: Mass - 35g (no screw terminal) | 55g (screw terminals present)
+      conditions:
+        note: no screw terminal (ODS1)
+    - value: 55
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: g
+      quote: Mass - 35g (no screw terminal) | 55g (screw terminals present)
+      conditions:
+        note: with screw terminals (ODS1-ST)
+  length_mm:
+    - value: 66
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: mm
+      quote: Board Perimeter - 66mm x 50mm
+  width_mm:
+    - value: 50
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: mm
+      quote: Board Perimeter - 66mm x 50mm
+attributes:
+  encoder_chip:
+    - value: MA702
+      kind: claimed
+      source: odriverobotics_com
+      quote: "On-board magnetic encoder: MA702"
+  ip_rating:
+    - value: IP20
+      kind: claimed
+      source: docs_odriverobotics_com
+      quote: Ingress Protection IP20 with case
+      note: with case
+prices:
+  - amount: 149
+    currency: USD
+    source: odriverobotics_com
+    quote: Sale price $149.00 USD
+    seller: ODrive Robotics
+    availability: in_stock
+  - amount: 147
+    currency: USD
+    source: odriverobotics_com
+    quote: 10 - $ 147.00
+    quantity: 10
+    seller: ODrive Robotics
+    availability: in_stock
+    note: per-unit price at this quantity
+  - amount: 143
+    currency: USD
+    source: odriverobotics_com
+    quote: 100 - $ 143.00
+    quantity: 100
+    seller: ODrive Robotics
+    availability: in_stock
+    note: per-unit price at this quantity
+documents:
+  - kind: datasheet
+    title: ODrive S1 Datasheet
+    url: https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html
+    format: html
+    publisher: vendor
+    page: https://odriverobotics.com/shop/odrive-s1
+    retrieved: 2026-12-11
+notes: SKUs ODS1-ST (screw terminals) and ODS1 (solder pads), same price. Firmware for the current generation is closed source.

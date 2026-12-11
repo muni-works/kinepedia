@@ -1,0 +1,153 @@
+schema_version: 0
+id: elmo/gold-twitter-r80-80
+vendor: Elmo Motion Control
+model: Gold Twitter
+variant: R80/80
+kind: servo_drive
+availability:
+  status: on_sale
+  source: elmomc_com
+  quote: Click here to get a quote
+interfaces:
+  list:
+    - ethercat
+    - usb
+    - rs232
+    - can
+  source: elmomc_com
+  quote: E - EtherCAT &USB & RS232 S - CAN & RS232
+  note: "network is an ordering option: E = EtherCAT + USB + RS232, S = CAN + RS232"
+feedback:
+  list:
+    - biss
+    - hall
+    - endat
+    - incremental
+    - resolver
+    - sin_cos
+    - ssi
+  source: elmomc_com
+  quote: Feedback BISS, BOSCH, Digital Halls, EnDat 2.2/2.1, EnDat3, HIPERFACE, Hiperface DSL, INCREMENTAL, Other, PANASONIC, RESOLVER, SANYO DENKI, SIN/COS, SSI, TAMAGAWA
+motors:
+  list:
+    - brushed_dc
+    - bldc
+    - linear
+    - voice_coil
+  source: elmomc_com
+  quote: Motor Type AC SERVO MOTOR, DC BRUCH, DC BRUCHLESS, LINEAR, VOICE COIL
+  note: vendor spells DC brush / brushless as written
+sources:
+  elmomc_com:
+    url: https://www.elmomc.com/product/gold-twitter/
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: elmomc_com
+      stated_unit: VDC
+      quote: Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 Minimum supply voltage VDC 8 10 10 10 12 20 20
+      conditions:
+        note: R-series table, second column = R80/80 (rated for Ti ≤ 85C)
+  nominal_voltage_v:
+    - value: 65
+      kind: claimed
+      source: elmomc_com
+      stated_unit: VDC
+      quote: Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 Minimum supply voltage VDC 8 10 10 10 12 20 20 Nominal supply voltage VDC 48 65 85 85 115 170 170
+      conditions:
+        note: R-series table, second column = R80/80 (rated for Ti ≤ 85C)
+  voltage_max_v:
+    - value: 75
+      kind: claimed
+      source: elmomc_com
+      stated_unit: VDC
+      quote: Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 Minimum supply voltage VDC 8 10 10 10 12 20 20 Nominal supply voltage VDC 48 65 85 85 115 170 170 Maximum supply voltage VDC 55 75 95 95 135 195 195
+      conditions:
+        note: R-series table, second column = R80/80 (rated for Ti ≤ 85C)
+  continuous_power_w:
+    - value: 5000
+      kind: claimed
+      source: elmomc_com
+      vendor_term: Maximum continuous Electrical power output
+      stated_unit: kW
+      quote: Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 … Maximum continuous Electrical power output kW 2.3 5 4.0 5.6 5 2.5 5.6
+      conditions:
+        note: R-series table, second column = R80/80 (rated for Ti ≤ 85C)
+  continuous_current_a:
+    - value: 80
+      kind: claimed
+      source: elmomc_com
+      vendor_term: Amplitude sinusoidal/DC continuous current
+      stated_unit: A
+      quote: Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 … Amplitude sinusoidal/DC continuous current A 50 80 50 70 45 15 35
+      conditions:
+        note: amplitude (crest) value; R-series table, second column = R80/80
+    - value: 56.5
+      kind: claimed
+      source: elmomc_com
+      vendor_term: Sinusoidal continuous RMS current limit (Ic)
+      stated_unit: A rms
+      quote: Feature Units R50/60 R80/80 R50/100 R70/100 R45/150 R15/200 R35/200 … Sinusoidal continuous RMS current limit (Ic) A 35.3 56.5 35.3 49.5 32 10.6 24.7
+      conditions:
+        note: R-series table, second column = R80/80 (rated for Ti ≤ 85C)
+  mass_g:
+    - value: 22.2
+      kind: claimed
+      source: elmomc_com
+      stated_unit: g
+      quote: "Weight without Heatsink g (oz) EtherCAT Version: 22.2 g (0.78 oz)"
+      conditions:
+        note: EtherCAT version, without heatsink; all types
+    - value: 18.6
+      kind: claimed
+      source: elmomc_com
+      stated_unit: g
+      quote: "CAN Version: 18.6 g (0.66 oz)"
+      conditions:
+        note: CAN version, without heatsink; all types
+  length_mm:
+    - value: 35
+      kind: claimed
+      source: elmomc_com
+      stated_unit: mm
+      quote: CAN Version Dimension without Heatsink mm (in) 35 x 30 x 11.5 mm
+      conditions:
+        note: without heatsink; all types
+  width_mm:
+    - value: 30
+      kind: claimed
+      source: elmomc_com
+      stated_unit: mm
+      quote: CAN Version Dimension without Heatsink mm (in) 35 x 30 x 11.5 mm
+      conditions:
+        note: without heatsink; all types
+  height_mm:
+    - value: 11.5
+      kind: claimed
+      source: elmomc_com
+      stated_unit: mm
+      quote: CAN Version Dimension without Heatsink mm (in) 35 x 30 x 11.5 mm
+      conditions:
+        note: CAN version, without heatsink
+    - value: 14.4
+      kind: claimed
+      source: elmomc_com
+      stated_unit: mm
+      quote: EtherCAT Version Dimension without Heatsink mm (in) 35 x 30 x 14.4 mm
+      conditions:
+        note: EtherCAT version, without heatsink
+attributes:
+  safety:
+    - value: STO
+      kind: claimed
+      source: elmomc_com
+      quote: Safety Level STO
+  ip_rating:
+    - value: IP00
+      kind: claimed
+      source: elmomc_com
+      quote: IP IP00
+notes: Peak current is printed only as "2 x Ic" so it is left out. Board-level PCB-mount module.

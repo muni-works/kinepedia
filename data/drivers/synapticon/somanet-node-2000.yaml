@@ -1,0 +1,159 @@
+schema_version: 0
+id: synapticon/somanet-node-2000
+vendor: Synapticon
+model: SOMANET Node
+variant: "2000"
+kind: servo_drive
+availability:
+  status: on_sale
+  source: synapticon_com
+  quote: "SOMANET Node simplifies your product design: high power density, fewer cables, and a compact drive per axis. This saves time and money. ORDER NOW"
+interfaces:
+  list:
+    - ethercat
+  source: synapticon_com_2
+  quote: Supported Communication Standard EtherCAT
+control:
+  list:
+    - torque
+    - velocity
+    - position
+  source: synapticon_com
+  quote: The control system uses Model Predictive Deadbeat Control to precisely regulate torque, speed, and position
+  note: speed = velocity
+feedback:
+  list:
+    - incremental
+    - biss
+    - ssi
+  source: synapticon_com_2
+  quote: Supported Standard Encoder Interfaces Incremental Encoder (ABI), BiSS-C, SSI
+motors:
+  list:
+    - pmsm
+    - bldc
+  source: synapticon_com
+  quote: It controls PMSM, AC synchronous, and BLDC motors up to 60 V
+sources:
+  synapticon_com:
+    url: https://www.synapticon.com/en/products/somanet-node
+    type: vendor
+    retrieved: 2026-12-11
+  synapticon_com_2:
+    url: https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  peak_power_w:
+    - value: 2080
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: W
+      quote: Node Size Node 400 Node 1000 Node 2000 Maximum Peak Output Power 415 W 1040 W 2080 W
+      conditions:
+        note: third column = Node 2000
+  continuous_power_w:
+    - value: 1200
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: W
+      quote: Node Size Node 400 Node 1000 Node 2000 Maximum Peak Output Power 415 W 1040 W 2080 W Maximum Continuous Output Power* 415 W 1040 W 1,200 W
+      conditions:
+        note: third column = Node 2000
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: V DC
+      quote: Minimum Supply Voltage** 10 V DC
+      conditions:
+        note: same for all Node sizes
+  voltage_max_v:
+    - value: 55
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: V DC
+      quote: Maximum Supply Voltage** 55 V DC cont.; 60 V DC peak
+      conditions:
+        note: continuous; 60 V DC peak; same for all Node sizes
+  continuous_current_a:
+    - value: 36
+      kind: claimed
+      source: synapticon_com_2
+      vendor_term: Maximum Continuous Phase Current RMS
+      stated_unit: A RMS
+      quote: Node Size Node 400 Node 1000 Node 2000 … Maximum Continuous Phase Current RMS* 13.2 A RMS 33 A RMS 36 A RMS
+      conditions:
+        note: third column = Node 2000
+  peak_current_a:
+    - value: 66
+      kind: claimed
+      source: synapticon_com_2
+      vendor_term: Maximum Peak Phase Current RMS
+      stated_unit: A RMS
+      quote: Node Size Node 400 Node 1000 Node 2000 … Maximum Peak Phase Current RMS 13.2 A RMS 33 A RMS 66 A RMS
+      conditions:
+        note: third column = Node 2000
+    - value: 93
+      kind: claimed
+      source: synapticon_com_2
+      vendor_term: Maximum Peak Phase Current (sine amplitude)
+      stated_unit: A
+      quote: Node Size Node 400 Node 1000 Node 2000 … Maximum Peak Phase Current (sine amplitude) *** 18.6 A 46.7 A 93 A
+      conditions:
+        note: sine amplitude; third column = Node 2000
+  length_mm:
+    - value: 70
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: mm
+      quote: Dimensions 70 x 40 x 23 mm
+      conditions:
+        note: single value for all Node sizes
+  width_mm:
+    - value: 40
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: mm
+      quote: Dimensions 70 x 40 x 23 mm
+      conditions:
+        note: single value for all Node sizes
+  height_mm:
+    - value: 23
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: mm
+      quote: Dimensions 70 x 40 x 23 mm
+      conditions:
+        note: single value for all Node sizes
+  mass_g:
+    - value: 85
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: g
+      quote: Weight 85 g (incl. Heatsink)
+      conditions:
+        note: incl. heatsink; single value for all Node sizes
+attributes:
+  safety:
+    - value: STO and SBC (SIL3, PLe), Node Safety variant
+      kind: claimed
+      source: synapticon_com
+      quote: The SOMANET Node Safety variant offers TÜV-certified STO and SBC functions (SIL3, PLe)
+      note: only in the Node Safety variant
+documents:
+  - kind: manual
+    title: SOMANET Node technical specifications
+    url: https://www.synapticon.com/en/documentation/node/technical_specs/tech_specs_node.html
+    format: html
+    publisher: vendor
+    page: https://doc.synapticon.com/
+    retrieved: 2026-12-11
+  - kind: datasheet
+    title: Node Series brochure (PDF)
+    url: https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/654e3ea98d5a8b4dce097aa7_NodeSeries_2023_Web.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.synapticon.com/en/products/somanet-node
+    retrieved: 2026-12-11
+notes: Modular drive (Com + Core + Drive modules); ordered through Synapticon's online shop, which could not be read; Node 400 and Node 1000 are lower-current sizes of the same board.

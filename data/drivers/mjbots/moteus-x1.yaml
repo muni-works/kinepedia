@@ -1,0 +1,188 @@
+schema_version: 0
+id: mjbots/moteus-x1
+vendor: mjbots
+model: moteus-x1
+variant: null
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: mjbots_com
+  quote: Increase quantity for moteus-x1 … Add to cart
+interfaces:
+  list:
+    - can_fd
+    - uart
+  source: mjbots_com
+  quote: A bare moteus controller needs either a CAN-FD adapter or a UART
+control:
+  list:
+    - foc
+  source: mjbots_com
+  quote: 3 phase brushless FOC based control
+feedback:
+  list:
+    - onboard_encoder
+    - incremental
+    - hall
+  source: mjbots_com
+  quote: an absolute magnetic encoder … SPI, UART, GPIO, ADC, Quadrature, Hall, and I2C support
+  note: quadrature = incremental, via the auxiliary connectors
+motors:
+  list:
+    - bldc
+  source: mjbots_com
+  quote: The moteus-x1 brushless controller turns a hobby brushless motor into a high performance servo actuator
+sources:
+  mjbots_com:
+    url: https://mjbots.com/products/moteus-x1
+    type: vendor
+    retrieved: 2026-12-11
+  github_com:
+    url: https://github.com/mjbots/moteus/blob/main/docs/reference/hardware.md
+    type: vendor
+    retrieved: 2026-12-11
+  github_com_2:
+    url: https://github.com/mjbots/moteus
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: mjbots_com
+      stated_unit: V
+      quote: "Voltage Input: 10-54V (<=12S)"
+  voltage_max_v:
+    - value: 54
+      kind: claimed
+      source: mjbots_com
+      stated_unit: V
+      quote: "Voltage Input: 10-54V (<=12S)"
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: github_com
+      vendor_term: Nominal
+      stated_unit: V
+      quote: moteus-x1 | 10V | 24V | 54V (<= 12S) | 120A
+  peak_current_a:
+    - value: 120
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Peak phase current
+      stated_unit: A peak phase
+      quote: "Peak phase current: 120A"
+  continuous_current_a:
+    - value: 25
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Continuous phase current
+      stated_unit: A phase
+      quote: "Continuous phase current: 25A / 62A (w/o and w/ thermal management)"
+      conditions:
+        note: without thermal management
+    - value: 62
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Continuous phase current
+      stated_unit: A phase
+      quote: "Continuous phase current: 25A / 62A (w/o and w/ thermal management)"
+      conditions:
+        note: with thermal management (fan or heat spreader)
+  peak_power_w:
+    - value: 1300
+      kind: claimed
+      source: mjbots_com
+      stated_unit: kW
+      quote: "Peak Electrical Power: 1.3kW @ 36V"
+      conditions:
+        voltage_v: 36
+    - value: 1000
+      kind: claimed
+      source: github_com
+      stated_unit: W
+      quote: moteus-x1 | <= 36V 1000W
+      conditions:
+        voltage_v: 36
+        note: at default 15 kHz PWM; derates linearly to 500 W at >= 44 V
+  mass_g:
+    - value: 23.7
+      kind: claimed
+      source: mjbots_com
+      stated_unit: g
+      quote: "Mass: 23.7g"
+  current_loop_khz:
+    - value: 30
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Control rate
+      stated_unit: kHz
+      quote: "Control rate: 15-30kHz"
+  pwm_frequency_khz:
+    - value: 60
+      kind: claimed
+      source: mjbots_com
+      stated_unit: kHz
+      quote: "PWM switching rate: 15-60kHz"
+  length_mm:
+    - value: 56
+      kind: claimed
+      source: mjbots_com
+      stated_unit: mm
+      quote: "Dimensions: 56x56x10mm"
+  width_mm:
+    - value: 56
+      kind: claimed
+      source: mjbots_com
+      stated_unit: mm
+      quote: "Dimensions: 56x56x10mm"
+  height_mm:
+    - value: 10
+      kind: claimed
+      source: mjbots_com
+      stated_unit: mm
+      quote: "Dimensions: 56x56x10mm"
+attributes:
+  firmware_license:
+    - value: Apache 2.0
+      kind: claimed
+      source: mjbots_com
+      quote: Open source firmware (Apache 2.0)
+  hardware_license:
+    - value: Apache 2.0
+      kind: claimed
+      source: github_com_2
+      quote: x1/ - PCB design for moteus-x1 … All files contained in this repository, unless otherwise noted, are available under an Apache 2.0 License
+      note: PCB design files in the moteus repository
+prices:
+  - amount: 175
+    currency: USD
+    source: mjbots_com
+    quote: Sale price $175.00 USD
+    seller: mjbots
+    availability: in_stock
+  - amount: 165
+    currency: USD
+    source: mjbots_com
+    quote: Unit Price 10 - 99 $165.00
+    quantity: 10
+    seller: mjbots
+    availability: in_stock
+    note: per-unit price for 10-99
+  - amount: 155
+    currency: USD
+    source: mjbots_com
+    quote: 100 - $155.00
+    quantity: 100
+    seller: mjbots
+    availability: in_stock
+    note: per-unit price for 100+
+documents:
+  - kind: repository
+    title: mjbots/moteus
+    url: https://github.com/mjbots/moteus
+    format: repository
+    publisher: vendor
+    page: https://mjbots.com/products/moteus-x1
+    retrieved: 2026-12-11
+notes: Product page gives 1.3 kW peak electrical power at 36 V; the repository hardware reference gives 1000 W at the default PWM rate.

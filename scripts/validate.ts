@@ -296,6 +296,50 @@ for (const file of teleopFiles) {
 }
 if (teleopFiles.length) console.log(`${teleopFiles.length - teleopFailures}/${teleopFiles.length} teleop files valid`);
 
+// motor driver records (servo drives, BLDC/FOC boards): schema check, id matches path, every source
+// referenced and every reference known, and a drive's actuator, robot or hand on record
+const driverDir = join(root, "data", "drivers");
+const validateDriver = ajv.compile(JSON.parse(readFileSync(join(root, "schema", "driver.schema.json"), "utf8")));
+const driverFiles = process.argv[2] ? [] : (() => {
+  try {
+    return yamlFiles(driverDir);
+  } catch {
+    return [];
+  }
+})();
+const driverIds = new Set(driverFiles.map((f) => relative(driverDir, f).replace(/\.yaml$/, "")));
+let driverFailures = 0;
+for (const file of driverFiles) {
+  type Q = { source: string; quote: string };
+  type D = { id: string; sources: Record<string, unknown>; availability: Q; specs?: Record<string, Claim[]>; attributes?: Record<string, Claim[]>; prices?: { source: string }[]; drives?: (Q & { actuator?: string; robot?: string; hand?: string })[] } & Partial<Record<"interfaces" | "control" | "feedback" | "motors", Q>>;
+  const doc = parse(readFileSync(file, "utf8")) as D;
+  const errors = validateDriver(doc) ? [] : (validateDriver.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
+  if (!errors.length) {
+    const expected = relative(driverDir, file).replace(/\.yaml$/, "");
+    if (doc.id !== expected) errors.push(`id "${doc.id}" does not match path (expected "${expected}")`);
+    const known = new Set(Object.keys(doc.sources));
+    const used = new Set<string>();
+    const ref = (k: string, where: string) => (used.add(k), known.has(k) || errors.push(`${where}: unknown source "${k}"`));
+    ref(doc.availability.source, "availability");
+    for (const k of ["interfaces", "control", "feedback", "motors"] as const) if (doc[k]) ref(doc[k]!.source, k);
+    for (const group of ["specs", "attributes"] as const) for (const [k, cs] of Object.entries(doc[group] ?? {})) cs.forEach((c, i) => (ref(c.source, `${group}.${k}[${i}]`), c.kind === "claimed" && !c.quote && errors.push(`${group}.${k}[${i}]: claimed value needs a quote`)));
+    (doc.prices ?? []).forEach((p, i) => ref(p.source, `prices[${i}]`));
+    (doc.drives ?? []).forEach((x, i) => {
+      ref(x.source, `drives[${i}]`);
+      if (x.actuator && !actuatorIds.has(x.actuator)) errors.push(`drives[${i}]: unknown actuator "${x.actuator}"`);
+      if (x.robot && !robotSlugs.has(x.robot)) errors.push(`drives[${i}]: no robot record for "${x.robot}"`);
+      if (x.hand && !handIds.has(x.hand)) errors.push(`drives[${i}]: unknown hand "${x.hand}"`);
+    });
+    for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
+  }
+  if (errors.length) {
+    driverFailures++;
+    console.error(`✗ ${relative(root, file)}`);
+    for (const error of errors) console.error(`    ${error}`);
+  }
+}
+if (driverFiles.length) console.log(`${driverFiles.length - driverFailures}/${driverFiles.length} driver files valid`);
+
 // bill of materials graphs (docs/graph.md): schema check, the file sits at its robot's id, every
 // edge joins nodes of the kinds its relation allows, every source is used, no inferred edge is
 // published, a component's parts are on its robot's record, and every edge's quote is in its
@@ -454,6 +498,7 @@ const ids = {
   robot: new Set(robotFiles.map((f) => relative(robotDir, f).replace(/\.yaml$/, ""))),
   actuator: new Set(files.map((f) => relative(dataDir, f).replace(/\.yaml$/, ""))),
   hand: handIds,
+  driver: driverIds,
   vendor: new Set(vendorFiles.map((f) => relative(vendorDir, f).replace(/\.yaml$/, ""))),
 } as Record<string, Set<string>>;
 type Ev = { date: string; kind: string; id: string; type: string };
@@ -484,4 +529,4 @@ events.forEach(({ at, e }, i) => {
 });
 if (historyFiles.length) console.log(`${events.length - historyErrors}/${events.length} change log events valid`);
 
-if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || handFailures > 0 || teleopFailures > 0 || graphFailures > 0 || historyErrors > 0) process.exit(1);
+if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || handFailures > 0 || teleopFailures > 0 || driverFailures > 0 || graphFailures > 0 || historyErrors > 0) process.exit(1);

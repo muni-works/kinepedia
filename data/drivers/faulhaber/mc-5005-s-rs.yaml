@@ -1,0 +1,104 @@
+schema_version: 0
+id: faulhaber/mc-5005-s-rs
+vendor: FAULHABER
+model: MC 5005 S
+variant: RS
+kind: servo_drive
+availability:
+  status: on_sale
+  source: faulhaber_com
+  quote: Available. Delivery time on request.
+interfaces:
+  list:
+    - rs232
+    - usb
+  source: faulhaber_com_2
+  quote: MC 5005 S RS RS232 / USB RS232
+control:
+  list:
+    - position
+    - velocity
+    - torque
+  source: faulhaber_com_2
+  quote: position-, speed- and torque control via analog setpoint or voltage controller
+feedback:
+  list:
+    - absolute
+    - ssi
+    - incremental
+    - hall
+  source: faulhaber_com_2
+  quote: "Supported sensor systems: absolute encoders (AES or SSI), incre…mental encoders (optical or magnetic), Hall sensors (digital or"
+motors:
+  list:
+    - bldc
+    - brushed_dc
+    - linear
+  source: faulhaber_com_2
+  quote: Control of brushless, DC- and linear motors
+sources:
+  faulhaber_com:
+    url: https://www.faulhaber.com/en/products/series/mc-5005-s/
+    type: vendor
+    retrieved: 2026-12-11
+  faulhaber_com_2:
+    url: https://www.faulhaber.com/fileadmin/Import/Media/EN_MC5005S_DFF.pdf
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: faulhaber_com
+      vendor_term: Supply voltage
+      stated_unit: V DC
+      quote: "Supply voltage: U P 12 ... 50 V DC"
+      conditions:
+        note: electronics supply UP; motor supply Umot is 0 ... 50 V DC
+  voltage_max_v:
+    - value: 50
+      kind: claimed
+      source: faulhaber_com
+      vendor_term: Power supply motor
+      stated_unit: V DC
+      quote: "Power supply motor: U mot 0 ... 50 V DC"
+  continuous_current_a:
+    - value: 5
+      kind: claimed
+      source: faulhaber_com
+      vendor_term: Max. continuous output current
+      stated_unit: A
+      quote: "Max. continuous output current: I cont 5 A"
+  peak_current_a:
+    - value: 15
+      kind: claimed
+      source: faulhaber_com
+      vendor_term: Max. peak output current
+      stated_unit: A
+      quote: "Max. peak output current: I max 15 A"
+      conditions:
+        note: "datasheet footnote: S2 mode for max. 60s"
+  pwm_frequency_khz:
+    - value: 100
+      kind: claimed
+      source: faulhaber_com
+      vendor_term: PWM switching frequency
+      stated_unit: kHz
+      quote: "PWM switching frequency: f PWM 100 kHz"
+  mass_g:
+    - value: 230
+      kind: claimed
+      source: faulhaber_com_2
+      stated_unit: g
+      quote: "RS / CO: 230 ET: 270"
+      conditions:
+        note: RS and CO variants 230 g; ET 270 g
+documents:
+  - kind: datasheet
+    title: MC 5005 S datasheet
+    url: https://www.faulhaber.com/fileadmin/Import/Media/EN_MC5005S_DFF.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.faulhaber.com/en/products/drive-electronics/motion-controllers/
+    retrieved: 2026-12-11
+notes: "RS variant (Part No. 6500.01666): RS232 fieldbus, USB for configuration. CO (CANopen) and ET (EtherCAT) variants differ in bus."

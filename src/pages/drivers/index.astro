@@ -1,0 +1,57 @@
+---
+// Every motor driver, on the table-page template (as /hands/): title, filter bar, chart, then the
+// table. Rows and facets come from lib/tables. No score: currents are shown as each source states
+// them, and the unit it wrote (A rms, A peak) is on each value's hover.
+import GuidesAbout from "../../components/learn/GuidesAbout.astro";
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import FilterBar from "../../components/kit/FilterBar.astro";
+import DataTable from "../../components/kit/DataTable.astro";
+import CompareTray from "../../components/kit/CompareTray.astro";
+import UrlFilters from "../../components/tables/UrlFilters.astro";
+import TableChart from "../../components/tables/TableChart.astro";
+import { drivers } from "../../lib/drivers";
+import { DRIVER_COLUMNS, DRIVER_FACETS, DRIVER_METRICS, DRIVER_SORT, DRIVER_SORTS, driverPoints, driverRows, driverTiles } from "../../lib/tables";
+
+const rows = driverRows();
+const ranges = DRIVER_FACETS.filter((f) => f.kind === "range").map((f) => f.key);
+---
+
+<Base section="drivers" crumbs={["Drivers"]} title="Motor drivers" description={`${drivers.length} motor drivers, from open-source FOC boards to industrial servo drives: voltage, continuous and peak current, buses, control loops, price and the actuators and robots they run, each with a source.`}>
+  <PageTitle title="Motor drivers" lede="The boards and drives between a robot's computer and its motors: open-source FOC boards and industrial servo drives, with their voltage, current, buses, loop rates, price and what they run." />
+
+  <div class="tp-filters">
+    <FilterBar for="drivers" noun="drivers" placeholder="name or vendor" facets={DRIVER_FACETS} sorts={DRIVER_SORTS} sort={DRIVER_SORT} />
+    <UrlFilters for="drivers" facets={DRIVER_FACETS} sort={DRIVER_SORT} />
+  </div>
+
+  <div class="tp-band">
+    <TableChart table="drivers" kind="driver" points={driverPoints(rows)} metrics={DRIVER_METRICS} x="peak" y="price" tiles={driverTiles()} noun="motor drivers" ranges={ranges} />
+  </div>
+
+  <div class="tp-table">
+    <DataTable id="drivers" label="Motor drivers" compare columns={DRIVER_COLUMNS} rows={rows} sort={DRIVER_SORT} />
+    <CompareTray for="drivers" kind="driver" />
+  </div>
+  <p class="k-lbl tp-note">Currents are per axis and as each source states them: some makers give A rms, others A peak, so hover a value for its unit before comparing two. Drivers built into an actuator are on the actuator's page, not here.</p>
+  <GuidesAbout path={Astro.url.pathname} />
+</Base>
+
+<style>
+  .tp-filters {
+    margin-top: 28px;
+  }
+  .tp-band {
+    margin-top: 16px;
+  }
+  .tp-table {
+    margin-top: 20px;
+  }
+  .tp-note {
+    margin-top: 12px;
+    max-width: 72ch;
+  }
+  .tp-table :global(td.v a) {
+    text-decoration: none;
+  }
+</style>

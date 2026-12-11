@@ -7,7 +7,8 @@ import { ROBOT_SPECS } from "./kit";
 import { AVAILABILITY_LABEL } from "./robots";
 import { STOCK } from "./product";
 import { HAND_SPECS, handName, hands } from "./hands";
-import { actuatorHref, handHref, robotHref, vendorHref } from "./routes";
+import { DRIVER_SPECS, driverName, drivers } from "./drivers";
+import { actuatorHref, driverHref, handHref, robotHref, vendorHref } from "./routes";
 import type { HistoryEvent, Kind, Value, Url } from "../../scripts/history-core";
 import { pageUrls } from "./pages";
 
@@ -33,6 +34,7 @@ export const newest = (list: HistoryEvent[] = events) => list.map((e, i) => ({ e
 const robotName = new Map(robotRecords.map((r) => [r.id, `${shortVendor(r.vendor)} ${r.model}${r.variant ? ` ${r.variant}` : ""}`]));
 const actuatorName = new Map(actuators.map((a) => [a.id, `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`]));
 const handNames = new Map(hands.map((h) => [h.id, handName(h)]));
+const driverNames = new Map(drivers.map((d) => [d.id, driverName(d)]));
 const vendorName = new Map(vendors.map((v) => [v.slug, shortVendor(v.name)]));
 
 /** the record's name and page; no page for a record no longer on record */
@@ -40,10 +42,11 @@ export const recordOf = (kind: Kind, id: string): { name: string; href?: string 
   if (kind === "robot") return robotName.has(id) ? { name: robotName.get(id)!, href: robotHref(id.replace("/", "-")) } : { name: id };
   if (kind === "actuator") return actuatorName.has(id) ? { name: actuatorName.get(id)!, href: actuatorHref(id) } : { name: id };
   if (kind === "hand") return handNames.has(id) ? { name: handNames.get(id)!, href: handHref(id) } : { name: id };
+  if (kind === "driver") return driverNames.has(id) ? { name: driverNames.get(id)!, href: driverHref(id) } : { name: id };
   return vendorName.has(id) ? { name: vendorName.get(id)!, href: vendorHref(id) } : { name: id };
 };
 
-export const KIND_LABEL: Record<Kind, string> = { robot: "robot", actuator: "actuator", hand: "hand", vendor: "vendor" };
+export const KIND_LABEL: Record<Kind, string> = { robot: "robot", actuator: "actuator", hand: "hand", driver: "driver", vendor: "vendor" };
 export const TYPE_LABEL: Record<HistoryEvent["type"], string> = { "record-added": "new record", "record-removed": "record removed", added: "added", changed: "changed", removed: "removed" };
 
 // ---- the fact an event names ----
@@ -59,8 +62,8 @@ const host = (u: string) => {
     return u;
   }
 };
-const LIST_LABEL: Record<string, string> = { actuators: "Actuator", chips: "Chip", sensors: "Sensor", models: "Model", software: "Software", used_in: "Used in", hands: "Hand", "facts.product_lines": "Product line", prices: "Price", stock: "Stock" };
-const FACT_LABEL: Record<string, string> = { availability: "Availability", transmission: "Drive", drive: "Drive", "facts.legal_name": "Legal name", "facts.parent": "Parent", "facts.headquarters": "Headquarters", "facts.founded": "Founded" };
+const LIST_LABEL: Record<string, string> = { actuators: "Actuator", chips: "Chip", sensors: "Sensor", models: "Model", software: "Software", used_in: "Used in", hands: "Hand", drives: "Drives", "facts.product_lines": "Product line", prices: "Price", stock: "Stock" };
+const FACT_LABEL: Record<string, string> = { availability: "Availability", transmission: "Drive", drive: "Drive", interfaces: "Bus", control: "Control", feedback: "Feedback", motors: "Motors", "facts.legal_name": "Legal name", "facts.parent": "Parent", "facts.headquarters": "Headquarters", "facts.founded": "Founded" };
 
 /** the group a path belongs to, for the table's filter: spec, price, stock, … */
 export const fieldGroup = (path?: string) => {
@@ -72,6 +75,8 @@ export const fieldGroup = (path?: string) => {
   if (path.startsWith("used_in[")) return "used in";
   if (path.startsWith("actuators[")) return "actuators";
   if (path.startsWith("hands[")) return "hands";
+  if (path.startsWith("drives[")) return "drives";
+  if (path === "interfaces" || path === "control" || path === "feedback" || path === "motors") return "spec";
   return "on board";
 };
 
@@ -79,6 +84,7 @@ export const fieldGroup = (path?: string) => {
 const specOf = (kind: Kind, key: string) => {
   if (kind === "robot" && ROBOT_SPECS[key]) return ROBOT_SPECS[key];
   if (kind === "hand" && HAND_SPECS[key]) return { label: HAND_SPECS[key].label, unit: HAND_SPECS[key].unit, scale: undefined };
+  if (kind === "driver" && DRIVER_SPECS[key]) return { label: DRIVER_SPECS[key].label, unit: DRIVER_SPECS[key].unit, scale: undefined };
   if (SPECS[key]) return { label: SPECS[key].label, unit: SPECS[key].unit, scale: undefined };
   return { label: words(key.replace(/_(nm|kg|mm|v|a|w|rpm|h|wh|m_s|g)$/, "")), unit: "", scale: undefined };
 };

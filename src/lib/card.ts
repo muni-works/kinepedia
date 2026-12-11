@@ -6,9 +6,10 @@ import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_WORD } from "./robots";
 import { vendors, vendorRecords, parts, actuators, vendorSlug, shortVendor } from "./data";
 import { PART_KINDS, robotsOf } from "./parts";
 import { TAG_ICON } from "./tags";
-import { actuatorHref, handHref, robotHref, vendorHref, partHref } from "./routes";
+import { actuatorHref, driverHref, handHref, robotHref, vendorHref, partHref } from "./routes";
+import { drivers, driverName, spec as driverSpec, voltText, busLabels as driverBuses, DRIVER_KIND_LABEL, DRIVER_KIND_ICON, type Driver } from "./drivers";
 import { hands, handName, spec as handSpec, forcePerKg, HAND_KIND_LABEL, HAND_KIND_ICON, type Hand } from "./hands";
-import { robotPic, handPic, onWhite, fills, backdrop } from "./pics";
+import { robotPic, handPic, driverPic, onWhite, fills, backdrop } from "./pics";
 import { topTorque, headline, torqueDensity } from "./headline";
 import { tagsOf } from "./tags";
 import { roundText } from "./round";
@@ -136,6 +137,33 @@ const handPreview = (h: Hand): Preview => {
   };
 };
 
+const driverPreview = (d: Driver): Preview => {
+  const v = (k: string) => driverSpec(d, k);
+  const price = lowestPrice(d.prices);
+  const pic = driverPic(d.id);
+  const blend = !!pic && onWhite(pic);
+  const cover = !!pic && fills(pic);
+  const volt = voltText(d);
+  const cont = v("continuous_current_a");
+  const peak = v("peak_current_a");
+  const buses = driverBuses(d);
+  return {
+    title: driverName(d),
+    photo: pic ? { src: pic.src, blend, cover, ground: blend || cover ? undefined : backdrop(pic, STAGE) } : null,
+    stage: true,
+    specs: [
+      { k: "Price, from", v: price ? money(price.amount, price.currency) : "", u: "" },
+      { k: "Voltage", v: volt ?? "", u: volt ? "V" : "" },
+      cont ? { k: "Continuous current", v: roundText(cont.value), u: "A" } : { k: "Peak current", v: peak ? roundText(peak.value) : "", u: peak ? "A" : "" },
+      { k: "Bus", v: buses.slice(0, 3).join(", "), u: "" },
+    ],
+    tags: [
+      { label: DRIVER_KIND_LABEL[d.kind] ?? d.kind, icon: DRIVER_KIND_ICON[d.kind], box: 16 },
+      { label: AVAILABILITY_WORD[d.availability.status] ?? d.availability.status },
+    ],
+  };
+};
+
 const vendorPreview = (v: (typeof vendors)[number]): Preview => {
   const facts = vendorRecords[v.slug]?.facts;
   const based = facts?.headquarters?.[0]?.value;
@@ -144,6 +172,7 @@ const vendorPreview = (v: (typeof vendors)[number]): Preview => {
   const built = robots.filter((r) => r.vendor === v.slug).length;
   const handsMade = hands.filter((h) => h.id.split("/")[0] === v.slug).length;
   const gear = teleop.filter((t) => t.id.split("/")[0] === v.slug).length;
+  const driversMade = drivers.filter((d) => d.id.split("/")[0] === v.slug).length;
   return {
     title: englishName(v.name),
     photo: null,
@@ -154,7 +183,7 @@ const vendorPreview = (v: (typeof vendors)[number]): Preview => {
       { k: "Actuators", v: made ? String(made) : "", u: "" },
       { k: "Robots", v: built ? String(built) : "", u: "" },
     ],
-    tags: [made && "actuators", built && "robots", handsMade && "hands", gear && "teleop"].filter((x): x is string => !!x).map((label) => ({ label })),
+    tags: [made && "actuators", built && "robots", handsMade && "hands", driversMade && "drivers", gear && "teleop"].filter((x): x is string => !!x).map((label) => ({ label })),
   };
 };
 
@@ -201,6 +230,7 @@ export const allPreviews = (): Record<string, Preview> =>
     ...actuators.map((a) => [actuatorHref(a.id), actuatorPreview(cardData(a))] as const),
     ...robots.filter((r) => r.record).map((r) => [robotHref(r.slug), robotPreview(r)] as const),
     ...hands.map((h) => [handHref(h.id), handPreview(h)] as const),
+    ...drivers.map((d) => [driverHref(d.id), driverPreview(d)] as const),
     ...vendors.map((v) => [vendorHref(v.slug), vendorPreview(v)] as const),
     ...parts.map((p) => [partHref(p.id), partPreview(p)] as const),
     ...teleop.map((t) => [teleopHref(t.id), teleopPreview(t)] as const),

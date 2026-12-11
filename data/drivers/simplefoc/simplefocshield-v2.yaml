@@ -1,0 +1,44 @@
+schema_version: 0
+id: simplefoc/simplefocshield-v2
+vendor: Simple FOC
+model: SimpleFOCShield
+variant: v2
+kind: bldc_controller
+availability:
+  status: open_source
+  source: docs_simplefoc_com
+  quote: Here is a quick guide how to fabricate the Arduino Simple FOC Shield version V2.0.4
+sources:
+  docs_simplefoc_com:
+    url: https://docs.simplefoc.com/arduino_simplefoc_shield_fabrication_v2
+    type: vendor
+    retrieved: 2026-12-11
+  simplefoc_com:
+    url: https://www.simplefoc.com/shop
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_max_v:
+    - value: 35
+      kind: claimed
+      source: docs_simplefoc_com
+      stated_unit: V
+      quote: Pullup config simplified - Max input voltage 35V
+      conditions:
+        note: v2.0.4 release
+prices:
+  - amount: 20
+    currency: EUR
+    source: simplefoc_com
+    quote: Simple FOC Shield v2 € 20.00 Out of Stock
+    seller: Simple FOC shop
+    availability: out_of_stock
+documents:
+  - kind: repository
+    title: simplefoc/Arduino-SimpleFOCShield
+    url: https://github.com/simplefoc/Arduino-SimpleFOCShield
+    format: repository
+    publisher: vendor
+    page: https://docs.simplefoc.com/arduino_simplefoc_shield_fabrication_v2
+    retrieved: 2026-12-11
+notes: L6234-based shield with INA240 in-line current sensing (2021). Listed under older boards and out of stock in the Simple FOC shop; fabrication files are published. Current and size figures appear only in a multi-version comparison table, so they are left out.

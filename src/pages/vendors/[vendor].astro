@@ -18,9 +18,10 @@ import { actuators, vendors, vendorSlug, vendorRecords, type Actuator } from "..
 import { topTorque, torqueDensity } from "../../lib/headline";
 import { roundText } from "../../lib/round";
 import { lowestUsd, money } from "../../lib/price";
-import { ACTUATOR_COLUMNS, ACTUATOR_SORT, actuatorRows, HAND_COLUMNS, HAND_SORT, handRows } from "../../lib/tables";
+import { ACTUATOR_COLUMNS, ACTUATOR_SORT, actuatorRows, HAND_COLUMNS, HAND_SORT, handRows, DRIVER_COLUMNS, DRIVER_SORT, driverRows } from "../../lib/tables";
 import { handsOf } from "../../lib/hands";
-import { HANDS, handHref } from "../../lib/routes";
+import { driversOf } from "../../lib/drivers";
+import { HANDS, handHref, DRIVERS, driverHref } from "../../lib/routes";
 import { ACTUATORS, actuatorHref, compareHref, ROBOTS, robotHref, VENDORS } from "../../lib/routes";
 import { robotsOf } from "../../lib/robots";
 import { namedSuppliers } from "../../lib/graph";
@@ -45,9 +46,11 @@ const { slug, name, items } = Astro.props;
 const record = vendorRecords[slug];
 const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
 const ownHands = handsOf(slug);
+// the motor drivers it makes (lib/drivers)
+const ownDrivers = driversOf(slug);
 // the gloves, leader arms and headsets it makes (lib/teleop)
 const gear = teleopOf(slug);
-const makes = [items.length && plural(items.length, "actuator"), robotsOf(slug).length && plural(robotsOf(slug).length, "robot"), ownHands.length && plural(ownHands.length, "hand"), gear.length && plural(gear.length, "teleop device")].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1");
+const makes = [items.length && plural(items.length, "actuator"), robotsOf(slug).length && plural(robotsOf(slug).length, "robot"), ownHands.length && plural(ownHands.length, "hand"), ownDrivers.length && plural(ownDrivers.length, "motor driver"), gear.length && plural(gear.length, "teleop device")].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1");
 
 // robots, cheapest first; those with no dollar price after, by name
 const robots = [...robotsOf(slug)].sort((x, y) => {
@@ -120,6 +123,7 @@ const tops = items.map((a) => topTorque(a)?.value).filter((v): v is number => v 
 const usd = items.map((a) => lowestUsd(a.prices)).filter((v): v is number => v !== undefined);
 const dollars = (n: number) => money(n, "USD");
 const handUsd = ownHands.map((h) => lowestUsd(h.prices)).filter((v): v is number => v !== undefined);
+const driverUsd = ownDrivers.map((d) => lowestUsd(d.prices)).filter((v): v is number => v !== undefined);
 const gearUsd = teleopOf(slug).map((t) => lowestUsd(t.prices)).filter((v): v is number => v !== undefined);
 const facts: KeySpec[] = [
   { label: "Headquarters", value: fact("headquarters") },
@@ -127,7 +131,7 @@ const facts: KeySpec[] = [
   { label: "Robots", value: robots.length ? String(robots.length) : null, note: range(robotUsd, dollars)?.replace("–", " to ") ?? undefined, href: robots.length ? "#robots" : undefined },
   { label: "Actuators", value: items.length ? String(items.length) : null, note: items.length ? `${usd.length} with a price` : undefined, href: items.length ? "#actuators" : undefined },
   // a vendor's actuator cells when it makes actuators or nothing else on record; its hand and teleop cells when it makes those
-  ...(items.length || (!ownHands.length && !gear.length)
+  ...(items.length || (!ownHands.length && !gear.length && !ownDrivers.length)
     ? [
         { label: "Top torque", value: range(tops, roundText), unit: "N·m" },
         { label: "Actuator price, from", value: range(usd, dollars) },
@@ -137,6 +141,12 @@ const facts: KeySpec[] = [
     ? [
         { label: "Hands", value: String(ownHands.length), href: "#hands" },
         { label: "Hand price, from", value: range(handUsd, dollars) },
+      ]
+    : []),
+  ...(ownDrivers.length
+    ? [
+        { label: "Drivers", value: String(ownDrivers.length), href: "#drivers" },
+        { label: "Driver price, from", value: range(driverUsd, dollars) },
       ]
     : []),
   ...(gear.length && !items.length
@@ -161,7 +171,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
 ---
 
 <Base section="vendors" edit={`data/vendors/${slug}.yaml`} crumbs={[{ label: "Vendors", href: VENDORS }, name]} title={`${name}: ${makes}`} description={`${name}: ${makes} with sourced specs, prices and photos.`}>
-  <PageTitle title={name} lede={record?.summary ?? vendorSummary(name, items.length, robotsOf(slug).length, gear.length)}>
+  <PageTitle title={name} lede={record?.summary ?? vendorSummary(name, items.length, robotsOf(slug).length, gear.length, ownHands.length, ownDrivers.length)}>
     {
       links.map((l) => (
         <a slot="actions" class="k-btn" href={l.url} rel="noopener" title={l.url}>
@@ -249,6 +259,16 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
     )
   }
   {
+    ownDrivers.length > 0 && (
+      <>
+        <Section title="Motor drivers" id="drivers" link={{ label: "All drivers →", href: DRIVERS }} />
+        <div class="table">
+          <DataTable id="vendor-drivers" label={`${name} motor drivers`} sort={DRIVER_SORT} columns={DRIVER_COLUMNS.filter((c) => c.key !== "vendor")} rows={driverRows(ownDrivers)} />
+        </div>
+      </>
+    )
+  }
+  {
     gear.length > 0 && (
       <>
         <Section title="Teleop" id="teleop" note="gloves, leader arms and headsets for driving robots" link={{ label: "All teleop →", href: TELEOP }} />
@@ -259,7 +279,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
     )
   }
 
-  <GuidesAbout path={Astro.url.pathname} also={[[...robots.map((r) => robotHref(r.slug)), ...items.map((a) => actuatorHref(a.id)), ...ownHands.map((h) => handHref(h.id)), ...gear.map((t) => teleopHref(t.id))], [...(robots.length ? [ROBOTS] : []), ...(items.length ? [ACTUATORS] : []), ...(ownHands.length ? [HANDS] : []), ...(gear.length ? [TELEOP] : [])]]} />
+  <GuidesAbout path={Astro.url.pathname} also={[[...robots.map((r) => robotHref(r.slug)), ...items.map((a) => actuatorHref(a.id)), ...ownHands.map((h) => handHref(h.id)), ...ownDrivers.map((d) => driverHref(d.id)), ...gear.map((t) => teleopHref(t.id))], [...(robots.length ? [ROBOTS] : []), ...(items.length ? [ACTUATORS] : []), ...(ownHands.length ? [HANDS] : []), ...(ownDrivers.length ? [DRIVERS] : []), ...(gear.length ? [TELEOP] : [])]]} />
   <History kind="vendor" id={slug} />
 
   <div class="meta">

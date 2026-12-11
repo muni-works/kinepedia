@@ -1,0 +1,82 @@
+---
+// Up to four motor drivers side by side, on the shared compare sheet (components/Compare.astro).
+// The columns' data: the lowest listed price, every spec on the driver datasheet (headline values,
+// as the driver's page prints them) and its buses, control and feedback. Only rows where more or
+// less is plainly better mark a best; currents are shown with the unit each source states, and
+// never marked best.
+import Compare from "../../../components/Compare.astro";
+import { shortVendor } from "../../../lib/data";
+import { drivers, driverModel, driverName, spec, statedUnit, busLabels, controlLabels, feedbackLabels, openSource, DRIVER_SPECS, DRIVER_SPEC_GROUPS, DRIVER_KIND_LABEL, type Driver } from "../../../lib/drivers";
+import { AVAILABILITY_LABEL } from "../../../lib/robots";
+import { fmt } from "../../../lib/headline";
+import { lowestPrice, lowestUsd, money } from "../../../lib/price";
+import { compareDriversHref, compareHref, driverHref } from "../../../lib/routes";
+import { driverPhoto } from "../../../lib/driver-photos";
+
+const MAX = 4;
+// no best current: one source states A rms, another A peak, so the larger number may not be the larger current
+const BETTER: Record<string, "max" | "min"> = { price: "min", voltage_max_v: "max", continuous_power_w: "max", peak_power_w: "max", current_loop_khz: "max", velocity_loop_khz: "max", position_loop_khz: "max", mass_g: "min" };
+const specRows = DRIVER_SPEC_GROUPS.flatMap((g) => g.keys.map((k) => ({ key: k, group: g.title })));
+
+const data = drivers.map((d) => {
+  const price = lowestPrice(d.prices);
+  const v: Record<string, { text: string; raw: number; note?: string }> = {};
+  if (price) v.price = { text: money(price.amount, price.currency), raw: price.currency === "USD" ? price.amount : NaN };
+  for (const { key } of specRows) {
+    const x = spec(d, key);
+    const s = DRIVER_SPECS[key];
+    if (x) v[key] = { text: `${fmt(x.value)}${s.unit ? ` ${s.unit}` : ""}`, raw: x.value, note: key.endsWith("_current_a") ? statedUnit(d, key) : undefined };
+  }
+  const words = (k: string, xs: string[]) => xs.length && (v[k] = { text: xs.join(", "), raw: NaN });
+  words("bus", busLabels(d));
+  words("control", controlLabels(d));
+  words("feedback", feedbackLabels(d));
+  const open = openSource(d);
+  if (open) v.open = { text: open, raw: NaN };
+  return {
+    id: d.id,
+    href: driverHref(d.id),
+    vendor: shortVendor(d.vendor),
+    model: driverModel(d),
+    variant: null,
+    photo: driverPhoto(d.id)?.src ?? null,
+    tags: [DRIVER_KIND_LABEL[d.kind] ?? d.kind, AVAILABILITY_LABEL[d.availability.status] ?? d.availability.status],
+    v,
+  };
+});
+const rows = [
+  { key: "price", label: "Price, from", group: "Headline" },
+  { key: "bus", label: "Bus", group: "Headline" },
+  { key: "control", label: "Control", group: "Headline" },
+  { key: "feedback", label: "Feedback", group: "Headline" },
+  { key: "open", label: "Open source", group: "Headline" },
+  ...specRows.map((r) => ({ key: r.key, label: DRIVER_SPECS[r.key].label, group: r.group })),
+].filter((r) => r.key === "price" || data.some((d) => d.v[r.key]));
+
+// comparisons to start from, each worked out from the records
+const of = (pred: (d: Driver) => boolean) => drivers.filter(pred);
+const top3 = (xs: Driver[], score: (x: Driver) => number | null | undefined, dir: 1 | -1) =>
+  xs.filter((x) => score(x) != null).sort((x, y) => dir * (score(x)! - score(y)!)).slice(0, 3);
+const boards = of((d) => d.kind === "bldc_controller");
+const MATCHUPS = [
+  { title: "Lowest-priced BLDC controller boards", items: top3(boards, (d) => lowestUsd(d.prices), 1) },
+  { title: "Open-source boards", items: top3(of((d) => !!openSource(d)), (d) => lowestUsd(d.prices), 1) },
+  { title: "Most peak current", items: top3(drivers, (d) => spec(d, "peak_current_a")?.value, -1) },
+  { title: "Servo drives", items: top3(of((d) => d.kind === "servo_drive"), (d) => spec(d, "mass_g")?.value, 1) },
+].filter((m) => m.items.length >= 2);
+---
+
+<Compare
+  title="Compare motor drivers"
+  description="Put motor drivers side by side: price, voltage, continuous and peak current, buses, control loops and every sourced spec."
+  lede="Up to four motor drivers, side by side. Currents are as each source states them: check A rms against A peak on the driver's page. The link keeps your picks."
+  noun="driver"
+  home={compareDriversHref()}
+  other={{ label: "Compare actuators →", href: compareHref() }}
+  data={data}
+  rows={rows}
+  better={BETTER}
+  max={MAX}
+  summary={["price", "voltage_max_v", "peak_current_a"]}
+  matchups={MATCHUPS.map((m) => ({ title: m.title, href: compareDriversHref(m.items.map((d) => d.id)), names: m.items.map(driverName) }))}
+/>

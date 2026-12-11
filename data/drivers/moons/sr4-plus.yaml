@@ -1,0 +1,70 @@
+schema_version: 0
+id: moons/sr4-plus
+vendor: MOONS'
+model: SR4-Plus
+variant: null
+kind: stepper_driver
+availability:
+  status: on_sale
+  source: moons_com_cn
+  quote: 添加至购物车 添加到购物车
+interfaces:
+  list:
+    - step_dir
+  source: moons_com_cn
+  quote: 控制模式 脉冲/方向
+motors:
+  list:
+    - stepper
+  source: moons_com_cn
+  quote: 两相直流步进电机驱动
+sources:
+  moons_com_cn:
+    url: https://www.moons.com.cn/p/sr-stepper-drives/sr4-plus-000004696351000504
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: moons_com_cn
+      vendor_term: 电源电压
+      stated_unit: VDC
+      quote: 电源电压 24-48 VDC
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: moons_com_cn
+      vendor_term: 电源电压
+      stated_unit: VDC
+      quote: 电源电压 24-48 VDC
+  continuous_current_a:
+    - value: 4.5
+      kind: claimed
+      source: moons_com_cn
+      vendor_term: 输出电流
+      stated_unit: A
+      quote: 输出电流 A 1-4.5
+      conditions:
+        note: output current setting range 1–4.5 A; the page does not say rms or peak
+  mass_g:
+    - value: 400
+      kind: claimed
+      source: moons_com_cn
+      vendor_term: 重量
+      stated_unit: kg
+      quote: 重量 kg 0.4
+attributes:
+  ip_rating:
+    - value: IP20
+      kind: claimed
+      source: moons_com_cn
+      quote: IP 等级 IP20
+prices:
+  - amount: 429
+    currency: CNY
+    source: moons_com_cn
+    quote: "价格(未税): CNY 429.0"
+    seller: MOONS'
+    note: excluding tax
+notes: Two-phase pulse/direction stepper drive with no encoder feedback ("不支持编码器反馈"). Datasheet PDFs sit under /medias/, which robots.txt disallows.

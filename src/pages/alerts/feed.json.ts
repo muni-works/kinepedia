@@ -36,6 +36,9 @@ export const GET: APIRoute = () => {
     const n = (seen.get(line) ?? 0) + 1;
     seen.set(line, n);
     if (e.date < from) continue;
+    // motor drivers can't be watched yet (worker/core.ts knows no "driver" kind or table), so their
+    // events stay out of the feed rather than fall into another kind's table
+    if (e.kind === "driver") continue;
     const key = createHash("sha256").update(n > 1 ? `${line}#${n}` : line).digest("hex").slice(0, 20);
     const rec = recordOf(e.kind, e.id);
     const tableName = e.kind === "robot" ? "robots" : e.kind === "actuator" ? "actuators" : e.kind === "hand" ? "hands" : "vendors";

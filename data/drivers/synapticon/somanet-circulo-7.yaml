@@ -1,0 +1,148 @@
+schema_version: 0
+id: synapticon/somanet-circulo-7
+vendor: Synapticon
+model: SOMANET Circulo
+variant: "7"
+kind: servo_drive
+availability:
+  status: on_sale
+  source: synapticon_com
+  quote: INTEGRATED BRAKE SYSTEM Integrated brake system (optional) with safe brake control SERVO DRIVE Servo drive with model-predictive field-oriented control and EtherCAT (CiA 402, up to 4 kHz) TO THE SHOP
+interfaces:
+  list:
+    - ethercat
+  source: synapticon_com_2
+  quote: Supported Communication Standard EtherCAT
+control:
+  list:
+    - foc
+  source: synapticon_com
+  quote: Servo drive with model-predictive field-oriented control
+feedback:
+  list:
+    - incremental
+    - biss
+    - ssi
+  source: synapticon_com_2
+  quote: Encoder port 2 1 x ABI / Fast ABI [2] / BiSS-C / SSI
+  note: ABI = incremental encoder. Up to two integrated magnetic absolute encoders are optional.
+motors:
+  list:
+    - bldc
+    - pmsm
+  source: synapticon_com_2
+  quote: Supported motors BLDC, PMSM
+sources:
+  synapticon_com:
+    url: https://www.synapticon.com/en/products/somanet-circulo
+    type: vendor
+    retrieved: 2026-12-11
+  synapticon_com_2:
+    url: https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  peak_power_w:
+    - value: 750
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: W
+      quote: Power Specification Circulo 7 Circulo 9 Maximum peak output power 750 W 1850 W
+      conditions:
+        note: first column = Circulo 7
+  continuous_power_w:
+    - value: 250
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: W
+      quote: Power Specification Circulo 7 Circulo 9 Maximum peak output power 750 W 1850 W Maximum continuous output power 250 W 630 W
+      conditions:
+        note: first column = Circulo 7
+  voltage_min_v:
+    - value: 14
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: V DC
+      quote: Minimum supply voltage * 14 V DC
+      conditions:
+        note: same for both sizes
+  voltage_max_v:
+    - value: 58
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: V DC
+      quote: Maximum supply voltage * 58 V DC cont.; 60 V DC peak
+      conditions:
+        note: continuous; 60 V DC peak; same for both sizes
+  continuous_current_a:
+    - value: 8
+      kind: claimed
+      source: synapticon_com_2
+      vendor_term: Maximum continuous phase current
+      stated_unit: A rms
+      quote: Power Specification Circulo 7 Circulo 9 … Maximum continuous phase current ** 8 A rms 20 A rms
+      conditions:
+        note: first column = Circulo 7
+  peak_current_a:
+    - value: 24
+      kind: claimed
+      source: synapticon_com_2
+      vendor_term: Maximum peak phase current
+      stated_unit: A rms
+      quote: Power Specification Circulo 7 Circulo 9 … Maximum peak phase current *** 24 A rms 60 A rms
+      conditions:
+        note: first column = Circulo 7
+    - value: 33.6
+      kind: claimed
+      source: synapticon_com_2
+      vendor_term: Maximum peak phase current (sine amplitude)
+      stated_unit: A
+      quote: Power Specification Circulo 7 Circulo 9 … Maximum peak phase current (sine amplitude) **** 33.6 A 84 A
+      conditions:
+        note: sine amplitude; first column = Circulo 7
+  mass_g:
+    - value: 92
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: g
+      quote: General Specification Circulo 7 Circulo 9 … Weight (without encoder rings) 92 g 133 g
+      conditions:
+        note: without encoder rings; first column = Circulo 7
+  width_mm:
+    - value: 72.2
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: mm
+      quote: "General Specification Circulo 7 Circulo 9 … Inner diameter: 20 mm Outer diameter: 72.2 mm Height: 21.3 mm"
+      conditions:
+        note: outer diameter (round drive, 20 mm hollow shaft); first set = Circulo 7
+  height_mm:
+    - value: 21.3
+      kind: claimed
+      source: synapticon_com_2
+      stated_unit: mm
+      quote: "General Specification Circulo 7 Circulo 9 … Inner diameter: 20 mm Outer diameter: 72.2 mm Height: 21.3 mm"
+      conditions:
+        note: first set = Circulo 7
+attributes:
+  safety:
+    - value: STO/SBC (SIL 3, PL e)
+      kind: claimed
+      source: synapticon_com_2
+      quote: Integrated safety functions STO/SBC according to SIL 3, Pl e
+documents:
+  - kind: manual
+    title: SOMANET Circulo technical specifications
+    url: https://www.synapticon.com/en/documentation/circulo/technical_specs/tech_specs_circulo.html
+    format: html
+    publisher: vendor
+    page: https://doc.synapticon.com/
+    retrieved: 2026-12-11
+  - kind: datasheet
+    title: Circulo brochure (PDF)
+    url: https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/654e3ea81972ed5b82f7f4dc_Circulo_Brochure_EN_2023_Web.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.synapticon.com/en/products/somanet-circulo
+    retrieved: 2026-12-11
+notes: Ordered through Synapticon's online shop, which could not be read. Round servo drive with hollow shaft for robot joints; a safety variant (Circulo 7 SMM) adds safe motion via FSoE.

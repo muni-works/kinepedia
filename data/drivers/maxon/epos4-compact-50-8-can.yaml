@@ -1,0 +1,163 @@
+schema_version: 0
+id: maxon/epos4-compact-50-8-can
+vendor: maxon
+model: EPOS4 Compact 50/8 CAN
+variant: null
+kind: servo_drive
+availability:
+  status: on_sale
+  source: maxongroup_com
+  quote: Start combination Order quantity Add to cart
+interfaces:
+  list:
+    - rs232
+    - usb
+    - can
+    - canopen
+  source: maxongroup_com
+  quote: Interface RS232 Yes USB (full speed) Yes CAN Yes CANopen Slave
+control:
+  list:
+    - torque
+    - velocity
+    - position
+  source: maxongroup_com
+  quote: Current controller Yes (Torque) Speed controller (closed loop) Yes Position controller Yes
+feedback:
+  list:
+    - incremental
+    - hall
+    - ssi
+  source: maxongroup_com
+  quote: Digital incremental encoder (3-channel, differential) Yes Digital Hall sensors (BLDC motors) Yes SSI Absolut Encoder
+motors:
+  list:
+    - brushed_dc
+    - bldc
+  source: maxongroup_com
+  quote: Designed for use with brushed DC motors with encoders and brushless EC motors (BLDC)
+sources:
+  maxongroup_com:
+    url: https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: V
+      quote: Operating voltage V cc (min.) 10 V
+  voltage_max_v:
+    - value: 50
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: V
+      quote: Operating voltage V cc (max.) 50 V
+  continuous_current_a:
+    - value: 8
+      kind: claimed
+      source: maxongroup_com
+      vendor_term: Continuous output current I cont
+      stated_unit: A
+      quote: Continuous output current I cont 8 A
+  peak_current_a:
+    - value: 30
+      kind: claimed
+      source: maxongroup_com
+      vendor_term: Max. output current I max
+      stated_unit: A
+      quote: Max. output current I max 30 A Max. time of peak output current I max 5 s
+      conditions:
+        duration_s: 5
+  continuous_power_w:
+    - value: 400
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: W
+      quote: Hall sensors and encoders up to 400 W continuous output power
+  pwm_frequency_khz:
+    - value: 50
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: kHz
+      quote: PWM clock frequency of power stage 50 kHz
+  current_loop_khz:
+    - value: 25
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: kHz
+      quote: Sampling rate PI current controller 25 kHz
+  velocity_loop_khz:
+    - value: 2.5
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: kHz
+      quote: Sampling rate PI speed controller 2.5 kHz
+  position_loop_khz:
+    - value: 2.5
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: kHz
+      quote: Sampling rate of PI/PID position controller 2.5 kHz
+  mass_g:
+    - value: 86
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: g
+      quote: Mechanical data Weight 86 g
+  length_mm:
+    - value: 59.5
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: mm
+      quote: Dimension (length) 59.5 mm
+  width_mm:
+    - value: 58.5
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: mm
+      quote: Dimension (width) 58.5 mm
+  height_mm:
+    - value: 33
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: mm
+      quote: Dimension (height) 33 mm
+attributes:
+  safety:
+    - value: STO (not certified)
+      kind: claimed
+      source: maxongroup_com
+      quote: STO (Safe Torque Off) yes (not certified)
+prices:
+  - amount: 619.35
+    currency: EUR
+    source: maxongroup_com
+    quote: Prices excluding VAT and shipping costs 1-4 €619.35
+    quantity: 1
+    seller: maxon
+    availability: unknown
+    note: price per unit for 1-4 units, excluding VAT and shipping
+documents:
+  - kind: manual
+    title: EPOS4 Module-Compact 50/8 Hardware Reference
+    url: https://www.maxongroup.com/medias/sys_master/root/9444048338974/EPOS4-Module-Compact-50-8-Hardware-Reference-En.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885
+    retrieved: 2026-12-11
+  - kind: datasheet
+    title: Catalog page (english)
+    url: https://www.maxongroup.com/medias/sys_master/root/8884194803742/EN-21-506-507-508-513.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885
+    retrieved: 2026-12-11
+  - kind: manual
+    title: EPOS4 Firmware Specification
+    url: https://www.maxongroup.com/medias/sys_master/root/9579215585310/EPOS4-Firmware-Specification-En.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.maxongroup.com/maxon/view/product/control/Positionierung/520885
+    retrieved: 2026-12-11

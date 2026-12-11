@@ -1,0 +1,72 @@
+schema_version: 0
+id: simplefoc/simplefocshield-v4-1
+vendor: Simple FOC
+model: SimpleFOCShield
+variant: v4.1
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: docs_simplefoc_com
+  quote: "Order the finished and tested board : available from Makerfabs and from our shop"
+control:
+  list:
+    - foc
+  source: docs_simplefoc_com
+  quote: intended for low and mid-power FOC applications
+feedback:
+  list:
+    - incremental
+    - hall
+  source: docs_simplefoc_com
+  quote: Encoder/Hall sensors interface
+  note: the board also has a 6-pin SPI connector for magnetic sensors
+motors:
+  list:
+    - bldc
+    - stepper
+  source: docs_simplefoc_com
+  quote: Brushless DC (BLDC) motor and Stepper driver board
+sources:
+  docs_simplefoc_com:
+    url: https://docs.simplefoc.com/arduino_simplefoc_shield_showcase
+    type: vendor
+    retrieved: 2026-12-11
+  github_com:
+    url: https://github.com/simplefoc/Arduino-SimpleFOCShield
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  continuous_current_a:
+    - value: 5
+      kind: claimed
+      source: docs_simplefoc_com
+      stated_unit: A
+      quote: up to 5A continuous and 8A peak
+  peak_current_a:
+    - value: 8
+      kind: claimed
+      source: docs_simplefoc_com
+      stated_unit: A
+      quote: up to 5A continuous and 8A peak
+  voltage_max_v:
+    - value: 35
+      kind: claimed
+      source: docs_simplefoc_com
+      stated_unit: V
+      quote: "Max input voltage : 35V"
+attributes:
+  hardware_license:
+    - value: MIT
+      kind: claimed
+      source: github_com
+      quote: "License: MIT"
+      note: badge on the board's GitHub repository (v4.1 README)
+documents:
+  - kind: repository
+    title: simplefoc/Arduino-SimpleFOCShield
+    url: https://github.com/simplefoc/Arduino-SimpleFOCShield
+    format: repository
+    publisher: vendor
+    page: https://docs.simplefoc.com/arduino_simplefoc_shield_showcase
+    retrieved: 2026-12-11
+notes: Arduino-UNO-header shield with a DRV8316 stage and INA240 in-line current sensing; stackable for two motors. Current revision; v2 is a separate record.

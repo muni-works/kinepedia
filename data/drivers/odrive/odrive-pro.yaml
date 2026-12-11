@@ -1,0 +1,231 @@
+schema_version: 0
+id: odrive/odrive-pro
+vendor: ODrive Robotics
+model: ODrive Pro
+variant: null
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: odriverobotics_com
+  quote: Increase quantity for ODrive Pro Add to cart
+interfaces:
+  list:
+    - usb
+    - uart
+    - step_dir
+    - analog
+    - pwm
+    - can
+  source: odriverobotics_com
+  quote: Control over USB, UART (Isolated), STEP/DIR (Isolated), Analog Voltage, PWM (Isolated), and CAN (Isolated)
+control:
+  list:
+    - torque
+    - velocity
+    - position
+    - foc
+  source: odriverobotics_com_2
+  quote: ODrive Pro The benchmark in precision motor control … Precision Control - Torque, Velocity, Position & Trajectory control, with model based feed-forward, and FOC current control
+feedback:
+  list:
+    - sensorless
+    - onboard_encoder
+    - incremental
+    - hall
+    - spi_encoder
+    - ssi
+    - biss
+  source: odriverobotics_com
+  quote: "Sensorless speed control … On-board magnetic encoder: MA702 Supports offboard quadrature, hall, SPI, SSI, and RS485 encoders. Experimental BiSS-C support"
+  note: BiSS-C support is experimental; quadrature = incremental
+motors:
+  list:
+    - bldc
+    - pmsm
+    - ac_induction
+  source: odriverobotics_com
+  quote: High performance servo control of BLDC, PMAC, and ACIM motors
+  note: PMAC mapped to pmsm, ACIM to ac_induction
+sources:
+  odriverobotics_com:
+    url: https://odriverobotics.com/shop/odrive-pro
+    type: vendor
+    retrieved: 2026-12-11
+  odriverobotics_com_2:
+    url: https://odriverobotics.com/
+    type: vendor
+    retrieved: 2026-12-11
+  docs_odriverobotics_com:
+    url: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  axes:
+    - value: 1
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: motor
+      quote: Single-axis (controls 1 motor)
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: V
+      quote: 12-56V Operation (58V max)
+  voltage_max_v:
+    - value: 58
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: V
+      quote: 12-56V Operation (58V max)
+      conditions:
+        note: absolute maximum; 56 V top of operating range
+  continuous_current_a:
+    - value: 70
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: A
+      quote: Up to 70A continuous, 100A peak current with heatsink and fan
+      conditions:
+        note: with heatsink and fan
+    - value: 20
+      kind: claimed
+      source: docs_odriverobotics_com
+      vendor_term: Operating Motor Current
+      stated_unit: A
+      quote: Operating Motor Current 20 80 100 A A A Free air (T A 25°C)
+      conditions:
+        temperature_c: 25
+        note: free air
+    - value: 80
+      kind: claimed
+      source: docs_odriverobotics_com
+      vendor_term: Operating Motor Current
+      stated_unit: A
+      quote: Operating Motor Current 20 80 100 A A A Free air (T A 25°C) Active cooling (T A 25°C)
+      conditions:
+        temperature_c: 25
+        note: active cooling
+  peak_current_a:
+    - value: 100
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: A
+      quote: Up to 70A continuous, 100A peak current with heatsink and fan
+    - value: 100
+      kind: claimed
+      source: docs_odriverobotics_com
+      vendor_term: Operating Motor Current (Peak)
+      stated_unit: A
+      quote: Operating Motor Current 20 80 100 A A A Free air (T A 25°C) Active cooling (T A 25°C) Peak (3 second max)
+      conditions:
+        duration_s: 3
+  continuous_power_w:
+    - value: 3000
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: kW
+      quote: Up to 5kW peak, 3kW continuous power with appropriate cooling
+  peak_power_w:
+    - value: 5000
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: kW
+      quote: Up to 5kW peak, 3kW continuous power with appropriate cooling
+  pwm_frequency_khz:
+    - value: 24
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: kHz
+      quote: 24kHz PWM frequency - 48kHz motor ripple current frequency
+  current_loop_khz:
+    - value: 8
+      kind: claimed
+      source: odriverobotics_com
+      vendor_term: control loop frequency
+      stated_unit: kHz
+      quote: 8kHz control loop frequency (24kHz current control loop coming soon)
+  mass_g:
+    - value: 32
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: g
+      quote: Mass 140 72 32 g Full Case Heat Spreader Bare Board
+      conditions:
+        note: bare board
+    - value: 72
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: g
+      quote: Mass 140 72 32 g Full Case Heat Spreader Bare Board
+      conditions:
+        note: with heat spreader
+    - value: 140
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: g
+      quote: Mass 140 72 32 g Full Case Heat Spreader Bare Board
+      conditions:
+        note: full case
+  width_mm:
+    - value: 51
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: mm
+      quote: Width Length Height 51 64 17.5 mm
+  length_mm:
+    - value: 64
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: mm
+      quote: Width Length Height 51 64 17.5 mm
+  height_mm:
+    - value: 17.5
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: mm
+      quote: Width Length Height 51 64 17.5 mm
+attributes:
+  encoder_chip:
+    - value: MA702
+      kind: claimed
+      source: odriverobotics_com
+      quote: "On-board magnetic encoder: MA702"
+  ip_rating:
+    - value: IP20
+      kind: claimed
+      source: docs_odriverobotics_com
+      quote: Ingress Protection IP20 with case
+      note: with case
+prices:
+  - amount: 229
+    currency: USD
+    source: odriverobotics_com
+    quote: Sale price $229.00 USD
+    seller: ODrive Robotics
+    availability: in_stock
+  - amount: 219
+    currency: USD
+    source: odriverobotics_com
+    quote: 10 - $ 219.00
+    quantity: 10
+    seller: ODrive Robotics
+    availability: in_stock
+    note: per-unit price at this quantity
+  - amount: 209
+    currency: USD
+    source: odriverobotics_com
+    quote: 100 - $ 209.00
+    quantity: 100
+    seller: ODrive Robotics
+    availability: in_stock
+    note: per-unit price at this quantity
+documents:
+  - kind: datasheet
+    title: ODrive Pro Datasheet
+    url: https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html
+    format: html
+    publisher: vendor
+    page: https://odriverobotics.com/shop/odrive-pro
+    retrieved: 2026-12-11
+notes: SKUs ODv44-ST (screw terminal) and ODv44 (solder pads). Shop page lists 70 A continuous with heatsink and fan; datasheet lists 80 A with active cooling. Shop page mass (35/55 g) matches the S1 and was not used; datasheet masses kept. No brake resistor driver.

@@ -1,0 +1,72 @@
+schema_version: 0
+id: moons/m2dc-10d5r
+vendor: MOONS'
+model: M2DC-10D5R
+variant: null
+kind: servo_drive
+availability:
+  status: on_sale
+  source: moons_com_cn
+  quote: 添加至购物车 申请报价
+interfaces:
+  list:
+    - analog
+    - modbus_rtu
+    - rs485
+  source: moons_com_cn
+  quote: 支持脉冲位置控制、模拟量控制、速度模式、转矩模式，支持SCL语言通讯，支持Q编程，支持Modbus RTU总线，匹配200W、400W、300W、550W直流伺服电机，带RS-485通讯接口
+control:
+  list:
+    - position
+    - velocity
+    - torque
+  source: moons_com_cn
+  quote: 支持脉冲位置控制、模拟量控制、速度模式、转矩模式
+sources:
+  moons_com_cn:
+    url: https://www.moons.com.cn/p/m2dc-series-servo-drives/m2dc-10d5r-000004696351002295
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 20
+      kind: claimed
+      source: moons_com_cn
+      vendor_term: 电源电压
+      stated_unit: VDC
+      quote: 电源电压 20-60 VDC
+  voltage_max_v:
+    - value: 60
+      kind: claimed
+      source: moons_com_cn
+      vendor_term: 电源电压
+      stated_unit: VDC
+      quote: 电源电压 20-60 VDC
+  continuous_current_a:
+    - value: 10
+      kind: claimed
+      source: moons_com_cn
+      vendor_term: 连续电流
+      stated_unit: A
+      quote: 连续电流 A 10
+  peak_current_a:
+    - value: 30
+      kind: claimed
+      source: moons_com_cn
+      vendor_term: 瞬时电流
+      stated_unit: A
+      quote: 瞬时电流 A 30
+  mass_g:
+    - value: 590
+      kind: claimed
+      source: moons_com_cn
+      vendor_term: 重量
+      stated_unit: kg
+      quote: 重量 kg 0.59
+attributes:
+  safety:
+    - value: STO supported
+      kind: claimed
+      source: moons_com_cn
+      quote: 内置再生电阻20W STO 支持
+notes: Low-voltage DC-input servo drive aimed at AGVs, for MOONS' 200–550 W DC servo motors. No drive price is shown (the ¥ amounts on the page are cables). Datasheet PDFs sit under /medias/, which robots.txt disallows.

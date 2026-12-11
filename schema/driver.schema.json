@@ -1,0 +1,689 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kinepedia.com/schema/driver.schema.json",
+  "title": "Driver",
+  "description": "One standalone motor driver SKU: a servo drive, a BLDC/FOC controller board, a stepper or brushed DC driver. Drivers built into an actuator belong to the actuator record, not here. Each variant (a different current rating, voltage class or bus) is its own record. Same provenance rules as actuators and hands: every value is a claim with a source and a verbatim quote.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "vendor",
+    "model",
+    "kind",
+    "availability",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 0
+    },
+    "id": {
+      "description": "<vendor-slug>/<model-slug>; must match the file path under data/drivers/. The page is /drivers/<id>/.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "vendor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Model name exactly as the vendor writes it."
+    },
+    "variant": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "servo_drive",
+        "bldc_controller",
+        "stepper_driver",
+        "dc_driver"
+      ],
+      "description": "servo_drive: an industrial servo drive, boxed or board-level, for servo motors in closed loop. bldc_controller: a BLDC/PMSM controller board of the kind robot builders use (field-oriented control, often open source). stepper_driver: drives stepper motors. dc_driver: drives brushed DC motors."
+    },
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source",
+        "quote"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "on_sale",
+            "preorder",
+            "announced",
+            "discontinued",
+            "open_source",
+            "research"
+          ],
+          "description": "on_sale: can be ordered for delivery now. preorder: a deposit or order is taken for later delivery. announced: shown but not yet orderable. open_source: designs published for anyone to build. research: built for a study and not offered."
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
+    },
+    "interfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "list",
+        "source",
+        "quote"
+      ],
+      "description": "Command and data buses the driver takes, as a source names them.",
+      "properties": {
+        "list": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "can",
+              "can_fd",
+              "canopen",
+              "ethercat",
+              "rs485",
+              "rs232",
+              "modbus_rtu",
+              "ethernet",
+              "ethernet_ip",
+              "profinet",
+              "uart",
+              "usb",
+              "spi",
+              "i2c",
+              "step_dir",
+              "pwm",
+              "analog",
+              "io"
+            ]
+          }
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "list",
+        "source",
+        "quote"
+      ],
+      "description": "Control modes and commutation, as a source names them. foc: field-oriented control; trapezoidal: six-step block commutation.",
+      "properties": {
+        "list": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "foc",
+              "trapezoidal",
+              "torque",
+              "velocity",
+              "position",
+              "impedance",
+              "voltage"
+            ]
+          }
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "list",
+        "source",
+        "quote"
+      ],
+      "description": "Motor feedback the driver reads, as a source names it. onboard_encoder: an encoder chip on the board itself, read through the motor's magnet.",
+      "properties": {
+        "list": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "hall",
+              "incremental",
+              "absolute",
+              "onboard_encoder",
+              "spi_encoder",
+              "biss",
+              "ssi",
+              "endat",
+              "sin_cos",
+              "resolver",
+              "sensorless"
+            ]
+          }
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "motors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "list",
+        "source",
+        "quote"
+      ],
+      "description": "Motor types the driver runs, as a source names them.",
+      "properties": {
+        "list": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "bldc",
+              "pmsm",
+              "brushed_dc",
+              "stepper",
+              "voice_coil",
+              "linear",
+              "ac_induction"
+            ]
+          }
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "sources": {
+      "description": "Pages the values in this record were read from, keyed by a short local name.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/source"
+      }
+    },
+    "specs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "axes": {
+          "$ref": "#/definitions/claims",
+          "description": "Motors one driver runs at once"
+        },
+        "voltage_min_v": {
+          "$ref": "#/definitions/claims",
+          "description": "Lowest supply (DC bus) voltage"
+        },
+        "voltage_max_v": {
+          "$ref": "#/definitions/claims",
+          "description": "Highest supply (DC bus) voltage"
+        },
+        "nominal_voltage_v": {
+          "$ref": "#/definitions/claims",
+          "description": "Supply voltage the maker calls nominal"
+        },
+        "continuous_current_a": {
+          "$ref": "#/definitions/claims",
+          "description": "Continuous phase current, per axis. stated_unit keeps Arms or A peak"
+        },
+        "peak_current_a": {
+          "$ref": "#/definitions/claims",
+          "description": "Peak phase current, per axis, with its duration in conditions when the source gives one"
+        },
+        "continuous_power_w": {
+          "$ref": "#/definitions/claims",
+          "description": "Continuous output power"
+        },
+        "peak_power_w": {
+          "$ref": "#/definitions/claims",
+          "description": "Peak output power"
+        },
+        "current_loop_khz": {
+          "$ref": "#/definitions/claims",
+          "description": "Current (torque) loop rate"
+        },
+        "velocity_loop_khz": {
+          "$ref": "#/definitions/claims",
+          "description": "Velocity loop rate"
+        },
+        "position_loop_khz": {
+          "$ref": "#/definitions/claims",
+          "description": "Position loop rate"
+        },
+        "pwm_frequency_khz": {
+          "$ref": "#/definitions/claims",
+          "description": "PWM switching frequency"
+        },
+        "mass_g": {
+          "$ref": "#/definitions/claims",
+          "description": "Mass of the driver"
+        },
+        "length_mm": {
+          "$ref": "#/definitions/claims",
+          "description": "Length"
+        },
+        "width_mm": {
+          "$ref": "#/definitions/claims",
+          "description": "Width"
+        },
+        "height_mm": {
+          "$ref": "#/definitions/claims",
+          "description": "Height or thickness"
+        }
+      }
+    },
+    "attributes": {
+      "description": "Non-numeric facts, with the same provenance rules as specs.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hardware_license": {
+          "$ref": "#/definitions/textClaims",
+          "description": "The license the board's design files are published under"
+        },
+        "firmware_license": {
+          "$ref": "#/definitions/textClaims",
+          "description": "The license the firmware's source is published under"
+        },
+        "ip_rating": {
+          "$ref": "#/definitions/textClaims"
+        },
+        "safety": {
+          "$ref": "#/definitions/textClaims",
+          "description": "Functional safety such as Safe Torque Off, as the source states it"
+        },
+        "encoder_chip": {
+          "$ref": "#/definitions/textClaims",
+          "description": "The encoder IC on board, when there is one"
+        }
+      }
+    },
+    "prices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "amount",
+          "currency",
+          "source"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "seller": {
+            "description": "Store name as the seller presents itself.",
+            "type": "string"
+          },
+          "availability": {
+            "enum": [
+              "in_stock",
+              "out_of_stock",
+              "backorder",
+              "preorder",
+              "discontinued",
+              "unknown"
+            ]
+          },
+          "includes": {
+            "description": "What the listing includes when it is more than the bare driver.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "drives": {
+      "type": "array",
+      "description": "Actuators, robots or hands a source documents running on this driver. Only where the quote names the pairing.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "source",
+          "quote"
+        ],
+        "properties": {
+          "actuator": {
+            "type": "string",
+            "description": "An actuator id in data/actuators, when there is one."
+          },
+          "robot": {
+            "type": "string",
+            "description": "A robot page slug (routes.robotHref), when the robot has a record."
+          },
+          "hand": {
+            "type": "string",
+            "description": "A hand id in data/hands, when there is one."
+          },
+          "label": {
+            "type": "string",
+            "description": "As the source names it."
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "documents": {
+      "description": "Published documents about this driver: datasheet, manual, paper, repository, or model (CAD). Links only.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "title",
+          "url",
+          "format",
+          "publisher",
+          "retrieved"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "datasheet",
+              "manual",
+              "paper",
+              "repository",
+              "model"
+            ]
+          },
+          "title": {
+            "description": "The document's own title, as written on it or on its link.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Direct link to the document.",
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "format": {
+            "enum": [
+              "pdf",
+              "html",
+              "repository",
+              "urdf",
+              "mjcf",
+              "step",
+              "other"
+            ]
+          },
+          "publisher": {
+            "enum": [
+              "vendor",
+              "third_party"
+            ]
+          },
+          "page": {
+            "description": "Page the link was found on.",
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "login_required": {
+            "type": "boolean"
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Other names the driver goes by in sources."
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "definitions": {
+    "sourceKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "type",
+        "retrieved"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "type": {
+          "enum": [
+            "vendor",
+            "reseller",
+            "independent"
+          ]
+        },
+        "retrieved": {
+          "type": "string",
+          "format": "date"
+        },
+        "title": {
+          "type": "string"
+        },
+        "extraction": {
+          "description": "text: quotes are copied from page text. image: values were read from an image on the page, so quotes are transcriptions.",
+          "enum": [
+            "text",
+            "image"
+          ]
+        },
+        "page": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "For a source that is an image or file, the page it appears on. Shown as the source name; url stays what the quote was read from."
+        }
+      }
+    },
+    "claims": {
+      "description": "Every statement found for this spec. Several entries are normal: one per voltage, per source, or claimed next to measured.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/claim"
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "kind",
+        "source"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "kind": {
+          "description": "claimed: stated by the vendor or a reseller (unit conversion to the canonical unit does not change this). measured: independent test. derived: computed from other values.",
+          "enum": [
+            "claimed",
+            "measured",
+            "derived"
+          ]
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "vendor_term": {
+          "description": "The label the source uses, verbatim.",
+          "type": "string"
+        },
+        "stated_unit": {
+          "description": "Unit as the source writes it, before conversion to the canonical unit in the field name. Carries meaning the canonical unit drops, e.g. Apk vs Arms.",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Verbatim text from the source containing the number.",
+          "type": "string"
+        },
+        "conditions": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "voltage_v": {
+              "type": "number"
+            },
+            "current_a": {
+              "type": "number"
+            },
+            "speed_rpm": {
+              "type": "number"
+            },
+            "duration_s": {
+              "type": "number"
+            },
+            "temperature_c": {
+              "type": "number"
+            },
+            "side": {
+              "enum": [
+                "output",
+                "motor"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "tolerance": {
+          "description": "Tolerance as the source states it, e.g. \"± 10%\".",
+          "type": "string"
+        }
+      }
+    },
+    "textClaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "kind",
+          "source"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "claimed",
+              "measured",
+              "derived"
+            ]
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

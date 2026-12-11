@@ -1,0 +1,956 @@
+{
+  "drivers": [
+    {
+      "vendor": "Trampa Boards",
+      "vendor_slug": "trampa",
+      "model": "VESC 6",
+      "variant": "MkVI",
+      "kind": "bldc_controller",
+      "product_url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+        "quote": "How many VESC 6 MkVI Do you want? 1x VESC 6 MkVI = £185+ Tax Each"
+      },
+      "interfaces": {
+        "list": [
+          "usb",
+          "can",
+          "uart",
+          "spi",
+          "i2c"
+        ],
+        "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+        "quote": "Communication ports: USB, CAN,UAVCAN, 2x UART, SPI, I²C"
+      },
+      "control": {
+        "list": [
+          "foc"
+        ],
+        "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+        "quote": "Modes: DC, BLDC, FOC (sinusoidal)",
+        "note": "BLDC mode is VESC's trapezoidal commutation but the quote does not call it that"
+      },
+      "feedback": {
+        "list": [
+          "incremental",
+          "hall",
+          "spi_encoder"
+        ],
+        "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+        "quote": "Supported sensors: ABI, HALL, AS5047 and other encoders",
+        "note": "ABI = incremental quadrature encoder; AS5047 is an SPI magnetic encoder. The page also states sensorless operation."
+      },
+      "motors": {
+        "list": [
+          "bldc",
+          "brushed_dc"
+        ],
+        "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+        "quote": "Modes: DC, BLDC, FOC (sinusoidal)",
+        "note": "DC mode drives brushed DC motors"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 11.1,
+          "stated_unit": "V",
+          "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+          "quote": "Voltage: 11.1V – 60V (Safe for 3S to 12S LiPo)."
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 60,
+          "stated_unit": "V",
+          "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+          "quote": "Voltage: 11.1V – 60V (Safe for 3S to 12S LiPo).",
+          "conditions": {
+            "note": "voltage spikes may not exceed 60 V"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 80,
+          "stated_unit": "A",
+          "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+          "quote": "Current: Continuous 80A, peak 120A.",
+          "vendor_term": "Continuous",
+          "conditions": {
+            "note": "motor current; depends on temperature and air circulation"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 120,
+          "stated_unit": "A",
+          "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+          "quote": "Current: Continuous 80A, peak 120A.",
+          "vendor_term": "peak"
+        },
+        {
+          "key": "length_mm",
+          "value": 75,
+          "stated_unit": "mm",
+          "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+          "quote": "VESC Box Length 75mm",
+          "conditions": {
+            "note": "aluminium enclosure"
+          }
+        },
+        {
+          "key": "width_mm",
+          "value": 70,
+          "stated_unit": "mm",
+          "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+          "quote": "VESC Box Width 70mm",
+          "conditions": {
+            "note": "aluminium enclosure"
+          }
+        },
+        {
+          "key": "height_mm",
+          "value": 18,
+          "stated_unit": "mm",
+          "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+          "quote": "VESC Box Height 18mm",
+          "conditions": {
+            "note": "aluminium enclosure"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 232,
+          "stated_unit": "g",
+          "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+          "quote": "Weight: 232g",
+          "conditions": {
+            "note": "as supplied in its enclosure with cables and connectors"
+          }
+        }
+      ],
+      "attributes": [
+        {
+          "key": "firmware_license",
+          "value": "GPL-3.0",
+          "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+          "quote": "The Open source, GPL V3 licensed VESC Firmware will come pre-installed on the device"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 185,
+          "currency": "GBP",
+          "url": "https://trampaboards.com/vesc-6-mkvi--p-27536.html",
+          "quote": "1x VESC 6 MkVI = £185+ Tax Each",
+          "seller": "Trampa Boards",
+          "quantity": 1,
+          "note": "excluding tax; includes enclosure, cables, XT90 and bullet connectors"
+        }
+      ],
+      "note": "Benjamin Vedder's original VESC 6 hardware sold by Trampa, in a CNC aluminium box. Quantity pricing falls to £170 + tax at 10 units."
+    },
+    {
+      "vendor": "Trampa Boards",
+      "vendor_slug": "trampa",
+      "model": "VESC 75/300",
+      "variant": "MkIV",
+      "kind": "bldc_controller",
+      "product_url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+        "quote": "How many VESC 75/300 do you want? 1x 75/300 = £300+ Tax Each"
+      },
+      "interfaces": {
+        "list": [
+          "usb",
+          "can",
+          "uart"
+        ],
+        "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+        "quote": "Communication ports: USB, CAN, UART"
+      },
+      "control": {
+        "list": [
+          "foc"
+        ],
+        "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+        "quote": "Modes: DC, BLDC, FOC (sinusoidal)"
+      },
+      "feedback": {
+        "list": [
+          "incremental",
+          "hall",
+          "spi_encoder",
+          "sin_cos"
+        ],
+        "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+        "quote": "Supported sensors: ABI, HALL, AS5047, SIN-COS RMB29 (on COMM Port)",
+        "note": "ABI = incremental encoder; AS5047 = SPI magnetic encoder"
+      },
+      "motors": {
+        "list": [
+          "bldc",
+          "brushed_dc"
+        ],
+        "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+        "quote": "Modes: DC, BLDC, FOC (sinusoidal)",
+        "note": "DC mode drives brushed DC motors"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 14,
+          "stated_unit": "V",
+          "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+          "quote": "Voltage: 14V – 67V (Safe for 3S to 16S LiPo)."
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 67,
+          "stated_unit": "V",
+          "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+          "quote": "Voltage: 14V – 67V (Safe for 3S to 16S LiPo).",
+          "conditions": {
+            "note": "the page adds that voltage spikes may not exceed 75 V"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 300,
+          "stated_unit": "A",
+          "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+          "quote": "Current: Continuous 300A, Burst 450A.",
+          "vendor_term": "Continuous",
+          "conditions": {
+            "note": "depends on mounting, ambient temperature and air/water circulation"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 450,
+          "stated_unit": "A",
+          "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+          "quote": "Current: Continuous 300A, Burst 450A.",
+          "vendor_term": "Burst"
+        },
+        {
+          "key": "length_mm",
+          "value": 141,
+          "stated_unit": "mm",
+          "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+          "quote": "VESC Box Length 141mm",
+          "conditions": {
+            "note": "aluminium enclosure"
+          }
+        },
+        {
+          "key": "width_mm",
+          "value": 82,
+          "stated_unit": "mm",
+          "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+          "quote": "VESC Box Width 82mm",
+          "conditions": {
+            "note": "aluminium enclosure"
+          }
+        },
+        {
+          "key": "height_mm",
+          "value": 18,
+          "stated_unit": "mm",
+          "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+          "quote": "VESC Box Height 18mm",
+          "conditions": {
+            "note": "aluminium enclosure"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 516,
+          "stated_unit": "g",
+          "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+          "quote": "Weight: 516g",
+          "conditions": {
+            "note": "as supplied with cables and connectors"
+          }
+        }
+      ],
+      "attributes": [
+        {
+          "key": "firmware_license",
+          "value": "GPL-3.0",
+          "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+          "quote": "The Open source, GPL V3 licensed VESC Firmwares will come pre-installed on the device"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 300,
+          "currency": "GBP",
+          "url": "https://trampaboards.com/vesc-75v-300a-mkiv--300-each-p-36236.html",
+          "quote": "1x 75/300 = £300+ Tax Each",
+          "seller": "Trampa Boards",
+          "quantity": 1,
+          "note": "excluding tax"
+        }
+      ],
+      "note": "The 75 V-class high-current original VESC sold by Trampa (current MkIV revision)."
+    },
+    {
+      "vendor": "Flipsky",
+      "vendor_slug": "flipsky",
+      "model": "75100 Pro V2.0",
+      "variant": null,
+      "kind": "bldc_controller",
+      "product_url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+        "quote": "Add to cart"
+      },
+      "interfaces": {
+        "list": [
+          "usb",
+          "can",
+          "uart"
+        ],
+        "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+        "quote": "Control Interface Ports:USB,CAN,UART"
+      },
+      "control": {
+        "list": [
+          "trapezoidal",
+          "foc"
+        ],
+        "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+        "quote": "Support BLDC square wave mode control and FOC sine wave mode"
+      },
+      "feedback": {
+        "list": [
+          "incremental",
+          "hall",
+          "spi_encoder"
+        ],
+        "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+        "quote": "Supported Sensors:ABI，HALL，AS5047，AS5048A",
+        "note": "ABI = incremental encoder; AS5047/AS5048A = SPI magnetic encoders"
+      },
+      "motors": {
+        "list": [
+          "bldc"
+        ],
+        "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+        "quote": "Support BLDC square wave mode control and FOC sine wave mode"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 14,
+          "stated_unit": "V",
+          "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+          "quote": "Voltage:14-84V (4-20S)"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 84,
+          "stated_unit": "V",
+          "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+          "quote": "Voltage:14-84V (4-20S)"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 100,
+          "stated_unit": "A",
+          "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+          "quote": "Current:100A Continuous"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 150,
+          "stated_unit": "A",
+          "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+          "quote": "The maximum peak current is 150A",
+          "conditions": {
+            "note": "the page recommends setting the absolute maximum current to 200 A"
+          }
+        },
+        {
+          "key": "length_mm",
+          "value": 103,
+          "stated_unit": "mm",
+          "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+          "quote": "Size: L103mm*W58mm*H27.7mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 58,
+          "stated_unit": "mm",
+          "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+          "quote": "Size: L103mm*W58mm*H27.7mm"
+        },
+        {
+          "key": "height_mm",
+          "value": 27.7,
+          "stated_unit": "mm",
+          "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+          "quote": "Size: L103mm*W58mm*H27.7mm"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 98,
+          "currency": "USD",
+          "url": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller",
+          "quote": "With Power Button - $98.00 USD",
+          "seller": "Flipsky",
+          "note": "With Power Button option; the key-switch option is $104.00"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "manual",
+          "title": "Instruction manual for 75100 Pro V2.0",
+          "url": "https://cdn.shopify.com/s/files/1/0011/4039/1996/files/75100ProV2.0_with_Alu._PCB_User_Manual_bd5858c6-f661-49e8-b836-41b12e28f167.pdf?v=1741311169",
+          "format": "pdf",
+          "publisher": "vendor",
+          "page": "https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller"
+        }
+      ],
+      "note": "VESC-based single controller on an aluminium PCB, shipped with VESC firmware 7.0."
+    },
+    {
+      "vendor": "Simple FOC",
+      "vendor_slug": "simplefoc",
+      "model": "SimpleFOCMini",
+      "variant": "v2.3",
+      "kind": "bldc_controller",
+      "product_url": "https://docs.simplefoc.com/simplefocmini",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://docs.simplefoc.com/simplefocmini",
+        "quote": "Order the finished and tested board : available from Makerfabs"
+      },
+      "interfaces": {
+        "list": [
+          "pwm"
+        ],
+        "url": "https://github.com/simplefoc/SimpleFOCMini",
+        "quote": "3-PWM mode",
+        "note": "a power stage driven by three PWM signals from a host microcontroller running the SimpleFOC library"
+      },
+      "motors": {
+        "list": [
+          "bldc"
+        ],
+        "url": "https://docs.simplefoc.com/simplefocmini",
+        "quote": "Simple FOC Mini is a compact BLDC driver for use with the Simple FOC library"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 5,
+          "stated_unit": "V",
+          "url": "https://github.com/simplefoc/SimpleFOCMini",
+          "quote": "Power supply: 5-35V"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 35,
+          "stated_unit": "V",
+          "url": "https://github.com/simplefoc/SimpleFOCMini",
+          "quote": "Power supply: 5-35V"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 8,
+          "stated_unit": "A",
+          "url": "https://github.com/simplefoc/SimpleFOCMini",
+          "quote": "Max current: 8A",
+          "vendor_term": "Max current",
+          "conditions": {
+            "note": "maximum current of the DRV8316 stage; no continuous rating given"
+          }
+        },
+        {
+          "key": "length_mm",
+          "value": 25,
+          "stated_unit": "mm",
+          "url": "https://github.com/simplefoc/SimpleFOCMini",
+          "quote": "Small size 24x25 mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 24,
+          "stated_unit": "mm",
+          "url": "https://github.com/simplefoc/SimpleFOCMini",
+          "quote": "Small size 24x25 mm"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "simplefoc/SimpleFOCMini",
+          "url": "https://github.com/simplefoc/SimpleFOCMini",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://docs.simplefoc.com/simplefocmini"
+        }
+      ],
+      "note": "DRV8316-based three-phase driver with low-side current sensing; the FOC loop runs on the host MCU with the Arduino SimpleFOC library. Open-source EasyEDA design; also sold by Makerfabs."
+    },
+    {
+      "vendor": "Simple FOC",
+      "vendor_slug": "simplefoc",
+      "model": "SimpleFOCShield",
+      "variant": "v4.1",
+      "kind": "bldc_controller",
+      "product_url": "https://docs.simplefoc.com/arduino_simplefoc_shield_showcase",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://docs.simplefoc.com/arduino_simplefoc_shield_showcase",
+        "quote": "Order the finished and tested board : available from Makerfabs and from our shop"
+      },
+      "control": {
+        "list": [
+          "foc"
+        ],
+        "url": "https://docs.simplefoc.com/arduino_simplefoc_shield_showcase",
+        "quote": "intended for low and mid-power FOC applications"
+      },
+      "feedback": {
+        "list": [
+          "incremental",
+          "hall"
+        ],
+        "url": "https://docs.simplefoc.com/arduino_simplefoc_shield_showcase",
+        "quote": "Encoder/Hall sensors interface",
+        "note": "the board also has a 6-pin SPI connector for magnetic sensors"
+      },
+      "motors": {
+        "list": [
+          "bldc",
+          "stepper"
+        ],
+        "url": "https://docs.simplefoc.com/arduino_simplefoc_shield_showcase",
+        "quote": "Brushless DC (BLDC) motor and Stepper driver board"
+      },
+      "claims": [
+        {
+          "key": "continuous_current_a",
+          "value": 5,
+          "stated_unit": "A",
+          "url": "https://docs.simplefoc.com/arduino_simplefoc_shield_showcase",
+          "quote": "up to 5A continuous and 8A peak"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 8,
+          "stated_unit": "A",
+          "url": "https://docs.simplefoc.com/arduino_simplefoc_shield_showcase",
+          "quote": "up to 5A continuous and 8A peak"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 35,
+          "stated_unit": "V",
+          "url": "https://docs.simplefoc.com/arduino_simplefoc_shield_showcase",
+          "quote": "Max input voltage : 35V"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "hardware_license",
+          "value": "MIT",
+          "url": "https://github.com/simplefoc/Arduino-SimpleFOCShield",
+          "quote": "License: MIT",
+          "note": "badge on the board's GitHub repository (v4.1 README)"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "simplefoc/Arduino-SimpleFOCShield",
+          "url": "https://github.com/simplefoc/Arduino-SimpleFOCShield",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://docs.simplefoc.com/arduino_simplefoc_shield_showcase"
+        }
+      ],
+      "note": "Arduino-UNO-header shield with a DRV8316 stage and INA240 in-line current sensing; stackable for two motors. Current revision; v2 is a separate record."
+    },
+    {
+      "vendor": "Simple FOC",
+      "vendor_slug": "simplefoc",
+      "model": "SimpleFOCShield",
+      "variant": "v2",
+      "kind": "bldc_controller",
+      "product_url": "https://docs.simplefoc.com/arduino_simplefoc_shield_fabrication_v2",
+      "availability": {
+        "status": "open_source",
+        "url": "https://docs.simplefoc.com/arduino_simplefoc_shield_fabrication_v2",
+        "quote": "Here is a quick guide how to fabricate the Arduino Simple FOC Shield version V2.0.4"
+      },
+      "claims": [
+        {
+          "key": "voltage_max_v",
+          "value": 35,
+          "stated_unit": "V",
+          "url": "https://docs.simplefoc.com/arduino_simplefoc_shield_fabrication_v2",
+          "quote": "Pullup config simplified - Max input voltage 35V",
+          "conditions": {
+            "note": "v2.0.4 release"
+          }
+        }
+      ],
+      "prices": [
+        {
+          "amount": 20,
+          "currency": "EUR",
+          "url": "https://www.simplefoc.com/shop",
+          "quote": "Simple FOC Shield v2 € 20.00 Out of Stock",
+          "seller": "Simple FOC shop",
+          "availability": "out_of_stock"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "simplefoc/Arduino-SimpleFOCShield",
+          "url": "https://github.com/simplefoc/Arduino-SimpleFOCShield",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://docs.simplefoc.com/arduino_simplefoc_shield_fabrication_v2"
+        }
+      ],
+      "note": "L6234-based shield with INA240 in-line current sensing (2021). Listed under older boards and out of stock in the Simple FOC shop; fabrication files are published. Current and size figures appear only in a multi-version comparison table, so they are left out."
+    },
+    {
+      "vendor": "STMicroelectronics",
+      "vendor_slug": "st",
+      "model": "B-G431B-ESC1",
+      "variant": null,
+      "kind": "bldc_controller",
+      "product_url": "https://estore.st.com/en/b-g431b-esc1-cpn.html",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://estore.st.com/en/b-g431b-esc1-cpn.html",
+        "quote": "In stock Quantity $ per unit"
+      },
+      "interfaces": {
+        "list": [
+          "pwm",
+          "can",
+          "uart"
+        ],
+        "url": "https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf",
+        "quote": "ESC ready for communication with any standard flight control unit (FCU): PWM/CAN/UART"
+      },
+      "control": {
+        "list": [
+          "foc",
+          "trapezoidal"
+        ],
+        "url": "https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf",
+        "quote": "Full reference design for electronic speed controller capable of both sensorless FOC and 6-step algorithm",
+        "note": "6-step = trapezoidal"
+      },
+      "feedback": {
+        "list": [
+          "hall",
+          "incremental"
+        ],
+        "url": "https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf",
+        "quote": "Support for motor sensors (Hall or encoder)",
+        "note": "sensorless FOC is the default algorithm"
+      },
+      "motors": {
+        "list": [
+          "bldc",
+          "pmsm"
+        ],
+        "url": "https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf",
+        "quote": "3-phase driver board for BLDC/PMSM motors"
+      },
+      "claims": [
+        {
+          "key": "peak_current_a",
+          "value": 40,
+          "stated_unit": "A peak",
+          "url": "https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf",
+          "quote": "Output peak motor current (maximum peak current tested with propeller to have an air-forced cooling): 40 A",
+          "conditions": {
+            "note": "tested with propeller air-forced cooling"
+          }
+        },
+        {
+          "key": "length_mm",
+          "value": 41,
+          "stated_unit": "mm",
+          "url": "https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf",
+          "quote": "Dimensions (including the daughterboard with ST-LINK part): 30 mm × 41 mm",
+          "conditions": {
+            "note": "including the ST-LINK daughterboard"
+          }
+        },
+        {
+          "key": "width_mm",
+          "value": 30,
+          "stated_unit": "mm",
+          "url": "https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf",
+          "quote": "Dimensions (including the daughterboard with ST-LINK part): 30 mm × 41 mm",
+          "conditions": {
+            "note": "including the ST-LINK daughterboard"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 9.2,
+          "stated_unit": "g",
+          "url": "https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf",
+          "quote": "Weight (including the daughterboard with ST-LINK part): 9.2 g",
+          "conditions": {
+            "note": "including the ST-LINK daughterboard"
+          }
+        }
+      ],
+      "prices": [
+        {
+          "amount": 38.47,
+          "currency": "USD",
+          "url": "https://estore.st.com/en/b-g431b-esc1-cpn.html",
+          "quote": "$39.26 $38.47",
+          "seller": "ST eStore",
+          "availability": "in_stock",
+          "note": "final price $38.47 (page lists $39.26 with a 2% saving)"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "datasheet",
+          "title": "B-G431B-ESC1 data brief (DB3787)",
+          "url": "https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf",
+          "format": "pdf",
+          "publisher": "vendor"
+        },
+        {
+          "kind": "manual",
+          "title": "UM2516 Electronic speed controller Discovery kit for drones with STM32G431CB",
+          "url": "https://www.st.com/resource/en/user_manual/um2516-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf",
+          "format": "pdf",
+          "publisher": "vendor"
+        }
+      ],
+      "note": "STM32G431-based ESC discovery kit with detachable ST-LINK, designed for up to 6S LiPo; the 60 V / 120 A figures in the brief are the MOSFET ratings, not board ratings, so no supply range is recorded."
+    },
+    {
+      "vendor": "CubeMars",
+      "vendor_slug": "cubemars",
+      "model": "AK Series Driver Board",
+      "variant": "AK60-4820-1C-A2",
+      "kind": "bldc_controller",
+      "product_url": "https://www.cubemars.com/product/driver-board-v3-0.html",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://www.cubemars.com/product/driver-board-v3-0.html",
+        "quote": "Add to cart Buy now"
+      },
+      "interfaces": {
+        "list": [
+          "can"
+        ],
+        "url": "https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf",
+        "quote": "the CAN communication uses a safer isolated CAN interface"
+      },
+      "control": {
+        "list": [
+          "foc"
+        ],
+        "url": "https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf",
+        "quote": "uses Field Oriented Control (FOC) algorithm"
+      },
+      "feedback": {
+        "list": [
+          "onboard_encoder"
+        ],
+        "url": "https://www.cubemars.com/product/driver-board-v3-0.html",
+        "quote": "Onboard high-resolution absolute encoder (14–21 bit single-turn)"
+      },
+      "motors": {
+        "list": [
+          "bldc"
+        ],
+        "url": "https://www.cubemars.com/product/driver-board-v3-0.html",
+        "quote": "Driver board for AK/AKE/AKA/AKH Series BLDC Motor"
+      },
+      "claims": [
+        {
+          "key": "nominal_voltage_v",
+          "value": 48,
+          "stated_unit": "V",
+          "url": "https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Rated working voltage 48V"
+        },
+        {
+          "key": "voltage_min_v",
+          "value": 18,
+          "stated_unit": "V",
+          "url": "https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Allowable working voltage 18-52V"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 52,
+          "stated_unit": "V",
+          "url": "https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Allowable working voltage 18-52V"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 20,
+          "stated_unit": "A rms",
+          "url": "https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Rated Output Current (RMS) 20A",
+          "vendor_term": "Rated Output Current (RMS)"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 60,
+          "stated_unit": "A peak",
+          "url": "https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Maximum output current（AP） 60A",
+          "vendor_term": "Maximum output current (AP)"
+        },
+        {
+          "key": "length_mm",
+          "value": 63,
+          "stated_unit": "mm",
+          "url": "https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Size 63mm×57mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 57,
+          "stated_unit": "mm",
+          "url": "https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Size 63mm×57mm"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "manual",
+          "title": "AK60-4820-1C-A2 Driver Installation Instructions",
+          "url": "https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf",
+          "format": "pdf",
+          "publisher": "vendor",
+          "page": "https://www.cubemars.com/product/driver-board-v3-0.html"
+        }
+      ],
+      "note": "Spare/replacement driver board sold on its own for CubeMars AK-family actuators; the product page flashes it per motor model. Per the downloads list this hardware goes in the AK10-9 V3.0, AK80-9 V3.0, AK70-9 and AKE80-8. Those actuators ship with this board inside them (integrated), so no drives links are made. The page's $59.90 is shown with another model's firmware selected, so no price is recorded for this variant."
+    },
+    {
+      "vendor": "CubeMars",
+      "vendor_slug": "cubemars",
+      "model": "AK Series Driver Board",
+      "variant": "AK54-4810-1C-A2",
+      "kind": "bldc_controller",
+      "product_url": "https://www.cubemars.com/product/driver-board-v3-0.html",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://www.cubemars.com/product/driver-board-v3-0.html",
+        "quote": "Add to cart Buy now"
+      },
+      "interfaces": {
+        "list": [
+          "can"
+        ],
+        "url": "https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf",
+        "quote": "the CAN communication uses a safer isolated CAN interface"
+      },
+      "control": {
+        "list": [
+          "foc"
+        ],
+        "url": "https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf",
+        "quote": "uses Field Oriented Control (FOC) algorithm"
+      },
+      "feedback": {
+        "list": [
+          "onboard_encoder"
+        ],
+        "url": "https://www.cubemars.com/product/driver-board-v3-0.html",
+        "quote": "Onboard high-resolution absolute encoder (14–21 bit single-turn)"
+      },
+      "motors": {
+        "list": [
+          "bldc"
+        ],
+        "url": "https://www.cubemars.com/product/driver-board-v3-0.html",
+        "quote": "Driver board for AK/AKE/AKA/AKH Series BLDC Motor"
+      },
+      "claims": [
+        {
+          "key": "nominal_voltage_v",
+          "value": 48,
+          "stated_unit": "V",
+          "url": "https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Rated working voltage 48V"
+        },
+        {
+          "key": "voltage_min_v",
+          "value": 18,
+          "stated_unit": "V",
+          "url": "https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Allowable working voltage 18-52V"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 52,
+          "stated_unit": "V",
+          "url": "https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Allowable working voltage 18-52V"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 10,
+          "stated_unit": "A rms",
+          "url": "https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Rated Output Current (RMS) 10A",
+          "vendor_term": "Rated Output Current (RMS)"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 30,
+          "stated_unit": "A peak",
+          "url": "https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Maximum output current（AP） 30A",
+          "vendor_term": "Maximum output current (AP)"
+        },
+        {
+          "key": "length_mm",
+          "value": 54,
+          "stated_unit": "mm",
+          "url": "https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Size 54mm×54mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 54,
+          "stated_unit": "mm",
+          "url": "https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf",
+          "quote": "Size 54mm×54mm"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "manual",
+          "title": "AK54-4810-1C-A2 Driver Installation Instructions",
+          "url": "https://www.cubemars.com/data/cms/202607/ak54-4810-1c-a2-driver-installation-instructions.pdf",
+          "format": "pdf",
+          "publisher": "vendor",
+          "page": "https://www.cubemars.com/product/driver-board-v3-0.html"
+        }
+      ],
+      "note": "Spare/replacement driver board sold on its own for CubeMars AK-family actuators; the product page flashes it per motor model. Per the downloads list this hardware goes in the AK60-6 V3.0 and AKE60-8. Those actuators ship with this board inside them (integrated), so no drives links are made. The page's $59.90 is shown with another model's firmware selected, so no price is recorded for this variant."
+    }
+  ]
+}
