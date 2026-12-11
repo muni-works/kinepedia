@@ -29,7 +29,7 @@ A driver:
   "attributes": [{ "key": "firmware_license", "value": "MIT", "url": "…", "quote": "…" }],
   "prices": [{ "amount": 159, "currency": "USD", "url": "…", "quote": "$159.00", "seller": "…", "availability": "in_stock" }],
   "drives": [{ "actuator": "mjbots/qdd100-beta-3", "label": "qdd100", "url": "…", "quote": "…" },
-             { "robot": "berkeley-humanoids-lite", "label": "Berkeley Humanoid Lite", "url": "…", "quote": "…" }],
+             { "robot": "hightorque-mini-pi-plus", "label": "Mini Pi+", "url": "…", "quote": "…" }],
   "documents": [{ "kind": "datasheet", "title": "ODrive S1 datasheet", "url": "…", "format": "pdf", "publisher": "vendor" }],
   "note": "…"
 }

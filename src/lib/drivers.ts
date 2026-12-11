@@ -111,8 +111,8 @@ export const DRIVER_SPEC_GROUPS: { title: string; keys: string[] }[] = [
 ];
 
 export const spec = (d: Driver, key: string): Headline | null => (d.specs ? headline(d, key) : null);
-/** the current as the source wrote its unit ("A rms", "A peak"), for a table cell's title */
-export const statedUnit = (d: Driver, key: string) => d.specs?.[key]?.[0]?.stated_unit;
+/** the unit the source wrote for the headline value ("A rms", "A peak"), for a table cell's title */
+export const statedUnit = (d: Driver, key: string) => spec(d, key)?.claim.stated_unit;
 
 /** the voltage range as text: "10–44", "48", or null */
 export const voltText = (d: Driver) => {

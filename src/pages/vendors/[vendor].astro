@@ -171,7 +171,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
 ---
 
 <Base section="vendors" edit={`data/vendors/${slug}.yaml`} crumbs={[{ label: "Vendors", href: VENDORS }, name]} title={`${name}: ${makes}`} description={`${name}: ${makes} with sourced specs, prices and photos.`}>
-  <PageTitle title={name} lede={record?.summary ?? vendorSummary(name, items.length, robotsOf(slug).length, gear.length)}>
+  <PageTitle title={name} lede={record?.summary ?? vendorSummary(name, items.length, robotsOf(slug).length, gear.length, ownHands.length, ownDrivers.length)}>
     {
       links.map((l) => (
         <a slot="actions" class="k-btn" href={l.url} rel="noopener" title={l.url}>

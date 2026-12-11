@@ -2,8 +2,8 @@
 // Up to four motor drivers side by side, on the shared compare sheet (components/Compare.astro).
 // The columns' data: the lowest listed price, every spec on the driver datasheet (headline values,
 // as the driver's page prints them) and its buses, control and feedback. Only rows where more or
-// less is plainly better mark a best; currents are compared only as the sources state them, so a
-// best current is a hint to read the units, which each value's page gives.
+// less is plainly better mark a best; currents are shown with the unit each source states, and
+// never marked best.
 import Compare from "../../../components/Compare.astro";
 import { shortVendor } from "../../../lib/data";
 import { drivers, driverModel, driverName, spec, statedUnit, busLabels, controlLabels, feedbackLabels, openSource, DRIVER_SPECS, DRIVER_SPEC_GROUPS, DRIVER_KIND_LABEL, type Driver } from "../../../lib/drivers";
@@ -14,7 +14,8 @@ import { compareDriversHref, compareHref, driverHref } from "../../../lib/routes
 import { driverPhoto } from "../../../lib/driver-photos";
 
 const MAX = 4;
-const BETTER: Record<string, "max" | "min"> = { price: "min", voltage_max_v: "max", continuous_current_a: "max", peak_current_a: "max", continuous_power_w: "max", peak_power_w: "max", current_loop_khz: "max", velocity_loop_khz: "max", position_loop_khz: "max", mass_g: "min" };
+// no best current: one source states A rms, another A peak, so the larger number may not be the larger current
+const BETTER: Record<string, "max" | "min"> = { price: "min", voltage_max_v: "max", continuous_power_w: "max", peak_power_w: "max", current_loop_khz: "max", velocity_loop_khz: "max", position_loop_khz: "max", mass_g: "min" };
 const specRows = DRIVER_SPEC_GROUPS.flatMap((g) => g.keys.map((k) => ({ key: k, group: g.title })));
 
 const data = drivers.map((d) => {

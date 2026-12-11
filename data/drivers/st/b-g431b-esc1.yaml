@@ -44,6 +44,11 @@ sources:
     url: https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf
     type: vendor
     retrieved: 2026-12-11
+  arxiv_org:
+    url: https://arxiv.org/html/2504.17249v1
+    type: independent
+    retrieved: 2026-12-11
+    title: "Demonstrating Berkeley Humanoid Lite: An Open-source, Accessible, and Customizable 3D-printed Humanoid Robot"
 specs:
   peak_current_a:
     - value: 40
@@ -85,6 +90,11 @@ prices:
     seller: ST eStore
     availability: in_stock
     note: final price $38.47 (page lists $39.26 with a 2% saving)
+drives:
+  - label: Berkeley Humanoid Lite cycloidal actuators
+    source: arxiv_org
+    quote: We then opted for the B-G431B-ESC1 as the motor driver, favoring its affordability and ready availability at Mouser and Digikey.
+    note: The paper's first version of the robot, with 3D-printed cycloidal actuators. Not linked to the Berkeley Humanoid Lite V2 record, which uses RobStride actuators.
 documents:
   - kind: datasheet
     title: B-G431B-ESC1 data brief (DB3787)
