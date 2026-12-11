@@ -1,0 +1,107 @@
+schema_version: 0
+id: copley/accelnet-plus-micro-module-aev-090-14
+vendor: Copley Controls
+model: Accelnet Plus Micro Module
+variant: AEV-090-14
+kind: servo_drive
+availability:
+  status: on_sale
+  source: copleycontrols_com
+  quote: Find a Distributor
+interfaces:
+  list:
+    - ethercat
+    - ethernet_ip
+    - rs232
+    - analog
+    - pwm
+    - step_dir
+  source: copleycontrols_com
+  quote: "AEV : EtherCAT, ETHERNET/IP, MODBUS-TCP, RS-232, TCP-IP, UDP…Command Interfaces : Analog, PWM, Step/Direction"
+control:
+  list:
+    - position
+    - velocity
+    - torque
+  source: copleycontrols_com_2
+  quote: Accelnet^PLUS modules feature advanced FPGA technology that unlocks high-performance position, velocity and torque control
+  note: Stated for the Accelnet Plus module family.
+feedback:
+  list:
+    - biss
+    - ssi
+    - endat
+    - incremental
+    - hall
+    - sin_cos
+  source: copleycontrols_com
+  quote: AEV-090-14 7 A 14 A 9–90 VDC EtherCAT, RS-232, ETHERNET/IP, MODBUS-TCP, UDP, TCP-IP BiSS-C, SSI, Absolute A, Endat, Incremental, Digital Halls, Aux. Encoder In/Out, Analog Sin/Cos
+motors:
+  list:
+    - bldc
+    - brushed_dc
+    - linear
+    - voice_coil
+  source: copleycontrols_com
+  quote: "Motor Types : BLAC , BLDC , DC Brush , Linear Motor , Voice Coil"
+sources:
+  copleycontrols_com:
+    url: https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-plus-micro-module-aev-apv
+    type: vendor
+    retrieved: 2026-12-11
+  copleycontrols_com_2:
+    url: https://copleycontrols.com/products/servo-drives/module-drives
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  continuous_current_a:
+    - value: 7
+      kind: claimed
+      source: copleycontrols_com
+      vendor_term: Continuous Current
+      stated_unit: A
+      quote: AEV-090-14 7 A 14 A 9–90 VDC
+  peak_current_a:
+    - value: 14
+      kind: claimed
+      source: copleycontrols_com
+      vendor_term: Peak Current
+      stated_unit: A
+      quote: AEV-090-14 7 A 14 A 9–90 VDC
+  voltage_min_v:
+    - value: 9
+      kind: claimed
+      source: copleycontrols_com
+      vendor_term: Supply Voltage
+      stated_unit: VDC
+      quote: AEV-090-14 7 A 14 A 9–90 VDC
+  voltage_max_v:
+    - value: 90
+      kind: claimed
+      source: copleycontrols_com
+      vendor_term: Supply Voltage
+      stated_unit: VDC
+      quote: AEV-090-14 7 A 14 A 9–90 VDC
+  length_mm:
+    - value: 64
+      kind: claimed
+      source: copleycontrols_com
+      stated_unit: mm
+      quote: "Dimensions : 64 x 41 x 17.6 mm"
+      conditions:
+        note: one footprint for the whole AEV/APV series
+  width_mm:
+    - value: 41
+      kind: claimed
+      source: copleycontrols_com
+      stated_unit: mm
+      quote: "Dimensions : 64 x 41 x 17.6 mm"
+      conditions:
+        note: one footprint for the whole AEV/APV series
+attributes:
+  safety:
+    - value: Safe Torque Off (SIL3, Category 3, PLd)
+      kind: claimed
+      source: copleycontrols_com
+      quote: Safe Torque Off (SIL3 Category 3 PLd)
+notes: "Sold through distributors; the product page offers no direct order, so on_sale rests on the page's distributor locator for a current model. Height left out: the page gives both 16.5 mm and 17.6 mm. Datasheets are hosted on copleycontrols.directus.app, which robots.txt disallows."

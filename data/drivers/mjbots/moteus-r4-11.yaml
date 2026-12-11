@@ -1,0 +1,114 @@
+schema_version: 0
+id: mjbots/moteus-r4-11
+vendor: mjbots
+model: moteus r4.11
+variant: null
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: mjbots_com
+  quote: 248 in stock More on the way
+interfaces:
+  list:
+    - can_fd
+    - uart
+  source: mjbots_com
+  quote: A bare moteus controller needs either a CAN-FD adapter or a UART
+control:
+  list:
+    - foc
+  source: mjbots_com
+  quote: 3 phase brushless FOC based control
+feedback:
+  list:
+    - onboard_encoder
+  source: mjbots_com
+  quote: an absolute magnetic encoder
+motors:
+  list:
+    - bldc
+  source: mjbots_com
+  quote: turns a hobby brushless motor into a high performance servo actuator
+sources:
+  mjbots_com:
+    url: https://mjbots.com/products/moteus-r4-11
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: mjbots_com
+      stated_unit: V
+      quote: "Voltage Input: 10-44V (<=10S)"
+  voltage_max_v:
+    - value: 44
+      kind: claimed
+      source: mjbots_com
+      stated_unit: V
+      quote: "Voltage Input: 10-44V (<=10S)"
+  peak_current_a:
+    - value: 100
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Peak Phase Current
+      stated_unit: A peak phase
+      quote: "Peak Phase Current: 100A"
+  peak_power_w:
+    - value: 900
+      kind: claimed
+      source: mjbots_com
+      stated_unit: W
+      quote: "Peak Electrical Power: 900W @ 30V"
+      conditions:
+        voltage_v: 30
+  mass_g:
+    - value: 14.2
+      kind: claimed
+      source: mjbots_com
+      stated_unit: g
+      quote: "Mass: 14.2g"
+  current_loop_khz:
+    - value: 30
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Control rate
+      stated_unit: kHz
+      quote: "Control rate: 15-30kHz"
+  pwm_frequency_khz:
+    - value: 60
+      kind: claimed
+      source: mjbots_com
+      stated_unit: kHz
+      quote: "PWM switching rate: 15-60kHz"
+  length_mm:
+    - value: 53
+      kind: claimed
+      source: mjbots_com
+      stated_unit: mm
+      quote: "Dimensions: 46x53mm"
+  width_mm:
+    - value: 46
+      kind: claimed
+      source: mjbots_com
+      stated_unit: mm
+      quote: "Dimensions: 46x53mm"
+attributes:
+  firmware_license:
+    - value: Apache 2.0
+      kind: claimed
+      source: mjbots_com
+      quote: Open source firmware (Apache 2.0)
+prices:
+  - amount: 94
+    currency: USD
+    source: mjbots_com
+    quote: Sale price $94.00 USD
+    availability: in_stock
+documents:
+  - kind: repository
+    title: mjbots/moteus
+    url: https://github.com/mjbots/moteus
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-11

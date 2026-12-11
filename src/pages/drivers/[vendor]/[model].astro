@@ -1,0 +1,238 @@
+---
+// One motor driver, on the product template shared with hand, robot and actuator pages: gallery and
+// buying column, key specs, the datasheet (one value per spec, the headline value, with its source
+// number, and the quoted buses, control modes, feedback and motor types), what it runs, the drivers
+// nearest in price, the sources the numbers point to, and the edit line.
+import { compareDriversHref, driverHref, vendorHref, DRIVERS } from "../../../lib/routes";
+import Base from "../../../layouts/Base.astro";
+import { type RobotRecord, shortVendor } from "../../../lib/data";
+import { drivers, driverModel, driverName, driverSummary, spec, statedUnit, voltText, drivesOf, busLabels, controlLabels, feedbackLabels, motorLabels, openSource, DRIVER_SPECS, DRIVER_SPEC_GROUPS, DRIVER_KIND_LABEL, type Driver } from "../../../lib/drivers";
+import { fmt } from "../../../lib/headline";
+import { lowestPrice, lowestUsd, money } from "../../../lib/price";
+import { roundText } from "../../../lib/round";
+import { AVAILABILITY_LABEL } from "../../../lib/robots";
+import { datasheet, sourceNumbers, type Row, type SheetGroup } from "../../../lib/kit";
+import { listings, priceBlock, robotDownloads, robotLinks, sourceList, storeLink, STOCK, termFor } from "../../../lib/product";
+import { driverPhoto } from "../../../lib/driver-photos";
+import ProductTop from "../../../components/product/ProductTop.astro";
+import Gallery from "../../../components/product/Gallery.astro";
+import LinkPanel from "../../../components/product/LinkPanel.astro";
+import Sources from "../../../components/product/Sources.astro";
+import EditLine from "../../../components/product/EditLine.astro";
+import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
+import Section from "../../../components/kit/Section.astro";
+import Datasheet from "../../../components/kit/Datasheet.astro";
+import DataTable from "../../../components/kit/DataTable.astro";
+import PriceHistory from "../../../components/product/PriceHistory.astro";
+import History from "../../../components/product/History.astro";
+
+export function getStaticPaths() {
+  return drivers.map((d) => {
+    const [vendor, model] = d.id.split("/");
+    return { params: { vendor, model }, props: { d } };
+  });
+}
+
+const { d } = Astro.props as { d: Driver };
+const slug = d.id.split("/")[0];
+const vendorName = shortVendor(d.vendor);
+const photo = driverPhoto(d.id);
+// the product helpers read a record's id, sources, prices and documents, which a driver has in the robot's shape
+const asRecord = d as unknown as RobotRecord;
+
+const val = (key: string) => {
+  const x = spec(d, key);
+  return x ? fmt(x.value) : null;
+};
+const amps = (key: string) => {
+  const u = statedUnit(d, key);
+  return u && u !== "A" ? u : undefined;
+};
+const volt = voltText(d);
+const specs = [
+  { label: "Voltage", value: volt, unit: "V" },
+  { label: "Continuous current", value: val("continuous_current_a"), unit: "A", note: amps("continuous_current_a") },
+  { label: "Peak current", value: val("peak_current_a"), unit: "A", note: amps("peak_current_a") },
+  { label: "Peak power", value: val("peak_power_w"), unit: "W" },
+  { label: "Current loop", value: val("current_loop_khz"), unit: "kHz" },
+  { label: "Mass", value: val("mass_g"), unit: "g" },
+].map((k) => ({ ...k, href: termFor(k.label) }));
+
+const availabilitySource = d.sources[d.availability.source];
+const open = openSource(d);
+const chips = [
+  { label: DRIVER_KIND_LABEL[d.kind] ?? d.kind },
+  { label: AVAILABILITY_LABEL[d.availability.status], live: d.availability.status === "on_sale", href: availabilitySource?.url, title: `“${d.availability.quote}”` },
+  ...(open ? [{ label: `open-source ${open}` }] : []),
+];
+
+const numbers = sourceNumbers(d.sources);
+const n = (key?: string) => {
+  const x = key ? numbers.get(key) : undefined;
+  return x ? { source: x, sourceHref: `#source-${x}` } : {};
+};
+const list = (label: string, x: { source: string } | undefined, words: string[]) => (x && words.length ? [{ label, value: words.join(", "), ...n(x.source) }] : []);
+const build: SheetGroup = {
+  title: "Interfaces and control",
+  rows: [
+    ...list("Bus", d.interfaces, busLabels(d)),
+    ...list("Control", d.control, controlLabels(d)),
+    ...list("Feedback", d.feedback, feedbackLabels(d)),
+    ...list("Motors", d.motors, motorLabels(d)),
+    ...Object.entries(d.attributes ?? {}).flatMap(([k, list]) => (list[0] ? [{ label: k.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()), value: list[0].value, ...n(list[0].source) }] : [])),
+  ],
+};
+const sheet = [...datasheet(d, { specs: DRIVER_SPECS, groups: DRIVER_SPEC_GROUPS, terms: false }), ...(build.rows.length ? [build] : [])];
+const sellers = listings(d).map((l) => ({
+  title: l.seller,
+  href: l.url,
+  meta: [l.kind, l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  value: money(l.amount, l.currency),
+  source: l.n,
+  sponsored: l.sponsored,
+}));
+const downloads = robotDownloads(asRecord);
+const runs = drivesOf(d);
+const WHAT: Record<string, string> = { actuator: "actuator", robot: "robot", hand: "hand" };
+
+// drivers of the same kind nearest in dollar price, this one picked
+const me = lowestUsd(d.prices);
+const near =
+  me === undefined
+    ? []
+    : drivers
+        .filter((x) => x.kind === d.kind && lowestUsd(x.prices) !== undefined)
+        .map((x) => ({ x, usd: lowestUsd(x.prices)! }))
+        .sort((p, q) => Math.abs(Math.log(p.usd / me)) - Math.abs(Math.log(q.usd / me)) || Number(q.x === d) - Number(p.x === d))
+        .slice(0, 5)
+        .sort((p, q) => p.usd - q.usd)
+        .map((e) => e.x);
+const num = (x: Driver, k: string) => {
+  const v = spec(x, k);
+  return v ? roundText(v.value) : null;
+};
+const nearRows: Row[] = near.map((x) => {
+  const p = lowestPrice(x.prices);
+  return {
+    id: x.id,
+    name: driverName(x),
+    picked: x === d,
+    cells: {
+      vendor: shortVendor(x.vendor),
+      name: { text: driverModel(x), href: driverHref(x.id) },
+      price: p ? money(p.amount, p.currency) : null,
+      volt: voltText(x),
+      peak: num(x, "peak_current_a"),
+      mass: num(x, "mass_g"),
+    },
+  };
+});
+
+const summary = driverSummary(d);
+const name = driverName(d);
+const path = `data/drivers/${d.id}.yaml`;
+const usd = (d.prices ?? []).filter((p) => p.currency === "USD");
+const productLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: `${d.vendor} ${driverModel(d)}`,
+  description: summary,
+  brand: { "@type": "Brand", name: d.vendor },
+  ...(photo && { image: new URL(photo.src, Astro.site).href }),
+  url: new URL(driverHref(d.id), Astro.site).href,
+  ...(usd.length && {
+    offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...usd.map((p) => p.amount)), highPrice: Math.max(...usd.map((p) => p.amount)), offerCount: usd.length },
+  }),
+};
+---
+
+<Base section="drivers" edit={path} crumbs={[{ label: "Drivers", href: DRIVERS }, { label: vendorName, href: vendorHref(slug) }, driverModel(d)]} title={`${name}: specs, price and what it drives`} description={summary}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
+
+  <ProductTop
+    vendor={{ name: d.vendor, href: vendorHref(slug) }}
+    title={d.model}
+    variant={d.variant}
+    chips={chips}
+    price={priceBlock(d)}
+    versions={[]}
+    store={storeLink(d, d.vendor)}
+    links={robotLinks(asRecord)}
+    compare={{ label: "Compare", href: compareDriversHref([d.id]) }}
+    specs={specs}
+    summary={summary}
+  >
+    <Gallery alt={name} photo={photo ? { src: photo.src, page: photo.page } : undefined} />
+  </ProductTop>
+
+  <Section title="Datasheet" id="datasheet" />
+  <Datasheet groups={sheet}>
+    {
+      runs.length > 0 && (
+        <div class="k-panel" id="drives">
+          <div class="k-bar">Drives</div>
+          {runs.map((r) => {
+            const s = numbers.get(r.source);
+            return (
+              <div class="k-dr">
+                <span>{r.what ? WHAT[r.what] : <span class="k-z">·</span>}</span>
+                <span class="k-dv">
+                  {r.href ? (
+                    <a class="k-a" href={r.href} data-card={r.href} style="text-decoration: none">
+                      {r.label}
+                    </a>
+                  ) : (
+                    r.label
+                  )}
+                  {s && (
+                    <sup>
+                      <a href={`#source-${s}`} aria-label={`source ${s}`} title={`“${r.quote}”`}>{s}</a>
+                    </sup>
+                  )}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      )
+    }
+    <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
+    <PriceHistory kind="driver" id={d.id} sources={d.sources} />
+    <LinkPanel title="Downloads" rows={downloads} />
+  </Datasheet>
+  {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && <p class="k-lbl">No specs on record yet.</p>}
+
+  {
+    nearRows.length > 1 && (
+      <>
+        <Section title="Nearest in price" id="nearest-in-price" note={`${DRIVER_KIND_LABEL[d.kind]}s`} link={{ label: "Compare these →", href: compareDriversHref(near.slice(0, 4).map((x) => x.id)) }} />
+        <div class="table">
+          <DataTable
+            id="nearest"
+            label="Drivers nearest in price"
+            columns={[
+              { key: "vendor", label: "Vendor", role: "vendor" },
+              { key: "name", label: "Driver", align: "text", role: "name" },
+              { key: "price", label: "Price", unit: "from", align: "text" },
+              { key: "volt", label: "Voltage", unit: "V", align: "text" },
+              { key: "peak", label: "Peak", unit: "A" },
+              { key: "mass", label: "Mass", unit: "g" },
+            ]}
+            rows={nearRows}
+          />
+        </div>
+      </>
+    )
+  }
+
+  <GuidesAbout path={Astro.url.pathname} />
+  <History kind="driver" id={d.id} />
+  <Sources items={sourceList(d.sources)} />
+  <EditLine path={path} record={d.id} />
+</Base>
+
+<style>
+  .table {
+    margin-top: 20px;
+  }
+</style>

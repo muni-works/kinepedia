@@ -1,0 +1,203 @@
+schema_version: 0
+id: odrive/odrive-micro
+vendor: ODrive Robotics
+model: ODrive Micro
+variant: null
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: odriverobotics_com
+  quote: Increase quantity for ODrive Micro Add to cart
+interfaces:
+  list:
+    - can
+  source: odriverobotics_com
+  quote: Control over CAN ELECTRICAL FEATURES CAN 2.0B @ 1Mbps
+control:
+  list:
+    - torque
+    - velocity
+    - position
+  source: odriverobotics_com
+  quote: Torque, velocity, position, and trajectory control modes
+feedback:
+  list:
+    - sensorless
+    - onboard_encoder
+    - incremental
+    - hall
+    - spi_encoder
+  source: odriverobotics_com
+  quote: "Sensorless speed control … On-board magnetic encoder: MA702 Supports offboard quadrature, hall, and SPI encoders."
+motors:
+  list:
+    - bldc
+    - pmsm
+    - ac_induction
+  source: odriverobotics_com
+  quote: High performance servo control of BLDC, PMAC, and ACIM motors
+  note: PMAC mapped to pmsm, ACIM to ac_induction
+sources:
+  odriverobotics_com:
+    url: https://odriverobotics.com/shop/odrive-micro
+    type: vendor
+    retrieved: 2026-12-11
+  docs_odriverobotics_com:
+    url: https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  axes:
+    - value: 1
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: motor
+      quote: Single-axis (controls 1 motor)
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: V
+      quote: 10-30V Operation (32V max)
+    - value: 10
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: V
+      quote: DC Voltage 10 12-24 31 V
+  voltage_max_v:
+    - value: 32
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: V
+      quote: 10-30V Operation (32V max)
+      conditions:
+        note: shop page maximum; 30 V top of operating range
+    - value: 31
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: V
+      quote: DC Voltage 10 12-24 31 V
+      conditions:
+        note: datasheet maximum
+  continuous_current_a:
+    - value: 3.5
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: A
+      quote: Up to 3.5A continuous, 7A peak current
+    - value: 3.5
+      kind: claimed
+      source: docs_odriverobotics_com
+      vendor_term: Operating Motor Current
+      stated_unit: A
+      quote: Operating Motor Current 3.5 7 A Free air (T A 25°C) Peak
+      conditions:
+        temperature_c: 25
+        note: free air
+  peak_current_a:
+    - value: 7
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: A
+      quote: Up to 3.5A continuous, 7A peak current
+  continuous_power_w:
+    - value: 100
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: W
+      quote: Up to 180W peak, 100W continuous power
+  peak_power_w:
+    - value: 180
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: W
+      quote: Up to 180W peak, 100W continuous power
+  pwm_frequency_khz:
+    - value: 24
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: kHz
+      quote: 24kHz PWM frequency - 48kHz motor ripple current frequency
+  current_loop_khz:
+    - value: 8
+      kind: claimed
+      source: odriverobotics_com
+      vendor_term: control loop frequency
+      stated_unit: kHz
+      quote: 8kHz control loop frequency (24kHz current control loop coming soon)
+  mass_g:
+    - value: 6.8
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: g
+      quote: Mass 11.7 8.1 6.8 g Euroblock Plug + Receptacle Euroblock Receptacle Bare Board
+      conditions:
+        note: bare board
+    - value: 11.7
+      kind: claimed
+      source: docs_odriverobotics_com
+      stated_unit: g
+      quote: Mass 11.7 8.1 6.8 g Euroblock Plug + Receptacle
+      conditions:
+        note: with Euroblock plug and receptacle
+  length_mm:
+    - value: 32
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: mm
+      quote: A tiny 32 mm x 32 mm x 7.5 mm form factor
+  width_mm:
+    - value: 32
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: mm
+      quote: A tiny 32 mm x 32 mm x 7.5 mm form factor
+  height_mm:
+    - value: 7.5
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: mm
+      quote: A tiny 32 mm x 32 mm x 7.5 mm form factor
+attributes:
+  encoder_chip:
+    - value: MA702
+      kind: claimed
+      source: odriverobotics_com
+      quote: "On-board magnetic encoder: MA702"
+  ip_rating:
+    - value: IP00
+      kind: claimed
+      source: docs_odriverobotics_com
+      quote: Ingress Protection IP00
+prices:
+  - amount: 89
+    currency: USD
+    source: odriverobotics_com
+    quote: Sale price $89.00 USD
+    seller: ODrive Robotics
+    availability: in_stock
+  - amount: 84
+    currency: USD
+    source: odriverobotics_com
+    quote: 10 - $ 84.00
+    quantity: 10
+    seller: ODrive Robotics
+    availability: in_stock
+    note: per-unit price at this quantity
+  - amount: 79
+    currency: USD
+    source: odriverobotics_com
+    quote: 100 - $ 79.00
+    quantity: 100
+    seller: ODrive Robotics
+    availability: in_stock
+    note: per-unit price at this quantity
+documents:
+  - kind: datasheet
+    title: ODrive Micro Datasheet
+    url: https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html
+    format: html
+    publisher: vendor
+    page: https://odriverobotics.com/shop/odrive-micro
+    retrieved: 2026-12-11
+notes: SKU ODMICRO. Shop page gives 32 V max, datasheet 31 V.

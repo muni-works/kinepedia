@@ -9,7 +9,7 @@
 //                                             drift (the weekly drift workflow); needs no git history
 //
 // Every quoted field is a claim: specs, attributes, prices, transmission, a robot's availability and
-// its actuators/chips/sensors/models/software and hands lists, an actuator's used_in, a hand's drive, a vendor's facts, and a
+// its actuators/chips/sensors/models/software and hands lists, an actuator's used_in, a hand's drive, a driver's lists and drives, a vendor's facts, and a
 // graph file's edges and node places (docs/fields.md, "Checked quotes"). A field with a quote that
 // isn't in claimsOf below is never re-read, so a stale "on sale" can sit for weeks.
 //
@@ -37,7 +37,7 @@ const all = process.argv.includes("--all");
 const yamlUnder = (dir) =>
   readdirSync(join(repo, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? yamlUnder(join(dir, e.name)) : e.name.endsWith(".yaml") ? [join(dir, e.name)] : []));
 const changed = all
-  ? ["data/robots", "data/actuators", "data/hands", "data/teleop", "data/vendors", "data/graph"].filter((d) => existsSync(join(repo, d))).flatMap(yamlUnder).sort()
+  ? ["data/robots", "data/actuators", "data/hands", "data/drivers", "data/teleop", "data/vendors", "data/graph"].filter((d) => existsSync(join(repo, d))).flatMap(yamlUnder).sort()
   : git(["diff", "--name-only", "--diff-filter=AM", ...range, "--", "data"])
       .split("\n")
       .filter((f) => f.endsWith(".yaml"));
@@ -52,7 +52,8 @@ const claimsOf = (doc) => {
     for (const [field, list] of Object.entries(doc[group] ?? {}))
       for (const c of list) if (c.quote && src(c.source)) out.push({ where: `${group}.${field}`, url: src(c.source).url, quote: c.quote, image: src(c.source).extraction === "image" });
   // a single quoted value: whether the thing is on sale, the actuator's gear type, a hand's drive
-  for (const field of ["availability", "transmission", "drive", "open_source"]) {
+  // a driver's buses, control modes, feedback and motor types are each one quoted list
+  for (const field of ["availability", "transmission", "drive", "open_source", "interfaces", "control", "feedback", "motors"]) {
     const c = doc[field];
     if (c?.quote && src(c.source)) out.push({ where: field, url: src(c.source).url, quote: c.quote, image: src(c.source).extraction === "image" });
   }

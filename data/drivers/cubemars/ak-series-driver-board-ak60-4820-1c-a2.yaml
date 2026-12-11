@@ -1,0 +1,93 @@
+schema_version: 0
+id: cubemars/ak-series-driver-board-ak60-4820-1c-a2
+vendor: CubeMars
+model: AK Series Driver Board
+variant: AK60-4820-1C-A2
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: cubemars_com
+  quote: Add to cart Buy now
+interfaces:
+  list:
+    - can
+  source: cubemars_com_2
+  quote: the CAN communication uses a safer isolated CAN interface
+control:
+  list:
+    - foc
+  source: cubemars_com_2
+  quote: uses Field Oriented Control (FOC) algorithm
+feedback:
+  list:
+    - onboard_encoder
+  source: cubemars_com
+  quote: Onboard high-resolution absolute encoder (14–21 bit single-turn)
+motors:
+  list:
+    - bldc
+  source: cubemars_com
+  quote: Driver board for AK/AKE/AKA/AKH Series BLDC Motor
+sources:
+  cubemars_com:
+    url: https://www.cubemars.com/product/driver-board-v3-0.html
+    type: vendor
+    retrieved: 2026-12-11
+  cubemars_com_2:
+    url: https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: cubemars_com_2
+      stated_unit: V
+      quote: Rated working voltage 48V
+  voltage_min_v:
+    - value: 18
+      kind: claimed
+      source: cubemars_com_2
+      stated_unit: V
+      quote: Allowable working voltage 18-52V
+  voltage_max_v:
+    - value: 52
+      kind: claimed
+      source: cubemars_com_2
+      stated_unit: V
+      quote: Allowable working voltage 18-52V
+  continuous_current_a:
+    - value: 20
+      kind: claimed
+      source: cubemars_com_2
+      vendor_term: Rated Output Current (RMS)
+      stated_unit: A rms
+      quote: Rated Output Current (RMS) 20A
+  peak_current_a:
+    - value: 60
+      kind: claimed
+      source: cubemars_com_2
+      vendor_term: Maximum output current (AP)
+      stated_unit: A peak
+      quote: Maximum output current（AP） 60A
+  length_mm:
+    - value: 63
+      kind: claimed
+      source: cubemars_com_2
+      stated_unit: mm
+      quote: Size 63mm×57mm
+  width_mm:
+    - value: 57
+      kind: claimed
+      source: cubemars_com_2
+      stated_unit: mm
+      quote: Size 63mm×57mm
+documents:
+  - kind: manual
+    title: AK60-4820-1C-A2 Driver Installation Instructions
+    url: https://www.cubemars.com/data/cms/202607/ak60-4820-1c-a2-driver-installation-instructions.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.cubemars.com/product/driver-board-v3-0.html
+    retrieved: 2026-12-11
+notes: Spare/replacement driver board sold on its own for CubeMars AK-family actuators; the product page flashes it per motor model. Per the downloads list this hardware goes in the AK10-9 V3.0, AK80-9 V3.0, AK70-9 and AKE80-8. Those actuators ship with this board inside them (integrated), so no drives links are made. The page's $59.90 is shown with another model's firmware selected, so no price is recorded for this variant.

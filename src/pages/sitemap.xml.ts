@@ -1,7 +1,8 @@
 import { robots } from "../lib/robots";
 import { hands } from "../lib/hands";
+import { drivers } from "../lib/drivers";
 import { teleop } from "../lib/teleop";
-import { robotHref, actuatorHref, handHref, guideHref, topicHref, vendorHref, termHref, partHref, partsHref, teleopHref, TELEOP } from "../lib/routes";
+import { robotHref, actuatorHref, handHref, driverHref, guideHref, topicHref, vendorHref, termHref, partHref, partsHref, teleopHref, TELEOP } from "../lib/routes";
 import { PART_KINDS } from "../lib/parts";
 import { DISCLOSURE } from "../lib/affiliate";
 // The sitemap, built from the same data the pages are: every section, vendor, actuator,
@@ -19,10 +20,12 @@ export const GET: APIRoute = ({ site }) => {
     "/vendors/",
     "/robots/",
     "/hands/",
+    "/drivers/",
     TELEOP,
     ...PART_KINDS.map((k) => partsHref(k.kind)),
     "/compare/",
     "/compare/hands/",
+    "/compare/drivers/",
     "/changes/",
     "/learn/",
     "/learn/glossary/",
@@ -34,6 +37,7 @@ export const GET: APIRoute = ({ site }) => {
     ...actuators.map((a) => actuatorHref(a.id)),
     ...robots.map((r) => robotHref(r.slug)),
     ...hands.map((h) => handHref(h.id)),
+    ...drivers.map((d) => driverHref(d.id)),
     ...parts.map((x) => partHref(x.id)),
     ...teleop.map((t) => teleopHref(t.id)),
   ];

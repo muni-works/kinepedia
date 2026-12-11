@@ -4,7 +4,9 @@
 // Row ids are record ids (actuator id, robot slug, vendor slug); chart points use the same ids,
 // which is how the chart fades what the filter bar hides.
 import { actuators, shortVendor, vendorSlug, vendors, vendorRecords, type Actuator } from "./data";
-import { actuatorPic, robotPic, handPic } from "./pics";
+import { actuatorPic, robotPic, handPic, driverPic } from "./pics";
+import { driverPhoto } from "./driver-photos";
+import { drivers, driverName, driverModel, spec as driverSpec, statedUnit, voltText, busLabels as driverBuses, controlLabels, feedbackLabels, openSource, DRIVER_KIND_LABEL, DRIVER_KIND_ICON, type Driver } from "./drivers";
 import { handPhoto } from "./hand-photos";
 import { hands, handName, handModel, spec as handSpec, forcePerKg, gripPerKg, dofPerKusd, busLabels as handBuses, ratioText, HAND_KIND_LABEL, HAND_KIND_ICON, DRIVE_LABEL, type Hand } from "./hands";
 import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_WORD, AVAILABILITY_LABEL } from "./robots";
@@ -12,7 +14,7 @@ import { headline, nominalVoltages, topTorque, torqueDensity, fmt, isQdd, QDD_NO
 import { lowestPrice, lowestUsd, money } from "./price";
 import { roundText } from "./round";
 import { INTERFACES } from "./specs";
-import { actuatorHref, handHref, robotHref, vendorHref } from "./routes";
+import { actuatorHref, driverHref, handHref, robotHref, vendorHref } from "./routes";
 import { teleopOf } from "./teleop";
 import { actuatorTile, robotTile, type Column, type Row, type Facet, type SortOption, type ActuatorTile, type RobotTile } from "./kit";
 
@@ -361,6 +363,127 @@ export const handTiles = (items: Hand[] = hands): Record<string, RobotTile> =>
     }),
   );
 
+// ---------- motor drivers ----------
+
+export const DRIVER_COLUMNS: Column[] = [
+  { key: "vendor", label: "Vendor", role: "vendor", align: "text", sort: "asc" },
+  { key: "name", label: "Driver", align: "text", role: "name" },
+  { key: "price", label: "Price", unit: "from", sort: "asc" },
+  { key: "kind", label: "Kind", align: "text", sort: "asc", filter: true },
+  { key: "volt", label: "Voltage", unit: "V", align: "text", sort: "desc", title: "Supply voltage range; sorted by the top of the range" },
+  { key: "cont", label: "Continuous", unit: "A", sort: "desc", title: "Continuous phase current per axis, in the unit the source states (hover a value)" },
+  { key: "peak", label: "Peak", unit: "A", sort: "desc", title: "Peak phase current per axis, in the unit the source states (hover a value)" },
+  { key: "power", label: "Peak power", unit: "W", sort: "desc" },
+  { key: "axes", label: "Axes", sort: "desc" },
+  { key: "loop", label: "Current loop", unit: "kHz", sort: "desc" },
+  { key: "mass", label: "Mass", unit: "g", sort: "asc" },
+  { key: "bus", label: "Bus", unit: "interface", align: "text" },
+  { key: "open", label: "Open", unit: "source", align: "text", title: "A source names a license for the hardware, the firmware or both" },
+];
+
+export const DRIVER_FACETS: Facet[] = [
+  { key: "kind", label: "Kind", kind: "set" },
+  { key: "status", label: "Status", kind: "set" },
+  { key: "bus", label: "Bus", kind: "set" },
+  { key: "control", label: "Control", kind: "set" },
+  { key: "feedback", label: "Feedback", kind: "set" },
+  { key: "open", label: "Open source", kind: "set" },
+  { key: "price", label: "Price", kind: "range", unit: "$" },
+  { key: "vmax", label: "Max voltage", kind: "range", unit: "V" },
+  { key: "peak", label: "Peak current", kind: "range", unit: "A" },
+];
+
+export const DRIVER_SORTS: SortOption[] = [
+  { key: "price", label: "Price", first: "asc" },
+  { key: "peak", label: "Peak current", first: "desc" },
+  { key: "cont", label: "Continuous current", first: "desc" },
+  { key: "volt", label: "Voltage", first: "desc" },
+  { key: "power", label: "Peak power", first: "desc" },
+  { key: "mass", label: "Mass", first: "asc" },
+];
+export const DRIVER_SORT = { key: "price", dir: "asc" } as const;
+
+export const driverRows = (items = drivers): Row[] =>
+  items.map((d) => {
+    const v = (k: string) => driverSpec(d, k)?.value;
+    const price = lowestPrice(d.prices);
+    const buses = driverBuses(d);
+    const vendor = shortVendor(d.vendor);
+    const model = driverModel(d);
+    const kind = DRIVER_KIND_LABEL[d.kind] ?? d.kind;
+    const status = d.availability.status;
+    const word = AVAILABILITY_WORD[status] ?? status;
+    const open = openSource(d);
+    const amps = (k: string) => {
+      const n = v(k);
+      return n === undefined ? null : { text: roundText(n), title: statedUnit(d, k) };
+    };
+    return {
+      id: d.id,
+      name: driverName(d),
+      cells: {
+        vendor: { text: vendor, href: vendorHref(d.id.split("/")[0]), title: vendor !== d.vendor ? d.vendor : undefined },
+        name: { text: model, href: driverHref(d.id), thumb: driverPic(d.id) },
+        price: price ? money(price.amount, price.currency) : null,
+        kind: { icon: DRIVER_KIND_ICON[d.kind] ?? DRIVER_KIND_ICON.servo_drive, text: kind },
+        volt: voltText(d),
+        cont: amps("continuous_current_a"),
+        peak: amps("peak_current_a"),
+        power: num(v("peak_power_w")),
+        axes: num(v("axes")),
+        loop: num(v("current_loop_khz")),
+        mass: num(v("mass_g")),
+        bus: buses.length ? { chips: buses } : null,
+        open: open,
+      },
+      data: {
+        name: `${d.vendor} ${vendor} ${model} ${(d.aliases ?? []).join(" ")}`.toLowerCase(),
+        vendor: vendor.toLowerCase(),
+        price: lowestUsd(d.prices),
+        kind,
+        status: AVAILABILITY_LABEL[status] ?? word,
+        bus: buses.join("|"),
+        control: controlLabels(d).join("|"),
+        feedback: feedbackLabels(d).join("|"),
+        open: open ? (open === "hardware and firmware" ? "hardware|firmware" : open) : "no",
+        volt: v("voltage_max_v") ?? v("nominal_voltage_v"),
+        vmax: v("voltage_max_v"),
+        cont: v("continuous_current_a"),
+        peak: v("peak_current_a"),
+        power: v("peak_power_w"),
+        axes: v("axes"),
+        loop: v("current_loop_khz"),
+        mass: v("mass_g"),
+      },
+    };
+  });
+
+export const DRIVER_METRICS: Record<string, ChartMetric> = {
+  peak: { label: "Peak current", unit: "A" },
+  price: { label: "Price", unit: "USD" },
+  cont: { label: "Continuous current", unit: "A" },
+  vmax: { label: "Max voltage", unit: "V" },
+  power: { label: "Peak power", unit: "W" },
+  mass: { label: "Mass", unit: "g" },
+};
+
+export const driverPoints = (rows: Row[]) => pointsOf(rows, Object.keys(DRIVER_METRICS), (r) => r.name ?? r.id, (r) => driverHref(r.id));
+
+/** a driver as a card tile, robot-style: photo, name, price and its voltage, current and mass */
+export const driverTiles = (items: Driver[] = drivers): Record<string, RobotTile> =>
+  Object.fromEntries(
+    items.map((d) => {
+      const v = (k: string) => driverSpec(d, k)?.value;
+      const price = lowestPrice(d.prices);
+      const volt = voltText(d);
+      const peak = v("peak_current_a");
+      const cont = v("continuous_current_a");
+      const mass = v("mass_g");
+      const meta = [volt && `${volt} V`, cont ? `${roundText(cont)} A cont.` : peak && `${roundText(peak)} A peak`, mass && `${roundText(mass)} g`].filter(Boolean).join(" · ");
+      return [d.id, { name: driverName(d), href: driverHref(d.id), photo: driverPhoto(d.id)?.src ?? null, price: price ? money(price.amount, price.currency) : null, meta }];
+    }),
+  );
+
 // ---------- vendors ----------
 
 export const VENDOR_COLUMNS: Column[] = [
@@ -399,6 +522,7 @@ export const vendorRows = (): Row[] =>
     const items = actuators.filter((a) => vendorSlug(a) === v.slug);
     const made = robots.filter((r) => r.vendor === v.slug).length;
     const handsMade = hands.filter((h) => h.id.split("/")[0] === v.slug).length;
+    const driversMade = drivers.filter((d) => d.id.split("/")[0] === v.slug).length;
     const based = record?.facts?.headquarters?.[0]?.value;
     // the country is the last part of the headquarters on record ("Nanchang, Jiangxi, China")
     const country = based?.split(",").at(-1)?.trim();
@@ -406,7 +530,7 @@ export const vendorRows = (): Row[] =>
     const year = record?.facts?.founded?.[0]?.value.match(/\b(1[89]|20)\d{2}\b/)?.[0];
     const usd = items.map((a) => lowestUsd(a.prices)).filter((x): x is number => x !== undefined);
     const from = usd.length ? Math.min(...usd) : undefined;
-    const makes = [items.length && "actuators", made && "robots", handsMade && "hands", teleopOf(v.slug).length && "teleop"].filter((x): x is string => !!x);
+    const makes = [items.length && "actuators", made && "robots", handsMade && "hands", driversMade && "drivers", teleopOf(v.slug).length && "teleop"].filter((x): x is string => !!x);
     const name = englishName(v.name);
     return {
       id: v.slug,

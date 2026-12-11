@@ -5,8 +5,9 @@
 // source places at that joint or else the effort limit the maker's model gives it.
 import { actuators, parts, shortVendor } from "../lib/data";
 import { robots } from "../lib/robots";
-import { ACTUATORS, HANDS, ROBOTS, robotHref, actuatorHref } from "../lib/routes";
+import { ACTUATORS, DRIVERS, HANDS, ROBOTS, robotHref, actuatorHref } from "../lib/routes";
 import { hands } from "../lib/hands";
+import { drivers } from "../lib/drivers";
 import plates from "../data/plates.json";
 import type { PlateLink } from "../lib/plate";
 import { headline, fmt, topTorque } from "../lib/headline";
@@ -50,7 +51,7 @@ const placed = [
   <div class="words">
     <h1>What robots are made of.</h1>
     <p class="lede">
-      <a href={ROBOTS}>{robots.length} robots</a>, <a href={ACTUATORS}>{actuators.length} actuators</a>, <a href={HANDS}>{hands.length} hands</a> and {parts.length} other parts, measured and compared, with a source for every value.
+      <a href={ROBOTS}>{robots.length} robots</a>, <a href={ACTUATORS}>{actuators.length} actuators</a>, <a href={HANDS}>{hands.length} hands</a>, <a href={DRIVERS}>{drivers.length} motor drivers</a> and {parts.length} other parts, measured and compared, with a source for every value.
     </p>
   </div>
   {

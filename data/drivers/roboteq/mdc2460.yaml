@@ -1,0 +1,91 @@
+schema_version: 0
+id: roboteq/mdc2460
+vendor: Roboteq
+model: MDC2460
+variant: null
+kind: dc_driver
+availability:
+  status: on_sale
+  source: roboteq_com
+  quote: "Availability: In Stock"
+interfaces:
+  list:
+    - usb
+    - can
+    - rs232
+  source: roboteq_com
+  quote: 60V, USB, CAN, 8 Dig/Ana IO…Communication RS232 Yes
+motors:
+  list:
+    - brushed_dc
+  source: roboteq_com
+  quote: Motor Type Brushed DC
+sources:
+  roboteq_com:
+    url: https://www.roboteq.com/products/products-brushed-dc-motor-controllers/mdc2460-274-detail
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  axes:
+    - value: 2
+      kind: claimed
+      source: roboteq_com
+      quote: Number of Channels 2
+  voltage_max_v:
+    - value: 60
+      kind: claimed
+      source: roboteq_com
+      vendor_term: Max Voltage
+      stated_unit: V
+      quote: Max Voltage 60
+  continuous_current_a:
+    - value: 50
+      kind: claimed
+      source: roboteq_com
+      vendor_term: continuous
+      stated_unit: A
+      quote: Dual Channel, 2 x 50 A continuous
+      conditions:
+        note: per channel (2 channels)
+  peak_current_a:
+    - value: 60
+      kind: claimed
+      source: roboteq_com
+      vendor_term: Peak
+      stated_unit: A
+      quote: 2 x 60 A Peak (30 s)
+      conditions:
+        duration_s: 30
+        note: per channel (2 channels)
+  length_mm:
+    - value: 140
+      kind: claimed
+      source: roboteq_com
+      stated_unit: mm
+      quote: Dimensions (140mm x 140mm x 25mm)
+  width_mm:
+    - value: 140
+      kind: claimed
+      source: roboteq_com
+      stated_unit: mm
+      quote: Dimensions (140mm x 140mm x 25mm)
+  height_mm:
+    - value: 25
+      kind: claimed
+      source: roboteq_com
+      stated_unit: mm
+      quote: Dimensions (140mm x 140mm x 25mm)
+  mass_g:
+    - value: 452
+      kind: claimed
+      source: roboteq_com
+      stated_unit: g
+      quote: Weight 452g
+prices:
+  - amount: 525
+    currency: USD
+    source: roboteq_com
+    quote: Active $525.00 In Stock
+    seller: Roboteq
+    availability: in_stock
+notes: Datasheet and manual are on roboteq.com/docman-list, which robots.txt disallows, so values come from the product page only. The page lists STO as No.

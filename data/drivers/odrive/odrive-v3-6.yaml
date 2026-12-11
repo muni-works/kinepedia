@@ -1,0 +1,91 @@
+schema_version: 0
+id: odrive/odrive-v3-6
+vendor: ODrive Robotics
+model: ODrive v3.6
+variant: null
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: odriverobotics_com
+  quote: Increase quantity for ODrive v3.6 (NRND) Add to cart
+interfaces:
+  list:
+    - usb
+    - uart
+    - step_dir
+    - can
+    - pwm
+  source: odriverobotics_com
+  quote: Realtime USB communication … UART communication with an easy to use Arduino Library . Step/Direction input, for replacing stepper motor drivers. … Commands over CAN. Hall effect sensored motors (instead of encoder). PWM input.
+control:
+  list:
+    - position
+    - velocity
+    - torque
+  source: odriverobotics_com
+  quote: Position, Velocity, and Current control modes
+  note: current control mapped to torque
+feedback:
+  list:
+    - absolute
+    - hall
+  source: odriverobotics_com
+  quote: Absolute encoders. Commands over CAN. Hall effect sensored motors (instead of encoder).
+sources:
+  odriverobotics_com:
+    url: https://odriverobotics.com/shop/odrive-v36
+    type: vendor
+    retrieved: 2026-12-11
+  github_com:
+    url: https://github.com/odriverobotics/ODrive/blob/master/LICENSE.md
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: V
+      quote: "56V version: 12V to 56V."
+      conditions:
+        note: 56V version (the only one listed for sale)
+  voltage_max_v:
+    - value: 56
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: V
+      quote: "56V version: 12V to 56V."
+      conditions:
+        note: 56V version
+  peak_current_a:
+    - value: 120
+      kind: claimed
+      source: odriverobotics_com
+      stated_unit: A
+      quote: Peak current 120A per motor.
+      conditions:
+        note: per motor
+attributes:
+  firmware_license:
+    - value: MIT
+      kind: claimed
+      source: github_com
+      quote: MIT License Copyright (c) 2016-2018 ODrive Robotics
+      note: license of the odriverobotics/ODrive repository, whose README says its firmware is for ODrive v3.x
+prices:
+  - amount: 259
+    currency: USD
+    source: odriverobotics_com
+    quote: Sale price $259.00 USD
+    seller: ODrive Robotics
+    availability: in_stock
+    note: 56V without connectors (ODv36-56V-NTHD) orderable; with connectors sold out
+documents:
+  - kind: repository
+    title: odriverobotics/ODrive
+    url: https://github.com/odriverobotics/ODrive
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-11
+    note: firmware for ODrive v3.x, no longer under active development
+notes: "Listed as ODrive v3.6 (NRND): Not Recommended for New Designs, vendor recommends ODrive S1 instead. Still orderable (56V without connectors) on 2026-12-10. Continuous current depends on cooling (not stated as a number). Two-axis board, but the readable vendor pages don't state the axis count."

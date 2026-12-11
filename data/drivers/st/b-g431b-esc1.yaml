@@ -1,0 +1,101 @@
+schema_version: 0
+id: st/b-g431b-esc1
+vendor: STMicroelectronics
+model: B-G431B-ESC1
+variant: null
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: estore_st_com
+  quote: In stock Quantity $ per unit
+interfaces:
+  list:
+    - pwm
+    - can
+    - uart
+  source: st_com
+  quote: "ESC ready for communication with any standard flight control unit (FCU): PWM/CAN/UART"
+control:
+  list:
+    - foc
+    - trapezoidal
+  source: st_com
+  quote: Full reference design for electronic speed controller capable of both sensorless FOC and 6-step algorithm
+  note: 6-step = trapezoidal
+feedback:
+  list:
+    - hall
+    - incremental
+  source: st_com
+  quote: Support for motor sensors (Hall or encoder)
+  note: sensorless FOC is the default algorithm
+motors:
+  list:
+    - bldc
+    - pmsm
+  source: st_com
+  quote: 3-phase driver board for BLDC/PMSM motors
+sources:
+  estore_st_com:
+    url: https://estore.st.com/en/b-g431b-esc1-cpn.html
+    type: vendor
+    retrieved: 2026-12-11
+  st_com:
+    url: https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  peak_current_a:
+    - value: 40
+      kind: claimed
+      source: st_com
+      stated_unit: A peak
+      quote: "Output peak motor current (maximum peak current tested with propeller to have an air-forced cooling): 40 A"
+      conditions:
+        note: tested with propeller air-forced cooling
+  length_mm:
+    - value: 41
+      kind: claimed
+      source: st_com
+      stated_unit: mm
+      quote: "Dimensions (including the daughterboard with ST-LINK part): 30 mm × 41 mm"
+      conditions:
+        note: including the ST-LINK daughterboard
+  width_mm:
+    - value: 30
+      kind: claimed
+      source: st_com
+      stated_unit: mm
+      quote: "Dimensions (including the daughterboard with ST-LINK part): 30 mm × 41 mm"
+      conditions:
+        note: including the ST-LINK daughterboard
+  mass_g:
+    - value: 9.2
+      kind: claimed
+      source: st_com
+      stated_unit: g
+      quote: "Weight (including the daughterboard with ST-LINK part): 9.2 g"
+      conditions:
+        note: including the ST-LINK daughterboard
+prices:
+  - amount: 38.47
+    currency: USD
+    source: estore_st_com
+    quote: $39.26 $38.47
+    seller: ST eStore
+    availability: in_stock
+    note: final price $38.47 (page lists $39.26 with a 2% saving)
+documents:
+  - kind: datasheet
+    title: B-G431B-ESC1 data brief (DB3787)
+    url: https://www.st.com/resource/en/data_brief/b-g431b-esc1.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-11
+  - kind: manual
+    title: UM2516 Electronic speed controller Discovery kit for drones with STM32G431CB
+    url: https://www.st.com/resource/en/user_manual/um2516-electronic-speed-controller-discovery-kit-for-drones-with-stm32g431cb-stmicroelectronics.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-11
+notes: STM32G431-based ESC discovery kit with detachable ST-LINK, designed for up to 6S LiPo; the 60 V / 120 A figures in the brief are the MOSFET ratings, not board ratings, so no supply range is recorded.

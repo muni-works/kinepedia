@@ -1,0 +1,172 @@
+schema_version: 0
+id: ingenia/everest-s-xcr-ethercat
+vendor: Ingenia
+model: Everest S XCR
+variant: EtherCAT
+kind: servo_drive
+availability:
+  status: on_sale
+  source: drives_novantamotion_com
+  quote: Everest S XCR EtherCAT Ready-to-use servo drive featuring EtherCAT communications. EVS-XCR-E PRODUCTION
+interfaces:
+  list:
+    - ethercat
+  source: drives_novantamotion_com
+  quote: EtherCAT (EVS-XCR-E) CANopen over EtherCAT (CoE)
+control:
+  list:
+    - position
+    - velocity
+    - torque
+  source: drives_novantamotion_com
+  quote: Control modes Cyclic Synchronous Position Cyclic Synchronous Velocity Cyclic Synchronous Current
+  note: current mode = torque
+feedback:
+  list:
+    - hall
+    - incremental
+    - ssi
+    - biss
+  source: drives_novantamotion_com
+  quote: Supports Halls, Quadrature encoder, Dual SSI and Dual BiSS-C
+motors:
+  list:
+    - bldc
+    - brushed_dc
+  source: drives_novantamotion_com
+  quote: Supported motor types Rotary brushless (SVPWM and Trapezoidal) Rotary brushed (DC)
+sources:
+  drives_novantamotion_com:
+    url: https://drives.novantamotion.com/evs-xcr/product-description
+    type: vendor
+    retrieved: 2026-12-11
+  novanta_com:
+    url: https://novanta.com/robotics-automation/product/everest/
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 8
+      kind: claimed
+      source: drives_novantamotion_com
+      stated_unit: V DC
+      quote: Minimum power supply voltage 8 V DC
+  voltage_max_v:
+    - value: 80
+      kind: claimed
+      source: drives_novantamotion_com
+      stated_unit: V DC
+      quote: Maximum absolute power supply voltage 80 V DC (continuous)
+  continuous_current_a:
+    - value: 45
+      kind: claimed
+      source: drives_novantamotion_com
+      vendor_term: Maximum continuous phase current
+      stated_unit: A
+      quote: Maximum continuous phase current 45 A @ 60 ºC
+      conditions:
+        temperature_c: 60
+        note: case temperature; crest value; Ingenia states currents as crest values for a 3-phase motor
+  peak_current_a:
+    - value: 60
+      kind: claimed
+      source: drives_novantamotion_com
+      vendor_term: Maximum peak phase current
+      stated_unit: A
+      quote: Maximum peak phase current 60 A @ 1 sec
+      conditions:
+        duration_s: 1
+        note: crest value; Ingenia states currents as crest values for a 3-phase motor
+  continuous_power_w:
+    - value: 3000
+      kind: claimed
+      source: drives_novantamotion_com
+      stated_unit: kW
+      quote: Maximum continuous output power > 3 k W
+      conditions:
+        note: stated as more than 3 kW
+  current_loop_khz:
+    - value: 50
+      kind: claimed
+      source: drives_novantamotion_com
+      stated_unit: kHz
+      quote: Max. Current loop frequency (configurable) 50 kHz
+  velocity_loop_khz:
+    - value: 25
+      kind: claimed
+      source: drives_novantamotion_com
+      stated_unit: kHz
+      quote: Max. servo loops frequency (position, velocity & commutation) (configurable) 25 kHz
+  position_loop_khz:
+    - value: 25
+      kind: claimed
+      source: drives_novantamotion_com
+      stated_unit: kHz
+      quote: Max. servo loops frequency (position, velocity & commutation) (configurable) 25 kHz
+  pwm_frequency_khz:
+    - value: 100
+      kind: claimed
+      source: drives_novantamotion_com
+      stated_unit: kHz
+      quote: Power stage PWM frequency (configurable) 10 kHz, 20 kHz (default), 50 kHz & 100 kHz
+      conditions:
+        note: maximum of the configurable steps
+  length_mm:
+    - value: 42
+      kind: claimed
+      source: drives_novantamotion_com
+      stated_unit: mm
+      quote: Horizontal dimensions 42 mm x 29 mm
+  width_mm:
+    - value: 29
+      kind: claimed
+      source: drives_novantamotion_com
+      stated_unit: mm
+      quote: Horizontal dimensions 42 mm x 29 mm
+  height_mm:
+    - value: 19.4
+      kind: claimed
+      source: drives_novantamotion_com
+      stated_unit: mm
+      quote: Height 19.4 mm Dimensions include mating connectors
+  mass_g:
+    - value: 31
+      kind: claimed
+      source: drives_novantamotion_com
+      stated_unit: g
+      quote: Weight 31 gr
+attributes:
+  safety:
+    - value: STO (SIL3 PLe)
+      kind: claimed
+      source: drives_novantamotion_com
+      quote: Safety Torque Off (STO SIL3 Ple) inputs
+      note: manual lists STO certification as pending
+prices:
+  - amount: 797.9
+    currency: USD
+    source: novanta_com
+    quote: Everest XCR $797.90 Sample Price (1-9 units)
+    quantity: 1
+    seller: Novanta
+    availability: unknown
+    note: sample price for 1-9 units; same price shown for the CANopen and EtherCAT tabs
+documents:
+  - kind: manual
+    title: Everest S XCR - Product manual
+    url: https://drives.novantamotion.com/evs-xcr/everest-s-xcr-product-manual
+    format: html
+    publisher: vendor
+    page: https://novanta.com/robotics-automation/product/everest/
+    retrieved: 2026-12-11
+  - kind: manual
+    title: Everest S XCR - Reference manual
+    url: https://drives.novantamotion.com/evs-xcr/everest-s-xcr-reference-manual
+    format: html
+    publisher: vendor
+    page: https://novanta.com/robotics-automation/product/everest/
+    retrieved: 2026-12-11
+aliases:
+  - Everest XCR
+  - EVS-XCR-E
+notes: Ingenia is part of Novanta; ingeniamc.com redirects to novanta.com, and the manual is on drives.novantamotion.com. A CANopen version (EVS-XCR-C) also exists.

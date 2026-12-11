@@ -1,0 +1,170 @@
+schema_version: 0
+id: mjbots/moteus-r5
+vendor: mjbots
+model: moteus-r5
+variant: null
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: mjbots_com
+  quote: Increase quantity for moteus-r5 … Add to cart
+interfaces:
+  list:
+    - can_fd
+    - uart
+  source: mjbots_com
+  quote: A bare moteus controller needs either a CAN-FD adapter or a UART
+control:
+  list:
+    - foc
+  source: mjbots_com
+  quote: 3 phase brushless FOC based control
+feedback:
+  list:
+    - onboard_encoder
+    - incremental
+    - hall
+  source: mjbots_com
+  quote: an absolute magnetic encoder … SPI, UART, GPIO, ADC, Quadrature, Hall, and I2C support
+  note: quadrature = incremental, via the auxiliary connectors
+motors:
+  list:
+    - bldc
+  source: mjbots_com
+  quote: The moteus-r5 brushless controller turns a hobby brushless motor into a high performance servo actuator
+sources:
+  mjbots_com:
+    url: https://mjbots.com/products/moteus-r5
+    type: vendor
+    retrieved: 2026-12-11
+  github_com:
+    url: https://github.com/mjbots/moteus/blob/main/docs/reference/hardware.md
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: mjbots_com
+      stated_unit: V
+      quote: "Voltage Input: 10-34V (<=8S)"
+  voltage_max_v:
+    - value: 34
+      kind: claimed
+      source: mjbots_com
+      stated_unit: V
+      quote: "Voltage Input: 10-34V (<=8S)"
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: github_com
+      vendor_term: Nominal
+      stated_unit: V
+      quote: moteus-r5 | 10V | 24V | 34V (<= 8S) | 100A
+  peak_current_a:
+    - value: 100
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Peak phase current
+      stated_unit: A peak phase
+      quote: "Peak phase current: 100A"
+  continuous_current_a:
+    - value: 15
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Continuous phase current
+      stated_unit: A phase
+      quote: "Continuous phase current: 15A / 42A (w/o and w/ thermal management)"
+      conditions:
+        note: without thermal management
+    - value: 42
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Continuous phase current
+      stated_unit: A phase
+      quote: "Continuous phase current: 15A / 42A (w/o and w/ thermal management)"
+      conditions:
+        note: with thermal management (fan or heat spreader)
+  peak_power_w:
+    - value: 600
+      kind: claimed
+      source: mjbots_com
+      stated_unit: W
+      quote: "Peak Electrical Power: 600W @ 24V"
+      conditions:
+        voltage_v: 24
+  mass_g:
+    - value: 10.2
+      kind: claimed
+      source: mjbots_com
+      stated_unit: g
+      quote: "Mass: 10.2g"
+  current_loop_khz:
+    - value: 30
+      kind: claimed
+      source: mjbots_com
+      vendor_term: Control rate
+      stated_unit: kHz
+      quote: "Control rate: 15-30kHz"
+  pwm_frequency_khz:
+    - value: 60
+      kind: claimed
+      source: mjbots_com
+      stated_unit: kHz
+      quote: "PWM switching rate: 15-60kHz"
+  length_mm:
+    - value: 40
+      kind: claimed
+      source: mjbots_com
+      stated_unit: mm
+      quote: "Dimensions: 40x40x9mm"
+  width_mm:
+    - value: 40
+      kind: claimed
+      source: mjbots_com
+      stated_unit: mm
+      quote: "Dimensions: 40x40x9mm"
+  height_mm:
+    - value: 9
+      kind: claimed
+      source: mjbots_com
+      stated_unit: mm
+      quote: "Dimensions: 40x40x9mm"
+attributes:
+  firmware_license:
+    - value: Apache 2.0
+      kind: claimed
+      source: mjbots_com
+      quote: Open source firmware (Apache 2.0)
+prices:
+  - amount: 89
+    currency: USD
+    source: mjbots_com
+    quote: Sale price $89.00 USD
+    seller: mjbots
+    availability: in_stock
+  - amount: 79
+    currency: USD
+    source: mjbots_com
+    quote: Unit Price 10 - 99 $79.00
+    quantity: 10
+    seller: mjbots
+    availability: in_stock
+    note: per-unit price for 10-99
+  - amount: 69
+    currency: USD
+    source: mjbots_com
+    quote: 100 - $69.00
+    quantity: 100
+    seller: mjbots
+    availability: in_stock
+    note: per-unit price for 100+
+documents:
+  - kind: repository
+    title: mjbots/moteus
+    url: https://github.com/mjbots/moteus
+    format: repository
+    publisher: vendor
+    page: https://mjbots.com/products/moteus-r5
+    retrieved: 2026-12-11
+notes: The repository README lists no PCB design directory for the r5, so no hardware license is recorded.

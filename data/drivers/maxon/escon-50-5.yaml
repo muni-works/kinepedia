@@ -1,0 +1,145 @@
+schema_version: 0
+id: maxon/escon-50-5
+vendor: maxon
+model: ESCON 50/5
+variant: null
+kind: servo_drive
+availability:
+  status: on_sale
+  source: maxongroup_com
+  quote: "NRND (Not Recommended for New Designs): These products continue to be available, but are not recommended for new projects."
+interfaces:
+  list:
+    - pwm
+    - analog
+    - usb
+  source: maxongroup_com
+  quote: stop, PWM set value, RC Servo set value, fixed set value Analog inputs 2 … Interface USB (full speed) Yes
+control:
+  list:
+    - torque
+    - velocity
+  source: maxongroup_com
+  quote: Current controller Yes Speed controller (open loop) Yes Speed controller (closed loop) Yes
+  note: current controller = torque control
+feedback:
+  list:
+    - incremental
+    - hall
+  source: maxongroup_com
+  quote: Digital incremental encoder (3-channel, differential) Yes Digital Hall sensors (BLDC motors) Yes
+motors:
+  list:
+    - brushed_dc
+    - bldc
+  source: maxongroup_com
+  quote: permanent magnet-activated brushed DC motors or brushless EC motors
+sources:
+  maxongroup_com:
+    url: https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: V
+      quote: Operating voltage V cc (min.) 10 V
+  voltage_max_v:
+    - value: 50
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: V
+      quote: Operating voltage V cc (max.) 50 V
+  continuous_current_a:
+    - value: 5
+      kind: claimed
+      source: maxongroup_com
+      vendor_term: Continuous output current I cont
+      stated_unit: A
+      quote: Continuous output current I cont 5 A
+  peak_current_a:
+    - value: 15
+      kind: claimed
+      source: maxongroup_com
+      vendor_term: Max. output current I max
+      stated_unit: A
+      quote: Max. output current I max 15 A Max. time of peak output current I max 20 s
+      conditions:
+        duration_s: 20
+  continuous_power_w:
+    - value: 250
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: W
+      quote: brushless EC motors up to approximately 250 Watts
+      conditions:
+        note: approximate motor power class
+  pwm_frequency_khz:
+    - value: 53.6
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: kHz
+      quote: PWM clock frequency of power stage 53.6 kHz
+  current_loop_khz:
+    - value: 53.6
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: kHz
+      quote: Sampling rate PI current controller 53.6 kHz
+  velocity_loop_khz:
+    - value: 5.36
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: kHz
+      quote: Sampling rate PI speed controller 5.36 kHz
+  mass_g:
+    - value: 204
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: g
+      quote: Mechanical data Weight 204 g
+  length_mm:
+    - value: 115
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: mm
+      quote: Dimension (length) 115 mm
+  width_mm:
+    - value: 75.5
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: mm
+      quote: Dimension (width) 75.5 mm
+  height_mm:
+    - value: 24
+      kind: claimed
+      source: maxongroup_com
+      stated_unit: mm
+      quote: Dimension (height) 24 mm
+prices:
+  - amount: 283.99
+    currency: EUR
+    source: maxongroup_com
+    quote: Prices excluding VAT and shipping costs 1-4 €283.99
+    quantity: 1
+    seller: maxon
+    availability: unknown
+    note: price per unit for 1-4 units, excluding VAT and shipping
+documents:
+  - kind: manual
+    title: ESCON 50/5 Hardware Reference
+    url: https://www.maxongroup.com/medias/sys_master/root/9350561792030/409510-ESCON-50-5-Hardware-Reference-En.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510
+    retrieved: 2026-12-11
+  - kind: datasheet
+    title: Catalog page (english)
+    url: https://www.maxongroup.com/medias/sys_master/root/8884130873374/EN-21-498-499-503.pdf
+    format: pdf
+    publisher: vendor
+    page: https://www.maxongroup.com/maxon/view/product/control/4-Q-Servokontroller/409510
+    retrieved: 2026-12-11
+notes: Marked NRND (not recommended for new designs) on the maxon shop but still orderable.

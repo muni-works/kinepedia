@@ -7,6 +7,7 @@
 import images from "../data/images.json";
 import { robotPhoto, type RobotImage } from "./robot-photos";
 import { handPhoto } from "./hand-photos";
+import { driverPhoto } from "./driver-photos";
 import type { Part } from "./data";
 
 export type Pic = {
@@ -34,6 +35,12 @@ export { fromRobotImage as robotImagePic };
 /** a hand's main photo, measured like a robot's */
 export const handPic = (id: string): Pic | null => {
   const p = handPhoto(id);
+  return p ? fromRobotImage(p) : null;
+};
+
+/** a motor driver's main photo, measured like a robot's */
+export const driverPic = (id: string): Pic | null => {
+  const p = driverPhoto(id);
   return p ? fromRobotImage(p) : null;
 };
 

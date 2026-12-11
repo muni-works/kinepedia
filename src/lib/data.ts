@@ -184,17 +184,47 @@ export const handRecords: HandRecord[] = Object.values(handFiles)
   .map((raw) => parse(raw) as HandRecord)
   .sort((a, b) => a.id.localeCompare(b.id));
 
+/** one quoted list on a driver record: its buses, control modes, feedback or motor types */
+export type QuotedList = { list: string[]; source: string; quote: string; note?: string };
+/** a standalone motor driver (data/drivers/<vendor>/<model>.yaml), as driver.schema.json */
+export type DriverRecord = {
+  id: string;
+  vendor: string;
+  model: string;
+  variant?: string | null;
+  kind: "servo_drive" | "bldc_controller" | "stepper_driver" | "dc_driver";
+  availability: RobotRecord["availability"];
+  interfaces?: QuotedList;
+  control?: QuotedList;
+  feedback?: QuotedList;
+  motors?: QuotedList;
+  sources: Record<string, Source>;
+  specs?: Record<string, Claim[]>;
+  attributes?: Record<string, TextClaim[]>;
+  prices?: Price[];
+  /** actuators, robots and hands a source documents running on it */
+  drives?: { actuator?: string; robot?: string; hand?: string; label: string; source: string; quote: string; note?: string }[];
+  documents?: RobotDocument[];
+  aliases?: string[];
+  notes?: string;
+};
+const driverFiles = import.meta.glob("../../data/drivers/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+export const driverRecords: DriverRecord[] = Object.values(driverFiles)
+  .map((raw) => parse(raw) as DriverRecord)
+  .sort((a, b) => a.id.localeCompare(b.id));
+
 // teleop records' makers (data/teleop, read in full by lib/teleop): only the id and vendor here,
 // so this file needn't import lib/teleop, which imports it
 const teleopFiles = import.meta.glob("../../data/teleop/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const teleopMakers = Object.values(teleopFiles).map((raw) => parse(raw) as { id: string; vendor: string });
 
-/** every vendor: makers of actuators, of robots, of hands, of teleop gear, or several (Unitree sells robots, actuators and hands) */
+/** every vendor: makers of actuators, of robots, of hands, of motor drivers, of teleop gear, or several (Unitree sells robots, actuators and hands) */
 export const vendors = [
   ...new Map([
     ...actuators.map((a) => [vendorSlug(a), a.vendor] as const),
     ...robotRecords.map((r) => [r.id.split("/")[0], r.vendor] as const),
     ...handRecords.map((h) => [h.id.split("/")[0], h.vendor] as const),
+    ...driverRecords.map((d) => [d.id.split("/")[0], d.vendor] as const),
     ...teleopMakers.map((t) => [t.id.split("/")[0], t.vendor] as const),
   ]).entries(),
 ].map(([slug, name]) => ({ slug, name }));

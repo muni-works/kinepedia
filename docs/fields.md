@@ -102,6 +102,25 @@ A robot's optional `hands` list says which hands it ships with or offers: `hand`
 there is a record), `label`, `fit` (`standard` or `option`), the page and quote, and an optional
 `price` whose `basis` is `robot_with_hand` (the whole configuration) or `add_on` (the hand alone).
 
+## Motor drivers
+
+A standalone motor driver (servo drive, BLDC/FOC controller board, stepper or brushed DC driver)
+lives at `data/drivers/<vendor>/<model>.yaml` (schema `schema/driver.schema.json`, importer
+`research/drivers.mjs`). A driver built into an actuator is the actuator's, not a record here. It
+takes the hand's `prices` and `documents` shapes, plus `kind` (`servo_drive`, `bldc_controller`,
+`stepper_driver`, `dc_driver`) and four quoted lists, each `{ list, source, quote }`: `interfaces`
+(buses), `control` (FOC, torque, velocity, position …), `feedback` (Hall, encoders, resolver …) and
+`motors` (BLDC, stepper …). Every item in a list must be named in its quote.
+
+Currents are per axis, and always carry `stated_unit` as the source writes it (`A rms`, `A peak`,
+`A`): the importer refuses a current without one, and the pages show it on hover, because one maker's
+A rms and another's A peak are not the same number. `hardware_license` and `firmware_license` are
+attributes; either one makes the driver open source in the table.
+
+`drives` lists the actuators, robots and hands a source documents running on the driver:
+`actuator` (an id), `robot` (a page slug) or `hand` (an id) when there is a record, `label`, and the
+quote, which must name the driver and the product together.
+
 ## Headline values
 
 Tables and plots need one number per spec, but a record holds a list of claims. The site picks one with a fixed rule, implemented once in `src/lib/headline.ts`:
@@ -127,6 +146,7 @@ weekly drift job. Add a new quoted field to `claimsOf` there, or it is never re-
 | actuator | `specs.*`, `attributes.*`, `prices`, `transmission`, `used_in` |
 | robot | `specs.*`, `prices`, `availability`, `actuators`, `chips`, `sensors`, `models`, `software`, `hands` |
 | hand | `specs.*`, `attributes.*`, `prices`, `availability`, `drive`, `actuators`, `sensors` |
+| driver | `specs.*`, `attributes.*`, `prices`, `availability`, `interfaces`, `control`, `feedback`, `motors`, `drives` |
 | teleop | `specs.*`, `prices`, `availability`, `open_source`, `tracking`, `haptics`, `sensors`, `software`, `connectivity`, `drives` |
 | vendor | `facts.*` |
 | graph | `edges` (and their `more`), `nodes[].place_source` |

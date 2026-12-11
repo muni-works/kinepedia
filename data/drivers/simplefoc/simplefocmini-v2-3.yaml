@@ -1,0 +1,73 @@
+schema_version: 0
+id: simplefoc/simplefocmini-v2-3
+vendor: Simple FOC
+model: SimpleFOCMini
+variant: v2.3
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: docs_simplefoc_com
+  quote: "Order the finished and tested board : available from Makerfabs"
+interfaces:
+  list:
+    - pwm
+  source: github_com
+  quote: 3-PWM mode
+  note: a power stage driven by three PWM signals from a host microcontroller running the SimpleFOC library
+motors:
+  list:
+    - bldc
+  source: docs_simplefoc_com
+  quote: Simple FOC Mini is a compact BLDC driver for use with the Simple FOC library
+sources:
+  docs_simplefoc_com:
+    url: https://docs.simplefoc.com/simplefocmini
+    type: vendor
+    retrieved: 2026-12-11
+  github_com:
+    url: https://github.com/simplefoc/SimpleFOCMini
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 5
+      kind: claimed
+      source: github_com
+      stated_unit: V
+      quote: "Power supply: 5-35V"
+  voltage_max_v:
+    - value: 35
+      kind: claimed
+      source: github_com
+      stated_unit: V
+      quote: "Power supply: 5-35V"
+  peak_current_a:
+    - value: 8
+      kind: claimed
+      source: github_com
+      vendor_term: Max current
+      stated_unit: A
+      quote: "Max current: 8A"
+      conditions:
+        note: maximum current of the DRV8316 stage; no continuous rating given
+  length_mm:
+    - value: 25
+      kind: claimed
+      source: github_com
+      stated_unit: mm
+      quote: Small size 24x25 mm
+  width_mm:
+    - value: 24
+      kind: claimed
+      source: github_com
+      stated_unit: mm
+      quote: Small size 24x25 mm
+documents:
+  - kind: repository
+    title: simplefoc/SimpleFOCMini
+    url: https://github.com/simplefoc/SimpleFOCMini
+    format: repository
+    publisher: vendor
+    page: https://docs.simplefoc.com/simplefocmini
+    retrieved: 2026-12-11
+notes: DRV8316-based three-phase driver with low-side current sensing; the FOC loop runs on the host MCU with the Arduino SimpleFOC library. Open-source EasyEDA design; also sold by Makerfabs.

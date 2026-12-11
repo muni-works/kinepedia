@@ -10,14 +10,15 @@ import { PART_KINDS, robotsOf as partRobots, guidePlain } from "../parts";
 import { allPreviews } from "../card";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { robotPic, actuatorPic, partPic, handPic, onWhite, type Pic } from "../pics";
+import { robotPic, actuatorPic, partPic, handPic, driverPic, onWhite, type Pic } from "../pics";
 import { tagsOf } from "../tags";
 import { GUIDES, GUIDE_CATEGORIES } from "../guides";
 import { published, intro } from "../topics";
 import { TERMS, TERM_TOPICS } from "../glossary";
 import { DISCLOSURE } from "../affiliate";
 import { hands, handName, handModel, HAND_KIND_LABEL } from "../hands";
-import { robotHref, actuatorHref, handHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref, teleopHref, TELEOP } from "../routes";
+import { drivers, driverName, driverModel, DRIVER_KIND_LABEL } from "../drivers";
+import { robotHref, actuatorHref, handHref, driverHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref, teleopHref, TELEOP } from "../routes";
 
 export type Card = {
   /** the page's address */
@@ -209,6 +210,29 @@ const build = (): Map<string, Card> => {
       specs: p?.specs,
       pic,
       alt: pic ? handName(h) : "",
+    });
+  }
+  cards.push({
+    path: "/drivers/",
+    kicker: "drivers",
+    title: "Motor drivers",
+    lede: `${drivers.length} motor drivers, from open-source FOC boards to industrial servo drives: voltage, current, buses, control loops, price and the actuators and robots they run, each with its source.`,
+    mosaic: some(drivers.map((d) => driverPic(d.id))),
+    alt: "Motor drivers on record at Kinepedia",
+  });
+  cards.push({ path: "/compare/drivers/", kicker: "compare", title: "Compare motor drivers", lede: "Price, voltage, continuous and peak current, buses, loop rates and every sourced spec, in one table.", mosaic: some(drivers.map((d) => driverPic(d.id)), 4), alt: "Motor drivers to compare" });
+  for (const d of drivers) {
+    const p = previews[driverHref(d.id)];
+    const pic = driverPic(d.id);
+    const full = p?.title ?? driverName(d);
+    cards.push({
+      path: driverHref(d.id),
+      kicker: `drivers / ${d.id.split("/")[0]}`,
+      ...(full.length > 22 ? { eyebrow: dot(shortVendor(d.vendor), DRIVER_KIND_LABEL[d.kind]), title: driverModel(d) } : { eyebrow: cap(dot(DRIVER_KIND_LABEL[d.kind], AVAILABILITY_LABEL[d.availability.status])), title: full }),
+      sources: Object.keys(d.sources).length,
+      specs: p?.specs,
+      pic,
+      alt: pic ? driverName(d) : "",
     });
   }
   cards.push({

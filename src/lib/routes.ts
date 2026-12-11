@@ -5,6 +5,8 @@
 export const actuatorHref = (id: string) => `/actuators/${id}/`;
 /** a hand or gripper's page, by record id ("inspire/rh56dfx") */
 export const handHref = (id: string) => `/hands/${id}/`;
+/** a motor driver's page, by record id ("odrive/odrive-s1") */
+export const driverHref = (id: string) => `/drivers/${id}/`;
 /** a vendor's page, by vendor slug */
 export const vendorHref = (slug: string) => `/vendors/${slug}/`;
 /** a robot's page, by robot slug */
@@ -35,6 +37,9 @@ export const compareRobotsHref = (slugs: string[] = []) => (slugs.length ? `/com
 /** the hands compare page, with these hand ids chosen */
 export const compareHandsHref = (ids: string[] = []) => (ids.length ? `/compare/hands/?ids=${ids.join(",")}` : "/compare/hands/");
 
+/** the drivers compare page, with these driver ids chosen */
+export const compareDriversHref = (ids: string[] = []) => (ids.length ? `/compare/drivers/?ids=${ids.join(",")}` : "/compare/drivers/");
+
 /** a page's link-preview card (src/pages/og): "/robots/unitree-g1/" → "/og/robots/unitree-g1.png" */
 export const ogHref = (path: string) => `/og/${path.replace(/^\/|\/$/g, "") || "index"}.png`;
 
@@ -45,6 +50,8 @@ export const VENDORS = "/vendors/";
 export const ROBOTS = "/robots/";
 /** the hands and grippers table */
 export const HANDS = "/hands/";
+/** the motor drivers table: servo drives and BLDC/FOC controller boards */
+export const DRIVERS = "/drivers/";
 /** gloves, leader arms, headsets and handheld grippers: how robots are driven and taught */
 export const TELEOP = "/teleop/";
 export const COMPARE = "/compare/";

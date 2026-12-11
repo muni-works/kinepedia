@@ -1,0 +1,123 @@
+schema_version: 0
+id: trampa/vesc-6-mkvi
+vendor: Trampa Boards
+model: VESC 6
+variant: MkVI
+kind: bldc_controller
+availability:
+  status: on_sale
+  source: trampaboards_com
+  quote: How many VESC 6 MkVI Do you want? 1x VESC 6 MkVI = £185+ Tax Each
+interfaces:
+  list:
+    - usb
+    - can
+    - uart
+    - spi
+    - i2c
+  source: trampaboards_com
+  quote: "Communication ports: USB, CAN,UAVCAN, 2x UART, SPI, I²C"
+control:
+  list:
+    - foc
+  source: trampaboards_com
+  quote: "Modes: DC, BLDC, FOC (sinusoidal)"
+  note: BLDC mode is VESC's trapezoidal commutation but the quote does not call it that
+feedback:
+  list:
+    - incremental
+    - hall
+    - spi_encoder
+  source: trampaboards_com
+  quote: "Supported sensors: ABI, HALL, AS5047 and other encoders"
+  note: ABI = incremental quadrature encoder; AS5047 is an SPI magnetic encoder. The page also states sensorless operation.
+motors:
+  list:
+    - bldc
+    - brushed_dc
+  source: trampaboards_com
+  quote: "Modes: DC, BLDC, FOC (sinusoidal)"
+  note: DC mode drives brushed DC motors
+sources:
+  trampaboards_com:
+    url: https://trampaboards.com/vesc-6-mkvi--p-27536.html
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 11.1
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: V
+      quote: "Voltage: 11.1V – 60V (Safe for 3S to 12S LiPo)."
+  voltage_max_v:
+    - value: 60
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: V
+      quote: "Voltage: 11.1V – 60V (Safe for 3S to 12S LiPo)."
+      conditions:
+        note: voltage spikes may not exceed 60 V
+  continuous_current_a:
+    - value: 80
+      kind: claimed
+      source: trampaboards_com
+      vendor_term: Continuous
+      stated_unit: A
+      quote: "Current: Continuous 80A, peak 120A."
+      conditions:
+        note: motor current; depends on temperature and air circulation
+  peak_current_a:
+    - value: 120
+      kind: claimed
+      source: trampaboards_com
+      vendor_term: peak
+      stated_unit: A
+      quote: "Current: Continuous 80A, peak 120A."
+  length_mm:
+    - value: 75
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: mm
+      quote: VESC Box Length 75mm
+      conditions:
+        note: aluminium enclosure
+  width_mm:
+    - value: 70
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: mm
+      quote: VESC Box Width 70mm
+      conditions:
+        note: aluminium enclosure
+  height_mm:
+    - value: 18
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: mm
+      quote: VESC Box Height 18mm
+      conditions:
+        note: aluminium enclosure
+  mass_g:
+    - value: 232
+      kind: claimed
+      source: trampaboards_com
+      stated_unit: g
+      quote: "Weight: 232g"
+      conditions:
+        note: as supplied in its enclosure with cables and connectors
+attributes:
+  firmware_license:
+    - value: GPL-3.0
+      kind: claimed
+      source: trampaboards_com
+      quote: The Open source, GPL V3 licensed VESC Firmware will come pre-installed on the device
+prices:
+  - amount: 185
+    currency: GBP
+    source: trampaboards_com
+    quote: 1x VESC 6 MkVI = £185+ Tax Each
+    quantity: 1
+    seller: Trampa Boards
+    note: excluding tax; includes enclosure, cables, XT90 and bullet connectors
+notes: Benjamin Vedder's original VESC 6 hardware sold by Trampa, in a CNC aluminium box. Quantity pricing falls to £170 + tax at 10 units.

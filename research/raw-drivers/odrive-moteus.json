@@ -1,0 +1,1738 @@
+{
+  "drivers": [
+    {
+      "vendor": "ODrive Robotics",
+      "vendor_slug": "odrive",
+      "model": "ODrive S1",
+      "variant": null,
+      "kind": "bldc_controller",
+      "product_url": "https://odriverobotics.com/shop/odrive-s1",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://odriverobotics.com/shop/odrive-s1",
+        "quote": "Increase quantity for ODrive S1 Add to cart"
+      },
+      "interfaces": {
+        "list": [
+          "usb",
+          "uart",
+          "step_dir",
+          "analog",
+          "pwm",
+          "can"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-s1",
+        "quote": "Control over USB, UART (Isolated), STEP/DIR (Isolated), Analog Voltage, PWM, and CAN"
+      },
+      "control": {
+        "list": [
+          "torque",
+          "velocity",
+          "position",
+          "foc"
+        ],
+        "url": "https://odriverobotics.com/",
+        "quote": "ODrive S1 With a focus on core functionality … Precision Control - Torque, Velocity, Position & Trajectory control, with model based feed-forward, and FOC current control"
+      },
+      "feedback": {
+        "list": [
+          "sensorless",
+          "onboard_encoder",
+          "incremental",
+          "hall",
+          "spi_encoder"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-s1",
+        "quote": "Sensorless speed control … On-board magnetic encoder: MA702 Supports offboard quadrature, hall, SPI, and RS485 encoders",
+        "note": "quadrature = incremental; RS485 absolute encoders also supported"
+      },
+      "motors": {
+        "list": [
+          "bldc",
+          "pmsm"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-s1",
+        "quote": "High performance servo control of BLDC and PMAC motors",
+        "note": "PMAC (permanent magnet AC) mapped to pmsm"
+      },
+      "claims": [
+        {
+          "key": "axes",
+          "value": 1,
+          "stated_unit": "motor",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "Single-axis (controls 1 motor)"
+        },
+        {
+          "key": "voltage_min_v",
+          "value": 12,
+          "stated_unit": "V",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "12-48V Operation (50.5V max)"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 50.5,
+          "stated_unit": "V",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "12-48V Operation (50.5V max)",
+          "conditions": {
+            "note": "absolute maximum; 48 V top of operating range"
+          }
+        },
+        {
+          "key": "voltage_min_v",
+          "value": 12,
+          "stated_unit": "V",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html",
+          "quote": "DC Voltage 12 16-48 50.5 V"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 50.5,
+          "stated_unit": "V",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html",
+          "quote": "DC Voltage 12 16-48 50.5 V"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 40,
+          "stated_unit": "A",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "40A Continuous (with heat spreader , recommended)",
+          "vendor_term": "Continuous",
+          "conditions": {
+            "note": "with heat spreader plate"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 20,
+          "stated_unit": "A",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html",
+          "quote": "Operating Motor Current 20 40 40-80 A A A Free air (T A 25°C)",
+          "vendor_term": "Operating Motor Current",
+          "conditions": {
+            "temperature_c": 25,
+            "note": "free air"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 40,
+          "stated_unit": "A",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html",
+          "quote": "Operating Motor Current 20 40 40-80 A A A Free air (T A 25°C) Heat spreader plate (T A 25°C)",
+          "vendor_term": "Operating Motor Current",
+          "conditions": {
+            "temperature_c": 25,
+            "note": "heat spreader plate"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 80,
+          "stated_unit": "A",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html",
+          "quote": "Operating Motor Current 20 40 40-80 A A A Free air (T A 25°C) Heat spreader plate (T A 25°C) Peak, see below",
+          "vendor_term": "Operating Motor Current (Peak)",
+          "conditions": {
+            "note": "peak limit 40-80 A depends on DC bus voltage (datasheet curve)"
+          }
+        },
+        {
+          "key": "continuous_power_w",
+          "value": 2000,
+          "stated_unit": "kW",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html",
+          "quote": "with a 2kW continuous power output",
+          "converted": true
+        },
+        {
+          "key": "continuous_power_w",
+          "value": 1600,
+          "stated_unit": "W",
+          "url": "https://odriverobotics.com/",
+          "quote": "ODrive S1 With a focus on core functionality … 1600W Continuous Power - Supporting 12-50V Input, including 12S Batteries"
+        },
+        {
+          "key": "pwm_frequency_khz",
+          "value": 24,
+          "stated_unit": "kHz",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "24kHz PWM frequency"
+        },
+        {
+          "key": "current_loop_khz",
+          "value": 8,
+          "stated_unit": "kHz",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "8kHz control loop frequency (24kHz current control loop coming soon)",
+          "vendor_term": "control loop frequency"
+        },
+        {
+          "key": "mass_g",
+          "value": 35,
+          "stated_unit": "g",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "Mass - 35g (no screw terminal) | 55g (screw terminals present)",
+          "conditions": {
+            "note": "no screw terminal (ODS1)"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 55,
+          "stated_unit": "g",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "Mass - 35g (no screw terminal) | 55g (screw terminals present)",
+          "conditions": {
+            "note": "with screw terminals (ODS1-ST)"
+          }
+        },
+        {
+          "key": "length_mm",
+          "value": 66,
+          "stated_unit": "mm",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "Board Perimeter - 66mm x 50mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 50,
+          "stated_unit": "mm",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "Board Perimeter - 66mm x 50mm"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "encoder_chip",
+          "value": "MA702",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "On-board magnetic encoder: MA702"
+        },
+        {
+          "key": "ip_rating",
+          "value": "IP20",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html",
+          "quote": "Ingress Protection IP20 with case",
+          "note": "with case"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 149,
+          "currency": "USD",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "Sale price $149.00 USD",
+          "seller": "ODrive Robotics",
+          "availability": "in_stock"
+        },
+        {
+          "amount": 147,
+          "currency": "USD",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "10 - $ 147.00",
+          "seller": "ODrive Robotics",
+          "availability": "in_stock",
+          "quantity": 10,
+          "note": "per-unit price at this quantity"
+        },
+        {
+          "amount": 143,
+          "currency": "USD",
+          "url": "https://odriverobotics.com/shop/odrive-s1",
+          "quote": "100 - $ 143.00",
+          "seller": "ODrive Robotics",
+          "availability": "in_stock",
+          "quantity": 100,
+          "note": "per-unit price at this quantity"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "datasheet",
+          "title": "ODrive S1 Datasheet",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://odriverobotics.com/shop/odrive-s1"
+        }
+      ],
+      "note": "SKUs ODS1-ST (screw terminals) and ODS1 (solder pads), same price. Firmware for the current generation is closed source."
+    },
+    {
+      "vendor": "ODrive Robotics",
+      "vendor_slug": "odrive",
+      "model": "ODrive Pro",
+      "variant": null,
+      "kind": "bldc_controller",
+      "product_url": "https://odriverobotics.com/shop/odrive-pro",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://odriverobotics.com/shop/odrive-pro",
+        "quote": "Increase quantity for ODrive Pro Add to cart"
+      },
+      "interfaces": {
+        "list": [
+          "usb",
+          "uart",
+          "step_dir",
+          "analog",
+          "pwm",
+          "can"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-pro",
+        "quote": "Control over USB, UART (Isolated), STEP/DIR (Isolated), Analog Voltage, PWM (Isolated), and CAN (Isolated)"
+      },
+      "control": {
+        "list": [
+          "torque",
+          "velocity",
+          "position",
+          "foc"
+        ],
+        "url": "https://odriverobotics.com/",
+        "quote": "ODrive Pro The benchmark in precision motor control … Precision Control - Torque, Velocity, Position & Trajectory control, with model based feed-forward, and FOC current control"
+      },
+      "feedback": {
+        "list": [
+          "sensorless",
+          "onboard_encoder",
+          "incremental",
+          "hall",
+          "spi_encoder",
+          "ssi",
+          "biss"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-pro",
+        "quote": "Sensorless speed control … On-board magnetic encoder: MA702 Supports offboard quadrature, hall, SPI, SSI, and RS485 encoders. Experimental BiSS-C support",
+        "note": "BiSS-C support is experimental; quadrature = incremental"
+      },
+      "motors": {
+        "list": [
+          "bldc",
+          "pmsm",
+          "ac_induction"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-pro",
+        "quote": "High performance servo control of BLDC, PMAC, and ACIM motors",
+        "note": "PMAC mapped to pmsm, ACIM to ac_induction"
+      },
+      "claims": [
+        {
+          "key": "axes",
+          "value": 1,
+          "stated_unit": "motor",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "Single-axis (controls 1 motor)"
+        },
+        {
+          "key": "voltage_min_v",
+          "value": 12,
+          "stated_unit": "V",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "12-56V Operation (58V max)"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 58,
+          "stated_unit": "V",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "12-56V Operation (58V max)",
+          "conditions": {
+            "note": "absolute maximum; 56 V top of operating range"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 70,
+          "stated_unit": "A",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "Up to 70A continuous, 100A peak current with heatsink and fan",
+          "conditions": {
+            "note": "with heatsink and fan"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 100,
+          "stated_unit": "A",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "Up to 70A continuous, 100A peak current with heatsink and fan"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 20,
+          "stated_unit": "A",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+          "quote": "Operating Motor Current 20 80 100 A A A Free air (T A 25°C)",
+          "vendor_term": "Operating Motor Current",
+          "conditions": {
+            "temperature_c": 25,
+            "note": "free air"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 80,
+          "stated_unit": "A",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+          "quote": "Operating Motor Current 20 80 100 A A A Free air (T A 25°C) Active cooling (T A 25°C)",
+          "vendor_term": "Operating Motor Current",
+          "conditions": {
+            "temperature_c": 25,
+            "note": "active cooling"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 100,
+          "stated_unit": "A",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+          "quote": "Operating Motor Current 20 80 100 A A A Free air (T A 25°C) Active cooling (T A 25°C) Peak (3 second max)",
+          "vendor_term": "Operating Motor Current (Peak)",
+          "conditions": {
+            "duration_s": 3
+          }
+        },
+        {
+          "key": "continuous_power_w",
+          "value": 3000,
+          "stated_unit": "kW",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "Up to 5kW peak, 3kW continuous power with appropriate cooling",
+          "converted": true
+        },
+        {
+          "key": "peak_power_w",
+          "value": 5000,
+          "stated_unit": "kW",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "Up to 5kW peak, 3kW continuous power with appropriate cooling",
+          "converted": true
+        },
+        {
+          "key": "pwm_frequency_khz",
+          "value": 24,
+          "stated_unit": "kHz",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "24kHz PWM frequency - 48kHz motor ripple current frequency"
+        },
+        {
+          "key": "current_loop_khz",
+          "value": 8,
+          "stated_unit": "kHz",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "8kHz control loop frequency (24kHz current control loop coming soon)",
+          "vendor_term": "control loop frequency"
+        },
+        {
+          "key": "mass_g",
+          "value": 32,
+          "stated_unit": "g",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+          "quote": "Mass 140 72 32 g Full Case Heat Spreader Bare Board",
+          "conditions": {
+            "note": "bare board"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 72,
+          "stated_unit": "g",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+          "quote": "Mass 140 72 32 g Full Case Heat Spreader Bare Board",
+          "conditions": {
+            "note": "with heat spreader"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 140,
+          "stated_unit": "g",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+          "quote": "Mass 140 72 32 g Full Case Heat Spreader Bare Board",
+          "conditions": {
+            "note": "full case"
+          }
+        },
+        {
+          "key": "width_mm",
+          "value": 51,
+          "stated_unit": "mm",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+          "quote": "Width Length Height 51 64 17.5 mm"
+        },
+        {
+          "key": "length_mm",
+          "value": 64,
+          "stated_unit": "mm",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+          "quote": "Width Length Height 51 64 17.5 mm"
+        },
+        {
+          "key": "height_mm",
+          "value": 17.5,
+          "stated_unit": "mm",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+          "quote": "Width Length Height 51 64 17.5 mm"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "encoder_chip",
+          "value": "MA702",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "On-board magnetic encoder: MA702"
+        },
+        {
+          "key": "ip_rating",
+          "value": "IP20",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+          "quote": "Ingress Protection IP20 with case",
+          "note": "with case"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 229,
+          "currency": "USD",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "Sale price $229.00 USD",
+          "seller": "ODrive Robotics",
+          "availability": "in_stock"
+        },
+        {
+          "amount": 219,
+          "currency": "USD",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "10 - $ 219.00",
+          "seller": "ODrive Robotics",
+          "availability": "in_stock",
+          "quantity": 10,
+          "note": "per-unit price at this quantity"
+        },
+        {
+          "amount": 209,
+          "currency": "USD",
+          "url": "https://odriverobotics.com/shop/odrive-pro",
+          "quote": "100 - $ 209.00",
+          "seller": "ODrive Robotics",
+          "availability": "in_stock",
+          "quantity": 100,
+          "note": "per-unit price at this quantity"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "datasheet",
+          "title": "ODrive Pro Datasheet",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://odriverobotics.com/shop/odrive-pro"
+        }
+      ],
+      "note": "SKUs ODv44-ST (screw terminal) and ODv44 (solder pads). Shop page lists 70 A continuous with heatsink and fan; datasheet lists 80 A with active cooling. Shop page mass (35/55 g) matches the S1 and was not used; datasheet masses kept. No brake resistor driver."
+    },
+    {
+      "vendor": "ODrive Robotics",
+      "vendor_slug": "odrive",
+      "model": "ODrive Micro",
+      "variant": null,
+      "kind": "bldc_controller",
+      "product_url": "https://odriverobotics.com/shop/odrive-micro",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://odriverobotics.com/shop/odrive-micro",
+        "quote": "Increase quantity for ODrive Micro Add to cart"
+      },
+      "interfaces": {
+        "list": [
+          "can"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-micro",
+        "quote": "Control over CAN ELECTRICAL FEATURES CAN 2.0B @ 1Mbps"
+      },
+      "control": {
+        "list": [
+          "torque",
+          "velocity",
+          "position"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-micro",
+        "quote": "Torque, velocity, position, and trajectory control modes"
+      },
+      "feedback": {
+        "list": [
+          "sensorless",
+          "onboard_encoder",
+          "incremental",
+          "hall",
+          "spi_encoder"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-micro",
+        "quote": "Sensorless speed control … On-board magnetic encoder: MA702 Supports offboard quadrature, hall, and SPI encoders."
+      },
+      "motors": {
+        "list": [
+          "bldc",
+          "pmsm",
+          "ac_induction"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-micro",
+        "quote": "High performance servo control of BLDC, PMAC, and ACIM motors",
+        "note": "PMAC mapped to pmsm, ACIM to ac_induction"
+      },
+      "claims": [
+        {
+          "key": "axes",
+          "value": 1,
+          "stated_unit": "motor",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "Single-axis (controls 1 motor)"
+        },
+        {
+          "key": "voltage_min_v",
+          "value": 10,
+          "stated_unit": "V",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "10-30V Operation (32V max)"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 32,
+          "stated_unit": "V",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "10-30V Operation (32V max)",
+          "conditions": {
+            "note": "shop page maximum; 30 V top of operating range"
+          }
+        },
+        {
+          "key": "voltage_min_v",
+          "value": 10,
+          "stated_unit": "V",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html",
+          "quote": "DC Voltage 10 12-24 31 V"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 31,
+          "stated_unit": "V",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html",
+          "quote": "DC Voltage 10 12-24 31 V",
+          "conditions": {
+            "note": "datasheet maximum"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 3.5,
+          "stated_unit": "A",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "Up to 3.5A continuous, 7A peak current"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 7,
+          "stated_unit": "A",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "Up to 3.5A continuous, 7A peak current"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 3.5,
+          "stated_unit": "A",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html",
+          "quote": "Operating Motor Current 3.5 7 A Free air (T A 25°C) Peak",
+          "vendor_term": "Operating Motor Current",
+          "conditions": {
+            "temperature_c": 25,
+            "note": "free air"
+          }
+        },
+        {
+          "key": "continuous_power_w",
+          "value": 100,
+          "stated_unit": "W",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "Up to 180W peak, 100W continuous power"
+        },
+        {
+          "key": "peak_power_w",
+          "value": 180,
+          "stated_unit": "W",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "Up to 180W peak, 100W continuous power"
+        },
+        {
+          "key": "pwm_frequency_khz",
+          "value": 24,
+          "stated_unit": "kHz",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "24kHz PWM frequency - 48kHz motor ripple current frequency"
+        },
+        {
+          "key": "current_loop_khz",
+          "value": 8,
+          "stated_unit": "kHz",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "8kHz control loop frequency (24kHz current control loop coming soon)",
+          "vendor_term": "control loop frequency"
+        },
+        {
+          "key": "mass_g",
+          "value": 6.8,
+          "stated_unit": "g",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html",
+          "quote": "Mass 11.7 8.1 6.8 g Euroblock Plug + Receptacle Euroblock Receptacle Bare Board",
+          "conditions": {
+            "note": "bare board"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 11.7,
+          "stated_unit": "g",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html",
+          "quote": "Mass 11.7 8.1 6.8 g Euroblock Plug + Receptacle",
+          "conditions": {
+            "note": "with Euroblock plug and receptacle"
+          }
+        },
+        {
+          "key": "length_mm",
+          "value": 32,
+          "stated_unit": "mm",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "A tiny 32 mm x 32 mm x 7.5 mm form factor"
+        },
+        {
+          "key": "width_mm",
+          "value": 32,
+          "stated_unit": "mm",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "A tiny 32 mm x 32 mm x 7.5 mm form factor"
+        },
+        {
+          "key": "height_mm",
+          "value": 7.5,
+          "stated_unit": "mm",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "A tiny 32 mm x 32 mm x 7.5 mm form factor"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "encoder_chip",
+          "value": "MA702",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "On-board magnetic encoder: MA702"
+        },
+        {
+          "key": "ip_rating",
+          "value": "IP00",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html",
+          "quote": "Ingress Protection IP00"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 89,
+          "currency": "USD",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "Sale price $89.00 USD",
+          "seller": "ODrive Robotics",
+          "availability": "in_stock"
+        },
+        {
+          "amount": 84,
+          "currency": "USD",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "10 - $ 84.00",
+          "seller": "ODrive Robotics",
+          "availability": "in_stock",
+          "quantity": 10,
+          "note": "per-unit price at this quantity"
+        },
+        {
+          "amount": 79,
+          "currency": "USD",
+          "url": "https://odriverobotics.com/shop/odrive-micro",
+          "quote": "100 - $ 79.00",
+          "seller": "ODrive Robotics",
+          "availability": "in_stock",
+          "quantity": 100,
+          "note": "per-unit price at this quantity"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "datasheet",
+          "title": "ODrive Micro Datasheet",
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html",
+          "format": "html",
+          "publisher": "vendor",
+          "page": "https://odriverobotics.com/shop/odrive-micro"
+        }
+      ],
+      "note": "SKU ODMICRO. Shop page gives 32 V max, datasheet 31 V."
+    },
+    {
+      "vendor": "ODrive Robotics",
+      "vendor_slug": "odrive",
+      "model": "ODrive v3.6",
+      "variant": null,
+      "kind": "bldc_controller",
+      "product_url": "https://odriverobotics.com/shop/odrive-v36",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://odriverobotics.com/shop/odrive-v36",
+        "quote": "Increase quantity for ODrive v3.6 (NRND) Add to cart"
+      },
+      "interfaces": {
+        "list": [
+          "usb",
+          "uart",
+          "step_dir",
+          "can",
+          "pwm"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-v36",
+        "quote": "Realtime USB communication … UART communication with an easy to use Arduino Library . Step/Direction input, for replacing stepper motor drivers. … Commands over CAN. Hall effect sensored motors (instead of encoder). PWM input."
+      },
+      "control": {
+        "list": [
+          "position",
+          "velocity",
+          "torque"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-v36",
+        "quote": "Position, Velocity, and Current control modes",
+        "note": "current control mapped to torque"
+      },
+      "feedback": {
+        "list": [
+          "absolute",
+          "hall"
+        ],
+        "url": "https://odriverobotics.com/shop/odrive-v36",
+        "quote": "Absolute encoders. Commands over CAN. Hall effect sensored motors (instead of encoder)."
+      },
+      "attributes": [
+        {
+          "key": "firmware_license",
+          "value": "MIT",
+          "url": "https://github.com/odriverobotics/ODrive/blob/master/LICENSE.md",
+          "quote": "MIT License Copyright (c) 2016-2018 ODrive Robotics",
+          "note": "license of the odriverobotics/ODrive repository, whose README says its firmware is for ODrive v3.x"
+        }
+      ],
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 12,
+          "stated_unit": "V",
+          "url": "https://odriverobotics.com/shop/odrive-v36",
+          "quote": "56V version: 12V to 56V.",
+          "conditions": {
+            "note": "56V version (the only one listed for sale)"
+          }
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 56,
+          "stated_unit": "V",
+          "url": "https://odriverobotics.com/shop/odrive-v36",
+          "quote": "56V version: 12V to 56V.",
+          "conditions": {
+            "note": "56V version"
+          }
+        },
+        {
+          "key": "peak_current_a",
+          "value": 120,
+          "stated_unit": "A",
+          "url": "https://odriverobotics.com/shop/odrive-v36",
+          "quote": "Peak current 120A per motor.",
+          "conditions": {
+            "note": "per motor"
+          }
+        }
+      ],
+      "prices": [
+        {
+          "amount": 259,
+          "currency": "USD",
+          "url": "https://odriverobotics.com/shop/odrive-v36",
+          "quote": "Sale price $259.00 USD",
+          "seller": "ODrive Robotics",
+          "availability": "in_stock",
+          "note": "56V without connectors (ODv36-56V-NTHD) orderable; with connectors sold out"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "odriverobotics/ODrive",
+          "url": "https://github.com/odriverobotics/ODrive",
+          "format": "repository",
+          "publisher": "vendor",
+          "note": "firmware for ODrive v3.x, no longer under active development"
+        }
+      ],
+      "note": "Listed as ODrive v3.6 (NRND): Not Recommended for New Designs, vendor recommends ODrive S1 instead. Still orderable (56V without connectors) on 2026-12-10. Continuous current depends on cooling (not stated as a number). Two-axis board, but the readable vendor pages don't state the axis count."
+    },
+    {
+      "vendor": "mjbots",
+      "vendor_slug": "mjbots",
+      "model": "moteus-n1",
+      "variant": null,
+      "kind": "bldc_controller",
+      "product_url": "https://mjbots.com/products/moteus-n1",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://mjbots.com/products/moteus-n1",
+        "quote": "Increase quantity for moteus-n1 … Add to cart"
+      },
+      "interfaces": {
+        "list": [
+          "can_fd",
+          "uart"
+        ],
+        "url": "https://mjbots.com/products/moteus-n1",
+        "quote": "A bare moteus controller needs either a CAN-FD adapter or a UART"
+      },
+      "control": {
+        "list": [
+          "foc"
+        ],
+        "url": "https://mjbots.com/products/moteus-n1",
+        "quote": "3 phase brushless FOC based control"
+      },
+      "feedback": {
+        "list": [
+          "onboard_encoder",
+          "incremental",
+          "hall"
+        ],
+        "url": "https://mjbots.com/products/moteus-n1",
+        "quote": "an absolute magnetic encoder … SPI, UART, GPIO, ADC, Quadrature, Hall, and I2C support",
+        "note": "quadrature = incremental, via the auxiliary connectors"
+      },
+      "motors": {
+        "list": [
+          "bldc"
+        ],
+        "url": "https://mjbots.com/products/moteus-n1",
+        "quote": "The moteus-n1 brushless controller turns a hobby brushless motor into a high performance servo actuator"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 10,
+          "stated_unit": "V",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Voltage Input: 10-54V (<=12S)"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 54,
+          "stated_unit": "V",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Voltage Input: 10-54V (<=12S)"
+        },
+        {
+          "key": "nominal_voltage_v",
+          "value": 24,
+          "stated_unit": "V",
+          "url": "https://github.com/mjbots/moteus/blob/main/docs/reference/hardware.md",
+          "quote": "moteus-n1 | 10V | 24V | 54V (<= 12S) | 100A",
+          "vendor_term": "Nominal"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 100,
+          "stated_unit": "A peak phase",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Peak phase current: 100A",
+          "vendor_term": "Peak phase current"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 9,
+          "stated_unit": "A phase",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Continuous phase current: 9A / 26A (w/o and w/ thermal management)",
+          "vendor_term": "Continuous phase current",
+          "conditions": {
+            "note": "without thermal management"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 26,
+          "stated_unit": "A phase",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Continuous phase current: 9A / 26A (w/o and w/ thermal management)",
+          "vendor_term": "Continuous phase current",
+          "conditions": {
+            "note": "with thermal management (fan or heat spreader)"
+          }
+        },
+        {
+          "key": "peak_power_w",
+          "value": 2000,
+          "stated_unit": "kW",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Peak Electrical Power: 2kW @ 36V",
+          "converted": true,
+          "conditions": {
+            "voltage_v": 36
+          }
+        },
+        {
+          "key": "peak_power_w",
+          "value": 1333,
+          "stated_unit": "W",
+          "url": "https://github.com/mjbots/moteus/blob/main/docs/reference/hardware.md",
+          "quote": "moteus-n1 | <= 36V 1333W",
+          "conditions": {
+            "voltage_v": 36,
+            "note": "at default 20 kHz PWM; derates linearly to 667 W at >= 44 V"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 14.6,
+          "stated_unit": "g",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Mass: 14.6g"
+        },
+        {
+          "key": "current_loop_khz",
+          "value": 30,
+          "stated_unit": "kHz",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Control rate: 15-30kHz",
+          "vendor_term": "Control rate"
+        },
+        {
+          "key": "pwm_frequency_khz",
+          "value": 60,
+          "stated_unit": "kHz",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "PWM switching rate: 15-60kHz"
+        },
+        {
+          "key": "length_mm",
+          "value": 46,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Dimensions: 46x46x8mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 46,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Dimensions: 46x46x8mm"
+        },
+        {
+          "key": "height_mm",
+          "value": 8,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Dimensions: 46x46x8mm"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "firmware_license",
+          "value": "Apache 2.0",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Open source firmware (Apache 2.0)"
+        },
+        {
+          "key": "hardware_license",
+          "value": "Apache 2.0",
+          "url": "https://github.com/mjbots/moteus",
+          "quote": "n1/ - PCB design for moteus-n1 … All files contained in this repository, unless otherwise noted, are available under an Apache 2.0 License",
+          "note": "PCB design files in the moteus repository"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 149,
+          "currency": "USD",
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Sale price $149.00 USD",
+          "seller": "mjbots",
+          "availability": "in_stock"
+        },
+        {
+          "amount": 139,
+          "currency": "USD",
+          "quantity": 10,
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "Unit Price 10 - 99 $139.00",
+          "seller": "mjbots",
+          "availability": "in_stock",
+          "note": "per-unit price for 10-99"
+        },
+        {
+          "amount": 129,
+          "currency": "USD",
+          "quantity": 100,
+          "url": "https://mjbots.com/products/moteus-n1",
+          "quote": "100 - $129.00",
+          "seller": "mjbots",
+          "availability": "in_stock",
+          "note": "per-unit price for 100+"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "mjbots/moteus",
+          "url": "https://github.com/mjbots/moteus",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://mjbots.com/products/moteus-n1"
+        }
+      ],
+      "note": "Product page gives 2 kW peak electrical power at 36 V; the repository hardware reference gives 1333 W at the default PWM rate."
+    },
+    {
+      "vendor": "mjbots",
+      "vendor_slug": "mjbots",
+      "model": "moteus-c1",
+      "variant": null,
+      "kind": "bldc_controller",
+      "product_url": "https://mjbots.com/products/moteus-c1",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://mjbots.com/products/moteus-c1",
+        "quote": "Increase quantity for moteus-c1 … Add to cart"
+      },
+      "interfaces": {
+        "list": [
+          "can_fd",
+          "uart"
+        ],
+        "url": "https://mjbots.com/products/moteus-c1",
+        "quote": "A bare moteus controller needs either a CAN-FD adapter or a UART"
+      },
+      "control": {
+        "list": [
+          "foc"
+        ],
+        "url": "https://mjbots.com/products/moteus-c1",
+        "quote": "3 phase brushless FOC based control"
+      },
+      "feedback": {
+        "list": [
+          "onboard_encoder",
+          "incremental",
+          "hall"
+        ],
+        "url": "https://mjbots.com/products/moteus-c1",
+        "quote": "an absolute magnetic encoder … SPI, UART, GPIO, ADC, Quadrature, Hall, and I2C support",
+        "note": "quadrature = incremental, via the auxiliary connectors"
+      },
+      "motors": {
+        "list": [
+          "bldc"
+        ],
+        "url": "https://mjbots.com/products/moteus-c1",
+        "quote": "The moteus-c1 brushless controller turns a hobby brushless motor into a high performance servo actuator"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 10,
+          "stated_unit": "V",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Voltage Input: 10-51V (<=12S)"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 51,
+          "stated_unit": "V",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Voltage Input: 10-51V (<=12S)"
+        },
+        {
+          "key": "nominal_voltage_v",
+          "value": 24,
+          "stated_unit": "V",
+          "url": "https://github.com/mjbots/moteus/blob/main/docs/reference/hardware.md",
+          "quote": "moteus-c1 | 10V | 24V | 51V (<= 12S) | 20A",
+          "vendor_term": "Nominal"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 20,
+          "stated_unit": "A peak phase",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Peak phase current: 20A",
+          "vendor_term": "Peak phase current"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 5,
+          "stated_unit": "A phase",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Continuous phase current: 5A / 14A (w/o and w/ thermal management)",
+          "vendor_term": "Continuous phase current",
+          "conditions": {
+            "note": "without thermal management"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 14,
+          "stated_unit": "A phase",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Continuous phase current: 5A / 14A (w/o and w/ thermal management)",
+          "vendor_term": "Continuous phase current",
+          "conditions": {
+            "note": "with thermal management (fan or heat spreader)"
+          }
+        },
+        {
+          "key": "peak_power_w",
+          "value": 250,
+          "stated_unit": "W",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Peak Electrical Power: 250W @ 28V",
+          "conditions": {
+            "voltage_v": 28
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 8.9,
+          "stated_unit": "g",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Mass: 8.9g"
+        },
+        {
+          "key": "current_loop_khz",
+          "value": 30,
+          "stated_unit": "kHz",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Control rate: 15-30kHz",
+          "vendor_term": "Control rate"
+        },
+        {
+          "key": "pwm_frequency_khz",
+          "value": 60,
+          "stated_unit": "kHz",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "PWM switching rate: 15-60kHz"
+        },
+        {
+          "key": "length_mm",
+          "value": 38,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Dimensions: 38x38x9mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 38,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Dimensions: 38x38x9mm"
+        },
+        {
+          "key": "height_mm",
+          "value": 9,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Dimensions: 38x38x9mm"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "firmware_license",
+          "value": "Apache 2.0",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Open source firmware (Apache 2.0)"
+        },
+        {
+          "key": "hardware_license",
+          "value": "Apache 2.0",
+          "url": "https://github.com/mjbots/moteus",
+          "quote": "c1/ - PCB design for moteus-c1 … All files contained in this repository, unless otherwise noted, are available under an Apache 2.0 License",
+          "note": "PCB design files in the moteus repository"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 69,
+          "currency": "USD",
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Sale price $69.00 USD",
+          "seller": "mjbots",
+          "availability": "in_stock"
+        },
+        {
+          "amount": 65,
+          "currency": "USD",
+          "quantity": 10,
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "Unit Price 10 - 99 $65.00",
+          "seller": "mjbots",
+          "availability": "in_stock",
+          "note": "per-unit price for 10-99"
+        },
+        {
+          "amount": 61,
+          "currency": "USD",
+          "quantity": 100,
+          "url": "https://mjbots.com/products/moteus-c1",
+          "quote": "100 - $61.00",
+          "seller": "mjbots",
+          "availability": "in_stock",
+          "note": "per-unit price for 100+"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "mjbots/moteus",
+          "url": "https://github.com/mjbots/moteus",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://mjbots.com/products/moteus-c1"
+        }
+      ]
+    },
+    {
+      "vendor": "mjbots",
+      "vendor_slug": "mjbots",
+      "model": "moteus-x1",
+      "variant": null,
+      "kind": "bldc_controller",
+      "product_url": "https://mjbots.com/products/moteus-x1",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://mjbots.com/products/moteus-x1",
+        "quote": "Increase quantity for moteus-x1 … Add to cart"
+      },
+      "interfaces": {
+        "list": [
+          "can_fd",
+          "uart"
+        ],
+        "url": "https://mjbots.com/products/moteus-x1",
+        "quote": "A bare moteus controller needs either a CAN-FD adapter or a UART"
+      },
+      "control": {
+        "list": [
+          "foc"
+        ],
+        "url": "https://mjbots.com/products/moteus-x1",
+        "quote": "3 phase brushless FOC based control"
+      },
+      "feedback": {
+        "list": [
+          "onboard_encoder",
+          "incremental",
+          "hall"
+        ],
+        "url": "https://mjbots.com/products/moteus-x1",
+        "quote": "an absolute magnetic encoder … SPI, UART, GPIO, ADC, Quadrature, Hall, and I2C support",
+        "note": "quadrature = incremental, via the auxiliary connectors"
+      },
+      "motors": {
+        "list": [
+          "bldc"
+        ],
+        "url": "https://mjbots.com/products/moteus-x1",
+        "quote": "The moteus-x1 brushless controller turns a hobby brushless motor into a high performance servo actuator"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 10,
+          "stated_unit": "V",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Voltage Input: 10-54V (<=12S)"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 54,
+          "stated_unit": "V",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Voltage Input: 10-54V (<=12S)"
+        },
+        {
+          "key": "nominal_voltage_v",
+          "value": 24,
+          "stated_unit": "V",
+          "url": "https://github.com/mjbots/moteus/blob/main/docs/reference/hardware.md",
+          "quote": "moteus-x1 | 10V | 24V | 54V (<= 12S) | 120A",
+          "vendor_term": "Nominal"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 120,
+          "stated_unit": "A peak phase",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Peak phase current: 120A",
+          "vendor_term": "Peak phase current"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 25,
+          "stated_unit": "A phase",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Continuous phase current: 25A / 62A (w/o and w/ thermal management)",
+          "vendor_term": "Continuous phase current",
+          "conditions": {
+            "note": "without thermal management"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 62,
+          "stated_unit": "A phase",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Continuous phase current: 25A / 62A (w/o and w/ thermal management)",
+          "vendor_term": "Continuous phase current",
+          "conditions": {
+            "note": "with thermal management (fan or heat spreader)"
+          }
+        },
+        {
+          "key": "peak_power_w",
+          "value": 1300,
+          "stated_unit": "kW",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Peak Electrical Power: 1.3kW @ 36V",
+          "converted": true,
+          "conditions": {
+            "voltage_v": 36
+          }
+        },
+        {
+          "key": "peak_power_w",
+          "value": 1000,
+          "stated_unit": "W",
+          "url": "https://github.com/mjbots/moteus/blob/main/docs/reference/hardware.md",
+          "quote": "moteus-x1 | <= 36V 1000W",
+          "conditions": {
+            "voltage_v": 36,
+            "note": "at default 15 kHz PWM; derates linearly to 500 W at >= 44 V"
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 23.7,
+          "stated_unit": "g",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Mass: 23.7g"
+        },
+        {
+          "key": "current_loop_khz",
+          "value": 30,
+          "stated_unit": "kHz",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Control rate: 15-30kHz",
+          "vendor_term": "Control rate"
+        },
+        {
+          "key": "pwm_frequency_khz",
+          "value": 60,
+          "stated_unit": "kHz",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "PWM switching rate: 15-60kHz"
+        },
+        {
+          "key": "length_mm",
+          "value": 56,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Dimensions: 56x56x10mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 56,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Dimensions: 56x56x10mm"
+        },
+        {
+          "key": "height_mm",
+          "value": 10,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Dimensions: 56x56x10mm"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "firmware_license",
+          "value": "Apache 2.0",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Open source firmware (Apache 2.0)"
+        },
+        {
+          "key": "hardware_license",
+          "value": "Apache 2.0",
+          "url": "https://github.com/mjbots/moteus",
+          "quote": "x1/ - PCB design for moteus-x1 … All files contained in this repository, unless otherwise noted, are available under an Apache 2.0 License",
+          "note": "PCB design files in the moteus repository"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 175,
+          "currency": "USD",
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Sale price $175.00 USD",
+          "seller": "mjbots",
+          "availability": "in_stock"
+        },
+        {
+          "amount": 165,
+          "currency": "USD",
+          "quantity": 10,
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "Unit Price 10 - 99 $165.00",
+          "seller": "mjbots",
+          "availability": "in_stock",
+          "note": "per-unit price for 10-99"
+        },
+        {
+          "amount": 155,
+          "currency": "USD",
+          "quantity": 100,
+          "url": "https://mjbots.com/products/moteus-x1",
+          "quote": "100 - $155.00",
+          "seller": "mjbots",
+          "availability": "in_stock",
+          "note": "per-unit price for 100+"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "mjbots/moteus",
+          "url": "https://github.com/mjbots/moteus",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://mjbots.com/products/moteus-x1"
+        }
+      ],
+      "note": "Product page gives 1.3 kW peak electrical power at 36 V; the repository hardware reference gives 1000 W at the default PWM rate."
+    },
+    {
+      "vendor": "mjbots",
+      "vendor_slug": "mjbots",
+      "model": "moteus-r5",
+      "variant": null,
+      "kind": "bldc_controller",
+      "product_url": "https://mjbots.com/products/moteus-r5",
+      "availability": {
+        "status": "on_sale",
+        "url": "https://mjbots.com/products/moteus-r5",
+        "quote": "Increase quantity for moteus-r5 … Add to cart"
+      },
+      "interfaces": {
+        "list": [
+          "can_fd",
+          "uart"
+        ],
+        "url": "https://mjbots.com/products/moteus-r5",
+        "quote": "A bare moteus controller needs either a CAN-FD adapter or a UART"
+      },
+      "control": {
+        "list": [
+          "foc"
+        ],
+        "url": "https://mjbots.com/products/moteus-r5",
+        "quote": "3 phase brushless FOC based control"
+      },
+      "feedback": {
+        "list": [
+          "onboard_encoder",
+          "incremental",
+          "hall"
+        ],
+        "url": "https://mjbots.com/products/moteus-r5",
+        "quote": "an absolute magnetic encoder … SPI, UART, GPIO, ADC, Quadrature, Hall, and I2C support",
+        "note": "quadrature = incremental, via the auxiliary connectors"
+      },
+      "motors": {
+        "list": [
+          "bldc"
+        ],
+        "url": "https://mjbots.com/products/moteus-r5",
+        "quote": "The moteus-r5 brushless controller turns a hobby brushless motor into a high performance servo actuator"
+      },
+      "claims": [
+        {
+          "key": "voltage_min_v",
+          "value": 10,
+          "stated_unit": "V",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Voltage Input: 10-34V (<=8S)"
+        },
+        {
+          "key": "voltage_max_v",
+          "value": 34,
+          "stated_unit": "V",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Voltage Input: 10-34V (<=8S)"
+        },
+        {
+          "key": "nominal_voltage_v",
+          "value": 24,
+          "stated_unit": "V",
+          "url": "https://github.com/mjbots/moteus/blob/main/docs/reference/hardware.md",
+          "quote": "moteus-r5 | 10V | 24V | 34V (<= 8S) | 100A",
+          "vendor_term": "Nominal"
+        },
+        {
+          "key": "peak_current_a",
+          "value": 100,
+          "stated_unit": "A peak phase",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Peak phase current: 100A",
+          "vendor_term": "Peak phase current"
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 15,
+          "stated_unit": "A phase",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Continuous phase current: 15A / 42A (w/o and w/ thermal management)",
+          "vendor_term": "Continuous phase current",
+          "conditions": {
+            "note": "without thermal management"
+          }
+        },
+        {
+          "key": "continuous_current_a",
+          "value": 42,
+          "stated_unit": "A phase",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Continuous phase current: 15A / 42A (w/o and w/ thermal management)",
+          "vendor_term": "Continuous phase current",
+          "conditions": {
+            "note": "with thermal management (fan or heat spreader)"
+          }
+        },
+        {
+          "key": "peak_power_w",
+          "value": 600,
+          "stated_unit": "W",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Peak Electrical Power: 600W @ 24V",
+          "conditions": {
+            "voltage_v": 24
+          }
+        },
+        {
+          "key": "mass_g",
+          "value": 10.2,
+          "stated_unit": "g",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Mass: 10.2g"
+        },
+        {
+          "key": "current_loop_khz",
+          "value": 30,
+          "stated_unit": "kHz",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Control rate: 15-30kHz",
+          "vendor_term": "Control rate"
+        },
+        {
+          "key": "pwm_frequency_khz",
+          "value": 60,
+          "stated_unit": "kHz",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "PWM switching rate: 15-60kHz"
+        },
+        {
+          "key": "length_mm",
+          "value": 40,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Dimensions: 40x40x9mm"
+        },
+        {
+          "key": "width_mm",
+          "value": 40,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Dimensions: 40x40x9mm"
+        },
+        {
+          "key": "height_mm",
+          "value": 9,
+          "stated_unit": "mm",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Dimensions: 40x40x9mm"
+        }
+      ],
+      "attributes": [
+        {
+          "key": "firmware_license",
+          "value": "Apache 2.0",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Open source firmware (Apache 2.0)"
+        }
+      ],
+      "prices": [
+        {
+          "amount": 89,
+          "currency": "USD",
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Sale price $89.00 USD",
+          "seller": "mjbots",
+          "availability": "in_stock"
+        },
+        {
+          "amount": 79,
+          "currency": "USD",
+          "quantity": 10,
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "Unit Price 10 - 99 $79.00",
+          "seller": "mjbots",
+          "availability": "in_stock",
+          "note": "per-unit price for 10-99"
+        },
+        {
+          "amount": 69,
+          "currency": "USD",
+          "quantity": 100,
+          "url": "https://mjbots.com/products/moteus-r5",
+          "quote": "100 - $69.00",
+          "seller": "mjbots",
+          "availability": "in_stock",
+          "note": "per-unit price for 100+"
+        }
+      ],
+      "documents": [
+        {
+          "kind": "repository",
+          "title": "mjbots/moteus",
+          "url": "https://github.com/mjbots/moteus",
+          "format": "repository",
+          "publisher": "vendor",
+          "page": "https://mjbots.com/products/moteus-r5"
+        }
+      ],
+      "note": "The repository README lists no PCB design directory for the r5, so no hardware license is recorded."
+    }
+  ]
+}
