@@ -147,10 +147,15 @@ export const listings = (rec: Priced & { id?: string }) => {
 
 export type Version = { label: string; href: string; price: string | null; stock: string; current: boolean };
 
-const versionsOf = <R extends { model: string; vendor: string; variant?: string | null; prices?: Price[] }>(me: R, all: R[], href: (r: R) => string): Version[] => {
+/** the plain model first, then variants with their numbers read as numbers: Gen 2 before Gen 10 */
+const byVariant = (a: Versioned, b: Versioned) => (a.variant ?? "").localeCompare(b.variant ?? "", "en", { numeric: true });
+type Versioned ={ model: string; vendor: string; variant?: string | null; prices?: Price[] };
+const versionsOf = <R extends Versioned>(me: R, all: R[], href: (r: R) => string, { unpriced = false } = {}): Version[] => {
   const sib = all.filter((r) => r.vendor === me.vendor && r.model === me.model);
-  // a picker only where the records hold variants with prices of their own
-  if (sib.filter((r) => lowestPrice(r.prices)).length < 2) return [];
+  // a picker only where the records hold variants with prices of their own; with unpriced, wherever
+  // there are siblings (a robot's generations: unpriced ones show a dot for a price)
+  if ((unpriced ? sib : sib.filter((r) => lowestPrice(r.prices))).length < 2) return [];
+  if (unpriced) sib.sort(byVariant);
   return sib.map((r) => {
     const p = lowestPrice(r.prices);
     return { label: `${r.model}${r.variant ? ` ${r.variant}` : ""}`, href: href(r), price: p ? money(p.amount, p.currency) : null, stock: p?.availability ? STOCK[p.availability] : "", current: r === me };
@@ -162,6 +167,7 @@ export const robotVersions = (rec: RobotRecord) =>
     rec,
     robots.map((r) => r.record!),
     (r) => robotHref(robots.find((x) => x.record === r)!.slug),
+    { unpriced: true },
   );
 
 // ---------- sources ----------

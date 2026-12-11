@@ -1,0 +1,54 @@
+schema_version: 0
+id: tesla/optimus-2022
+vendor: Tesla
+model: Optimus
+variant: 2022 prototype
+type: humanoid
+availability:
+  status: announced
+  source: spectrum_ieee_org
+  quote: a prototype of Tesla Bot was indeed unveiled last night at Tesla’s 2022 AI Day
+sources:
+  spectrum_ieee_org:
+    url: https://spectrum.ieee.org/tesla-optimus-robot
+    type: independent
+    retrieved: 2026-12-10
+  engineering_com:
+    url: https://www.engineering.com/tesla-ai-day-2022-tesla-is-not-a-car-company/
+    type: independent
+    retrieved: 2026-12-10
+specs:
+  dof:
+    - value: 28
+      kind: claimed
+      source: spectrum_ieee_org
+      vendor_term: degrees of freedom
+      stated_unit: DoF
+      quote: Optimus Hardware 28 degrees of freedom 11 additional degrees of freedom in each hand
+      conditions:
+        note: the AI Day 2022 prototype; excludes the hands, which add 11 each
+  battery_wh:
+    - value: 2300
+      kind: claimed
+      source: spectrum_ieee_org
+      vendor_term: battery pack
+      stated_unit: kWh
+      quote: 2.3 kilowatt-hour, 52-volt battery pack
+      conditions:
+        note: the AI Day 2022 prototype; 52 V
+  mass_kg:
+    - value: 73
+      kind: claimed
+      source: engineering_com
+      vendor_term: weighs
+      stated_unit: lb
+      quote: It weighs about 161 pounds
+      conditions:
+        note: the AI Day 2022 prototype; "about"
+actuators:
+  - label: in-house Tesla designed and manufactured structural actuators
+    where: torso, arms, legs and fingers
+    count: 28
+    source: engineering_com
+    quote: Optimus uses 28 in-house Tesla designed and manufactured structural actuators
+notes: "Not for sale. The more finished of the two prototypes Tesla showed at AI Day on 30 September 2022, with the figures Tesla's engineers presented there (IEEE Spectrum, engineering.com). Tesla's December 2023 video traces the robot from \"Bumblebee\" (September 2022) to \"Optimus Gen 1\" (March 2023) and Gen 2 (The Robot Report); no source here ties these figures to the name Gen 1, so the record is named for the event. The 5 ft 8 in and 125 lb often quoted are the 2021 concept's targets, set before any robot was built."
