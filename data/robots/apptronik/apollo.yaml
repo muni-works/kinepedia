@@ -13,45 +13,45 @@ sources:
     url: https://apptronik.com/
     type: vendor
     retrieved: 2026-12-10
-  therobotreport_com:
-    url: https://www.therobotreport.com/apptronik-unveils-apollo-humanoid-robot/
+  apptronik_com_2:
+    url: https://apptronik.com/apollo/apollo-2
+    type: vendor
+    retrieved: 2026-12-10
+  robotsguide_com:
+    url: https://robotsguide.com/robots/apollo
     type: independent
     retrieved: 2026-12-10
 specs:
   height_mm:
-    - value: 1727
+    - value: 1730
       kind: claimed
-      source: therobotreport_com
-      vendor_term: stands
-      stated_unit: ft/in
-      quote: Apollo stands 5 feet 8 inches (172 cm) tall and weighs 160 lbs (72.5kg).
+      source: robotsguide_com
+      vendor_term: Height
+      stated_unit: cm
+      quote: Height 173 cm
       conditions:
-        note: first-generation Apollo, as unveiled August 2023
-  mass_kg:
-    - value: 72.6
+        note: Apollo 2, from IEEE's Robots guide entry for Apollo 2 (2026)
+  dof:
+    - value: 36
       kind: claimed
-      source: therobotreport_com
-      vendor_term: weighs
-      stated_unit: lbs
-      quote: Apollo stands 5 feet 8 inches (172 cm) tall and weighs 160 lbs (72.5kg).
+      source: robotsguide_com
+      vendor_term: Degrees of Freedom (DoF)
+      stated_unit: DoF
+      quote: 36 DoF (not including end effectors)
       conditions:
-        note: first-generation Apollo, as unveiled August 2023
-  payload_kg:
-    - value: 24.9
-      kind: claimed
-      source: therobotreport_com
-      vendor_term: Capable of lifting
-      stated_unit: lbs
-      quote: Capable of lifting 55 lbs (25kg)
-      conditions:
-        note: first-generation Apollo, as unveiled August 2023
+        note: Apollo 2; excludes hands and grippers
   runtime_h:
     - value: 4
       kind: claimed
-      source: therobotreport_com
-      vendor_term: swappable battery
-      stated_unit: h
-      quote: the company expects the swappable battery to power the robot for 4 hours
+      source: robotsguide_com
+      vendor_term: runtime
+      stated_unit: hours
+      quote: hot-swappable batteries that deliver roughly 4 hours of runtime
       conditions:
-        note: first-generation Apollo, as unveiled August 2023
-notes: Not openly sold; Apptronik deploys Apollo with commercial partners. The specs are from The Robot Report's coverage of the August 2023 unveiling of the first Apollo; Apptronik's site now presents Apollo 2 (bipedal or wheeled base, swappable batteries) without published figures, so they may not hold for the current robot.
+        note: Apollo 2, per swappable battery
+actuators:
+  - label: Apptronik’s patented actuator technology
+    where: across the body
+    source: apptronik_com_2
+    quote: Apollo 2 uses Apptronik’s patented actuator technology to deliver powerful, efficient, and precise motion across the body
+notes: Not openly sold; Apptronik deploys Apollo with commercial partners. The specs are for Apollo 2 (2026, bipedal or wheeled base, swappable batteries), from IEEE's Robots guide; Apptronik's own Apollo 2 page gives no figures beyond swappable batteries for "7x22 operation". The Robots guide also lists "72.6 kg" under a field labelled Length; with the label wrong it is not recorded as Apollo 2's mass (it equals the first Apollo's 160 lb, as the 173 cm height equals its 5 ft 8 in). No Apollo 2 payload has been published; the first Apollo (August 2023) was reported at 5 ft 8 in, 160 lb, a 55 lb payload and 4 hours per battery (The Robot Report, IEEE Spectrum).
