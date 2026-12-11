@@ -1,0 +1,153 @@
+schema_version: 0
+id: robotis/hx5-d20
+vendor: ROBOTIS
+model: HX5-D20
+variant: null
+kind: dexterous_hand
+availability:
+  status: preorder
+  source: robotis_us
+  quote: This product is currently backordered, and has an extended lead time.
+drive:
+  type: direct
+  source: ai_robotis_com
+  quote: Each finger joint is powered by a XM335-T323-T DYNAMIXEL actuator in a direct-drive configuration.
+interfaces:
+  - rs485
+  - modbus_rtu
+sources:
+  robotis_us:
+    url: https://www.robotis.us/hx5-d20-mlt-left-hand/
+    type: vendor
+    retrieved: 2026-12-11
+  ai_robotis_com:
+    url: https://ai.robotis.com/hands/introduction_hands.html
+    type: vendor
+    retrieved: 2026-12-11
+  docs_robotis_com:
+    url: https://docs.robotis.com/docs/systems/hx5_d20/specifications/hardware/
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  actuated_dof:
+    - value: 20
+      kind: claimed
+      source: docs_robotis_com
+      vendor_term: Degrees of Freedom
+      quote: Degrees of Freedom 20 (4 DoF / 1 Finger)
+      note: ROBOTIS says each finger joint is powered by its own XM335-T323-T actuator, and the spec page assigns each of the 20 joints its own actuator ID
+  fingers:
+    - value: 5
+      kind: claimed
+      source: docs_robotis_com
+      vendor_term: Number of Fingers
+      quote: Number of Fingers 5
+  mass_g:
+    - value: 1000
+      kind: claimed
+      source: docs_robotis_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 1,000 g ± 2%
+    - value: 970
+      kind: claimed
+      source: robotis_us
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 970 g
+  length_mm:
+    - value: 243
+      kind: claimed
+      source: robotis_us
+      vendor_term: Dimension
+      stated_unit: mm
+      quote: Dimension 243 × 128 × 65 mm
+      note: Axes are not labelled; read in the order printed
+  width_mm:
+    - value: 128
+      kind: claimed
+      source: robotis_us
+      vendor_term: Dimension
+      stated_unit: mm
+      quote: Dimension 243 × 128 × 65 mm
+  height_mm:
+    - value: 65
+      kind: claimed
+      source: robotis_us
+      vendor_term: Dimension
+      stated_unit: mm
+      quote: Dimension 243 × 128 × 65 mm
+  fingertip_force_n:
+    - value: 14
+      kind: claimed
+      source: docs_robotis_com
+      vendor_term: Max Finger Tip Force
+      stated_unit: N
+      quote: Max Finger Tip Force 14 N
+  payload_kg:
+    - value: 15
+      kind: claimed
+      source: docs_robotis_com
+      vendor_term: Maximum Load for Envelop
+      stated_unit: kg
+      quote: Maximum Load for Envelop 15 kg
+      conditions:
+        note: envelope grasp
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: docs_robotis_com
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 24 V
+  peak_current_a:
+    - value: 2.6
+      kind: claimed
+      source: docs_robotis_com
+      vendor_term: Peak Current
+      stated_unit: A
+      quote: Peak Current 2.6 A
+attributes:
+  tactile:
+    - value: Tactile sensors in the fingertips (9-array sensor, 0 ~ 255 value)
+      kind: claimed
+      source: docs_robotis_com
+      quote: TIP Sensor 9-array sensor, 0 ~ 255 value
+  position_sensing:
+    - value: Position, velocity, current, temperature and input voltage feedback
+      kind: claimed
+      source: docs_robotis_com
+      quote: Feedback Position, Velocity, Current, Temperature, Input Voltage, etc.
+  material:
+    - value: Aluminum exterior
+      kind: claimed
+      source: robotis_us
+      quote: Exterior Materials Aluminum
+prices:
+  - amount: 7703.85
+    currency: USD
+    source: robotis_us
+    quote: Sale price $7,703.85
+    seller: ROBOTIS AMERICA
+    availability: backorder
+    note: HX5-D20-MLT left hand; the HX5-D20-MRT right hand is listed at the same price; lead time 3 months
+actuators:
+  - label: XM335-T323-T
+    where: each finger joint
+    source: ai_robotis_com
+    quote: Each finger joint is powered by a XM335-T323-T DYNAMIXEL actuator in a direct-drive configuration.
+sensors:
+  - part: sensors/tactile-sensor
+    label: Tactile Sensors (Finger Tip)
+    kind: tactile
+    where: fingertips
+    source: robotis_us
+    quote: Sensor Tactile Sensors (Finger Tip)
+documents:
+  - kind: manual
+    title: ROBOTIS Hand | ROBOTIS Docs
+    url: https://docs.robotis.com/docs/systems/hx5_d20/specifications/hardware/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-11
+notes: Sold as HX5-D20-MLT (left hand) and HX5-D20-MRT (right hand); left and right are not separate variants. The ROBOTIS America store lists it as backordered with a 3-month lead time.

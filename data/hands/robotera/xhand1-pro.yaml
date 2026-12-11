@@ -1,0 +1,114 @@
+schema_version: 0
+id: robotera/xhand1-pro
+vendor: RobotEra
+model: XHAND1 Pro
+variant: null
+kind: dexterous_hand
+availability:
+  status: preorder
+  source: aifitlab_com
+  quote: ROBOTERA XHAND 1 Pro - XHAND 1 Pro / Left is backordered and will ship as soon as it is back in stock.
+drive:
+  type: geared
+  source: cdn_shopify_com
+  quote: Full Joint Actuation, Quasi-Direct Drive, Full-Hand Tactile Sensing
+  note: "RobotEra calls it quasi-direct drive: a low-ratio geared actuator at every joint. A distinct product from the 12-DoF XHAND1."
+interfaces:
+  - ethercat
+  - rs485
+  - can_fd
+sources:
+  aifitlab_com:
+    url: https://aifitlab.com/products/robotera-xhand-1-pro
+    type: reseller
+    retrieved: 2026-12-11
+  cdn_shopify_com:
+    url: https://cdn.shopify.com/s/files/1/0673/6848/5000/files/ROBOTERA_XHAND_1_pro-Product-Manual.pdf?v=1785515661
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  actuated_dof:
+    - value: 21
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Active Degrees of Freedom (DOF)
+      quote: Active Degrees of Freedom (DOF) 21 (fully backdrivable)
+  mass_g:
+    - value: 884
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 0.884 kg
+  length_mm:
+    - value: 210
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Dimensions (L × W × H)
+      stated_unit: mm
+      quote: Dimensions (L × W × H) 210 mm × 102 mm × 44 mm
+  width_mm:
+    - value: 102
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Dimensions (L × W × H)
+      stated_unit: mm
+      quote: Dimensions (L × W × H) 210 mm × 102 mm × 44 mm
+  height_mm:
+    - value: 44
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Dimensions (L × W × H)
+      stated_unit: mm
+      quote: Dimensions (L × W × H) 210 mm × 102 mm × 44 mm
+  fingertip_force_n:
+    - value: 15
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Fingertip Force
+      stated_unit: N
+      quote: Fingertip Force 15 N
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 24V – 72V (wide-voltage input)
+  voltage_max_v:
+    - value: 72
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Voltage Range
+      stated_unit: V
+      quote: Voltage Range 24V – 72V (wide-voltage input)
+  repeatability_mm:
+    - value: 0.1
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Repeat Positioning Accuracy
+      stated_unit: mm
+      quote: "Repeat Positioning Accuracy Pitch joint: ±0.1 mm"
+      conditions:
+        note: pitch joints; lateral joints ±0.2 mm
+attributes:
+  tactile:
+    - value: tactile areas on five fingertips (3D force), ten finger pads and three palm zones (1D force); 0.1–25 N range, 0.01 N resolution, 10 mm proximity sensing
+      kind: claimed
+      source: aifitlab_com
+      quote: "Tactile Coverage Fingertips * 5, finger pads * 10, palm * 3 Tactile Force Sensing Fingertip: three-dimensional Others: one-dimensional Tactile Measurement Range 0.1 – 25 N, resolution: 0.01 N Non-contact Detection (Proximity) 10 mm"
+prices:
+  - amount: 30000
+    currency: USD
+    source: aifitlab_com
+    quote: ROBOTERA XHAND 1 Pro Regular price $30,000.00
+    seller: AIFITLAB
+    availability: backorder
+documents:
+  - kind: manual
+    title: ROBOTERA XHAND 1 PRO product manual
+    url: https://cdn.shopify.com/s/files/1/0673/6848/5000/files/ROBOTERA_XHAND_1_pro-Product-Manual.pdf?v=1785515661
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-11
+notes: Sold through resellers; RobotEra's own site renders its product pages in script, so specs come from the AIFITLAB listing.

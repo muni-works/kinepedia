@@ -1,0 +1,150 @@
+schema_version: 0
+id: wuji/wuji-hand-2
+vendor: Wuji Technology
+model: Wuji Hand 2
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: mybotshop_de
+  quote: Must be ordered. Ready for shipment in 50 days after order.
+drive:
+  type: direct
+  source: docs_wuji_tech
+  quote: Drive type Back-drivable direct-drive rotary joints
+interfaces:
+  - ethernet
+sources:
+  mybotshop_de:
+    url: https://www.mybotshop.de/Wuji-Hand-2_1
+    type: reseller
+    retrieved: 2026-12-11
+  docs_wuji_tech:
+    url: https://docs.wuji.tech/docs/en/wuji-hand2/v2.2/specs
+    type: vendor
+    retrieved: 2026-12-11
+  docs_wuji_tech_2:
+    url: https://docs.wuji.tech/docs/en/wuji-hand/latest/specs
+    type: vendor
+    retrieved: 2026-12-11
+  wuji_tech:
+    url: https://www.wuji.tech/en/hand2
+    type: vendor
+    retrieved: 2026-12-11
+  usrobotstore_com:
+    url: https://www.usrobotstore.com/products/wuji-hand-2-20-dof-dexterous-robotic-hand-for-humanoid-robots
+    type: reseller
+    retrieved: 2026-12-11
+specs:
+  actuated_dof:
+    - value: 20
+      kind: claimed
+      source: docs_wuji_tech
+      vendor_term: Active DoF
+      quote: Active DoF 20 (4 per finger)
+  dof:
+    - value: 20
+      kind: claimed
+      source: docs_wuji_tech
+      vendor_term: Joint count
+      quote: Joint count 20 (4 per finger)
+  mass_g:
+    - value: 800
+      kind: claimed
+      source: docs_wuji_tech
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight (curb weight, with soft pad and output cables, excl. base) 800 g (650 g bare hand, 70 g base counted separately)
+      conditions:
+        note: 2.2 revision, with soft pad and output cables, excluding base
+    - value: 650
+      kind: claimed
+      source: docs_wuji_tech
+      vendor_term: Weight
+      stated_unit: g
+      quote: 800 g (650 g bare hand, 70 g base counted separately)
+      conditions:
+        note: 2.2 revision, bare hand
+    - value: 830
+      kind: claimed
+      source: docs_wuji_tech_2
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight Approx. 830 g (incl. soft pad, adapter mount, and flange; excl. external breakout cable
+      conditions:
+        note: 2.3 (Beta) revision, with soft pad, adapter mount and flange, excluding breakout cable
+  length_mm:
+    - value: 180
+      kind: claimed
+      source: docs_wuji_tech
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions in mm: length 180, width 80, thickness 40."
+      conditions:
+        note: fingers fully extended and together
+  width_mm:
+    - value: 80
+      kind: claimed
+      source: docs_wuji_tech
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions in mm: length 180, width 80, thickness 40."
+  height_mm:
+    - value: 40
+      kind: claimed
+      source: docs_wuji_tech
+      vendor_term: Thickness
+      stated_unit: mm
+      quote: "Dimensions in mm: length 180, width 80, thickness 40."
+  fingertip_force_n:
+    - value: 12
+      kind: claimed
+      source: wuji_tech
+      vendor_term: Fingertip Peak Force
+      stated_unit: N
+      quote: Fingertip Peak Force ≥ 12 N*
+      note: Stated as a minimum (at least 12 N); the asterisk notes specifications are subject to ongoing iteration
+  nominal_voltage_v:
+    - value: 12
+      kind: claimed
+      source: docs_wuji_tech
+      vendor_term: Operating voltage
+      stated_unit: V
+      quote: Operating voltage 11–13 V DC (12 V nominal)
+  voltage_min_v:
+    - value: 11
+      kind: claimed
+      source: docs_wuji_tech
+      vendor_term: Operating voltage
+      stated_unit: V
+      quote: Operating voltage 11–13 V DC (12 V nominal)
+  voltage_max_v:
+    - value: 13
+      kind: claimed
+      source: docs_wuji_tech
+      vendor_term: Operating voltage
+      stated_unit: V
+      quote: Operating voltage 11–13 V DC (12 V nominal)
+prices:
+  - amount: 19500
+    currency: USD
+    source: usrobotstore_com
+    quote: Left - $19,500.00
+    seller: US Robot Store
+    availability: unknown
+    note: One hand, left or right; both sides $38,000.00
+  - amount: 16995
+    currency: EUR
+    source: mybotshop_de
+    quote: Wuji Hand 2 | MYBOTSHOP.DE, € 16.995,00
+    seller: MYBOTSHOP.DE
+    availability: backorder
+    note: Incl. VAT, one hand (right or left); ready for shipment 50 days after order
+documents:
+  - kind: manual
+    title: Specifications - WUJI Docs
+    url: https://docs.wuji.tech/docs/en/wuji-hand2/v2.2/specs
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-11
+notes: Most specs are from the WUJI Hand 2.2 docs, which describe a 2.2 (Beta) non-tactile prototype whose parameters may change; the 2.3 (Beta) docs give approx. 830 g with the same 20 active DoF, 180 × 80 × 40 mm and 11–13 V DC. The MYBOTSHOP.DE listing gives 745 ± 10 g (with soft body, excl. cables) and XT30 + RJ45, matching neither docs figure exactly. The maker's site sells through Contact Sales; availability and prices are from resellers.
