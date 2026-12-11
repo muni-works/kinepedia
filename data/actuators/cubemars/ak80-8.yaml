@@ -1,0 +1,176 @@
+schema_version: 0
+id: cubemars/ak80-8
+vendor: CubeMars
+model: AK80-8
+variant: KV60
+class: integrated_rotary
+transmission:
+  type: planetary
+  source: cubemars_com
+  quote: 8:1 planetary gearbox
+interfaces:
+  - can
+  - uart
+sources:
+  cubemars_com:
+    url: https://www.cubemars.com/product/ak80-8-kv60-robotic-actuator.html
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  peak_torque_nm:
+    - value: 25
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak torque
+      stated_unit: Nm
+      quote: Peak torque (Nm) 25
+  rated_torque_nm:
+    - value: 10
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated torque
+      stated_unit: Nm
+      quote: Rated torque (Nm) 10
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated voltage
+      stated_unit: V
+      quote: Rated voltage (V) 48
+  rated_speed_rpm:
+    - value: 243
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated speed
+      stated_unit: rpm
+      quote: Rated speed (rpm) 243
+  rated_current_a:
+    - value: 6.9
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated current
+      stated_unit: ADC
+      quote: Rated current (ADC) 6.9
+  peak_current_a:
+    - value: 21
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak current
+      stated_unit: ADC
+      quote: Peak current (ADC) 21
+  kv_rpm_per_v:
+    - value: 60
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Kv
+      stated_unit: rpm/V
+      quote: Kv (rpm/V) 60
+  torque_constant_nm_per_a:
+    - value: 0.199
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Kt
+      stated_unit: Nm/A
+      quote: Kt (Nm/A) 0.199
+  back_emf_v_per_krpm:
+    - value: 19.8
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Ke
+      stated_unit: V/krpm
+      quote: Ke (V/krpm) 19.8
+  resistance_ohm:
+    - value: 0.43
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase to Phase resistance
+      stated_unit: mΩ
+      quote: Phase to Phase resistance (mΩ) 430
+  inductance_mh:
+    - value: 0.214
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase to Phase inductance
+      stated_unit: μH
+      quote: Phase to Phase inductance (μH) 214
+  pole_pairs:
+    - value: 21
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Pole pairs
+      quote: Pole pairs 21
+  gear_ratio:
+    - value: 8
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Reduction ratio
+      quote: Reduction ratio 8:01
+      note: stated as "8:1"
+  backlash_arcmin:
+    - value: 22.8
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Backlash
+      stated_unit: °
+      quote: Backlash (°) 0.38
+  backdrive_torque_nm:
+    - value: 0.75
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Back drive
+      stated_unit: Nm
+      quote: Back drive(Nm) 0.75
+  mass_g:
+    - value: 575
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight (g) 575
+  outer_diameter_mm:
+    - value: 98
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Dimensions
+      stated_unit: mm
+      quote: Motor Dimensions Ф98*43.9mm
+      note: stated as "Ф98*43.9"
+  length_mm:
+    - value: 43.9
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Dimensions
+      stated_unit: mm
+      quote: Motor Dimensions Ф98*43.9mm
+      note: stated as "Ф98*43.9"
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Operation ambient temperature
+      stated_unit: ℃
+      quote: Operation ambient temperature -20℃~50℃
+      note: stated as "-20~50"
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Operation ambient temperature
+      stated_unit: ℃
+      quote: Operation ambient temperature -20℃~50℃
+      note: stated as "-20~50"
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Inner loop encoder resolution
+      stated_unit: bit
+      quote: Inner ring encoder resolution 14bit
+    - value: 32768
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Outer loop encoder resolution
+      stated_unit: bit
+      quote: Outer ring encoder resolution 15bit
+notes: Read vendor product page text (Specification block). Peak/rated figures as published; AK-series page lists CAN and UART connectors.

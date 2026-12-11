@@ -14,7 +14,8 @@ const repo = join(dirname(new URL(import.meta.url).pathname), "..");
 const require = createRequire(join(repo, "package.json"));
 const { stringify } = require("yaml");
 const rawDir = join(dirname(new URL(import.meta.url).pathname), "raw");
-const RETRIEVED = "2026-11-29";
+// the seed was read on 2026-11-29; a --new batch is read today
+const RETRIEVED = process.argv.includes("--new") ? new Date().toISOString().slice(0, 10) : "2026-11-29";
 
 const VENDOR = {
   RobStride: { slug: "robstride", cls: "integrated_rotary" },
@@ -23,6 +24,7 @@ const VENDOR = {
   MyActuator: { slug: "myactuator", cls: "integrated_rotary" },
   Damiao: { slug: "damiao", cls: "integrated_rotary" },
   Feetech: { slug: "feetech", cls: "smart_servo" },
+  Petoi: { slug: "petoi", cls: "smart_servo" },
 };
 // vendors not listed above get a slug from their name and count as integrated actuators
 const vendorInfo = (name) => VENDOR[name] ?? { slug: name.toLowerCase().replace(/robotics?$/i, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), cls: "integrated_rotary" };
@@ -57,6 +59,29 @@ const RULES = [
   [/^length \(installation drawing\)$/i, "length_mm"],
   [/^sale price$/i, "price"],
   [/^price \(/i, "price"],
+  // 2026-12-10 coverage round (reseller tables for Damiao and Steadywin)
+  [/^approximate weight$/i, "mass_g"],
+  // ROBOTIS: the e-Manual's "(Recommended : 12.0 [V])" is the nominal voltage, as on the seed records
+  [/^recommended voltage$/i, "nominal_voltage_v"],
+  // HEBI X-Series datasheet; Petoi servo table
+  [/^cont\.? torque$/i, "rated_torque_nm"],
+  [/^hollow bore$/i, "through_hole_mm"],
+  [/^operating voltage$/i, "voltage_range"],
+  [/^idle current$/i, "standby_current_a"],
+  // ZeroErr eRob tables (Harmonic Drive-style labels with the unit in brackets). The repeated
+  // start/stop peak is the peak torque; the momentary limit and average-load limit have no field
+  [/^peak torque for start and stop\s*(\(nm\))?$/i, "peak_torque_nm"],
+  [/^permissible max/i, undefined],
+  [/^max(imum|\.)? ?output rotational speed\s*(\(rpm\))?$/i, "no_load_speed_rpm"],
+  [/^power input voltage\s*(\(v\))?$/i, "voltage"],
+  [/^hollow bore diameter$/i, "through_hole_mm"],
+  [/^(outer diameter|od) ?[×x*] ?length(, without brake)?\s*(\(mm\))?$/i, "dims"],
+  [/^total mass, without brake\s*(\(kg\))?$/i, "mass_g"],
+  [/^weight\s*\(kg\)$/i, "mass_g"],
+  [/^diameter [x×] height$/i, "dims"],
+  [/^rated output speed$/i, "rated_speed_rpm"],
+  [/^maximum radial load$/i, "max_radial_load_n"],
+  [/^maximum axial load$/i, "max_axial_load_n"],
   // second batch (Feetech, HEBI, Steadywin, Encos): skip what has no field or would be misread.
   // speed constants here are output-side, not motor Kv; bus current and input power aren't the rated figures
   [/without driver|bending moment|cross-moment|bus current|speed constant|input power|^power( output)?$|axial and radial|spring stiffness|efficiency|gear type|^case$|bearing|connector wire|horn|id range|limit angle|running degree|neutral|rocker|^feedback$|communication speed|brake|separate encoder|second encoder|double encoder/i, undefined],
@@ -123,7 +148,7 @@ const UNIT = (u) => (u ?? "").replace(/\s+/g, "").replace(/[．·]/g, ".").toLow
 const convert = (key, unit) => {
   const u = UNIT(unit);
   const table = {
-    _nm: [[/^(n\.?m|nm)?$/, 1], [/^kgf?\.?cm$/, 0.0980665]],
+    _nm: [[/^(n[.-]?m|nm)?$/, 1], [/^kgf?[.*]?cm$/, 0.0980665]],
     // hobby-servo speed: seconds per 60° of travel -> rpm = 10 / t
     _rpm: [[/^(rpm|rev\/min|r\/min)?$/, 1], [/^(s|sec)\/60(deg|°)$/, "per60"], [/^rad\/s$/, 60 / (2 * Math.PI)], [/^deg\/s$/, 1 / 6]],
     _v: [[/^v?(dc)?$/, 1]],
@@ -267,7 +292,8 @@ const build = (vendorName, a) => {
     }
     if (target === "voltage" && n.length === 2 && /\d\s*(-|~|–|to)\s*\d/.test(String(f.value))) {
       push("voltage_min_v", n[0], f, { note: stated, side });
-      push("voltage_max_v", n[1], f, { note: stated, side });
+      // "24-48V": the dash is a range, not a minus sign
+      push("voltage_max_v", Math.abs(n[1]), f, { note: stated, side });
       continue;
     }
     if (target === "timed_torque") {

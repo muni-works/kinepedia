@@ -1,0 +1,872 @@
+[
+  {
+    "vendor": "HEBI Robotics",
+    "vendor_url": "https://www.hebirobotics.com/",
+    "actuators": [
+      {
+        "model": "X5-4",
+        "variant": null,
+        "product_url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+        "transmission_type": "unknown",
+        "protocols": [
+          "Ethernet"
+        ],
+        "notes": "Source: HEBI X-Series datasheet PDF (Oct 2021); docs.hebi.us hardware page says the X-Series section was removed. Table is column-wise (X5-1, X5-4, X5-9, X8-3, X8-9, X8-16); values mapped by column position. Dimensions/current rows left out because the PDF groups them across several models ambiguously. No price text found on shop.hebi.us.",
+        "facts": [
+          {
+            "vendor_term": "Peak Torque",
+            "value": 7,
+            "unit": "N-m",
+            "conditions": "column for X5-4",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Peak Torque 2.5 N-m 7 N-m 13 N-m 7 N-m 20 N-m 38 N-m"
+          },
+          {
+            "vendor_term": "Cont. Torque",
+            "value": 4,
+            "unit": "N-m",
+            "conditions": "column for X5-4",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Cont. Torque 1.3 N-m 4 N-m 8 N-m 3 N-m 8 N-m 16 N-m"
+          },
+          {
+            "vendor_term": "Max Speed",
+            "value": 32,
+            "unit": "RPM",
+            "conditions": "column for X5-4",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Max Speed 90 RPM 32 RPM 14 RPM 84 RPM 30 RPM 15 RPM"
+          },
+          {
+            "vendor_term": "Mass",
+            "value": 345,
+            "unit": "g",
+            "conditions": "column for X5-4",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Mass 330g 345g 360g 455g 475g 490g"
+          },
+          {
+            "vendor_term": "Power",
+            "value": "24-48",
+            "unit": "V",
+            "conditions": "DC",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "24-48V DC"
+          },
+          {
+            "vendor_term": "Backlash",
+            "value": 0.25,
+            "unit": "deg",
+            "conditions": "+/-",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Backlash +/- 0.25°"
+          },
+          {
+            "vendor_term": "Temperature",
+            "value": "-10 to 50",
+            "unit": "°C",
+            "conditions": "ambient",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "-10°C to 50°C Ambient"
+          },
+          {
+            "vendor_term": "Communication",
+            "value": "Ethernet",
+            "unit": "",
+            "conditions": "dual port",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "100 Mbps Ethernet (dual port)"
+          },
+          {
+            "vendor_term": "Hollow bore",
+            "value": 15,
+            "unit": "mm",
+            "conditions": "",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "15mm hollow bore"
+          }
+        ]
+      },
+      {
+        "model": "X5-9",
+        "variant": null,
+        "product_url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+        "transmission_type": "unknown",
+        "protocols": [
+          "Ethernet"
+        ],
+        "notes": "Source: HEBI X-Series datasheet PDF (Oct 2021); docs.hebi.us hardware page says the X-Series section was removed. Table is column-wise (X5-1, X5-4, X5-9, X8-3, X8-9, X8-16); values mapped by column position. Dimensions/current rows left out because the PDF groups them across several models ambiguously. No price text found on shop.hebi.us.",
+        "facts": [
+          {
+            "vendor_term": "Peak Torque",
+            "value": 13,
+            "unit": "N-m",
+            "conditions": "column for X5-9",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Peak Torque 2.5 N-m 7 N-m 13 N-m 7 N-m 20 N-m 38 N-m"
+          },
+          {
+            "vendor_term": "Cont. Torque",
+            "value": 8,
+            "unit": "N-m",
+            "conditions": "column for X5-9",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Cont. Torque 1.3 N-m 4 N-m 8 N-m 3 N-m 8 N-m 16 N-m"
+          },
+          {
+            "vendor_term": "Max Speed",
+            "value": 14,
+            "unit": "RPM",
+            "conditions": "column for X5-9",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Max Speed 90 RPM 32 RPM 14 RPM 84 RPM 30 RPM 15 RPM"
+          },
+          {
+            "vendor_term": "Mass",
+            "value": 360,
+            "unit": "g",
+            "conditions": "column for X5-9",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Mass 330g 345g 360g 455g 475g 490g"
+          },
+          {
+            "vendor_term": "Power",
+            "value": "24-48",
+            "unit": "V",
+            "conditions": "DC",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "24-48V DC"
+          },
+          {
+            "vendor_term": "Backlash",
+            "value": 0.25,
+            "unit": "deg",
+            "conditions": "+/-",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Backlash +/- 0.25°"
+          },
+          {
+            "vendor_term": "Temperature",
+            "value": "-10 to 50",
+            "unit": "°C",
+            "conditions": "ambient",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "-10°C to 50°C Ambient"
+          },
+          {
+            "vendor_term": "Communication",
+            "value": "Ethernet",
+            "unit": "",
+            "conditions": "dual port",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "100 Mbps Ethernet (dual port)"
+          },
+          {
+            "vendor_term": "Hollow bore",
+            "value": 15,
+            "unit": "mm",
+            "conditions": "",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "15mm hollow bore"
+          }
+        ]
+      },
+      {
+        "model": "X8-9",
+        "variant": null,
+        "product_url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+        "transmission_type": "unknown",
+        "protocols": [
+          "Ethernet"
+        ],
+        "notes": "Source: HEBI X-Series datasheet PDF (Oct 2021); docs.hebi.us hardware page says the X-Series section was removed. Table is column-wise (X5-1, X5-4, X5-9, X8-3, X8-9, X8-16); values mapped by column position. Dimensions/current rows left out because the PDF groups them across several models ambiguously. No price text found on shop.hebi.us.",
+        "facts": [
+          {
+            "vendor_term": "Peak Torque",
+            "value": 20,
+            "unit": "N-m",
+            "conditions": "column for X8-9",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Peak Torque 2.5 N-m 7 N-m 13 N-m 7 N-m 20 N-m 38 N-m"
+          },
+          {
+            "vendor_term": "Cont. Torque",
+            "value": 8,
+            "unit": "N-m",
+            "conditions": "column for X8-9",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Cont. Torque 1.3 N-m 4 N-m 8 N-m 3 N-m 8 N-m 16 N-m"
+          },
+          {
+            "vendor_term": "Max Speed",
+            "value": 30,
+            "unit": "RPM",
+            "conditions": "column for X8-9",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Max Speed 90 RPM 32 RPM 14 RPM 84 RPM 30 RPM 15 RPM"
+          },
+          {
+            "vendor_term": "Mass",
+            "value": 475,
+            "unit": "g",
+            "conditions": "column for X8-9",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Mass 330g 345g 360g 455g 475g 490g"
+          },
+          {
+            "vendor_term": "Power",
+            "value": "24-48",
+            "unit": "V",
+            "conditions": "DC",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "24-48V DC"
+          },
+          {
+            "vendor_term": "Backlash",
+            "value": 0.25,
+            "unit": "deg",
+            "conditions": "+/-",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Backlash +/- 0.25°"
+          },
+          {
+            "vendor_term": "Temperature",
+            "value": "-10 to 50",
+            "unit": "°C",
+            "conditions": "ambient",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "-10°C to 50°C Ambient"
+          },
+          {
+            "vendor_term": "Communication",
+            "value": "Ethernet",
+            "unit": "",
+            "conditions": "dual port",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "100 Mbps Ethernet (dual port)"
+          },
+          {
+            "vendor_term": "Hollow bore",
+            "value": 15,
+            "unit": "mm",
+            "conditions": "",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "15mm hollow bore"
+          }
+        ]
+      },
+      {
+        "model": "X8-16",
+        "variant": null,
+        "product_url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+        "transmission_type": "unknown",
+        "protocols": [
+          "Ethernet"
+        ],
+        "notes": "Source: HEBI X-Series datasheet PDF (Oct 2021); docs.hebi.us hardware page says the X-Series section was removed. Table is column-wise (X5-1, X5-4, X5-9, X8-3, X8-9, X8-16); values mapped by column position. Dimensions/current rows left out because the PDF groups them across several models ambiguously. No price text found on shop.hebi.us.",
+        "facts": [
+          {
+            "vendor_term": "Peak Torque",
+            "value": 38,
+            "unit": "N-m",
+            "conditions": "column for X8-16",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Peak Torque 2.5 N-m 7 N-m 13 N-m 7 N-m 20 N-m 38 N-m"
+          },
+          {
+            "vendor_term": "Cont. Torque",
+            "value": 16,
+            "unit": "N-m",
+            "conditions": "column for X8-16",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Cont. Torque 1.3 N-m 4 N-m 8 N-m 3 N-m 8 N-m 16 N-m"
+          },
+          {
+            "vendor_term": "Max Speed",
+            "value": 15,
+            "unit": "RPM",
+            "conditions": "column for X8-16",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Max Speed 90 RPM 32 RPM 14 RPM 84 RPM 30 RPM 15 RPM"
+          },
+          {
+            "vendor_term": "Mass",
+            "value": 490,
+            "unit": "g",
+            "conditions": "column for X8-16",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Mass 330g 345g 360g 455g 475g 490g"
+          },
+          {
+            "vendor_term": "Power",
+            "value": "24-48",
+            "unit": "V",
+            "conditions": "DC",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "24-48V DC"
+          },
+          {
+            "vendor_term": "Backlash",
+            "value": 0.25,
+            "unit": "deg",
+            "conditions": "+/-",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "Backlash +/- 0.25°"
+          },
+          {
+            "vendor_term": "Temperature",
+            "value": "-10 to 50",
+            "unit": "°C",
+            "conditions": "ambient",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "-10°C to 50°C Ambient"
+          },
+          {
+            "vendor_term": "Communication",
+            "value": "Ethernet",
+            "unit": "",
+            "conditions": "dual port",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "100 Mbps Ethernet (dual port)"
+          },
+          {
+            "vendor_term": "Hollow bore",
+            "value": 15,
+            "unit": "mm",
+            "conditions": "",
+            "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+            "source_type": "vendor",
+            "quote": "15mm hollow bore"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Petoi",
+    "vendor_url": "https://www.petoi.com/",
+    "actuators": [
+      {
+        "model": "P1S",
+        "variant": "alloy",
+        "product_url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+        "transmission_type": "unknown",
+        "protocols": [
+          "PWM"
+        ],
+        "notes": "Petoi alloy feedback servo, sold as 10-pack. Specs table from the servo set page. Price is per 10-pack so omitted.",
+        "facts": [
+          {
+            "vendor_term": "Operating Voltage",
+            "value": "6.0~8.4",
+            "unit": "V",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Operating Voltage 6.0V ~ 8.4V"
+          },
+          {
+            "vendor_term": "Idle Current",
+            "value": 200,
+            "unit": "mA",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Idle Current 200mA"
+          },
+          {
+            "vendor_term": "Stall Current",
+            "value": 1500,
+            "unit": "mA",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Stall Current 1500mA"
+          },
+          {
+            "vendor_term": "Stall Torque",
+            "value": 3,
+            "unit": "kg*cm",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Stall Torque 3kg*cm"
+          },
+          {
+            "vendor_term": "Control Type",
+            "value": "Digital PWM",
+            "unit": "",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Control Type Digital PWM"
+          },
+          {
+            "vendor_term": "Operating Travel",
+            "value": 270,
+            "unit": "deg",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Operating Travel 270°"
+          },
+          {
+            "vendor_term": "Sensor",
+            "value": "Potentiometer",
+            "unit": "",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Sensor Potentiometer"
+          },
+          {
+            "vendor_term": "Size",
+            "value": "30 x 24 x 12",
+            "unit": "mm",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Size 30 x 24 x 12mm"
+          },
+          {
+            "vendor_term": "Weight",
+            "value": 14,
+            "unit": "g",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Weight 14g"
+          },
+          {
+            "vendor_term": "Gear Material",
+            "value": "Metal",
+            "unit": "",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Gear Material Metal"
+          },
+          {
+            "vendor_term": "Transmission",
+            "value": "Metal gears",
+            "unit": "",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Gear Material Metal"
+          },
+          {
+            "vendor_term": "Motor",
+            "value": "Coreless",
+            "unit": "",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set",
+            "source_type": "vendor",
+            "quote": "Motor Coreless"
+          }
+        ]
+      },
+      {
+        "model": "P1L",
+        "variant": "lite",
+        "product_url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-plastic-servo-set",
+        "transmission_type": "unknown",
+        "protocols": [
+          "PWM"
+        ],
+        "notes": "Petoi lite (plastic gear) feedback servo; the P1L name comes from the Bittle X tech-spec page. The lite servo set page has no numeric spec table (voltage, torque, weight not published there), so only gear/motor facts. Other Petoi pages hint plastic servos tolerate only ~6V; not recorded.",
+        "facts": [
+          {
+            "vendor_term": "Gear material",
+            "value": "Plastic",
+            "unit": "",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-plastic-servo-set",
+            "source_type": "vendor",
+            "quote": "Gear material Plastic"
+          },
+          {
+            "vendor_term": "Transmission",
+            "value": "Plastic gears",
+            "unit": "",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-plastic-servo-set",
+            "source_type": "vendor",
+            "quote": "plastic-geared"
+          },
+          {
+            "vendor_term": "Motor",
+            "value": "Coreless",
+            "unit": "",
+            "conditions": "",
+            "url": "https://www.petoi.com/products/quadruped-robot-dog-bittle-plastic-servo-set",
+            "source_type": "vendor",
+            "quote": "Motor Coreless"
+          },
+          {
+            "vendor_term": "Servo",
+            "value": "Lite(plastic) servo P1L",
+            "unit": "",
+            "conditions": "",
+            "url": "https://petoi.com/pages/robot-dog-bittle-x-technical-specifications",
+            "source_type": "vendor",
+            "quote": "Alloy servo P1S or Lite(plastic) servo P1L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "vendor": "Encos",
+    "vendor_url": "https://www.encos.cn/",
+    "actuators": [
+      {
+        "model": "EC-A10020-P1-12",
+        "variant": null,
+        "product_url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+        "transmission_type": "planetary",
+        "protocols": [
+          "CAN"
+        ],
+        "notes": "Reseller aifitlab.com spec table (as for existing Encos records). Price is reseller price excl. accessory kit.",
+        "facts": [
+          {
+            "vendor_term": "Reduction Ratio",
+            "value": 12,
+            "unit": "",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Reduction Ratio 12"
+          },
+          {
+            "vendor_term": "Rated Voltage",
+            "value": 48,
+            "unit": "V",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Rated Voltage 48 V"
+          },
+          {
+            "vendor_term": "Rated Bus Current",
+            "value": 18.34,
+            "unit": "A",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Rated Bus Current 18.34 A"
+          },
+          {
+            "vendor_term": "Rated Phase Current",
+            "value": 21.04,
+            "unit": "A",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Rated Phase Current 21.04 A"
+          },
+          {
+            "vendor_term": "Rated Power",
+            "value": 880,
+            "unit": "W",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Rated Power 880 W"
+          },
+          {
+            "vendor_term": "Rated Speed",
+            "value": 127,
+            "unit": "RPM",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Rated Speed 127 RPM"
+          },
+          {
+            "vendor_term": "Rated Torque",
+            "value": 50,
+            "unit": "Nm",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Rated Torque 50 Nm"
+          },
+          {
+            "vendor_term": "Peak Speed",
+            "value": 140,
+            "unit": "RPM",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Peak Speed 140 RPM"
+          },
+          {
+            "vendor_term": "Peak Phase Current",
+            "value": 70,
+            "unit": "A",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Peak Phase Current 70 A"
+          },
+          {
+            "vendor_term": "Peak Torque",
+            "value": 150,
+            "unit": "Nm",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Peak Torque 150 Nm"
+          },
+          {
+            "vendor_term": "Torque Constant",
+            "value": 2.5,
+            "unit": "Nm/A",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Torque Constant 2.5Nm/A"
+          },
+          {
+            "vendor_term": "Backlash",
+            "value": 20,
+            "unit": "Arcmin",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Backlash 20 Arcmin"
+          },
+          {
+            "vendor_term": "Weight",
+            "value": "1373",
+            "unit": "g",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Weight 1373 g"
+          },
+          {
+            "vendor_term": "Motor Size",
+            "value": "124×60",
+            "unit": "mm",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Motor Size 124×60 mm"
+          },
+          {
+            "vendor_term": "Communication Mode",
+            "value": "CAN",
+            "unit": "",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Communication Mode CAN"
+          },
+          {
+            "vendor_term": "Price",
+            "value": 1250,
+            "unit": "USD",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+            "source_type": "reseller",
+            "quote": "Regular price $1,250.00"
+          }
+        ]
+      },
+      {
+        "model": "EC-A10020-P2-24",
+        "variant": null,
+        "product_url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+        "transmission_type": "planetary",
+        "protocols": [
+          "CAN"
+        ],
+        "notes": "Reseller aifitlab.com spec table (as for existing Encos records). Price is reseller price excl. accessory kit.",
+        "facts": [
+          {
+            "vendor_term": "Reduction Ratio",
+            "value": 24,
+            "unit": "",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Reduction Ratio 24"
+          },
+          {
+            "vendor_term": "Rated Voltage",
+            "value": 48,
+            "unit": "V",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Rated Voltage 48 V"
+          },
+          {
+            "vendor_term": "Rated Bus Current",
+            "value": 35.12,
+            "unit": "A",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Rated Bus Current 35.12 A"
+          },
+          {
+            "vendor_term": "Rated Phase Current",
+            "value": 44.05,
+            "unit": "A",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Rated Phase Current 44.05 A"
+          },
+          {
+            "vendor_term": "Rated Power",
+            "value": 1686,
+            "unit": "W",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Rated Power 1686 W"
+          },
+          {
+            "vendor_term": "Rated Speed",
+            "value": 115,
+            "unit": "RPM",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Rated Speed 115 RPM"
+          },
+          {
+            "vendor_term": "Rated Torque",
+            "value": 100,
+            "unit": "Nm",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Rated Torque 100 Nm"
+          },
+          {
+            "vendor_term": "Peak Speed",
+            "value": 123,
+            "unit": "RPM",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Peak Speed 123 RPM"
+          },
+          {
+            "vendor_term": "Peak Phase Current",
+            "value": 140,
+            "unit": "A",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Peak Phase Current 140 A"
+          },
+          {
+            "vendor_term": "Peak Torque",
+            "value": 330,
+            "unit": "Nm",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Peak Torque 330 Nm"
+          },
+          {
+            "vendor_term": "Torque Constant",
+            "value": 2.6,
+            "unit": "Nm/A",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Torque Constant 2.6Nm/A"
+          },
+          {
+            "vendor_term": "Backlash",
+            "value": 20,
+            "unit": "Arcmin",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Backlash 20 Arcmin"
+          },
+          {
+            "vendor_term": "Weight",
+            "value": "2172~2211",
+            "unit": "g",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Weight 2172~2211 g"
+          },
+          {
+            "vendor_term": "Motor Size",
+            "value": "124x85",
+            "unit": "mm",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Motor Size 124x85 mm"
+          },
+          {
+            "vendor_term": "Communication Mode",
+            "value": "CAN",
+            "unit": "",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Communication Mode CAN"
+          },
+          {
+            "vendor_term": "Price",
+            "value": 2250,
+            "unit": "USD",
+            "conditions": "",
+            "url": "https://aifitlab.com/products/encos-ec-a10020-p2-24-motor",
+            "source_type": "reseller",
+            "quote": "Regular price $2,250.00"
+          }
+        ]
+      }
+    ]
+  }
+]

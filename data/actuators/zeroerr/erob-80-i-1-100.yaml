@@ -1,0 +1,84 @@
+schema_version: 0
+id: zeroerr/erob-80-i-1-100
+vendor: ZeroErr
+model: eRob 80 I
+variant: 1:100
+class: integrated_rotary
+transmission:
+  type: harmonic
+interfaces:
+  - ethercat
+sources:
+  rcdrone_top:
+    url: https://rcdrone.top/products/zeroerr-erob-80-i-motor
+    type: reseller
+    retrieved: 2026-12-11
+  zeroerr_com:
+    url: https://www.zeroerr.com/rotary_actuators
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  rated_torque_nm:
+    - value: 31
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Rated torque (Nm)
+      stated_unit: Nm
+      quote: Rated torque (Nm) 21 29 31 31
+      note: ratio 100
+  peak_torque_nm:
+    - value: 70
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Peak torque for start and stop (Nm)
+      stated_unit: Nm
+      quote: Peak torque for start and stop (Nm) 44 56 70 70
+      note: ratio 100
+  no_load_speed_rpm:
+    - value: 30
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Max. output rotational speed (RPM)
+      stated_unit: RPM
+      quote: Max. output rotational speed (RPM) 60 37.5 30 25
+      note: ratio 100
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Power input voltage (V)
+      stated_unit: V
+      tolerance: ±10%
+      quote: Power input voltage (V) 48 V (±10%)
+      note: stated as "48 V (±10%)"
+  outer_diameter_mm:
+    - value: 80
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Outer diameter × length
+      stated_unit: mm
+      quote: Outer diameter × length 80 × 64.2 mm
+      note: stated as "80 × 64.2"
+  length_mm:
+    - value: 64.2
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Outer diameter × length
+      stated_unit: mm
+      quote: Outer diameter × length 80 × 64.2 mm
+      note: stated as "80 × 64.2"
+  mass_g:
+    - value: 1030
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Weight (kg)
+      stated_unit: kg
+      quote: Weight (kg) 1.03
+    - value: 1090
+      kind: claimed
+      source: zeroerr_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: eRob 80 I OD 80mm Length 64.2mm Weight 1.09kg Max.Speed 60RPM
+      note: eRob 80 I listing
+notes: Specs from reseller rcdrone.top table (columns 17-50/80/100/120; ratio 100 = third value); zeroerr.com page has no spec text. Weight 1.03 kg is listed once for the family. Vendor listing gives 1.09 kg for eRob 80 I (probably with brake), kept as second fact.

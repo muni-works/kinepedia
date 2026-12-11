@@ -1,0 +1,64 @@
+schema_version: 0
+id: zeroerr/erob-110-i-1-100
+vendor: ZeroErr
+model: eRob 110 I
+variant: 1:100
+class: integrated_rotary
+transmission:
+  type: harmonic
+interfaces:
+  - ethercat
+sources:
+  rcdrone_top:
+    url: https://rcdrone.top/products/zeroerr-erob-110-i-motor
+    type: reseller
+    retrieved: 2026-12-11
+specs:
+  rated_torque_nm:
+    - value: 87
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Rated torque(Nm)
+      stated_unit: Nm
+      quote: Rated torque(Nm) 51 82 87
+      note: ratio 100
+  peak_torque_nm:
+    - value: 204
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Peak torque for start and stop(Nm)
+      stated_unit: Nm
+      quote: Peak torque for start and stop(Nm) 127 178 204
+      note: ratio 100
+  no_load_speed_rpm:
+    - value: 30
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Max. output rotational speed(RPM)
+      stated_unit: RPM
+      quote: Max. output rotational speed(RPM) 60 37.5 30
+      note: ratio 100
+  outer_diameter_mm:
+    - value: 110
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Outer diameter*length
+      stated_unit: mm
+      quote: Outer diameter*length 110*80.2mm
+      note: stated as "110*80.2"
+  length_mm:
+    - value: 80.2
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Outer diameter*length
+      stated_unit: mm
+      quote: Outer diameter*length 110*80.2mm
+      note: stated as "110*80.2"
+  gear_ratio:
+    - value: 100
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Reduction ratio
+      quote: "Reduction-ratio selections: 50, 80, 100, 120, or 160."
+      note: this record is the ratio-100 build, one of the ratios the listing offers
+notes: Specs from reseller rcdrone.top table (columns 25-50/80/100; ratio 100 = third value); zeroerr.com page has no spec text.

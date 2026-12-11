@@ -1,0 +1,96 @@
+schema_version: 0
+id: petoi/p1s
+vendor: Petoi
+model: P1S
+variant: alloy
+class: smart_servo
+transmission:
+  type: unknown
+interfaces:
+  - pwm
+sources:
+  petoi_com:
+    url: https://www.petoi.com/products/quadruped-robot-dog-bittle-servo-set
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  voltage_min_v:
+    - value: 6
+      kind: claimed
+      source: petoi_com
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 6.0V ~ 8.4V
+      note: stated as "6.0~8.4"
+  voltage_max_v:
+    - value: 8.4
+      kind: claimed
+      source: petoi_com
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 6.0V ~ 8.4V
+      note: stated as "6.0~8.4"
+  standby_current_a:
+    - value: 0.2
+      kind: claimed
+      source: petoi_com
+      vendor_term: Idle Current
+      stated_unit: mA
+      quote: Idle Current 200mA
+  stall_current_a:
+    - value: 1.5
+      kind: claimed
+      source: petoi_com
+      vendor_term: Stall Current
+      stated_unit: mA
+      quote: Stall Current 1500mA
+  stall_torque_nm:
+    - value: 0.2941995
+      kind: claimed
+      source: petoi_com
+      vendor_term: Stall Torque
+      stated_unit: kg*cm
+      quote: Stall Torque 3kg*cm
+  width_mm:
+    - value: 30
+      kind: claimed
+      source: petoi_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 30 x 24 x 12mm
+      note: stated as "30 x 24 x 12"
+  height_mm:
+    - value: 24
+      kind: claimed
+      source: petoi_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 30 x 24 x 12mm
+      note: stated as "30 x 24 x 12"
+  length_mm:
+    - value: 12
+      kind: claimed
+      source: petoi_com
+      vendor_term: Size
+      stated_unit: mm
+      quote: Size 30 x 24 x 12mm
+      note: stated as "30 x 24 x 12"
+  mass_g:
+    - value: 14
+      kind: claimed
+      source: petoi_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 14g
+attributes:
+  gear_material:
+    - value: Metal
+      kind: claimed
+      source: petoi_com
+      quote: Gear Material Metal
+  motor_type:
+    - value: Coreless
+      kind: claimed
+      source: petoi_com
+      quote: Motor Coreless
+notes: Petoi alloy feedback servo, sold as 10-pack. Specs table from the servo set page. Price is per 10-pack so omitted.

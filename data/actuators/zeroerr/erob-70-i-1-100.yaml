@@ -1,0 +1,91 @@
+schema_version: 0
+id: zeroerr/erob-70-i-1-100
+vendor: ZeroErr
+model: eRob 70 I
+variant: 1:100
+class: integrated_rotary
+transmission:
+  type: harmonic
+  source: rcdrone_top
+  quote: Performance by Strain Wave Gear Ratio
+interfaces:
+  - ethercat
+sources:
+  rcdrone_top:
+    url: https://rcdrone.top/products/zeroerr-erob-70-i-motor
+    type: reseller
+    retrieved: 2026-12-11
+specs:
+  rated_torque_nm:
+    - value: 10
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Rated torque (Nm)
+      stated_unit: Nm
+      quote: Rated torque (Nm) 7 10 10 10
+      note: ratio 100 (third of 50/80/100/120 columns)
+  peak_torque_nm:
+    - value: 36
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Peak torque for start and stop (Nm)
+      stated_unit: Nm
+      quote: Peak torque for start and stop (Nm) 23 30 36 36
+      note: ratio 100
+  no_load_speed_rpm:
+    - value: 30
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Maximum output rotational speed (RPM)
+      stated_unit: RPM
+      quote: Maximum output rotational speed (RPM) 60 37.5 30 25
+      note: ratio 100
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Power input voltage (V)
+      stated_unit: V
+      tolerance: ±10%
+      quote: Power input voltage (V) 48 V (±10%)
+      note: stated as "48 V (±10%)"
+  through_hole_mm:
+    - value: 18
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Hollow bore diameter
+      stated_unit: mm
+      quote: Hollow bore diameter 18 mm
+      note: stated as "18"
+  mass_g:
+    - value: 820
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Total mass, without brake (kg)
+      stated_unit: kg
+      quote: Total mass, without brake (kg) 0.87 0.82
+      note: v5 hardware (14-100/14-120)
+  outer_diameter_mm:
+    - value: 70
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: OD × length, without brake (mm)
+      stated_unit: mm
+      quote: OD × length, without brake (mm) Φ70 × 75.3 Φ70 × 71
+      note: stated as "Φ70 × 71"; v5 hardware (14-100/14-120)
+  length_mm:
+    - value: 71
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: OD × length, without brake (mm)
+      stated_unit: mm
+      quote: OD × length, without brake (mm) Φ70 × 75.3 Φ70 × 71
+      note: stated as "Φ70 × 71"; v5 hardware (14-100/14-120)
+  gear_ratio:
+    - value: 100
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Reduction ratio
+      quote: reduction ratios of 50, 80, 100, or 120
+      note: this record is the ratio-100 build, one of the ratios the listing offers
+notes: zeroerr.com product pages render no spec table in page text; specs per ratio come from reseller rcdrone.top table (columns 14-50/80/100/120; ratio 100 = third value). Mass/length for the v5 hardware (ratios 100/120) without brake. Vendor listing page gives OD/length only. Strain wave gear stated by "Strain Wave Gear Ratio" table heading.

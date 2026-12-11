@@ -1,0 +1,1229 @@
+[
+ {
+  "vendor": "ROBOTIS",
+  "vendor_url": "https://www.robotis.com/",
+  "actuators": [
+   {
+    "model": "XL430-W250-T",
+    "variant": null,
+    "product_url": "https://robotis.us/products/dynamixel-xl430-w250-t",
+    "transmission_type": "spur",
+    "protocols": [
+     "TTL"
+    ],
+    "notes": "Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no \"Gear Type\" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). e-Manual has no Backlash row. robotis.us price $27.50 listed as sold out with a \"New pricing: effective June 20th\" line; looks low vs. other X430 pricing, treat with care.",
+    "facts": [
+     {
+      "vendor_term": "Stall Torque",
+      "value": 1,
+      "unit": "N.m",
+      "conditions": "at 9.0 V, 1.0 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "Stall Torque 1.0 [N.m] (at 9.0 [V], 1.0 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 1.4,
+      "unit": "N.m",
+      "conditions": "at 11.1 V, 1.3 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "1.4 [N.m] (at 11.1 [V], 1.3 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 1.5,
+      "unit": "N.m",
+      "conditions": "at 12.0 V, 1.4 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "1.5 [N.m] (at 12.0 [V], 1.4 [A]"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 47,
+      "unit": "rev/min",
+      "conditions": "at 9.0 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "47 [rev/min] (at 9.0 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 57,
+      "unit": "rev/min",
+      "conditions": "at 11.1 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "57 [rev/min] (at 11.1 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 61,
+      "unit": "rev/min",
+      "conditions": "at 12.0 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "61 [rev/min] (at 12.0 [V])"
+     },
+     {
+      "vendor_term": "Weight",
+      "value": 57.2,
+      "unit": "g",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "Weight 57.2 [g]"
+     },
+     {
+      "vendor_term": "Dimensions (W x H x D)",
+      "value": "28.5 x 46.5 x 34",
+      "unit": "mm",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "Dimensions (W x H x D) 28.5 x 46.5 x 34 [mm]"
+     },
+     {
+      "vendor_term": "Gear Ratio",
+      "value": 258.5,
+      "unit": ":1",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "Gear Ratio 258.5 : 1"
+     },
+     {
+      "vendor_term": "Input Voltage",
+      "value": "6.5~12.0",
+      "unit": "V",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "Input Voltage 6.5 ~ 12.0 [V] ( Recommended : 11.1 [V]"
+     },
+     {
+      "vendor_term": "Recommended voltage",
+      "value": 11.1,
+      "unit": "V",
+      "conditions": "Input Voltage row, Recommended",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "Recommended : 11.1 [V]"
+     },
+     {
+      "vendor_term": "Operating Temperature",
+      "value": "-5~+72",
+      "unit": "°C",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "Operating Temperature -5 ~ +72 [°C]"
+     },
+     {
+      "vendor_term": "Resolution",
+      "value": 4096,
+      "unit": "pulse/rev",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "Resolution 4096 [pulse/rev]"
+     },
+     {
+      "vendor_term": "Standby Current",
+      "value": 52,
+      "unit": "mA",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "source_type": "vendor",
+      "quote": "Standby Current 52 [mA]"
+     },
+     {
+      "vendor_term": "Regular price",
+      "value": 27.5,
+      "unit": "USD",
+      "conditions": "robotis.us listing; shown as sold out at time of reading",
+      "url": "https://robotis.us/products/dynamixel-xl430-w250-t",
+      "source_type": "vendor",
+      "quote": "Regular price $27.50"
+     }
+    ]
+   },
+   {
+    "model": "XC430-W240-T",
+    "variant": null,
+    "product_url": "https://robotis.us/products/dynamixel-xc430-w240-t",
+    "transmission_type": "spur",
+    "protocols": [
+     "TTL"
+    ],
+    "notes": "Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no \"Gear Type\" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). Price is from the store listing (sold out at time of reading).",
+    "facts": [
+     {
+      "vendor_term": "Stall Torque",
+      "value": 1.4,
+      "unit": "N.m",
+      "conditions": "at 9.0 V, 1.1 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "Stall Torque 1.4 [N.m] (at 9.0 [V], 1.1 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 1.7,
+      "unit": "N.m",
+      "conditions": "at 11.1 V, 1.3 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "1.7 [N.m] (at 11.1 [V], 1.3 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 1.9,
+      "unit": "N.m",
+      "conditions": "at 12.0 V, 1.4 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "1.9 [N.m] (at 12.0 [V], 1.4 [A]"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 52,
+      "unit": "rev/min",
+      "conditions": "at 9.0 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "52 [rev/min] (at 9.0 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 65,
+      "unit": "rev/min",
+      "conditions": "at 11.1 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "65 [rev/min] (at 11.1 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 70,
+      "unit": "rev/min",
+      "conditions": "at 12.0 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "70 [rev/min] (at 12.0 [V])"
+     },
+     {
+      "vendor_term": "Weight",
+      "value": 65,
+      "unit": "g",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "Weight 65 [g]"
+     },
+     {
+      "vendor_term": "Dimensions (W x H x D)",
+      "value": "28.5 x 46.5 x 34",
+      "unit": "mm",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "Dimensions (W x H x D) 28.5 x 46.5 x 34 [mm]"
+     },
+     {
+      "vendor_term": "Gear Ratio",
+      "value": 245.22,
+      "unit": ":1",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "Gear Ratio 245.22 : 1"
+     },
+     {
+      "vendor_term": "Input Voltage",
+      "value": "6.5~14.8",
+      "unit": "V",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "Input Voltage 6.5 ~ 14.8 [V] ( Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Recommended voltage",
+      "value": 12,
+      "unit": "V",
+      "conditions": "Input Voltage row, Recommended",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Operating Temperature",
+      "value": "-5~+80",
+      "unit": "°C",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "Operating Temperature -5 ~ +80 [°C]"
+     },
+     {
+      "vendor_term": "Resolution",
+      "value": 4096,
+      "unit": "pulse/rev",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "Resolution 4096 [pulse/rev]"
+     },
+     {
+      "vendor_term": "Standby Current",
+      "value": 46,
+      "unit": "mA",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/",
+      "source_type": "vendor",
+      "quote": "Standby Current 46 [mA]"
+     },
+     {
+      "vendor_term": "Regular price",
+      "value": 137.89,
+      "unit": "USD",
+      "conditions": "robotis.us listing; shown as sold out at time of reading",
+      "url": "https://robotis.us/products/dynamixel-xc430-w240-t",
+      "source_type": "vendor",
+      "quote": "Regular price $137.89"
+     }
+    ]
+   },
+   {
+    "model": "XM540-W270-T",
+    "variant": null,
+    "product_url": "https://robotis.us/products/dynamixel-xm540-w270-t",
+    "transmission_type": "spur",
+    "protocols": [
+     "TTL"
+    ],
+    "notes": "Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no \"Gear Type\" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). e-Manual page covers both -T (TTL) and -R (RS-485); Physical Connection row lists both, interface set from the suffix. Price from the T store listing (sold out at time of reading).",
+    "facts": [
+     {
+      "vendor_term": "Stall Torque",
+      "value": 10,
+      "unit": "N.m",
+      "conditions": "at 11.1 V, 4.2 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Stall Torque 10.0 [N.m] (at 11.1 [V], 4.2 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 10.6,
+      "unit": "N.m",
+      "conditions": "at 12.0 V, 4.4 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "10.6 [N.m] (at 12.0 [V], 4.4 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 12.9,
+      "unit": "N.m",
+      "conditions": "at 14.8 V, 5.5 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "12.9 [N.m] (at 14.8 [V], 5.5 [A]"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 28,
+      "unit": "rev/min",
+      "conditions": "at 11.1 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "28 [rev/min] (at 11.1 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 30,
+      "unit": "rev/min",
+      "conditions": "at 12.0 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "30 [rev/min] (at 12.0 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 37,
+      "unit": "rev/min",
+      "conditions": "at 14.8 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "37 [rev/min] (at 14.8 [V])"
+     },
+     {
+      "vendor_term": "Weight",
+      "value": 165,
+      "unit": "g",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Weight 165 [g]"
+     },
+     {
+      "vendor_term": "Dimensions (W x H x D)",
+      "value": "33.5 x 58.5 x 44",
+      "unit": "mm",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Dimensions (W x H x D) 33.5 x 58.5 x 44 [mm]"
+     },
+     {
+      "vendor_term": "Gear Ratio",
+      "value": 272.5,
+      "unit": ":1",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Gear Ratio 272.5 : 1"
+     },
+     {
+      "vendor_term": "Input Voltage",
+      "value": "10.0~14.8",
+      "unit": "V",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Input Voltage 10.0 ~ 14.8 [V] ( Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Recommended voltage",
+      "value": 12,
+      "unit": "V",
+      "conditions": "Input Voltage row, Recommended",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Operating Temperature",
+      "value": "-5~+80",
+      "unit": "°C",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Operating Temperature -5 ~ +80 [°C]"
+     },
+     {
+      "vendor_term": "Resolution",
+      "value": 4096,
+      "unit": "pulse/rev",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Resolution 4096 [pulse/rev]"
+     },
+     {
+      "vendor_term": "Backlash",
+      "value": 15,
+      "unit": "arcmin",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Backlash 15 [arcmin] (0.25 [°])"
+     },
+     {
+      "vendor_term": "Standby Current",
+      "value": 40,
+      "unit": "mA",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Standby Current 40 [mA]"
+     },
+     {
+      "vendor_term": "Regular price",
+      "value": 482.89,
+      "unit": "USD",
+      "conditions": "robotis.us listing; shown as sold out at time of reading",
+      "url": "https://robotis.us/products/dynamixel-xm540-w270-t",
+      "source_type": "vendor",
+      "quote": "Regular price $482.89"
+     }
+    ]
+   },
+   {
+    "model": "XM540-W270-R",
+    "variant": null,
+    "product_url": "https://robotis.us/products/dynamixel-xm540-w270-r",
+    "transmission_type": "spur",
+    "protocols": [
+     "RS485"
+    ],
+    "notes": "Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no \"Gear Type\" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). e-Manual page covers both -T (TTL) and -R (RS-485); Physical Connection row lists both, interface set from the suffix. Price from the R store listing (sold out at time of reading).",
+    "facts": [
+     {
+      "vendor_term": "Stall Torque",
+      "value": 10,
+      "unit": "N.m",
+      "conditions": "at 11.1 V, 4.2 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Stall Torque 10.0 [N.m] (at 11.1 [V], 4.2 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 10.6,
+      "unit": "N.m",
+      "conditions": "at 12.0 V, 4.4 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "10.6 [N.m] (at 12.0 [V], 4.4 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 12.9,
+      "unit": "N.m",
+      "conditions": "at 14.8 V, 5.5 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "12.9 [N.m] (at 14.8 [V], 5.5 [A]"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 28,
+      "unit": "rev/min",
+      "conditions": "at 11.1 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "28 [rev/min] (at 11.1 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 30,
+      "unit": "rev/min",
+      "conditions": "at 12.0 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "30 [rev/min] (at 12.0 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 37,
+      "unit": "rev/min",
+      "conditions": "at 14.8 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "37 [rev/min] (at 14.8 [V])"
+     },
+     {
+      "vendor_term": "Weight",
+      "value": 165,
+      "unit": "g",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Weight 165 [g]"
+     },
+     {
+      "vendor_term": "Dimensions (W x H x D)",
+      "value": "33.5 x 58.5 x 44",
+      "unit": "mm",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Dimensions (W x H x D) 33.5 x 58.5 x 44 [mm]"
+     },
+     {
+      "vendor_term": "Gear Ratio",
+      "value": 272.5,
+      "unit": ":1",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Gear Ratio 272.5 : 1"
+     },
+     {
+      "vendor_term": "Input Voltage",
+      "value": "10.0~14.8",
+      "unit": "V",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Input Voltage 10.0 ~ 14.8 [V] ( Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Recommended voltage",
+      "value": 12,
+      "unit": "V",
+      "conditions": "Input Voltage row, Recommended",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Operating Temperature",
+      "value": "-5~+80",
+      "unit": "°C",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Operating Temperature -5 ~ +80 [°C]"
+     },
+     {
+      "vendor_term": "Resolution",
+      "value": 4096,
+      "unit": "pulse/rev",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Resolution 4096 [pulse/rev]"
+     },
+     {
+      "vendor_term": "Backlash",
+      "value": 15,
+      "unit": "arcmin",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Backlash 15 [arcmin] (0.25 [°])"
+     },
+     {
+      "vendor_term": "Standby Current",
+      "value": 40,
+      "unit": "mA",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "source_type": "vendor",
+      "quote": "Standby Current 40 [mA]"
+     },
+     {
+      "vendor_term": "Regular price",
+      "value": 494.39,
+      "unit": "USD",
+      "conditions": "robotis.us listing; shown as sold out at time of reading",
+      "url": "https://robotis.us/products/dynamixel-xm540-w270-r",
+      "source_type": "vendor",
+      "quote": "Regular price $494.39"
+     }
+    ]
+   },
+   {
+    "model": "XM430-W350-R",
+    "variant": null,
+    "product_url": "https://robotis.us/products/dynamixel-xm430-w350-r",
+    "transmission_type": "spur",
+    "protocols": [
+     "RS485"
+    ],
+    "notes": "Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no \"Gear Type\" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). e-Manual page covers both -T (TTL) and -R (RS-485); Physical Connection row lists both, interface set from the suffix. Price from the R store listing (sold out at time of reading).",
+    "facts": [
+     {
+      "vendor_term": "Stall Torque",
+      "value": 3.8,
+      "unit": "N.m",
+      "conditions": "at 11.1 V, 2.1 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "Stall Torque 3.8 [N.m] (at 11.1 [V], 2.1 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 4.1,
+      "unit": "N.m",
+      "conditions": "at 12.0 V, 2.3 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "4.1 [N.m] (at 12.0 [V], 2.3 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 4.8,
+      "unit": "N.m",
+      "conditions": "at 14.8 V, 2.7 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "4.8 [N.m] (at 14.8 [V], 2.7 [A]"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 43,
+      "unit": "rev/min",
+      "conditions": "at 11.1 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "43 [rev/min] (at 11.1 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 46,
+      "unit": "rev/min",
+      "conditions": "at 12.0 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "46 [rev/min] (at 12.0 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 57,
+      "unit": "rev/min",
+      "conditions": "at 14.8 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "57 [rev/min] (at 14.8 [V])"
+     },
+     {
+      "vendor_term": "Weight",
+      "value": 82,
+      "unit": "g",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "Weight 82 [g]"
+     },
+     {
+      "vendor_term": "Dimensions (W x H x D)",
+      "value": "28.5 x 46.5 x 34",
+      "unit": "mm",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "Dimensions (W x H x D) 28.5 x 46.5 x 34 [mm]"
+     },
+     {
+      "vendor_term": "Gear Ratio",
+      "value": 353.5,
+      "unit": ":1",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "Gear Ratio 353.5 : 1"
+     },
+     {
+      "vendor_term": "Input Voltage",
+      "value": "10.0~14.8",
+      "unit": "V",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "Input Voltage 10.0 ~ 14.8 [V] ( Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Recommended voltage",
+      "value": 12,
+      "unit": "V",
+      "conditions": "Input Voltage row, Recommended",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Operating Temperature",
+      "value": "-5~+80",
+      "unit": "°C",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "Operating Temperature -5 ~ +80 [°C]"
+     },
+     {
+      "vendor_term": "Resolution",
+      "value": 4096,
+      "unit": "pulse/rev",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "Resolution 4096 [pulse/rev]"
+     },
+     {
+      "vendor_term": "Backlash",
+      "value": 15,
+      "unit": "arcmin",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "source_type": "vendor",
+      "quote": "Backlash 15 [arcmin] (0.25 [°])"
+     },
+     {
+      "vendor_term": "Regular price",
+      "value": 333.39,
+      "unit": "USD",
+      "conditions": "robotis.us listing; shown as sold out at time of reading",
+      "url": "https://robotis.us/products/dynamixel-xm430-w350-r",
+      "source_type": "vendor",
+      "quote": "Regular price $333.39"
+     }
+    ]
+   },
+   {
+    "model": "XC330-T288-T",
+    "variant": null,
+    "product_url": "https://robotis.us/products/dynamixel-xc330-t288-t",
+    "transmission_type": "spur",
+    "protocols": [
+     "TTL"
+    ],
+    "notes": "Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no \"Gear Type\" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). Price is from the store listing (sold out at time of reading).",
+    "facts": [
+     {
+      "vendor_term": "Stall Torque",
+      "value": 0.76,
+      "unit": "N.m",
+      "conditions": "at 9.0 V, 0.61 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "Stall Torque 0.76 [N.m] (at 9.0 [V], 0.61 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 0.92,
+      "unit": "N.m",
+      "conditions": "at 11.1 V, 0.80 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "0.92 [N.m] (at 11.1 [V], 0.80 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 1,
+      "unit": "N.m",
+      "conditions": "at 12.0 V, 0.88 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "1.00 [N.m] (at 12.0 [V], 0.88 [A]"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 52,
+      "unit": "rev/min",
+      "conditions": "at 9.0 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "52 [rev/min] (at 9.0 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 65,
+      "unit": "rev/min",
+      "conditions": "at 11.1 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "65 [rev/min] (at 11.1 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 71,
+      "unit": "rev/min",
+      "conditions": "at 12.0 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "71 [rev/min] (at 12.0 [V])"
+     },
+     {
+      "vendor_term": "Weight",
+      "value": 23,
+      "unit": "g",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "Weight 23 [g]"
+     },
+     {
+      "vendor_term": "Dimensions (W x H x D)",
+      "value": "20.0 x 34.0 x 26.0",
+      "unit": "mm",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "Dimensions (W x H x D) 20.0 x 34.0 x 26.0 [mm]"
+     },
+     {
+      "vendor_term": "Gear Ratio",
+      "value": 288.35,
+      "unit": ":1",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "Gear Ratio 288.35 : 1"
+     },
+     {
+      "vendor_term": "Input Voltage",
+      "value": "6.5~12.0",
+      "unit": "V",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "Input Voltage 6.5 ~ 12.0 [V] ( Recommended : 11.1 [V]"
+     },
+     {
+      "vendor_term": "Recommended voltage",
+      "value": 11.1,
+      "unit": "V",
+      "conditions": "Input Voltage row, Recommended",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "Recommended : 11.1 [V]"
+     },
+     {
+      "vendor_term": "Operating Temperature",
+      "value": "-5~+70",
+      "unit": "°C",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "Operating Temperature -5 ~ +70 [°C]"
+     },
+     {
+      "vendor_term": "Resolution",
+      "value": 4096,
+      "unit": "pulse/rev",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "Resolution 4096 [pulse/rev]"
+     },
+     {
+      "vendor_term": "Standby Current",
+      "value": 17,
+      "unit": "mA",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/",
+      "source_type": "vendor",
+      "quote": "Standby Current 17 [mA]"
+     },
+     {
+      "vendor_term": "Regular price",
+      "value": 103.39,
+      "unit": "USD",
+      "conditions": "robotis.us listing; shown as sold out at time of reading",
+      "url": "https://robotis.us/products/dynamixel-xc330-t288-t",
+      "source_type": "vendor",
+      "quote": "Regular price $103.39"
+     }
+    ]
+   },
+   {
+    "model": "MX-64T (2.0)",
+    "variant": null,
+    "product_url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+    "transmission_type": "spur",
+    "protocols": [
+     "TTL"
+    ],
+    "notes": "Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no \"Gear Type\" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). Model named to match the existing MX-106T (2.0) record. e-Manual page is shared by T/R/AT/AR (2.0); weight cell lists per-variant values, the R/T (plastic housing) value is used. Radial/Axial Load cells carry a footnote marker (aluminium-housing products). No working robotis.us page found (the dynamixel-mx-64t URL returned the home page; only the MX-64AT page exists), so no price. en.robotis.com refused.",
+    "facts": [
+     {
+      "vendor_term": "Stall Torque",
+      "value": 5.5,
+      "unit": "N.m",
+      "conditions": "at 11.1 V, 3.9 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "Stall Torque 5.5 [N.m] (at 11.1 [V], 3.9 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 6,
+      "unit": "N.m",
+      "conditions": "at 12 V, 4.1 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "6.0 [N.m] (at 12 [V], 4.1 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 7.3,
+      "unit": "N.m",
+      "conditions": "at 14.8 V, 5.2 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "7.3 [N.m] (at 14.8 [V], 5.2 [A]"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 58,
+      "unit": "rev/min",
+      "conditions": "at 11.1 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "58 [rev/min] (at 11.1 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 63,
+      "unit": "rev/min",
+      "conditions": "at 12 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "63 [rev/min] (at 12 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 78,
+      "unit": "rev/min",
+      "conditions": "at 14.8 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "78 [rev/min] (at 14.8 [V])"
+     },
+     {
+      "vendor_term": "Weight",
+      "value": 126,
+      "unit": "g",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "MX-64R/T: 126 [g]"
+     },
+     {
+      "vendor_term": "Dimensions (W x H x D)",
+      "value": "40.2 x 61.1 x 41",
+      "unit": "mm",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "Dimensions (W x H x D) 40.2 x 61.1 x 41 [mm]"
+     },
+     {
+      "vendor_term": "Gear Ratio",
+      "value": 200,
+      "unit": ":1",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "Gear Ratio 200 : 1"
+     },
+     {
+      "vendor_term": "Input Voltage",
+      "value": "10.0~14.8",
+      "unit": "V",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "Input Voltage 10.0 ~ 14.8 [V] ( Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Recommended voltage",
+      "value": 12,
+      "unit": "V",
+      "conditions": "Input Voltage row, Recommended",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Operating Temperature",
+      "value": "-5~+80",
+      "unit": "°C",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "Operating Temperature -5 ~ +80 [°C]"
+     },
+     {
+      "vendor_term": "Resolution",
+      "value": 4096,
+      "unit": "pulse/rev",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "Resolution 4096 [pulse/rev]"
+     },
+     {
+      "vendor_term": "Backlash",
+      "value": 20,
+      "unit": "arcmin",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "Backlash 20 [arcmin] (0.33 [°])"
+     },
+     {
+      "vendor_term": "Standby Current",
+      "value": 100,
+      "unit": "mA",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "Standby Current 100 [mA]"
+     },
+     {
+      "vendor_term": "Radial Load",
+      "value": 40,
+      "unit": "N",
+      "conditions": "10 mm away from the horn",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "Radial Load 1 40 [N] (10 [mm] away from the horn)"
+     },
+     {
+      "vendor_term": "Axial Load",
+      "value": 20,
+      "unit": "N",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/",
+      "source_type": "vendor",
+      "quote": "Axial Load 1 20 [N]"
+     }
+    ]
+   },
+   {
+    "model": "MX-28T (2.0)",
+    "variant": null,
+    "product_url": "https://robotis.us/products/dynamixel-mx-28t",
+    "transmission_type": "spur",
+    "protocols": [
+     "TTL"
+    ],
+    "notes": "Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no \"Gear Type\" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). Model named to match the existing MX-106T (2.0) record. e-Manual page is shared by T/R/AT/AR (2.0); weight cell lists per-variant values, the R/T (plastic housing) value is used. Radial/Axial Load cells carry a footnote marker (aluminium-housing products). robotis.us listing is the older MX-28T title without a (2.0) label; price recorded against it, 2.0 firmware not stated in text read.",
+    "facts": [
+     {
+      "vendor_term": "Stall Torque",
+      "value": 2.3,
+      "unit": "N.m",
+      "conditions": "at 11.1 V, 1.3 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "Stall Torque 2.3 [N.m] (at 11.1 [V], 1.3 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 2.5,
+      "unit": "N.m",
+      "conditions": "at 12 V, 1.4 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "2.5 [N.m] (at 12 [V], 1.4 [A]"
+     },
+     {
+      "vendor_term": "Stall Torque",
+      "value": 3.1,
+      "unit": "N.m",
+      "conditions": "at 14.8 V, 1.7 A",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "3.1 [N.m] (at 14.8 [V], 1.7 [A]"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 50,
+      "unit": "rev/min",
+      "conditions": "at 11.1 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "50 [rev/min] (at 11.1 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 55,
+      "unit": "rev/min",
+      "conditions": "at 12 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "55 [rev/min] (at 12 [V])"
+     },
+     {
+      "vendor_term": "No Load Speed",
+      "value": 67,
+      "unit": "rev/min",
+      "conditions": "at 14.8 V",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "67 [rev/min] (at 14.8 [V])"
+     },
+     {
+      "vendor_term": "Weight",
+      "value": 72,
+      "unit": "g",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "MX-28R/T : 72 [g]"
+     },
+     {
+      "vendor_term": "Dimensions (W x H x D)",
+      "value": "35.6 x 50.6 x 35.5",
+      "unit": "mm",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "Dimensions (W x H x D) 35.6 x 50.6 x 35.5 [mm]"
+     },
+     {
+      "vendor_term": "Gear Ratio",
+      "value": 193,
+      "unit": ":1",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "Gear Ratio 193 : 1"
+     },
+     {
+      "vendor_term": "Input Voltage",
+      "value": "10.0~14.8",
+      "unit": "V",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "Input Voltage 10.0 ~ 14.8 [V] ( Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Recommended voltage",
+      "value": 12,
+      "unit": "V",
+      "conditions": "Input Voltage row, Recommended",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "Recommended : 12.0 [V]"
+     },
+     {
+      "vendor_term": "Operating Temperature",
+      "value": "-5~+80",
+      "unit": "°C",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "Operating Temperature -5 ~ +80 [°C]"
+     },
+     {
+      "vendor_term": "Resolution",
+      "value": 4096,
+      "unit": "pulse/rev",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "Resolution 4096 [pulse/rev]"
+     },
+     {
+      "vendor_term": "Backlash",
+      "value": 20,
+      "unit": "arcmin",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "Backlash 20 [arcmin] (0.33 [°])"
+     },
+     {
+      "vendor_term": "Standby Current",
+      "value": 100,
+      "unit": "mA",
+      "conditions": "",
+      "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/",
+      "source_type": "vendor",
+      "quote": "Standby Current 100 [mA]"
+     },
+     {
+      "vendor_term": "Regular price",
+      "value": 298.89,
+      "unit": "USD",
+      "conditions": "robotis.us listing; shown as sold out at time of reading",
+      "url": "https://robotis.us/products/dynamixel-mx-28t",
+      "source_type": "vendor",
+      "quote": "Regular price $298.89"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,79 @@
+schema_version: 0
+id: hebi/x5-9
+vendor: HEBI Robotics
+model: X5-9
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces: []
+sources:
+  docs_hebi_us:
+    url: https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  peak_torque_nm:
+    - value: 13
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Peak Torque
+      stated_unit: N-m
+      quote: Peak Torque 2.5 N-m 7 N-m 13 N-m 7 N-m 20 N-m 38 N-m
+      note: column for X5-9
+  rated_torque_nm:
+    - value: 8
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Cont. Torque
+      stated_unit: N-m
+      quote: Cont. Torque 1.3 N-m 4 N-m 8 N-m 3 N-m 8 N-m 16 N-m
+      note: column for X5-9
+  no_load_speed_rpm:
+    - value: 14
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Max Speed
+      stated_unit: RPM
+      quote: Max Speed 90 RPM 32 RPM 14 RPM 84 RPM 30 RPM 15 RPM
+      note: column for X5-9
+  mass_g:
+    - value: 360
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Mass
+      stated_unit: g
+      quote: Mass 330g 345g 360g 455g 475g 490g
+      note: column for X5-9
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Backlash
+      stated_unit: deg
+      quote: Backlash +/- 0.25°
+      note: +/-
+  operating_temp_min_c:
+    - value: -10
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Temperature
+      stated_unit: °C
+      quote: -10°C to 50°C Ambient
+      note: stated as "-10 to 50"; ambient
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Temperature
+      stated_unit: °C
+      quote: -10°C to 50°C Ambient
+      note: stated as "-10 to 50"; ambient
+  through_hole_mm:
+    - value: 15
+      kind: claimed
+      source: docs_hebi_us
+      vendor_term: Hollow bore
+      stated_unit: mm
+      quote: 15mm hollow bore
+notes: "Source: HEBI X-Series datasheet PDF (Oct 2021); docs.hebi.us hardware page says the X-Series section was removed. Table is column-wise (X5-1, X5-4, X5-9, X8-3, X8-9, X8-16); values mapped by column position. Dimensions/current rows left out because the PDF groups them across several models ambiguously. No price text found on shop.hebi.us."

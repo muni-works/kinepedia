@@ -1,0 +1,124 @@
+schema_version: 0
+id: damiao/dm-j6248p-2ec
+vendor: Damiao
+model: DM-J6248P-2EC
+variant: null
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - can_fd
+  - uart
+sources:
+  rcdrone_top:
+    url: https://rcdrone.top/products/damiao-dm-j6248p-2ec-motor
+    type: reseller
+    retrieved: 2026-12-11
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/damiao-dm-j6248p-2ec
+    type: reseller
+    retrieved: 2026-12-11
+specs:
+  rated_torque_nm:
+    - value: 30
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Nominal Torque
+      stated_unit: N.m
+      quote: Nominal Torque 30N.M
+  peak_torque_nm:
+    - value: 97
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: Peak Torque 97N.M
+  rated_speed_rpm:
+    - value: 40
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Nominal Speed
+      stated_unit: rpm
+      quote: Nominal Speed 40rpm
+  no_load_speed_rpm:
+    - value: 60
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Max. No-load Speed
+      stated_unit: rpm
+      quote: Max. No-load Speed 60rpm
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Nominal Voltage
+      stated_unit: V
+      quote: Nominal Voltage 24V
+      note: wide-voltage version, supports 24V-48V supply
+  gear_ratio:
+    - value: 48
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio 48:1
+      note: stated as "48:1"
+  pole_pairs:
+    - value: 14
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Pole Pairs
+      quote: Pole Pairs 14
+  inductance_mh:
+    - value: 0.085
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Phase Inductance
+      stated_unit: uH
+      quote: Phase Inductance 85 uH (@25°C)
+      note: at 25 C
+  resistance_ohm:
+    - value: 0.17
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Phase Resistance
+      stated_unit: ohm
+      quote: Phase Resistance 0.17 Ohm (@25°C)
+      note: at 25 C
+  outer_diameter_mm:
+    - value: 76
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Outer Diameter
+      stated_unit: mm
+      quote: Outer Diameter 76mm
+  length_mm:
+    - value: 62.5
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Height
+      stated_unit: mm
+      quote: Height 62.5mm
+  mass_g:
+    - value: 628
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Motor Weight
+      stated_unit: g
+      quote: Motor Weight 628g
+      note: rcdrone.top
+    - value: 660
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Motor Weight
+      stated_unit: g
+      quote: Motor Weight approx. 660 g
+      note: roboticscenter.ai says approx.
+  encoder_counts_per_rev:
+    - value: 65536
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Encoder resolution
+      stated_unit: bit
+      quote: Number of bit in the Encoder 16 bit
+      note: 2 magnetic single-turn encoders
+notes: "rcdrone.top reseller spec table (text). Weight conflicts: rcdrone says Motor Weight 628g, roboticscenter.ai says approx. 660 g (and 1.5 kg net/shipping weight, not used); both facts kept. Rated/peak current has two values (24 V / 48 V) as written. Transmission not stated on pages; left unknown. Nominal Voltage is 24 V on a wide-voltage 24-48 V unit; rcdrone and roboticscenter differ on under-voltage floor (15 V vs 20 V), omitted."

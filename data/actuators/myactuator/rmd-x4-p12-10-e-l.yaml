@@ -1,0 +1,59 @@
+schema_version: 0
+id: myactuator/rmd-x4-p12-10-e-l
+vendor: MyActuator
+model: RMD-X4-P12-10-E-L
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces: []
+sources:
+  myactuator_com:
+    url: https://www.myactuator.com/x4-10-l-details
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  gear_ratio:
+    - value: 12.5
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio：12.5
+  no_load_speed_rpm:
+    - value: 317
+      kind: claimed
+      source: myactuator_com
+      vendor_term: No-load Speed
+      stated_unit: RPM
+      quote: No-load Speed：317RPM
+  back_emf_v_per_krpm:
+    - value: 5
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Motor Back EMF Constant
+      stated_unit: Vdc/Krpm
+      quote: "Motor Back EMF Constant : 5Vdc/Krpm"
+  outer_diameter_mm:
+    - value: 55
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions : 55×55.5mm"
+      note: stated as "55×55.5"
+  length_mm:
+    - value: 55.5
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: "Dimensions : 55×55.5mm"
+      note: stated as "55×55.5"
+  mass_g:
+    - value: 330
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: "Weight : 330g"
+notes: Only the five bullet specs on the product page are HTML text; full parameter table is an image and was not transcribed. Protocols not stated in text (-E-L suffix), left empty.

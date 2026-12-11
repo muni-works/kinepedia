@@ -1,0 +1,127 @@
+schema_version: 0
+id: damiao/dm-j3507-2ec-v3-48-v
+vendor: Damiao
+model: DM-J3507-2EC
+variant: V3 48 V
+class: integrated_rotary
+transmission:
+  type: unknown
+interfaces:
+  - can
+  - uart
+sources:
+  openelab_io:
+    url: https://openelab.io/products/damiao-brushless-servo-dm-j3507
+    type: reseller
+    retrieved: 2026-12-11
+specs:
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated voltage
+      stated_unit: V
+      quote: Rated voltage 24 V 48 V
+      note: V3 / 48 V column
+  rated_torque_nm:
+    - value: 0.8
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated torque
+      stated_unit: N.m
+      quote: Rated / peak output torque 0.8 / 3 N·m 0.8 / 3 N·m
+      note: V3 / 48 V column
+  peak_torque_nm:
+    - value: 3
+      kind: claimed
+      source: openelab_io
+      vendor_term: Peak torque
+      stated_unit: N.m
+      quote: Rated / peak output torque 0.8 / 3 N·m 0.8 / 3 N·m
+      note: V3 / 48 V column
+  rated_speed_rpm:
+    - value: 150
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated output speed
+      stated_unit: rpm
+      quote: Rated output speed 150 rpm 150 rpm
+      note: V3 / 48 V column
+  no_load_speed_rpm:
+    - value: 910
+      kind: claimed
+      source: openelab_io
+      vendor_term: Maximum no-load speed
+      stated_unit: rpm
+      quote: Maximum no-load speed 460 rpm 910 rpm
+      note: V3 / 48 V column
+  peak_current_a:
+    - value: 8.3
+      kind: claimed
+      source: openelab_io
+      vendor_term: Peak phase current
+      stated_unit: A
+      quote: Peak phase current 8.3 A 8.3 A
+      note: V3 / 48 V column
+  gear_ratio:
+    - value: 7
+      kind: claimed
+      source: openelab_io
+      vendor_term: Gear ratio
+      quote: Gear ratio 7:1 7:1
+      note: stated as "7:1"; V3 / 48 V column
+  pole_pairs:
+    - value: 14
+      kind: claimed
+      source: openelab_io
+      vendor_term: Pole pairs
+      quote: Pole pairs 14 14
+      note: V3 / 48 V column
+  resistance_ohm:
+    - value: 0.8
+      kind: claimed
+      source: openelab_io
+      vendor_term: Phase resistance
+      stated_unit: ohm
+      quote: Phase resistance 0.8 ohm 0.8 ohm
+      note: V3 / 48 V column
+  inductance_mh:
+    - value: 0.235
+      kind: claimed
+      source: openelab_io
+      vendor_term: Phase inductance
+      stated_unit: uH
+      quote: Phase inductance 235 uH 235 uH
+      note: V3 / 48 V column
+  outer_diameter_mm:
+    - value: 46
+      kind: claimed
+      source: openelab_io
+      vendor_term: Diameter × height
+      stated_unit: mm
+      quote: Diameter × height 46 × 37.9 mm 46 × 37.9 mm
+      note: stated as "46 x 37.9"; V3 / 48 V column
+  length_mm:
+    - value: 37.9
+      kind: claimed
+      source: openelab_io
+      vendor_term: Diameter × height
+      stated_unit: mm
+      quote: Diameter × height 46 × 37.9 mm 46 × 37.9 mm
+      note: stated as "46 x 37.9"; V3 / 48 V column
+  mass_g:
+    - value: 150
+      kind: claimed
+      source: openelab_io
+      vendor_term: Approximate weight
+      stated_unit: g
+      quote: Approximate weight 150 g 150 g
+      note: V3 / 48 V column
+attributes:
+  encoder:
+    - value: 2 x 14-bit magnetic
+      kind: claimed
+      source: openelab_io
+      quote: Encoders 2 × 14-bit magnetic 2 × 14-bit magnetic
+      note: V3 / 48 V column
+notes: OpenELAB reseller page, text spec table with separate V3 24 V and V3 48 V columns (each fact quotes the full row because both columns sit in one run). Title elsewhere says 1Nm class; page text states 0.8 N.m rated / 3 N.m peak. Page does not say planetary, so transmission unknown. Damiao own site/selection PDF not read.

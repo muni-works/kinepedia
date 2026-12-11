@@ -1,0 +1,191 @@
+schema_version: 0
+id: robotis/mx-64t-2-0
+vendor: ROBOTIS
+model: MX-64T (2.0)
+variant: null
+class: smart_servo
+transmission:
+  type: unknown
+  note: 'No page read gives the gear type: the e-Manual lists only gear material, and the en.robotis.com shop pages (which print "Gear Type") answered 503.'
+interfaces:
+  - ttl
+sources:
+  emanual_robotis_com:
+    url: https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  stall_torque_nm:
+    - value: 5.5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 11.1
+        current_a: 3.9
+      quote: Stall Torque 5.5 [N.m] (at 11.1 [V], 3.9 [A]
+      note: at 11.1 V, 3.9 A
+    - value: 6
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 12
+        current_a: 4.1
+      quote: 6.0 [N.m] (at 12 [V], 4.1 [A]
+      note: at 12 V, 4.1 A
+    - value: 7.3
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 14.8
+        current_a: 5.2
+      quote: 7.3 [N.m] (at 14.8 [V], 5.2 [A]
+      note: at 14.8 V, 5.2 A
+  no_load_speed_rpm:
+    - value: 58
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 11.1
+      quote: 58 [rev/min] (at 11.1 [V])
+      note: at 11.1 V
+    - value: 63
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 12
+      quote: 63 [rev/min] (at 12 [V])
+      note: at 12 V
+    - value: 78
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 14.8
+      quote: 78 [rev/min] (at 14.8 [V])
+      note: at 14.8 V
+  mass_g:
+    - value: 126
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: "MX-64R/T: 126 [g]"
+  width_mm:
+    - value: 40.2
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) 40.2 x 61.1 x 41 [mm]
+      note: stated as "40.2 x 61.1 x 41"
+  height_mm:
+    - value: 61.1
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) 40.2 x 61.1 x 41 [mm]
+      note: stated as "40.2 x 61.1 x 41"
+  length_mm:
+    - value: 41
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) 40.2 x 61.1 x 41 [mm]
+      note: stated as "40.2 x 61.1 x 41"
+  gear_ratio:
+    - value: 200
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Gear Ratio
+      stated_unit: :1
+      quote: "Gear Ratio 200 : 1"
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "Input Voltage 10.0 ~ 14.8 [V] ( Recommended : 12.0 [V]"
+      note: stated as "10.0~14.8"
+  voltage_max_v:
+    - value: 14.8
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "Input Voltage 10.0 ~ 14.8 [V] ( Recommended : 12.0 [V]"
+      note: stated as "10.0~14.8"
+  nominal_voltage_v:
+    - value: 12
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Recommended voltage
+      stated_unit: V
+      quote: "Recommended : 12.0 [V]"
+      note: Input Voltage row, Recommended
+  operating_temp_min_c:
+    - value: -5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Operating Temperature
+      stated_unit: °C
+      quote: Operating Temperature -5 ~ +80 [°C]
+      note: stated as "-5~+80"
+  operating_temp_max_c:
+    - value: 80
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Operating Temperature
+      stated_unit: °C
+      quote: Operating Temperature -5 ~ +80 [°C]
+      note: stated as "-5~+80"
+  encoder_counts_per_rev:
+    - value: 4096
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Resolution
+      stated_unit: pulse/rev
+      quote: Resolution 4096 [pulse/rev]
+  backlash_arcmin:
+    - value: 20
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Backlash 20 [arcmin] (0.33 [°])
+  standby_current_a:
+    - value: 0.1
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Standby Current
+      stated_unit: mA
+      quote: Standby Current 100 [mA]
+  max_radial_load_n:
+    - value: 40
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Radial Load
+      stated_unit: N
+      quote: Radial Load 1 40 [N] (10 [mm] away from the horn)
+      note: 10 mm away from the horn
+  max_axial_load_n:
+    - value: 20
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Axial Load
+      stated_unit: N
+      quote: Axial Load 1 20 [N]
+notes: Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so the gear type is left unknown (the e-Manual gives only gear material). Model named to match the existing MX-106T (2.0) record. e-Manual page is shared by T/R/AT/AR (2.0); weight cell lists per-variant values, the R/T (plastic housing) value is used. Radial/Axial Load cells carry a footnote marker (aluminium-housing products). No working robotis.us page found (the dynamixel-mx-64t URL returned the home page; only the MX-64AT page exists), so no price. en.robotis.com refused.

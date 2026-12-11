@@ -1,0 +1,138 @@
+schema_version: 0
+id: steadywin/gim8115-9-24-v-delta-gds810
+vendor: Steadywin
+model: GIM8115-9
+variant: 24 V delta GDS810
+class: integrated_rotary
+transmission:
+  type: planetary
+  source: openelab_com
+  quote: Planetary, steel gears, 15 arcmin listed backlash
+interfaces:
+  - can
+sources:
+  openelab_com:
+    url: https://openelab.com/products/steadywin-gim8115-9-torque-servo
+    type: reseller
+    retrieved: 2026-12-11
+specs:
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: openelab_com
+      vendor_term: Nominal voltage
+      stated_unit: V
+      quote: Nominal voltage 24 V 48 V
+      note: 24 V Delta Winding / GDS810 column
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: openelab_com
+      vendor_term: Voltage range
+      stated_unit: V
+      quote: Voltage range 12-48 V 12-48 V
+      note: stated as "12-48"; 24 V Delta Winding / GDS810 column
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: openelab_com
+      vendor_term: Voltage range
+      stated_unit: V
+      quote: Voltage range 12-48 V 12-48 V
+      note: stated as "12-48"; 24 V Delta Winding / GDS810 column
+  rated_power_w:
+    - value: 190
+      kind: claimed
+      source: openelab_com
+      vendor_term: Rated power
+      stated_unit: W
+      quote: Rated power 190 W 221 W
+      note: 24 V Delta Winding / GDS810 column
+  rated_torque_nm:
+    - value: 13
+      kind: claimed
+      source: openelab_com
+      vendor_term: Rated torque
+      stated_unit: N.m
+      quote: Rated torque 13 N·m 13.8 N·m
+      note: 24 V Delta Winding / GDS810 column
+  stall_torque_nm:
+    - value: 40
+      kind: claimed
+      source: openelab_com
+      vendor_term: Stall torque
+      stated_unit: N.m
+      quote: Stall torque 40 N·m 46 N·m
+      note: 24 V Delta Winding / GDS810 column
+  rated_speed_rpm:
+    - value: 100
+      kind: claimed
+      source: openelab_com
+      vendor_term: Nominal speed after reduction
+      stated_unit: rpm
+      quote: Nominal speed after reduction 100 rpm 118 rpm
+      note: 24 V Delta Winding / GDS810 column
+  no_load_speed_rpm:
+    - value: 129
+      kind: claimed
+      source: openelab_com
+      vendor_term: Maximum speed after reduction
+      stated_unit: rpm
+      quote: Maximum speed after reduction 129 rpm 146 rpm
+      note: 24 V Delta Winding / GDS810 column
+  gear_ratio:
+    - value: 9
+      kind: claimed
+      source: openelab_com
+      vendor_term: Gear ratio
+      quote: Gear ratio 9:1 9:1
+      note: stated as "9:1"; 24 V Delta Winding / GDS810 column
+  encoder_counts_per_rev:
+    - value: 16384
+      kind: claimed
+      source: openelab_com
+      vendor_term: Encoder resolution
+      stated_unit: bit
+      quote: Onboard encoder resolution 14 bit 14 bit
+      note: 24 V Delta Winding / GDS810 column
+  max_axial_load_n:
+    - value: 225
+      kind: claimed
+      source: openelab_com
+      vendor_term: Maximum axial load
+      stated_unit: N
+      quote: Maximum axial load 225 N 225 N
+      note: 24 V Delta Winding / GDS810 column
+  max_radial_load_n:
+    - value: 900
+      kind: claimed
+      source: openelab_com
+      vendor_term: Maximum radial load
+      stated_unit: N
+      quote: Maximum radial load 900 N 900 N
+      note: 24 V Delta Winding / GDS810 column
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: openelab_com
+      vendor_term: Operating temperature
+      stated_unit: C
+      quote: Operating temperature -20°C to +80°C -20°C to +80°C
+      note: stated as "-20 to 80"; 24 V Delta Winding / GDS810 column
+  operating_temp_max_c:
+    - value: 80
+      kind: claimed
+      source: openelab_com
+      vendor_term: Operating temperature
+      stated_unit: C
+      quote: Operating temperature -20°C to +80°C -20°C to +80°C
+      note: stated as "-20 to 80"; 24 V Delta Winding / GDS810 column
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: openelab_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Planetary, steel gears, 15 arcmin listed backlash
+      note: 24 V Delta Winding / GDS810 column
+notes: OpenELAB reseller text table with two official GDS810 columns (24 V delta, 48 V star); each fact quotes the full row. Listed weights are without/with driver. Page says steel planetary gears, 15 arcmin. Steadywin own page (spec image) not transcribed.

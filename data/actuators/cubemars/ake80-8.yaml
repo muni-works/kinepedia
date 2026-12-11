@@ -1,0 +1,161 @@
+schema_version: 0
+id: cubemars/ake80-8
+vendor: CubeMars
+model: AKE80-8
+variant: KV30
+class: integrated_rotary
+transmission:
+  type: planetary
+  source: cubemars_com
+  quote: brushless DC motor with a planetary gearbox
+interfaces: []
+sources:
+  cubemars_com:
+    url: https://www.cubemars.com/product/ake80-8-kv30-quasi-direct-drive-actuator.html
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  peak_torque_nm:
+    - value: 30
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak torque
+      stated_unit: Nm
+      quote: Peak torque (Nm) 30
+  rated_torque_nm:
+    - value: 12
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated torque
+      stated_unit: Nm
+      quote: Rated torque (Nm) 12
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated voltage
+      stated_unit: V
+      quote: Rated voltage (V) 48
+  rated_speed_rpm:
+    - value: 150
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated speed
+      stated_unit: rpm
+      quote: Rated speed (rpm) 150
+  no_load_speed_rpm:
+    - value: 195
+      kind: claimed
+      source: cubemars_com
+      vendor_term: No-load speed
+      stated_unit: rpm
+      quote: No-load speed (rpm) 195
+  rated_current_a:
+    - value: 4.8
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated current
+      stated_unit: ADC
+      quote: Rated current (ADC) 4.8
+  peak_current_a:
+    - value: 12
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak current
+      stated_unit: ADC
+      quote: Peak current (ADC) 12
+  kv_rpm_per_v:
+    - value: 30
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Kv
+      stated_unit: rpm/V
+      quote: Kv (rpm/V) 30
+  torque_constant_nm_per_a:
+    - value: 0.32
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Kt
+      stated_unit: Nm/A
+      quote: Kt (Nm/A) 0.32
+  back_emf_v_per_krpm:
+    - value: 33
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Ke
+      stated_unit: V/krpm
+      quote: Ke (V/krpm) 33
+  resistance_ohm:
+    - value: 0.87
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase to Phase resistance
+      stated_unit: mΩ
+      quote: Phase to Phase resistance (mΩ) 870
+  inductance_mh:
+    - value: 0.99
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase to Phase inductance
+      stated_unit: μH
+      quote: Phase to Phase inductance (μH) 990
+  pole_pairs:
+    - value: 21
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Pole pairs
+      quote: Pole pairs 21
+  gear_ratio:
+    - value: 8
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio 8:1
+      note: stated as "8:1"
+  backlash_arcmin:
+    - value: 9
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Backlash (arcmin) 9
+  mass_g:
+    - value: 570
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight (g) 570
+  outer_diameter_mm:
+    - value: 87
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Dimensions
+      stated_unit: mm
+      quote: Motor Dimensions Ф87*32mm
+      note: stated as "Ф87*32"
+  length_mm:
+    - value: 32
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Motor Dimensions
+      stated_unit: mm
+      quote: Motor Dimensions Ф87*32mm
+      note: stated as "Ф87*32"
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Operation ambient temperature
+      stated_unit: ℃
+      quote: Operation ambient temperature -20℃~50℃
+      note: stated as "-20~50"
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Operation ambient temperature
+      stated_unit: ℃
+      quote: Operation ambient temperature -20℃~50℃
+      note: stated as "-20~50"
+notes: Read vendor product page text (Specification block). Peak/rated figures as published; AK-series page lists CAN and UART connectors.

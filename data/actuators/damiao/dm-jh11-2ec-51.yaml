@@ -1,0 +1,146 @@
+schema_version: 0
+id: damiao/dm-jh11-2ec-51
+vendor: Damiao
+model: DM-JH11-2EC
+variant: "51"
+class: integrated_rotary
+transmission:
+  type: harmonic
+  source: rcdrone_top
+  quote: integrated harmonic motor
+interfaces:
+  - can
+  - can_fd
+sources:
+  rcdrone_top:
+    url: https://rcdrone.top/products/damiao-dm-jh11-2ec-motor
+    type: reseller
+    retrieved: 2026-12-11
+specs:
+  outer_diameter_mm:
+    - value: 52
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Dimensions (Diameter*Height)
+      stated_unit: mm
+      quote: Dimensions (Diameter*Height) 52*60mm 52*60mm
+      note: stated as "52 x 60"; 51 column
+  length_mm:
+    - value: 60
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Dimensions (Diameter*Height)
+      stated_unit: mm
+      quote: Dimensions (Diameter*Height) 52*60mm 52*60mm
+      note: stated as "52 x 60"; 51 column
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Supply Voltage
+      stated_unit: V
+      quote: Supply Voltage 24-48V (wide-voltage version, supporting power supply of 24V-48V.)
+      note: stated as "24-48"; 51 column
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Supply Voltage
+      stated_unit: V
+      quote: Supply Voltage 24-48V (wide-voltage version, supporting power supply of 24V-48V.)
+      note: stated as "24-48"; 51 column
+  rated_torque_nm:
+    - value: 3.2
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque 4.8Nm 3.2Nm
+      note: 51 column
+  peak_torque_nm:
+    - value: 7.8
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Peak Torque
+      stated_unit: N.m
+      quote: Peak Torque 10.5Nm 7.8Nm
+      note: 51 column
+  rated_current_a:
+    - value: 2.23
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Rated Phase Current
+      stated_unit: A
+      quote: Rated Phase Current 2.3A 2.23A
+      note: 51 column
+  peak_current_a:
+    - value: 4.26
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Peak Phase Current
+      stated_unit: A
+      quote: Peak Phase Current 3.6A 4.26A
+      note: 51 column
+  rated_speed_rpm:
+    - value: 40
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Rated Speed
+      stated_unit: rpm
+      quote: Rated Speed 20rpm 40rpm
+      note: 51 column
+  no_load_speed_rpm:
+    - value: 60
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: No-load Speed
+      stated_unit: rpm
+      quote: No-load Speed 30rpm 60rpm
+      note: 51 column
+  rated_power_w:
+    - value: 13
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Rated Power
+      stated_unit: W
+      quote: Rated Power 10W 13W
+      note: 51 column
+  gear_ratio:
+    - value: 51
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio 101 51
+      note: 51 column
+  pole_pairs:
+    - value: 7
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Number of Pole Pairs
+      quote: Number of Pole Pairs 7 7
+      note: 51 column
+  inductance_mh:
+    - value: 0.538
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Phase Inductance
+      stated_unit: uH
+      quote: Phase Inductance 538uH 538uH
+      note: 51 column
+  resistance_ohm:
+    - value: 1.1
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Phase Resistance
+      stated_unit: ohm
+      quote: Phase Resistance 1.1Ω 1.1Ω
+      note: 51 column
+  backlash_arcmin:
+    - value: 0.6666666667
+      kind: claimed
+      source: rcdrone_top
+      vendor_term: Backlash
+      stated_unit: arcsec
+      quote: "Backlash: less than 40 arc seconds"
+      note: stated as "<40"; 51 column
+notes: rcdrone.top reseller spec table (text) with two columns (101 and 51). The page labels the 101 column DM-JH11-101-ZEC (typo for 2EC); entered as DM-JH11-101-2EC variant. Each fact quotes the full row. Damiao harmonic (谐波关节电机) joint module; backlash stated in key features. Weight not given in the table.
