@@ -20,9 +20,9 @@ Research for the owner. First pass 2026-12-08; inventory, link formats and the s
 
 ## 1. What we link to for buying (inventory, 2026-12-10)
 
-Counted from every `prices[]` entry in `data/**` (robots, actuators, hands, teleop; the source's URL host) plus every `kind: buy` link on parts, at commit `41e0974`. Hosts of one store are grouped. **Listed value** adds, for each product, the lowest price that store lists, converted to USD at rough rates (EUR 1.08, GBP 1.27, JPY 0.0067, CNY 0.14, AUD 0.66, CAD 0.73); parts buy links carry no price. **Links** counts every link to that store's hosts in the built pages (`dist/`, 745 pages, all link kinds, so a maker's docs links count too); it is a rough measure of exposure. Press releases and blog posts that quote a price (prnewswire, roboticstomorrow, a Hugging Face post, a GitHub page, ifeng, MacStories) are left out: they aren't stores.
+Counted from every `prices[]` entry in `data/**` (robots, actuators, hands, teleop; the source's URL host) plus every `kind: buy` link on parts, at commit `41e0974`. Hosts of one store are grouped before counting, so a product on two of them counts once. "Not checked" in the table means the store wasn't looked at for a program. **Listed value** adds, for each product, the lowest price that store lists, converted to USD at rough rates (EUR 1.08, GBP 1.27, JPY 0.0067, CNY 0.14, AUD 0.66, CAD 0.73); parts buy links carry no price. **Links** counts every link to that store's hosts in the built pages (`dist/`, 745 pages, all link kinds, so a maker's docs links count too); it is a rough measure of exposure. Press releases and blog posts that quote a price (prnewswire, roboticstomorrow, a Hugging Face post, a GitHub page, ifeng, MacStories) are left out: they aren't stores.
 
-58 stores in all, $2.97M listed. Six-figure robots dominate the value column, so read it with the product count.
+58 stores in all, $2.96M listed. Six-figure robots dominate the value column, so read it with the product count.
 
 | # | Store (hosts) | Products | Listed value | Links | Kind | Program |
 |---|---|---|---|---|---|---|
@@ -34,28 +34,36 @@ Counted from every `prices[]` entry in `data/**` (robots, actuators, hands, tele
 | 6 | maverickdrone.com | 2 | $138,600 | 7 | reseller | none found |
 | 7 | neura-robotics.com | 2 | $127,439 | 17 | maker | none |
 | 8 | stemfinity.com | 1 | $112,388 | 2 | reseller | none found |
-| 9 | shop.unitree.com, unitree.com | 17 | $105,498 | 115 | maker | none (distributors only) |
+| 9 | shop.unitree.com, unitree.com | 15 | $101,098 | 115 | maker | none (distributors only) |
 | 10 | generationrobots.com | 14 | $97,896 | 38 | reseller | none found |
-| 11 | rbtx.de (igus) | 1 | $96,309 | 3 | reseller | none (an old Webgains listing is closed) |
+| 11 | rbtx.de | 1 | $96,309 | 3 | reseller (igus) | none (an old Webgains listing is closed) |
 | 12 | scan.co.uk | 2 | $89,306 | 5 | reseller | Awin, 1%: skip |
 | 13 | store.agibot.com | 4 | $77,458 | 15 | maker | none found |
 | 14 | shop.dexmate.com | 1 | $75,000 | 3 | maker | none found |
 | 15 | realbotix.com | 1 | $59,950 | 13 | maker | none |
 | 16 | canadasatellite.ca | 1 | $36,554 | 3 | reseller | none found |
-| 17 | robotis.us, en.robotis.com, e-shop.robotis.co.jp | 24 | $31,171 | 65 | maker | old 8% ShareASale program, pages now 404: dormant |
+| 17 | robotis.us, en.robotis.com, e-shop.robotis.co.jp | 16 | $28,108 | 65 | maker | old 8% ShareASale program, pages now 404: dormant |
 | 18 | robostore.com | 1 | $25,000 | 2 | reseller | none found |
 | 19 | unchainedrobotics.de | 2 | $21,546 | 6 | reseller | none found |
 | 20 | robosavvy.co.uk | 5 | $21,205 | 12 | reseller | none found |
-| 21 | shop.hebi.us | 6 | $20,000 | 18 | maker | none |
-| 22 | mybotshop.de | 2 | $18,733 | 4 | reseller | reseller scheme only |
-| 23 | robotlab.com | 1 | $16,990 | 3 | reseller | none found |
-| 24 | store.westwoodrobotics.io | 8 | $10,474 | 24 | maker | none |
-| 25 | shop.wowrobo.com | 3 | $7,018 | 15 | reseller (SO-101 kits) | UpPromote installed, no public sign-up |
-| 26 | cubemars.com, store.cubemars.com | 10 | $4,860 | 43 | maker | none |
-| 27 | seeedstudio.com | 14 | $4,472 | 54 | maker + reseller | **yes: in-house, 3%** |
-| 28 | ozrobotics.com | 5 | $2,726 | 10 | reseller | yes, invite-only, 5% |
+| 21 | inspire-robots.store | 1 | $20,600 | 5 | maker (hands) | not checked |
+| 22 | shop.hebi.us | 6 | $20,000 | 18 | maker | none |
+| 23 | 1x.tech | 1 | $20,000 | 12 | maker | not checked |
+| 24 | usrobotstore.com | 1 | $19,500 | 3 | reseller | not checked |
+| 25 | mybotshop.de | 2 | $18,733 | 4 | reseller | reseller scheme only |
+| 26 | robotlab.com | 1 | $16,990 | 3 | reseller | none found |
+| 27 | store.westwoodrobotics.io | 8 | $10,474 | 24 | maker | none |
+| 28 | senseglove.com | 1 | $7,299 | 5 | maker (teleop) | not checked |
+| 29 | shop.wowrobo.com | 3 | $7,018 | 15 | reseller (SO-101 kits) | UpPromote installed, no public sign-up |
+| 30 | kingbarcode.com | 2 | $6,310 | 6 | reseller | not checked |
+| 31 | seeedstudio.com | 14 | $4,472 | 54 | maker + reseller | **yes: in-house, 3%** |
+| 32 | apple.com | 1 | $3,499 | 5 | maker (Vision Pro) | not checked |
+| 33 | ufactory.cc | 1 | $2,999 | 12 | maker | not checked |
+| 34 | cubemars.com, store.cubemars.com | 6 | $2,883 | 43 | maker | none |
+| 35 | myactuator.us | 4 | $2,781 | 12 | maker | none |
+| 36 | ozrobotics.com | 5 | $2,726 | 10 | reseller | yes, invite-only, 5% |
 
-The rest each list under $3,000: myactuator.us, switch-science.com, store.foxtech.com, robstride.com, pakronics.com.au, mjbots.com and a few one-off makers (none has a program), plus parts buy links with no price: shop.luxonis.com 3, store.realsenseai.com 3, estore.st.com 3, stereolabs.com 2, logitech.com 2 (**Impact program**), uctronics.com 2, lcsc.com 2, sparkfun.com 1 (**program**, own products only), dfrobot.com 1 (**program**), robotshop.com (closed). We link nothing on Amazon, AliExpress, Waveshare, Pololu, Adafruit, Mouser or Digi-Key.
+The rest each list under $3,000: switch-science.com, store.foxtech.com, robstride.com, pakronics.com.au, mjbots.com (none has a program), global.agilex.ai (none), and one-off makers (Rokoko, Vention, StretchSense, MangDang, Petoi; not checked), plus parts buy links with no price: shop.luxonis.com 3, store.realsenseai.com 3, estore.st.com 3, stereolabs.com 2, logitech.com 2 (**Impact program**), uctronics.com 2, lcsc.com 2, sparkfun.com 1 (**program**, own products only), dfrobot.com 1 (**program**), robotshop.com (closed). We link nothing on Amazon, AliExpress, Waveshare, Pololu, Adafruit, Mouser or Digi-Key.
 
 To redo the count: the script is short (walk `data/**/*.yaml`, take `sources[p.source].url` for each `prices[]` entry and each `links[]` entry with `kind: buy`, group by host).
 
@@ -84,12 +92,12 @@ To redo the count: the script is short (walk `data/**/*.yaml`, take `sources[p.s
 
 You sign up yourself; nothing here was submitted. The site has been live at kinepedia.com since 2026-12-10, with the disclosure page at `/about/affiliate-links/`, a "paid link" label beside every affiliate link and `rel="sponsored"`: give reviewers that page's URL. Programs review by hand, so a few weeks of pages and some traffic help.
 
-1. [ ] **OpenELAB:** apply at [openelab.io/pages/affiliate-program](https://openelab.io/pages/affiliate-program) (goes to UpPromote). Ask the cookie length and payout method. After approval, copy your referral link and check it ends `?sca_ref=<code>`; paste `<code>` into `openelab`'s `tag.id`.
+1. [ ] **OpenELAB:** apply at [openelab.io/pages/affiliate-program](https://openelab.io/pages/affiliate-program) (goes to UpPromote). Ask the cookie length and payout method. After approval, copy your referral link and check it ends `?sca_ref=<code>`; paste `<code>` into `openelab`'s `tag.id`. Our OpenELAB links go to both openelab.io and openelab.com, which share one config entry: ask whether one code tracks on both, and if not, give `openelab.com` its own entry (or remove it) so its links aren't labelled paid while earning nothing.
 2. [ ] **Seeed Studio:** sign in to a Seeed account and join the affiliate program from account settings ([program page](https://www.seeedstudio.com/blog/affiliate-program/)). Ask whether 3% applies to third-party items (Damiao, RobStride, Jetson). From a tracking link in the dashboard, read the parameter name and your code: put them in `seeed`'s `tag.param` and `tag.id`.
-3. [ ] **Knoxlabs:** apply on [the affiliate page](https://www.knoxlabs.com/pages/affiliate-program). Ask the rate and say the site is a robot database with a store list per product. Paste the `ref` code into `knoxlabs`'s `tag.id`.
+3. [ ] **Knoxlabs:** apply on [the affiliate page](https://www.knoxlabs.com/pages/affiliate-program). Ask the rate and say the site is a robot database with a store list per product. Paste the `ref` code into `knoxlabs`'s `tag.id`, and replace `rate: "as agreed"` with the agreed rate: it shows on the public disclosure page.
 4. [ ] **Ask the three biggest stores directly** for a referral arrangement, since none has a program: AIFitLab (38 products), roboticscenter.ai (23) and Top3DShop (closed program). Show them the links count above. If one offers a code or a tracking link format, add it as a new entry (see §4).
-5. [ ] **WowRobo:** email the store for its UpPromote sign-up link (the app is installed, `sca_ref`). Then fill `wowrobo`'s `tag.id`.
-6. [ ] **Logitech via Impact:** create an Impact partner account (free), apply to Logitech. Copy the full tracking link for a text ad (`https://<domain>/c/<account>/<ad>/<campaign>`) into `logitech`'s `tag.id`; check deep links are allowed.
+5. [ ] **WowRobo:** email the store for its UpPromote sign-up link (the app is installed, `sca_ref`). Then fill `wowrobo`'s `tag.id` and its `rate` ("as agreed" today, shown on the disclosure page).
+6. [ ] **Logitech via Impact:** create an Impact partner account (free), apply to Logitech. Copy the full tracking link for a text ad (`https://<domain>/c/<account>/<ad>/<campaign>`) into `logitech`'s `tag.id`; check deep links are allowed, and that they track to non-US pages: our two Logitech links go to `logitech.com/en-gb/`.
 7. [ ] Optional: **DFRobot** ([dfrobot.com/affiliates](https://www.dfrobot.com/affiliates)) and **SparkFun** ([sparkfun.com/affiliate-program](https://www.sparkfun.com/affiliate-program)): one part each; fill `param` and `id` from the dashboard.
 8. [ ] Optional: **OzRobotics** is invite-only: ask for an invite. Fill `param` and `id` from its Link Generator.
 9. [ ] Later, only if parts pages link Amazon: **Amazon Associates**. Read §5 first.

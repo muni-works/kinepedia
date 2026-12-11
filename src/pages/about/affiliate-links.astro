@@ -1,7 +1,8 @@
 ---
 // The affiliate disclosure: which stores pay us when a reader buys through a link, at what rate,
-// and what payment never changes. The list of stores is AFFILIATES (lib/affiliate), so the page
-// and the links can't disagree. Linked from the footer and from every "paid link" label.
+// and what payment never changes. The list of stores is payingStores() (lib/affiliate): the programs
+// whose ID is filled in, by the same test that tags the links, so the page and the links can't
+// disagree. Linked from the footer and from every "paid link" label.
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import { payingStores } from "../../lib/affiliate";
