@@ -6,12 +6,12 @@ variant: null
 type: humanoid
 availability:
   status: open_source
-  source: yicaiglobal_com
-  quote: The initial open-source package contains a complete bill of materials, structural blueprints, assembly guidelines, core control systems, and foundational operating software code
+  source: fftai_com
+  quote: Includes a complete hardware resource package with design schematics, BOM, assembly manuals, and basic operating software code.
 sources:
-  yicaiglobal_com:
-    url: https://www.yicaiglobal.com/news/chinese-robotics-pioneer-fourier-unveils-first-open-source-android
-    type: independent
+  fftai_com:
+    url: https://fftai.com/en/ecosystem/n1
+    type: vendor
     retrieved: 2026-12-10
   support_old_fftai_com:
     url: https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/Fouriern1/N1_Introduction/
@@ -83,5 +83,13 @@ documents:
     format: repository
     publisher: vendor
     retrieved: 2026-12-10
-    note: N1 SDK documentation site (Chinese); example code is on the FourierN1 branch of FFTAI/Wiki-GRx-Deploy. Not the open-source hardware files, which were not located.
-notes: Fourier Nexus-01, a 1.3 m legged humanoid released April 2025 as Fourier's first open-source robot. Status rests on Yicai's report of the open-source package; the hardware files (BOM, drawings) were not located (reported to be on cloud drives), and Fourier's GitHub has only N1 SDK docs (FFTAI/fourier-grx-N1). No price or order page; resellers take quote requests. Availability source is a news site, not the vendor.
+    note: N1 SDK documentation site (Chinese); example code is on the FourierN1 branch of FFTAI/Wiki-GRx-Deploy. The hardware files are not in this repository; they are in the Baidu share below.
+  - kind: repository
+    title: Fourier-N1开源资料
+    url: https://pan.baidu.com/s/1tMbhTLfY-tFFIe2poseqLA?pwd=cedk
+    format: other
+    publisher: vendor
+    page: https://fftai.com/en/ecosystem/n1
+    retrieved: 2026-12-10
+    note: Baidu Netdisk share ("Fourier-N1 open-source materials", a folder of 4 files, set never to expire) linked as Download Resources on Fourier's N1 page. Listing seen in a browser on 2026-12-10; files not downloaded, and Baidu usually asks for sign-in to download. Fourier's page states no licence for the hardware files.
+notes: Fourier Nexus-01, a 1.3 m legged humanoid released April 2025 as Fourier's first open-source robot. Fourier's N1 page (built with JavaScript, so its quote was confirmed in a browser) says the open-source package includes schematics, BOM, assembly manuals and basic operating software, and links a Baidu Netdisk share that was live on 2026-12-10; the page states no licence for the hardware files. Software and docs are on GitHub (FFTAI/fourier-grx-N1). No price or order page; resellers take quote requests.
