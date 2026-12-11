@@ -9,6 +9,7 @@ import { STOCK } from "./product";
 import { HAND_SPECS, handName, hands } from "./hands";
 import { actuatorHref, handHref, robotHref, vendorHref } from "./routes";
 import type { HistoryEvent, Kind, Value, Url } from "../../scripts/history-core";
+import { pageUrls } from "./pages";
 
 export type { HistoryEvent, Kind };
 
@@ -21,7 +22,7 @@ export const events: HistoryEvent[] = Object.keys(files)
     files[f]
       .split("\n")
       .filter(Boolean)
-      .map((l) => JSON.parse(l) as HistoryEvent),
+      .map((l) => JSON.parse(pageUrls(l)) as HistoryEvent),
   );
 
 /** newest first; within a day the log's own order is kept */

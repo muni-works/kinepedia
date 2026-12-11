@@ -79,7 +79,9 @@ const officialPage = (rec: Priced & { id?: string }) => {
   // a PDF (a report, a datasheet) is a paper, not the product's page
   const own = Object.values(rec.sources).filter((s) => s.type === "vendor" && onVendorSite(rec, s.url) && !/\.pdf($|[?#])/i.test(s.url));
   const docs = (u: string) => /(^|\.)docs?\.|\/docs?\//.test(u.replace(/^https?:\/\//, ""));
-  return (own.find((s) => !docs(s.url)) ?? own[0])?.url;
+  // a store's .js / .json product data reads well for checking, but people want the page
+  const url = (own.find((s) => !docs(s.url)) ?? own[0])?.url;
+  return url && shopHref(url);
 };
 export const robotLinks = (rec: RobotRecord): QuickLink[] => {
   const doc = (kind: string) => rec.documents?.find((d) => d.kind === kind && d.publisher !== "third_party") ?? rec.documents?.find((d) => d.kind === kind);

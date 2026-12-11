@@ -6,7 +6,10 @@
 //
 // The pages lay out what this file works out: the photo, the specs, the "drives" links resolved
 // to hand or robot pages, the table rows and the preview card.
-import { parse } from "yaml";
+import { parse as parseYaml } from "yaml";
+import { pageUrls } from "./pages";
+
+const parse = (raw: string) => parseYaml(pageUrls(raw));
 import type { Claim, Price, RobotDocument, Source } from "./data";
 import { shortVendor, vendors } from "./data";
 import { robots } from "./robots";

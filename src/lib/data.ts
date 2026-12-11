@@ -1,4 +1,7 @@
-import { parse } from "yaml";
+import { parse as parseYaml } from "yaml";
+import { pageUrls } from "./pages";
+
+const parse = (raw: string) => parseYaml(pageUrls(raw));
 
 export type Source = { url: string; type: "vendor" | "reseller" | "independent"; retrieved: string; extraction?: "text" | "image" };
 export type Conditions = { voltage_v?: number; current_a?: number; speed_rpm?: number; duration_s?: number; temperature_c?: number; side?: "output" | "motor" };
