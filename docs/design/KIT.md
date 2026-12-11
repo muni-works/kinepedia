@@ -52,6 +52,15 @@ so the home hero does not move.
 `--text #1a140e` · `--label #655644` dim text · `--sel #d45500` focus/hover only ·
 `--warn` · `--info` · `--sans` `--mono` `--serif` · `--ease` · `--gutter`.
 
+Dark theme: the same tokens get night values under `@media (prefers-color-scheme: dark)` in
+Base (warm near-black ground, paper-toned ink, orange still only for focus and hover); there is
+no toggle, it follows the system. So a colour must come from a token, never a literal. A studio
+shot on white is multiplied into its frame, which would turn it black on a dark ground, so a
+frame that blends one sets `background: var(--stage, <its light colour>)`: `--stage` exists
+only in the dark theme (a light paper), so the light theme keeps its colour. Things drawn on a
+stage take `.k-on-stage`, which gives them the light theme's ink. A photo drawn whole (not blended) dims
+with its frame in dark: the frame takes `filter: var(--photo-dim, none)`.
+
 Base also keeps three older globals that components still use: `.meta` (mono 14, label
 colour), `.chip` (the hover card's tags) and `.tip` (the site tooltip).
 

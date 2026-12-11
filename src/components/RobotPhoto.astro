@@ -33,6 +33,7 @@ const backdropCss = photo ? (backdrop(robotImagePic(photo), ratio) ?? "none") : 
   .robot-photo {
     width: 100%;
     overflow: hidden;
+    filter: var(--photo-dim, none);
   }
   .robot-photo img {
     display: block;
