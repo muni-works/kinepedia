@@ -1,0 +1,113 @@
+schema_version: 0
+id: dexrobot/dexhand021-pro
+vendor: DexRobot
+model: DexHand021 Pro
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: aifitlab_com
+  quote: DexRobot DexHand021 Pro - DexHand021 Pro / Left is backordered and will ship as soon as it is back in stock.
+drive:
+  type: tendon
+  source: dex_robot_com
+  quote: "DexHand021 Pro: A 22-DOF dexterous hand with an integrated wrist, tendon-driven actuation, and multimodal sensing"
+  note: Dual-tendon drive; AIFITLAB lists the drive mode as coreless motor + linear push rod and the transmission as tendon rope, double rope drive
+interfaces:
+  - can_fd
+  - ethercat
+sources:
+  aifitlab_com:
+    url: https://aifitlab.com/collections/dexrobot-robotic-hand/products/dexrobot-dexhand021-pro
+    type: reseller
+    retrieved: 2026-12-11
+  dex_robot_com:
+    url: https://www.dex-robot.com/en
+    type: vendor
+    retrieved: 2026-12-11
+  tools_prnewswire_com:
+    url: https://tools.prnewswire.com/en-us/live/20823/release/20251125EN32791
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  dof:
+    - value: 22
+      kind: claimed
+      source: tools_prnewswire_com
+      vendor_term: joint DOFs
+      quote: featuring 22 joint DOFs (18 active)
+      note: Includes the integrated wrist; AIFIT splits it as 16 main + 4 driven + 2 wrist
+  actuated_dof:
+    - value: 18
+      kind: claimed
+      source: tools_prnewswire_com
+      vendor_term: active
+      quote: featuring 22 joint DOFs (18 active)
+  fingers:
+    - value: 5
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Number of Fingers
+      quote: Number of Fingers 5
+  mass_g:
+    - value: 2000
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Self-weight
+      stated_unit: kg
+      quote: Self-weight 2kg
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Load
+      stated_unit: kg
+      quote: Load 5kg
+  voltage_min_v:
+    - value: 24
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage DC 24V-48V
+  voltage_max_v:
+    - value: 48
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage DC 24V-48V
+  closing_time_s:
+    - value: 0.6
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Minimum opening and closing time
+      stated_unit: s
+      quote: Minimum opening and closing time 0.6s
+  tactile_sensors:
+    - value: 400
+      kind: claimed
+      source: tools_prnewswire_com
+      vendor_term: tactile sensing units
+      quote: Integrating 400+ tactile sensing units, 20 high-precision joint position sensors, and a 5MP RGB palm camera
+      note: 400+
+attributes:
+  tactile:
+    - value: 400+ tactile sensing units
+      kind: claimed
+      source: tools_prnewswire_com
+      quote: Integrating 400+ tactile sensing units
+  position_sensing:
+    - value: 20 high-precision joint position sensors
+      kind: claimed
+      source: tools_prnewswire_com
+      quote: 20 high-precision joint position sensors
+prices:
+  - amount: 57000
+    currency: USD
+    source: aifitlab_com
+    quote: DexRobot DexHand021 Pro Regular price $57,000.00
+    seller: AIFITLAB
+    availability: backorder
+    note: One hand, left or right
+notes: Wrist-hand integrated, dual-tendon hand. DexRobot's product page offers 'Order Now' but its specs are images, so the numbers come from DexRobot's November 2025 press release and the AIFITLAB listing. DexRobot (Hong Kong) Limited also lists it on HKTDC Sourcing at US$15,000–30,000 with a 45-day production lead time.

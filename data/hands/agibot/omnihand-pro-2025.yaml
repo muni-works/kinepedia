@@ -1,0 +1,150 @@
+schema_version: 0
+id: agibot/omnihand-pro-2025
+vendor: AgiBot
+model: OmniHand Pro 2025
+variant: null
+kind: dexterous_hand
+availability:
+  status: on_sale
+  source: roboticscenter_ai
+  quote: AGIBot OmniHand Pro 2025 $15,999.00 Backorder Buy Hand Left $15,999.00 Right $15,999.00
+drive:
+  type: linkage
+  source: roboticscenter_ai
+  quote: Transmission Linkage Drive Motor and lead screw
+  note: Linkage transmission driven by motors and lead screws
+interfaces:
+  - can_fd
+sources:
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/agibot-omnihand-pro-2025
+    type: reseller
+    retrieved: 2026-12-11
+specs:
+  dof:
+    - value: 19
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Total DOF
+      quote: Active DOF 12 Total DOF 19
+  actuated_dof:
+    - value: 12
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Active DOF
+      quote: Active DOF 12 Total DOF 19
+  mass_g:
+    - value: 750
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight ≤750 g Size 207 × 98 × 56 mm
+      note: At most (≤)
+  length_mm:
+    - value: 207
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Size
+      stated_unit: mm
+      quote: Weight ≤750 g Size 207 × 98 × 56 mm
+  width_mm:
+    - value: 98
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Size
+      stated_unit: mm
+      quote: Weight ≤750 g Size 207 × 98 × 56 mm
+  height_mm:
+    - value: 56
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Size
+      stated_unit: mm
+      quote: Weight ≤750 g Size 207 × 98 × 56 mm
+  fingertip_force_n:
+    - value: 20
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Maximum Fingertip Force
+      stated_unit: N
+      quote: Maximum Fingertip Force 20 N (typ.)
+      conditions:
+        note: typical
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Load Capacity (Palm Down, 5 Cm Rigid Object)
+      stated_unit: kg
+      quote: Load Capacity (Palm Down, 5 Cm Rigid Object) 5 kg
+      conditions:
+        note: palm down, 5 cm rigid object
+  closing_time_s:
+    - value: 0.8
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Minimum Closing Time
+      stated_unit: s
+      quote: Minimum Closing Time 0.8 s (typ.)
+      conditions:
+        note: typical
+  repeatability_mm:
+    - value: 0.02
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Finger Repositioning Accuracy
+      stated_unit: mm
+      quote: Finger Repositioning Accuracy 0.02 mm (typ.)
+      conditions:
+        note: typical
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 12–24 V Current 0.5 A idle, 4.5 A max
+  voltage_max_v:
+    - value: 24
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Operating Voltage
+      stated_unit: V
+      quote: Operating Voltage 12–24 V Current 0.5 A idle, 4.5 A max
+  peak_current_a:
+    - value: 4.5
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Current
+      stated_unit: A
+      quote: Operating Voltage 12–24 V Current 0.5 A idle, 4.5 A max
+      conditions:
+        note: max
+  tactile_sensors:
+    - value: 150
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: Sensing
+      quote: Sensing Fingertip 3-axis force, palm 1-axis force, 150+ tactile points
+      note: 150+
+attributes:
+  tactile:
+    - value: Fingertip 3-axis force, palm 1-axis force, 150+ tactile points; 0.01 N resolution, 0–50 N range
+      kind: claimed
+      source: roboticscenter_ai
+      quote: Sensing Fingertip 3-axis force, palm 1-axis force, 150+ tactile points; 0.01 N resolution, 0–50 N range
+  material:
+    - value: PA and silicone
+      kind: claimed
+      source: roboticscenter_ai
+      quote: Material PA and silicone
+prices:
+  - amount: 15999
+    currency: USD
+    source: roboticscenter_ai
+    quote: AGIBot OmniHand Pro 2025 $15,999.00 Backorder
+    seller: Robotics Center
+    availability: backorder
+    note: One hand, left or right; ships in 4–6 weeks
+notes: "AgiBot's 19-DoF hand (12 active), marked O12 on the hand; a separate product from the 16-DoF OmniHand 3 and the OmniHand 3 Lite-S. AgiBot no longer lists it: store.agibot.com/products/omnihand-pro-2025 now redirects to the hands collection and agibot.com/products/OmniHand_O12 returns 404. Values come from Robotics Center, which calls itself an authorized distributor; AIFITLAB also lists 'AGIBOT OmniHand Pro 2025' as backordered."

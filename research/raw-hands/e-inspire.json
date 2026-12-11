@@ -1,0 +1,67 @@
+{
+ "hands": [
+  {
+   "vendor": "Inspire Robots",
+   "vendor_slug": "inspire",
+   "model": "RH56F2",
+   "variant": null,
+   "kind": "dexterous_hand",
+   "product_url": "https://en.inspire-robots.com/product/rh56f2/",
+   "availability": {
+    "status": "on_sale",
+    "url": "https://en.inspire-robots.com/product/rh56f2/",
+    "source_type": "vendor",
+    "quote": "Get a Quote HOME / The Dexterous Hands / RH56F2 / RH56F2 RH56F2 Refined structure, sensitive perception and stable manipulation"
+   },
+   "interfaces": {
+    "list": ["ethercat", "rs485", "can_fd"],
+    "url": "https://en.inspire-robots.com/product/rh56f2/",
+    "quote": "Control interface EtherCAT+RS485 EtherCAT+CAN FD"
+   },
+   "claims": [
+    { "key": "dof", "value": 12, "stated_unit": "joints", "vendor_term": "Numbers of joints", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Degrees of freedom 6 6 Numbers of joints 12 12",
+      "note": "Inspire prints 6 degrees of freedom and 12 joints; the joint count is recorded here." },
+    { "key": "actuated_dof", "value": 6, "vendor_term": "Degrees of freedom", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Degrees of freedom 6 6 Numbers of joints 12 12" },
+    { "key": "mass_g", "value": 605, "stated_unit": "g", "vendor_term": "Weight", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Weight 605±10g 605±10g", "note": "±10 g" },
+    { "key": "voltage_min_v", "value": 18, "stated_unit": "V", "vendor_term": "Operating voltage", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Operating voltage 18V~60V 18V~60V" },
+    { "key": "voltage_max_v", "value": 60, "stated_unit": "V", "vendor_term": "Operating voltage", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Operating voltage 18V~60V 18V~60V" },
+    { "key": "peak_current_a", "value": 5, "stated_unit": "A", "vendor_term": "Peak current", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Peak current 5A @24V 5A @24V", "conditions": { "note": "24 V" } },
+    { "key": "repeatability_mm", "value": 0.2, "stated_unit": "mm", "vendor_term": "Repeatability", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Repeatability ±0.2mm ±0.2mm" },
+    { "key": "fingertip_force_n", "value": 12, "stated_unit": "N", "vendor_term": "Thumb Fingertip Strength", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Thumb Fingertip Strength ≥12N ≥12N", "conditions": { "note": "thumb, minimum (≥)" } },
+    { "key": "fingertip_force_n", "value": 10, "stated_unit": "N", "vendor_term": "Fingertip Strength", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Fingertip Strength ≥10N ≥10N", "conditions": { "note": "four fingers, minimum (≥)" } },
+    { "key": "fingertip_force_n", "value": 15, "stated_unit": "N", "vendor_term": "fingertip force", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "1kHzreal-time communication, 30kg passive payload, 15N fingertip force",
+      "note": "Marketing copy says 15N; the parameter table gives ≥12N thumb and ≥10N fingers." },
+    { "key": "payload_kg", "value": 30, "stated_unit": "kg", "vendor_term": "passive payload", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "30kg passive payload", "conditions": { "note": "passive (static) load" } },
+    { "key": "joint_speed_deg_s", "value": 107, "stated_unit": "°/s", "vendor_term": "Flexion speed of four finger", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Flexion speed of four finger >107°/s", "conditions": { "note": "four-finger flexion, minimum (>)" } },
+    { "key": "joint_speed_deg_s", "value": 37, "stated_unit": "°/s", "vendor_term": "Flexion speed of thumb", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Flexion speed of thumb >37°/s", "conditions": { "note": "thumb flexion, minimum (>)" } },
+    { "key": "joint_speed_deg_s", "value": 155, "stated_unit": "°/s", "vendor_term": "Lateral rotation speed of thumb", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Lateral rotation speed of thumb >155°/s", "conditions": { "note": "thumb lateral rotation, minimum (>)" } },
+    { "key": "closing_time_s", "value": 0.8, "stated_unit": "s", "vendor_term": "Hand closing time", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Hand closing time ≤0.8s ≤0.8s", "conditions": { "note": "maximum (≤)" } },
+    { "key": "tactile_sensors", "value": 8, "vendor_term": "Number of tactile sensors", "url": "https://en.inspire-robots.com/product/rh56f2/", "source_type": "vendor",
+      "quote": "Number of tactile sensors 8 8" }
+   ],
+   "attributes": [
+    { "key": "tactile", "value": "8 tactile sensors, 30 N range, 5% FS accuracy", "url": "https://en.inspire-robots.com/product/rh56f2/",
+      "quote": "Range of tactile sensor 30N 30N Tactile sensor accuracy 5%FS 5%FS Number of tactile sensors 8 8" },
+    { "key": "material", "value": "all-metal integrated skeleton", "url": "https://en.inspire-robots.com/product/rh56f2/",
+      "quote": "The RH56F2 Series Dexterous Hand features an all-metal, integrated skeleton for superior rigidity." }
+   ],
+   "note": "Two variants share one spec table: RH56F2-E2R-T1 / RH56F2-E2L-T1 (EtherCAT+RS485) and RH56F2-E4R / RH56F2-E4L (EtherCAT+CAN FD). Sold through a Get a Quote form on the vendor page; no public price and no reseller listing found. The Chinese site files it under an RH56F1-series URL."
+  }
+ ],
+ "robot_hands": []
+}

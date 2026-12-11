@@ -21,6 +21,30 @@ sources:
     url: https://www.rokoko.com/use-cases/robotics
     type: vendor
     retrieved: 2026-12-10
+  rokoko_com_brainco:
+    url: https://www.rokoko.com/robotics/brainco-hand
+    type: vendor
+    retrieved: 2026-12-10
+  rokoko_com_tesollo:
+    url: https://www.rokoko.com/robotics/tesollo-hand
+    type: vendor
+    retrieved: 2026-12-10
+  rokoko_com_inspire:
+    url: https://www.rokoko.com/robotics/inspire-hand
+    type: vendor
+    retrieved: 2026-12-10
+  rokoko_com_wuji:
+    url: https://www.rokoko.com/robotics/wuji-hand
+    type: vendor
+    retrieved: 2026-12-10
+  rokoko_com_robotis:
+    url: https://www.rokoko.com/robotics/robotis-hand
+    type: vendor
+    retrieved: 2026-12-10
+  rokoko_com_robotera:
+    url: https://www.rokoko.com/robotics/robotera-hand
+    type: vendor
+    retrieved: 2026-12-10
 specs:
   tracked_dof:
     - value: 25
@@ -111,24 +135,36 @@ drives:
     label: LEAP Hand
     source: rokoko_com_2
     quote: Smartgloves II work with various robotic hands, including BrainCo, Tesollo, Inspire, Wuji, ROBOTIS, RobotEra, Seed Robotics, LinkerBot and the LEAP Hand
-  - label: BrainCo hands
-    source: rokoko_com_2
-    quote: Smartgloves II work with various robotic hands, including BrainCo
-  - label: Tesollo hands
-    source: rokoko_com_2
-    quote: Smartgloves II work with various robotic hands, including BrainCo, Tesollo
-  - label: Inspire hands
-    source: rokoko_com_2
-    quote: Smartgloves II work with various robotic hands, including BrainCo, Tesollo, Inspire
-  - label: Wuji hands
-    source: rokoko_com_2
-    quote: including BrainCo, Tesollo, Inspire, Wuji
-  - label: ROBOTIS hands
-    source: rokoko_com_2
-    quote: including BrainCo, Tesollo, Inspire, Wuji, ROBOTIS
-  - label: RobotEra hands
-    source: rokoko_com_2
-    quote: Inspire, Wuji, ROBOTIS, RobotEra, Seed Robotics
+  - label: BrainCo Revo 2
+    source: rokoko_com_brainco
+    quote: Robot hand BrainCo Revo 2 Manufacturer BrainCo, USA
+  - hand: tesollo/dg-5f-m
+    label: DG-5F-M
+    source: rokoko_com_tesollo
+    quote: Tesollo DG-5F series DG-5F-M DG-5F-S
+  - hand: tesollo/dg-5f-s
+    label: DG-5F-S
+    source: rokoko_com_tesollo
+    quote: Tesollo DG-5F series DG-5F-M DG-5F-S
+  - hand: inspire/rh56f2
+    label: RH56F2
+    source: rokoko_com_inspire
+    quote: the RH56F2 shown in our demo has 6 degrees of freedom and 12 movable joints
+  - label: RH5MK1
+    source: rokoko_com_inspire
+    quote: Robot hand RH5MK1 (new flagship), RH56F2 (in demo)
+  - hand: wuji/wuji-hand-2
+    label: Wuji Hand 2
+    source: rokoko_com_wuji
+    quote: At IROS 2026, Rokoko and Wuji demonstrated Smartgloves II driving Wuji Hand 2 in real time
+  - hand: robotis/hx5-d20
+    label: HX5-D20
+    source: rokoko_com_robotis
+    quote: Robot hand ROBOTIS HX5-D20 Manufacturer ROBOTIS, South Korea
+  - hand: robotera/xhand1
+    label: XHAND 1
+    source: rokoko_com_robotera
+    quote: a retargeting pipeline maps it to XHAND 1 joint commands
 prices:
   - amount: 1995
     currency: USD
