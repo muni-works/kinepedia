@@ -65,7 +65,13 @@ const fit = (s: string) => {
               <g class:list={["node part", { within: p.within }]} data-id={p.id} tabindex="0">
                 <rect x={p.x} y={p.y - 11} width="200" height="22" />
                 <title>{p.label}</title>
-                <text x={p.x + 10} y={p.y} dominant-baseline="central">{fit(p.label)}</text>
+                {p.href ? (
+                  <a href={p.href}>
+                    <text x={p.x + 10} y={p.y} dominant-baseline="central">{fit(p.label)}</text>
+                  </a>
+                ) : (
+                  <text x={p.x + 10} y={p.y} dominant-baseline="central">{fit(p.label)}</text>
+                )}
               </g>
             ))}
             <g class="node robot" data-id="robot" tabindex="0">

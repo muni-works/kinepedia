@@ -200,9 +200,29 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
   // another (a chip on the circuit boards) gets its own column, between the names and its parent.
   const ROW = 30;
   const GAP = 14;
-  const nested = groups.some((g) => g.rows.some((r) => r.within));
+  // the specifics under each part: components within it, then the on-board parts of the robot
+  // record that it is (a Jetson under Computers, a Mid-360 under Lidar); a generic part ("CPU")
+  // names no product, so it stays in its row's card
+  const named = (ids: string[]) => ids.filter((id) => !partById.get(id)?.generic);
+  type Spec = { id: string; label: string; href?: string; maker?: string; grade?: Grade };
+  const kidsOf = new Map<string, Spec[]>();
+  for (const grp of groups)
+    for (const r of grp.rows) {
+      if (r.within) kidsOf.set(r.within, [...(kidsOf.get(r.within) ?? []), { id: r.id, label: r.name }]);
+    }
+  for (const n of components) {
+    for (const id of named(n.parts ?? [])) {
+      const e = fromRecord([id])[0];
+      if (!e) continue;
+      kidsOf.set(n.id, [...(kidsOf.get(n.id) ?? []), { id: `part-${n.id}-${id}`, label: e.name!, href: e.href, maker: partById.get(id)?.maker, grade: e.grade === "reported" ? "documented" : (e.grade as Grade) }]);
+    }
+  }
+  const nested = kidsOf.size > 0;
   const X = nested ? { org: 300, specL: 440, specR: 640, partL: 700, partR: 900, robot: 1040 } : { org: 300, specL: 400, specR: 600, partL: 400, partR: 600, robot: 760 };
   const W = X.robot + 200;
+  // parts with a supplier line of their own (a maker or seller, a "not named" stub, the actuators' vendors)
+  const direct = new Set([...g.edges.filter((e) => ["designed_by", "supplied_by", "processed_by", "bought_in"].includes(e.relation)).map((e) => e.from), ...(actuators && rec.actuators?.length ? [actuators.id] : [])]);
+  const laneY = new Map<string, number>();
   let y = 20;
   const partY = new Map<string, number>();
   const parts: GraphView["figure"]["parts"] = [];
@@ -211,14 +231,18 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
   for (const grp of groups) {
     const top = grp.rows.filter((r) => !r.within);
     for (const r of top) {
-      const kids = grp.rows.filter((k) => k.within === r.id);
-      const band = Math.max(1, kids.length);
+      const kids = kidsOf.get(r.id) ?? [];
+      // a part with specifics and suppliers of its own keeps an empty lane atop its band for their lines
+      const own = kids.length > 0 && direct.has(r.id);
+      const band = Math.max(1, kids.length + (own ? 1 : 0));
       if (kids.length && r !== top[0]) y += GAP / 2;
+      if (own) laneY.set(r.id, y);
       partY.set(r.id, y + ((band - 1) * ROW) / 2);
       parts.push({ id: r.id, label: r.name, x: X.partL, y: partY.get(r.id)!, group: r === top[0] ? grp.label : undefined });
       kids.forEach((k, i) => {
-        partY.set(k.id, y + i * ROW);
-        parts.push({ id: k.id, label: k.name, x: X.specL, y: y + i * ROW, within: r.id });
+        const ky = y + (i + (own ? 1 : 0)) * ROW;
+        partY.set(k.id, ky);
+        parts.push({ id: k.id, label: k.label, href: k.href, x: X.specL, y: ky, within: r.id });
       });
       y += band * ROW + (kids.length ? GAP / 2 : 0);
     }
@@ -236,14 +260,15 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
     if (had) had.grade = strongest(had.grade, grade);
     else l.to.push({ part, grade });
   };
-  // the parts the robot record names, each a name on the left; a generic part ("CPU") names no
-  // product or company, so it stays in its row's card and is not drawn as a name
-  const named = (ids: string[]) => ids.filter((id) => !partById.get(id)?.generic);
-  for (const n of components)
-    for (const e of fromRecord(named(n.parts ?? []))) {
-      const id = `part-${n.id}-${e.name}`;
-      if (!left.has(id)) left.set(id, { id, label: e.name!, href: e.href, to: [] });
-      join(left.get(id)!, n.id, e.grade === "reported" ? "documented" : e.grade);
+  // the on-board parts' makers (NVIDIA, Livox), from the parts' own records, each joined to its
+  // part in the specifics column; on the graph's org when it is the same company
+  for (const ks of kidsOf.values())
+    for (const k of ks) {
+      if (!k.maker) continue;
+      const org = g.nodes.find((n) => n.kind === "org" && [n.name, n.gloss].some((s) => s?.toLowerCase() === k.maker!.toLowerCase()));
+      const id = org?.id ?? `maker-${k.maker.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+      if (!left.has(id)) left.set(id, { id, label: org ? (org.gloss ?? org.name) : k.maker, href: org?.vendor ? vendorHref(org.vendor) : undefined, to: [] });
+      join(left.get(id)!, k.id, k.grade ?? "documented");
     }
   // the joint actuators: each actuator record's vendor, on the maker's node when it is the same company
   if (actuators)
@@ -294,7 +319,7 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
   const h = Math.max(partsH - ROW, bottom) + 40;
   const curve = (x1: number, y1: number, x2: number, y2: number) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
   const specs = new Set(parts.filter((p) => p.within).map((p) => p.id));
-  const links: FigureLink[] = lefts.flatMap((l) => l.to.map((t) => ({ from: l.id, to: t.part, grade: t.grade, d: specs.has(t.part) || !nested ? curve(X.org + 8, leftY.get(l.id)!, specs.has(t.part) ? X.specL : X.partL, partY.get(t.part)!) : `${curve(X.org + 8, leftY.get(l.id)!, X.specL, partY.get(t.part)!)}H${X.partL}` })));
+  const links: FigureLink[] = lefts.flatMap((l) => l.to.map((t) => ({ from: l.id, to: t.part, grade: t.grade, d: specs.has(t.part) || !nested ? curve(X.org + 8, leftY.get(l.id)!, specs.has(t.part) ? X.specL : X.partL, partY.get(t.part)!) : laneY.has(t.part) ? `${curve(X.org + 8, leftY.get(l.id)!, X.specL, laneY.get(t.part)!)}H${X.specR}${curve(X.specR, laneY.get(t.part)!, X.partL, partY.get(t.part)!).replace(/^M[^C]*/, "")}` : `${curve(X.org + 8, leftY.get(l.id)!, X.specL, partY.get(t.part)!)}H${X.partL}` })));
   // (a name's line to a part in the middle crosses the specifics' column level, at that part's height)
   const robotY = middleH / 2;
   for (const p of parts)
