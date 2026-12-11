@@ -8,6 +8,7 @@ import { DISCLOSURE } from "../../lib/affiliate";
 import { actuators, robotRecords } from "../../lib/data";
 import { ACTUATORS, CHANGES, LEARN, ROBOTS, guideHref } from "../../lib/routes";
 import { SITE } from "../../lib/site";
+import WatchSignup from "../../components/WatchSignup.astro";
 import { fileUrl, LICENSE_URL, REPO } from "../../lib/wiki";
 
 const ISSUES = `https://github.com/${REPO}/issues/new`;
@@ -59,11 +60,16 @@ const lede = "What is on record here, where each value comes from, and how to as
       {
         import.meta.env.PUBLIC_WATCH === "1" && (
           <>
-            <h2 id="watching">Watching a page</h2>
+            <h2 id="watching">Watching for changes</h2>
             <p>
               <b>Watch</b> on a robot, actuator, part or vendor page, or <b>Watch this filter</b> on a table, emails you when what you watch changes in the <a href={CHANGES}>change log</a>: a new
               price, a spec, a robot coming on sale, or a record newly matching your filter. There is no account.
             </p>
+            <p>
+              Or watch the whole database, or the kinds of change you care about: new robots, actuators, hands or vendors, price changes, and availability (a robot going on sale, a part back in
+              stock). A busy day comes as a short summary, a few names and a count for each kind, with a link to the rest on the change log.
+            </p>
+            <WatchSignup source="about" />
             <ul>
               <li>Nothing is sent until you press the link in the one confirm email. Unconfirmed addresses are deleted after 7 days.</li>
               <li>You get at most one email a day or a week, as you chose, and only when something changed. Nothing else: no newsletter, no offers.</li>
@@ -72,7 +78,8 @@ const lede = "What is on record here, where each value comes from, and how to as
                 Your address and what you watch are kept by {SITE.steward} on Cloudflare, which sends the emails, and are never sold or shared. What people watch, counted without addresses, helps
                 decide what to read next.
               </li>
-              <li>The form uses Cloudflare Turnstile to keep bots out; it loads only when you open the form.</li>
+              <li>Each address has one such watch: choosing again replaces the kinds you chose before, once you confirm.</li>
+              <li>The forms use Cloudflare Turnstile to keep bots out; it loads only when you open or start filling in a form.</li>
             </ul>
           </>
         )

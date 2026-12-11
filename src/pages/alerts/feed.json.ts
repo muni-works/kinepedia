@@ -6,7 +6,7 @@
 import type { APIRoute } from "astro";
 import { createHash } from "node:crypto";
 import { actuators, parts, vendors, shortVendor } from "../../lib/data";
-import { events, recordOf, sentence, sourceOf } from "../../lib/changes";
+import { events, fieldGroup, recordOf, sentence, sourceOf } from "../../lib/changes";
 import { robots } from "../../lib/robots";
 import { ACTUATOR_FACETS, HAND_FACETS, ROBOT_FACETS, VENDOR_FACETS, actuatorRows, handRows, robotRows, vendorRows } from "../../lib/tables";
 import { hands, handName } from "../../lib/hands";
@@ -56,6 +56,8 @@ export const GET: APIRoute = () => {
       text: sentence(e),
       source: sourceOf(e),
       group: e.path?.startsWith("graph[") ? "graph" : undefined,
+      // what a category watch sorts by (worker/core.ts catOf); not part of the key
+      field: fieldGroup(e.path),
     });
   }
 

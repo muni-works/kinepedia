@@ -11,11 +11,13 @@
 // With DRY_RUN = "1" (the default in wrangler.watch.jsonc) no email is sent: each is logged.
 // POST /api/dev/run runs the daily job now, only on localhost with DEV_RUN=1 (.dev.vars).
 import {
+  CATEGORIES,
   FREQUENCIES,
   collect,
   confirmMail,
   digestMail,
   due,
+  isBroadKey,
   parseTarget,
   targetHref,
   targetKey,
@@ -90,6 +92,34 @@ const json = (body: object, status = 200) => new Response(JSON.stringify(body), 
 
 // ---------- signup ----------
 
+/** where a signup came from, kept with the watch (demand data: which form brings people) */
+const SOURCES = ["page", "table", "hero", "about"] as const;
+
+/**
+ * Whether watches.source exists yet (worker/migrations/0001_watch_source.sql). The Worker is
+ * deployed by a push to main and the migration is applied by hand, in either order, so it asks
+ * once per isolate and writes the column only when it is there.
+ */
+let hasSource: Promise<boolean> | null = null;
+const sourceColumn = (env: Env) =>
+  (hasSource ??= env.DB.prepare("SELECT count(*) AS n FROM pragma_table_info('watches') WHERE name = 'source'")
+    .first<{ n: number }>()
+    .then((r) => (r?.n ?? 0) > 0)
+    .catch(() => false));
+
+/**
+ * The target a form asks for: a "target" field (a page's or table's Watch), or the category
+ * checkboxes (the front page and About): "all" checked, or one "cat" field per category. Built
+ * here rather than in the page's script so the form works without it.
+ */
+const targetField = (form: FormData) => {
+  const t = String(form.get("target") ?? "").trim();
+  if (t) return t;
+  if (form.get("all")) return "all";
+  const cats = form.getAll("cat").map(String).filter((c) => CATEGORIES.some((x) => x.id === c));
+  return cats.length ? `cat:${cats.join(",")}` : "";
+};
+
 const sha = async (s: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
 const turnstile = async (env: Env, tokenValue: string, ip: string | null) => {
@@ -121,8 +151,11 @@ const signup = async (req: Request, env: Env) => {
   if (!validEmail(email)) return reply(false, "That doesn't look like an email address.", 400);
   const frequency = (FREQUENCIES as readonly string[]).includes(field("frequency")) ? (field("frequency") as Frequency) : "daily";
   const feed = await loadFeed(env);
-  const target = parseTarget(field("target"), feed);
+  const asked = targetField(form);
+  if (!asked && (form.has("cat") || form.has("all") || form.has("cats"))) return reply(false, "Pick at least one kind of change to hear about.", 400);
+  const target = parseTarget(asked, feed);
   if (!target) return reply(false, "That isn't something we can watch.", 400);
+  const source = (SOURCES as readonly string[]).includes(field("source")) ? field("source") : null;
 
   const ip = req.headers.get("cf-connecting-ip");
   if (!(await turnstile(env, field("cf-turnstile-response"), ip))) return reply(false, "The check that you're a person didn't pass. Reload the page and try again.", 403);
@@ -157,12 +190,16 @@ const signup = async (req: Request, env: Env) => {
       .run();
   } else {
     watchToken = token("w");
-    await env.DB.prepare("INSERT INTO watches (subscriber_id, target, label, href, frequency, token, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
-      .bind(sub.id, key, label, href, frequency, watchToken, now())
-      .run();
+    const insert =
+      source && (await sourceColumn(env))
+        ? env.DB.prepare("INSERT INTO watches (subscriber_id, target, label, href, frequency, token, created_at, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(
+            sub.id, key, label, href, frequency, watchToken, now(), source,
+          )
+        : env.DB.prepare("INSERT INTO watches (subscriber_id, target, label, href, frequency, token, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(sub.id, key, label, href, frequency, watchToken, now());
+    await insert.run();
   }
   const site = SITE(env);
-  await send(env, confirmMail({ site, to: email, label, href, frequency, confirmUrl: `${site.url}/api/confirm?t=${watchToken}` }));
+  await send(env, confirmMail({ site, to: email, label, href, frequency, confirmUrl: `${site.url}/api/confirm?t=${watchToken}`, broad: isBroadKey(key) }));
   return reply(true, CHECK_INBOX);
 };
 
@@ -183,12 +220,13 @@ const confirm = async (req: Request, env: Env, url: URL) => {
   const site = SITE(env);
   if (!w || w.removed_at) return page(env, "Link expired", `<h1>That link has expired</h1><p>Watch it again from its page on <a href="${esc(site.url)}/">Kinepedia</a>.</p>`, 404);
   const watchLink = `<a href="${esc(site.url + w.href)}">${esc(w.label)}</a>`;
+  const broad = isBroadKey(w.target);
   if (req.method !== "POST") {
     if (w.confirmed_at) return page(env, "Watching", `<h1>You're watching this</h1><p>${watchLink}</p>`);
     return page(
       env,
       "Confirm your watch",
-      `<h1>Confirm your watch</h1><p>Email me ${w.frequency === "daily" ? "at most once a day" : "at most once a week"} when this changes:</p><p>${watchLink}</p><form method="post"><input type="hidden" name="t" value="${esc(t)}"><button type="submit">Confirm</button></form>`,
+      `<h1>Confirm your watch</h1><p>Email me ${w.frequency === "daily" ? "at most once a day" : "at most once a week"} ${broad ? "about" : "when this changes"}:</p><p>${watchLink}</p><form method="post"><input type="hidden" name="t" value="${esc(t)}"><button type="submit">Confirm</button></form>`,
     );
   }
   if (!w.confirmed_at) {
@@ -197,10 +235,18 @@ const confirm = async (req: Request, env: Env, url: URL) => {
     const matched = target?.kind === "filter" ? JSON.stringify(collect(target, [], feed, null).matched) : null;
     await env.DB.batch([
       env.DB.prepare("UPDATE watches SET confirmed_at = ?, matched = ? WHERE id = ?").bind(now(), matched, w.id),
+      // one broad watch an address: a new choice of categories replaces the confirmed one, so no change
+      // is sent twice (a pending one keeps its link: confirming it later replaces this in turn)
+      ...(broad
+        ? [
+            env.DB.prepare("UPDATE watches SET removed_at = ? WHERE subscriber_id = ? AND id != ? AND confirmed_at IS NOT NULL AND removed_at IS NULL AND (target = 'all' OR target LIKE 'cat:%')").bind(now(), w.subscriber_id, w.id),
+            env.DB.prepare("DELETE FROM outbox WHERE watch_id IN (SELECT id FROM watches WHERE subscriber_id = ? AND id != ? AND confirmed_at IS NOT NULL AND (target = 'all' OR target LIKE 'cat:%'))").bind(w.subscriber_id, w.id),
+          ]
+        : []),
       env.DB.prepare("UPDATE subscribers SET confirmed_at = coalesce(confirmed_at, ?), frequency = ? WHERE id = ?").bind(now(), w.frequency, w.subscriber_id),
     ]);
   }
-  return page(env, "Watching", `<h1>You're watching this</h1><p>${watchLink}</p><p>We'll email you ${w.frequency === "daily" ? "at most once a day" : "at most once a week"}, only when it changes. Every email has a link to stop.</p>`);
+  return page(env, "Watching", `<h1>You're watching this</h1><p>${watchLink}</p><p>We'll email you ${w.frequency === "daily" ? "at most once a day" : "at most once a week"}, only when ${broad ? "records change" : "it changes"}. Every email has a link to stop.</p>`);
 };
 
 const stop = async (req: Request, env: Env, url: URL) => {
@@ -290,15 +336,15 @@ export const run = async (env: Env, at = new Date()) => {
     try {
       const rows = (
         await env.DB.prepare(
-          "SELECT o.id, o.items, w.id AS watch_id, w.label, w.href, w.token FROM outbox o JOIN watches w ON w.id = o.watch_id WHERE o.subscriber_id = ? AND w.removed_at IS NULL ORDER BY w.id, o.id",
+          "SELECT o.id, o.items, w.id AS watch_id, w.target, w.label, w.href, w.token FROM outbox o JOIN watches w ON w.id = o.watch_id WHERE o.subscriber_id = ? AND w.removed_at IS NULL ORDER BY w.id, o.id",
         )
           .bind(s.subscriber_id)
-          .all<{ id: number; items: string; watch_id: number; label: string; href: string; token: string }>()
+          .all<{ id: number; items: string; watch_id: number; target: string; label: string; href: string; token: string }>()
       ).results;
       const last = Math.max(0, ...rows.map((r) => r.id));
       const groups = new Map<number, DigestGroup>();
       for (const r of rows) {
-        const g = groups.get(r.watch_id) ?? { label: r.label, href: r.href, items: [] as AlertItem[], unsubscribeUrl: `${site.url}/api/stop?t=${r.token}` };
+        const g = groups.get(r.watch_id) ?? { label: r.label, href: r.href, items: [] as AlertItem[], unsubscribeUrl: `${site.url}/api/stop?t=${r.token}`, broad: isBroadKey(r.target) };
         g.items.push(...(JSON.parse(r.items) as AlertItem[]));
         groups.set(r.watch_id, g);
       }
