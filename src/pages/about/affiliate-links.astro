@@ -4,15 +4,15 @@
 // and the links can't disagree. Linked from the footer and from every "paid link" label.
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
-import { AFFILIATES } from "../../lib/affiliate";
+import { payingStores } from "../../lib/affiliate";
 import { SITE } from "../../lib/site";
 import { REPO } from "../../lib/wiki";
 
 const ISSUES = `https://github.com/${REPO}/issues/new`;
 
-const stores = Object.entries(AFFILIATES)
-  .map(([host, a]) => ({ host, ...a }))
-  .sort((x, y) => x.name.localeCompare(y.name));
+const stores = payingStores();
+// sentences a program requires on the site (Amazon's), once each
+const statements = [...new Set(stores.flatMap((s) => (s.statement ? [s.statement] : [])))];
 const title = "Affiliate links";
 const lede = `How ${SITE.name} makes money from buy links, and what that never changes.`;
 ---
@@ -35,26 +35,29 @@ const lede = `How ${SITE.name} makes money from buy links, and what that never c
       <h2>Stores that pay us</h2>
       {
         stores.length ? (
-          <table>
-            <thead>
-              <tr>
-                <th>Store</th>
-                <th>Program</th>
-                <th>Commission</th>
-              </tr>
-            </thead>
-            <tbody>
-              {stores.map((s) => (
+          <>
+            <table>
+              <thead>
                 <tr>
-                  <td>
-                    {s.name} <span class="host">{s.host}</span>
-                  </td>
-                  <td>{s.program}</td>
-                  <td>{s.rate}</td>
+                  <th>Store</th>
+                  <th>Program</th>
+                  <th>Commission</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {stores.map((s) => (
+                  <tr>
+                    <td>
+                      {s.name} <span class="host">{s.host}</span>
+                    </td>
+                    <td>{s.program}</td>
+                    <td>{s.rate}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {statements.map((t) => <p>{t}</p>)}
+          </>
         ) : (
           <p>None yet. No link on the site earns a commission today.</p>
         )

@@ -1,14 +1,24 @@
 // Affiliate links, added at build time and never stored in the records. Records keep the clean
-// store URL they were read from; when a store in AFFILIATES pays us for referrals, the outgoing
-// buy link gets the store's tag, rel="sponsored" and a "paid link" label pointing at the
-// disclosure page. Nothing else changes: payment never decides sort order, which listing gets the
-// big button, or which facts are shown (docs/affiliates.md).
+// store URL they were read from; when a store's program has approved the site and its ID is filled
+// in below, the outgoing buy link gets the program's tag, rel="sponsored" and a "paid link" label
+// pointing at the disclosure page, and the store is listed there. Nothing else changes: payment
+// never decides sort order, which listing gets the big button, or which facts are shown
+// (docs/affiliates.md has the programs, how to join them and where each ID comes from).
 //
-// Empty until a program approves the site. To add one, give the store's host (subdomains match)
-// and how its links are tagged, exactly as the program's dashboard says:
-//   "seeedstudio.com": { name: "Seeed Studio", program: "Seeed Creator & Affiliate Program", rate: "3% base", tag: { param: "sensecap_affiliate", value: "…" } },
-//   "openelab.io": { name: "OpenELAB", program: "OpenELAB affiliate program (UpPromote)", rate: "5%", tag: { param: "sca_ref", value: "…" } },
-// The `param` names above are placeholders: use the ones the dashboard gives.
+// Every program we might join is listed with its ID left empty, and an empty ID means the store
+// does not pay us: its links stay exactly as they are, unlabelled, and the disclosure page leaves
+// it out. To turn one on, paste the ID from the program's dashboard into `id` (and check `param` or
+// `template` against the link the dashboard builds). `paying` below is the one test, used by the
+// links and the disclosure page alike, so the two can't disagree.
+
+/** how a program's links are built from a clean store URL */
+export type Tag =
+  /** a query parameter added to any page of the store: ?<param>=<id> */
+  | { kind: "param"; param: string; id: string }
+  /** a tracking redirect that takes the store URL: {id} is the ID as given, {url} the URL-encoded store URL */
+  | { kind: "redirect"; template: string; id: string }
+  /** links the dashboard makes one by one and that can't be built: clean store URL → tracking link */
+  | { kind: "links"; links: Record<string, string> };
 
 export type Affiliate = {
   /** the store, as readers know it */
@@ -17,13 +27,116 @@ export type Affiliate = {
   program: string;
   /** the commission as the program states it, for the disclosure page */
   rate: string;
-  /** a query parameter added to the store URL */
-  tag: { param: string; value: string };
+  tag: Tag;
+  /** a sentence the program requires on the site (Amazon's), shown on the disclosure page while the program is on */
+  statement?: string;
 };
 
-export const AFFILIATES: Record<string, Affiliate> = {};
+// The programs, from docs/affiliates.md (read 2026-12-10). A `param` left empty is one no public page
+// names: take it from the link the dashboard builds. Rates are the programs' own words.
+const seeed: Affiliate = {
+  name: "Seeed Studio",
+  program: "Seeed Studio affiliate program (in-house)",
+  rate: "3%",
+  tag: { kind: "param", param: "", id: "" },
+};
+const openelab: Affiliate = {
+  name: "OpenELAB",
+  program: "OpenELAB affiliate program (UpPromote)",
+  rate: "5%",
+  tag: { kind: "param", param: "sca_ref", id: "" },
+};
+const knoxlabs: Affiliate = {
+  name: "Knoxlabs",
+  program: "Knoxlabs affiliate program (GoAffPro)",
+  rate: "as agreed",
+  tag: { kind: "param", param: "ref", id: "" },
+};
+const wowrobo: Affiliate = {
+  name: "WowRobo",
+  program: "WowRobo affiliate program (UpPromote)",
+  rate: "as agreed",
+  tag: { kind: "param", param: "sca_ref", id: "" },
+};
+const ozrobotics: Affiliate = {
+  name: "OzRobotics",
+  program: "OzRobotics affiliate program (in-house)",
+  rate: "5%",
+  tag: { kind: "param", param: "", id: "" },
+};
+const dfrobot: Affiliate = {
+  name: "DFRobot",
+  program: "DFRobot affiliate program (in-house)",
+  rate: "3–8%",
+  tag: { kind: "param", param: "", id: "" },
+};
+const sparkfun: Affiliate = {
+  name: "SparkFun",
+  program: "SparkFun affiliate program (in-house)",
+  rate: "10% on SparkFun Original products",
+  tag: { kind: "param", param: "", id: "" },
+};
+// Impact: id is the whole tracking link the dashboard gives, https://<domain>/c/<account>/<ad>/<campaign>; u= deep-links it
+const logitech: Affiliate = {
+  name: "Logitech",
+  program: "Logitech affiliate program (Impact)",
+  rate: "4–10%",
+  tag: { kind: "redirect", template: "{id}?u={url}", id: "" },
+};
+// Amazon: link only, never an Amazon price (its rules allow prices only from its API, timestamped); one tag per marketplace
+const amazon: Affiliate = {
+  name: "Amazon",
+  program: "Amazon Associates",
+  rate: "1–4% by category",
+  tag: { kind: "param", param: "tag", id: "" },
+  statement: "As an Amazon Associate I earn from qualifying purchases.",
+};
+// AliExpress Portals makes s.click.aliexpress.com links one product at a time: add each as clean URL → tracking link
+const aliexpress: Affiliate = {
+  name: "AliExpress",
+  program: "AliExpress Portals",
+  rate: "by category",
+  tag: { kind: "links", links: {} },
+};
+
+/** store host (subdomains match) → its program. IDs empty: nothing is tagged until one is filled in. */
+export const AFFILIATES: Record<string, Affiliate> = {
+  "seeedstudio.com": seeed,
+  "openelab.io": openelab,
+  "openelab.com": openelab,
+  "knoxlabs.com": knoxlabs,
+  "shop.wowrobo.com": wowrobo,
+  "ozrobotics.com": ozrobotics,
+  "dfrobot.com": dfrobot,
+  "sparkfun.com": sparkfun,
+  "logitech.com": logitech,
+  "amazon.com": amazon,
+  "aliexpress.com": aliexpress,
+};
 
 export const DISCLOSURE = "/about/affiliate-links/";
+
+/** whether a program pays us: its ID and link format are both filled in (for hand-made links, at least one link) */
+export const paying = (a: Affiliate) => {
+  const t = a.tag;
+  if (t.kind === "links") return Object.keys(t.links).length > 0;
+  return (
+    t.id.trim() !== "" &&
+    (t.kind === "param" ? t.param.trim() !== "" : t.template.includes("{url}"))
+  );
+};
+
+/** the stores that pay us, for the disclosure page: one row per program, with every host it covers */
+export const payingStores = () =>
+  [...new Set(Object.values(AFFILIATES))]
+    .filter(paying)
+    .map((a) => ({
+      ...a,
+      host: Object.keys(AFFILIATES)
+        .filter((h) => AFFILIATES[h] === a)
+        .join(", "),
+    }))
+    .sort((x, y) => x.name.localeCompare(y.name));
 
 const hostOf = (url: string) => {
   try {
@@ -38,19 +151,32 @@ export const affiliateFor = (url: string): Affiliate | undefined => {
   const labels = hostOf(url).split(".");
   for (let i = 0; i < labels.length - 1; i++) {
     const hit = AFFILIATES[labels.slice(i).join(".")];
-    if (hit) return hit;
+    if (hit) return paying(hit) ? hit : undefined;
   }
   return undefined;
 };
 
-/** an outgoing buy link: the store URL with its affiliate tag when the store pays us, and whether it is sponsored */
-export const affiliateLink = (url: string): { href: string; sponsored: boolean } => {
-  const a = affiliateFor(url);
-  if (!a) return { href: url, sponsored: false };
+/** the tracking link for a store URL, or undefined when the program can't tag it */
+const tagged = (url: string, tag: Tag): string | undefined => {
+  if (tag.kind === "links") return tag.links[url];
+  if (tag.kind === "redirect")
+    return tag.template
+      .replace("{id}", tag.id.trim())
+      .replace("{url}", encodeURIComponent(url));
   const u = new URL(url);
-  u.searchParams.set(a.tag.param, a.tag.value);
-  return { href: u.toString(), sponsored: true };
+  u.searchParams.set(tag.param.trim(), tag.id.trim());
+  return u.toString();
+};
+
+/** an outgoing buy link: the store URL with its affiliate tag when the store pays us, and whether it is sponsored */
+export const affiliateLink = (
+  url: string,
+): { href: string; sponsored: boolean } => {
+  const a = affiliateFor(url);
+  const href = a && tagged(url, a.tag);
+  return href ? { href, sponsored: true } : { href: url, sponsored: false };
 };
 
 /** rel for an outgoing store link */
-export const storeRel = (sponsored: boolean) => (sponsored ? "sponsored noopener" : "noopener nofollow");
+export const storeRel = (sponsored: boolean) =>
+  sponsored ? "sponsored noopener" : "noopener nofollow";
