@@ -1,0 +1,27 @@
+schema_version: 0
+id: tesla/optimus-gen-2
+vendor: Tesla
+model: Optimus
+variant: Gen 2
+type: humanoid
+availability:
+  status: announced
+  source: therobotreport_com
+  quote: Tesla today showed that its Optimus humanoid robot has new levels of humanlike dexterity and mobility.
+sources:
+  therobotreport_com:
+    url: https://www.therobotreport.com/tesla-demonstrates-optimus-gen-2-dexterity-recalls-2m-vehicles/
+    type: independent
+    retrieved: 2026-12-10
+specs: {}
+actuators:
+  - label: actuators designed in-house
+    source: therobotreport_com
+    quote: Tesla touted features including actuators and sensors designed in-house
+sensors:
+  - part: sensors/tactile-sensor
+    label: tactile sensors
+    where: each finger
+    source: therobotreport_com
+    quote: The latest version of the robot has hands with 11 degrees of freedom (DoF) and tactile sensors in each finger.
+notes: "Not for sale. Shown by Tesla on 13 December 2023. Tesla gave Gen 2 only as changes from the earlier robot, so no whole-robot figure is recorded: hands with 11 degrees of freedom and tactile sensors in each finger, a 2-DoF neck, a 30% faster walk, force/torque sensing and articulated toes, and 10 kg (22 lb) less mass (The Robot Report). Tesla's Q4 2025 update mentions a version 2.5 between Gen 2 and Gen 3. A 22-DoF hand shown in late 2024 was not checked against a fetchable source."
