@@ -44,7 +44,7 @@ const style = [`aspect-ratio:${ratio.toFixed(4)}`, ground && `background:${groun
     object-fit: cover;
   }
   .shot.white {
-    background: var(--surface);
+    background: var(--stage, var(--surface));
   }
   .shot.white img {
     inset: var(--inset);

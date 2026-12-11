@@ -233,6 +233,9 @@ const { title, description, lede, noun, home, other, data, rows, better, max, su
       width: 72px;
     }
   }
+  .cmp :global(.c-frame:has(> img)) {
+    background: var(--stage, var(--surface));
+  }
   .cmp :global(.c-frame img) {
     display: block;
     width: 100%;

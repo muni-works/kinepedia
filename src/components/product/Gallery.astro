@@ -51,7 +51,7 @@ const shots: Shot[] = [
     ))}
     {photo && <img class:list={["view photo studio", { on: first === "photo" }]} data-v="photo" src={photo.src} alt={alt} decoding="async" width="1200" height="1200" />}
     {!shot && !glb && <p class="none">{none}</p>}
-    {glb && <div class:list={["view stage", { on: start3d }]} data-v="3d" role="img" aria-label={`3D model: ${alt}`} />}
+    {glb && <div class:list={["view stage k-on-stage", { on: start3d }]} data-v="3d" role="img" aria-label={`3D model: ${alt}`} />}
     {shots.length > 0 && (
       <button type="button" class="enlarge" aria-label="View photos larger">
         <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7 1h4v4M11 1 7 5M5 11H1V7m0 4 4-4" /></svg>
@@ -131,6 +131,12 @@ const shots: Shot[] = [
   /* one view at a time; hidden views keep their size, so the 3D canvas measures right */
   .view:not(.on) {
     visibility: hidden;
+  }
+  /* a studio photo or the 3D model on show stands on the light stage in the dark theme */
+  .frame:has(> .studio.on),
+  .frame:has(> .stage.on),
+  .thumb:has(> img.studio) {
+    background: var(--stage, var(--surface));
   }
   /* studio photos are white squares; multiply sinks the white into the paper */
   .studio {
