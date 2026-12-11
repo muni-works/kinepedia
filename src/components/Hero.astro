@@ -11,6 +11,7 @@ import plates from "../data/plates.json";
 import type { PlateLink } from "../lib/plate";
 import { headline, fmt, topTorque } from "../lib/headline";
 import { lowestUsd, money } from "../lib/price";
+import WatchSignup from "./WatchSignup.astro";
 
 // the robot drawn: the first of these that has a plate
 const FIRST = ["unitree-g1", ...Object.keys(plates)];
@@ -52,6 +53,7 @@ const placed = [
     <p class="lede">
       <a href={ROBOTS}>{robots.length} robots</a>, <a href={ACTUATORS}>{actuators.length} actuators</a>, <a href={HANDS}>{hands.length} hands</a> and {parts.length} other parts, measured and compared, with a source for every value.
     </p>
+    <WatchSignup source="hero" />
   </div>
   {
     robot && plate && (

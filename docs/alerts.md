@@ -2,13 +2,14 @@
 
 A **Watch** button on every robot, actuator, part and vendor page, and **Watch this filter** on
 the robots, actuators and vendors tables, email a reader when what they watch changes in the
-change log (`data/history/`, see [history.md](history.md)). Email only, no account. What people
-watch is also demand data: what to read next, and who cares about what.
+change log (`data/history/`, see [history.md](history.md)). The front page's hero and About's
+watching section have a broader form: an email box and a chip per category of change (new
+robots, new actuators, …, price changes, availability), all on by default, which is a watch on
+everything. Email only, no account. What people watch is also demand data: what to read next,
+and who cares about what. The watch list is the site's only email list.
 
-**Status (2026-12-10): deployed in dry run.** The Worker, D1 database (`kinepedia-alerts`),
-sending domain and Turnstile widget exist, and the deploy workflow deploys `wrangler.watch.jsonc`
-with `DRY_RUN` `"1"`: every email is logged, none is sent. The UI only draws when the site is
-built with `PUBLIC_WATCH=1`, which production isn't yet. What's left is step 6 at the end.
+**Status: live since 2026-12-11** (`DRY_RUN` `"0"`, built with `PUBLIC_WATCH=1`). Category
+watches and the front-page form need one migration first: see [Migrations](#migrations).
 Workers Logs are on (`observability`), so the cron's summary line and each dry-run email can be
 read afterwards in the dashboard (Workers & Pages → kinepedia → Logs).
 
@@ -50,6 +51,25 @@ D1      worker/schema.sql
 | `vendor:<slug>` | events about the vendor and everything under it (its robots, actuators and hands) |
 | `part:<kind/id>` | robots' on-board events naming that part record (`chips[chips/jetson-orin-nx]`); parts log nothing of their own. An entry that names the part only as one of a buyer's options, or by a label not linked to the record, isn't caught |
 | `filter:<table>?<query>` | `robots`, `actuators`, `hands` or `vendors`: the table's address query (`type=humanoid&price_max=50000`, as `UrlFilters` writes it), matched against the feed's rows the way `FilterBar` matches them |
+| `all` | every event in the feed, of any kind (a kind added later is included) |
+| `cat:<a>,<b>` | events in those categories (below), written in `CATEGORIES` order. All seven is stored as `all` |
+
+#### Categories (`CATEGORIES`, `catOf` in worker/core.ts)
+
+Every event falls in exactly one, so the seven together are `all`. Only what the change log can
+tell apart: a new record is a `record-added` event of its kind, and prices and availability are
+field groups (`lib/changes` `fieldGroup`, carried on each feed event as `field`).
+
+| id | events | "and N more" links to |
+| --- | --- | --- |
+| `new-robots`, `new-actuators`, `new-hands`, `new-vendors` | `record-added` of that kind | `/changes/?kind=robot&type=new%20record` … |
+| `prices` | field group `price` (`prices[<url>]`, any kind) | `/changes/?field=price` |
+| `availability` | field group `availability` (`stock[<url>]`, a robot's `availability`): on sale, back in stock, sold out | `/changes/?field=availability` |
+| `other` ("Specs and other changes") | everything else: specs, on-board entries, supply chain, vendor facts, removals, a new record of a kind with no category | `/changes/` |
+
+Teleop gear isn't in the change log (`Kind` has no teleop), so there is no teleop category; add
+one when the log covers it. An address has **one** broad watch: confirming a new `all`/`cat:`
+watch retires the address's confirmed one (and its waiting lines). A pending one keeps its link.
 
 A filter target is checked before it is stored: set values must be ones some row has, the name
 box keeps only letters, digits and `- . +` (at most 40), and the whole target is at most 400
@@ -64,7 +84,10 @@ passed on. Filters on the four part tables aren't offered: parts have no events.
 
 ### Signup, confirm, stop
 
-- `POST /api/watch` (email, target, frequency, Turnstile token, honeypot `website`). It checks
+- `POST /api/watch` (email, target, frequency, Turnstile token, honeypot `website`, and `source`:
+  page, table, hero or about). The broad form sends no `target`: one `cat` field per ticked
+  category (and `cats=1`, so none ticked is "pick at least one"); the Worker builds `cat:…` or
+  `all` from them, so the form works without its script. It checks
   Turnstile, allows 10 signups an hour per network (a salted, daily-rotated hash of the IP, kept a
   day) and 3 confirm emails a day per address (counted on the address, whatever is asked), then
   stores the watch unconfirmed and sends the confirm email. The answer is the same whether the address or watch is new, so the form says
@@ -94,7 +117,12 @@ passed on. Filters on the four part tables aren't offered: parts have no events.
 
 A digest groups lines by watch, folds a record's supply-chain ("Graph") lines into one, carries
 at most 60 lines (the rest: "and N more" → /changes/), and has a stop link per watch and one
-for all. Plain text and simple HTML, no tracking pixels or tracked links.
+for all. A broad watch is summarized at send time (`summarize`), so a weekly digest counts the
+whole week: per category, a count ("Price changes (119 on 40 records)"), the five records
+changed most recently (a record's one change as its line, or "3 price changes"), and "and N
+more" linking to that category on /changes/. The whole 60-day feed at once (the worst case) is
+about 45 lines. A line a specific watch already shows in the same email isn't repeated under the
+broad one, which comes last. Plain text and simple HTML, no tracking pixels or tracked links.
 
 Keys are hashes of the log line itself, so `npm run history -- --forget` dropping other lines
 moves nothing; a feed event stays sendable for 60 days after its log date.
@@ -121,10 +149,37 @@ npx wrangler@4.86.0 dev --local -c wrangler.watch.jsonc --port 8787
 curl -X POST http://localhost:8787/api/dev/run   # the daily run, now
 ```
 
-`wrangler dev` never sends: with the binding local it logs each email, and `DRY_RUN=1` (the
-default in `wrangler.watch.jsonc`) logs before the binding is reached. The cron test route
+`wrangler dev` never sends: with the binding local it logs each email. `wrangler.watch.jsonc` has
+`DRY_RUN` `"0"` since going live, so put `DRY_RUN=1` in `.dev.vars` as well, which logs before the
+binding is reached. Build with the test site key (`.env.production` holds the real one):
+`PUBLIC_TURNSTILE_SITEKEY=1x00000000000000000000AA PUBLIC_WATCH=1 npx astro build`; rebuilding
+deletes `dist/` under a running `wrangler dev`, so start it again after. With the custom-domain
+route in the config, `wrangler dev` hands the Worker kinepedia.com URLs; add
+`--local-upstream localhost:8787` so `/api/dev/run` sees localhost. To try the worst case, set
+`state.seen` to `'[]'` locally and run again: every feed event arrives as new. The cron test route
 (`/__scheduled`) doesn't reach the Worker with assets in front, so `/api/dev/run` runs the same
 job; it answers only on localhost with `DEV_RUN=1`, which only `.dev.vars` sets.
+
+## Migrations
+
+`worker/schema.sql` is the whole schema for a new database. A live database gets changes as
+numbered files in `worker/migrations/`, additive only, each safe to apply before or after the
+Worker that uses it is deployed (a push to main deploys; the SQL is run by hand).
+
+| file | adds | Worker without it |
+| --- | --- | --- |
+| `0001_watch_source.sql` | `watches.source` (page, table, hero, about) | checks once per isolate (`pragma_table_info`) and leaves the column out; signups work the same |
+
+Apply (cam's go; read-only check first):
+
+```bash
+npx wrangler@4.86.0 d1 execute kinepedia-alerts --remote -c wrangler.watch.jsonc --command "SELECT name FROM pragma_table_info('watches')"
+npx wrangler@4.86.0 d1 execute kinepedia-alerts --remote -c wrangler.watch.jsonc --file worker/migrations/0001_watch_source.sql
+```
+
+Run it once: a second run fails with "duplicate column name: source" and changes nothing. A
+Worker isolate that started before the migration keeps leaving the column out until it is
+recycled (minutes to hours), so the first hero signups may have `source` NULL.
 
 ## Demand data
 
@@ -133,7 +188,15 @@ npx wrangler@4.86.0 d1 execute kinepedia-alerts --remote -c wrangler.watch.jsonc
   "SELECT target, label, count(*) AS watchers FROM watches WHERE confirmed_at IS NOT NULL AND removed_at IS NULL GROUP BY target ORDER BY watchers DESC LIMIT 50"
 ```
 
-Stopped watches keep their row (`removed_at`), so what people stopped caring about is there too.
+Which form brings people (after migration 0001):
+
+```bash
+npx wrangler@4.86.0 d1 execute kinepedia-alerts --remote -c wrangler.watch.jsonc --command \
+  "SELECT coalesce(source, '?') AS source, count(*) AS watches FROM watches WHERE confirmed_at IS NOT NULL AND removed_at IS NULL GROUP BY source"
+```
+
+Stopped watches keep their row (`removed_at`), so what people stopped caring about is there too;
+a broad watch replaced by a new choice of categories is one of those.
 Stopping every watch deletes the address and its rows.
 
 ## Limits to check before turning it on
@@ -143,6 +206,9 @@ with a statement per watch that has news, and per due address one read, one send
 signup and confirm parse the ~600 KB feed (cached per isolate for 5 minutes). Check the account's
 plan for CPU time per invocation, D1 queries per invocation and Email Service's daily quota.
 Hundreds of watchers fit; many thousands would want the digests fanned out through a Queue.
+A broad watch files every event it matches in one outbox row (~200 bytes a line): an ordinary day
+is a few KB, but the whole 60-day feed is ~350 KB, so a row near D1's 2 MB limit would take a
+very large logging week for a weekly `all` watcher.
 
 ## Turning it on (each step needs cam's go; 1–5 done 2026-12-10, 6 on the alerts-live branch)
 

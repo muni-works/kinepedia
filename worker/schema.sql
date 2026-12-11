@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS subscribers (
 CREATE TABLE IF NOT EXISTS watches (
   id INTEGER PRIMARY KEY,
   subscriber_id INTEGER NOT NULL REFERENCES subscribers(id) ON DELETE CASCADE,
-  target TEXT NOT NULL,                -- robot:unitree-g1, part:chips/jetson-orin-nx, filter:robots?type=humanoid&price_max=50000
+  target TEXT NOT NULL,                -- robot:unitree-g1, part:chips/jetson-orin-nx, filter:robots?type=humanoid&price_max=50000, all, cat:new-robots,prices
   label TEXT NOT NULL,
   href TEXT NOT NULL,
   frequency TEXT NOT NULL DEFAULT 'daily' CHECK (frequency IN ('daily', 'weekly')),  -- asked for at signup; becomes the address's on confirm
@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS watches (
   created_at TEXT NOT NULL,
   confirmed_at TEXT,
   removed_at TEXT,
+  source TEXT,                         -- where it was signed up: page, table, hero, about (worker/migrations/0001_watch_source.sql adds it to an older database)
   UNIQUE (subscriber_id, target)
 );
 CREATE INDEX IF NOT EXISTS watches_target ON watches(target);

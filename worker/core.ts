@@ -29,6 +29,8 @@ export type FeedEvent = {
   source?: string;
   /** "graph": a supply-chain line; an email folds a record's into one */
   group?: "graph";
+  /** the field group, as /changes/ filters it (lib/changes fieldGroup): record, spec, price, availability, … */
+  field?: string;
 };
 export type Feed = {
   latest: string;
@@ -49,11 +51,57 @@ export type Filter = { q: string; sets: Record<string, string[]>; ranges: Record
 
 export type Target =
   | { kind: "robot" | "actuator" | "hand" | "vendor" | "part"; id: string }
-  | { kind: "filter"; table: TableName; filter: Filter };
+  | { kind: "filter"; table: TableName; filter: Filter }
+  /** everything in the change log */
+  | { kind: "all" }
+  /** some categories of change (CATEGORIES), sorted, never all of them (that is "all") */
+  | { kind: "cat"; cats: Category[] };
 
-/** "robot:unitree-g1", "part:chips/jetson-orin-nx", "filter:robots?type=humanoid&price_max=50000" */
+/**
+ * The broad watches' categories. Together they cover every event exactly once (catOf), so all of
+ * them is the same watch as "all". Only what the change log can tell apart: a new record of a
+ * kind is a "record-added" event; prices and availability are field groups. Teleop gear isn't
+ * in the log, so it has no category.
+ */
+export const CATEGORIES = [
+  { id: "new-robots", label: "New robots", changes: "/changes/?kind=robot&type=new%20record" },
+  { id: "new-actuators", label: "New actuators", changes: "/changes/?kind=actuator&type=new%20record" },
+  { id: "new-hands", label: "New hands", changes: "/changes/?kind=hand&type=new%20record" },
+  { id: "new-vendors", label: "New vendors", changes: "/changes/?kind=vendor&type=new%20record" },
+  { id: "prices", label: "Price changes", changes: "/changes/?field=price" },
+  { id: "availability", label: "Availability", changes: "/changes/?field=availability" },
+  { id: "other", label: "Specs and other changes", changes: "/changes/" },
+] as const;
+export type Category = (typeof CATEGORIES)[number]["id"];
+const CAT = new Map(CATEGORIES.map((c) => [c.id as Category, c]));
+
+/** the one category an event falls in */
+export const catOf = (e: Pick<FeedEvent, "kind" | "type" | "field">): Category => {
+  if (e.type === "record-added") {
+    const c = `new-${e.kind}s` as Category;
+    return CAT.has(c) ? c : "other";
+  }
+  if (e.field === "price") return "prices";
+  if (e.field === "availability") return "availability";
+  return "other";
+};
+
+/** true for the watches on categories of change rather than on one thing */
+export const isBroad = (t: Target) => t.kind === "all" || t.kind === "cat";
+export const isBroadKey = (key: string) => key === "all" || key.startsWith("cat:");
+
+/** "robot:unitree-g1", "part:chips/jetson-orin-nx", "filter:robots?type=humanoid&price_max=50000", "all", "cat:new-robots,prices" */
 export const parseTarget = (raw: string, feed: Feed): Target | null => {
   if (raw.length > 400) return null;
+  if (raw.trim() === "all") return { kind: "all" };
+  const cats = raw.trim().match(/^cat:([a-z,-]+)$/);
+  if (cats) {
+    const ids = cats[1].split(",").filter(Boolean);
+    if (!ids.length || ids.some((c) => !CAT.has(c as Category))) return null;
+    const set = new Set(ids);
+    const sorted = CATEGORIES.map((c) => c.id as Category).filter((c) => set.has(c));
+    return sorted.length === CATEGORIES.length ? { kind: "all" } : { kind: "cat", cats: sorted };
+  }
   const m = raw.trim().match(/^(robot|actuator|hand|vendor|part|filter):(.+)$/);
   if (!m) return null;
   const [, kind, rest] = m;
@@ -89,6 +137,8 @@ export const parseTarget = (raw: string, feed: Feed): Target | null => {
 
 /** the one spelling of a target, so the same watch is never stored twice */
 export const targetKey = (t: Target, feed: Feed): string => {
+  if (t.kind === "all") return "all";
+  if (t.kind === "cat") return `cat:${t.cats.join(",")}`;
   if (t.kind !== "filter") return `${t.kind}:${t.id}`;
   const p = new URLSearchParams();
   if (t.filter.q) p.set("q", t.filter.q);
@@ -105,7 +155,11 @@ const num = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** what a watch is called in emails: "Unitree G1", "Robots: type humanoid, price at most 50,000 $" */
+const and = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+
 export const targetLabel = (t: Target, feed: Feed): string => {
+  if (t.kind === "all") return "Everything on Kinepedia";
+  if (t.kind === "cat") return `${and(t.cats.map((c, i) => (i ? CAT.get(c)!.label.toLowerCase() : CAT.get(c)!.label)))} on Kinepedia`;
   if (t.kind !== "filter") return feed.pages[`${t.kind}:${t.id}`]?.name ?? t.id;
   const parts: string[] = [];
   if (t.filter.q) parts.push(`“${t.filter.q}”`);
@@ -124,6 +178,8 @@ export const targetLabel = (t: Target, feed: Feed): string => {
 
 /** the watched page's address, path only */
 export const targetHref = (t: Target, feed: Feed): string => {
+  if (t.kind === "all") return "/changes/";
+  if (t.kind === "cat") return t.cats.length === 1 ? CAT.get(t.cats[0])!.changes : "/changes/";
   if (t.kind !== "filter") return feed.pages[`${t.kind}:${t.id}`]?.href ?? "/";
   const key = targetKey(t, feed);
   return `/${t.table}/?${key.split("?")[1]}`;
@@ -154,7 +210,7 @@ export const matching = (table: TableName, f: Filter, feed: Feed): string[] => f
 
 // ---------- what a watch is told ----------
 
-export type AlertItem = { date: string; name: string; href?: string; text: string; source?: string; group?: "graph" };
+export type AlertItem = { date: string; name: string; href?: string; text: string; source?: string; group?: "graph"; cat?: Category };
 
 const item = (e: FeedEvent): AlertItem => ({ date: e.date, name: e.name, href: e.href, text: e.text, source: e.source, ...(e.group && { group: e.group }) });
 
@@ -187,6 +243,10 @@ export const collect = (t: Target, events: FeedEvent[], feed: Feed, matched: str
   if (t.kind === "actuator") return { items: events.filter((e) => e.kind === "actuator" && e.row === t.id).map(item), matched: null };
   if (t.kind === "hand") return { items: events.filter((e) => e.kind === "hand" && e.row === t.id).map(item), matched: null };
   if (t.kind === "vendor") return { items: events.filter((e) => e.vendor === t.id).map(item), matched: null };
+  if (t.kind === "all" || t.kind === "cat") {
+    const want = t.kind === "cat" ? new Set<Category>(t.cats) : null;
+    return { items: events.flatMap((e) => (want && !want.has(catOf(e)) ? [] : [{ ...item(e), cat: catOf(e) }])), matched: null };
+  }
   if (t.kind !== "filter") return { items: events.filter((e) => e.part === t.id).map(item), matched: null };
   const now = matching(t.table, t.filter, feed);
   const inNow = new Set(now);
@@ -223,19 +283,21 @@ const shell = (title: string, inner: string, foot: string) =>
 export type Site = { url: string; name: string; steward: string };
 
 /** the one email a signup sends: nothing else goes to the address until its link is pressed */
-export const confirmMail = (o: { site: Site; to: string; label: string; href: string; frequency: Frequency; confirmUrl: string }): Mail => {
+export const confirmMail = (o: { site: Site; to: string; label: string; href: string; frequency: Frequency; confirmUrl: string; broad?: boolean }): Mail => {
   const page = abs(o.site.url, o.href);
   const how = o.frequency === "daily" ? "at most once a day" : "at most once a week";
+  // a broad watch is about kinds of change, not one thing that changes
+  const when = o.broad ? "about:" : "when this changes:";
   const text = [
     `Confirm your ${o.site.name} watch`,
     "",
-    `Someone, hopefully you, asked ${o.site.name} to email ${o.to} when this changes:`,
+    `Someone, hopefully you, asked ${o.site.name} to email ${o.to} ${when}`,
     `${o.label}`,
     page,
     "",
     `Confirm: ${o.confirmUrl}`,
     "",
-    `You'll get an email ${how}, only when something you watch changes. Nothing else.`,
+    `You'll get an email ${how}, only when ${o.broad ? "records change" : "something you watch changes"}. Nothing else.`,
     `If this wasn't you, ignore this email: without confirming, nothing more is sent and the address is deleted in 7 days.`,
     "",
     `${o.site.name}, stewarded by ${o.site.steward}. ${o.site.url}`,
@@ -243,34 +305,78 @@ export const confirmMail = (o: { site: Site; to: string; label: string; href: st
   const html = shell(
     `Confirm your ${o.site.name} watch`,
     `<h1 style="${STYLE.h}">Confirm your watch</h1>
-<p>Someone, hopefully you, asked ${esc(o.site.name)} to email ${esc(o.to)} when this changes:</p>
+<p>Someone, hopefully you, asked ${esc(o.site.name)} to email ${esc(o.to)} ${when}</p>
 <p><a style="${STYLE.a}" href="${esc(page)}">${esc(o.label)}</a></p>
 <p><a style="${STYLE.btn}" href="${esc(o.confirmUrl)}">Confirm</a></p>
-<p>You'll get an email ${how}, only when something you watch changes. Nothing else.</p>`,
+<p>You'll get an email ${how}, only when ${o.broad ? "records change" : "something you watch changes"}. Nothing else.</p>`,
     `If this wasn't you, ignore this email: without confirming, nothing more is sent and the address is deleted in 7 days.<br>${esc(o.site.name)}, stewarded by ${esc(o.site.steward)}.`,
   );
   return { to: o.to, subject: `Confirm your ${o.site.name} watch: ${o.label}`, text, html, headers: {} };
 };
 
-export type DigestGroup = { label: string; href: string; items: AlertItem[]; unsubscribeUrl: string };
+export type DigestGroup = { label: string; href: string; items: AlertItem[]; unsubscribeUrl: string; broad?: boolean };
+
+/** a broad watch's lines under one category: a few named, the rest counted, with a link to them all */
+export type Section = { label: string; href: string; total: number; records: number; lines: AlertItem[]; more: number };
+
+/** how many records (or lines) a section names before it counts the rest */
+export const SECTION_LINES = 5;
+
+/**
+ * A broad watch's lines, by category in CATEGORIES order. A new-record section names the records;
+ * the others give a record's one change as its line, or its count ("3 price changes") when it has
+ * several. Past SECTION_LINES records, "and N more" links to the category on /changes/, so a day
+ * that logs hundreds of events is still a short email.
+ */
+export const summarize = (items: AlertItem[]): Section[] =>
+  CATEGORIES.flatMap((c) => {
+    const mine = items.filter((i) => (i.cat ?? "other") === c.id);
+    if (!mine.length) return [];
+    const byRecord = new Map<string, AlertItem[]>();
+    for (const i of mine) byRecord.set(i.name, [...(byRecord.get(i.name) ?? []), i]);
+    const isNew = c.id.startsWith("new-");
+    const noun = c.id === "prices" ? "price changes" : c.id === "availability" ? "availability changes" : "changes";
+    // the records changed most recently first (the log is oldest first; sort is stable within a day)
+    const recent = [...byRecord.values()].sort((x, y) => y.at(-1)!.date.localeCompare(x.at(-1)!.date));
+    const lines = recent.slice(0, SECTION_LINES).map((list): AlertItem => {
+      const first = list[0];
+      if (isNew) return { ...first, text: "" };
+      if (list.length === 1) return first;
+      const graph = list.every((i) => i.group === "graph");
+      return { date: list.at(-1)!.date, name: first.name, href: first.href && graph ? `${first.href}#supply-chain` : first.href, text: graph ? `Supply chain: ${list.length} changes` : `${list.length} ${noun}` };
+    });
+    return [{ label: c.label, href: c.changes, total: mine.length, records: byRecord.size, lines, more: byRecord.size - lines.length }];
+  });
+
+/** the same line twice in one email (a watched robot's change, again under "Everything") is said once */
+const lineKey = (i: AlertItem) => `${i.date}|${i.name}|${i.text}`;
 
 /** the most lines one email carries; the rest are on /changes/ */
 export const MAX_ITEMS = 60;
 
 /** one email for one address: every watch with news, its lines, and a way out of each */
 export const digestMail = (o: { site: Site; to: string; frequency: Frequency; groups: DigestGroup[]; unsubscribeAllUrl: string }): Mail => {
-  const folded = o.groups.map((g) => ({ ...g, items: fold(g.items) }));
+  // what the specific watches already say isn't repeated under a broad one
+  const said = new Set(o.groups.filter((g) => !g.broad).flatMap((g) => g.items.map(lineKey)));
+  const deduped = o.groups.map((g) => (g.broad ? { ...g, items: g.items.filter((i) => !said.has(lineKey(i))) } : g)).filter((g) => g.items.length);
+  // the broad watch, summarized, after the specific ones
+  o = { ...o, groups: [...deduped.filter((g) => !g.broad), ...deduped.filter((g) => g.broad)] };
+  const folded = o.groups.map((g) => ({ ...g, items: g.broad ? g.items : fold(g.items) }));
   // the subject counts changes, not lines: a folded supply-chain line is many
   const total = o.groups.reduce((n, g) => n + g.items.length, 0);
   let room = MAX_ITEMS;
   const groups = folded.map((g) => {
+    // a broad watch's lines are summarized, so at most SECTION_LINES a category, outside the cap
+    if (g.broad) return { ...g, sections: summarize(g.items), items: [] as AlertItem[], more: 0 };
     const items = g.items.slice(0, Math.max(0, room));
     room -= items.length;
-    return { ...g, items, more: g.items.length - items.length };
+    return { ...g, sections: [] as Section[], items, more: g.items.length - items.length };
   });
   const changes = abs(o.site.url, "/changes/");
   const subject =
     o.groups.length === 1 ? `${o.groups[0].label}: ${total === 1 ? "1 change" : `${total} changes`}` : `${total === 1 ? "1 change" : `${total} changes`} to ${o.groups.length} things you watch on ${o.site.name}`;
+  const sectionHead = (s: Section) => `${s.label} (${s.total === s.records || s.label.startsWith("New") ? s.total : `${s.total} on ${s.records} records`})`;
+  const a = (href: string | undefined, text: string) => (href ? `<a style="${STYLE.a}" href="${esc(abs(o.site.url, href))}">${esc(text)}</a>` : esc(text));
   // under a record's own heading the record's name goes without saying
   const named = (g: DigestGroup, i: AlertItem) => i.name !== g.label;
   const line = (g: DigestGroup, i: AlertItem) => `${named(g, i) ? `${i.name}: ` : ""}${i.text}${i.source ? ` (source: ${i.source})` : ""}`;
@@ -282,6 +388,12 @@ export const digestMail = (o: { site: Site; to: string; frequency: Frequency; gr
       abs(o.site.url, g.href),
       ...g.items.map((i) => `  - ${line(g, i)}`),
       ...(g.more > 0 ? [`  - and ${g.more} more: ${changes}`] : []),
+      ...g.sections.flatMap((s) => [
+        `  ${sectionHead(s)}`,
+        // a summary line goes without its source address: the HTML part links it, and /changes/ has them all
+        ...s.lines.map((i) => `  - ${i.text ? `${i.name}: ${i.text}` : i.name}`),
+        ...(s.more > 0 ? [`  - and ${s.more} more: ${abs(o.site.url, s.href)}`] : []),
+      ]),
       `  Stop watching this: ${g.unsubscribeUrl}`,
       "",
     ]),
@@ -294,12 +406,19 @@ export const digestMail = (o: { site: Site; to: string; frequency: Frequency; gr
     groups
       .map(
         (g) => `<h2 style="${STYLE.h};font-size:22px;line-height:28px;margin-top:8px"><a style="${STYLE.a};text-decoration:none" href="${esc(abs(o.site.url, g.href))}">${esc(g.label)}</a></h2>
-<ul style="padding-left:18px;margin:8px 0">${g.items
+${g.items.length ? `<ul style="padding-left:18px;margin:8px 0">${g.items
           .map(
             (i) =>
               `<li style="margin:4px 0">${!named(g, i) ? "" : `${i.href ? `<a style="${STYLE.a}" href="${esc(abs(o.site.url, i.href))}">${esc(i.name)}</a>` : esc(i.name)}: `}${esc(i.text)}${i.source ? ` <a style="color:#655644" href="${esc(i.source)}">source</a>` : ""}</li>`,
           )
-          .join("")}${g.more > 0 ? `<li><a style="${STYLE.a}" href="${esc(changes)}">and ${g.more} more</a></li>` : ""}</ul>
+          .join("")}${g.more > 0 ? `<li><a style="${STYLE.a}" href="${esc(changes)}">and ${g.more} more</a></li>` : ""}</ul>` : ""}${g.sections
+          .map(
+            (s) => `<h3 style="${STYLE.lbl};margin:14px 0 0;font-size:13px">${a(s.href, sectionHead(s))}</h3>
+<ul style="padding-left:18px;margin:4px 0">${s.lines
+              .map((i) => `<li style="margin:4px 0">${a(i.href, i.name)}${i.text ? `: ${esc(i.text)}` : ""}${i.text && i.source ? ` <a style="color:#655644" href="${esc(i.source)}">source</a>` : ""}</li>`)
+              .join("")}${s.more > 0 ? `<li>${a(s.href, `and ${s.more} more`)}</li>` : ""}</ul>`,
+          )
+          .join("")}
 <div style="${STYLE.lbl}"><a style="color:#655644" href="${esc(g.unsubscribeUrl)}">Stop watching this</a></div>`,
       )
       .join(`<hr style="${STYLE.rule}">`),

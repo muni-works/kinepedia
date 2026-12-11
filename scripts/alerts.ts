@@ -5,12 +5,13 @@
 //   npm run alerts                                    sample watches, events of the latest logged day
 //   npm run alerts -- --since 2026-12-01              events on or after a day
 //   npm run alerts -- --watch robot:unitree-g1 --watch "filter:robots?type=humanoid&price_max=50000"
+//   npm run alerts -- --watch all --watch cat:new-robots,prices   the broad watches (the front page's form)
 //   npm run alerts -- --confirm                       also print each watch's confirm email
 //   npm run alerts -- --html                          print the HTML part too
 //   npm run alerts -- --frequency weekly --email someone@example.com
 import { readFileSync, existsSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { collect, confirmMail, digestMail, parseTarget, targetHref, targetKey, targetLabel, token, type DigestGroup, type Feed, type Frequency, type Mail } from "../worker/core.js";
+import { collect, confirmMail, digestMail, isBroad, parseTarget, targetHref, targetKey, targetLabel, token, type DigestGroup, type Feed, type Frequency, type Mail } from "../worker/core.js";
 
 const { values } = parseArgs({
   options: {
@@ -61,18 +62,18 @@ const groups: DigestGroup[] = [];
 for (const raw of watches) {
   const target = parseTarget(raw, feed);
   if (!target) {
-    console.error(`not a watch: ${raw} (robot:<slug>, actuator:<vendor/model>, vendor:<slug>, part:<kind/id>, filter:<robots|actuators|vendors>?<query>)`);
+    console.error(`not a watch: ${raw} (robot:<slug>, actuator:<vendor/model>, vendor:<slug>, part:<kind/id>, filter:<robots|actuators|hands|vendors>?<query>, all, cat:<new-robots,prices,…>)`);
     process.exitCode = 1;
     continue;
   }
   const label = targetLabel(target, feed);
   const href = targetHref(target, feed);
   const w = token("w");
-  if (values.confirm) print(confirmMail({ site, to: values.email!, label, href, frequency, confirmUrl: `${site.url}/api/confirm?t=${w}` }));
+  if (values.confirm) print(confirmMail({ site, to: values.email!, label, href, frequency, confirmUrl: `${site.url}/api/confirm?t=${w}`, broad: isBroad(target) }));
   // a filter compares with what it matched on the previous run; a dry run has none, so it shows changes only
   const { items } = collect(target, events, feed, null);
   console.log(`${targetKey(target, feed)} → ${items.length} lines`);
-  if (items.length) groups.push({ label, href, items, unsubscribeUrl: `${site.url}/api/stop?t=${w}` });
+  if (items.length) groups.push({ label, href, items, unsubscribeUrl: `${site.url}/api/stop?t=${w}`, broad: isBroad(target) });
 }
 if (groups.length) print(digestMail({ site, to: values.email!, frequency, groups, unsubscribeAllUrl: `${site.url}/api/stop?t=${token("s")}` }));
 else console.log("no watch has news in these events: no digest.");

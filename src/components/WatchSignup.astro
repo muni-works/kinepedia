@@ -1,0 +1,353 @@
+---
+// WatchSignup: the broad watch (docs/alerts.md): an email box and a checkbox per category of change
+// (worker/core.ts CATEGORIES), all ticked by default, which is a watch on everything. The front
+// page's hero and About's watching section draw it; a page's own Watch button is kit/Watch.astro.
+// Drawn only while the site is built with PUBLIC_WATCH=1, like Watch. The Worker builds the
+// target from the ticked "cat" boxes, so the form posts without its script too. The Turnstile
+// check loads when the form is first used, not with the page.
+//   <WatchSignup source="hero" />
+import { CATEGORIES } from "../../worker/core";
+
+interface Props {
+  /** which form it is, kept with the watch: hero or about */
+  source: "hero" | "about";
+}
+const { source } = Astro.props;
+const on = import.meta.env.PUBLIC_WATCH === "1";
+// Cloudflare's published test key (always passes) until the real one is set at build time
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || "1x00000000000000000000AA";
+const id = `watch-all-${source}`;
+---
+
+{
+  on && (
+    <form class:list={["ws", `ws-${source}`]} method="post" action="/api/watch" data-watch-all={JSON.stringify({ sitekey })}>
+      <label class="ws-q" for={`${id}-email`}>
+        Email me when records change
+      </label>
+      <div class="ws-fields" data-ws-fields>
+        <div class="ws-row">
+          <input class="k-in ws-email" id={`${id}-email`} type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@example.com" />
+          <button type="submit" class="k-btn k-ink">
+            Watch
+          </button>
+        </div>
+        {/* each box is a chip: ink when on, an outline when off; the input itself stays in place for keyboards and screen readers */}
+        <fieldset class="ws-cats">
+          <legend class="ws-sr">What to hear about</legend>
+          {/* no name: only the script reads it, to tick or clear the rest */}
+          <label class="ws-chip ws-all">
+            <input type="checkbox" checked data-ws-all />
+            <span>Everything</span>
+          </label>
+          <span class="ws-sep" aria-hidden="true" />
+          {CATEGORIES.map((c) => (
+            <label class="ws-chip">
+              <input type="checkbox" name="cat" value={c.id} checked />
+              <span>{c.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <fieldset class="ws-freq">
+          <legend class="ws-sr">How often</legend>
+          <span class="ws-lead" aria-hidden="true">At most</span>
+          <span class="ws-seg">
+            <label>
+              <input type="radio" name="frequency" value="weekly" checked />
+              <span>once a week</span>
+            </label>
+            <label>
+              <input type="radio" name="frequency" value="daily" />
+              <span>once a day</span>
+            </label>
+          </span>
+        </fieldset>
+        {/* tells the Worker this form had boxes, so none ticked gets "pick at least one" */}
+        <input type="hidden" name="cats" value="1" />
+        <input type="hidden" name="source" value={source} />
+        {/* people never see this; a bot that fills it is answered as if it worked */}
+        <div class="ws-hp" aria-hidden="true">
+          <label>
+            Website <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+        <div class="ws-ts" data-ws-turnstile />
+        <p class="ws-note">
+          One confirm email, then only what changed: no newsletter, nothing else. One click to stop. {source !== "about" && <a class="k-a" href="/about/#watching">How watching works</a>}
+        </p>
+      </div>
+      <p class="ws-msg" role="status" aria-live="polite" data-ws-msg />
+    </form>
+  )
+}
+
+<script>
+  type TS = { render: (el: HTMLElement, o: object) => string; reset: (id?: string) => void; getResponse: (id?: string) => string | undefined };
+  const w = window as unknown as { turnstile?: TS };
+
+  let loading: Promise<TS> | null = null;
+  const loadTurnstile = () =>
+    (loading ??= new Promise<TS>((done, fail) => {
+      if (w.turnstile) return done(w.turnstile);
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.onload = () => (w.turnstile ? done(w.turnstile) : fail(new Error("turnstile")));
+      s.onerror = () => fail(new Error("turnstile"));
+      document.head.append(s);
+    }));
+
+  document.querySelectorAll<HTMLFormElement>("[data-watch-all]").forEach((form) => {
+    const { sitekey } = JSON.parse(form.dataset.watchAll!) as { sitekey: string };
+    const fields = form.querySelector<HTMLElement>("[data-ws-fields]")!;
+    const msg = form.querySelector<HTMLElement>("[data-ws-msg]")!;
+    const box = form.querySelector<HTMLElement>("[data-ws-turnstile]")!;
+    const submit = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const all = form.querySelector<HTMLInputElement>("[data-ws-all]")!;
+    const cats = [...form.querySelectorAll<HTMLInputElement>("input[name=cat]")];
+
+    // "Everything" is every box: ticking it ticks them all, and it shows whether they all are
+    all.addEventListener("change", () => cats.forEach((c) => (c.checked = all.checked)));
+    const sync = () => {
+      const n = cats.filter((c) => c.checked).length;
+      all.checked = n === cats.length;
+      all.indeterminate = n > 0 && n < cats.length;
+    };
+    cats.forEach((c) => c.addEventListener("change", sync));
+
+    // the check loads when the form is first used; its token comes in a moment later
+    let widget: string | undefined;
+    let token: Promise<string> | null = null;
+    const check = () =>
+      (token ??= loadTurnstile().then(
+        (ts) =>
+          new Promise<string>((done) => {
+            widget = ts.render(box, { sitekey, size: "flexible", appearance: "interaction-only", theme: "auto", action: "watch-all", callback: done });
+          }),
+      ));
+    form.addEventListener("focusin", () => check().catch(() => (msg.textContent = "The check that you're a person couldn't load. A blocker may be stopping challenges.cloudflare.com.")), { once: true });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!cats.some((c) => c.checked)) {
+        msg.textContent = "Pick at least one kind of change to hear about.";
+        return;
+      }
+      submit.disabled = true;
+      msg.textContent = "Sending…";
+      try {
+        const data = new FormData(form);
+        // wait a little for the check if it hasn't answered yet; the Worker turns away a missing token
+        const t = await Promise.race([check(), new Promise<string>((done) => setTimeout(() => done(""), 8000))]);
+        if (!data.get("cf-turnstile-response")) data.set("cf-turnstile-response", t || (w.turnstile?.getResponse(widget) ?? ""));
+        const res = await fetch(form.action, { method: "POST", body: data, headers: { accept: "application/json" } });
+        const out = (await res.json()) as { ok: boolean; message: string };
+        msg.textContent = out.message;
+        if (out.ok) fields.hidden = true;
+        else if (widget !== undefined) {
+          w.turnstile?.reset(widget);
+          token = null;
+        }
+      } catch {
+        msg.textContent = "That didn't go through. Try again in a minute.";
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .ws {
+    max-width: 30rem;
+    font: 400 13px/20px var(--sans);
+    color: var(--text);
+  }
+  .ws-hero {
+    margin-top: clamp(22px, 3vw, 36px);
+  }
+  .ws-about {
+    margin: 4px 0 18px;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .ws-q {
+    display: block;
+    margin-bottom: 6px;
+    font: 500 11px/16px var(--mono);
+    color: var(--label);
+  }
+  .ws [hidden] {
+    display: none;
+  }
+  .ws-row {
+    display: flex;
+    gap: 8px;
+  }
+  .ws-email {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    font-size: 13px;
+  }
+  .ws-row .k-btn {
+    height: 32px;
+  }
+  .ws-email:focus-visible {
+    outline: 2px solid var(--sel);
+    outline-offset: 1px;
+  }
+  .ws fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  /* the real input sits under its chip, invisible but focusable and clickable */
+  .ws-chip,
+  .ws-seg label {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+  .ws-chip input,
+  .ws-seg input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .ws-chip span,
+  .ws-seg span {
+    display: inline-block;
+    padding: 3px 9px;
+    border: 1px solid var(--line-hi);
+    font: 500 12px/18px var(--mono);
+    color: var(--label);
+    white-space: nowrap;
+    transition:
+      color 120ms var(--ease),
+      border-color 120ms var(--ease),
+      background-color 120ms var(--ease);
+  }
+  /* a category chip: a small square that fills when it is on, the drawing-sheet way; off, it goes faint */
+  .ws-chip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface);
+  }
+  .ws-chip span::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: 1px solid currentColor;
+  }
+  .ws-chip input:checked + span {
+    border-color: var(--line-hi);
+    color: var(--text);
+  }
+  .ws-chip input:checked + span::before {
+    background: currentColor;
+  }
+  .ws-chip input:not(:checked) + span {
+    border-color: var(--line);
+    background: none;
+    color: var(--faint);
+  }
+  /* Everything, while only some are on: half a square */
+  .ws-chip input:indeterminate + span {
+    border-color: var(--text);
+    color: var(--text);
+  }
+  .ws-chip input:indeterminate + span::before {
+    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  }
+  /* the frequency switch: the chosen half filled with ink */
+  .ws-seg input:checked + span {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
+  }
+  /* orange only on hover and focus */
+  .ws-chip:hover span,
+  .ws-seg label:hover input:not(:checked) + span {
+    border-color: var(--sel) !important;
+    color: var(--sel) !important;
+  }
+  .ws-seg label:hover input:checked + span {
+    border-color: var(--sel);
+  }
+  .ws-chip input:focus-visible + span,
+  .ws-seg input:focus-visible + span {
+    outline: 2px solid var(--sel);
+    outline-offset: 2px;
+  }
+  .ws-sep {
+    width: 1px;
+    height: 16px;
+    margin: 0 2px;
+    background: var(--line-hi);
+  }
+  .ws-freq {
+    gap: 10px !important;
+  }
+  .ws-lead {
+    font: 500 11px/16px var(--mono);
+    color: var(--label);
+  }
+  /* weekly or daily: two chips joined into one switch */
+  .ws-seg {
+    display: inline-flex;
+  }
+  .ws-seg label + label span {
+    margin-left: -1px;
+  }
+  .ws-seg input:checked + span {
+    position: relative;
+    z-index: 1;
+  }
+  .ws-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ws-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ws-ts:not(:empty) {
+    margin-top: 10px;
+  }
+  .ws button[disabled] {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .ws-note {
+    margin: 8px 0 0;
+    font: 400 12px/18px var(--sans);
+    color: var(--faint);
+  }
+  .ws-note a {
+    color: var(--label);
+  }
+  .ws-msg:empty {
+    display: none;
+  }
+  .ws-msg {
+    margin: 8px 0 0;
+    font: 500 13px/20px var(--sans);
+  }
+</style>

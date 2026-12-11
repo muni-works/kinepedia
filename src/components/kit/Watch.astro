@@ -54,6 +54,7 @@ const id = `watch-${(target ?? table ?? "x").replace(/[^a-z0-9]+/gi, "-")}`;
             </label>
           </fieldset>
           <input type="hidden" name="target" value={target ?? ""} />
+          <input type="hidden" name="source" value={table ? "table" : "page"} />
           {/* people never see this; a bot that fills it is answered as if it worked */}
           <div class="k-watch-hp" aria-hidden="true">
             <label>
