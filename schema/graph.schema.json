@@ -5,31 +5,90 @@
   "description": "What one robot is made of: its components, who designs and supplies them, and where it is built. Every edge carries the page it came from and a quote in the source's own language.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "sources", "nodes", "edges"],
-  "oneOf": [{ "required": ["robot"] }, { "required": ["vendor"] }],
+  "required": [
+    "schema_version",
+    "sources",
+    "nodes",
+    "edges"
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "robot"
+      ]
+    },
+    {
+      "required": [
+        "vendor"
+      ]
+    }
+  ],
   "properties": {
-    "schema_version": { "const": 0 },
-    "robot": { "description": "The robot record this graph belongs to; the file sits at data/graph/<robot>.yaml.", "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" },
-    "vendor": { "description": "Instead of robot, in a maker's shared file (data/graph/<vendor>/_maker.yaml): the vendor whose robots draw on it. It holds sources, orgs, facilities and edges that carry applies_to; no components.", "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "schema_version": {
+      "const": 0
+    },
+    "robot": {
+      "description": "The robot record this graph belongs to; the file sits at data/graph/<robot>.yaml.",
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+    },
+    "vendor": {
+      "description": "Instead of robot, in a maker's shared file (data/graph/<vendor>/_maker.yaml): the vendor whose robots draw on it. It holds sources, orgs, facilities and edges that carry applies_to; no components.",
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
     "sources": {
       "type": "object",
       "minProperties": 1,
-      "propertyNames": { "pattern": "^[a-z0-9_]+$" },
+      "propertyNames": {
+        "pattern": "^[a-z0-9_]+$"
+      },
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["title", "url", "type", "retrieved"],
+        "required": [
+          "title",
+          "url",
+          "type",
+          "retrieved"
+        ],
         "properties": {
-          "title": { "type": "string", "minLength": 1 },
-          "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
-          "page": { "description": "The page a reader opens, when url is the file behind it.", "type": "string", "format": "uri", "pattern": "^https?://" },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "page": {
+            "description": "The page a reader opens, when url is the file behind it.",
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
           "type": {
             "description": "maker: the robot maker's own pages, documents and code. filing: a document lodged with a regulator, exchange or customs authority, or a part's datasheet. The grade of an edge follows from this.",
-            "enum": ["maker", "filing"]
+            "enum": [
+              "maker",
+              "filing"
+            ]
           },
-          "extraction": { "enum": ["text", "image"] },
-          "published": { "type": "string", "format": "date" },
-          "retrieved": { "type": "string", "format": "date" }
+          "extraction": {
+            "enum": [
+              "text",
+              "image"
+            ]
+          },
+          "published": {
+            "type": "string",
+            "format": "date"
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          }
         }
       }
     },
@@ -38,29 +97,101 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "kind", "name"],
+        "required": [
+          "id",
+          "kind",
+          "name"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "not": { "const": "robot" } },
-          "kind": { "enum": ["component", "org", "facility"] },
-          "name": { "description": "A component: our plain name for it. An org: the name as its source prints it, in the source's script.", "type": "string", "minLength": 1 },
-          "gloss": { "description": "An org's name in Latin letters, ours, for readers; never a claim that it is another company.", "type": "string" },
-          "group": { "description": "Component only: where it sits on the robot.", "enum": ["joints", "power", "computing", "sensing", "body"] },
-          "parts": { "description": "Component only: the on-board parts of the robot record that are this component (ids under data/parts).", "type": "array", "items": { "type": "string", "pattern": "^(chips|sensors|models|software)/[a-z0-9-]+$" }, "uniqueItems": true },
-          "note": { "type": "string" },
-          "vendor": { "description": "Org only: its vendor record's slug, when it has one.", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-          "place": { "description": "A facility: its city, a key of data/places.yaml. An org: where the company says it is, with place_source; never read off its name.", "type": "string" },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "not": {
+              "const": "robot"
+            }
+          },
+          "kind": {
+            "enum": [
+              "component",
+              "org",
+              "facility"
+            ]
+          },
+          "name": {
+            "description": "A component: our plain name for it. An org: the name as its source prints it, in the source's script.",
+            "type": "string",
+            "minLength": 1
+          },
+          "gloss": {
+            "description": "An org's name in Latin letters, ours, for readers; never a claim that it is another company.",
+            "type": "string"
+          },
+          "group": {
+            "description": "Component only: where it sits on the robot.",
+            "enum": [
+              "joints",
+              "power",
+              "computing",
+              "sensing",
+              "body"
+            ]
+          },
+          "parts": {
+            "description": "Component only: the on-board parts of the robot record that are this component (ids under data/parts).",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(chips|sensors|models|software)/[a-z0-9-]+$"
+            },
+            "uniqueItems": true
+          },
+          "within": {
+            "description": "Component only: the component it is a part of (e.g. a chip on the circuit boards), by id. The figure draws it under that component instead of as a part of the robot on its own.",
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "note": {
+            "type": "string"
+          },
+          "vendor": {
+            "description": "Org only: its vendor record's slug, when it has one.",
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "place": {
+            "description": "A facility: its city, a key of data/places.yaml. An org: where the company says it is, with place_source; never read off its name.",
+            "type": "string"
+          },
           "place_source": {
             "description": "Org only: the page that says where the company is, with the words that say it. Required with an org's place.",
             "type": "object",
             "additionalProperties": false,
-            "required": ["url", "quote", "retrieved"],
+            "required": [
+              "url",
+              "quote",
+              "retrieved"
+            ],
             "properties": {
-              "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
-              "quote": { "description": "Word for word, in the page's language.", "type": "string", "minLength": 1 },
-              "retrieved": { "type": "string", "format": "date" }
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://"
+              },
+              "quote": {
+                "description": "Word for word, in the page's language.",
+                "type": "string",
+                "minLength": 1
+              },
+              "retrieved": {
+                "type": "string",
+                "format": "date"
+              }
             }
           },
-          "use": { "description": "Facility only: what is done there, in a few words.", "type": "string" }
+          "use": {
+            "description": "Facility only: what is done there, in a few words.",
+            "type": "string"
+          }
         }
       }
     },
@@ -69,22 +200,76 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["from", "relation", "says", "scope", "source", "quote"],
+        "required": [
+          "from",
+          "relation",
+          "says",
+          "scope",
+          "source",
+          "quote"
+        ],
         "properties": {
-          "from": { "description": "A node id, or \"robot\" for the robot itself.", "type": "string" },
+          "from": {
+            "description": "A node id, or \"robot\" for the robot itself.",
+            "type": "string"
+          },
           "relation": {
             "description": "contains: robot to component. designed_by, supplied_by, processed_by: component to org. bought_in: a component bought as a finished part from a seller the source does not name (no `to`). made_at: robot to facility. alternate_for: component to component. supplies: org to \"maker\", for a supplier whose source names what it sells but not a part of any robot; only in a maker's shared file.",
-            "enum": ["contains", "designed_by", "supplied_by", "processed_by", "bought_in", "made_at", "alternate_for", "supplies"]
+            "enum": [
+              "contains",
+              "designed_by",
+              "supplied_by",
+              "processed_by",
+              "bought_in",
+              "made_at",
+              "alternate_for",
+              "supplies"
+            ]
           },
-          "to": { "description": "A node id; \"maker\" for a `supplies` edge.", "type": "string" },
-          "says": { "description": "What the quote says, in plain English and no more than it says.", "type": "string", "minLength": 1 },
-          "scope": { "description": "What the source is speaking about: this model, several models it names (series: only in a maker's shared file, where applies_to lists them), the maker's line of this type of robot, or the whole company.", "enum": ["model", "series", "line", "company"] },
-          "period": { "description": "The time the source covers, when it covers one.", "type": "string" },
-          "grade": { "description": "Only to mark an edge inferred (reasoned from sources, stated by none). Stated and documented follow from the source type. Inferred edges are not published under data/.", "enum": ["inferred"] },
-          "source": { "type": "string" },
-          "at": { "description": "Where in the source: a page number as printed, or on a web page the heading the quote sits under.", "type": "string" },
-          "column": { "description": "For a quote from a table that compares versions: the column it was read from, as headed.", "type": "string" },
-          "quote": { "description": "Word for word, in the source's language. Separate cells of one table row with \" ... \".", "type": "string", "minLength": 1 },
+          "to": {
+            "description": "A node id; \"maker\" for a `supplies` edge.",
+            "type": "string"
+          },
+          "says": {
+            "description": "What the quote says, in plain English and no more than it says.",
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "description": "What the source is speaking about: this model, several models it names (series: only in a maker's shared file, where applies_to lists them), the maker's line of this type of robot, or the whole company.",
+            "enum": [
+              "model",
+              "series",
+              "line",
+              "company"
+            ]
+          },
+          "period": {
+            "description": "The time the source covers, when it covers one.",
+            "type": "string"
+          },
+          "grade": {
+            "description": "Only to mark an edge inferred (reasoned from sources, stated by none). Stated and documented follow from the source type. Inferred edges are not published under data/.",
+            "enum": [
+              "inferred"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "at": {
+            "description": "Where in the source: a page number as printed, or on a web page the heading the quote sits under.",
+            "type": "string"
+          },
+          "column": {
+            "description": "For a quote from a table that compares versions: the column it was read from, as headed.",
+            "type": "string"
+          },
+          "quote": {
+            "description": "Word for word, in the source's language. Separate cells of one table row with \" ... \".",
+            "type": "string",
+            "minLength": 1
+          },
           "more": {
             "description": "Further rows of the same source that say the same thing for another period (a supplier listed year by year). Each is checked like `quote`; together with it they should cover `period`.",
             "type": "array",
@@ -92,12 +277,36 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["quote"],
-              "properties": { "period": { "type": "string" }, "at": { "type": "string" }, "quote": { "type": "string", "minLength": 1 } }
+              "required": [
+                "quote"
+              ],
+              "properties": {
+                "period": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
             }
           },
-          "note": { "type": "string" },
-          "applies_to": { "description": "Only in a maker's shared file, and required there: the robots this edge is entered for. Each has a graph file of its own with the component the edge starts from, and the quote must hold for every one of them.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" } }
+          "note": {
+            "type": "string"
+          },
+          "applies_to": {
+            "description": "Only in a maker's shared file, and required there: the robots this edge is entered for. Each has a graph file of its own with the component the edge starts from, and the quote must hold for every one of them.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+            }
+          }
         }
       }
     }

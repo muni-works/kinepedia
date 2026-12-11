@@ -14,6 +14,8 @@ export type GraphNode = {
   id: string;
   kind: "component" | "org" | "facility";
   name: string;
+  /** component only: the component it is a part of; drawn under it */
+  within?: string;
   gloss?: string;
   group?: Group;
   parts?: string[];
@@ -67,7 +69,7 @@ export type Entry = {
   /** ours, not the source's: what the source leaves out */
   note?: string;
 };
-export type ComponentRow = { id: string; name: string; note?: string; is: Entry[]; design: Entry[]; supply: Entry[] };
+export type ComponentRow = { id: string; name: string; note?: string; within?: string; is: Entry[]; design: Entry[]; supply: Entry[] };
 export type FigureNode = { id: string; label: string; sub?: string; x: number; y: number; href?: string };
 /** a link's line: its grade, or "in" for a part's place in the robot */
 export type FigureLink = { from: string; to: string; grade: Grade | "in"; d: string };
@@ -77,7 +79,7 @@ export type GraphView = {
   /** companies a source lists as supplying the maker, where it names what they sell but no part of a robot */
   others: Entry[];
   sources: { letter: string; title: string; href: string; meta: string }[];
-  figure: { w: number; h: number; robotY: number; orgs: FigureNode[]; parts: (FigureNode & { group?: string })[]; links: FigureLink[]; unnamed: FigureNode[] };
+  figure: { w: number; h: number; robotY: number; orgs: FigureNode[]; parts: (FigureNode & { group?: string; within?: string })[]; links: FigureLink[]; unnamed: FigureNode[] };
   counts: { named: number; components: number };
 };
 
@@ -146,6 +148,7 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
       id: n.id,
       name: n.name,
       note: n.note,
+      within: n.within && components.some((c) => c.id === n.within) ? n.within : undefined,
       is: [...g.edges.filter((e) => e.relation === "contains" && e.to === n.id).map(entry), ...fromRecord(n.parts ?? [])],
       design: out.filter((e) => e.relation === "designed_by" || e.relation === "bought_in").map(entry),
       supply: out.filter((e) => e.relation === "supplied_by" || e.relation === "processed_by").map(entry),
@@ -164,7 +167,12 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
         supply: [],
       }
     : null;
-  const groups = GROUPS.map(({ key, label }) => ({ label, rows: [...(key === "joints" && actuators ? [actuators] : []), ...components.filter((n) => n.group === key).map(row)] })).filter((x) => x.rows.length);
+  // a part within another follows it (a chip under the circuit boards it sits on)
+  const nest = (rows: ComponentRow[]) => {
+    const top = rows.filter((r) => !r.within || !rows.some((x) => x.id === r.within));
+    return top.flatMap((r) => [r, ...rows.filter((x) => x.within === r.id)]);
+  };
+  const groups = GROUPS.map(({ key, label }) => ({ label, rows: nest([...(key === "joints" && actuators ? [actuators] : []), ...components.filter((n) => n.group === key).map(row)]) })).filter((x) => x.rows.length);
 
   const built = g.edges
     .filter((e) => e.relation === "made_at")
@@ -193,13 +201,15 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
   const GAP = 14;
   const W = 960;
   const X = { org: 300, partL: 400, partR: 600, robot: 760 };
+  // a part within another sits this far in, under it, joined to it rather than to the robot
+  const INDENT = 18;
   let y = 20;
   const partY = new Map<string, number>();
   const parts: GraphView["figure"]["parts"] = [];
   for (const grp of groups) {
     for (const r of grp.rows) {
       partY.set(r.id, y);
-      parts.push({ id: r.id, label: r.name, x: X.partL, y, group: r === grp.rows[0] ? grp.label : undefined });
+      parts.push({ id: r.id, label: r.name, x: r.within ? X.partL + INDENT : X.partL, y, group: r === grp.rows[0] ? grp.label : undefined, within: r.within });
       y += ROW;
     }
     y += GAP;
@@ -274,7 +284,12 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
   const curve = (x1: number, y1: number, x2: number, y2: number) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
   const links: FigureLink[] = lefts.flatMap((l) => l.to.map((t) => ({ from: l.id, to: t.part, grade: t.grade, d: curve(X.org + 8, leftY.get(l.id)!, X.partL, partY.get(t.part)!) })));
   const robotY = partsH / 2;
-  for (const p of parts) links.push({ from: p.id, to: "robot", grade: "in", d: curve(X.partR, p.y, X.robot, robotY) });
+  for (const p of parts)
+    links.push(
+      p.within
+        ? { from: p.id, to: p.within, grade: "in", d: `M${X.partL + INDENT / 2},${partY.get(p.within)! + 11}V${p.y}H${p.x}` }
+        : { from: p.id, to: "robot", grade: "in", d: curve(X.partR, p.y, X.robot, robotY) },
+    );
 
   const figNode = (l: Left): FigureNode => ({ id: l.id, label: l.label, sub: l.sub, x: X.org, y: leftY.get(l.id)!, href: l.href });
   return {

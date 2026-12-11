@@ -25,8 +25,12 @@ const cols: { key: "is" | "design" | "supply"; label: string }[] = [
 ];
 // the left column, named and unnamed together, top to bottom, so Tab walks it as it is drawn
 const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unnamed.map((o) => ({ ...o, unnamed: true }))].sort((a, b) => a.y - b.y) : [];
-// a part's box is 200 wide: about 26 characters of the label fit; longer ones end in … (the full name is its title)
-const fit = (s: string) => (s.length > 26 ? `${s.slice(0, 25).trimEnd()}…` : s);
+// a part's box is 200 wide (less when drawn within another): about one character per 7.6 px of it
+// fits; longer labels end in … (the full name is its title)
+const fit = (s: string, w: number) => {
+  const n = Math.floor((w - 20) / 6.9);
+  return s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s;
+};
 ---
 
 {
@@ -59,10 +63,10 @@ const fit = (s: string) => (s.length > 26 ? `${s.slice(0, 25).trimEnd()}…` : s
               </g>
             ))}
             {f.parts.map((p) => (
-              <g class="node part" data-id={p.id} tabindex="0">
-                <rect x={p.x} y={p.y - 11} width="200" height="22" />
+              <g class:list={["node part", { within: p.within }]} data-id={p.id} tabindex="0">
+                <rect x={p.x} y={p.y - 11} width={600 - p.x} height="22" />
                 <title>{p.label}</title>
-                <text x={p.x + 10} y={p.y} dominant-baseline="central">{fit(p.label)}</text>
+                <text x={p.x + 10} y={p.y} dominant-baseline="central">{fit(p.label, 600 - p.x)}</text>
               </g>
             ))}
             <g class="node robot" data-id="robot" tabindex="0">
