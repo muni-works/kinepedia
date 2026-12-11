@@ -147,8 +147,11 @@ export const listings = (rec: Priced & { id?: string }) => {
 
 export type Version = { label: string; href: string; price: string | null; stock: string; current: boolean };
 
-/** the plain model first, then variants with their numbers read as numbers: Gen 2 before Gen 10 */
-const byVariant = (a: Versioned, b: Versioned) => (a.variant ?? "").localeCompare(b.variant ?? "", "en", { numeric: true });
+/** generations in order: the plain model, then variants named for a year (Apollo 2023, the first
+ *  Apollo), then the rest with their numbers read as numbers (Gen 2 before Gen 10, so before Apollo 2) */
+const yearLed = (v?: string | null) => (v == null ? 0 : /^(19|20)\d\d\b/.test(v) ? 1 : 2);
+const byVariant = (a: Versioned, b: Versioned) =>
+  yearLed(a.variant) - yearLed(b.variant) || (a.variant ?? "").localeCompare(b.variant ?? "", "en", { numeric: true });
 type Versioned ={ model: string; vendor: string; variant?: string | null; prices?: Price[] };
 const versionsOf = <R extends Versioned>(me: R, all: R[], href: (r: R) => string, { unpriced = false } = {}): Version[] => {
   const sib = all.filter((r) => r.vendor === me.vendor && r.model === me.model);
