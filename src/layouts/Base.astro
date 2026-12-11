@@ -355,7 +355,8 @@ import HoverCard from "../components/HoverCard.astro";
   /* Pilot Light at night: the same system on a warm near-black ground, not an inversion. Ink is
      paper-toned and the orange stays for focus and hover. --stage is the light paper that studio
      shots on white stand on: multiplied into a dark ground they would go black, so every frame
-     that blends one takes var(--stage, <its light colour>), which leaves the light theme as it was. */
+     that blends one takes var(--stage, <its light colour>), which leaves the light theme as it was;
+     frames of whole photos take filter: var(--photo-dim, none) the same way. */
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #15110c;
@@ -372,6 +373,9 @@ import HoverCard from "../components/HoverCard.astro";
       --info: #5fb3cc;
       --good: #6fb57f;
       --stage: #d6cdbd;
+      /* a photo drawn whole (not blended) is dimmed with its frame and edge-colour backdrop, so a
+         white ground sits near the stage's tone instead of glaring */
+      --photo-dim: brightness(0.84);
     }
     /* things drawn on the stage (the 3D viewer's loader and status) take the light theme's ink */
     .k-on-stage {

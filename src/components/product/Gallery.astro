@@ -138,6 +138,9 @@ const shots: Shot[] = [
   .thumb:has(> img.studio) {
     background: var(--stage, var(--surface));
   }
+  .thumb > img:not(.studio) {
+    filter: var(--photo-dim, none);
+  }
   /* studio photos are white squares; multiply sinks the white into the paper */
   .studio {
     width: 100%;

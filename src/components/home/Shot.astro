@@ -39,6 +39,9 @@ const style = [`aspect-ratio:${ratio.toFixed(4)}`, ground && `background:${groun
     height: 100%;
     object-fit: contain;
   }
+  .shot:not(.white) {
+    filter: var(--photo-dim, none);
+  }
   /* a scene fills the frame, cropped at the edges */
   .shot.cover img {
     object-fit: cover;

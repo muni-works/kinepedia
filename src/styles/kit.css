@@ -665,6 +665,9 @@ table.k-table .n a {
 .k-tn.studio {
   background: var(--stage, var(--raised));
 }
+.k-tn:not(.studio):not(.none) {
+  filter: var(--photo-dim, none);
+}
 .k-tn.studio img {
   box-sizing: border-box;
   padding: calc(var(--tn) / 12);
@@ -935,6 +938,9 @@ table.k-table tr[hidden] {
 /* a stage holding a blended photo: light paper in the dark theme (--stage), the card's own in light */
 .k-pv-stage:has(> .k-pv-photo:not(.photo):not([hidden])) {
   background: var(--stage, transparent);
+}
+.k-pv-stage:has(> .k-pv-photo.photo:not([hidden])) {
+  filter: var(--photo-dim, none);
 }
 /* studio photo; multiply drops its white into the card */
 .k-pv-photo {
