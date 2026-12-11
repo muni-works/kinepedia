@@ -1,0 +1,311 @@
+[
+  {
+    "vendor": "ZeroErr",
+    "vendor_url": "https://www.zeroerr.com/",
+    "actuators": [
+      {
+        "model": "eRob 70 I",
+        "variant": "1:100 (14-100)",
+        "product_url": "https://www.zeroerr.com/rotary_actuators/erob70i",
+        "transmission_type": "harmonic",
+        "protocols": [
+          "EtherCAT",
+          "CANopen",
+          "Modbus"
+        ],
+        "notes": "zeroerr.com product pages render no spec table in page text; specs per ratio come from reseller rcdrone.top table (columns 14-50/80/100/120; ratio 100 = third value). Mass/length for the v5 hardware (ratios 100/120) without brake. Vendor listing page gives OD/length only. Strain wave gear stated by \"Strain Wave Gear Ratio\" table heading.",
+        "facts": [
+          {
+            "vendor_term": "Rated torque (Nm)",
+            "value": 10,
+            "unit": "Nm",
+            "conditions": "ratio 100 (third of 50/80/100/120 columns)",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "Rated torque (Nm) 7 10 10 10"
+          },
+          {
+            "vendor_term": "Peak torque for start and stop (Nm)",
+            "value": 36,
+            "unit": "Nm",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "Peak torque for start and stop (Nm) 23 30 36 36"
+          },
+          {
+            "vendor_term": "Permissible maximum value at average load torque (Nm)",
+            "value": 14,
+            "unit": "Nm",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "Permissible maximum value at average load torque (Nm) 9 14 14 14"
+          },
+          {
+            "vendor_term": "Permissible maximum momentary torque (Nm)",
+            "value": 70,
+            "unit": "Nm",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "Permissible maximum momentary torque (Nm) 46 61 70 70"
+          },
+          {
+            "vendor_term": "Maximum output rotational speed (RPM)",
+            "value": 30,
+            "unit": "RPM",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "Maximum output rotational speed (RPM) 60 37.5 30 25"
+          },
+          {
+            "vendor_term": "Motor power (W)",
+            "value": 100,
+            "unit": "W",
+            "conditions": "",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "Motor power (W) 100 100 100 100"
+          },
+          {
+            "vendor_term": "Power input voltage (V)",
+            "value": 48,
+            "unit": "V",
+            "conditions": "stated as \"48 V (±10%)\"",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "Power input voltage (V) 48 V (±10%)"
+          },
+          {
+            "vendor_term": "Hollow bore diameter",
+            "value": "18",
+            "unit": "mm",
+            "conditions": "",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "Hollow bore diameter 18 mm"
+          },
+          {
+            "vendor_term": "Total mass, without brake (kg)",
+            "value": 0.82,
+            "unit": "kg",
+            "conditions": "v5 hardware (14-100/14-120)",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "Total mass, without brake (kg) 0.87 0.82"
+          },
+          {
+            "vendor_term": "OD × length, without brake (mm)",
+            "value": "Φ70 × 71",
+            "unit": "mm",
+            "conditions": "v5 hardware (14-100/14-120)",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "OD × length, without brake (mm) Φ70 × 75.3 Φ70 × 71"
+          },
+          {
+            "vendor_term": "Output-side Encoder Resolution",
+            "value": "19/20",
+            "unit": "bit",
+            "conditions": "",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "Output-side Encoder Resolution: 19/20 bit"
+          },
+          {
+            "vendor_term": "Transmission",
+            "value": "Strain wave gear",
+            "unit": "",
+            "conditions": "",
+            "url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+            "source_type": "reseller",
+            "quote": "Performance by Strain Wave Gear Ratio"
+          }
+        ]
+      },
+      {
+        "model": "eRob 80 I",
+        "variant": "1:100 (17-100)",
+        "product_url": "https://www.zeroerr.com/rotary_actuators/erob80i",
+        "transmission_type": "harmonic",
+        "protocols": [
+          "EtherCAT",
+          "CANopen",
+          "Modbus"
+        ],
+        "notes": "Specs from reseller rcdrone.top table (columns 17-50/80/100/120; ratio 100 = third value); zeroerr.com page has no spec text. Weight 1.03 kg is listed once for the family. Vendor listing gives 1.09 kg for eRob 80 I (probably with brake), kept as second fact.",
+        "facts": [
+          {
+            "vendor_term": "Rated torque (Nm)",
+            "value": 31,
+            "unit": "Nm",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-80-i-motor",
+            "source_type": "reseller",
+            "quote": "Rated torque (Nm) 21 29 31 31"
+          },
+          {
+            "vendor_term": "Peak torque for start and stop (Nm)",
+            "value": 70,
+            "unit": "Nm",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-80-i-motor",
+            "source_type": "reseller",
+            "quote": "Peak torque for start and stop (Nm) 44 56 70 70"
+          },
+          {
+            "vendor_term": "Permissible max. value at average load torque (Nm)",
+            "value": 51,
+            "unit": "Nm",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-80-i-motor",
+            "source_type": "reseller",
+            "quote": "Permissible max. value at average load torque (Nm) 34 35 51 51"
+          },
+          {
+            "vendor_term": "Permissible maximum momentary torque (Nm)",
+            "value": 143,
+            "unit": "Nm",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-80-i-motor",
+            "source_type": "reseller",
+            "quote": "Permissible maximum momentary torque (Nm) 91 113 143 112"
+          },
+          {
+            "vendor_term": "Max. output rotational speed (RPM)",
+            "value": 30,
+            "unit": "RPM",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-80-i-motor",
+            "source_type": "reseller",
+            "quote": "Max. output rotational speed (RPM) 60 37.5 30 25"
+          },
+          {
+            "vendor_term": "Motor power (W)",
+            "value": 126,
+            "unit": "W",
+            "conditions": "",
+            "url": "https://rcdrone.top/products/zeroerr-erob-80-i-motor",
+            "source_type": "reseller",
+            "quote": "Motor power (W) 126"
+          },
+          {
+            "vendor_term": "Power input voltage (V)",
+            "value": 48,
+            "unit": "V",
+            "conditions": "stated as \"48 V (±10%)\"",
+            "url": "https://rcdrone.top/products/zeroerr-erob-80-i-motor",
+            "source_type": "reseller",
+            "quote": "Power input voltage (V) 48 V (±10%)"
+          },
+          {
+            "vendor_term": "Outer diameter × length",
+            "value": "80 × 64.2",
+            "unit": "mm",
+            "conditions": "",
+            "url": "https://rcdrone.top/products/zeroerr-erob-80-i-motor",
+            "source_type": "reseller",
+            "quote": "Outer diameter × length 80 × 64.2 mm"
+          },
+          {
+            "vendor_term": "Weight (kg)",
+            "value": 1.03,
+            "unit": "kg",
+            "conditions": "",
+            "url": "https://rcdrone.top/products/zeroerr-erob-80-i-motor",
+            "source_type": "reseller",
+            "quote": "Weight (kg) 1.03"
+          },
+          {
+            "vendor_term": "Weight",
+            "value": 1.09,
+            "unit": "kg",
+            "conditions": "eRob 80 I listing",
+            "url": "https://www.zeroerr.com/rotary_actuators",
+            "source_type": "vendor",
+            "quote": "eRob 80 I OD 80mm Length 64.2mm Weight 1.09kg Max.Speed 60RPM"
+          }
+        ]
+      },
+      {
+        "model": "eRob 110 I",
+        "variant": "1:100 (25-100)",
+        "product_url": "https://www.zeroerr.com/rotary_actuators/erob110i",
+        "transmission_type": "harmonic",
+        "protocols": [
+          "EtherCAT",
+          "CANopen",
+          "Modbus"
+        ],
+        "notes": "Specs from reseller rcdrone.top table (columns 25-50/80/100; ratio 100 = third value); zeroerr.com page has no spec text.",
+        "facts": [
+          {
+            "vendor_term": "Rated torque(Nm)",
+            "value": 87,
+            "unit": "Nm",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-110-i-motor",
+            "source_type": "reseller",
+            "quote": "Rated torque(Nm) 51 82 87"
+          },
+          {
+            "vendor_term": "Peak torque for start and stop(Nm)",
+            "value": 204,
+            "unit": "Nm",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-110-i-motor",
+            "source_type": "reseller",
+            "quote": "Peak torque for start and stop(Nm) 127 178 204"
+          },
+          {
+            "vendor_term": "Permissible max.value at average load torque(Nm)",
+            "value": 140,
+            "unit": "Nm",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-110-i-motor",
+            "source_type": "reseller",
+            "quote": "Permissible max.value at average load torque(Nm) 72 113 140"
+          },
+          {
+            "vendor_term": "Permissible maximum momentary torque(Nm)",
+            "value": 369,
+            "unit": "Nm",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-110-i-motor",
+            "source_type": "reseller",
+            "quote": "Permissible maximum momentary torque(Nm) 242 332 369"
+          },
+          {
+            "vendor_term": "Max. output rotational speed(RPM)",
+            "value": 30,
+            "unit": "RPM",
+            "conditions": "ratio 100",
+            "url": "https://rcdrone.top/products/zeroerr-erob-110-i-motor",
+            "source_type": "reseller",
+            "quote": "Max. output rotational speed(RPM) 60 37.5 30"
+          },
+          {
+            "vendor_term": "Motor power(W)",
+            "value": 723,
+            "unit": "W",
+            "conditions": "",
+            "url": "https://rcdrone.top/products/zeroerr-erob-110-i-motor",
+            "source_type": "reseller",
+            "quote": "Motor power(W) 723 723 723"
+          },
+          {
+            "vendor_term": "Outer diameter*length",
+            "value": "110*80.2",
+            "unit": "mm",
+            "conditions": "",
+            "url": "https://rcdrone.top/products/zeroerr-erob-110-i-motor",
+            "source_type": "reseller",
+            "quote": "Outer diameter*length 110*80.2mm"
+          }
+        ]
+      }
+    ]
+  }
+]

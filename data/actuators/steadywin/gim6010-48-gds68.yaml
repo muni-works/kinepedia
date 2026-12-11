@@ -1,0 +1,138 @@
+schema_version: 0
+id: steadywin/gim6010-48-gds68
+vendor: Steadywin
+model: GIM6010-48
+variant: GDS68
+class: integrated_rotary
+transmission:
+  type: planetary
+  source: openelab_io
+  quote: Planetary, steel gears, 15 arcmin listed backlash
+interfaces:
+  - can
+sources:
+  openelab_io:
+    url: https://openelab.io/products/steadywin-gim6010-48-robot-joint-motor-88nm-planetary-gear-servo
+    type: reseller
+    retrieved: 2026-12-11
+specs:
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: openelab_io
+      vendor_term: Nominal voltage
+      stated_unit: V
+      quote: Nominal voltage 24 V 24 V
+      note: 24 V / GDS68 column
+  voltage_min_v:
+    - value: 12
+      kind: claimed
+      source: openelab_io
+      vendor_term: Voltage range
+      stated_unit: V
+      quote: Voltage range 12-56 V 12-36 V
+      note: stated as "12-56"; 24 V / GDS68 column
+  voltage_max_v:
+    - value: 56
+      kind: claimed
+      source: openelab_io
+      vendor_term: Voltage range
+      stated_unit: V
+      quote: Voltage range 12-56 V 12-36 V
+      note: stated as "12-56"; 24 V / GDS68 column
+  rated_power_w:
+    - value: 252
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated power
+      stated_unit: W
+      quote: Rated power 252 W 156 W
+      note: 24 V / GDS68 column
+  rated_torque_nm:
+    - value: 30
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated torque
+      stated_unit: N.m
+      quote: Rated torque 30 N·m 27 N·m
+      note: 24 V / GDS68 column
+  stall_torque_nm:
+    - value: 66
+      kind: claimed
+      source: openelab_io
+      vendor_term: Stall torque
+      stated_unit: N.m
+      quote: Stall torque 66 N·m 55.9 N·m
+      note: 24 V / GDS68 column
+  rated_speed_rpm:
+    - value: 20
+      kind: claimed
+      source: openelab_io
+      vendor_term: Nominal speed after reduction
+      stated_unit: rpm
+      quote: Nominal speed after reduction 20 rpm 38 rpm
+      note: 24 V / GDS68 column
+  no_load_speed_rpm:
+    - value: 70
+      kind: claimed
+      source: openelab_io
+      vendor_term: Maximum speed after reduction
+      stated_unit: rpm
+      quote: Maximum speed after reduction 70 rpm 49 rpm
+      note: 24 V / GDS68 column
+  gear_ratio:
+    - value: 48
+      kind: claimed
+      source: openelab_io
+      vendor_term: Gear ratio
+      quote: Gear ratio 48:1 48:1
+      note: stated as "48:1"; 24 V / GDS68 column
+  encoder_counts_per_rev:
+    - value: 65536
+      kind: claimed
+      source: openelab_io
+      vendor_term: Encoder resolution
+      stated_unit: bit
+      quote: Onboard encoder resolution 16 bit 14 bit
+      note: 24 V / GDS68 column
+  max_axial_load_n:
+    - value: 225
+      kind: claimed
+      source: openelab_io
+      vendor_term: Maximum axial load
+      stated_unit: N
+      quote: Maximum axial load 225 N 225 N
+      note: 24 V / GDS68 column
+  max_radial_load_n:
+    - value: 900
+      kind: claimed
+      source: openelab_io
+      vendor_term: Maximum radial load
+      stated_unit: N
+      quote: Maximum radial load 900 N 900 N
+      note: 24 V / GDS68 column
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: openelab_io
+      vendor_term: Operating temperature
+      stated_unit: C
+      quote: Operating temperature -20°C to +80°C -20°C to +80°C
+      note: stated as "-20 to 80"; 24 V / GDS68 column
+  operating_temp_max_c:
+    - value: 80
+      kind: claimed
+      source: openelab_io
+      vendor_term: Operating temperature
+      stated_unit: C
+      quote: Operating temperature -20°C to +80°C -20°C to +80°C
+      note: stated as "-20 to 80"; 24 V / GDS68 column
+  backlash_arcmin:
+    - value: 15
+      kind: claimed
+      source: openelab_io
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Planetary, steel gears, 15 arcmin listed backlash
+      note: 24 V / GDS68 column
+notes: OpenELAB reseller text table with two official configurations (GDS68, GDZ468), full-row quotes. Hardware same 48:1 planetary motor, different drivers, so electrical/speed values differ. Steadywin own page not read.

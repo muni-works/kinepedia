@@ -1,0 +1,100 @@
+schema_version: 0
+id: damiao/dm-h3510
+vendor: Damiao
+model: DM-H3510
+variant: null
+class: integrated_rotary
+transmission:
+  type: direct
+  source: openelab_io
+  quote: miniature direct-drive hub motor
+interfaces:
+  - can
+  - can_fd
+  - uart
+sources:
+  openelab_io:
+    url: https://openelab.io/products/damiao-brushless-servo-dm-h3510
+    type: reseller
+    retrieved: 2026-12-11
+specs:
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: openelab_io
+      vendor_term: Supply voltage
+      stated_unit: V
+      quote: Supply voltage 24 V
+  rated_torque_nm:
+    - value: 0.1
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated torque
+      stated_unit: N.m
+      quote: Rated / peak torque 0.1 / 0.454 N·m
+  peak_torque_nm:
+    - value: 0.454
+      kind: claimed
+      source: openelab_io
+      vendor_term: Peak torque
+      stated_unit: N.m
+      quote: Rated / peak torque 0.1 / 0.454 N·m
+  rated_speed_rpm:
+    - value: 500
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated speed
+      stated_unit: rpm
+      quote: Rated / no-load speed 500 / 1670 rpm
+  no_load_speed_rpm:
+    - value: 1670
+      kind: claimed
+      source: openelab_io
+      vendor_term: No-load speed
+      stated_unit: rpm
+      quote: Rated / no-load speed 500 / 1670 rpm
+  rated_current_a:
+    - value: 1.1
+      kind: claimed
+      source: openelab_io
+      vendor_term: Rated phase current
+      stated_unit: A
+      quote: Rated / peak phase current 1.1 / 3.94 A
+  peak_current_a:
+    - value: 3.94
+      kind: claimed
+      source: openelab_io
+      vendor_term: Peak phase current
+      stated_unit: A
+      quote: Rated / peak phase current 1.1 / 3.94 A
+  outer_diameter_mm:
+    - value: 42
+      kind: claimed
+      source: openelab_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: 42 mm diameter × 31.5 mm height
+      note: stated as "42 x 31.5"; diameter x height
+  length_mm:
+    - value: 31.5
+      kind: claimed
+      source: openelab_io
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: 42 mm diameter × 31.5 mm height
+      note: stated as "42 x 31.5"; diameter x height
+  mass_g:
+    - value: 116
+      kind: claimed
+      source: openelab_io
+      vendor_term: Approximate weight
+      stated_unit: g
+      quote: Approximate weight 116 g
+  gear_ratio:
+    - value: 1
+      kind: claimed
+      source: openelab_io
+      vendor_term: Gear ratio
+      quote: Gear ratio 1:1, direct drive
+      note: stated as "1:1"; direct drive
+notes: OpenELAB reseller page text. Page says 0.1 N.m rated / 0.454 N.m peak per the manufacturer selection guide; other resellers quote 0.18/0.45 and 1800 rpm no-load, so values conflict across sources; only OpenELAB used. A miniature direct-drive hub motor with integrated driver, 1:1.

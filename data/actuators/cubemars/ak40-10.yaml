@@ -1,0 +1,162 @@
+schema_version: 0
+id: cubemars/ak40-10
+vendor: CubeMars
+model: AK40-10
+variant: V3.0 KV170
+class: integrated_rotary
+transmission:
+  type: planetary
+  source: cubemars_com
+  quote: 10:1 planetary gear reduction
+interfaces:
+  - can
+  - uart
+sources:
+  cubemars_com:
+    url: https://www.cubemars.com/product/ak40-10-v3-0-kv170-robotic-actuator.html
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  peak_torque_nm:
+    - value: 4.1
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak Torque
+      stated_unit: N·m
+      quote: Peak Torque N·m 4.1
+      note: stated as "4.1"
+  rated_torque_nm:
+    - value: 1.3
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Torque
+      stated_unit: N·m
+      quote: Rated Torque N·m 1.3
+  nominal_voltage_v:
+    - value: 24
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated voltage
+      stated_unit: V
+      quote: Rated Power V 24
+      note: vendor spec table labels this row "Rated Power V" but the unit is volts
+  rated_speed_rpm:
+    - value: 370
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Speed
+      stated_unit: RPM
+      quote: Rated Speed RPM 370
+  no_load_speed_rpm:
+    - value: 435
+      kind: claimed
+      source: cubemars_com
+      vendor_term: No-Load Speed
+      stated_unit: RPM
+      quote: No-Load Speed RPM 435
+  rated_current_a:
+    - value: 2.7
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Rated Current
+      stated_unit: A
+      quote: Rated Current A 2.7
+  peak_current_a:
+    - value: 7.3
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Peak Current
+      stated_unit: A
+      quote: Peak Current A 7.3
+  torque_constant_nm_per_a:
+    - value: 0.056
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Torque Constant
+      stated_unit: N·m/A
+      quote: Torque Constant N·m/A 0.056
+  back_emf_v_per_krpm:
+    - value: 5.88
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Back-EMF Constant
+      stated_unit: V/kRPM
+      quote: Back-EMF Constant V/kRPM 5.88
+  resistance_ohm:
+    - value: 0.978
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase Resistance
+      stated_unit: mΩ
+      quote: Phase Resistance mΩ 978
+  inductance_mh:
+    - value: 0.465
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Phase Inductance
+      stated_unit: uH
+      quote: Phase Inductance uH 465
+  pole_pairs:
+    - value: 14
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Pole Pairs
+      quote: Pole Pairs 14
+  gear_ratio:
+    - value: 10
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio 10:1
+      note: stated as "10:1"
+  backlash_arcmin:
+    - value: 18
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Backlash arcmin 18
+  backdrive_torque_nm:
+    - value: 0.06
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Backdrivable Torque
+      stated_unit: N·m
+      quote: Backdrivable Torque N·m 0.06
+  mass_g:
+    - value: 190
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight g 190
+  operating_temp_min_c:
+    - value: -20
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Operating Ambient Temperature
+      stated_unit: ℃
+      quote: Operating Ambient Temperature ℃ -20~50
+      note: stated as "-20~50"
+  operating_temp_max_c:
+    - value: 50
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Operating Ambient Temperature
+      stated_unit: ℃
+      quote: Operating Ambient Temperature ℃ -20~50
+      note: stated as "-20~50"
+  encoder_counts_per_rev:
+    - value: 65536
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Inner Loop Encoder Resolution
+      stated_unit: bit
+      quote: Inner Loop Encoder Resolution 16bit
+    - value: 65536
+      kind: claimed
+      source: cubemars_com
+      vendor_term: Outer Loop Encoder Resolution
+      stated_unit: bit
+      quote: Outer Loop Encoder Resolution 16bit
+notes: Read vendor product page text (Specification block). Peak/rated figures as published; AK-series page lists CAN and UART connectors.

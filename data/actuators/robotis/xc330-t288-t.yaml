@@ -1,0 +1,178 @@
+schema_version: 0
+id: robotis/xc330-t288-t
+vendor: ROBOTIS
+model: XC330-T288-T
+variant: null
+class: smart_servo
+transmission:
+  type: spur
+interfaces:
+  - ttl
+sources:
+  emanual_robotis_com:
+    url: https://emanual.robotis.com/docs/en/dxl/x/xc330-t288/
+    type: vendor
+    retrieved: 2026-12-11
+  robotis_us:
+    url: https://robotis.us/products/dynamixel-xc330-t288-t
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  stall_torque_nm:
+    - value: 0.76
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 9
+        current_a: 0.61
+      quote: Stall Torque 0.76 [N.m] (at 9.0 [V], 0.61 [A]
+      note: at 9.0 V, 0.61 A
+    - value: 0.92
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 11.1
+        current_a: 0.8
+      quote: 0.92 [N.m] (at 11.1 [V], 0.80 [A]
+      note: at 11.1 V, 0.80 A
+    - value: 1
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 12
+        current_a: 0.88
+      quote: 1.00 [N.m] (at 12.0 [V], 0.88 [A]
+      note: at 12.0 V, 0.88 A
+  no_load_speed_rpm:
+    - value: 52
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 9
+      quote: 52 [rev/min] (at 9.0 [V])
+      note: at 9.0 V
+    - value: 65
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 11.1
+      quote: 65 [rev/min] (at 11.1 [V])
+      note: at 11.1 V
+    - value: 71
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 12
+      quote: 71 [rev/min] (at 12.0 [V])
+      note: at 12.0 V
+  mass_g:
+    - value: 23
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: Weight 23 [g]
+  width_mm:
+    - value: 20
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) 20.0 x 34.0 x 26.0 [mm]
+      note: stated as "20.0 x 34.0 x 26.0"
+  height_mm:
+    - value: 34
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) 20.0 x 34.0 x 26.0 [mm]
+      note: stated as "20.0 x 34.0 x 26.0"
+  length_mm:
+    - value: 26
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) 20.0 x 34.0 x 26.0 [mm]
+      note: stated as "20.0 x 34.0 x 26.0"
+  gear_ratio:
+    - value: 288.35
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Gear Ratio
+      stated_unit: :1
+      quote: "Gear Ratio 288.35 : 1"
+  voltage_min_v:
+    - value: 6.5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "Input Voltage 6.5 ~ 12.0 [V] ( Recommended : 11.1 [V]"
+      note: stated as "6.5~12.0"
+  voltage_max_v:
+    - value: 12
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "Input Voltage 6.5 ~ 12.0 [V] ( Recommended : 11.1 [V]"
+      note: stated as "6.5~12.0"
+  nominal_voltage_v:
+    - value: 11.1
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Recommended voltage
+      stated_unit: V
+      quote: "Recommended : 11.1 [V]"
+      note: Input Voltage row, Recommended
+  operating_temp_min_c:
+    - value: -5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Operating Temperature
+      stated_unit: °C
+      quote: Operating Temperature -5 ~ +70 [°C]
+      note: stated as "-5~+70"
+  operating_temp_max_c:
+    - value: 70
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Operating Temperature
+      stated_unit: °C
+      quote: Operating Temperature -5 ~ +70 [°C]
+      note: stated as "-5~+70"
+  encoder_counts_per_rev:
+    - value: 4096
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Resolution
+      stated_unit: pulse/rev
+      quote: Resolution 4096 [pulse/rev]
+  standby_current_a:
+    - value: 0.017
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Standby Current
+      stated_unit: mA
+      quote: Standby Current 17 [mA]
+prices:
+  - amount: 103.39
+    currency: USD
+    source: robotis_us
+    quote: Regular price $103.39
+    note: robotis.us listing; shown as sold out at time of reading
+notes: Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no "Gear Type" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). Price is from the store listing (sold out at time of reading).

@@ -1,0 +1,114 @@
+schema_version: 0
+id: encos/ec-a10020-p2-24
+vendor: Encos
+model: EC-A10020-P2-24
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces:
+  - can
+sources:
+  aifitlab_com:
+    url: https://aifitlab.com/products/encos-ec-a10020-p2-24-motor
+    type: reseller
+    retrieved: 2026-12-11
+specs:
+  gear_ratio:
+    - value: 24
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Reduction Ratio
+      quote: Reduction Ratio 24
+  nominal_voltage_v:
+    - value: 48
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Voltage
+      stated_unit: V
+      quote: Rated Voltage 48 V
+  rated_current_a:
+    - value: 44.05
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Phase Current
+      stated_unit: A
+      quote: Rated Phase Current 44.05 A
+  rated_power_w:
+    - value: 1686
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Power
+      stated_unit: W
+      quote: Rated Power 1686 W
+  rated_speed_rpm:
+    - value: 115
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Speed
+      stated_unit: RPM
+      quote: Rated Speed 115 RPM
+  rated_torque_nm:
+    - value: 100
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Rated Torque
+      stated_unit: Nm
+      quote: Rated Torque 100 Nm
+  no_load_speed_rpm:
+    - value: 123
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Speed
+      stated_unit: RPM
+      quote: Peak Speed 123 RPM
+  peak_current_a:
+    - value: 140
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Phase Current
+      stated_unit: A
+      quote: Peak Phase Current 140 A
+  peak_torque_nm:
+    - value: 330
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Peak Torque
+      stated_unit: Nm
+      quote: Peak Torque 330 Nm
+  torque_constant_nm_per_a:
+    - value: 2.6
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Torque Constant
+      stated_unit: Nm/A
+      quote: Torque Constant 2.6Nm/A
+  backlash_arcmin:
+    - value: 20
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Backlash
+      stated_unit: Arcmin
+      quote: Backlash 20 Arcmin
+  outer_diameter_mm:
+    - value: 124
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size 124x85 mm
+      note: stated as "124x85"
+  length_mm:
+    - value: 85
+      kind: claimed
+      source: aifitlab_com
+      vendor_term: Motor Size
+      stated_unit: mm
+      quote: Motor Size 124x85 mm
+      note: stated as "124x85"
+prices:
+  - amount: 2250
+    currency: USD
+    source: aifitlab_com
+    quote: Regular price $2,250.00
+notes: Reseller aifitlab.com spec table (as for existing Encos records). Price is reseller price excl. accessory kit.

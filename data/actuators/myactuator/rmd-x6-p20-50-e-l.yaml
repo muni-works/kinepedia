@@ -1,0 +1,60 @@
+schema_version: 0
+id: myactuator/rmd-x6-p20-50-e-l
+vendor: MyActuator
+model: RMD-X6-P20-50-E-L
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+interfaces: []
+sources:
+  myactuator_com:
+    url: https://www.myactuator.com/x6-50-l-details
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  outer_diameter_mm:
+    - value: 80
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Dimensions：80×63.5mm
+      note: stated as "80×63.5"
+  length_mm:
+    - value: 63.5
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Dimensions：80×63.5mm
+      note: stated as "80×63.5"
+  through_hole_mm:
+    - value: 8.6
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Hollow Shaft Diameter
+      stated_unit: mm
+      quote: Hollow Shaft Diameter：8.6mm
+  rated_torque_nm:
+    - value: 20
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Rated Torque
+      stated_unit: N.m
+      quote: Rated Torque：20N.m
+  no_load_speed_rpm:
+    - value: 176
+      kind: claimed
+      source: myactuator_com
+      vendor_term: No-load Speed
+      stated_unit: RPM
+      quote: "No-load Speed : 176RPM"
+  mass_g:
+    - value: 780
+      kind: claimed
+      source: myactuator_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: "Weight : 780g"
+notes: Only the five bullet specs on the product page are HTML text; full parameter table is an image and was not transcribed. Protocols not stated in text (-E-L suffix), left empty.

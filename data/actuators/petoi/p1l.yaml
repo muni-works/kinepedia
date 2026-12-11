@@ -1,0 +1,28 @@
+schema_version: 0
+id: petoi/p1l
+vendor: Petoi
+model: P1L
+variant: lite
+class: smart_servo
+transmission:
+  type: unknown
+interfaces:
+  - pwm
+sources:
+  petoi_com:
+    url: https://www.petoi.com/products/quadruped-robot-dog-bittle-plastic-servo-set
+    type: vendor
+    retrieved: 2026-12-11
+specs: {}
+attributes:
+  gear_material:
+    - value: Plastic
+      kind: claimed
+      source: petoi_com
+      quote: Gear material Plastic
+  motor_type:
+    - value: Coreless
+      kind: claimed
+      source: petoi_com
+      quote: Motor Coreless
+notes: Petoi lite (plastic gear) feedback servo; the P1L name comes from the Bittle X tech-spec page. The lite servo set page has no numeric spec table (voltage, torque, weight not published there), so only gear/motor facts. Other Petoi pages hint plastic servos tolerate only ~6V; not recorded.

@@ -1,0 +1,185 @@
+schema_version: 0
+id: robotis/mx-28t-2-0
+vendor: ROBOTIS
+model: MX-28T (2.0)
+variant: null
+class: smart_servo
+transmission:
+  type: spur
+interfaces:
+  - ttl
+sources:
+  emanual_robotis_com:
+    url: https://emanual.robotis.com/docs/en/dxl/mx/mx-28-2/
+    type: vendor
+    retrieved: 2026-12-11
+  robotis_us:
+    url: https://robotis.us/products/dynamixel-mx-28t
+    type: vendor
+    retrieved: 2026-12-11
+specs:
+  stall_torque_nm:
+    - value: 2.3
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 11.1
+        current_a: 1.3
+      quote: Stall Torque 2.3 [N.m] (at 11.1 [V], 1.3 [A]
+      note: at 11.1 V, 1.3 A
+    - value: 2.5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 12
+        current_a: 1.4
+      quote: 2.5 [N.m] (at 12 [V], 1.4 [A]
+      note: at 12 V, 1.4 A
+    - value: 3.1
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Stall Torque
+      stated_unit: N.m
+      conditions:
+        voltage_v: 14.8
+        current_a: 1.7
+      quote: 3.1 [N.m] (at 14.8 [V], 1.7 [A]
+      note: at 14.8 V, 1.7 A
+  no_load_speed_rpm:
+    - value: 50
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 11.1
+      quote: 50 [rev/min] (at 11.1 [V])
+      note: at 11.1 V
+    - value: 55
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 12
+      quote: 55 [rev/min] (at 12 [V])
+      note: at 12 V
+    - value: 67
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: No Load Speed
+      stated_unit: rev/min
+      conditions:
+        voltage_v: 14.8
+      quote: 67 [rev/min] (at 14.8 [V])
+      note: at 14.8 V
+  mass_g:
+    - value: 72
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Weight
+      stated_unit: g
+      quote: "MX-28R/T : 72 [g]"
+  width_mm:
+    - value: 35.6
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) 35.6 x 50.6 x 35.5 [mm]
+      note: stated as "35.6 x 50.6 x 35.5"
+  height_mm:
+    - value: 50.6
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) 35.6 x 50.6 x 35.5 [mm]
+      note: stated as "35.6 x 50.6 x 35.5"
+  length_mm:
+    - value: 35.5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Dimensions (W x H x D)
+      stated_unit: mm
+      quote: Dimensions (W x H x D) 35.6 x 50.6 x 35.5 [mm]
+      note: stated as "35.6 x 50.6 x 35.5"
+  gear_ratio:
+    - value: 193
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Gear Ratio
+      stated_unit: :1
+      quote: "Gear Ratio 193 : 1"
+  voltage_min_v:
+    - value: 10
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "Input Voltage 10.0 ~ 14.8 [V] ( Recommended : 12.0 [V]"
+      note: stated as "10.0~14.8"
+  voltage_max_v:
+    - value: 14.8
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Input Voltage
+      stated_unit: V
+      quote: "Input Voltage 10.0 ~ 14.8 [V] ( Recommended : 12.0 [V]"
+      note: stated as "10.0~14.8"
+  nominal_voltage_v:
+    - value: 12
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Recommended voltage
+      stated_unit: V
+      quote: "Recommended : 12.0 [V]"
+      note: Input Voltage row, Recommended
+  operating_temp_min_c:
+    - value: -5
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Operating Temperature
+      stated_unit: °C
+      quote: Operating Temperature -5 ~ +80 [°C]
+      note: stated as "-5~+80"
+  operating_temp_max_c:
+    - value: 80
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Operating Temperature
+      stated_unit: °C
+      quote: Operating Temperature -5 ~ +80 [°C]
+      note: stated as "-5~+80"
+  encoder_counts_per_rev:
+    - value: 4096
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Resolution
+      stated_unit: pulse/rev
+      quote: Resolution 4096 [pulse/rev]
+  backlash_arcmin:
+    - value: 20
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Backlash
+      stated_unit: arcmin
+      quote: Backlash 20 [arcmin] (0.33 [°])
+  standby_current_a:
+    - value: 0.1
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Standby Current
+      stated_unit: mA
+      quote: Standby Current 100 [mA]
+prices:
+  - amount: 298.89
+    currency: USD
+    source: robotis_us
+    quote: Regular price $298.89
+    note: robotis.us listing; shown as sold out at time of reading
+notes: Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so no "Gear Type" quote is available; transmission_type spur is per brief (e-Manual gives only Gear Material). Model named to match the existing MX-106T (2.0) record. e-Manual page is shared by T/R/AT/AR (2.0); weight cell lists per-variant values, the R/T (plastic housing) value is used. Radial/Axial Load cells carry a footnote marker (aluminium-housing products). robotis.us listing is the older MX-28T title without a (2.0) label; price recorded against it, 2.0 firmware not stated in text read.
