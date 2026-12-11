@@ -128,7 +128,7 @@ button[data-filter]:focus-visible {
 }
 .k-btn {
   display: inline-block;
-  border: 1px solid var(--text);
+  border: 1px solid var(--rule);
   padding: 5px 12px;
   font: 500 12px/20px var(--mono);
   text-decoration: none;
@@ -166,14 +166,14 @@ button[data-filter]:focus-visible {
 .k-in {
   height: 26px;
   padding: 0 8px;
-  border: 1px solid var(--text);
+  border: 1px solid var(--rule);
   background: var(--bg);
   font: 500 12px/24px var(--mono);
   color: var(--text);
 }
 .k-sel {
   appearance: none;
-  border: 1px solid var(--text);
+  border: 1px solid var(--rule);
   background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%231a140e'/%3E%3C/svg%3E") no-repeat right 9px center;
   padding: 2px 26px 2px 8px;
   font: 500 12px/20px var(--mono);
@@ -183,7 +183,7 @@ button[data-filter]:focus-visible {
 
 /* ---------- panel: a framed box with a dark title bar ---------- */
 .k-panel {
-  border: 1px solid var(--text);
+  border: 1px solid var(--rule);
   background: var(--surface);
 }
 .k-bar {
@@ -193,13 +193,13 @@ button[data-filter]:focus-visible {
   gap: 12px;
   min-height: 24px;
   padding: 0 8px;
-  background: var(--text);
-  color: var(--bg);
+  background: var(--bar);
+  color: var(--bar-ink);
   font: 500 12px/24px var(--mono);
 }
 .k-bar a,
 .k-bar .k-bar-note {
-  color: var(--bg);
+  color: var(--bar-ink);
   opacity: 0.75;
   text-decoration: none;
 }
@@ -317,7 +317,7 @@ main {
   margin: -1px 0 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--text);
+  border: 1px solid var(--rule);
   background: var(--surface);
 }
 .k-find ul[hidden] {
@@ -360,8 +360,6 @@ main {
   grid-template-columns: 1.4fr repeat(3, 1fr);
   gap: 32px;
   margin-top: 112px;
-  padding-top: 20px;
-  border-top: 1px solid var(--text);
   font: 400 13px/22px var(--sans);
 }
 .k-foot a {
@@ -420,7 +418,7 @@ main {
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
-  border: 1px solid var(--text);
+  border: 1px solid var(--rule);
   background: var(--surface);
   font: 400 12px/20px var(--mono);
   color: var(--label);
@@ -456,7 +454,7 @@ main {
   max-height: 320px;
   overflow: auto;
   padding: 6px 0;
-  border: 1px solid var(--text);
+  border: 1px solid var(--rule);
   background: var(--surface);
   font: 400 12px/20px var(--mono);
   color: var(--text);
@@ -578,7 +576,7 @@ table.k-table th {
   text-align: right;
   font: 600 11px/16px var(--mono);
   color: var(--label);
-  border-bottom: 1px solid var(--text);
+  border-bottom: 1px solid var(--rule);
   white-space: nowrap;
   vertical-align: bottom;
 }
@@ -734,8 +732,8 @@ table.k-table tr[hidden] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
-  border: 1px solid var(--text);
-  background: var(--text);
+  border: 1px solid var(--rule);
+  background: var(--rule);
 }
 .k-specs > div,
 .k-specs > a {
@@ -829,7 +827,7 @@ table.k-table tr[hidden] {
 }
 .k-card {
   display: block;
-  border: 1px solid var(--text);
+  border: 1px solid var(--rule);
   background: var(--surface);
   text-decoration: none;
   min-width: 0;
@@ -837,8 +835,8 @@ table.k-table tr[hidden] {
 .k-card-bar {
   height: 22px;
   padding: 0 8px;
-  background: var(--text);
-  color: var(--bg);
+  background: var(--bar);
+  color: var(--bar-ink);
   font: 500 11px/22px var(--mono);
   white-space: nowrap;
   overflow: hidden;
@@ -910,7 +908,7 @@ table.k-table tr[hidden] {
   display: block;
   width: 300px;
   background: var(--surface);
-  border: 1px solid var(--text);
+  border: 1px solid var(--rule);
   color: var(--text);
   text-decoration: none;
 }
@@ -924,8 +922,8 @@ table.k-table tr[hidden] {
   gap: 8px;
   height: 24px;
   padding: 0 8px;
-  background: var(--text);
-  color: var(--bg);
+  background: var(--bar);
+  color: var(--bar-ink);
   font: 500 12px/24px var(--mono);
   white-space: nowrap;
   overflow: hidden;
@@ -1269,7 +1267,7 @@ table.k-table td:has(> .k-links) {
 }
 .k-map-list > .k-lbl {
   padding-bottom: 6px;
-  border-bottom: 1px solid var(--text);
+  border-bottom: 1px solid var(--rule);
 }
 .k-map-row {
   display: grid;

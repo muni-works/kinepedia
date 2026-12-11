@@ -53,7 +53,7 @@ const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCa
 <style>
   .frame {
     margin: 0;
-    border: 1px solid var(--text);
+    border: 1px solid var(--rule);
     background: var(--surface);
   }
   .frame-bar {
@@ -62,8 +62,8 @@ const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCa
     gap: 8px;
     height: 24px;
     padding: 0 8px;
-    background: var(--text);
-    color: var(--bg);
+    background: var(--bar);
+    color: var(--bar-ink);
     font: 500 12px/24px var(--mono);
     white-space: nowrap;
     overflow: hidden;
@@ -94,7 +94,7 @@ const title = `${metrics[defaultY].label} vs ${metrics[defaultX].label.toLowerCa
     appearance: none;
     height: 26px;
     padding: 0 26px 0 8px;
-    border: 1px solid var(--text);
+    border: 1px solid var(--rule);
     border-radius: 0;
     background:
       linear-gradient(45deg, transparent 50%, var(--text) 50%) right 12px center / 5px 5px no-repeat,

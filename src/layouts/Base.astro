@@ -338,6 +338,11 @@ import HoverCard from "../components/HoverCard.astro";
     /* the boards' name for line-hi: box outlines, the muted dot in empty cells */
     --hi: #8a7a64;
     --text: #1a140e;
+    /* the hard rules (frames, table heads, the masthead): ink in daylight, softer at night */
+    --rule: #1a140e;
+    /* title bars over tables, cards and previews: solid ink in daylight, a muted bar at night */
+    --bar: #1a140e;
+    --bar-ink: #f3eee4;
     --label: #655644;
     --faint: #8a7a64;
     --sel: #d45500;
@@ -366,6 +371,9 @@ import HoverCard from "../components/HoverCard.astro";
       --line-hi: #8c7d69;
       --hi: #8c7d69;
       --text: #ebe3d4;
+      --rule: #5c5043;
+      --bar: #3b3229;
+      --bar-ink: #ebe3d4;
       --label: #a89886;
       --faint: #8c7d69;
       --sel: #e0661a;
@@ -380,6 +388,7 @@ import HoverCard from "../components/HoverCard.astro";
     /* things drawn on the stage (the 3D viewer's loader and status) take the light theme's ink */
     .k-on-stage {
       --text: #1a140e;
+      --rule: #1a140e;
       --label: #655644;
       --line: #d9cfbf;
     }
@@ -453,7 +462,7 @@ import HoverCard from "../components/HoverCard.astro";
     max-width: 320px;
     padding: 6px 10px 7px;
     background: var(--surface);
-    border: 1px solid var(--text);
+    border: 1px solid var(--rule);
     font: 400 12px/17px var(--mono);
     color: var(--text);
     white-space: pre-line;
