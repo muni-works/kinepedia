@@ -79,7 +79,7 @@ export type GraphView = {
   /** companies a source lists as supplying the maker, where it names what they sell but no part of a robot */
   others: Entry[];
   sources: { letter: string; title: string; href: string; meta: string }[];
-  figure: { w: number; h: number; robotY: number; orgs: FigureNode[]; parts: (FigureNode & { group?: string; within?: string })[]; links: FigureLink[]; unnamed: FigureNode[] };
+  figure: { w: number; h: number; robotX: number; robotY: number; orgs: FigureNode[]; parts: (FigureNode & { group?: string; within?: string })[]; links: FigureLink[]; unnamed: FigureNode[] };
   counts: { named: number; components: number };
 };
 
@@ -196,25 +196,36 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
     meta: [s.type === "filing" ? "filing" : "maker", s.published && `published ${s.published}`, `read ${s.retrieved}`].filter(Boolean).join(" · "),
   }));
 
-  // ---- the figure: who (left) → part (middle) → the robot (right)
+  // ---- the figure: who (left) → specific part → part (middle) → the robot (right). A part within
+  // another (a chip on the circuit boards) gets its own column, between the names and its parent.
   const ROW = 30;
   const GAP = 14;
-  const W = 960;
-  const X = { org: 300, partL: 400, partR: 600, robot: 760 };
-  // a part within another sits this far in, under it, joined to it rather than to the robot
-  const INDENT = 18;
+  const nested = groups.some((g) => g.rows.some((r) => r.within));
+  const X = nested ? { org: 300, specL: 440, specR: 640, partL: 700, partR: 900, robot: 1040 } : { org: 300, specL: 400, specR: 600, partL: 400, partR: 600, robot: 760 };
+  const W = X.robot + 200;
   let y = 20;
   const partY = new Map<string, number>();
   const parts: GraphView["figure"]["parts"] = [];
+  // a part with specifics takes a band as tall as their stack, centred in it, so no other part's
+  // line has to cross the specifics' column at a box
   for (const grp of groups) {
-    for (const r of grp.rows) {
-      partY.set(r.id, y);
-      parts.push({ id: r.id, label: r.name, x: r.within ? X.partL + INDENT : X.partL, y, group: r === grp.rows[0] ? grp.label : undefined, within: r.within });
-      y += ROW;
+    const top = grp.rows.filter((r) => !r.within);
+    for (const r of top) {
+      const kids = grp.rows.filter((k) => k.within === r.id);
+      const band = Math.max(1, kids.length);
+      if (kids.length && r !== top[0]) y += GAP / 2;
+      partY.set(r.id, y + ((band - 1) * ROW) / 2);
+      parts.push({ id: r.id, label: r.name, x: X.partL, y: partY.get(r.id)!, group: r === top[0] ? grp.label : undefined });
+      kids.forEach((k, i) => {
+        partY.set(k.id, y + i * ROW);
+        parts.push({ id: k.id, label: k.name, x: X.specL, y: y + i * ROW, within: r.id });
+      });
+      y += band * ROW + (kids.length ? GAP / 2 : 0);
     }
     y += GAP;
   }
-  const partsH = y - GAP;
+  const middleH = y - GAP;
+  const partsH = middleH;
 
   // the left column: the maker, each named supplier, and one "not named" stub per bought-in part
   type Left = { id: string; label: string; sub?: string; href?: string; to: { part: string; grade: Grade }[] };
@@ -282,12 +293,14 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
   const leftY = new Map(lefts.map((l, i) => [l.id, ys[i]] as const));
   const h = Math.max(partsH - ROW, bottom) + 40;
   const curve = (x1: number, y1: number, x2: number, y2: number) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
-  const links: FigureLink[] = lefts.flatMap((l) => l.to.map((t) => ({ from: l.id, to: t.part, grade: t.grade, d: curve(X.org + 8, leftY.get(l.id)!, X.partL, partY.get(t.part)!) })));
-  const robotY = partsH / 2;
+  const specs = new Set(parts.filter((p) => p.within).map((p) => p.id));
+  const links: FigureLink[] = lefts.flatMap((l) => l.to.map((t) => ({ from: l.id, to: t.part, grade: t.grade, d: specs.has(t.part) || !nested ? curve(X.org + 8, leftY.get(l.id)!, specs.has(t.part) ? X.specL : X.partL, partY.get(t.part)!) : `${curve(X.org + 8, leftY.get(l.id)!, X.specL, partY.get(t.part)!)}H${X.partL}` })));
+  // (a name's line to a part in the middle crosses the specifics' column level, at that part's height)
+  const robotY = middleH / 2;
   for (const p of parts)
     links.push(
       p.within
-        ? { from: p.id, to: p.within, grade: "in", d: `M${X.partL + INDENT / 2},${partY.get(p.within)! + 11}V${p.y}H${p.x}` }
+        ? { from: p.id, to: p.within, grade: "in", d: curve(X.specR, p.y, X.partL, partY.get(p.within)!) }
         : { from: p.id, to: "robot", grade: "in", d: curve(X.partR, p.y, X.robot, robotY) },
     );
 
@@ -297,7 +310,7 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
     built,
     others,
     sources,
-    figure: { w: W, h, robotY, orgs: lefts.filter((l) => !l.id.startsWith("unnamed-")).map(figNode), unnamed: lefts.filter((l) => l.id.startsWith("unnamed-")).map(figNode), parts, links },
+    figure: { w: W, h, robotX: X.robot, robotY, orgs: lefts.filter((l) => !l.id.startsWith("unnamed-")).map(figNode), unnamed: lefts.filter((l) => l.id.startsWith("unnamed-")).map(figNode), parts, links },
     counts: { named: lefts.filter((l) => !l.id.startsWith("unnamed-")).length, components: components.length },
   };
 };

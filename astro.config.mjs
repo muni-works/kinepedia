@@ -5,6 +5,8 @@ export default defineConfig({
   site: "https://kinepedia.com",
   trailingSlash: "always",
   vite: {
+    // side sessions build in worktrees under .claude/; watching their dist stalls the dev server
+    server: { watch: { ignored: ["**/.claude/**"] } },
     // three.js and the add-ons the 3D views import on demand, bundled when the dev server
     // starts; otherwise the first 3D view triggers a re-bundle and its import fails
     optimizeDeps: {
