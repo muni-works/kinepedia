@@ -29,8 +29,8 @@
   "vars": {
     "SITE_URL": "https://kinepedia.com",
     "MAIL_FROM": "alerts@kinepedia.com",
-    // "1": log every email instead of sending it. Set to "0" only with cam's go.
-    "DRY_RUN": "1"
+    // "1": log every email instead of sending it. "0" since alerts went live (docs/alerts.md step 6).
+    "DRY_RUN": "0"
   }
   // secret, set with `wrangler secret put TURNSTILE_SECRET` (cam's go); .dev.vars for local, see .dev.vars.example
 }

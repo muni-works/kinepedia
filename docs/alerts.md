@@ -144,7 +144,7 @@ signup and confirm parse the ~600 KB feed (cached per isolate for 5 minutes). Ch
 plan for CPU time per invocation, D1 queries per invocation and Email Service's daily quota.
 Hundreds of watchers fit; many thousands would want the digests fanned out through a Queue.
 
-## Turning it on (each step needs cam's go; 1–5 done 2026-12-10)
+## Turning it on (each step needs cam's go; 1–5 done 2026-12-10, 6 on the alerts-live branch)
 
 1. Put the kinepedia.com zone on Cloudflare (still open, see [deploy.md](deploy.md)).
 2. Onboard it for sending: `npx wrangler email sending enable kinepedia.com` (SPF and DKIM
