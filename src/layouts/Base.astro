@@ -343,6 +343,10 @@ import HoverCard from "../components/HoverCard.astro";
     /* title bars over tables, cards and previews: solid ink in daylight, a muted bar at night */
     --bar: #1a140e;
     --bar-ink: #f3eee4;
+    /* the supply map: sea and land; inverted at night so land reads darker than water */
+    --map-sea: var(--surface);
+    --map-land: var(--raised);
+    --map-mark: var(--surface); /* hollow marks and label halos */
     --label: #655644;
     --faint: #8a7a64;
     --sel: #d45500;
@@ -374,6 +378,9 @@ import HoverCard from "../components/HoverCard.astro";
       --rule: #5c5043;
       --bar: #3b3229;
       --bar-ink: #ebe3d4;
+      --map-sea: #29221a;
+      --map-land: #15110c;
+      --map-mark: #15110c;
       --label: #a89886;
       --faint: #8c7d69;
       --sel: #e0661a;

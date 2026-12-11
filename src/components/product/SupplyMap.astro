@@ -102,10 +102,10 @@ const R = 5;
     width: 100%;
     height: auto;
     border: 1px solid var(--line);
-    background: var(--surface);
+    background: var(--map-sea);
   }
   .land {
-    fill: var(--raised);
+    fill: var(--map-land);
     stroke: var(--hi);
     stroke-width: 0.6;
     stroke-linejoin: round;
@@ -135,13 +135,13 @@ const R = 5;
   }
   .site.documented circle,
   .site.documented rect {
-    fill: var(--surface);
+    fill: var(--map-mark);
   }
   .site text {
     font: 500 12px var(--mono);
     fill: var(--text);
     paint-order: stroke;
-    stroke: var(--surface);
+    stroke: var(--map-mark);
     stroke-width: 3px;
     pointer-events: none;
   }
