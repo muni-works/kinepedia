@@ -9,6 +9,10 @@ availability:
   source: apple_com
   quote: Available in the U.S. on apple.com, in the Apple Store app, and at Apple Stores.
 sources:
+  macstories_net:
+    url: https://www.macstories.net/news/apple-reveals-the-m5-apple-vision-pro/
+    type: independent
+    retrieved: 2026-12-10
   apple_com:
     url: https://www.apple.com/apple-vision-pro/specs/
     type: vendor
@@ -176,7 +180,21 @@ prices:
     quote: Apple Vision Pro with the M5 chip and Dual Knit Band starts at $3,499 (U.S.)
     seller: Apple
     availability: unknown
-    note: starting price (256GB) announced October 2025; the store page shows no price without scripts
+    note: 256GB
+  - amount: 3699
+    currency: USD
+    source: macstories_net
+    quote: The storage can optionally be configured to 512 GB for $3,699
+    seller: Apple
+    availability: unknown
+    note: 512GB
+  - amount: 3899
+    currency: USD
+    source: macstories_net
+    quote: or 1 TB for $3,899
+    seller: Apple
+    availability: unknown
+    note: 1TB
 documents:
   - kind: datasheet
     title: Apple Vision Pro - Technical Specifications

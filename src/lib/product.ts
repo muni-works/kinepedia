@@ -36,6 +36,18 @@ export const priceBlock = (rec: Priced) => {
   return { amount: money(p.amount, p.currency), note: [p.seller ?? host(s.url), `listed ${s.retrieved}`].join(" · ") };
 };
 
+/** configurations of one product sold side by side (storage, colour, kit), shown under the big price:
+ * the headline seller's listings in the same currency, each with a short note naming its option.
+ * Only where there are two or more and every note is short enough to be a label, not a caveat. */
+export const priceOptions = (rec: Priced): { label: string; price: string; low: boolean }[] => {
+  const p = lowestPrice(rec.prices);
+  if (!p) return [];
+  const seller = (x: NonNullable<Priced["prices"]>[number]) => x.seller ?? host(rec.sources[x.source].url);
+  const same = (rec.prices ?? []).filter((x) => x.currency === p.currency && seller(x) === seller(p) && !x.quantity);
+  if (same.length < 2 || same.some((x) => !x.note || x.note.length > 24)) return [];
+  return [...same].sort((a, b) => a.amount - b.amount).map((x) => ({ label: x.note!, price: money(x.amount, x.currency), low: x === p }));
+};
+
 /** the vendor's own store listing, when one is on record: the lowest-priced listing whose source is the vendor */
 /** where a person shops: a store's product page, not the product JSON (.js, .json) a price is quoted from */
 export const shopHref = (url: string) => url.replace(/(\/products\/[^/?#]+)\.js(on)?(?=$|[?#])/, "$1");

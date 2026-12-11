@@ -14,7 +14,7 @@ import Datasheet from "../../../components/kit/Datasheet.astro";
 import Preview from "../../../components/kit/Preview.astro";
 import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
 import { datasheet, sourceNumbers } from "../../../lib/kit";
-import { listings, priceBlock, robotDownloads, robotLinks, sourceList, storeLink, STOCK, termFor } from "../../../lib/product";
+import { listings, priceBlock, priceOptions, robotDownloads, robotLinks, sourceList, storeLink, STOCK, termFor } from "../../../lib/product";
 import { money } from "../../../lib/price";
 import { robotPhoto } from "../../../lib/robot-photos";
 import { allPreviews } from "../../../lib/card";
@@ -144,6 +144,7 @@ const ld = {
     variant={t.variant}
     chips={chips}
     price={priceBlock(t)}
+    options={priceOptions(t)}
     versions={[]}
     store={store}
     links={robotLinks(asRobot).filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i)}

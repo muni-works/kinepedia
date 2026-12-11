@@ -16,6 +16,8 @@ interface Props {
   variant?: string | null;
   chips: { label: string; live?: boolean; title?: string; href?: string }[];
   price: { amount: string; note: string } | null;
+  // configurations of this one record at one seller (lib/product priceOptions)
+  options?: { label: string; price: string; low: boolean }[];
   versions: Version[];
   /** sponsored: the store pays us for referrals (lib/affiliate), so the link says so */
   store: Store | null;
@@ -28,7 +30,7 @@ interface Props {
   /** the generic kinds a part is one of, linked: "A kind of: IMU" */
   kinds?: { label: string; href: string }[];
 }
-const { vendor, title, variant, chips, price, versions, store, compare, specs, summary, kinds = [], links = [] } = Astro.props;
+const { vendor, title, variant, chips, price, options = [], versions, store, compare, specs, summary, kinds = [], links = [] } = Astro.props;
 const more = store?.others ? `${store.others} more ${store.others === 1 ? "store" : "stores"}` : "";
 ---
 
@@ -74,6 +76,19 @@ const more = store?.others ? `${store.others} more ${store.others === 1 ? "store
           <div class="amount">{price.amount}</div>
           <div class="k-lbl">{price.note}</div>
         </div>
+      )
+    }
+    {
+      options.length > 1 && (
+        <fieldset class="versions options">
+          <legend class="k-lbl">Options</legend>
+          {options.map((o) => (
+            <div class:list={["version", { on: o.low }]}>
+              <span>{o.label}</span>
+              <b>{o.price}</b>
+            </div>
+          ))}
+        </fieldset>
       )
     }
     {
@@ -230,6 +245,16 @@ const more = store?.others ? `${store.others} more ${store.others === 1 ? "store
   }
   .version b {
     font: 500 15px/20px var(--mono);
+  }
+  /* options are a price list, not a choice: no radio dot, nothing to hover */
+  .options .version {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .options .version:hover {
+    border-color: var(--line);
+  }
+  .options .version.on:hover {
+    border-color: var(--text);
   }
   .buttons {
     display: flex;
