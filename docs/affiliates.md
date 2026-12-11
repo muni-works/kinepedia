@@ -1,93 +1,148 @@
 # Affiliate programs: what fits Kinepedia
 
-Research for the owner, 2026-12-08. Nothing was signed up for, logged into or submitted. Every claim about a program is followed by the page it comes from and the date it was read. Anything not found on the program's own page is marked **unconfirmed**. Catalog counts are from the repo at commit `d6ba2d7`; other sessions are adding parts, so recount before acting.
-
-A note on the quotes: most program pages were read by fetch agents whose quotes may differ slightly from the page's exact wording. Seeed, AliExpress, NVIDIA, RobStride and the regulator pages were read directly in a browser. Before quoting a figure publicly, open its page.
+Research for the owner. First pass 2026-12-08; inventory, link formats and the stores it never checked redone 2026-12-10, after launch. Nothing was signed up for, logged into or submitted, and no bot check was got past. Claims about a program cite the page they come from; anything not on the program's own page (or its platform's public help docs) is marked **unconfirmed**, and a link format no public page shows is marked **confirm in dashboard**. Most pages were read by fetch agents, whose quotes may differ slightly from the page: open the page before quoting a figure publicly.
 
 ## Short answer
 
-1. **Seeed Studio:** 3% base commission, 45-day cookie. It sells our two reBot arms, 6 Damiao and RobStride actuator listings, reSpeaker, and Jetson kits; NVIDIA lists Seeed as a Jetson partner. Join first.
-2. **OpenELAB:** 5% commission, and it explicitly accepts robotics publishers. It already holds 20 of our 73 actuators (CubeMars, Damiao, MyActuator, RobStride, Steadywin, Feetech), more than any other store.
-3. **Amazon Associates:** 2.5–4% commission, a 24-hour cookie, and the strictest terms. It covers parts only; no robots or actuators. Only one item is confirmed: NVIDIA lists amazon.com as a seller of the Jetson Orin Nano Super. Amazon pages couldn't be read for this research, so this rank depends on checking which of our parts Amazon sells. Apply only once the site has traffic, because Amazon closes accounts that make fewer than 3 sales in 180 days.
-4. **Logitech (on Impact):** 4–10% commission, 30-day cookie. It covers only our 2 Logitech buy links, but joining Impact is free and it is the cheapest way to join a network.
-5. **SparkFun / DFRobot:** small add-ons for Teensy, RPLIDAR and Jetson. SparkFun only pays on its own-brand products.
+1. **OpenELAB** (UpPromote, 5%, `?sca_ref=`): 23 of our products, almost all actuators, and the most links of any store that has a program. Its page invites robotics sites. **Join first.**
+2. **Seeed Studio** (in-house, 3%, 45-day cookie): 14 products (reBot arms, Damiao and RobStride actuators, reSpeaker, Jetson kits). Join second; the link parameter is only in the dashboard.
+3. **Knoxlabs** (GoAffPro, `?ref=`, 7-day cookie): 7 products, $209k listed (LimX robots, hands). The program is pitched at VR influencers and publishes no rate: apply and ask.
+4. **Amazon Associates**: we link nothing on Amazon today. Only worth it if parts pages start linking Amazon listings, and its price rules mean **link only, never an Amazon price** (§5).
+5. **Small ones:** Logitech via Impact (2 parts), DFRobot and SparkFun (1 part each, SparkFun only pays on its own products), OzRobotics (invite-only, 5 products), WowRobo (UpPromote is installed but has no public sign-up page: ask the store).
 
-**Skip:** every robot maker, because none has a program. Also skip Waveshare (its terms ban sending traffic to other sellers, which a store-comparison page does), Robotics Center (referral needs a $4,800/yr membership) and Robots International (can't verify who it is).
+**The biggest stores have no program.** AIFitLab, the #1 store by far (38 products, $928k listed), roboticscenter.ai (#2; its referral scheme is a $4,800/yr B2B membership), Top3DShop (its Affiliatly program is closed), Maverick Drone, Neura, Stemfinity, Unitree, Generation Robots, RBTX and AGIBOT have none. RobotShop's program (FlexOffers) is no longer offered. For the top three, the only route is to **email and ask** (checklist below).
 
-**Robots earn nothing.** No robot maker or major robot reseller we cite runs an affiliate program. The money, if any, is on parts and actuators.
+**Skip:** Waveshare (its terms ban sending traffic to other sellers, which a store-comparison list does), Robotics Center's paid membership, Robots International (unverifiable), Scan (1%), Mouser, Digi-Key, Adafruit and Pololu (no programs).
 
-**What blocks applying:** the site must be live, with real content and some traffic. It also needs a disclosure page, a "paid link" label next to each affiliate button, and `rel="sponsored"` on those links.
-
----
-
-## 1. What we link today (inventory)
-
-How links are built today: robot and actuator pages build "Buy at …" and the listings table from `prices[]` plus `sources[p.source].url` (`src/lib/product.ts`: `storeLink`, `listings`). Robots and actuators have **no `links:`**. Part records use `links[]` with `kind: buy`. That gives two paths for tags (see §5).
-
-### Robots: 65 records, 40 with prices
-
-| Where a reader buys | Store (host) | Robot records |
-|---|---|---|
-| Maker's own store | shop.unitree.com / unitree.com | 6 (R1, R1-A-D, G1, G1+, H2, H2-X) |
-| | store.agibot.com | 2 |
-| | neura-robotics.com | 2 |
-| | store.hightorque.cn, 1x.tech, realbotix.com, robotis.us, huggingface.co (Reachy 2) | 1 each |
-| | seeedstudio.com (Seeed's own reBot arms) | 2 |
-| Reseller | aifitlab.com | 10 robots (NOETIX, EngineAI, MagicLab, ROBOTERA, Galbot, DEEP Robotics) |
-| | generationrobots.com | 4 (Booster K1, T2; ROBOTIS OMX-AI, OpenManipulator-X) |
-| | knoxlabs.com | 2 (LimX) |
-| | roboticscenter.ai | 2 (I2RT YAM, TRLC-DK1) |
-| | robotlab.com, top3dshop.com, stemfinity.com, maverickdrone.com | 1 each |
-| Press only (no store) | prnewswire.com, tech.ifeng.com, roboticstomorrow.com | 3 |
-
-Prices run from €444 (ROBOTIS OMX-AI) to about $206,000; most are $4,000–$100,000.
-
-### Actuators: 73 records, 55 with prices
-
-| Where a reader buys | Store | Listings (records) |
-|---|---|---|
-| Maker's own store | store.westwoodrobotics.io | 8 |
-| | robstride.com | 7 |
-| | shop.hebi.us | 6 |
-| | cubemars.com / store.cubemars.com | 5 / 4 |
-| | shop.unitree.com | 5 |
-| | myactuator.us | 4 |
-| | robotis.us, en.robotis.com, e-shop.robotis.co.jp | 4 each |
-| | mjbots.com | 1 |
-| Reseller | openelab.io + openelab.com | 20 distinct actuators (CubeMars 4, Damiao 4, MyActuator 5, RobStride 4, Steadywin 2, Feetech 1) |
-| | aifitlab.com | 10 (Damiao, Encos, MyActuator) |
-| | roboticscenter.ai | 9 |
-| | store.foxtech.com | 6 |
-| | seeedstudio.com | 6 (Damiao 2, RobStride 4) |
-| | switch-science.com | 5 |
-| | ozrobotics.com, generationrobots.com, pakronics.com.au | 4 each |
-| | robosavvy.co.uk | 2 |
-| | robotshop.com | 1 |
-
-USD listings (92) run from $23.90 (ROBOTIS XL330) to $4,200 (Westwood Kodiak Bear); median $368, middle half $186–$780.
-
-### Parts: 200 records, 64 named chips and sensors
-
-Of the 200: 35 chips, 60 sensors, 18 models and 87 software. Only the 64 chips and sensors with a named maker can be bought. Generic entries ("imu", "lidar"), models and software can't.
-
-There are only **13 `kind: buy` links**, all to makers' own stores and none marked `reseller: true`:
-
-| Store | Parts |
-|---|---|
-| shop.luxonis.com | 3 (OAK-FFC-4P, OAK-1-W, OAK-FFC-ToF-33D) |
-| store.realsenseai.com | 3 (D405, D435, D435i) |
-| stereolabs.com | 2 (ZED Mini, ZED X) |
-| logitech.com | 2 (C920, C922x) |
-| robotis.us | 2 (OpenCR, OpenRB-150) |
-| shop.unitree.com | 1 (L2) |
-
-Parts readers would buy at a distributor or marketplace, but which have no buy link today: 7 NVIDIA Jetson records, Teensy 4.1, Arduino Nano 33 BLE, Coral, RPLIDAR S2, Livox Mid-360/360S, Orbbec Gemini/Astra, Hesai JT128, reSpeaker ×2, Arducam ×2, Intel NUC ×3.
+**What's built:** `src/lib/affiliate.ts` now lists every program above with its link format and an **empty ID**. Nothing on the site changes until an ID is pasted in: the build with empty IDs is byte-identical to main's (all 745 pages, `diff -rq`). With an ID filled in, that store's buy links get the tag, `rel="sponsored noopener"`, the "paid link" label, and a row on `/about/affiliate-links/` (checked with dummy IDs for each link format).
 
 ---
 
-## 2. Programs, from their own pages
+## 1. What we link to for buying (inventory, 2026-12-10)
 
-### 2a. Makers that sell direct: none have a program
+Counted from every `prices[]` entry in `data/**` (robots, actuators, hands, teleop; the source's URL host) plus every `kind: buy` link on parts, at commit `41e0974`. Hosts of one store are grouped before counting, so a product on two of them counts once. "Not checked" in the table means the store wasn't looked at for a program. **Listed value** adds, for each product, the lowest price that store lists, converted to USD at rough rates (EUR 1.08, GBP 1.27, JPY 0.0067, CNY 0.14, AUD 0.66, CAD 0.73); parts buy links carry no price. **Links** counts every link to that store's hosts in the built pages (`dist/`, 745 pages, all link kinds, so a maker's docs links count too); it is a rough measure of exposure. Press releases and blog posts that quote a price (prnewswire, roboticstomorrow, a Hugging Face post, a GitHub page, ifeng, MacStories) are left out: they aren't stores.
+
+58 stores in all, $2.96M listed. Six-figure robots dominate the value column, so read it with the product count.
+
+| # | Store (hosts) | Products | Listed value | Links | Kind | Program |
+|---|---|---|---|---|---|---|
+| 1 | aifitlab.com | 38 | $927,913 | 130 | reseller (robots, actuators, hands) | **none found** |
+| 2 | roboticscenter.ai | 23 | $221,642 | 61 | reseller | B2B referral, $4,800/yr membership: no |
+| 3 | knoxlabs.com | 7 | $208,510 | 24 | reseller (LimX, hands) | **yes: GoAffPro** |
+| 4 | top3dshop.com | 2 | $171,805 | 5 | reseller | Affiliatly, **closed** |
+| 5 | openelab.io, openelab.com | 23 | $141,352 | 88 | reseller (actuators) | **yes: UpPromote, 5%** |
+| 6 | maverickdrone.com | 2 | $138,600 | 7 | reseller | none found |
+| 7 | neura-robotics.com | 2 | $127,439 | 17 | maker | none |
+| 8 | stemfinity.com | 1 | $112,388 | 2 | reseller | none found |
+| 9 | shop.unitree.com, unitree.com | 15 | $101,098 | 115 | maker | none (distributors only) |
+| 10 | generationrobots.com | 14 | $97,896 | 38 | reseller | none found |
+| 11 | rbtx.de | 1 | $96,309 | 3 | reseller (igus) | none (an old Webgains listing is closed) |
+| 12 | scan.co.uk | 2 | $89,306 | 5 | reseller | Awin, 1%: skip |
+| 13 | store.agibot.com | 4 | $77,458 | 15 | maker | none found |
+| 14 | shop.dexmate.com | 1 | $75,000 | 3 | maker | none found |
+| 15 | realbotix.com | 1 | $59,950 | 13 | maker | none |
+| 16 | canadasatellite.ca | 1 | $36,554 | 3 | reseller | none found |
+| 17 | robotis.us, en.robotis.com, e-shop.robotis.co.jp | 16 | $28,108 | 65 | maker | old 8% ShareASale program, pages now 404: dormant |
+| 18 | robostore.com | 1 | $25,000 | 2 | reseller | none found |
+| 19 | unchainedrobotics.de | 2 | $21,546 | 6 | reseller | none found |
+| 20 | robosavvy.co.uk | 5 | $21,205 | 12 | reseller | none found |
+| 21 | inspire-robots.store | 1 | $20,600 | 5 | maker (hands) | not checked |
+| 22 | shop.hebi.us | 6 | $20,000 | 18 | maker | none |
+| 23 | 1x.tech | 1 | $20,000 | 12 | maker | not checked |
+| 24 | usrobotstore.com | 1 | $19,500 | 3 | reseller | not checked |
+| 25 | mybotshop.de | 2 | $18,733 | 4 | reseller | reseller scheme only |
+| 26 | robotlab.com | 1 | $16,990 | 3 | reseller | none found |
+| 27 | store.westwoodrobotics.io | 8 | $10,474 | 24 | maker | none |
+| 28 | senseglove.com | 1 | $7,299 | 5 | maker (teleop) | not checked |
+| 29 | shop.wowrobo.com | 3 | $7,018 | 15 | reseller (SO-101 kits) | UpPromote installed, no public sign-up |
+| 30 | kingbarcode.com | 2 | $6,310 | 6 | reseller | not checked |
+| 31 | seeedstudio.com | 14 | $4,472 | 54 | maker + reseller | **yes: in-house, 3%** |
+| 32 | apple.com | 1 | $3,499 | 5 | maker (Vision Pro) | not checked |
+| 33 | ufactory.cc | 1 | $2,999 | 12 | maker | not checked |
+| 34 | cubemars.com, store.cubemars.com | 6 | $2,883 | 43 | maker | none |
+| 35 | myactuator.us | 4 | $2,781 | 12 | maker | none |
+| 36 | ozrobotics.com | 5 | $2,726 | 10 | reseller | yes, invite-only, 5% |
+
+The rest each list under $3,000: switch-science.com, store.foxtech.com, robstride.com, pakronics.com.au, mjbots.com (none has a program), global.agilex.ai (none), and one-off makers (Rokoko, Vention, StretchSense, MangDang, Petoi; not checked), plus parts buy links with no price: shop.luxonis.com 3, store.realsenseai.com 3, estore.st.com 3, stereolabs.com 2, logitech.com 2 (**Impact program**), uctronics.com 2, lcsc.com 2, sparkfun.com 1 (**program**, own products only), dfrobot.com 1 (**program**), robotshop.com (closed). We link nothing on Amazon, AliExpress, Waveshare, Pololu, Adafruit, Mouser or Digi-Key.
+
+To redo the count: the script is short (walk `data/**/*.yaml`, take `sources[p.source].url` for each `prices[]` entry and each `links[]` entry with `kind: buy`, group by host).
+
+## 2. Programs for the stores we link (2026-12-10)
+
+| Store | Network | Commission | Cookie | Link format | Deep links | Approval | Watch out for |
+|---|---|---|---|---|---|---|---|
+| **OpenELAB** · [program](https://openelab.io/pages/affiliate-program) | UpPromote (sign-up on af.uppromote.com) | "5%" "on qualified referred sales" | not stated | `?sca_ref=<code>` on any store URL. UpPromote's docs: links are "your store URL with our tracking parameters"; example `/?sca_ref=2790269.CxNjAMzvhi` ([docs](https://docs.uppromote.com/settings/affiliate-link-settings/default-affiliate-link), [custom links](https://docs.uppromote.com/settings/affiliate-link-settings/custom-link)). Confirm in dashboard. | yes, any URL on the store | "Applications are reviewed by the OpenELAB team" | no "unapproved brand keyword ads"; coupon sites need written approval |
+| **Seeed Studio** · [terms](https://www.seeedstudio.com/amasty-affiliate-conditions) | in-house (Amasty affiliate extension) | 3% base (2026-12-08 read) | 45 days (2026-12-08 read) | **confirm in dashboard**: Amasty lets each store name its own URL parameter (Amasty's guide, search snippet: "used in URLs such as: ?c=123") | not stated | at Seeed's discretion | PayPal quarterly, $50 minimum; no PPC bidding |
+| **Knoxlabs** · [page](https://www.knoxlabs.com/pages/affiliate-program) (redirects to its VR influencers hub) | GoAffPro (portal theknox.goaffpro.com) | not published | 7 days, last touch (store's live GoAffPro config: `"cookie_duration":604800`, `"first_touch_or_last":"last_touch"`) | `?ref=<code>` on any store URL (config: `"autolink_ref_parameter":"ref"`; GoAffPro [docs](https://docs.goaffpro.com/program-settings/referral-link-configuration/set-referral-link-style): `https://example.com/?ref=5k2pAo40Xf`) | yes (the tracker runs on every page) | apply form on the page | pitched at VR creators; no terms published: ask about rate and whether a database site qualifies |
+| **WowRobo** | UpPromote (app on its storefront; its script looks for `?sca_ref=`) | unknown | unknown | `?sca_ref=<code>` | likely | no public sign-up page found | ask the store for its UpPromote sign-up link |
+| **OzRobotics** · [program](https://ozrobotics.com/affiliate-program/) · [terms](https://ozrobotics.com/policies-for-affiliates/terms-and-conditions-for-affiliates/) | in-house (WordPress) | "5% commission on each successful sale" | "stored for a generous 30 days" | **confirm in dashboard**: terms give only examples, "?ref=123 or /ref/123"; links come from a Link Generator | yes ("copy any product URL") | "invite-only" | no coupon sites, no shorteners, no UTM tags on affiliate links; accounts removed after inactivity (14 or 30 days: conflicting) |
+| **Logitech** · [program](https://www.logitech.com/en-us/affiliates) | Impact | "4 - 10% Standard Commission" | "30 Day Cookie" | Impact redirect: `https://<tracking domain>/c/<account>/<ad>/<campaign>?u=<encoded store URL>`; `u=` deep-links if the brand allows it ([Impact help](https://help.impact.com/partner/)) | if allowed | "Once accepted" | terms inside Impact |
+| **DFRobot** · [program](https://www.dfrobot.com/affiliates) | in-house | 3%, 6% past $5,000, 8% past $10,000 cumulative | not stated | **confirm in dashboard** | not stated | open | paid ads need permission; no "DFRobot" in site name; $50 minimum |
+| **SparkFun** · [program](https://www.sparkfun.com/affiliate-program) | in-house | "10% commission on eligible SparkFun Original products"; third-party items excluded | not stated | **confirm in dashboard** | not stated | reviewed | our one SparkFun link may not be a SparkFun Original: may earn nothing |
+| **Amazon Associates** · [policies](https://affiliate-program.amazon.com/help/operating/policies) | own | 1–4% by category (PC components 2.5%, industrial/tools/toys 3%, "All Other Categories" 4%) | 24 h; cart adds count for 89 days | `?tag=<store id>` on an amazon.com product URL ([help](https://affiliate-program.amazon.com/gp/associates/help/t5/a3)). One US account covers CA, UK, ES, DE, FR, IT through OneLink; JP, AU, NL and others need their own account ([help](https://affiliate-program.amazon.com/help/node/topic/G2L3ZBRGXTS7EMEY)) | yes | needs 3 sales in 180 days or the account closes | see §5 |
+| **AliExpress Portals** · [portal](https://portals.aliexpress.com/) | own (also on Awin) | by category, roughly 0–9% (third-party reviews; official page needs sign-in) | 3–30 days by channel (unconfirmed) | `s.click.aliexpress.com/e/<code>` links made one product at a time in the portal or its API; no parameter you can build | per product | AliExpress account | many sellers per item: counterfeit risk for a reference site. Only for maker-owned stores (e.g. RobStride's), if ever |
+
+**No program** (checked 2026-12-10 by footer, page probes and search; "none found" where only that): AIFitLab, Maverick Drone, Stemfinity, Generation Robots, RoboSavvy, Canada Satellite, RobotLAB, RBTX, Dexmate, AGIBOT, Unchained Robotics, Unitree (distributor form only; a Sovrn listing on a directory is unverified), AgileX, Trossen, HEBI, Westwood, CubeMars, MyActuator, Switch Science, Foxtech, Pakronics, Pololu, Adafruit, Mouser, Digi-Key. Top3DShop's Affiliatly panel says "The program is closed". RobotShop: FlexOffers says it is "not currently offering" the program (was 3.2% new / 5.6% existing customers, 30 days). ROBOTIS's old 8% ShareASale pages are 404 (ShareASale has since merged into Awin; ask ROBOTIS if wanted). RobStride's site returned no content: unknown.
+
+**Shopify stores and their apps.** AIFitLab, Knoxlabs, Maverick Drone, Stemfinity, Dexmate, AGIBOT, WowRobo and OpenELAB run on Shopify, so each could switch on an affiliate app cheaply. Formats by app, from their help docs: UpPromote `?sca_ref=`, GoAffPro `?ref=`, Refersion `?rfsn=` ([help](https://support.refersion.com/), search snippets), **Shopify Collabs** makes links per product inside the Collabs app (or personalised links like `store.com/name`); no public format, so a Collabs store would go in as hand-made links (`kind: "links"`).
+
+**Waveshare** (2%, [program](https://www.waveshare.com/join_affiliate.html)) still bans "directing traffic to specific third-party sellers of Waveshare® products instead of the official Waveshare® store". Incompatible with a list of stores; we link none of its products anyway.
+
+## 3. Sign-up checklist for the owner
+
+You sign up yourself; nothing here was submitted. The site has been live at kinepedia.com since 2026-12-10, with the disclosure page at `/about/affiliate-links/`, a "paid link" label beside every affiliate link and `rel="sponsored"`: give reviewers that page's URL. Programs review by hand, so a few weeks of pages and some traffic help.
+
+1. [ ] **OpenELAB:** apply at [openelab.io/pages/affiliate-program](https://openelab.io/pages/affiliate-program) (goes to UpPromote). Ask the cookie length and payout method. After approval, copy your referral link and check it ends `?sca_ref=<code>`; paste `<code>` into `openelab`'s `tag.id`. Our OpenELAB links go to both openelab.io and openelab.com, which share one config entry: ask whether one code tracks on both, and if not, give `openelab.com` its own entry (or remove it) so its links aren't labelled paid while earning nothing.
+2. [ ] **Seeed Studio:** sign in to a Seeed account and join the affiliate program from account settings ([program page](https://www.seeedstudio.com/blog/affiliate-program/)). Ask whether 3% applies to third-party items (Damiao, RobStride, Jetson). From a tracking link in the dashboard, read the parameter name and your code: put them in `seeed`'s `tag.param` and `tag.id`.
+3. [ ] **Knoxlabs:** apply on [the affiliate page](https://www.knoxlabs.com/pages/affiliate-program). Ask the rate and say the site is a robot database with a store list per product. Paste the `ref` code into `knoxlabs`'s `tag.id`, and replace `rate: "as agreed"` with the agreed rate: it shows on the public disclosure page.
+4. [ ] **Ask the three biggest stores directly** for a referral arrangement, since none has a program: AIFitLab (38 products), roboticscenter.ai (23) and Top3DShop (closed program). Show them the links count above. If one offers a code or a tracking link format, add it as a new entry (see §4).
+5. [ ] **WowRobo:** email the store for its UpPromote sign-up link (the app is installed, `sca_ref`). Then fill `wowrobo`'s `tag.id` and its `rate` ("as agreed" today, shown on the disclosure page).
+6. [ ] **Logitech via Impact:** create an Impact partner account (free), apply to Logitech. Copy the full tracking link for a text ad (`https://<domain>/c/<account>/<ad>/<campaign>`) into `logitech`'s `tag.id`; check deep links are allowed, and that they track to non-US pages: our two Logitech links go to `logitech.com/en-gb/`.
+7. [ ] Optional: **DFRobot** ([dfrobot.com/affiliates](https://www.dfrobot.com/affiliates)) and **SparkFun** ([sparkfun.com/affiliate-program](https://www.sparkfun.com/affiliate-program)): one part each; fill `param` and `id` from the dashboard.
+8. [ ] Optional: **OzRobotics** is invite-only: ask for an invite. Fill `param` and `id` from its Link Generator.
+9. [ ] Later, only if parts pages link Amazon: **Amazon Associates**. Read §5 first.
+10. [ ] After pasting any ID: run `npm run build`, open a product page for that store and check the buy link carries the tag, the "paid link" label shows, and the store appears on `/about/affiliate-links/`. Then click through once to see the program's dashboard count it.
+
+## 4. Where each ID goes
+
+All in `src/lib/affiliate.ts`. Each program is a constant near the top; `AFFILIATES` maps store hosts to them (subdomains match, so `openelab.io` covers `www.openelab.io`). A program is on only when `paying()` is true: its `id` is filled **and** its link format is (`param` non-empty, or a `template` with `{url}`, or at least one hand-made link). The links and the disclosure page both use `paying()`, so they can't disagree.
+
+| Program | Constant | Link format (`tag`) | What to paste |
+|---|---|---|---|
+| OpenELAB (openelab.io, openelab.com) | `openelab` | `param: "sca_ref"` | `id`: the code after `sca_ref=` |
+| Seeed Studio | `seeed` | `param: ""` | `param` and `id`, from a dashboard tracking link |
+| Knoxlabs | `knoxlabs` | `param: "ref"` | `id`: your GoAffPro code |
+| WowRobo | `wowrobo` | `param: "sca_ref"` | `id` |
+| OzRobotics | `ozrobotics` | `param: ""` | `param` and `id` |
+| DFRobot | `dfrobot` | `param: ""` | `param` and `id` |
+| SparkFun | `sparkfun` | `param: ""` | `param` and `id` |
+| Logitech (Impact) | `logitech` | `kind: "redirect"`, `template: "{id}?u={url}"` | `id`: the full tracking link, `https://<domain>/c/<account>/<ad>/<campaign>` |
+| Amazon (amazon.com) | `amazon` | `param: "tag"` | `id`: your store ID (`yourname-20`) |
+| AliExpress | `aliexpress` | `kind: "links"` | each product: clean store URL → its `s.click.aliexpress.com` link, in `links` |
+
+To add a store not listed: add a constant like the others and a host line in `AFFILIATES`. Use `kind: "param"` when the program tags any store URL with a query parameter, `kind: "redirect"` when it wraps the URL in a tracking redirect (`{id}` is pasted as given, `{url}` is the URL-encoded store URL; Awin would be `https://www.awin1.com/cread.php?awinmid=<mid>&awinaffid={id}&ued={url}`, [Awin help](https://success.awin.com/articles/en_US/Knowledge/What-does-an-affiliate-link-look-like)), and `kind: "links"` when the dashboard makes links one by one (Shopify Collabs, AliExpress). `rate` and `program` show on the disclosure page; `statement` is a sentence a program requires on the site.
+
+What tagging never touches: the records (they keep the clean URL, so the CC BY-SA data has no affiliate links), the seller name shown (read from the record's URL, not the tagged one), sort order, and which listing gets the big button.
+
+## 5. Amazon: what the site would have to change
+
+We link nothing on Amazon today, so nothing needs changing now. If parts pages ever add Amazon buy links:
+
+- **Link only. Never put an Amazon price in `prices[]` or on a page.** The policies allow showing Amazon prices only when they come from Amazon's API (now the Creators API; PA-API 5 is deprecated): "your Site may only show prices and availability if" served that way. API prices need a date/time stamp beside them and the line "Product prices and availability are accurate as of the date/time indicated and are subject to change", may be cached at most 24 h, and images may not be cached at all. Our prices are read by our own fetcher and kept for weeks, which breaks every one of those rules, and the API itself only opens after 10 qualifying sales in 30 days. So Amazon stays out of the price block and the "Where to buy" table's price column; a plain "Buy at Amazon" link in a part's `links[]` is fine.
+- **Disclosure:** "As an Amazon Associate I earn from qualifying purchases." must appear "clearly and prominently". It's set as the program's `statement` and appears on the disclosure page once the Amazon ID is filled in; to be safe, also put it in the footer at that point (`src/layouts/Base.astro`, not done).
+- **No cloaking or shorteners:** the tagged amazon.com URL must be the link itself (it is).
+- **Per marketplace:** amazon.com's tag also earns on .ca/.co.uk/.de/.fr/.it/.es through OneLink; .co.jp and .com.au need their own accounts and their own entries in `AFFILIATES`.
+- **Keep the account alive:** 3 sales in the first 180 days or it is closed, and a rejected site can't reapply.
+
+---
+
+## Appendix: the 2026-12-08 research
+
+Kept for its sources. Where 2026-12-10 found otherwise, §1–§2 win: Knoxlabs runs on GoAffPro with a 7-day cookie; RobotShop's FlexOffers program is no longer offered; Top3DShop's is closed; the site is live.
+
+### A. Programs, from their own pages
+
+#### A1. Makers that sell direct: none have a program
 
 Checked for a footer or page offering an affiliate, referral or ambassador program. A distributor or reseller program is not an affiliate program; where one exists, it is noted.
 
@@ -121,7 +176,7 @@ Checked for a footer or page offering an affiliate, referral or ambassador progr
 | NVIDIA (Jetson) | No | The old affiliate URL now leads to the NVIDIA Partner Network (B2B). The [Orin Nano Super devkit page](https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/jetson-orin-nano-super-developer-kit) ($399) lists these "Buy From Partners": **amazon.com, arrow.com, seeedstudio.com, sparkfun.com, us.rs-online.com**. Its marketplace filter lists **Arrow** as a distributor (read in browser). |
 | **Logitech** | **Yes** | See 2b. |
 
-### 2b. Programs that exist
+#### A2. Programs that exist
 
 All read 2026-12-08. "—" means the page doesn't say: unconfirmed.
 
@@ -141,7 +196,7 @@ All read 2026-12-08. "—" means the page doesn't say: unconfirmed.
 | **Robots International** · [program](https://www.robotsinternational.com/Affiliates.htm) | — | "2–5% commission on the product subtotal" | "90-day cookie window" | "Free to join" | "Monthly payouts, no minimum", bank transfer | — | Sells Unitree, but has no street address and claims no dealer status. **Not recommended.** |
 | **Scan (UK)** · [program](https://www.scan.co.uk/affiliate-program) | Awin | "1% commission rate" | — | Awin publisher; Scan reviews. Content "relates to computing products". | ~60 days | — | Sells Unitree in the UK ([brand page](https://scan.co.uk/shop-by-brand/unitree)). Too low to bother. |
 
-### 2c. Resellers with no program found
+#### A3. Resellers with no program found
 
 Checked footers and searched each site (2026-12-08). Dealer claims are quoted from each store's own homepage:
 
@@ -164,7 +219,7 @@ Checked footers and searched each site (2026-12-08). Dealer claims are quoted fr
 - **B&H:** own page 403, and a Cloudflare bot check in the browser too. Third-party sites say it runs on Impact.
 - **PartnerStack:** refused the connection, and the browser was denied the site. It is a software-referral network, so it doesn't matter for hardware.
 
-### 2d. Networks
+#### A4. Networks
 
 | Network | Join | Requirements | Payout | Source (read 2026-12-08) |
 |---|---|---|---|---|
@@ -177,7 +232,7 @@ Only Impact matters to us today, because Logitech runs on it. None of our roboti
 
 ---
 
-## 3. Fit
+### B. Fit
 
 Coverage counts are exact repo matches (stores already cited in our records) at `d6ba2d7`. "Could add" means the store sells the item according to a page seen during this research, but we don't link it yet.
 
@@ -197,19 +252,7 @@ Coverage counts are exact repo matches (stores already cited in our records) at 
 
 ---
 
-## 4. Recommendation
-
-### Join, in this order
-
-1. **Seeed Studio:** covers the most catalog of any program (arms, actuators, mics, Jetson), has a 45-day cookie, and no network is needed. It takes a Seeed account; ask Seeed whether the 3% base applies to third-party items (Damiao, RobStride, Jetson).
-2. **OpenELAB:** 20 actuators at 5%, and its page names robotics publishers and websites. Ask about cookie length and payout method before applying, since the page doesn't say.
-3. **Logitech via Impact:** small, but it sets up an Impact account. B&H (unconfirmed) and others run on Impact too.
-4. **Amazon Associates:** later, and only once traffic is steady (3 sales in 180 days or the account closes). Use it only for parts we link that Amazon actually sells (check each item). Never show Amazon prices; link only.
-5. **DFRobot / SparkFun:** optional, low yield.
-
-Skip: all robot makers (no programs), Waveshare (terms conflict), Robotics Center (paid membership), Robots International (unverifiable), Knoxlabs (VR influencers), Scan (1%), PartnerStack/CJ/Awin/Rakuten (no relevant merchants).
-
-### Proposed approved reseller list (`reseller: true`)
+### C. Proposed approved reseller list (`reseller: true`)
 
 Whether a store is approved shouldn't depend on whether it pays us. The criteria: a robotics or electronics store that sells the exact item, and is either authorised by the maker (on the maker's or the store's own page) or listed by the maker as a partner.
 
@@ -227,9 +270,9 @@ Whether a store is approved shouldn't depend on whether it pays us. The criteria
 
 Not yet: AIFitLab, Foxtech, Top3DShop, Stemfinity and Maverick Drone, until their own pages state dealer status. We can keep citing their prices as sources; the question is only whether to give them a buy button.
 
-### What must be true before applying
+### D. Disclosure rules
 
-- **Site live**, with real pages. CJ requires "an active website". Amazon wants recent content, ~10 posts and public access. Programs review sites by hand.
+- **Site live** (done 2026-12-10), with real pages. CJ requires "an active website". Amazon wants recent content, ~10 posts and public access. Programs review sites by hand.
 - **A disclosure page** (for example `/about/affiliates`) saying which stores pay us, at what rate, and that payment never changes which facts, prices or listings are shown or their order. Link it from the footer and from each buy panel.
 - **Per-link disclosure** right next to each affiliate button, not only in the footer: "paid link", or "we earn a commission if you buy through this link". For Amazon pages, add Amazon's exact sentence.
 - **`rel="sponsored"`** on every affiliate link (`rel="sponsored noopener"`). Google: "Mark links that are advertisements or paid placements (commonly called paid links) with the sponsored value." ([Google Search Central](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links), read 2026-12-08)
@@ -239,7 +282,7 @@ Not yet: AIFitLab, Foxtech, Top3DShop, Stemfinity and Maverick Drone, until thei
 
 **EU.** The Commission's guidance on the Unfair Commercial Practices Directive says "According to Article 7(2) all commercial communications must be clearly indicated as such, unless already apparent from the context." It counts "percentage from affiliate links" as consideration that makes content commercial. Annex I No 11 bans editorial content paid for by a trader "without making that clear". For anything search-like, Annex I No 11a bans "Providing search results … without clearly disclosing any paid advertisement or payment specifically for achieving higher ranking." ([Commission Notice 2021/C 526/01](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52021XC1229(05)), read 2026-12-08.) In practice: the same per-link label works in the EU. Our search and compare tables must never rank by commission, and if they ever do, that must be disclosed.
 
-### Earnings (estimates only)
+### E. Earnings (estimates only)
 
 Per-sale arithmetic from the stated rates. This is not a forecast; we have no traffic data.
 
@@ -256,31 +299,3 @@ Per-sale arithmetic from the stated rates. This is not a forecast; we have no tr
 The realistic picture: actuator pages and the cheaper arm and part pages might earn something; robot pages, which are most of the catalog's attention, earn nothing. Expect pocket change at small traffic. If the goal is revenue, affiliate links alone won't get there; their main value is that the "Buy" button is a service to readers anyway.
 
 ---
-
-## 5. Implementation note (built 2026-12-08, map still empty)
-
-Built as described below, in `src/lib/affiliate.ts` (`AFFILIATES`, `affiliateLink`, `storeRel`), with the disclosure page at `/about/affiliate-links/` (`src/pages/about/affiliate-links.astro`). That page lists stores straight from `AFFILIATES`, so it can't disagree with the links. The map is TypeScript, not YAML. Until a program approves us it is empty, and no link on the site is tagged. Original plan:
-
-Keep records clean and add tags at build time:
-
-- A small file, say `data/affiliates.yaml`, maps store host → `{ program, param | template, disclose: true }`. For example `seeedstudio.com: { param: "<seeed tracking param>" }` and `openelab.io: { template: "<UpPromote link pattern>" }`. Exact formats come from each dashboard after approval.
-- One function `affiliateHref(url)` returns `{ href, sponsored }`. It applies the mapping when the host matches and otherwise returns the URL untouched.
-- Call it in the **two places links are built**:
-  - for robots and actuators: `shopHref` / `storeLink` / `listings` in `src/lib/product.ts`, which derive store URLs from `prices[].source`;
-  - for parts: `kind: buy` entries in `links[]` (`src/pages/[parts]/[slug].astro`).
-- When `sponsored` is true, render `rel="sponsored noopener"` and the "paid link" label, linking to the disclosure page.
-- Source URLs in `sources:` stay clean, and so do the data, the CC BY-SA exports and the JSON downloads. Only the outgoing button changes. Sort order never reads the mapping.
-
-## Follow-ups found (not fixed here)
-
-- **Mislabelled store buttons: fixed 2026-12-08.** Reseller sources were retyped `reseller`, and `storeLink` now requires the link to be on one of the maker's own sites (from `data/vendors`). 18 wrong buttons are gone, and no real maker-store button changed. What was wrong (checked in `dist/`): Several reseller sources are typed `type: vendor`: aifitlab.com, generationrobots.com, knoxlabs.com, top3dshop.com, robotlab.com and maverickdrone.com. `storeLink` therefore labels them "Buy at the ‹maker› store":
-  - "Buy at the NOETIX store" → aifitlab.com
-  - "Buy at the Booster store" → generationrobots.com
-  - "Buy at the LimX Dynamics store" → knoxlabs.com
-  - "Buy at the Unitree store" (H1) → top3dshop.com
-
-  Worse, three press-article sources typed `vendor` also get a store button:
-  - "Buy at the Kepler store" → a prnewswire.com release
-  - "Buy at the Pollen store" (Reachy 2) → a huggingface.co blog post
-  - "Buy at the Rainbow store" → a roboticstomorrow.com article These sources should be typed as resellers (or `storeLink` should check that the host is the maker's), so the button text is true. This matters before any affiliate tags go on.
-- **Reseller flag on robots and actuators: done 2026-12-08.** The flag was already in the data (`sources[].type: reseller`); now each "Where to buy" row says whose it is: maker store (80), reseller (110) or announced price (4, a maker's press release or blog post, not a store). The label never enters the sort (`listings` in `src/lib/product.ts`).
