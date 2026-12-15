@@ -543,6 +543,8 @@ main {
 
 /* ---------- DataTable ---------- */
 .k-table-wrap {
+  /* relative, so a cell's screen-reader text (.k-sr, absolute) stays inside the scroll and doesn't widen the page */
+  position: relative;
   overflow-x: auto;
 }
 .k-table-tools {

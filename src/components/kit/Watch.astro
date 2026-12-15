@@ -146,7 +146,9 @@ const id = `watch-${(target ?? table ?? "x").replace(/[^a-z0-9]+/gi, "-")}`;
       form.style.transform = "";
       const r = form.getBoundingClientRect();
       const gap = 16;
-      const dx = r.right > innerWidth - gap ? innerWidth - gap - r.right : r.left < gap ? gap - r.left : 0;
+      // the page's width, not innerWidth: on a phone innerWidth widens to take in the overflow itself
+      const w = document.documentElement.clientWidth;
+      const dx = r.right > w - gap ? w - gap - r.right : r.left < gap ? gap - r.left : 0;
       if (dx) form.style.transform = `translateX(${dx}px)`;
     };
 
@@ -154,7 +156,8 @@ const id = `watch-${(target ?? table ?? "x").replace(/[^a-z0-9]+/gi, "-")}`;
       form.hidden = !on;
       open.setAttribute("aria-expanded", String(on));
       if (!on) return;
-      requestAnimationFrame(fit);
+      // before the focus below: focusing a box that sticks out scrolls the page sideways, and fit then sees nothing to fix
+      fit();
       msg.textContent = "";
       if (cfg.table) {
         const f = filterOf(cfg.table);

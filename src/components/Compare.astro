@@ -213,24 +213,26 @@ const { title, description, lede, noun, home, other, data, rows, better, max, su
     width: var(--head);
     padding-left: 0;
   }
+  /* the photo beside the name; in a column too narrow to give the name 100px, the name wraps under it */
   .cmp :global(.c-head) {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 12px;
-    align-items: start;
+    align-items: flex-start;
+  }
+  .cmp :global(.c-head > :last-child) {
+    flex: 1 1 100px;
+    min-width: 0;
   }
   .cmp :global(.c-frame) {
+    flex: 0 0 96px;
     aspect-ratio: 1;
     background: var(--surface);
     border: 1px solid var(--line);
   }
-  /* narrow columns: the photo goes above the name */
   @media (max-width: 599px) {
-    .cmp :global(.c-head) {
-      grid-template-columns: minmax(0, 1fr);
-    }
     .cmp :global(.c-frame) {
-      width: 72px;
+      flex-basis: 72px;
     }
   }
   .cmp :global(.c-frame:has(> img)) {
@@ -302,6 +304,21 @@ const { title, description, lede, noun, home, other, data, rows, better, max, su
     vertical-align: top;
     border-top: 1px solid var(--line);
     overflow-wrap: anywhere;
+  }
+  /* where the table scrolls sideways the row names stay put at the left */
+  @media (max-width: 899px) {
+    .cmp :global(thead th:first-child),
+    .cmp :global(tbody th[scope="row"]) {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--bg);
+      box-shadow: inset -1px 0 0 var(--line);
+    }
+    .cmp :global(tr.c-group th span) {
+      position: sticky;
+      left: 0;
+    }
   }
   .cmp :global(tr.c-group th) {
     padding: 28px 0 7px;
@@ -605,7 +622,7 @@ const { title, description, lede, noun, home, other, data, rows, better, max, su
       if ((show === "same" && !same) || (show === "different" && same)) continue;
       if (r.group !== group) {
         group = r.group;
-        body.push(h("tr", { class: "c-group" }, h("th", { colspan: String(columns + 1), scope: "colgroup" }, group)));
+        body.push(h("tr", { class: "c-group" }, h("th", { colspan: String(columns + 1), scope: "colgroup" }, h("span", {}, group))));
       }
       const tr = h("tr", {}, h("th", { scope: "row" }, r.term ? h("a", { class: "k-term", href: r.term }, r.label) : r.label));
       cells.forEach((c, i) => {

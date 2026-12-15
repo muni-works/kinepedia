@@ -42,8 +42,9 @@ const fit = (s: string) => {
           Who makes what
           <span class="k-bar-note">hover or tab to a name to trace it</span>
         </div>
+        <p class="hint k-lbl"><span class="tap">Tap a name to trace it. </span>Scroll sideways for the parts, or <a class="k-a" href="#chain-rows">read it as a list</a>.</p>
         <div class="scroll">
-          <svg viewBox={`0 0 ${f.w} ${f.h}`} style={`max-width: ${Math.round(f.w * 1.15)}px`} role="group" aria-label={`Suppliers of the ${name}, by part. The table below says the same.`}>
+          <svg viewBox={`0 0 ${f.w} ${f.h}`} style={`max-width: ${Math.round(f.w * 1.15)}px; --w: ${f.w}`} role="group" aria-label={`Suppliers of the ${name}, by part. The table below says the same.`}>
             <g class="links">
               {f.links.map((l) => (
                 <path d={l.d} class={l.grade} data-from={l.from} data-to={l.to} />
@@ -222,15 +223,29 @@ const fit = (s: string) => {
       }
       for (const n of svg.querySelectorAll<SVGGElement>(".node")) n.classList.toggle("on", ends.has(n.dataset.id!));
     };
+    // a touch has no hover: a tap traces a name, a second tap on it follows its link, a tap on empty space clears
+    let traced: string | null = null;
+    let touch = false;
+    svg.addEventListener("pointerdown", (e) => (touch = e.pointerType !== "mouse"));
+    svg.addEventListener("click", (e) => {
+      if (!touch) return;
+      const n = (e.target as Element).closest<SVGGElement>(".node");
+      const id = n?.dataset.id ?? null;
+      if (id && id === traced) return;
+      e.preventDefault();
+      traced = id;
+      light(id);
+    });
     for (const n of svg.querySelectorAll<SVGGElement>(".node")) {
-      n.addEventListener("pointerenter", () => light(n.dataset.id!));
-      n.addEventListener("pointerleave", () => light(null));
+      n.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && light(n.dataset.id!));
+      n.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && light(null));
       n.addEventListener("focusin", () => {
+        if (touch) return;
         light(n.dataset.id!);
         // on a narrow screen the figure scrolls sideways, and the browser does not follow a focused SVG node
         n.scrollIntoView({ block: "nearest", inline: "nearest" });
       });
-      n.addEventListener("focusout", () => light(null));
+      n.addEventListener("focusout", () => !touch && light(null));
     }
   }
 </script>
@@ -238,6 +253,28 @@ const fit = (s: string) => {
 <style>
   .chain {
     margin-top: 20px;
+  }
+  .hint {
+    display: none;
+    margin: 0;
+    padding: 10px 16px 0;
+  }
+  .tap {
+    display: none;
+  }
+  @media (hover: none) {
+    .tap {
+      display: inline;
+    }
+  }
+  /* below this the figure is wider than its panel and scrolls; it keeps its names near 10px (960px for a 1240-wide figure) */
+  @media (max-width: 1000px) {
+    .scroll svg {
+      min-width: calc(var(--w) * 0.775px);
+    }
+    .hint {
+      display: block;
+    }
   }
   .scroll {
     overflow-x: auto;
@@ -389,6 +426,9 @@ const fit = (s: string) => {
   }
   /* narrow: a part's three cells stack under its name, each with its label */
   @media (max-width: 760px) {
+    .chain .k-bar-note {
+      display: none;
+    }
     .r,
     .r.built {
       grid-template-columns: 1fr;

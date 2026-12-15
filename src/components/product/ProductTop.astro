@@ -258,6 +258,8 @@ const more = store?.others ? `${store.others} more ${store.others === 1 ? "store
   }
   .buttons {
     display: flex;
+    /* a long store name pushes Compare and Watch past a phone's edge: they drop to the next line */
+    flex-wrap: wrap;
     gap: 8px;
     margin-top: 14px;
   }
