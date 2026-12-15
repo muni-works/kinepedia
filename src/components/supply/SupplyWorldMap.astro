@@ -1,0 +1,401 @@
+---
+// Every place on record in the robots' supply chain graphs, on one map (lib/supplyworld): the
+// world above, East China in detail below it beside the list of cities. A square is a city a
+// robot is built in, a dot a supplier's city; filled where the maker says it, hollow where only a
+// filing shows it. A mark's size follows how many robots draw on the city; cities too close to
+// part at a map's scale share a mark. Hovering or focusing a mark shows its cities' plants and
+// suppliers and the robots they serve; the list says the same, and lights the mark.
+//   <SupplyWorldMap map={supplyWorld()} />
+import { GRADE_LABEL } from "../../lib/graph";
+import type { City, CityEntry, MapView, SupplyWorld } from "../../lib/supplyworld";
+
+interface Props {
+  map: SupplyWorld;
+}
+const { map } = Astro.props;
+const byId = new Map(map.cities.map((c) => [c.id, c] as const));
+const cityText = (c: City) =>
+  `${c.name}, ${c.country}: ` +
+  c.entries.map((e) => (e.built ? `${e.name} builds ${e.robots.map((r) => r.name).join(", ")}` : `${e.gloss ?? e.name}: ${e.robots.map((r) => `${r.says}, for ${r.name} (${GRADE_LABEL[r.grade]})`).join("; ")}`)).join(". ");
+const title = (e: CityEntry) => (e.built ? `Built here: ${e.name}` : e.gloss ?? e.name);
+/** what's done at a plant, once for all the robots built there */
+const plantSays = (e: CityEntry) => [...new Set(e.robots.flatMap((r) => r.says.split("; ")))].join("; ");
+const cs = (ids: string[]) => ids.map((id) => byId.get(id)!);
+const robotsN = (c: City) => `${c.robots.length} ${c.robots.length === 1 ? "robot" : "robots"}`;
+/** a supplier named only in Chinese characters */
+const zh = (e: CityEntry) => (!e.built && !e.gloss && /[\u4e00-\u9fff]/.test(e.name) ? "zh" : undefined);
+const views: { key: string; v: MapView; label: string }[] = [
+  { key: "world", v: map.world, label: "the world" },
+  ...(map.detail ? [{ key: "detail", v: map.detail, label: "East China" }] : []),
+];
+---
+
+<section class="k-panel swm">
+  <div class="k-bar">
+    <span>Where humanoids are built and sourced</span>
+    <span class="k-bar-note">{map.cities.length} cities · {map.robots.length} of {map.graphs} robots with a supply chain on record</span>
+  </div>
+  {
+    views.map(({ key, v, label }) => (
+      <div class:list={["swm-view", `swm-${key}`]}>
+        {key === "detail" && <div class="k-lbl swm-cap">East China</div>}
+        <div class="swm-frame">
+          <svg viewBox={`0 0 ${v.w} ${v.h}`} role="img" aria-label={`Map of ${label}: where humanoids are built and where their named suppliers are. The list of cities says the same.`}>
+            <path class="land" d={v.land} />
+            {v.inset && <rect class="win" x={v.inset.x.toFixed(1)} y={v.inset.y.toFixed(1)} width={v.inset.w.toFixed(1)} height={v.inset.h.toFixed(1)} />}
+            {v.marks.map((m) => (
+              <g class:list={["mk", m.grade, { built: m.built }]} data-cities={m.cities.join(" ")} data-card={`${key}-${m.cities[0]}`} tabindex="0" aria-label={m.cities.map((id) => cityText(byId.get(id)!)).join(" | ")}>
+                {m.built ? <rect x={(m.x - m.r).toFixed(1)} y={(m.y - m.r).toFixed(1)} width={(2 * m.r).toFixed(1)} height={(2 * m.r).toFixed(1)} /> : <circle cx={m.x.toFixed(1)} cy={m.y.toFixed(1)} r={m.r.toFixed(1)} />}
+                {m.text && (
+                  <text x={m.text.x.toFixed(1)} y={m.text.y.toFixed(1)} text-anchor={m.text.anchor}>
+                    {m.label}
+                  </text>
+                )}
+              </g>
+            ))}
+          </svg>
+          {v.marks.map((m) => (
+            <div class="swm-tip" id={`${key}-${m.cities[0]}`} aria-hidden="true" hidden>
+              {m.cities.length > 3 && (
+                <div class="tip-city">
+                  <div class="k-lbl">{m.label} · {m.n} robots</div>
+                  {cs(m.cities).map((c) => (
+                    <p class="tip-row">
+                      <span>{c.name}</span>
+                      <small>{robotsN(c)}</small>
+                    </p>
+                  ))}
+                  <small>In detail below.</small>
+                </div>
+              )}
+              {m.cities.length <= 3 && cs(m.cities).map((c) => (
+                  <div class="tip-city">
+                    <div class="k-lbl">
+                      {c.name}, {c.country} · {c.robots.length} {c.robots.length === 1 ? "robot" : "robots"}
+                    </div>
+                    {c.entries.map((e) => (
+                      <div class="ent">
+                        <b lang={zh(e)}>{title(e)}</b>
+                        {e.aka.length > 0 && <small>also named {e.aka.join(", ")}</small>}
+                        {e.built && <small>{plantSays(e)}</small>}
+                        {e.robots.map((r) => (
+                          <p>
+                            <i class:list={["g", r.grade]} />
+                            <span>
+                              {r.name}
+                              {!e.built && <small>{r.says}</small>}
+                            </span>
+                          </p>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        {key === "world" && map.detail && <p class="k-lbl swm-note">The box is East China, drawn larger below.</p>}
+      </div>
+    ))
+  }
+  <div class="swm-list">
+    <div class="k-lbl swm-cap">By city</div>
+    <ul>
+      {
+        map.cities.map((c) => (
+          <li data-city={c.id}>
+            <div class="place">
+              <span>
+                {c.name}, {c.country}
+              </span>
+              <span class="n">
+                {c.robots.length} {c.robots.length === 1 ? "robot" : "robots"}
+              </span>
+            </div>
+            {c.entries.map((e) => (
+              <div class="ent">
+                <b lang={zh(e)}>{title(e)}</b>
+                {e.aka.length > 0 && <small>also named {e.aka.join(", ")}</small>}
+                {e.built && <small>{plantSays(e)}</small>}
+                {e.robots.map((r) => (
+                  <p title={GRADE_LABEL[r.grade]}>
+                    <i class:list={["g", r.grade]} aria-label={GRADE_LABEL[r.grade]} />
+                    <span>
+                      {r.href ? <a href={`${r.href}#supply-chain`}>{r.name}</a> : r.name}
+                      {!e.built && <small>{r.says}</small>}
+                    </span>
+                  </p>
+                ))}
+              </div>
+            ))}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <p class="key k-lbl">
+    <span><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" /></svg> a robot is built here</span>
+    <span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" /></svg> a supplier's city</span>
+    <span>bigger: more robots draw on it</span>
+    <span>filled: stated by the maker · hollow: documented in a filing</span>
+  </p>
+</section>
+
+<script>
+  // a mark shows its card and lights its cities' rows; a row lights its mark
+  for (const root of document.querySelectorAll<HTMLElement>(".swm")) {
+    const marks = [...root.querySelectorAll<SVGGElement>(".mk")];
+    const rows = [...root.querySelectorAll<HTMLElement>("li[data-city]")];
+    const tips = [...root.querySelectorAll<HTMLElement>(".swm-tip")];
+    const light = (cities: string[], tip?: string) => {
+      for (const m of marks) m.classList.toggle("on", m.dataset.cities!.split(" ").some((c) => cities.includes(c)));
+      for (const r of rows) r.classList.toggle("on", cities.includes(r.dataset.city!));
+      for (const t of tips) t.hidden = t.id !== tip;
+      // beside the mark, kept inside the map's frame
+      const t = tips.find((t) => t.id === tip);
+      const m = marks.find((m) => m.dataset.card === tip);
+      if (!t || !m) return;
+      const frame = t.parentElement!.getBoundingClientRect();
+      const at = m.firstElementChild!.getBoundingClientRect();
+      const x = at.right + 6 - frame.left;
+      t.style.left = `${Math.max(0, Math.min(x, frame.width - t.offsetWidth))}px`;
+      t.style.top = `${at.bottom + 6 - frame.top}px`;
+    };
+    for (const m of marks) {
+      const show = () => light(m.dataset.cities!.split(" "), m.dataset.card);
+      m.addEventListener("pointerenter", show);
+      m.addEventListener("focus", show);
+      m.addEventListener("pointerleave", () => document.activeElement !== m && light([]));
+      m.addEventListener("blur", () => light([]));
+      m.addEventListener("keydown", (e) => e.key === "Escape" && light([]));
+    }
+    for (const r of rows) {
+      r.addEventListener("pointerenter", () => light([r.dataset.city!]));
+      r.addEventListener("pointerleave", () => light([]));
+      r.addEventListener("focusin", () => light([r.dataset.city!]));
+      r.addEventListener("focusout", () => light([]));
+    }
+  }
+</script>
+
+<style>
+  .swm {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .swm > .k-bar,
+  .swm-world,
+  .key {
+    grid-column: 1 / -1;
+  }
+  .swm-view {
+    padding: 12px 16px;
+  }
+  .swm-detail {
+    border-top: 1px solid var(--line);
+  }
+  .swm-cap {
+    margin-bottom: 8px;
+  }
+  .swm-note {
+    margin: 6px 0 0;
+  }
+  .swm-frame {
+    position: relative;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    background: var(--map-sea);
+  }
+  .land {
+    fill: var(--map-land);
+    stroke: var(--hi);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+  .win {
+    fill: none;
+    stroke: var(--label);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+  .mk {
+    cursor: default;
+    outline: none;
+  }
+  .mk circle,
+  .mk rect {
+    fill: var(--text);
+    stroke: var(--text);
+    stroke-width: 1.5;
+  }
+  .mk.documented circle,
+  .mk.documented rect {
+    fill: var(--map-mark);
+  }
+  .mk.on circle,
+  .mk.on rect,
+  .mk:focus-visible circle,
+  .mk:focus-visible rect {
+    stroke: var(--sel);
+  }
+  .mk:focus-visible circle,
+  .mk:focus-visible rect {
+    stroke-width: 2.5;
+  }
+  .mk.on.stated circle,
+  .mk.on.stated rect {
+    fill: var(--sel);
+  }
+  .mk text {
+    font: 500 11px var(--mono);
+    fill: var(--text);
+    paint-order: stroke;
+    stroke: var(--map-mark);
+    stroke-width: 3px;
+    pointer-events: none;
+  }
+  .mk.on text {
+    fill: var(--sel);
+  }
+  /* the card beside a mark */
+  .swm-tip {
+    position: absolute;
+    z-index: 2;
+    width: min(300px, 100%);
+    padding: 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+    pointer-events: none;
+  }
+  .swm-tip p.tip-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+  }
+  .swm-tip[hidden] {
+    display: none;
+  }
+  .tip-city + .tip-city {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+  .swm-list {
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .swm-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 620px;
+    overflow-y: auto;
+  }
+  .swm-list li {
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+  .place {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font: 500 14px/20px var(--sans);
+  }
+  .place .n {
+    font: 500 12px/20px var(--mono);
+    color: var(--label);
+  }
+  li.on .place,
+  li.on b {
+    color: var(--sel);
+  }
+  .ent {
+    margin-top: 6px;
+  }
+  .ent > b {
+    display: block;
+    font: 500 14px/20px var(--sans);
+  }
+  li.on .ent > b {
+    color: var(--sel);
+  }
+  .swm li p,
+  .swm-tip p {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    margin: 2px 0 0;
+    font: 400 13px/18px var(--sans);
+  }
+  .swm b {
+    font-weight: 500;
+  }
+  .swm small {
+    display: block;
+    font: 400 12px/17px var(--sans);
+    color: var(--label);
+  }
+  .ent a {
+    color: inherit;
+  }
+  .ent a:hover {
+    color: var(--sel);
+  }
+  /* the grade mark: filled for the maker's statement, hollow for a filing */
+  .g {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-top: 6px;
+    border: 1px solid var(--rule);
+    background: var(--text);
+  }
+  .g.documented {
+    background: none;
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 0;
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--line);
+  }
+  .key svg {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 4px;
+    vertical-align: -2px;
+    border: 0;
+    background: none;
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.5;
+  }
+  @media (max-width: 520px) {
+    .swm .k-bar-note {
+      display: none;
+    }
+    /* too small to read at this width: the detail and the list name them */
+    .swm-world text {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .swm {
+      grid-template-columns: 1fr;
+    }
+    .swm-list {
+      border-left: 0;
+    }
+    .swm-list ul {
+      max-height: none;
+    }
+  }
+</style>

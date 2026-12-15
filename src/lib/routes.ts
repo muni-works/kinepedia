@@ -52,6 +52,8 @@ export const VENDORS = "/vendors/";
 /** every supplier across the robots' supply chains, by how many robots it reaches */
 export const SUPPLIERS = "/suppliers/";
 export const ROBOTS = "/robots/";
+/** every place on record in the robots' supply chain graphs, on one map */
+export const SUPPLY_MAP = "/supply-map/";
 /** the hands and grippers table */
 export const HANDS = "/hands/";
 /** the motor drivers table: servo drives and BLDC/FOC controller boards */

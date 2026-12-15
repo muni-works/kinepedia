@@ -2,7 +2,7 @@ import { robots } from "../lib/robots";
 import { hands } from "../lib/hands";
 import { drivers } from "../lib/drivers";
 import { teleop } from "../lib/teleop";
-import { robotHref, actuatorHref, handHref, driverHref, guideHref, topicHref, vendorHref, termHref, partHref, partsHref, teleopHref, TELEOP, BUILD } from "../lib/routes";
+import { robotHref, actuatorHref, handHref, driverHref, guideHref, topicHref, vendorHref, termHref, partHref, partsHref, teleopHref, TELEOP, BUILD, SUPPLY_MAP } from "../lib/routes";
 import { PART_KINDS } from "../lib/parts";
 import { DISCLOSURE } from "../lib/affiliate";
 // The sitemap, built from the same data the pages are: every section, vendor, actuator,
@@ -22,6 +22,7 @@ export const GET: APIRoute = ({ site }) => {
     "/vendors/",
     SUPPLIERS,
     "/robots/",
+    SUPPLY_MAP,
     "/hands/",
     "/drivers/",
     TELEOP,
