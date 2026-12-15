@@ -1,0 +1,115 @@
+# What the Fourier GR-3 is made of, who designs each part and who supplies it, as Fourier's own
+# documentation and brochure say. Fourier files nothing public that we found and names no plant,
+# so the graph has no `made_at`. See docs/graph.md and research/bom/fourier-gr-3/notes.md.
+schema_version: 0
+robot: fourier/gr-3
+sources:
+  fourier_gr3_intro:
+    title: GR-3 documentation, Introduction (Core Parameters Table)
+    url: https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR3/GR-3_Introduction/
+    type: maker
+    retrieved: 2026-12-15
+  fourier_gr3_head:
+    title: GR-3 SDK documentation, Head Module
+    url: https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR3/SDK/Software-Server/head/Intro/
+    type: maker
+    retrieved: 2026-12-15
+  fourier_gr3_brochure_cn:
+    title: GR-3 series brochure (Chinese, PDF)
+    url: https://fftai.com/pdf/9fda8c7b6e567504aa64970615c8fe08.pdf
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: fourier
+    kind: org
+    name: Fourier
+    vendor: fourier
+  - id: amd
+    kind: org
+    name: AMD
+
+  # joints
+  - id: joint-actuator
+    kind: component
+    group: joints
+    name: Integrated actuators
+
+  # computing
+  - id: compute
+    kind: component
+    group: computing
+    name: Main computer
+  - id: ai-module
+    kind: component
+    group: computing
+    name: AI compute module
+    note: optional
+  - id: head-computer
+    kind: component
+    group: computing
+    name: Head computer
+
+  # body
+  - id: hand
+    kind: component
+    group: body
+    name: Dexterous hands
+
+edges:
+  # ---- joints
+  - from: joint-actuator
+    relation: designed_by
+    to: fourier
+    says: every GR-3 model carries Fourier's own integrated actuators and dexterous hands
+    scope: model
+    source: fourier_gr3_brochure_cn
+    at: PDF p. 3 of 10 (no printed folios)
+    quote: 全系产品均搭载傅利叶自研高性能一体化执行器与多自由度灵巧手
+    note: the paragraph is about the GR-3 series ("GR-3系列共享前两代技术迭代成果")
+
+  # ---- computing
+  - from: compute
+    relation: supplied_by
+    to: amd
+    says: the processor is an AMD Ryzen 7 8845HS
+    scope: model
+    source: fourier_gr3_intro
+    at: Core Parameters Table, Central Processing Unit
+    quote: Processor ... AMD Ryzen 7 8845HS
+  - from: robot
+    relation: contains
+    to: ai-module
+    says: a Jetson AGX Orin or Thor module, an option on request
+    scope: model
+    source: fourier_gr3_brochure_cn
+    at: PDF p. 8 of 10 (no printed folios)
+    quote: 高算力模组 ... Jetson AGX Orin/Thor * ... *支持扩展选配，详情请咨询商务
+    note: the brochure names the module but not its maker, so no supplier is entered
+  - from: robot
+    relation: contains
+    to: head-computer
+    says: the head runs on an RK3588 chip with Android 12
+    scope: model
+    source: fourier_gr3_head
+    at: Head Module
+    quote: GR3 head uses RK3588 main chip, supports Android12
+    note: the page names the chip, not its maker
+
+  # ---- body
+  - from: hand
+    relation: designed_by
+    to: fourier
+    says: the dexterous hand is Fourier's own
+    scope: model
+    source: fourier_gr3_intro
+    at: Core Parameters Table
+    quote: Arm Span + Self-developed Dexterous Hand
+  - from: hand
+    relation: designed_by
+    to: fourier
+    says: every GR-3 model carries Fourier's own dexterous hands
+    scope: model
+    source: fourier_gr3_brochure_cn
+    at: PDF p. 3 of 10 (no printed folios)
+    quote: 全系产品均搭载傅利叶自研高性能一体化执行器与多自由度灵巧手
