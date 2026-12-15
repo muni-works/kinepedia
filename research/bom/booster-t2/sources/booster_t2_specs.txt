@@ -1,0 +1,460 @@
+source: booster_t2_specs
+url: https://docs.booster.tech/docs/product-manual/t2/getting-started/specifications/
+retrieved: 2026-12-15
+read with: curl, user agent kinepedia-data-check/1 (+https://kinepedia.com)
+document: text/html, 29999 bytes, sha256 38a972dc1073b9310094745d2313961981d43c1561c3250e7d06d12e7c846a74
+---
+==== HTML, tags stripped (scripts/graph-text.ts) ====
+Specifications | Booster Studio Docs
+Skip to main content
+Home
+Product Manual
+Developer Guide
+Release Notes
+Search
+T2 Product Manual
+Getting Started
+Overview
+Quick Start
+Specifications
+Safety and Warnings
+Basic Operations
+Advanced Features
+Firmware Version
+Troubleshooting and Support
+Product Manual
+T2 Product Manual
+Getting Started
+Specifications
+On this page
+Specifications
+Product Specifications
+​
+Category
+Specification
+Education Edition
+Pro Edition
+Basic Parameters
+Height (standing)
+Approx. 1.4 m
+Approx. 1.4 m
+Weight¹
+Education E1 : Approx. 42 kg
+Education E2(gripper version): Approx. 43 kg
+Education E3(dexterous hand): Approx. 43 kg
+Pro P1 : Approx. 42 kg
+Pro P2(gripper version): Approx. 43 kg
+Pro P3(dexterous hand): Approx. 43 kg
+Degrees of Freedom
+Total DOF
+31
+31
+DOF per leg
+6
+6
+DOF per arm
+7
+7
+Waist DOF
+3
+3
+Head DOF
+2
+2
+Joints
+Joint output bearing
+Industrial-grade cross-roller bearing
+Industrial-grade cross-roller bearing
+Motor
+High-speed inner-rotor PMSM
+High-speed inner-rotor PMSM
+Max joint peak torque
+140 Nm
+140 Nm
+Arm Parameters
+Max dual-arm load²
+10 kg
+10 kg
+End effector
+（Optional）
+Education E1: -
+Education E2: gripper version
+Education E3: dexterous hand
+Pro P1: -
+Pro P2: gripper version
+Pro P3: dexterous hand
+Compute
+High‑performance ARM processor，375 TOPS
+Jetson Thor T5000，2070 TFLOPS
+Cooling system
+Air cooling
+Air cooling
+Sensors
+Head camera
+Binocular camera
+Binocular camera
+Abdominal camera
+Binocular camera
+Binocular camera
+Arm-end camera
+Education E1 : -
+Education E2(gripper version): Supported
+Education E3(dexterous hand): Supported
+Pro P1 : -
+Pro P2(gripper version): Supported
+Pro P3(dexterous hand): Supported
+Microphone
+Microphone array
+Microphone array
+Speaker
+Supported
+Supported
+Operating Parameters
+Walking speed
+3 m/s
+3 m/s
+Battery
+Voltage
+48V
+48V
+Capacity
+10Ah
+10Ah
+Battery life
+2 h of continuous walking
+2 h of continuous walking
+Direct charging
+Magnetic direct-charging port, supports charging while in use
+Magnetic direct-charging port, supports charging while in use
+Dock
+LiDAR
+Optional
+Optional
+Ports
+Peripheral ports
+Power supply
+Power supply
+USB Type-C® Locking Connector
+USB Type-C® Locking Connector
+Ethernet
+Ethernet
+Safety
+Audio alerts
+Low-battery alert, joint over-temperature alert
+Low-battery alert, joint over-temperature alert
+Communication
+Wireless connection
+Wi-Fi 6
+Wi-Fi 6
+Bluetooth
+Bluetooth 5.2
+Bluetooth 5.2
+[1] Weight: Weight varies slightly across editions and configurations.
+[2] Max dual-arm load: The maximum dual-arm load varies greatly across arm postures; the actual load in each posture takes precedence.
+Main Components
+​
+Joint Motors
+​
+Joint IDs and Limits
+​
+Joint No.
+Joint Name
+Limits / ° (URDF zero position)
+Max
+Min
+0
+Head_Yaw
+65
+-65
+1
+Head_Pitch
+25
+-20
+2
+Shoulder
+Pitch
+Left
+100
+-175
+3
+Shoulder
+Roll
+Left
+89
+-89
+4
+Shoulder
+Yaw
+Left
+120
+-120
+5
+Elbow
+Yaw
+Left
+0
+-122.5
+6
+Wrist
+Pitch
+Left
+120
+-120
+7
+Wrist
+Yaw
+Left
+40.9
+-44.9
+8
+Wrist
+Roll
+Left
+55
+-80
+9
+Shoulder
+Pitch
+Right
+100
+-175
+10
+Shoulder
+Roll
+Right
+89
+-89
+11
+Shoulder
+Yaw
+Right
+120
+-120
+12
+Elbow
+Yaw
+Right
+122.5
+0
+13
+Wrist
+Pitch
+Right
+120
+-120
+14
+Wrist
+Yaw
+Right
+44.9
+-40.9
+15
+Wrist
+Roll
+Right
+80
+-55
+16
+Waist_Pitch
+34
+-45
+17
+Waist_Roll
+22.5
+-22.5
+18
+Waist_Yaw
+140
+-140
+19
+Hip
+Pitch
+Left
+130
+-170
+20
+Hip
+Roll
+Left
+90
+-35
+21
+Hip
+Yaw
+Left
+160
+-160
+22
+Knee
+Pitch
+Left
+150
+0
+23
+Ankle
+Pitch
+Left
+19
+-37
+24
+Ankle
+Roll
+Left
+20
+-20
+25
+Hip
+Pitch
+Right
+130
+-170
+26
+Hip
+Roll
+Right
+35
+-90
+27
+Hip
+Yaw
+Right
+160
+-160
+28
+Knee
+Pitch
+Right
+150
+0
+29
+Ankle
+Pitch
+Right
+19
+-37
+30
+Ankle
+Roll
+Right
+20
+-20
+Coordinate Systems
+​
+When all joints are at zero degrees, the coordinate system of each joint is shown in the figures below.
+Controller
+​
+Education Edition
+Pro Edition
+Processor
+High‑performance ARM processor
+Jetson Thor T5000
+Compute Performance
+16-core Arm Cortex A78AE CPU@1.9GHz
+AI performance: 375 TOPS (INT8)
+14-core Arm® Neoverse®-V3AE 64-bit CPU@2.6GHz
+AI performance: 2070 TFLOPS (FP4 — sparse)
+Memory
+16GB
+128GB
+Storage
+512GB
+512GB
+Wired Network
+1000M*1
+1000M*1
+Wireless Network
+Wi-Fi 6*1
+Wi-Fi 6*1
+Audio
+Microphone, speaker
+Microphone, speaker
+Multimodal Perception System (Camera & Radar)
+​
+Booster T2 is equipped with a multimodal perception system consisting of head and waist cameras, left/right wrist cameras, and a head-mounted LiDAR. It provides the robot with omnidirectional environment perception, object recognition and scene understanding capabilities, reliably supporting applications such as navigation and obstacle avoidance, target tracking, grasping and manipulation, and secondary development.
+The cameras and radar are installed, calibrated and fully tested before shipment. Users generally do not need to perform any mechanical installation or basic electrical connections after receiving the device.
+Camera Configuration Overview
+​
+T2 features a total of 4 cameras: the head and waist cameras are RGB-D cameras integrating color and depth vision, while the left and right wrist cameras are RGB cameras, covering two main scenarios: forward perception and hand manipulation.
+Camera Position
+Camera Type
+Purpose
+Head
+Color + Depth Camera
+Forward environment perception, providing RGB images and aligned depth images
+Waist
+Color + Depth Camera
+Mid-to-low viewpoint environment perception, providing RGB images and aligned depth images
+Left Wrist / Right Wrist
+RGB Camera (OAK-1-W)
+Hand-operation viewpoint for grasping, manipulation and interaction tasks
+Head & Waist Camera Specifications
+​
+The head and waist cameras share the same specifications, as detailed below:
+Parameter
+Specification
+Color Resolution
+544 × 448
+Color Frame Rate
+30 fps
+Exposure
+Global shutter
+Color FOV
+105° × 94°
+Depth Resolution
+544 × 448
+Depth Frame Rate
+30 fps
+Depth FOV
+105° × 94°
+Depth Accuracy
+3% @ 1 m
+Effective Depth Range
+0.5 – 6 m
+IMU
+Not supported
+Wrist Camera Specifications (OAK-1-W)
+​
+Both wrist cameras use the OAK-1-W, an RGB camera from the DepthAI series. Product website:
+https://www.oakchina.cn/product/oak-1-w/
+The RGB specifications of the wrist camera are as follows:
+Parameter
+Specification
+Image Sensor
+IMX378
+FOV
+120°D / 95°H / 70°V
+Resolution
+12 MP (4056 × 3040)
+Max Frame Rate
+60 FPS
+Focal Length (EFL)
+2.75 mm
+Aperture (F.NO)
+2.8 ± 5%
+Spectral Range
+Visible light
+Focus Range
+FF: 60 cm – ∞
+Lens Format
+1/2.3″
+Pixel Size
+1.12 μm
+Shutter
+Rolling shutter
+LiDAR Overview
+​
+The head is equipped with a Hesai JT128 LiDAR, providing the robot with omnidirectional environment perception. The LiDAR adopts 360° omnidirectional scanning technology with a horizontal FOV of 360° and a maximum vertical FOV of 94.5°, enabling real-time acquisition of high-resolution environmental point cloud data.
+The JT128 is located in the center of the robot head. It supports both standard and inverted mounting modes, and is installed and calibrated before shipment.
+LiDAR FOV – Standard Mounting
+LiDAR FOV – Inverted Mounting
+Product Specifications
+Main Components
+Joint Motors
+Joint IDs and Limits
+Coordinate Systems
+Controller
+Multimodal Perception System (Camera & Radar)
+Camera Configuration Overview
+Head & Waist Camera Specifications
+Wrist Camera Specifications (OAK-1-W)
+LiDAR Overview
