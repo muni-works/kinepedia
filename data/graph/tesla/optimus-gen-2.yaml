@@ -1,0 +1,47 @@
+# Who designs the Optimus Gen 2's actuators and sensors, as Tesla's own shareholder update says.
+# Tesla names no outside part maker and no plant for Gen 2. See research/bom/tesla-optimus-gen-2/notes.md.
+schema_version: 0
+robot: tesla/optimus-gen-2
+sources:
+  tesla_q4_2023:
+    title: Tesla Q4 and FY 2023 Update (shareholder deck)
+    url: https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q4-2023-Update.pdf
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: tesla
+    kind: org
+    name: Tesla
+    vendor: tesla
+
+  # joints
+  - id: actuators
+    kind: component
+    group: joints
+    name: Actuators
+
+  # sensing
+  - id: sensors
+    kind: component
+    group: sensing
+    name: Sensors
+
+edges:
+  # one sentence names both; entered once for each
+  - from: actuators
+    relation: designed_by
+    to: tesla
+    says: the second-generation Optimus uses Tesla-designed actuators
+    scope: model
+    source: tesla_q4_2023
+    at: p. 10
+    quote: We also introduced the 2nd generation of the Optimus robot, which uses Tesla-designed actuators and sensors
+  - from: sensors
+    relation: designed_by
+    to: tesla
+    says: the second-generation Optimus uses Tesla-designed sensors
+    scope: model
+    source: tesla_q4_2023
+    at: p. 10
+    quote: We also introduced the 2nd generation of the Optimus robot, which uses Tesla-designed actuators and sensors

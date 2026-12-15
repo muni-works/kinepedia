@@ -1,0 +1,119 @@
+# What the 1X NEO is made of, who designs and makes its parts, and where it is built, as 1X's own
+# pages say. The robot's on-board parts stay in data/robots/1x/neo.yaml; a component here points at
+# them with `parts`. See research/bom/1x-neo/notes.md.
+schema_version: 0
+robot: 1x/neo
+sources:
+  onex_neo_factory:
+    title: NEO Factory, Building Your NEO (1X)
+    url: https://www.1x.tech/discover/neo-factory
+    type: maker
+    published: 2026-04-30
+    retrieved: 2026-12-15
+
+nodes:
+  - id: onex
+    kind: org
+    name: 1X
+    vendor: 1x
+  - id: nvidia
+    kind: org
+    name: NVIDIA
+  - id: neo-factory
+    kind: facility
+    name: NEO Factory
+    place: Hayward, United States
+    use: component manufacture and robot assembly
+
+  # joints
+  - id: actuators
+    kind: component
+    group: joints
+    name: Motors and tendon drives
+
+  # power
+  - id: battery
+    kind: component
+    group: power
+    name: Batteries
+
+  # computing
+  - id: compute
+    kind: component
+    group: computing
+    name: NEO Cortex computer
+    parts: [ chips/jetson-thor ]
+
+  # sensing
+  - id: sensors
+    kind: component
+    group: sensing
+    name: Sensors
+
+  # body
+  - id: structure
+    kind: component
+    group: body
+    name: Structure
+  - id: hand
+    kind: component
+    group: body
+    name: Hands
+
+edges:
+  # ---- where it is built
+  - from: robot
+    relation: made_at
+    to: neo-factory
+    says: NEO is built at 1X's NEO Factory in Hayward, California
+    scope: model
+    source: onex_neo_factory
+    quote: The NEO Factory in Hayward, California is America’s first vertically integrated high-volume humanoid robot factory.
+
+  # ---- in-house parts: one sentence names several modules; entered once for each
+  - from: actuators
+    relation: designed_by
+    to: onex
+    says: 1X designs and makes NEO's motors and transmissions in-house
+    scope: model
+    source: onex_neo_factory
+    quote: We design and manufacture NEO’s critical components in-house — including motors, batteries, structures, transmission systems, soft goods, sensors and more.
+    note: the same page says 1X has worked on the Revo2 motor, "the heart of NEO’s tendon-driven actuation system", since 2015
+  - from: battery
+    relation: designed_by
+    to: onex
+    says: 1X designs and makes NEO's batteries in-house
+    scope: model
+    source: onex_neo_factory
+    quote: We design and manufacture NEO’s critical components in-house — including motors, batteries, structures, transmission systems, soft goods, sensors and more.
+  - from: structure
+    relation: designed_by
+    to: onex
+    says: 1X designs and makes NEO's structures in-house
+    scope: model
+    source: onex_neo_factory
+    quote: We design and manufacture NEO’s critical components in-house — including motors, batteries, structures, transmission systems, soft goods, sensors and more.
+  - from: sensors
+    relation: designed_by
+    to: onex
+    says: 1X designs and makes NEO's sensors in-house
+    scope: model
+    source: onex_neo_factory
+    quote: We design and manufacture NEO’s critical components in-house — including motors, batteries, structures, transmission systems, soft goods, sensors and more.
+    note: the sentence does not say which sensors, so the record's cameras, IMUs and microphones are not drawn under this row
+  - from: hand
+    relation: processed_by
+    to: onex
+    says: 1X makes NEO's 22-DoF hand on its own production line
+    scope: model
+    source: onex_neo_factory
+    quote: We manufacture NEO’s 22 DoF hand (more on those soon) on our dedicated production line.
+
+  # ---- computing
+  - from: compute
+    relation: supplied_by
+    to: nvidia
+    says: every NEO carries an NVIDIA Jetson Thor in its NEO Cortex computer
+    scope: model
+    source: onex_neo_factory
+    quote: Every NEO rolling off the production line comes equipped with the latest NVIDIA Jetson Thor embedded in the NEO Cortex.

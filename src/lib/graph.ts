@@ -154,17 +154,18 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
       supply: out.filter((e) => e.relation === "supplied_by" || e.relation === "processed_by").map(entry),
     };
   };
-  // the actuators on the robot record lead the joints: the whole unit the rows below take apart
+  // the actuators on the robot record lead the joints: the whole unit the rows below take apart. A
+  // graph component with the id `actuators` is that row (its design and supply join it), not a second one
+  const own = components.find((n) => n.id === "actuators");
   const actuators: ComponentRow | null = rec.actuators?.length
     ? {
+        ...(own ? row(own) : { design: [], supply: [] }),
         id: "actuators",
         name: "Joint actuators",
         is: rec.actuators.map((x) => {
           const n = recordSources.indexOf(x.source) + 1;
           return { name: x.label, href: x.actuator ? actuatorHref(x.actuator) : undefined, says: x.where ?? "", grade: (rec.sources[x.source]?.type === "vendor" ? "stated" : "reported") as Grade, ref: String(n), refHref: `#source-${n}`, quote: x.quote };
         }),
-        design: [],
-        supply: [],
       }
     : null;
   // a part within another follows it (a chip under the circuit boards it sits on)
@@ -172,7 +173,7 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
     const top = rows.filter((r) => !r.within || !rows.some((x) => x.id === r.within));
     return top.flatMap((r) => [r, ...rows.filter((x) => x.within === r.id)]);
   };
-  const groups = GROUPS.map(({ key, label }) => ({ label, rows: nest([...(key === "joints" && actuators ? [actuators] : []), ...components.filter((n) => n.group === key).map(row)]) })).filter((x) => x.rows.length);
+  const groups = GROUPS.map(({ key, label }) => ({ label, rows: nest([...(key === "joints" && actuators ? [actuators] : []), ...components.filter((n) => n.group === key && !(actuators && n.id === "actuators")).map(row)]) })).filter((x) => x.rows.length);
 
   const built = g.edges
     .filter((e) => e.relation === "made_at")

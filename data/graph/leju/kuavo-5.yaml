@@ -1,0 +1,165 @@
+# What the Leju Kuavo 5 is made of, who supplies its parts and where it is built, from Leju's ChiNext
+# prospectus (draft filed for review) and Leju's own product docs. The prospectus speaks for the
+# Kuavo series or the whole company; `scope` says which. The Kuavo 5 launched in November 2025,
+# inside the prospectus's 2023-2025 reporting period. See research/bom/leju-kuavo-5/notes.md.
+schema_version: 0
+robot: leju/kuavo-5
+sources:
+  leju_prospectus:
+    title: 乐聚智能（深圳）股份有限公司 首次公开发行股票并在创业板上市招股说明书（申报稿）(Leju prospectus, draft for review)
+    url: https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202605/RAS_202605_1918054BB49FB55E3D46A885B9FAC3CA21D76F.pdf
+    type: filing
+    published: 2026-05-19
+    retrieved: 2026-12-15
+  leju_kuavo5_doc:
+    title: KUAVO_5 进阶版产品介绍 (kuavo-ros-opensource docs)
+    url: https://github.com/LejuRobotics/kuavo-ros-opensource/blob/8c3bcd3e13ae42121a9ccce1be315a947d83fb9b/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E4%BA%94%E4%BB%A3%E4%BA%A7%E5%93%81/KUAVO_5%20%E8%BF%9B%E9%98%B6%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.md
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: quanzhibo
+    kind: org
+    name: 无锡泉智博科技有限公司
+    gloss: Wuxi Quanzhibo Technology
+    place: Wuxi, China
+    place_source:
+      url: https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202605/RAS_202605_1918054BB49FB55E3D46A885B9FAC3CA21D76F.pdf
+      quote: 无锡泉智博科技有限公司 ... 注册地 无锡市清晏路32号A3-801、802 主要生产经营地 江苏省无锡市
+      retrieved: 2026-12-15
+  - id: qiangnao
+    kind: org
+    name: 浙江强脑科技有限公司
+    gloss: Zhejiang Qiangnao Technology
+    place: Hangzhou, China
+    place_source:
+      url: https://www.brainco-hz.com/#/company/contact
+      quote: 浙江强脑科技有限公司 地址： ... 杭州市余杭区人工智能小镇1号楼 201
+      retrieved: 2026-12-09
+  - id: zhongtian-chentuo
+    kind: org
+    name: 中天晨拓科技（北京）有限公司
+    gloss: Zhongtian Chentuo Technology (Beijing)
+  - id: intel
+    kind: org
+    name: Intel
+  - id: nvidia
+    kind: org
+    name: NVIDIA
+  - id: dongfang-yuanqi
+    kind: facility
+    name: 东方元启智能机器人（广东）有限公司 (Dongfang Yuanqi Intelligent Robot, Guangdong)
+    place: Foshan, China
+    use: whole-robot production for Leju, a joint venture with Dongfang Precision
+  - id: leju-jiangsu
+    kind: facility
+    name: 乐聚（江苏）机器人科技有限公司 (Leju Jiangsu Robot Technology)
+    place: Suzhou, China
+    use: humanoid robot production and sales
+
+  # joints
+  - id: joint-modules
+    kind: component
+    group: joints
+    name: Joint modules
+
+  # computing
+  - id: lower-computer
+    kind: component
+    group: computing
+    name: Lower computer (GENE-MTH6)
+  - id: upper-computer
+    kind: component
+    group: computing
+    name: Upper computer (Orin NX)
+
+  # sensing
+  - id: sensors
+    kind: component
+    group: sensing
+    name: Sensors
+
+  # body
+  - id: hand
+    kind: component
+    group: body
+    name: Dexterous hands
+
+edges:
+  # ---- where it is built
+  - from: robot
+    relation: made_at
+    to: dongfang-yuanqi
+    says: since March 2026 Leju has had Dongfang Yuanqi, its joint venture with Dongfang Precision, make its whole humanoid robots
+    scope: line
+    period: from March 2026
+    source: leju_prospectus
+    at: p. 1-1-41
+    quote: 自2026年3月起，公司委托东方元启加工生产人形机器人整机，由此将产生持续性的关联交易。
+    note: 委托…加工生产人形机器人整机 is "commissions … to process and produce complete humanoid robots"; p. 1-1-60 gives its place of business as 广东省佛山市 (Foshan)
+  - from: robot
+    relation: made_at
+    to: leju-jiangsu
+    says: Leju's wholly owned Jiangsu subsidiary, in Suzhou, makes and sells humanoid robots
+    scope: line
+    source: leju_prospectus
+    at: p. 1-1-59
+    quote: 乐聚（江苏）机器人科技有限公司 ... 主要生产经营地 江苏省苏州市 主营业务及在发行人业务板块中定位 人形机器人生产与销售
+    note: 人形机器人生产与销售 is "humanoid robot production and sales"
+
+  # ---- joints
+  - from: joint-modules
+    relation: supplied_by
+    to: quanzhibo
+    says: Leju buys joint modules from Wuxi Quanzhibo, more each year
+    scope: company
+    period: 2023 to 2025
+    source: leju_prospectus
+    at: p. 1-1-335
+    quote: 报告期内，公司向无锡泉智博采购关节模组，且采购金额呈逐年上升趋势。
+    note: the same page puts the growth down to rising Kuavo series sales (随着公司 Kuavo 系列产销量大幅增长); p. 1-1-189 lists Quanzhibo as the top supplier of 2025, 关节模组 (joint modules), 17.20% of raw material purchases
+
+  # ---- computing
+  - from: lower-computer
+    relation: supplied_by
+    to: intel
+    says: the lower computer's processor is an Intel Core Ultra 7 255H
+    scope: model
+    source: leju_kuavo5_doc
+    at: 下位机：GENE-MTH6
+    quote: CPU：Intel® Core™ Ultra 7 Processor 255H
+    note: the doc does not name the board's maker, only its CPU
+  - from: upper-computer
+    relation: supplied_by
+    to: nvidia
+    says: the upper computer, an Orin NX, has an NVIDIA Ampere GPU
+    scope: model
+    source: leju_kuavo5_doc
+    at: 上位机：ORIN-NX
+    quote: GPU：NVIDIA Ampere architecture 1024 CUDA Cores 32 Tensor Cores
+    note: this is the 进阶 (advanced) version's doc; Leju's other Kuavo 5 versions carry an AGX Orin
+
+  # ---- sensing and body: the 2025 top-supplier table, company-wide
+  - from: sensors
+    relation: supplied_by
+    to: zhongtian-chentuo
+    says: Leju's second-largest supplier in 2025, of sensors
+    scope: company
+    period: "2025"
+    source: leju_prospectus
+    at: p. 1-1-189
+    quote: 中天晨拓科技（北京）有限公司 ... 传感器 ... 1,633.99 ... 7.87%
+    note: the table does not say which sensors or which robots
+  - from: hand
+    relation: supplied_by
+    to: qiangnao
+    says: Leju bought dexterous hands from Zhejiang Qiangnao (BrainCo), its third-largest supplier in 2024 and 2025
+    scope: company
+    period: 2024 to 2025
+    source: leju_prospectus
+    at: p. 1-1-189
+    quote: 浙江强脑科技有限公司 ... 灵巧手 ... 1,392.59 ... 6.71%
+    more:
+      - period: "2024"
+        at: p. 1-1-189
+        quote: 浙江强脑科技有限公司 ... 灵巧手 ... 315.49 ... 7.82%
