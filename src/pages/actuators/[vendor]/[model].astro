@@ -148,7 +148,7 @@ const path = `data/actuators/${a.id}.yaml`;
   <Section title="Datasheet" id="datasheet" />
   <Datasheet groups={sheet}>
     <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
-    <PriceHistory kind="actuator" id={a.id} sources={a.sources} />
+    <PriceHistory kind="actuator" id={a.id} rec={a} />
     <LinkPanel title="Downloads" rows={actuatorDownloads(a)} />
     {
       uses.length > 0 && (

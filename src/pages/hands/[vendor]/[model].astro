@@ -266,7 +266,7 @@ const productLd = {
       )
     }
     <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
-    <PriceHistory kind="hand" id={h.id} sources={h.sources} />
+    <PriceHistory kind="hand" id={h.id} rec={h} />
     <LinkPanel title="Downloads" rows={downloads} />
   </Datasheet>
   {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && <p class="k-lbl">No specs on record yet.</p>}

@@ -197,7 +197,7 @@ const productLd = {
       )
     }
     <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
-    <PriceHistory kind="driver" id={d.id} sources={d.sources} />
+    <PriceHistory kind="driver" id={d.id} rec={d} />
     <LinkPanel title="Downloads" rows={downloads} />
   </Datasheet>
   {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && <p class="k-lbl">No specs on record yet.</p>}
