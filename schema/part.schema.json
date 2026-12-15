@@ -138,6 +138,128 @@
         "type": "string"
       },
       "uniqueItems": true
+    },
+    "sources": {
+      "description": "Pages the prices in this record were read from, keyed by a short local name. Only with prices.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/source"
+      }
+    },
+    "prices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "amount",
+          "currency",
+          "source"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "source": {
+            "$ref": "#/definitions/sourceKey"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "seller": {
+            "description": "Store name as the seller presents itself.",
+            "type": "string"
+          },
+          "availability": {
+            "enum": [
+              "in_stock",
+              "out_of_stock",
+              "backorder",
+              "preorder",
+              "discontinued",
+              "unknown"
+            ]
+          },
+          "includes": {
+            "description": "What the listing is or includes when that matters for the price: \"developer kit\", \"module only\", \"8GB\".",
+            "type": "string"
+          }
+        }
+      },
+      "description": "Listings for a named product, each read from a store page: the maker's own store or an authorised reseller. A development kit and a bare module are different products: includes says which one a listing is. Never on a generic record."
+    }
+  },
+  "dependencies": {
+    "prices": [
+      "sources"
+    ],
+    "sources": [
+      "prices"
+    ]
+  },
+  "definitions": {
+    "sourceKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "type",
+        "retrieved"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "type": {
+          "enum": [
+            "vendor",
+            "reseller",
+            "independent"
+          ]
+        },
+        "retrieved": {
+          "type": "string",
+          "format": "date"
+        },
+        "title": {
+          "type": "string"
+        },
+        "extraction": {
+          "description": "text: quotes are copied from page text. image: values were read from an image on the page, so quotes are transcriptions.",
+          "enum": [
+            "text",
+            "image"
+          ]
+        },
+        "page": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "For a source that is an image or file, the page it appears on. Shown as the source name; url stays what the quote was read from."
+        }
+      }
     }
   }
 }

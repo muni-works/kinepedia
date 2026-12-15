@@ -61,7 +61,7 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
         <div class="body">
           <ol class="groups" id="sensors"></ol>
           <button type="button" class="k-btn" id="add-sensor">Add a sensor</button>
-          <p class="hint">Chips and sensors have no prices on the site yet, so they show a dot and a link to a store where one is on record.</p>
+          <p class="hint">Only some computers and sensors have a price on the site; the rest show a dot and a link to a store where one is on record.</p>
         </div>
       </section>
     </form>
@@ -87,7 +87,7 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
         <dl class="totals" id="totals"></dl>
       </div>
       <p class="hint">
-        Prices are from <a class="k-a" href={ACTUATORS}>actuators</a> ({priced(buildActuators)} of {buildActuators.length} priced), <a class="k-a" href={DRIVERS}>drivers</a> ({priced(buildDrivers)} of {buildDrivers.length}) and <a class="k-a" href={HANDS}>hands</a> ({priced(buildHands)} of {buildHands.length}). Mass and peak torque add up only what the records state. To size a joint first, see <a class="k-a" href={guideHref("choosing-an-actuator")}>choosing an actuator</a>; for computers and sensors, the <a class="k-a" href={partsHref("chips")}>chips</a> and <a class="k-a" href={partsHref("sensors")}>sensors</a> tables.
+        Prices are from <a class="k-a" href={ACTUATORS}>actuators</a> ({priced(buildActuators)} of {buildActuators.length} priced), <a class="k-a" href={DRIVERS}>drivers</a> ({priced(buildDrivers)} of {buildDrivers.length}), <a class="k-a" href={HANDS}>hands</a> ({priced(buildHands)} of {buildHands.length}), <a class="k-a" href={partsHref("chips")}>computers</a> ({priced(buildChips)} of {buildChips.length}) and <a class="k-a" href={partsHref("sensors")}>sensors</a> ({priced(buildSensors)} of {buildSensors.length}). Mass and peak torque add up only what the records state. To size a joint first, see <a class="k-a" href={guideHref("choosing-an-actuator")}>choosing an actuator</a>.
       </p>
     </section>
   </div>

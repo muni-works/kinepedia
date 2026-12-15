@@ -134,7 +134,7 @@ const partDocs: { file: string; doc: { id: string; kind: string; generic?: true;
 const aliasOwner = new Map<string, string>();
 let partFailures = 0;
 for (const file of partFiles) {
-  const doc = parse(readFileSync(file, "utf8")) as { id: string; kind: string; aliases: string[]; generic?: true; guide?: string; includes?: string[] };
+  const doc = parse(readFileSync(file, "utf8")) as { id: string; kind: string; aliases: string[]; generic?: true; guide?: string; includes?: string[]; sources?: Record<string, unknown>; prices?: { source: string }[] };
   const errors = validatePart(doc) ? [] : (validatePart.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}`);
   if (!errors.length) {
     const expected = relative(partDir, file).replace(/\.yaml$/, "");
@@ -146,6 +146,12 @@ for (const file of partFiles) {
       aliasOwner.set(k, doc.id);
     }
     if (!doc.generic && (doc.guide || doc.includes)) errors.push("guide and includes are only for generic records");
+    // prices: only on a named part, every source referenced and every reference known
+    if (doc.generic && doc.prices) errors.push("a generic record has no prices: it is a kind, not one product");
+    const known = new Set(Object.keys(doc.sources ?? {}));
+    const used = new Set<string>();
+    (doc.prices ?? []).forEach((p, i) => (used.add(p.source), known.has(p.source) || errors.push(`prices[${i}]: unknown source "${p.source}"`)));
+    for (const k of known) if (!used.has(k)) errors.push(`source "${k}" is never referenced`);
     partIds.add(doc.id);
     partDocs.push({ file, doc });
   }
