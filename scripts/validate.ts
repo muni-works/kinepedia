@@ -503,6 +503,7 @@ const ids = {
   actuator: new Set(files.map((f) => relative(dataDir, f).replace(/\.yaml$/, ""))),
   hand: handIds,
   driver: driverIds,
+  teleop: new Set(yamlFiles(teleopDir).map((f) => relative(teleopDir, f).replace(/\.yaml$/, ""))),
   vendor: new Set(vendorFiles.map((f) => relative(vendorDir, f).replace(/\.yaml$/, ""))),
 } as Record<string, Set<string>>;
 type Ev = { date: string; kind: string; id: string; type: string };

@@ -26,7 +26,8 @@ whole record; its facts go into the snapshot without an event each). `date` is t
 
 Only sourced facts: specs and attributes, drive type, prices and stock (per source page),
 robot availability, a robot's actuators and on-board entries (chips, sensors, models,
-software), an actuator's used-in list, and vendor facts (legal name, parent, headquarters,
+software), an actuator's used-in list, a teleop rig's availability, open-source claim, tracking, haptics,
+sensors, software, connectivity and the hands and robots it drives, and vendor facts (legal name, parent, headquarters,
 founded, product lines). Photos, links, aliases, notes, `about` text, quote wording and
 `retrieved` dates are not facts, so editing them logs nothing. A spec with several claims is
 one field whose value and url are lists in file order. List entries are keyed by what they
