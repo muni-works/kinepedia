@@ -12,12 +12,15 @@ import { actuators, vendors, parts } from "../lib/data";
 import { GUIDES } from "../lib/guides";
 import { published } from "../lib/topics";
 import { TERMS } from "../lib/glossary";
+import { suppliers } from "../lib/suppliers";
+import { SUPPLIERS, supplierHref } from "../lib/routes";
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
     "/",
     "/actuators/",
     "/vendors/",
+    SUPPLIERS,
     "/robots/",
     "/hands/",
     "/drivers/",
@@ -35,6 +38,7 @@ export const GET: APIRoute = ({ site }) => {
     ...TERMS.map((t) => termHref(t.slug)),
     ...published.map((t) => topicHref(t.slug)),
     ...vendors.map((v) => vendorHref(v.slug)),
+    ...suppliers().map((s) => supplierHref(s.slug)),
     ...actuators.map((a) => actuatorHref(a.id)),
     ...robots.map((r) => robotHref(r.slug)),
     ...hands.map((h) => handHref(h.id)),

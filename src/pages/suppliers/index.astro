@@ -1,0 +1,108 @@
+---
+// Every supplier the robots' supply chains name (lib/suppliers), on the table-page template:
+// title, the totals, filter bar, one table. Most robots reached first; the part filter is the
+// group of the robot the part sits in (joints, power, computing, sensing, body).
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import KeySpecs from "../../components/kit/KeySpecs.astro";
+import FilterBar from "../../components/kit/FilterBar.astro";
+import DataTable from "../../components/kit/DataTable.astro";
+import UrlFilters from "../../components/tables/UrlFilters.astro";
+import { suppliers, graphCounts, CATEGORIES, type Supplier } from "../../lib/suppliers";
+import type { Column, Facet, Row, SortOption } from "../../lib/kit";
+import { supplierHref, ROBOTS } from "../../lib/routes";
+
+const list = suppliers();
+const counts = graphCounts();
+const label = new Map(CATEGORIES.map((c) => [c.key, c.label]));
+// the grade words, as short as a chip allows
+const GRADE_WORD = { stated: "maker", documented: "filing", reported: "third party" } as const;
+const grades = (s: Supplier) => (["stated", "documented", "reported"] as const).filter((g) => s.supplies.some((x) => x.grade === g)).map((g) => GRADE_WORD[g]);
+const MAX = 4;
+const robotsOf = (s: Supplier) => [...new Map(s.supplies.map((x) => [x.robot, { text: x.robotName, href: x.robotHref }])).values()];
+
+const columns: Column[] = [
+  { key: "name", label: "Supplier", align: "text", role: "name", sort: "asc" },
+  { key: "robots", label: "Robots", sort: "desc", title: "robots on file it supplies" },
+  { key: "reach", label: "Supplies", align: "text" },
+  { key: "category", label: "Parts", align: "text" },
+  { key: "grade", label: "Said by", align: "text", title: "maker: the robot's maker says it · filing: a filing or prospectus shows it · third party: someone else's page" },
+  { key: "lines", label: "Lines", sort: "desc", title: "sourced lines across every robot" },
+];
+const rows: Row[] = list.map((s) => ({
+  id: s.slug,
+  name: s.name,
+  cells: {
+    name: { text: s.name, href: supplierHref(s.slug), title: [s.native, s.place?.text].filter(Boolean).join(" · ") || undefined },
+    robots: s.robots.length,
+    // the first few robots, then "n more" to the supplier's page, as the part tables do
+    reach: { links: robotsOf(s).length > MAX ? [...robotsOf(s).slice(0, MAX), { text: `${robotsOf(s).length - MAX} more`, href: `${supplierHref(s.slug)}#supplies`, title: robotsOf(s).slice(MAX).map((r) => r.text).join(", ") }] : robotsOf(s) },
+    category: { chips: s.categories.map((c) => label.get(c)!) },
+    grade: { chips: grades(s), live: grades(s).filter((g) => g === "maker") },
+    lines: s.supplies.length,
+  },
+  data: {
+    name: [s.name, s.native, s.gloss, ...s.aka, ...robotsOf(s).map((r) => r.text), ...s.supplies.map((x) => x.part)].filter(Boolean).join(" "),
+    robots: s.robots.length,
+    category: s.categories.map((c) => label.get(c)).join("|"),
+    grade: grades(s).join("|"),
+    lines: s.supplies.length,
+  },
+}));
+const facets: Facet[] = [
+  { key: "category", label: "Parts", kind: "set", options: CATEGORIES.filter((c) => list.some((s) => s.categories.includes(c.key))).map((c) => ({ value: c.label, label: c.label })) },
+  { key: "grade", label: "Said by", kind: "set", options: Object.values(GRADE_WORD).map((g) => ({ value: g, label: g })) },
+];
+const sorts: SortOption[] = [
+  { key: "robots", label: "Robots", first: "desc" },
+  { key: "lines", label: "Lines", first: "desc" },
+  { key: "name", label: "Name", first: "asc" },
+];
+const SORT = { key: "robots", dir: "desc" } as const;
+const lines = list.reduce((n, s) => n + s.supplies.length, 0);
+const filed = list.filter((s) => s.supplies.some((x) => x.grade === "documented")).length;
+const lede = `The companies the robots' supply chains name, across every robot with one on file: who supplies whom, for which part, and who says so.`;
+---
+
+<Base section="vendors" edit="data/graph" crumbs={["Suppliers"]} title="Robot suppliers, across every supply chain" description={`${list.length} companies named as supplying ${counts.named} robots' parts, from chips and sensors to hands and housings, each line sourced and graded.`}>
+  <PageTitle title="Suppliers" lede={lede} />
+
+  <div class="totals">
+    <KeySpecs
+      items={[
+        { label: "Suppliers", value: String(list.length) },
+        { label: "Robots reached", value: String(counts.named), note: `of ${counts.graphs} with a supply chain on file`, href: ROBOTS },
+        { label: "Sourced lines", value: String(lines), note: `${filed} suppliers in a filing` },
+      ]}
+    />
+  </div>
+
+  <div class="tp-filters">
+    <FilterBar for="suppliers" noun="suppliers" placeholder="company, robot or part" facets={facets} sorts={sorts} sort={SORT} />
+    <UrlFilters for="suppliers" facets={facets} sort={SORT} />
+  </div>
+
+  <div class="tp-table">
+    <DataTable id="suppliers" label="Suppliers" columns={columns} rows={rows} sort={SORT} />
+  </div>
+  <p class="note k-lbl">
+    A robot's own maker isn't counted as its supplier. A company is one row only when its sources name it the same way or it has a vendor page under that name; names that only look alike stay apart. Parts are where they sit on the robot. {counts.graphs - counts.named} of the {counts.graphs} supply chains on file name no company but the maker.
+  </p>
+</Base>
+
+<style>
+  .totals {
+    margin-top: 28px;
+  }
+  .tp-filters {
+    margin-top: 28px;
+  }
+  .tp-table {
+    margin-top: 20px;
+  }
+  .note {
+    display: block;
+    margin-top: 16px;
+    max-width: 720px;
+  }
+</style>
