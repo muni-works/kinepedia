@@ -131,6 +131,12 @@ hand.
 price holds until the log says it changed, and the line ends at the source's `retrieved` date.
 Nothing is drawn until a page's price has really changed once.
 
+## Stale prices: `npm run check-prices`
+
+Re-reads every price's page and reports which quotes are gone, which pages are gone, and a
+suggested price where the store's data gives one. It writes nothing but optional notes;
+[stale-prices.md](stale-prices.md).
+
 ## Next
 
 1. Let the weekly drift job (`drift.yml`) open a pull request too, not only upload a report.

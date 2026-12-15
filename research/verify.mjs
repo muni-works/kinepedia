@@ -59,14 +59,17 @@ const pdfText = (bytes) => {
   }
 };
 
-export const pageText = async (url) => {
+// readPage(url, { fresh }) → { ok, text, status, url, cached } or { ok: false, status, error }; never throws.
+// The disk cache never expires, which suits research (a page read once is the page the quote came
+// from); fresh: true skips reading it, for a check of what the page says today (check-prices.mjs).
+export const readPage = async (url, { fresh = false } = {}) => {
   const target = fetchable(url);
   const file = join(cacheDir, createHash("sha1").update(target).digest("hex"));
-  if (existsSync(file)) return readFileSync(file, "utf8");
+  if (!fresh && existsSync(file)) return { ok: true, text: readFileSync(file, "utf8"), cached: true };
   // the shared fetcher: our user agent, robots.txt, one request per host at a time, and a host
   // that refuses (403, 429, 503) is skipped for the rest of the run, not retried
   const res = await getBytes(target);
-  if (!res.ok) throw new Error(res.skipped ?? `HTTP ${res.status}`);
+  if (!res.ok) return { ok: false, status: res.status, error: res.skipped ?? `HTTP ${res.status}` };
   // datasheets are often PDFs: read their text with pdftotext (poppler)
   const isPdf = res.type.includes("pdf") || /\.pdf($|\?)/i.test(target) || res.bytes.subarray(0, 5).toString() === "%PDF-";
   const body = res.bytes.toString("utf8");
@@ -76,7 +79,13 @@ export const pageText = async (url) => {
   const plain = !isPdf && res.type.includes("text/plain");
   const text = norm(isPdf ? pdfText(res.bytes) : htmlText(body)) + (plain ? ` ${norm(cleanQuote(body))}` : "");
   writeFileSync(file, text);
-  return text;
+  return { ok: true, text, status: res.status, url: res.url, pdf: isPdf, cached: false };
+};
+
+export const pageText = async (url) => {
+  const r = await readPage(url);
+  if (!r.ok) throw new Error(r.error);
+  return r.text;
 };
 
 // A quote passes if its words appear on the page in order, allowing a few extra words
