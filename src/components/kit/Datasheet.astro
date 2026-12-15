@@ -26,7 +26,7 @@ const { groups } = Astro.props;
             <span class="k-dv">
               {r.value ? (
                 <>
-                  {r.value}{r.unit && <>{" "}<small>{r.unit}</small></>}
+                  {r.href ? <a class="k-a" href={r.href} data-card={r.href} style="text-decoration: none">{r.value}</a> : r.value}{r.unit && <>{" "}<small>{r.unit}</small></>}
                 </>
               ) : (
                 <span class="k-z" title="not on record">·</span>

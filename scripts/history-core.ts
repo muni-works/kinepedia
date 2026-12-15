@@ -1,7 +1,7 @@
 // The change log's two pure halves, shared by `npm run history` and its one-off backfill:
 //   facts(kind, doc)      a record's sourced facts as { path: { v, u } } (value, source url)
 //   diff(before, after)   the events that turn one snapshot into the other
-// Only sourced facts count: specs, attributes, transmission (a hand's drive), prices and stock, availability,
+// Only sourced facts count: specs, attributes, transmission (a hand's drive), an actuator's driver, prices and stock, availability,
 // actuator lists, a robot's hands, a driver's buses, modes, feedback, motors and drives, on-board entries, used_in, vendor facts, and a robot's graph edges (graphFacts). Photos, links, aliases, notes,
 // `about`, quote wording and `retrieved` dates are left out, so editing them is not an event.
 //
@@ -106,6 +106,8 @@ export const facts = (kind: Kind, doc: Doc): Facts => {
 
   if (kind === "actuator") {
     if (doc.transmission?.type) put("transmission", fact([{ v: doc.transmission.type, u: src(doc.transmission.source) }]));
+    // the driver: a driver record's id, or "built in" when the source names no separate product
+    if (doc.driver?.source) put("driver", fact([{ v: doc.driver.id ?? (doc.driver.integrated ? "built in" : "external"), u: src(doc.driver.source) }]));
     if (Array.isArray(doc.used_in)) setOf(out, "used_in", doc.used_in.filter((u: Doc) => clean(u.robot) !== undefined).map((u: Doc) => ({ key: String(u.robot).trim(), label: String(u.robot).trim(), u: u.url ?? "" })));
     return out;
   }

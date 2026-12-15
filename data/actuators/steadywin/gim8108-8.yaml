@@ -6,6 +6,11 @@ variant: null
 class: integrated_rotary
 transmission:
   type: planetary
+driver:
+  integrated: true
+  source: steadywin_cn
+  quote: 8108-8和6010-8均使用GDS68驱动板
+  note: "Steadywin's GIM8108-8 page, manual-download note: '8108-8 and 6010-8 both use the GDS68 driver board'. Names the board; does not itself say it is mounted. Driver is an option: OpenELAB (https://openelab.com/products/steadywin-gim8108-8-gearmotor-robotics) sells 'Motor Only' (no driver), says 'weighing just 396g with the driver', and names GDZ468/GDS68/GDK468 in its picker and SDC104 in its spec table. GDS68 is Steadywin's own board, no driver record"
 interfaces:
   - can
   - rs485
@@ -20,6 +25,10 @@ sources:
     url: https://openelab.com/products/steadywin-gim8108-8-gearmotor-robotics
     type: reseller
     retrieved: 2026-12-10
+  steadywin_cn:
+    url: https://steadywin.cn/h-pd-134.html
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   nominal_voltage_v:
     - value: 48

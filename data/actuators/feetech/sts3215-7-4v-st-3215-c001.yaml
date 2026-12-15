@@ -6,6 +6,11 @@ variant: 7.4V
 class: smart_servo
 transmission:
   type: unknown
+driver:
+  integrated: true
+  source: feetechrc_com
+  quote: ST-3215-C001 is 7.4V 19kg serial bus smart servo，adopt plastic case、core motor、metal gearbox、Feetech self researched and developed TTL control board
+  note: Feetech's own product page lists a Feetech-developed control board among the servo's parts (onboard controller; the page does not use the word driver). Live feetechrc.com page cited because web.archive.org returned 429.
 interfaces:
   - ttl
 sources:
@@ -25,6 +30,10 @@ sources:
     url: https://openelab.io/products/feetech-sts3215-c001-servo
     type: reseller
     retrieved: 2026-12-10
+  feetechrc_com:
+    url: https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear.html
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   voltage_min_v:
     - value: 6

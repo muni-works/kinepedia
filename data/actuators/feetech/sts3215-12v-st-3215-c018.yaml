@@ -6,6 +6,11 @@ variant: 12V
 class: smart_servo
 transmission:
   type: unknown
+driver:
+  integrated: true
+  source: feetechrc_com
+  quote: ST-3215-C018 is 12V 30kg serial bus smart servo，adopt plastic case、core motor、metal gearbox、Feetech self researched and developed TTL control board
+  note: Feetech's own product page lists a Feetech-developed control board among the servo's parts (onboard controller; the page does not use the word driver). Live feetechrc.com page cited because web.archive.org returned 429.
 interfaces:
   - ttl
 sources:
@@ -25,6 +30,10 @@ sources:
     url: https://web.archive.org/web/20260213193944/https://www.feetechrc.com/Data/feetechrc/upload/file/20240507/6385067068652648096680943.pdf
     type: vendor
     retrieved: 2026-11-30
+  feetechrc_com:
+    url: https://www.feetechrc.com/525603.html
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   voltage_min_v:
     - value: 4

@@ -6,6 +6,11 @@ variant: null
 class: integrated_rotary
 transmission:
   type: unknown
+driver:
+  integrated: true
+  source: seeedstudio_com
+  quote: RobStride 06 is a highly-integrated QDD actuator module that includes a motor, driver circuitry, planetary reducer, and dual magnetic encoders
+  note: New source (Seeed RS06 listing).
 interfaces:
   - can
   - can_fd
@@ -14,6 +19,10 @@ sources:
     url: https://robstride.com/products/robStride06
     type: vendor
     retrieved: 2026-11-29
+  seeedstudio_com:
+    url: https://www.seeedstudio.com/Robostride-06-Actuator-p-6668.html
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   peak_torque_nm:
     - value: 36

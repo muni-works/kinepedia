@@ -8,6 +8,12 @@ transmission:
   type: planetary
   source: cubemars_com
   quote: 6:1 planetary gearbox
+driver:
+  integrated: true
+  id: cubemars/ak-series-driver-board-ak54-4810-1c-a2
+  source: cubemars_com_4
+  quote: AK54-4810-1C-A2 AK60-6 V3.0, AKE60-8
+  note: 'Board spec table on the CubeMars driver board page. Built in per the product page: "integrates a brushless DC motor, 6:1 planetary gearbox, and driver into a compact, easy-to-install package".'
 interfaces:
   - can
 sources:
@@ -35,6 +41,10 @@ sources:
     url: https://www.cubemars.com/data/cms/202602/ak-series-prodcut-manual-v3-2-0-for-ak-3-0-robotic-actuator.pdf
     type: vendor
     retrieved: 2026-11-30
+  cubemars_com_4:
+    url: https://www.cubemars.com/product/driver-board-v3-0.html
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   nominal_voltage_v:
     - value: 24

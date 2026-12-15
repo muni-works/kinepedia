@@ -6,6 +6,11 @@ variant: 12V
 class: smart_servo
 transmission:
   type: unknown
+driver:
+  integrated: true
+  source: feetechrc_com
+  quote: STS3250 is 12V 50kg serial bus smart servo，aluminum alloy case is used、corless motor、metal gearbox 、Feetech self researched and developed TTL control board
+  note: Feetech's own product page lists a Feetech-developed control board among the servo's parts (onboard controller; the page does not use the word driver). Live feetechrc.com page cited because web.archive.org returned 429.
 interfaces:
   - ttl
 sources:
@@ -21,6 +26,10 @@ sources:
     url: https://aifitlab.com/products/feetech-sts3250-servo-motor?variant=43472238346376
     type: reseller
     retrieved: 2026-12-10
+  feetechrc_com:
+    url: https://www.feetechrc.com/562636.html
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   voltage_min_v:
     - value: 6

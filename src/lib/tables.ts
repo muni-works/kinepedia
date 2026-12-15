@@ -6,7 +6,7 @@
 import { actuators, shortVendor, vendorSlug, vendors, vendorRecords, type Actuator } from "./data";
 import { actuatorPic, robotPic, handPic, driverPic } from "./pics";
 import { driverPhoto } from "./driver-photos";
-import { drivers, driverName, driverModel, spec as driverSpec, statedUnit, voltText, busLabels as driverBuses, controlLabels, feedbackLabels, openSource, DRIVER_KIND_LABEL, DRIVER_KIND_ICON, type Driver } from "./drivers";
+import { drivers, driverById, driverName, driverModel, spec as driverSpec, statedUnit, voltText, busLabels as driverBuses, controlLabels, feedbackLabels, openSource, DRIVER_KIND_LABEL, DRIVER_KIND_ICON, type Driver } from "./drivers";
 import { handPhoto } from "./hand-photos";
 import { hands, handName, handModel, spec as handSpec, forcePerKg, gripPerKg, dofPerKusd, busLabels as handBuses, ratioText, HAND_KIND_LABEL, HAND_KIND_ICON, DRIVE_LABEL, type Hand } from "./hands";
 import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_WORD, AVAILABILITY_LABEL } from "./robots";
@@ -59,6 +59,7 @@ export const ACTUATOR_COLUMNS: Column[] = [
 export const ACTUATOR_FACETS: Facet[] = [
   { key: "drive", label: "Drive", kind: "set" },
   { key: "bus", label: "Bus", kind: "set" },
+  { key: "driver", label: "Driver", kind: "set" },
   { key: "volt", label: "Voltage", kind: "set" },
   { key: "peak", label: "Peak", kind: "range", unit: "N·m" },
   { key: "speed", label: "Speed", kind: "range", unit: "rpm" },
@@ -132,9 +133,16 @@ export const actuatorRows = (items: Actuator[]): Row[] => {
         ratio: ratio?.value,
         volt: volts.join("|"),
         bus: buses.join("|"),
+        driver: driverFacet(a),
       },
     };
   });
+};
+
+/** the driver filter's values: "built in" where the driver sits inside, and the named driver's name */
+const driverFacet = (a: Actuator) => {
+  const d = a.driver?.id ? driverById(a.driver.id) : undefined;
+  return [a.driver?.integrated && "built in", d && driverName(d)].filter(Boolean).join("|") || undefined;
 };
 
 export const actuatorPoints = (items: Actuator[], rows: Row[]) => {

@@ -8,6 +8,11 @@ transmission:
   type: planetary
   source: openelab_io
   quote: Planetary, steel gears, 15 arcmin listed backlash
+driver:
+  integrated: true
+  source: openelab_io
+  quote: SteadyWin GIM6010-48 is a 48:1 planetary gear robot joint actuator ... documented GDS68 or GDZ468 driver configurations
+  note: "OpenELAB GIM6010-48 page (also lists size 80 x 56.5 mm without a driver, 80 x 67.5 mm with a driver); driver board is an option: the listing also sells the motor with no driver ('None'); GDS68/GDZ468 are Steadywin's own boards, no driver record"
 interfaces:
   - can
   - rs485
