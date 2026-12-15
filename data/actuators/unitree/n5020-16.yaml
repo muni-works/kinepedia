@@ -12,7 +12,20 @@ sources:
     type: vendor
     retrieved: 2026-11-30
     title: "unitree_rl_lab: unitree_actuators.py (Unitree simulation actuator models)"
+  zhongyou_teardown:
+    url: https://pdf.dfcfw.com/pdf/H3_AP202603311820899944_1.pdf
+    type: independent
+    retrieved: 2026-12-15
+    title: "中邮证券: 宇树G1人形机器人拆解报告 (China Post Securities teardown of the Unitree G1, 2026-03-30)"
 specs:
+  mass_g:
+    - value: 525
+      kind: claimed
+      source: zhongyou_teardown
+      vendor_term: 单个小关节质量 / 大关节质量
+      stated_unit: g
+      quote: "单个小关节质量525g，大关节质量1100g"
+      note: "The teardown weighed one calf joint (the ankle drive, 525 g itemised) and gives 525 g for every small joint; the arm joints were not weighed separately. Not a Unitree figure. The report counts 14 small and 9 large joints on the 23-DoF G1 (arms: 3 shoulder and 2 elbow small joints each; legs: 3 hip and 1 knee large joint, 2 small joints in the calf), which matches Unitree's simulation config: 14 N5020-16 (10 arm, 4 ankle) and 9 N7520 (5 of -14.3, 4 of -22.5). The size class is matched to the model by that count; the report itself names no model."
   peak_torque_nm:
     - value: 24.8
       kind: claimed

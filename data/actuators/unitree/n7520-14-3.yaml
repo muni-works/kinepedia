@@ -12,7 +12,24 @@ sources:
     type: vendor
     retrieved: 2026-11-30
     title: "unitree_rl_lab: unitree_actuators.py (Unitree simulation actuator models)"
+  zhongyou_teardown:
+    url: https://pdf.dfcfw.com/pdf/H3_AP202603311820899944_1.pdf
+    type: independent
+    retrieved: 2026-12-15
+    title: "中邮证券: 宇树G1人形机器人拆解报告 (China Post Securities teardown of the Unitree G1, 2026-03-30)"
+  sonnyrobotics_com_hip_yaw:
+    url: https://sonnyrobotics.com/products/unitree-g1-hip-yaw-joint-motor
+    type: reseller
+    retrieved: 2026-12-15
 specs:
+  mass_g:
+    - value: 1100
+      kind: claimed
+      source: zhongyou_teardown
+      vendor_term: 单个小关节质量 / 大关节质量
+      stated_unit: g
+      quote: "单个小关节质量525g，大关节质量1100g"
+      note: "One figure the teardown report gives for every large joint module, not split by gear ratio, so it is recorded on both N7520-14.3 and N7520-22.5; not itemised like the small joint, and not a Unitree figure. The report counts 14 small and 9 large joints on the 23-DoF G1 (arms: 3 shoulder and 2 elbow small joints each; legs: 3 hip and 1 knee large joint, 2 small joints in the calf), which matches Unitree's simulation config: 14 N5020-16 (10 arm, 4 ankle) and 9 N7520 (5 of -14.3, 4 of -22.5). The size class is matched to the model by that count; the report itself names no model."
   peak_torque_nm:
     - value: 71
       kind: claimed
@@ -41,4 +58,12 @@ specs:
       conditions:
         side: motor
       note: from Unitree's simulation actuator model, not a datasheet. Rotor row of the inertia table in the comment above the class's armature value, stated as 0.489e-4 kg·m².
+prices:
+  - amount: 1517
+    currency: USD
+    source: sonnyrobotics_com_hip_yaw
+    quote: "Unitree G1 Hip Yaw Motor 5.0 Sonny store rating 6 reviews $1,517.00"
+    seller: Sonny Robotics
+    availability: in_stock
+    note: "Listed as the G1 hip yaw motor, a replacement part; ships from Hong Kong, taxes and import duties extra. Unitree's config puts the N7520-14.3 at hip pitch, hip yaw and waist yaw. Sonny Robotics sells G1 motors by joint, not by model; the model is the one Unitree's 23-DoF simulation config (unitree_rl_lab, quoted on the G1 record) names for that joint."
 notes: "All values come from the UnitreeActuatorCfg_N7520_14p3 class in Unitree's unitree_rl_lab simulation code, not from a datasheet. Also in the class but not recorded here, because no spec key fits or the meaning or unit is not stated: Y2 (peak torque with torque and speed in opposite directions); X1 (maximum speed at full torque, the knee of the curve); armature (reflected joint inertia, no unit stated); Fs and Fd (friction coefficients, no unit stated); the per-stage gear inertias and ratios (no overall ratio is stated). Quotes are contiguous spans of the file with line breaks replaced by spaces; ' ... ' separates the class from the parameter's definition in UnitreeActuatorCfg."
