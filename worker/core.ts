@@ -273,7 +273,7 @@ const abs = (site: string, href: string) => (/^https?:/.test(href) ? href : `${s
 // which the near-neutral paper and ink survive) and a narrower gutter on phones.
 const C = { paper: "#f3eee4", surface: "#fbf8f2", raised: "#e9e2d5", line: "#d9cfbf", ink: "#1a140e", label: "#655644", faint: "#8a7a64" };
 const FONT = {
-  sans: "'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif",
+  sans: "'IBM Plex Sans',Helvetica,Arial,sans-serif",
   serif: "'IBM Plex Serif',Georgia,'Times New Roman',serif",
   mono: "'IBM Plex Mono',Menlo,Consolas,'Courier New',monospace",
 };
@@ -294,8 +294,8 @@ a{text-decoration-thickness:1px;text-underline-offset:2px}
 .k-btn{background:#ebe3d4 !important;color:#15110c !important;border-color:#ebe3d4 !important}
 .k-mark{background:#ebe3d4 !important}.k-mark div{border-color:#15110c !important}
 }
-[data-ogsc] .k-ink{color:#ebe3d4 !important}[data-ogsc] .k-label{color:#a89886 !important}[data-ogsc] .k-faint{color:#8c7d69 !important}
-[data-ogsb] .k-bg{background:#15110c !important}[data-ogsb] .k-surface{background:#1c1711 !important}[data-ogsb] .k-raised{background:#29221a !important}[data-ogsb] .k-bar{background:#3b3229 !important}`;
+[data-ogsc] .k-ink,[data-ogsc] .k-bar{color:#ebe3d4 !important}[data-ogsc] .k-btn{color:#15110c !important}[data-ogsc] .k-label{color:#a89886 !important}[data-ogsc] .k-faint{color:#8c7d69 !important}
+[data-ogsb] .k-bg{background:#15110c !important}[data-ogsb] .k-surface{background:#1c1711 !important}[data-ogsb] .k-raised{background:#29221a !important}[data-ogsb] .k-bar{background:#3b3229 !important}[data-ogsb] .k-btn{background:#ebe3d4 !important}`;
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "2026-12-14" → "14 Dec 2026" */
@@ -345,9 +345,9 @@ const panel = (title: string, note: string, rows: string[]) => `<tr><td style="p
 ${rows.join("\n")}
 </table></td></tr>`;
 
-/** a row inside a panel; every row but the first under the bar has a hairline above it */
+/** a row inside a panel, in 14px sans its lines inherit; every row but the first under the bar has a hairline above it */
 const row = (html: string, first: boolean, pad = "12px 14px") =>
-  `<tr><td class="k-in k-line" style="padding:${pad};${first ? "" : `border-top:1px solid ${C.line};`}">${html}</td></tr>`;
+  `<tr><td class="k-in k-line" style="padding:${pad};font:14px/21px ${FONT.sans};${first ? "" : `border-top:1px solid ${C.line};`}">${html}</td></tr>`;
 
 /** a square ink button, as a table cell so Outlook keeps its fill */
 const button = (href: string, text: string) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="k-btn" bgcolor="${C.ink}" style="background:${C.ink};border:1px solid ${C.ink}">
@@ -374,10 +374,10 @@ const sourceLink = (href: string) => ` <span class="k-faint" style="color:${C.fa
 
 /** lines of one record, the record named above them when `named`; a run of lines from one source links it once, on the last */
 const recordRow = (site: Site, rec: { name: string; href?: string; items: AlertItem[] }, named: boolean, first: boolean) => {
-  const name = named ? `<div style="font:600 15px/21px ${FONT.sans}">${rec.href ? link(abs(site.url, rec.href), esc(rec.name), "text-decoration:none") : esc(rec.name)}</div>` : "";
+  const name = named ? `<div style="font-weight:600;font-size:15px">${rec.href ? link(abs(site.url, rec.href), esc(rec.name), "text-decoration:none") : esc(rec.name)}</div>` : "";
   const lines = rec.items
     .filter((i) => i.text)
-    .map((i, n, all) => `<div style="font:14px/21px ${FONT.sans};margin-top:${named ? 2 : 0}px">${change(i.text)}${i.source && i.source !== all[n + 1]?.source ? sourceLink(i.source) : ""}</div>`)
+    .map((i, n, all) => `<div${named ? ` style="margin-top:2px"` : ""}>${change(i.text)}${i.source && i.source !== all[n + 1]?.source ? sourceLink(i.source) : ""}</div>`)
     .join("");
   return row(`${name}${lines}`, first, named || rec.items.length > 1 ? "11px 14px 12px" : "10px 14px");
 };
@@ -568,7 +568,7 @@ export const digestMail = (o: { site: Site; to: string; frequency: Frequency; gr
           // a summary line, on one line: the record, then its one change (and source) or its count
           ...s.lines.map((i, n) =>
             row(
-              `<span style="font:600 14px/21px ${FONT.sans}">${i.href ? link(abs(o.site.url, i.href), esc(i.name), "text-decoration:none") : esc(i.name)}</span>${i.text ? `<span class="k-gap">&nbsp;&nbsp; </span><span class="k-stack" style="font:14px/21px ${FONT.sans}">${change(i.text)}${i.source ? sourceLink(i.source) : ""}</span>` : ""}`,
+              `<span style="font-weight:600">${i.href ? link(abs(o.site.url, i.href), esc(i.name), "text-decoration:none") : esc(i.name)}</span>${i.text ? `<span class="k-gap">&nbsp;&nbsp; </span><span class="k-stack">${change(i.text)}${i.source ? sourceLink(i.source) : ""}</span>` : ""}`,
               n === 0,
               "8px 14px",
             ),
