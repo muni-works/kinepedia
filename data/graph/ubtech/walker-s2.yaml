@@ -1,5 +1,6 @@
-# What UBTech says it designs in the Walker S2, from its own product page. UBTech's HKEX filings
-# name no supplier (the prospectus tables are anonymised) and no plant for the Walker S2. See
+# What UBTech says it designs in the Walker S2, from its own product page and its 2025 annual
+# report, and where its industrial humanoids are built, from a Liuzhou government reply. UBTech's
+# HKEX filings name no supplier (the tables are anonymised). See
 # research/bom/ubtech-walker-s2/notes.md.
 schema_version: 0
 robot: ubtech/walker-s2
@@ -9,12 +10,29 @@ sources:
     url: https://www.ubtrobot.com/cn/humanoid/products/walker-s2
     type: maker
     retrieved: 2026-12-15
+  ubtech_ar_2025_zh:
+    title: 優必選 2025年度報告 (UBTech annual report 2025, Chinese, HKEX 9880)
+    url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401169_c.pdf
+    type: filing
+    published: 2026-04-14
+    retrieved: 2026-12-15
+  liuzhou_gov_reply:
+    title: 柳州市人民政府 关于对自治区政协十三届四次会议第20260383号提案的办理情况 (Liuzhou government reply to a regional CPPCC proposal)
+    url: http://www.liuzhou.gov.cn/zwgk/fdzdgknr/jytajggk/zxtajggk/t19700101_3786046.shtml
+    type: filing
+    published: 2026-08-21
+    retrieved: 2026-12-15
 
 nodes:
   - id: ubtech
     kind: org
     name: UBTech
     vendor: ubtech
+  - id: liuzhou-factory
+    kind: facility
+    name: 优必选柳州机器人超级智慧工厂 (UBTech Liuzhou robot super-smart factory)
+    place: Liuzhou, China
+    use: industrial humanoid robots
 
   # sensing
   - id: stereo-vision
@@ -22,6 +40,12 @@ nodes:
     group: sensing
     name: Stereo vision system
     parts: [ sensors/stereo-camera ]
+
+  # power
+  - id: battery-swap
+    kind: component
+    group: power
+    name: Hot-swap battery system
 
 edges:
   - from: stereo-vision
@@ -33,3 +57,21 @@ edges:
     at: 国内首个端到端“类人眼”双目立体视觉感知
     quote: 自研被动双目视觉系统，采用基于深度学习的双目深度估计算法
     note: 自研被动双目视觉系统 means "self-developed passive binocular vision system"
+  - from: battery-swap
+    relation: designed_by
+    to: ubtech
+    says: UBTech developed the Walker S2's hot-swappable autonomous battery-swap system
+    scope: model
+    source: ubtech_ar_2025_zh
+    at: p. 7, 主席報告 (chairman's statement), A、機器人技術
+    quote: 在整機方面，我們發佈了第三代工業具身智能人形機器人Walker S2，創新研發熱插拔自主換電系統
+    note: 創新研發熱插拔自主換電系統 means "innovatively developed a hot-swappable autonomous battery-swap system"; the subject is 我們 (we, UBTech). The English edition's wording ("with the innovatively developed ...") names no developer.
+  - from: robot
+    relation: made_at
+    to: liuzhou-factory
+    says: UBTech's Liuzhou factory went from Guangxi's first industrial humanoid off the line to its 1,000th unit
+    scope: line
+    source: liuzhou_gov_reply
+    at: 三、支持打造产业集群，推进产业协同联动 › （三）推动重大项目招引，加快项目签约落地
+    quote: 优必选柳州机器人超级智慧工厂实现当年签约、当年投产，在短时间内实现从广西首台工业人形机器人下线到第1000台规模量产的跨越式突破
+    note: a reply by the Liuzhou city government (柳州市人民政府) to a regional CPPCC proposal. It says "industrial humanoid robots" and names no model; the Walker S2 is UBTech's industrial humanoid.

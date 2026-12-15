@@ -33,3 +33,18 @@ Research session: 2026-12-15. Graphs: `data/graph/agibot/_maker.yaml` (Ningbo Hu
   IR replies from 永贵, 力源, 爱仕达, 格力博: no A2/X2 part.
 - Not checked: Kinco reports, 鸣志, 中大力德, 双环, 汇川, 拓普, 三花, 领益, 北特 individually; older
   SSE e互动 replies.
+
+## X2 Neo, deep-sources pass (2026-12-15)
+
+Nothing new entered.
+- SZSE 互动易 (智元, 10 pages): no X2 or 灵犀 part. Huaxiang's 远征 contract manufacturing is the A2 line.
+- SSE e互动 (灵犀, 智元): nothing relevant.
+- FCC 2BTPT-LX2501 "Humanoid Robot" (granted 2026-04-17, TÜV Rheinland Shenzhen): every exhibit
+  page on fccid.io, gov.fccid.io and fcc.report gave 403 or a Cloudflare check; not read. Nothing
+  read ties LX2501 to the X2.
+- AgiBot brochures (cms-tos.agibot.com, 2026-10-29): X2 Neo column "RK3588 (Motion Control) /
+  RK3588S (Interaction)", no chip maker named.
+- 均普智能 688306 inquiry reply (2026-03-07): 均普 resells A2 and X2 robots (a customer, not a
+  supplier); its 1,000-biped contract production names no robot. 上纬新材 (Swancor) filings: 灵犀 X2
+  market only. 征和工业: 灵犀 only in a company description.
+- X2 manuals: Feishu wiki behind a login. GitHub x2 URDF: link names only.

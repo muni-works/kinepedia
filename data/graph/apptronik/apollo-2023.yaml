@@ -1,5 +1,5 @@
-# What the first Apollo computes on, as Apptronik's own news post says. Apptronik names no other
-# part maker and no plant for it. See research/bom/apptronik-apollo-2023/notes.md.
+# What the first Apollo computes on, and who designed its form, as Apptronik's own news posts say.
+# Apptronik names no other part maker and no plant for it. See research/bom/apptronik-apollo-2023/notes.md.
 schema_version: 0
 robot: apptronik/apollo-2023
 sources:
@@ -9,17 +9,32 @@ sources:
     type: maker
     published: 2024-03-18
     retrieved: 2026-12-15
+  apptronik_unveils_apollo:
+    title: Apptronik Unveils Apollo (Apptronik news)
+    url: https://apptronik.com/news-collection/apptronik-unveils-apollo
+    type: maker
+    published: 2023-08-23
+    retrieved: 2026-12-15
 
 nodes:
   - id: nvidia
     kind: org
     name: NVIDIA
+  - id: argo-design
+    kind: org
+    name: argo design
 
   # computing
   - id: compute
     kind: component
     group: computing
     name: Main computer
+
+  # body
+  - id: exterior
+    kind: component
+    group: body
+    name: Exterior form
 
 edges:
   - from: compute
@@ -29,3 +44,11 @@ edges:
     scope: model
     source: apptronik_nvidia_2024
     quote: Apollo’s main computing system, including onboard NVIDIA Jetson AGX Orin and Jetson Orin NX modules
+  - from: exterior
+    relation: designed_by
+    to: argo-design
+    says: argo design led Apollo's design and created its form
+    scope: model
+    source: apptronik_unveils_apollo
+    quote: Apollo’s strategic design was pioneered by argo design, who created a form that balances complexity and approachability
+    note: launch post of the first Apollo (August 2023)
