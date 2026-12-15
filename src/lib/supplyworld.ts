@@ -75,7 +75,11 @@ export const supplyLinks = (): SupplyLink[] =>
   });
 
 /** a robot built in the city, or a supplier there and the robots it serves */
-export type CityEntry = { built: boolean; name: string; gloss?: string; /** other names the graphs give it */ aka: string[]; says: string[]; grade: Grade; robots: (RobotRef & { grade: Grade })[] };
+/** one robot's tie to a plant or supplier, with its own grade and what its graph says */
+export type EntryRobot = RobotRef & { grade: Grade; says: string };
+/** a plant in the city, or a supplier there, and the robots tied to it, each graded on its own:
+ * one robot's maker statement doesn't vouch for another robot's tie to the same supplier */
+export type CityEntry = { built: boolean; name: string; gloss?: string; /** other names the graphs give it */ aka: string[]; grade: Grade; robots: EntryRobot[] };
 export type City = {
   id: string;
   name: string;
@@ -100,13 +104,14 @@ export const supplyCities = (): City[] => {
       const entries = new Map<string, CityEntry>();
       for (const l of ls) {
         const key = l.built ? `built:${l.name}` : l.org;
-        const e = entries.get(key) ?? { built: l.built, name: l.name, gloss: l.gloss, aka: [], says: [], grade: l.grade, robots: [] };
+        const e = entries.get(key) ?? { built: l.built, name: l.name, gloss: l.gloss, aka: [], grade: l.grade, robots: [] };
         for (const n of [l.gloss ?? l.name]) if (n !== (e.gloss ?? e.name) && !e.aka.includes(n)) e.aka.push(n);
         e.grade = strongest(e.grade, l.grade);
-        for (const s of l.says.split("; ")) if (!e.says.includes(s)) e.says.push(s);
         const had = e.robots.find((r) => r.id === l.robot.id);
-        if (had) had.grade = strongest(had.grade, l.grade);
-        else e.robots.push({ ...l.robot, grade: l.grade });
+        if (had) {
+          had.grade = strongest(had.grade, l.grade);
+          if (!had.says.split("; ").includes(l.says)) had.says = `${had.says}; ${l.says}`;
+        } else e.robots.push({ ...l.robot, grade: l.grade, says: l.says });
         entries.set(key, e);
       }
       const all = [...entries.values()];
@@ -120,7 +125,8 @@ export const supplyCities = (): City[] => {
         lat: p.lat,
         robots: [...robotsHere.values()].sort((a, b) => a.name.localeCompare(b.name)),
         built: all.some((e) => e.built),
-        grade: all.map((e) => e.grade).reduce(strongest),
+        // where a robot is built, the mark is the plant's own grade, whatever a supplier in town has
+        grade: (all.some((e) => e.built) ? all.filter((e) => e.built) : all).map((e) => e.grade).reduce(strongest),
         // plants first, then suppliers by how many robots they serve, then name
         entries: all.sort((a, b) => Number(b.built) - Number(a.built) || b.robots.length - a.robots.length || (a.gloss ?? a.name).localeCompare(b.gloss ?? b.name)),
       };
@@ -194,7 +200,7 @@ const view = (cities: City[], box: Box, w: number, rings: Ring[], k: number, gap
       y: at[1],
       r: radius(n),
       built: cs.some((c) => c.built),
-      grade: cs.map((c) => c.grade).reduce(strongest),
+      grade: (cs.some((c) => c.built) ? cs.filter((c) => c.built) : cs).map((c) => c.grade).reduce(strongest),
       label: label ?? (names.length > 2 ? `${names[0]} +${names.length - 1}` : names.join(" · ")),
       n,
     };

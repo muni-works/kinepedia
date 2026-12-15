@@ -7,7 +7,7 @@
 // suppliers and the robots they serve; the list says the same, and lights the mark.
 //   <SupplyWorldMap map={supplyWorld()} />
 import { GRADE_LABEL } from "../../lib/graph";
-import type { City, MapView, SupplyWorld } from "../../lib/supplyworld";
+import type { City, CityEntry, MapView, SupplyWorld } from "../../lib/supplyworld";
 
 interface Props {
   map: SupplyWorld;
@@ -16,11 +16,14 @@ const { map } = Astro.props;
 const byId = new Map(map.cities.map((c) => [c.id, c] as const));
 const cityText = (c: City) =>
   `${c.name}, ${c.country}: ` +
-  c.entries.map((e) => `${e.built ? "builds" : e.gloss ?? e.name} ${e.built ? e.robots.map((r) => r.name).join(", ") : `(${e.says.join("; ")}) for ${e.robots.map((r) => r.name).join(", ")}`}`).join(". ");
+  c.entries.map((e) => (e.built ? `${e.name} builds ${e.robots.map((r) => r.name).join(", ")}` : `${e.gloss ?? e.name}: ${e.robots.map((r) => `${r.says}, for ${r.name} (${GRADE_LABEL[r.grade]})`).join("; ")}`)).join(". ");
+const title = (e: CityEntry) => (e.built ? `Built here: ${e.name}` : e.gloss ?? e.name);
+/** what's done at a plant, once for all the robots built there */
+const plantSays = (e: CityEntry) => [...new Set(e.robots.flatMap((r) => r.says.split("; ")))].join("; ");
 const cs = (ids: string[]) => ids.map((id) => byId.get(id)!);
 const robotsN = (c: City) => `${c.robots.length} ${c.robots.length === 1 ? "robot" : "robots"}`;
 /** a supplier named only in Chinese characters */
-const zh = (e: City["entries"][number]) => (!e.built && !e.gloss && /[\u4e00-\u9fff]/.test(e.name) ? "zh" : undefined);
+const zh = (e: CityEntry) => (!e.built && !e.gloss && /[\u4e00-\u9fff]/.test(e.name) ? "zh" : undefined);
 const views: { key: string; v: MapView; label: string }[] = [
   { key: "world", v: map.world, label: "the world" },
   ...(map.detail ? [{ key: "detail", v: map.detail, label: "East China" }] : []),
@@ -71,15 +74,20 @@ const views: { key: string; v: MapView; label: string }[] = [
                       {c.name}, {c.country} · {c.robots.length} {c.robots.length === 1 ? "robot" : "robots"}
                     </div>
                     {c.entries.map((e) => (
-                      <p>
-                        <i class:list={["g", e.grade]} />
-                        <span>
-                          <b lang={zh(e)}>{e.built ? `Built here: ${e.name}` : e.gloss ?? e.name}</b>
-                          {e.aka.length > 0 && <small>also named {e.aka.join(", ")}</small>}
-                          {!e.built && <small>{e.says.join("; ")}</small>}
-                          <small class="for">{e.built ? "" : "for "}{e.robots.map((r) => r.name).join(", ")}</small>
-                        </span>
-                      </p>
+                      <div class="ent">
+                        <b lang={zh(e)}>{title(e)}</b>
+                        {e.aka.length > 0 && <small>also named {e.aka.join(", ")}</small>}
+                        {e.built && <small>{plantSays(e)}</small>}
+                        {e.robots.map((r) => (
+                          <p>
+                            <i class:list={["g", r.grade]} />
+                            <span>
+                              {r.name}
+                              {!e.built && <small>{r.says}</small>}
+                            </span>
+                          </p>
+                        ))}
+                      </div>
                     ))}
                   </div>
               ))}
@@ -105,23 +113,20 @@ const views: { key: string; v: MapView; label: string }[] = [
               </span>
             </div>
             {c.entries.map((e) => (
-              <p title={GRADE_LABEL[e.grade]}>
-                <i class:list={["g", e.grade]} aria-label={GRADE_LABEL[e.grade]} />
-                <span>
-                  <b lang={zh(e)}>{e.built ? `Built here: ${e.name}` : e.gloss ?? e.name}</b>
-                          {e.aka.length > 0 && <small>also named {e.aka.join(", ")}</small>}
-                  {!e.built && <small>{e.says.join("; ")}</small>}
-                  <small class="for">
-                    {e.built ? "" : "for "}
-                    {e.robots.map((r, i) => (
-                      <>
-                        {i > 0 && ", "}
-                        {r.href ? <a href={`${r.href}#supply-chain`}>{r.name}</a> : r.name}
-                      </>
-                    ))}
-                  </small>
-                </span>
-              </p>
+              <div class="ent">
+                <b lang={zh(e)}>{title(e)}</b>
+                {e.aka.length > 0 && <small>also named {e.aka.join(", ")}</small>}
+                {e.built && <small>{plantSays(e)}</small>}
+                {e.robots.map((r) => (
+                  <p title={GRADE_LABEL[r.grade]}>
+                    <i class:list={["g", r.grade]} aria-label={GRADE_LABEL[r.grade]} />
+                    <span>
+                      {r.href ? <a href={`${r.href}#supply-chain`}>{r.name}</a> : r.name}
+                      {!e.built && <small>{r.says}</small>}
+                    </span>
+                  </p>
+                ))}
+              </div>
             ))}
           </li>
         ))
@@ -310,12 +315,22 @@ const views: { key: string; v: MapView; label: string }[] = [
   li.on b {
     color: var(--sel);
   }
+  .ent {
+    margin-top: 6px;
+  }
+  .ent > b {
+    display: block;
+    font: 500 14px/20px var(--sans);
+  }
+  li.on .ent > b {
+    color: var(--sel);
+  }
   .swm li p,
   .swm-tip p {
     display: grid;
     grid-template-columns: 14px 1fr;
-    margin: 4px 0 0;
-    font: 400 14px/20px var(--sans);
+    margin: 2px 0 0;
+    font: 400 13px/18px var(--sans);
   }
   .swm b {
     font-weight: 500;
@@ -325,13 +340,10 @@ const views: { key: string; v: MapView; label: string }[] = [
     font: 400 12px/17px var(--sans);
     color: var(--label);
   }
-  .swm small.for {
-    color: var(--text);
-  }
-  .swm small a {
+  .ent a {
     color: inherit;
   }
-  .swm small a:hover {
+  .ent a:hover {
     color: var(--sel);
   }
   /* the grade mark: filled for the maker's statement, hollow for a filing */
@@ -339,7 +351,7 @@ const views: { key: string; v: MapView; label: string }[] = [
     display: inline-block;
     width: 7px;
     height: 7px;
-    margin-top: 7px;
+    margin-top: 6px;
     border: 1px solid var(--rule);
     background: var(--text);
   }
