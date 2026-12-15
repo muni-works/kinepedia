@@ -1,0 +1,30 @@
+---
+// The whole humanoid supply chain on one map: every place on record across the robots' supply
+// chain graphs (data/graph), where each robot is built and where its named suppliers are
+// (lib/supplyworld). Each robot's page has its own map; this one puts them together.
+import Base from "../layouts/Base.astro";
+import PageTitle from "../components/kit/PageTitle.astro";
+import SupplyWorldMap from "../components/supply/SupplyWorldMap.astro";
+import { supplyWorld } from "../lib/supplyworld";
+import { ROBOTS } from "../lib/routes";
+
+const map = supplyWorld();
+const title = "Supply map";
+const lede = `Where humanoids are built and where their named suppliers are: ${map.cities.length} cities in ${map.countries.length} ${map.countries.length === 1 ? "country" : "countries"}, from the supply chains of ${map.robots.length} robots.`;
+---
+
+<Base section="robots" edit="data/graph" crumbs={[{ label: "Robots", href: ROBOTS }, title]} title="Humanoid supply map: where robots are built and sourced" description={lede}>
+  <PageTitle title={title} lede={lede} />
+  <SupplyWorldMap map={map} />
+  <p class="k-lbl foot">
+    A place is drawn only where a robot's supply chain record gives it with a source: a plant the maker names, or a supplier's city from its own page or a filing. {map.graphs - map.robots.length} of the
+    {map.graphs} robots with a supply chain on record have no place in it yet. Land outline: Natural Earth. Coordinates: GeoNames, CC BY 4.0.
+  </p>
+</Base>
+
+<style>
+  .foot {
+    max-width: 760px;
+    margin: 12px 0 0;
+  }
+</style>
