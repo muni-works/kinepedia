@@ -14,6 +14,14 @@ sources:
     url: https://emanual.robotis.com/docs/en/dxl/mx/mx-64-2/
     type: vendor
     retrieved: 2026-12-11
+  shop_global_robotis_com:
+    url: https://shop-global.robotis.com/shop/item.php?it_id=902-0060-000
+    type: vendor
+    retrieved: 2026-12-15
+  generationrobots_com:
+    url: https://www.generationrobots.com/en/401082-dynamixel-mx-64t-actuator-robotis.html
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   stall_torque_nm:
     - value: 5.5
@@ -188,4 +196,21 @@ specs:
       vendor_term: Axial Load
       stated_unit: N
       quote: Axial Load 1 20 [N]
+prices:
+  - amount: 359.9
+    currency: USD
+    source: shop_global_robotis_com
+    quote: Currency USD Price $ 359.90
+    seller: ROBOTIS
+    availability: out_of_stock
+    includes: MX-64T, SKU 902-0060-000 (12V, TTL)
+    note: Maker's global store. Page says 'out of stock this product is temporarily out of stock due to the global supply chain issue'. The page lists Protocol 1.0 as default with Protocol 2.0 supported, so the (2.0) record is the same unit. robotis.us no longer lists MX-64T (its /dynamixel-mx-64t redirects to a 404).
+  - amount: 440.71
+    currency: EUR
+    source: generationrobots_com
+    quote: Dynamixel MX-64T Actuator Robotis | A-000000-00457 €440.71 VAT incl.
+    seller: Generation Robots
+    availability: unknown
+    includes: single MX-64T (TTL)
+    note: Secondary source. Currency EUR confirmed (site header EUR/€). 440.71 VAT incl. (367.27 excl., incl. 0.05 ecotax). Page text notes Protocol 2.0 can be flashed onto MX servos.
 notes: Read the e-Manual spec table (text) and the robotis.us store listing. en.robotis.com shop pages returned 503 and were not retried, so the gear type is left unknown (the e-Manual gives only gear material). Model named to match the existing MX-106T (2.0) record. e-Manual page is shared by T/R/AT/AR (2.0); weight cell lists per-variant values, the R/T (plastic housing) value is used. Radial/Axial Load cells carry a footnote marker (aluminium-housing products). No working robotis.us page found (the dynamixel-mx-64t URL returned the home page; only the MX-64AT page exists), so no price. en.robotis.com refused.

@@ -28,6 +28,10 @@ sources:
     url: https://github.com/simplefoc/SimpleFOCMini
     type: vendor
     retrieved: 2026-12-11
+  makerfabs_com:
+    url: https://www.makerfabs.com/simplefocmini.html
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   voltage_min_v:
     - value: 5
@@ -62,6 +66,15 @@ specs:
       source: github_com
       stated_unit: mm
       quote: Small size 24x25 mm
+prices:
+  - amount: 9.9
+    currency: USD
+    source: makerfabs_com
+    quote: "$9.90 SimpleFOCMini V2.3 by SimpleFOC Team Availability: In stock"
+    seller: Makerfabs
+    availability: in_stock
+    includes: SimpleFOCMini v2.3 (SKU SFMI23)
+    note: Makerfabs is the SimpleFOC project's named supply partner (simplefoc.com/shop links to it). shop.simplefoc.com unreachable. Currency USD confirmed in raw HTML (currency USD, $9.90 / $18.90 formatted price).
 documents:
   - kind: repository
     title: simplefoc/SimpleFOCMini
