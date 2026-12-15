@@ -9,6 +9,9 @@ import Gallery from "../../../components/product/Gallery.astro";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
 import Sources from "../../../components/product/Sources.astro";
 import EditLine from "../../../components/product/EditLine.astro";
+import PriceHistory from "../../../components/product/PriceHistory.astro";
+import History from "../../../components/product/History.astro";
+import Watch from "../../../components/kit/Watch.astro";
 import Section from "../../../components/kit/Section.astro";
 import Datasheet from "../../../components/kit/Datasheet.astro";
 import Preview from "../../../components/kit/Preview.astro";
@@ -153,6 +156,7 @@ const ld = {
     summary={summary}
   >
     <Gallery alt={fullName(t)} robot={{ slug, photo }} />
+    <Watch slot="watch" target={`teleop:${t.id}`} label={fullName(t)} align="left" />
   </ProductTop>
 
   <nav class="contents" aria-label="On this page">
@@ -185,6 +189,7 @@ const ld = {
       ))
     }
     <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
+    <PriceHistory kind="teleop" id={t.id} rec={t} />
     <LinkPanel title="Downloads" rows={downloads} />
   </Datasheet>
   {sheet.length === 0 && panels.length === 0 && sellers.length === 0 && <p class="k-lbl">No specs on record yet.</p>}
@@ -221,6 +226,7 @@ const ld = {
   }
 
   <GuidesAbout path={Astro.url.pathname} />
+  <History kind="teleop" id={t.id} />
   <Sources items={sourceList(t.sources)} />
   <EditLine path={path} record={t.id} />
 </Base>

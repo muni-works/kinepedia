@@ -13,8 +13,9 @@ export type FeedEvent = {
   /** a hash of the logged line: the same event always has the same key */
   key: string;
   date: string;
-  kind: "robot" | "actuator" | "hand" | "vendor";
-  table: TableName;
+  kind: "robot" | "actuator" | "hand" | "teleop" | "vendor";
+  /** the table a filter watch matches it in; none for teleop rigs, which have no watchable table */
+  table?: TableName;
   /** the record's row id in its table (a robot's slug, an actuator's id, a vendor's slug) */
   row: string;
   /** the vendor slug the record sits under */
@@ -52,7 +53,7 @@ export type Frequency = (typeof FREQUENCIES)[number];
 export type Filter = { q: string; sets: Record<string, string[]>; ranges: Record<string, { min?: number; max?: number }> };
 
 export type Target =
-  | { kind: "robot" | "actuator" | "hand" | "vendor" | "part"; id: string }
+  | { kind: "robot" | "actuator" | "hand" | "teleop" | "vendor" | "part"; id: string }
   | { kind: "filter"; table: TableName; filter: Filter }
   /** everything in the change log */
   | { kind: "all" }
@@ -62,8 +63,8 @@ export type Target =
 /**
  * The broad watches' categories. Together they cover every event exactly once (catOf), so all of
  * them is the same watch as "all". Only what the change log can tell apart: a new record of a
- * kind is a "record-added" event; prices and availability are field groups. Teleop gear isn't
- * in the log, so it has no category.
+ * kind is a "record-added" event; prices and availability are field groups. A new record of a
+ * kind with no category of its own (drivers, teleop rigs) falls in "other".
  */
 export const CATEGORIES = [
   { id: "new-robots", label: "New robots", changes: "/changes/?kind=robot&type=new%20record" },
@@ -104,7 +105,7 @@ export const parseTarget = (raw: string, feed: Feed): Target | null => {
     const sorted = CATEGORIES.map((c) => c.id as Category).filter((c) => set.has(c));
     return sorted.length === CATEGORIES.length ? { kind: "all" } : { kind: "cat", cats: sorted };
   }
-  const m = raw.trim().match(/^(robot|actuator|hand|vendor|part|filter):(.+)$/);
+  const m = raw.trim().match(/^(robot|actuator|hand|teleop|vendor|part|filter):(.+)$/);
   if (!m) return null;
   const [, kind, rest] = m;
   if (kind !== "filter") return feed.pages[`${kind}:${rest}`] ? { kind: kind as "robot", id: rest } : null;
@@ -244,6 +245,7 @@ export const collect = (t: Target, events: FeedEvent[], feed: Feed, matched: str
   if (t.kind === "robot") return { items: events.filter((e) => e.kind === "robot" && e.row === t.id).map(item), matched: null };
   if (t.kind === "actuator") return { items: events.filter((e) => e.kind === "actuator" && e.row === t.id).map(item), matched: null };
   if (t.kind === "hand") return { items: events.filter((e) => e.kind === "hand" && e.row === t.id).map(item), matched: null };
+  if (t.kind === "teleop") return { items: events.filter((e) => e.kind === "teleop" && e.row === t.id).map(item), matched: null };
   if (t.kind === "vendor") return { items: events.filter((e) => e.vendor === t.id).map(item), matched: null };
   if (t.kind === "all" || t.kind === "cat") {
     const want = t.kind === "cat" ? new Set<Category>(t.cats) : null;

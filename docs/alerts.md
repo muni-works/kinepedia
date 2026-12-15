@@ -48,6 +48,7 @@ D1      worker/schema.sql
 | `robot:<slug>` | events about that robot |
 | `actuator:<vendor/model>` | events about that actuator |
 | `hand:<vendor/model>` | events about that hand or gripper (a robot's hand options are the robot's events) |
+| `teleop:<vendor/model>` | events about that teleop rig (glove, leader arm, headset). Teleop rigs have no table, so no `filter:` matches them |
 | `vendor:<slug>` | events about the vendor and everything under it (its robots, actuators and hands) |
 | `part:<kind/id>` | robots' on-board events naming that part record (`chips[chips/jetson-orin-nx]`); parts log nothing of their own. An entry that names the part only as one of a buyer's options, or by a label not linked to the record, isn't caught |
 | `filter:<table>?<query>` | `robots`, `actuators`, `hands` or `vendors`: the table's address query (`type=humanoid&price_max=50000`, as `UrlFilters` writes it), matched against the feed's rows the way `FilterBar` matches them |
@@ -67,8 +68,10 @@ field groups (`lib/changes` `fieldGroup`, carried on each feed event as `field`)
 | `availability` | field group `availability` (`stock[<url>]`, a robot's `availability`): on sale, back in stock, sold out | `/changes/?field=availability` |
 | `other` ("Specs and other changes") | everything else: specs, on-board entries, supply chain, vendor facts, removals, a new record of a kind with no category | `/changes/` |
 
-Teleop gear isn't in the change log (`Kind` has no teleop), so there is no teleop category; add
-one when the log covers it. An address has **one** broad watch: confirming a new `all`/`cat:`
+New teleop rigs (and motor drivers) have no category of their own and fall in `other`. Teleop
+joined the log on 2026-12-15 with a `record-added` for each rig already on the site; the feed
+leaves those seed lines out (`TELEOP_SEEDED` in feed.json.ts) so broad watches aren't told 14
+old rigs are new. Driver events are still kept out of the feed entirely. An address has **one** broad watch: confirming a new `all`/`cat:`
 watch retires the address's confirmed one (and its waiting lines). A pending one keeps its link.
 
 A filter target is checked before it is stored: set values must be ones some row has, the name

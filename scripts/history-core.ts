@@ -2,7 +2,8 @@
 //   facts(kind, doc)      a record's sourced facts as { path: { v, u } } (value, source url)
 //   diff(before, after)   the events that turn one snapshot into the other
 // Only sourced facts count: specs, attributes, transmission (a hand's drive), an actuator's driver, prices and stock, availability,
-// actuator lists, a robot's hands, a driver's buses, modes, feedback, motors and drives, on-board entries, used_in, vendor facts, and a robot's graph edges (graphFacts). Photos, links, aliases, notes,
+// actuator lists, a robot's hands, a driver's buses, modes, feedback, motors and drives, a teleop rig's open-source claim, tracking, haptics,
+// sensors, software, connectivity and drives, on-board entries, used_in, vendor facts, and a robot's graph edges (graphFacts). Photos, links, aliases, notes,
 // `about`, quote wording and `retrieved` dates are left out, so editing them is not an event.
 //
 // Paths never hold an array index (an insert would make every later entry "change"). Lists
@@ -10,7 +11,7 @@
 // only ever get added or removed. A spec with several claims is one path whose value and url are
 // arrays in file order.
 
-export type Kind = "robot" | "actuator" | "hand" | "driver" | "vendor";
+export type Kind = "robot" | "actuator" | "hand" | "driver" | "teleop" | "vendor";
 export type Scalar = string | number;
 export type Value = Scalar | Scalar[];
 export type Url = string | string[];
@@ -120,6 +121,16 @@ export const facts = (kind: Kind, doc: Doc): Facts => {
       setOf(out, "actuators", doc.actuators.filter((a: Doc) => a.actuator || a.label).map((a: Doc) => ({ key: a.actuator ?? a.label, label: a.label ?? a.actuator, u: src(a.source) ?? "" })));
     if (Array.isArray(doc.sensors))
       setOf(out, "sensors", doc.sensors.filter((x: Doc) => x.part || x.label).map((x: Doc) => ({ key: x.part ?? x.label, label: x.label ?? x.part, u: src(x.source) ?? "" })));
+    return out;
+  }
+  // a teleop rig's quoted lists, each a set keyed by its label; what it drives keyed by the hand or
+  // robot it links (both, when it names both), or its label
+  if (kind === "teleop") {
+    if (doc.open_source?.source) put("open_source", fact([{ v: doc.open_source.what ?? "open", u: src(doc.open_source.source) }]));
+    for (const group of ["tracking", "haptics", "sensors", "software", "connectivity"])
+      if (Array.isArray(doc[group])) setOf(out, group, doc[group].filter((x: Doc) => clean(x.label) !== undefined).map((x: Doc) => ({ key: String(x.label).trim(), label: String(x.label).trim(), u: src(x.source) ?? "" })));
+    if (Array.isArray(doc.drives))
+      setOf(out, "drives", doc.drives.filter((d: Doc) => d.hand || d.robot || d.label).map((d: Doc) => ({ key: [d.hand, d.robot].filter(Boolean).join("+") || d.label, label: d.label ?? d.hand ?? d.robot, u: src(d.source) ?? "" })));
     return out;
   }
   // a driver's quoted lists (buses, control modes, feedback, motor types) as one value each, and the
@@ -243,10 +254,10 @@ export const diff = (before: Snapshot, after: Snapshot, date: string): HistoryEv
 
 /** which kind a data file is, and its record id, from its path under data/ */
 export const fileRecord = (path: string, doc: Doc): { kind: Kind; id: string } | undefined => {
-  const m = path.match(/^data\/(robots|actuators|hands|drivers|vendors)\/(.+)\.yaml$/);
+  const m = path.match(/^data\/(robots|actuators|hands|drivers|teleop|vendors)\/(.+)\.yaml$/);
   if (!m) return undefined;
   if (m[1] === "vendors") return { kind: "vendor", id: typeof doc?.slug === "string" ? doc.slug : m[2] };
-  return { kind: m[1] === "robots" ? "robot" : m[1] === "hands" ? "hand" : m[1] === "drivers" ? "driver" : "actuator", id: typeof doc?.id === "string" ? doc.id : m[2] };
+  return { kind: m[1] === "robots" ? "robot" : m[1] === "hands" ? "hand" : m[1] === "drivers" ? "driver" : m[1] === "teleop" ? "teleop" : "actuator", id: typeof doc?.id === "string" ? doc.id : m[2] };
 };
 
 /** a snapshot with sorted keys, so writing it twice gives the same bytes */
