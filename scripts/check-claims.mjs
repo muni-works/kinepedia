@@ -37,7 +37,7 @@ const all = process.argv.includes("--all");
 const yamlUnder = (dir) =>
   readdirSync(join(repo, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? yamlUnder(join(dir, e.name)) : e.name.endsWith(".yaml") ? [join(dir, e.name)] : []));
 const changed = all
-  ? ["data/robots", "data/actuators", "data/hands", "data/drivers", "data/teleop", "data/vendors", "data/graph"].filter((d) => existsSync(join(repo, d))).flatMap(yamlUnder).sort()
+  ? ["data/robots", "data/actuators", "data/hands", "data/drivers", "data/teleop", "data/vendors", "data/parts", "data/graph"].filter((d) => existsSync(join(repo, d))).flatMap(yamlUnder).sort()
   : git(["diff", "--name-only", "--diff-filter=AM", ...range, "--", "data"])
       .split("\n")
       .filter((f) => f.endsWith(".yaml"));

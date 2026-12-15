@@ -64,19 +64,18 @@ export const buildDrivers: BuildItem[] = drivers.map((d) =>
 export const buildHands: BuildItem[] = hands.map((h) => clean({ i: h.id, n: handModel(h), v: shortVendor(h.vendor), p: priceOf(h), m: h.specs ? num(headline(h, "mass_g")) : undefined }));
 
 // chips and sensors: only parts a source names by make or model (a generic "IMU" can't be bought).
-// Part records carry no prices today, so these lines show a dot and the part's buy link when it
-// has one; a `prices` list on a part record would be picked up here.
+// A part's price is its own listings (named parts only); one without shows a dot and the part's
+// buy link when it has one.
 const partItems = (kind: "chips" | "sensors"): BuildItem[] =>
   parts
     .filter((p) => p.kind === kind && !p.generic)
     .map((p) => {
       const buy = p.links?.find((l) => l.kind === "buy");
-      const priced = p as typeof p & { sources?: Record<string, Source>; prices?: Price[] };
       return clean({
         i: p.id,
         n: p.name,
         v: p.maker ?? "",
-        p: priced.prices && priced.sources ? priceOf({ id: p.id, sources: priced.sources, prices: priced.prices }) : undefined,
+        p: p.prices && p.sources ? priceOf({ id: p.id, sources: p.sources, prices: p.prices }) : undefined,
         b: buy ? { l: buy.label, u: buy.url } : undefined,
       });
     })
