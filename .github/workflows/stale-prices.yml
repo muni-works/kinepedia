@@ -1,0 +1,76 @@
+name: stale-prices
+
+# Re-reads the page behind every price (scripts/check-prices.mjs) and reports which quotes are
+# gone, which pages are gone, and a suggested new price where the store's data gives one.
+# docs/stale-prices.md.
+#
+# OFF until switched on. As committed it runs only by hand (Actions tab → stale-prices → Run), and
+# it is read-only: the report goes to the run's summary and an artifact; nothing is committed,
+# pushed or deployed. Two switches, both cam's to flip:
+#   1. weekly: uncomment the schedule below (Wednesday, away from Monday's prices and drift jobs,
+#      which read the same stores)
+#   2. an issue with the report: set the repo variable STALE_PRICES_ISSUE to "true". It uses
+#      DATA_PR_TOKEN, which then needs the write:issue scope as well as write:repository.
+on:
+  # schedule:
+  #   - cron: "47 6 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stale-prices
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # a few prices cite PDFs, read with pdftotext (poppler); the forgejo runner's image lacks it
+      - name: Install pdftotext
+        run: |
+          command -v pdftotext && exit 0
+          SUDO=$(command -v sudo || true)
+          $SUDO apt-get update -qq && $SUDO apt-get install -y -qq poppler-utils
+      - name: Check every price
+        run: |
+          node scripts/check-prices.mjs --report stale-prices.md --json stale-prices.json > /dev/null
+          cat stale-prices.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the report
+        if: always()
+        # forgejo serves the v4 protocol only from its own fork of the action
+        uses: https://data.forgejo.org/forgejo/upload-artifact@v4
+        with:
+          name: stale-prices
+          path: |
+            stale-prices.md
+            stale-prices.json
+          if-no-files-found: warn
+          retention-days: 90
+      # Off unless the repo variable STALE_PRICES_ISSUE is "true" (see the top of this file).
+      # Opens one issue per run with the report, only when something is changed or gone.
+      - name: Open an issue
+        if: vars.STALE_PRICES_ISSUE == 'true'
+        env:
+          TOKEN: ${{ secrets.DATA_PR_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::error::DATA_PR_TOKEN is not set"; exit 1; fi
+          node -e '
+            const r = require("./stale-prices.json");
+            process.exit(r.some((x) => x.status === "changed" || x.status === "gone") ? 0 : 1);
+          ' || { echo "nothing changed or gone; no issue"; exit 0; }
+          node -e '
+            const fs = require("fs");
+            const body = fs.readFileSync("stale-prices.md", "utf8").slice(0, 60000);
+            fs.writeFileSync("issue.json", JSON.stringify({ title: `Stale prices ${new Date().toISOString().slice(0, 10)}`, body }));
+          '
+          curl -sSf -X POST -H "Authorization: token $TOKEN" -H "Content-Type: application/json" \
+            --data @issue.json "$GITHUB_SERVER_URL/api/v1/repos/$GITHUB_REPOSITORY/issues" > /dev/null

@@ -1,6 +1,7 @@
 // The one fetcher for everything that reads the web on the data's behalf (docs/fetching.md).
 //
-//   get(url, { maxAge })  → { ok, status, body, type, cached }   never throws on HTTP errors
+//   get(url, { maxAge })  → { ok, status, body, type, url, cached }   never throws on HTTP errors
+//                           (url: where redirects ended; absent on copies cached before it was kept)
 //   blockedHosts()        → hosts that refused this run, with the status they gave
 //
 // House rules, in one place so every job keeps them:
@@ -155,6 +156,7 @@ export const get = async (url, { maxAge = 12 * 3600 * 1000 } = {}) => {
       status: res.status,
       body: res.ok ? await res.text() : "",
       type: res.headers.get("content-type") ?? "",
+      url: res.url, // where redirects ended up (a dead product page often lands on the home page)
     };
     if (res.ok) writeFileSync(file, JSON.stringify(out));
     return { ...out, cached: false };
@@ -181,7 +183,7 @@ export const getBytes = async (url) => {
       await res.body?.cancel();
       return { ok: false, status: res.status, bytes: null, type };
     }
-    return { ok: true, status: res.status, bytes: Buffer.from(await res.arrayBuffer()), type };
+    return { ok: true, status: res.status, bytes: Buffer.from(await res.arrayBuffer()), type, url: res.url };
   });
 };
 
