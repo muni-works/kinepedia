@@ -26,7 +26,7 @@ interface Props {
   /** the site's front page: its title leads with the site's name */
   home?: boolean;
   /** the section of the site this page belongs to, lit in the navigation */
-  section?: "actuators" | "vendors" | "robots" | "hands" | "drivers" | "teleop" | "chips" | "sensors" | "models" | "software" | "learn";
+  section?: "actuators" | "vendors" | "robots" | "hands" | "drivers" | "teleop" | "chips" | "sensors" | "models" | "software" | "learn" | "build";
 }
 const { title, description, crumbs = [], edit = "data/actuators", section, home = false } = Astro.props;
 const trail = crumbs.length >= 2 ? crumbs : [];
@@ -51,6 +51,7 @@ const SECTIONS = [
   { key: "software", label: "Software", href: partsHref("software") },
   { key: "vendors", label: "Vendors", href: VENDORS },
   { key: "learn", label: "Learn", href: LEARN },
+  { key: "build", label: "Build", href: BUILD },
 ].map((s) => ({ ...s, on: s.key === section }));
 const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
 import HoverCard from "../components/HoverCard.astro";

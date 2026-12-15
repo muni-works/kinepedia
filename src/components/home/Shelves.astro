@@ -1,17 +1,18 @@
 ---
 // The front page's shelves: robots, actuators, the four other kinds of part and the guides to
-// start with, each a grid of cards that leads to its full table. Robots and actuators are the
+// start with (and the parts bill), each a grid of cards that leads to its full table. Robots and actuators are the
 // site's own preview cards (kit/Preview, the hover card placed); the kinds of part and the guides
 // are drawn in the same card look. Picked by rule in lib/landing.ts.
 import Preview from "../kit/Preview.astro";
 import Shot from "./Shot.astro";
 import { robotPicks, actuatorPicks, kindItems, guideItems, counts } from "../../lib/landing";
-import { ROBOTS, ACTUATORS, LEARN } from "../../lib/routes";
+import { ROBOTS, ACTUATORS, LEARN, BUILD } from "../../lib/routes";
 
 const robotList = robotPicks(8);
 const actuatorList = actuatorPicks(8);
 const kinds = kindItems();
-const guides = guideItems(3);
+// two guides and the parts bill: the row stays three across
+const guides = guideItems(2);
 ---
 
 <section class="shelf">
@@ -79,6 +80,17 @@ const guides = guideItems(3);
         </a>
       ))
     }
+    <a class="k-pv fill guide" href={BUILD}>
+      <div class="k-pv-bar">Tool</div>
+      <div class="g-body">
+        <span class="g-title">Price a robot's parts</span>
+        <span class="g-desc">Pick joints, actuators, drivers, hands, a computer and sensors, and add up their sourced prices into a bill you can share.</span>
+      </div>
+      <div class="k-pv-foot">
+        <span>parts bill</span>
+        <span class="k-pv-go">build →</span>
+      </div>
+    </a>
   </div>
 </section>
 

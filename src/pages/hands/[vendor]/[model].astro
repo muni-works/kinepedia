@@ -3,7 +3,7 @@
 // buying column, key specs, the datasheet (one value per spec, the headline value, with its source
 // number), the actuators and sensors inside, the robots that use it, the hands nearest in price,
 // the sources the numbers point to, and the edit line.
-import { actuatorHref, compareHandsHref, handHref, partHref, robotHref, teleopHref, vendorHref, HANDS } from "../../../lib/routes";
+import { actuatorHref, buildHref, compareHandsHref, handHref, partHref, robotHref, teleopHref, vendorHref, HANDS } from "../../../lib/routes";
 import Base from "../../../layouts/Base.astro";
 import { type RobotRecord } from "../../../lib/data";
 import { hands, handModel, handName, handSummary, spec, forcePerKg, gripPerKg, dofPerKusd, robotsWithHand, busLabels, ratioText, HAND_SPECS, HAND_SPEC_GROUPS, HAND_KIND_LABEL, DRIVE_LABEL, type Hand } from "../../../lib/hands";
@@ -157,6 +157,7 @@ const productLd = {
     store={storeLink(h, h.vendor)}
     links={robotLinks(asRecord)}
     compare={{ label: "Compare", href: compareHandsHref([h.id]) }}
+    build={buildHref({ hand: h.id })}
     specs={specs}
     summary={summary}
   >

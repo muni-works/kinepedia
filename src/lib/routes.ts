@@ -57,6 +57,15 @@ export const TELEOP = "/teleop/";
 export const COMPARE = "/compare/";
 /** the build-a-robot parts bill: pick joints, drivers, hands, a computer and sensors; the address holds the build */
 export const BUILD = "/build/";
+/** the parts bill with these parts picked: a joint group of six (the page's own default) per actuator or
+ *  driver, and a pair of one hand model. Ids keep their slashes, as the page writes them. */
+export const buildHref = ({ actuators = [], drivers = [], hand }: { actuators?: string[]; drivers?: string[]; hand?: string }) => {
+  const enc = (s: string) => encodeURIComponent(s).replace(/%2F/g, "/");
+  const g = [...actuators.map((a) => `6~${enc(a)}~~`), ...drivers.map((d) => `6~~${enc(d)}~`)];
+  // a hand alone would leave no joints at all: keep the page's default empty group beside it
+  const q = [...(g.length ? g : hand ? ["6~~~"] : []).map((x) => `g=${x}`), ...(hand ? [`h=2~${enc(hand)}`] : [])];
+  return q.length ? `${BUILD}?${q.join("&")}` : BUILD;
+};
 /** the change log table; its Atom feed is CHANGES_FEED */
 export const CHANGES = "/changes/";
 export const CHANGES_FEED = "/changes.xml";

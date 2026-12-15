@@ -24,13 +24,15 @@ interface Props {
   /** the maker's page and the product's papers, as small buttons under the buy button */
   links?: QuickLink[];
   compare: { label: string; href: string };
+  /** the parts bill with this part in it: a small link beside the price, or a button after Compare when there is no price */
+  build?: string;
   specs: KeySpec[];
   /** a sentence or two saying what this is, under the chips */
   summary?: string;
   /** the generic kinds a part is one of, linked: "A kind of: IMU" */
   kinds?: { label: string; href: string }[];
 }
-const { vendor, title, variant, chips, price, options = [], versions, store, compare, specs, summary, kinds = [], links = [] } = Astro.props;
+const { vendor, title, variant, chips, price, options = [], versions, store, compare, build, specs, summary, kinds = [], links = [] } = Astro.props;
 const more = store?.others ? `${store.others} more ${store.others === 1 ? "store" : "stores"}` : "";
 ---
 
@@ -73,7 +75,10 @@ const more = store?.others ? `${store.others} more ${store.others === 1 ? "store
     {
       price && (
         <div class="price">
-          <div class="amount">{price.amount}</div>
+          <div class="amount-row">
+            <div class="amount">{price.amount}</div>
+            {build && <a class="to-build" href={build}>Add to a build →</a>}
+          </div>
           <div class="k-lbl">{price.note}</div>
         </div>
       )
@@ -117,6 +122,7 @@ const more = store?.others ? `${store.others} more ${store.others === 1 ? "store
         )
       }
       <a class="k-btn" href={compare.href}>{compare.label}</a>
+      {build && !price && <a class="k-btn" href={build}>Add to a build</a>}
       <slot name="watch" />
     </div>
     {
@@ -197,6 +203,20 @@ const more = store?.others ? `${store.others} more ${store.others === 1 ? "store
   .amount {
     font: 500 40px/44px var(--mono);
     font-variant-numeric: tabular-nums;
+  }
+  .amount-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+  .to-build {
+    font: 400 12px/16px var(--mono);
+    color: var(--label);
+  }
+  .to-build:hover {
+    color: var(--sel);
   }
   .price .k-lbl {
     margin-top: 2px;

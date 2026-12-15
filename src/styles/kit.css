@@ -1185,6 +1185,24 @@ a.k-pv:focus-visible .k-pv-bar {
   outline: 2px solid var(--sel);
   outline-offset: 2px;
 }
+/* "Add to a build": second to Compare, so an outline, not a fill */
+.k-tray-build {
+  margin-left: auto;
+  padding: 2px 11px;
+  border: 1px solid var(--bg);
+  color: var(--bg);
+  text-decoration: none;
+}
+.k-tray-build[hidden] {
+  display: none;
+}
+.k-tray-build:hover {
+  color: var(--sel);
+  border-color: var(--sel);
+}
+.k-tray-build:not([hidden]) + .k-tray-go {
+  margin-left: 0;
+}
 
 @media (max-width: 760px) {
   .k-tt {

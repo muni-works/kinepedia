@@ -3,7 +3,7 @@
 // buying column, key specs, the datasheet (one value per spec, the headline value, with its source
 // number, and the quoted buses, control modes, feedback and motor types), what it runs, the drivers
 // nearest in price, the sources the numbers point to, and the edit line.
-import { actuatorHref, compareDriversHref, driverHref, vendorHref, DRIVERS } from "../../../lib/routes";
+import { actuatorHref, buildHref, compareDriversHref, driverHref, vendorHref, DRIVERS } from "../../../lib/routes";
 import Base from "../../../layouts/Base.astro";
 import { type RobotRecord, shortVendor } from "../../../lib/data";
 import { drivers, driverModel, driverName, driverSummary, spec, statedUnit, voltText, drivesOf, actuatorsWithDriver, busLabels, controlLabels, feedbackLabels, motorLabels, openSource, DRIVER_SPECS, DRIVER_SPEC_GROUPS, DRIVER_KIND_LABEL, type Driver } from "../../../lib/drivers";
@@ -161,6 +161,7 @@ const productLd = {
     store={storeLink(d, d.vendor)}
     links={robotLinks(asRecord)}
     compare={{ label: "Compare", href: compareDriversHref([d.id]) }}
+    build={buildHref({ drivers: [d.id] })}
     specs={specs}
     summary={summary}
   >
