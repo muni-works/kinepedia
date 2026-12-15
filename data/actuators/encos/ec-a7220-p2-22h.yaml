@@ -6,6 +6,11 @@ variant: null
 class: integrated_rotary
 transmission:
   type: planetary
+driver:
+  integrated: true
+  source: encos_cn_3
+  quote: 我司所有产品均属于集减速器、电机、电机驱动器于一体的关节模组产品
+  note: "ENCOS first-generation joint datasheet (V3.19EAP) intro: 'All our products are joint modules that integrate the reducer, motor and motor driver in one'. Company-wide statement: this model is second-generation and is not in that book; the second-generation book (V1.7EAP) has no driver sentence. ENCOS's debugging manual (V1.21EAP) describes EC motors measuring their own driver-board (驱动板) and driver-MOS temperatures."
 interfaces:
   - can
   - can_fd
@@ -27,6 +32,10 @@ sources:
   aifitlab_com:
     url: https://aifitlab.com/products/encos-ec-a7220-p2-22h-motor
     type: reseller
+    retrieved: 2026-12-15
+  encos_cn_3:
+    url: https://www.encos.cn/filedownload/3062532
+    type: vendor
     retrieved: 2026-12-15
 specs:
   outer_diameter_mm:

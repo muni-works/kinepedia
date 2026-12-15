@@ -6,6 +6,11 @@ variant: null
 class: integrated_rotary
 transmission:
   type: planetary
+driver:
+  integrated: true
+  source: steadywin_cn
+  quote: 8108-8和6010-8均使用GDS68驱动板
+  note: "Steadywin's GIM8108-8 page, manual-download note: '8108-8 and 6010-8 both use the GDS68 driver board'. Names the board; does not itself say it is mounted. Driver is an option: OpenELAB (https://openelab.com/products/steadywin-gim6010-8-brushless-gearmotor) lists 'Motor Weight (No Driver) 370 g' and 'Motor Weight (With Driver) 388 g'. GDS68 is Steadywin's own board, no driver record"
 interfaces:
   - can
 sources:
@@ -19,6 +24,10 @@ sources:
     url: https://openelab.com/products/steadywin-gim6010-8-brushless-gearmotor
     type: reseller
     retrieved: 2026-12-10
+  steadywin_cn:
+    url: https://steadywin.cn/h-pd-134.html
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   nominal_voltage_v:
     - value: 24

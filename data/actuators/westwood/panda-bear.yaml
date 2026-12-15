@@ -6,6 +6,11 @@ variant: PB02
 class: integrated_rotary
 transmission:
   type: unknown
+driver:
+  integrated: true
+  source: docs_westwoodrobotics_io_2
+  quote: Enable the internal power stage driver circuitry on Actuator ID 1 ... Panda V2 0.099 0.039 0
+  note: "BEAR SDK manual (covers every BEAR model; the quoted row is this model's line in its current-loop gain table). Weaker wording: the driver sentence is a comment in a C++ example ('Enable the internal power stage driver circuitry on Actuator ID 1'); the same manual's status registers read the actuator's own 'powerstage_temperature: MOSFETs temperature reading' and 'ic_temperature: Temperature reading of the micro controllers', and the brochure lists 'Precision drive electronics' and 'High current power stage' under 'All-in-one package'."
 interfaces:
   - rs485
 sources:
@@ -21,6 +26,10 @@ sources:
     url: https://www.westwoodrobotics.io/bearseries/
     type: vendor
     retrieved: 2026-11-29
+  docs_westwoodrobotics_io_2:
+    url: https://docs.westwoodrobotics.io/bear/sdk-manual.html
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   mass_g:
     - value: 685

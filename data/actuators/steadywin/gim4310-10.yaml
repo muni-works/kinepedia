@@ -6,6 +6,11 @@ variant: null
 class: integrated_rotary
 transmission:
   type: planetary
+driver:
+  integrated: true
+  source: roboticscenter_ai
+  quote: Driver Model GDS34 ... Motor Weight With Driver 227 g
+  note: Robotics Center listing names the GDS34 board and gives weights without (217 g) and with (227 g) the driver, as Steadywin's own spec image does; driver is an option. GDS34 is Steadywin's own board, no driver record
 interfaces:
   - can
   - rs485
