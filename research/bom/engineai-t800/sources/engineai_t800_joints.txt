@@ -1,0 +1,443 @@
+source: engineai_t800_joints
+url: https://engineai.com.cn/open/docs/t800/05/05?entry=docs
+retrieved: 2026-12-15
+read with: curl, user agent kinepedia-data-check/1 (+https://kinepedia.com)
+document: text/html, 276390 bytes, sha256 f78896d6ea70b5a846e61e5753d262203732eca53847445ccb3d05b0d6c67fcd
+---
+==== HTML, tags stripped (scripts/graph-text.ts) ====
+5.关节电机 & 整机坐标及构型 | 众擎开源平台
+首页
+文档
+开源
+生态合作
+首页
+文档
+开源
+生态合作
+简体中文
+English
+T800 开发文档
+关于T800
+1.关于T800
+2.机器人规格 & 电气接口
+3.机载计算机 & 网络架构图
+4.T800 传感器配置
+5.关节电机 & 整机坐标及构型
+6.灵巧手（仅 PRO 版支持）
+7.指示灯
+8.电池
+ROS2 Interface 开发
+1. 概述与开发准备
+2. 运动状态机
+3. 关节命令与全身控制
+4. 机体速度控制
+5. 上肢关节运动规划
+6. 上肢关节覆盖控制
+7. LED 控制
+8. 视觉传感器
+9. 音频录制与播放
+10. 附录
+Native SDK 开发
+1. 介绍
+2. 开发环境与快速开始
+3.源码解析
+4. 自定义 Runner
+帮助文档
+01 · 机器人连接与 URDF / IMU / 音频 / SDK 使用
+02 · 深度相机与激光雷达接入
+03 · 故障排查：网络 / Topic / 日志 / 软硬件判断
+可视化应用
+1. 主面板
+2. Web IDE
+3. Web Visualization
+4. 节点管理器（Supervisor）
+T800 开发文档
+目录
+T800 开发文档
+搜索
+关于T800
+1.关于T800
+2.机器人规格 & 电气接口
+3.机载计算机 & 网络架构图
+4.T800 传感器配置
+5.关节电机 & 整机坐标及构型
+6.灵巧手（仅 PRO 版支持）
+7.指示灯
+8.电池
+ROS2 Interface 开发
+1. 概述与开发准备
+2. 运动状态机
+3. 关节命令与全身控制
+4. 机体速度控制
+5. 上肢关节运动规划
+6. 上肢关节覆盖控制
+7. LED 控制
+8. 视觉传感器
+9. 音频录制与播放
+10. 附录
+Native SDK 开发
+1. 介绍
+2. 开发环境与快速开始
+3.源码解析
+4. 自定义 Runner
+帮助文档
+01 · 机器人连接与 URDF / IMU / 音频 / SDK 使用
+02 · 深度相机与激光雷达接入
+03 · 故障排查：网络 / Topic / 日志 / 软硬件判断
+可视化应用
+1. 主面板
+2. Web IDE
+3. Web Visualization
+4. 节点管理器（Supervisor）
+关于T800
+•
+5.关节电机 & 整机坐标及构型
+5.关节电机 & 整机坐标及构型
+更新于：
+2026年10月16日
+1 关节电机
+T800关节电机系统采用了众擎自研的Q系列高性能伺服电机（包含Q300H、Q200H、Q50H、Q25H等型号），覆盖了从大扭矩主关节到轻量化末端关节的全方位需求。其中Q300H‑L主关节电机关节端峰值扭矩可达415 N·m；Q300H关节端峰值扭矩370 N·m；Q200H关节端峰值扭矩222 N·m；Q50H轻量关节电机峰值扭矩160 N·m；Q25H微型关节电机峰值扭矩52 N·m。所有Q系列电机均采用中空轴线设计，在保证高强度的同时实现结构轻量化和紧凑化，便于内部走线。
+电机集成双编码器系统，配合高精度位置编码器和力矩/电流传感器，能够提供精准的位置、速度及力反馈，满足高动态运动控制需求。得益于低惯量转子设计（例如Q300H等效关节端转子惯量低至0.14 kg·m²，Q25H低至0.0067 kg·m²），关节具备极快的响应速度和优异的动态性能。优化的散热结构支持电机长时间高负载运行，保证机器人持续稳定工作。此外，L05直线关节和F17手指关节，实现了全臂端的柔顺与精准操控。
+T800 整机关节配置简图如下：
+关节电机相关规格参数如下：
+电机型号
+Q25H
+Q50H
+Q200H
+Q300H
+Q300H-L
+关节编码器
+双编码
+双编码
+双编码
+双编码
+双编码
+关节类型
+全行星
+全行星
+全行星
+全行星
+全行星
+最大力矩(Nm)
+50
+160
+222
+370
+415
+峰值扭矩密度（Nm/kg）
+100
+168
+134
+176
+160
+最高转速(rpm)
+8400
+8000
+3200
+6000
+5800
+减速比
+25
+25
+14.45
+24
+24
+质量(kg)
+0.5
+0.95
+1.65
+2.1
+2.6
+直径(mm)
+62
+76
+97
+110
+110
+高度(mm)
+60
+62
+65
+65
+80
+额定电压(V)
+48
+63
+63
+63
+63
+力控精度
+5%
+5%
+5%
+5%
+5%
+2 整机坐标系及构型
+2.1 坐标系
+当各个关节处于默认姿态时，各坐标系如下图。红色为 x 轴，绿色为 y 轴，蓝色为 z 轴。
+2.2 关节序号与关节运动空间（两版合并对照）
+PRO版关节表共 46 行（序号至 58 因跳号，含 2 个固定末端），其中 21 项为腕部/灵巧手/头部横滚新增；
+两版关节编号体系不同
+（开发版 J00–J24 连续；PRO版 J00–J42 存在跳号），SDK 使用时以 URDF 为准。下表按 PRO 版关节顺序排列：
+连杆
+连杆/meshes 命名
+关节命名（PRO版 / 开发版）
+PRO版 运动空间(rad)
+开发版 运动空间(rad)
+左髋俯仰
+LINK_HIP_PITCH_L
+J00_HIP_PITCH_L / J00_HIP_PITCH_L
+-2.88 ~ 2.181
+-2.88 ~ 2.181
+左髋横滚
+LINK_HIP_ROLL_L
+J01_HIP_ROLL_L / J01_HIP_ROLL_L
+-0.2618 ~ 1.7444
+-0.2618 ~ 1.7444
+左髋偏航
+LINK_HIP_YAW_L
+J02_HIP_YAW_L / J02_HIP_YAW_L
+-1.4137 ~ 3.8921
+-1.4137 ~ 3.8921
+左膝俯仰
+LINK_KNEE_PITCH_L
+J03_KNEE_PITCH_L / J03_KNEE_PITCH_L
+-0.261667 ~ 2.355
+-0.261667 ~ 2.355
+左踝俯仰
+LINK_ANKLE_PITCH_L
+J04_ANKLE_PITCH_L / J04_ANKLE_PITCH_L
+-0.68068 ~ 0.68068
+-0.68068 ~ 0.68068
+左踝横滚
+LINK_ANKLE_ROLL_L
+J05_ANKLE_ROLL_L / J05_ANKLE_ROLL_L
+-0.3491 ~ 0.1745
+-0.3491 ~ 0.1745
+右髋俯仰
+LINK_HIP_PITCH_R
+J06_HIP_PITCH_R / J06_HIP_PITCH_R
+-2.879 ~ 2.181
+-2.879 ~ 2.181
+右髋横滚
+LINK_HIP_ROLL_R
+J07_HIP_ROLL_R / J07_HIP_ROLL_R
+-1.7444 ~ 0.2618
+-1.7444 ~ 0.2618
+右髋偏航
+LINK_HIP_YAW_R
+J08_HIP_YAW_R / J08_HIP_YAW_R
+-3.8921 ~ 1.4137
+-3.8921 ~ 1.4137
+右膝俯仰
+LINK_KNEE_PITCH_R
+J09_KNEE_PITCH_R / J09_KNEE_PITCH_R
+-0.261667 ~ 2.355
+-0.261667 ~ 2.355
+右踝俯仰
+LINK_ANKLE_PITCH_R
+J10_ANKLE_PITCH_R / J10_ANKLE_PITCH_R
+-0.68068 ~ 0.68068
+-0.68068 ~ 0.68068
+右踝横滚
+LINK_ANKLE_ROLL_R
+J11_ANKLE_ROLL_R / J11_ANKLE_ROLL_R
+-0.1745 ~ 0.3491
+-0.1745 ~ 0.3491
+腰偏航
+LINK_TORSO_YAW
+J12_TORSO_YAW / J12_TORSO_YAW
+-2.81 ~ 2.81
+-2.81 ~ 2.81
+左肩俯仰
+LINK_SHOULDER_PITCH_L
+J13_SHOULDER_PITCH_L / J13_SHOULDER_PITCH_L
+-3.229 ~ 2.443
+-3.229 ~ 2.443
+左肩横滚
+LINK_SHOULDER_ROLL_L
+J14_SHOULDER_ROLL_L / J14_SHOULDER_ROLL_L
+-0.436 ~ 2.487
+-0.436 ~ 2.487
+左肩偏航
+LINK_SHOULDER_YAW_L
+J15_SHOULDER_YAW_L / J15_SHOULDER_YAW_L
+-2.618 ~ 2.618
+-2.618 ~ 2.618
+左肘俯仰
+LINK_ELBOW_PITCH_L
+J16_ELBOW_PITCH_L / J16_ELBOW_PITCH_L
+-2.295 ~ 0.288
+-2.295 ~ 0.288
+左肘偏航
+LINK_ELBOW_YAW_L
+J17_ELBOW_YAW_L / J17_ELBOW_YAW_L
+-2.618 ~ 2.618
+-2.618 ~ 2.618
+左手腕俯仰
+LINK_WRIST_PITCH_L
+J18_WRIST_PITCH_L
+-0.436 ~ 0.436
+—
+左手腕横滚
+LINK_WRIST_ROLL_L
+J19_WRIST_ROLL_L
+-1.047 ~ 0.611
+—
+左手
+LINK_WRIST_END_L
+J_FIXED_WRIST_END_L
+-
+—
+左手拇指根关节
+LINK_THUMB_BASE_L
+J20_THUMB_BASE_L
+-2.007 ~ 0
+—
+左手拇指中节
+LINK_THUMB_MID_L
+J21_THUMB_MID_L
+0 ~ 1.5708
+—
+左手拇指指尖
+LINK_THUMB_TIP_L
+J22_THUMB_TIP_L
+0 ~ 1.5708
+—
+左手食指根关节
+LINK_INDEX_BASE_L
+J23_INDEX_BASE_L
+-1.6929 ~ 0
+—
+左手食指指尖
+LINK_INDEX_TIP_L
+J24_INDEX_TIP_L
+-1.85 ~ 0
+—
+左手中指根关节
+LINK_MIDDLE_BASE_L
+J25_MIDDLE_BASE_L
+-1.6929 ~ 0
+—
+左手中指指尖
+LINK_MIDDLE_TIP_L
+J26_MIDDLE_TIP_L
+-1.85 ~ 0
+—
+右肩俯仰
+LINK_SHOULDER_PITCH_R
+J27_SHOULDER_PITCH_R / J18_SHOULDER_PITCH_R
+-3.229 ~ 2.443
+-3.229 ~ 2.443
+右肩横滚
+LINK_SHOULDER_ROLL_R
+J28_SHOULDER_ROLL_R / J19_SHOULDER_ROLL_R
+-2.487 ~ 0.436
+-2.487 ~ 0.436
+右肩偏航
+LINK_SHOULDER_YAW_R
+J29_SHOULDER_YAW_R / J20_SHOULDER_YAW_R
+-2.618 ~ 2.618
+-2.618 ~ 2.618
+右肘俯仰
+LINK_ELBOW_PITCH_R
+J30_ELBOW_PITCH_R / J21_ELBOW_PITCH_R
+-2.295 ~ 0.288
+-2.295 ~ 0.288
+右肘偏航
+LINK_ELBOW_YAW_R
+J31_ELBOW_YAW_R / J22_ELBOW_YAW_R
+-2.618 ~ 2.618
+-2.618 ~ 2.618
+右手腕俯仰
+LINK_WRIST_PITCH_R
+J32_WRIST_PITCH_R
+-0.436 ~ 0.436
+—
+右手腕横滚
+LINK_WRIST_ROLL_R
+J33_WRIST_ROLL_R
+-0.611 ~ 1.047
+—
+右手
+LINK_WRIST_END_R
+J_FIXED_WRIST_END_R
+-
+—
+右手拇指根关节
+LINK_THUMB_BASE_R
+J34_THUMB_BASE_R
+0 ~ 2.007
+—
+右手拇指中节
+LINK_THUMB_MID_R
+J35_THUMB_MID_R
+0 ~ 1.5708
+—
+右手拇指指尖
+LINK_THUMB_TIP_R
+J36_THUMB_TIP_R
+0 ~ 1.5708
+—
+右手食指根关节
+LINK_INDEX_BASE_R
+J37_INDEX_BASE_R
+0 ~ 1.6929
+—
+右手食指指尖
+LINK_INDEX_TIP_R
+J38_INDEX_TIP_R
+0 ~ 1.85
+—
+右手中指根关节
+LINK_MIDDLE_BASE_R
+J39_MIDDLE_BASE_R
+0 ~ 1.6929
+—
+右手中指指尖
+LINK_MIDDLE_TIP_R
+J40_MIDDLE_TIP_R
+0 ~ 1.85
+—
+头俯仰
+LINK_HEAD_PITCH
+J41_HEAD_PITCH / J23_HEAD_PITCH
+-0.523 ~ 0.523
+-0.523 ~ 0.523
+头横滚
+LINK_HEAD_ROLL
+-
+-
+—
+头偏航
+LINK_HEAD_YAW
+J42_HEAD_YAW / J24_HEAD_YAW
+-1.222 ~ 1.222
+-1.222 ~ 1.222
+关节运动空间参数见 URDF。
+←
+上一篇
+「
+4.T800 传感器配置
+」
+「
+6.灵巧手（仅 PRO 版支持）
+」
+下一篇
+→
+本页内容
+1 关节电机
+2 整机坐标系及构型
+2.1 坐标系
+2.2 关节序号与关节运动空间（两版合并对照）
+© 2025 Engineai
+粤ICP备2024283218号
+粤公网安备44030002014361号
+Cookies政策
+隐私政策
+免责声明
+帮助
+帮助文档
+了解常见问题解决方案
+提交工单
+获得技术团队快速支持

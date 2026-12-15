@@ -1,0 +1,94 @@
+# What the EngineAI PM01 is made of and who designs and supplies its parts, as EngineAI's own docs
+# say. The robot's on-board parts stay in data/robots/engineai/pm01.yaml; a component here points
+# at them with `parts`. No plant is named for the PM01. See research/bom/engineai-pm01/notes.md.
+schema_version: 0
+robot: engineai/pm01
+sources:
+  engineai_pm01_sensors:
+    title: PM01 open-platform docs, 3. Sensor system
+    url: https://engineai.com.cn/open/docs/pm01/pm01/03?entry=docs
+    type: maker
+    retrieved: 2026-12-15
+  engineai_pm01_joints:
+    title: PM01 open-platform docs, 4. Joint system
+    url: https://engineai.com.cn/open/docs/pm01/pm01/04?entry=docs
+    type: maker
+    retrieved: 2026-12-15
+  engineai_pm01_camera_help:
+    title: PM01 open-platform docs, help 02, depth camera and lidar
+    url: https://engineai.com.cn/open/docs/pm01/support/02?entry=docs
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: engineai
+    kind: org
+    name: EngineAI
+    vendor: engineai
+    place: Shenzhen, China
+    place_source:
+      url: https://en.engineai.com.cn/about-us.html
+      quote: was founded in October 2023 and is headquartered in Shenzhen, China
+      retrieved: 2026-12-15
+  - id: intel
+    kind: org
+    name: Intel
+  - id: yesense
+    kind: org
+    name: Yesense
+
+  # joints
+  - id: joint-motor
+    kind: component
+    group: joints
+    name: Joint motors
+
+  # computing
+  - id: compute
+    kind: component
+    group: computing
+    name: Computers
+    parts: [ chips/cpu, chips/jetson-orin-nx, chips/intel-n97 ]
+
+  # sensing
+  - id: depth-camera
+    kind: component
+    group: sensing
+    name: Depth camera
+  - id: lidar
+    kind: component
+    group: sensing
+    name: Lidar
+    parts: [ sensors/lidar-3d, sensors/livox-mid-360 ]
+  - id: imu
+    kind: component
+    group: sensing
+    name: Inertial measurement unit
+
+edges:
+  # ---- joints
+  - from: joint-motor
+    relation: designed_by
+    to: engineai
+    says: the joints use EngineAI's own Q-series servo motors
+    scope: model
+    source: engineai_pm01_joints
+    quote: PM01关节采用众擎自研的Q系列高性能伺服电机
+
+  # ---- sensing
+  - from: depth-camera
+    relation: supplied_by
+    to: intel
+    says: an Intel RealSense D435i depth camera is built in
+    scope: model
+    source: engineai_pm01_camera_help
+    quote: PM01 内置 Intel RealSense D435i 深度相机
+    note: the sensor page says it is on the education edition's head ("PM01教育版头部搭载D435i深度相机"); the product page lists binocular cameras instead
+  - from: imu
+    relation: supplied_by
+    to: yesense
+    says: the IMU module is part YIS320-E11 (UART) or YIS320-E30 (USB) and speaks Yesense's own protocol
+    scope: model
+    source: engineai_pm01_sensors
+    quote: UART对应货号YIS320-E11，USB对应YIS320-E30 ... Yesense私有协议
+    note: the page names Yesense through the protocol and the YIS320 part numbers, not in a sentence saying who makes the module
