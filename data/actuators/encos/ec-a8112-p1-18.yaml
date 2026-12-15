@@ -6,6 +6,11 @@ variant: null
 class: integrated_rotary
 transmission:
   type: planetary
+driver:
+  integrated: true
+  source: encos_cn_2
+  quote: 我司所有产品均属于集减速器、电机、电机驱动器于一体的关节模组产品
+  note: "ENCOS first-generation joint datasheet (ENCOS第一代关节数据手册 V3.19EAP, encos.cn download centre), intro: 'All our products are joint modules that integrate the reducer, motor and motor driver in one'. The same intro says the modules carry ENCOS's own high-performance driver (自行研制的高性能驱动器). This model has its own section in the book."
 interfaces:
   - can
   - can_fd
@@ -24,6 +29,10 @@ sources:
     url: https://aifitlab.com/products/encos-ec-a8112-p1-18-motor
     type: reseller
     retrieved: 2026-12-10
+  encos_cn_2:
+    url: https://www.encos.cn/filedownload/3062532
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   outer_diameter_mm:
     - value: 105

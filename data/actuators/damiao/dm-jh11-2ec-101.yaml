@@ -8,6 +8,11 @@ transmission:
   type: harmonic
   source: rcdrone_top
   quote: integrated harmonic motor
+driver:
+  integrated: true
+  source: cdn_shopify_com
+  quote: The motor and driver are integrated in a compact and highly modular design.
+  note: DM-JH11-2EC user manual (covers the 51 and 101 ratios), aifitlab-watermarked copy linked from the aifitlab product page. Package contents list 'Motor (including drive) × 1'; both versions in aifitlab's picker read 'Include driver'. Supersedes the first pass's reading of the driver as a purchase option.
 interfaces:
   - can
   - can_fd
@@ -18,6 +23,10 @@ sources:
     retrieved: 2026-12-11
   aifitlab_com:
     url: https://aifitlab.com/products/damiao-dm-jh11-2ec-motor?variant=44518299861128
+    type: reseller
+    retrieved: 2026-12-15
+  cdn_shopify_com:
+    url: https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DM-JH11-2EC-User_Manual-1.pdf?v=1767902132
     type: reseller
     retrieved: 2026-12-15
 specs:
