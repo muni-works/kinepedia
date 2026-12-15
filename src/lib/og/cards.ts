@@ -18,7 +18,8 @@ import { TERMS, TERM_TOPICS } from "../glossary";
 import { DISCLOSURE } from "../affiliate";
 import { hands, handName, handModel, HAND_KIND_LABEL } from "../hands";
 import { drivers, driverName, driverModel, DRIVER_KIND_LABEL } from "../drivers";
-import { robotHref, actuatorHref, handHref, driverHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref, teleopHref, TELEOP } from "../routes";
+import { robotHref, actuatorHref, handHref, driverHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref, teleopHref, TELEOP, SUPPLIERS, supplierHref } from "../routes";
+import { suppliers, graphCounts } from "../suppliers";
 
 export type Card = {
   /** the page's address */
@@ -128,6 +129,29 @@ const build = (): Map<string, Card> => {
     mosaic: [...robotPics(3), ...actuatorPics(actuators, 3)],
     alt: "Products from vendors on record at Kinepedia",
   });
+  cards.push({
+    path: SUPPLIERS,
+    kicker: "suppliers",
+    title: "Who supplies the robots",
+    lede: `${suppliers().length} companies named in ${graphCounts().named} robots' supply chains, by how many robots they reach, each line sourced and graded.`,
+    mosaic: robotPics(4),
+    alt: "Robots whose suppliers are on record at Kinepedia",
+  });
+  for (const x of suppliers()) {
+    const names = [...new Set(x.supplies.map((y) => y.robotName))];
+    cards.push({
+      path: supplierHref(x.slug),
+      kicker: "suppliers",
+      eyebrow: "Supplier",
+      title: x.name,
+      lede: `Supplies the ${names.join(", ")}.`,
+      specs: [
+        { k: "Robots", v: String(x.robots.length), u: "" },
+        { k: "Sourced lines", v: String(x.supplies.length), u: "" },
+      ],
+      alt: "",
+    });
+  }
   for (const k of PART_KINDS) {
     const list = parts.filter((p) => p.kind === k.kind);
     cards.push({ path: partsHref(k.kind), kicker: k.kind, title: `${k.title} in robots`, lede: lead(k.lede, 170), mosaic: partPics(list), alt: `${k.title} on record at Kinepedia` });

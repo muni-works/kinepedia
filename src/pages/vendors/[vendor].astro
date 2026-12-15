@@ -28,7 +28,8 @@ import { namedSuppliers } from "../../lib/graph";
 import { shortVendor } from "../../lib/data";
 import { robotTile, type KeySpec } from "../../lib/kit";
 import { teleopOf, teleopRows, TELEOP_COLUMNS, TELEOP_SORT } from "../../lib/teleop";
-import { TELEOP, teleopHref } from "../../lib/routes";
+import { TELEOP, teleopHref, supplierHref } from "../../lib/routes";
+import { supplierOfVendor } from "../../lib/suppliers";
 
 export function getStaticPaths() {
   return vendors.map((v) => ({
@@ -68,6 +69,9 @@ const suppliers = [
     .reduce((m, x) => (m.has(x.name) ? m : m.set(x.name, x)), new Map<string, { name: string; gloss?: string; says: string; robot: string; href: string }>())
     .values(),
 ];
+// other makers' robots it supplies, from their supply chains: one line to its supplier page (lib/suppliers)
+const supplier = supplierOfVendor(slug);
+const supplyRobots = supplier ? [...new Set(supplier.supplies.map((x) => x.robotName))] : [];
 const chainRobots = robots.filter((r) => r.record && namedSuppliers(r.record, name).length);
 
 const LINK_LABEL: Record<string, string> = { website: "Website", docs: "Docs", github: "GitHub", gitee: "Gitee", store: "Store" };
@@ -210,6 +214,17 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
   }
 
   {
+    supplier && (
+      <>
+        <Section title="Supplies" id="supplies" note="to other makers' robots, as their supply chains say" />
+        <p class="supplies">
+          {supplyRobots.join(", ")}: <a class="k-a" href={supplierHref(supplier.slug)}>{supplier.supplies.length} sourced line{supplier.supplies.length === 1 ? "" : "s"} →</a>
+        </p>
+      </>
+    )
+  }
+
+  {
     suppliers.length > 0 && (
       <>
         <Section
@@ -346,6 +361,10 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
   }
   .suppliers {
     margin-top: 20px;
+  }
+  .supplies {
+    margin: 12px 0 0;
+    font: 400 15px/22px var(--sans);
   }
   .suppliers a {
     text-decoration: none;

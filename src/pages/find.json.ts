@@ -1,14 +1,14 @@
 // The masthead's find box index: every actuator, robot, hand, driver, vendor and part with a page, and every
-// company a robot's supply chain names (it has no page, so it opens the robot's, at its line), as
+// company a robot's supply chain names (its supplier page, lib/suppliers), as
 // { k: kind, t: title, s: what it is or who makes it, h: its address }. Built from the same
 // records the pages are, fetched by the box the first time it is focused.
 import type { APIRoute } from "astro";
 import { actuators, vendors, parts, shortVendor, vendorSlug } from "../lib/data";
-import { namedSuppliers } from "../lib/graph";
+import { suppliers } from "../lib/suppliers";
 import { PART_KINDS } from "../lib/parts";
 import { robots } from "../lib/robots";
 import { teleop, nameOf, TELEOP_TYPE } from "../lib/teleop";
-import { actuatorHref, driverHref, handHref, partHref, robotHref, teleopHref, vendorHref } from "../lib/routes";
+import { actuatorHref, driverHref, handHref, partHref, robotHref, supplierHref, teleopHref, vendorHref } from "../lib/routes";
 import { hands, handModel, HAND_KIND_LABEL } from "../lib/hands";
 import { drivers, driverModel, DRIVER_KIND_LABEL } from "../lib/drivers";
 
@@ -17,16 +17,6 @@ export type FindEntry = { k: "actuator" | "robot" | "hand" | "driver" | "teleop"
 export const GET: APIRoute = () => {
   const vendorName = new Map(vendors.map((v) => [v.slug, v.name]));
   const one = new Map(PART_KINDS.map((k) => [k.kind, k.one.toLowerCase()]));
-  // one line per company: the first robot that names it opens, and the line says which robots do
-  const suppliers = new Map<string, { t: string; gloss?: string; h: string; robots: string[] }>();
-  for (const r of robots) {
-    if (!r.record) continue;
-    for (const x of namedSuppliers(r.record, shortVendor(r.record.vendor))) {
-      const had = suppliers.get(x.name);
-      if (had) had.robots.push(r.name);
-      else suppliers.set(x.name, { t: x.name, gloss: x.gloss, h: `${robotHref(r.slug)}#${x.anchor}`, robots: [r.name] });
-    }
-  }
   const entries: FindEntry[] = [
     ...actuators.map((a) => ({ k: "actuator" as const, t: `${a.model}${a.variant ? ` ${a.variant}` : ""}`, s: shortVendor(vendorName.get(vendorSlug(a)) ?? a.vendor), h: actuatorHref(a.id) })),
     ...robots.map((r) => ({ k: "robot" as const, t: r.name, s: r.record ? shortVendor(r.record.vendor) : (r.maker ?? ""), h: robotHref(r.slug) })),
@@ -35,7 +25,11 @@ export const GET: APIRoute = () => {
     ...teleop.map((t) => ({ k: "teleop" as const, t: nameOf(t), s: `${shortVendor(t.vendor)}, ${TELEOP_TYPE[t.type]}`, h: teleopHref(t.id) })),
     ...vendors.map((v) => ({ k: "vendor" as const, t: v.name, s: "vendor", h: vendorHref(v.slug) })),
     ...parts.map((x) => ({ k: "part" as const, t: x.name, s: [x.maker && shortVendor(x.maker), one.get(x.kind)].filter(Boolean).join(", "), h: partHref(x.id) })),
-    ...[...suppliers.values()].map((x) => ({ k: "supplier" as const, t: x.t, s: [x.gloss, `named for the ${x.robots.join(" and ")}`].filter(Boolean).join(", "), h: x.h })),
+    // one line per company, under its name as its sources print it, and the line says which robots name it
+    ...suppliers().map((x) => {
+      const names = [...new Set(x.supplies.map((y) => y.robotName))];
+      return { k: "supplier" as const, t: x.native ?? x.name, s: [x.native ? x.gloss : undefined, `supplies the ${names.join(" and ")}`].filter(Boolean).join(", "), h: supplierHref(x.slug) };
+    }),
   ];
   return new Response(JSON.stringify(entries), { headers: { "content-type": "application/json" } });
 };

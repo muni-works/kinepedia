@@ -9,6 +9,8 @@ export const handHref = (id: string) => `/hands/${id}/`;
 export const driverHref = (id: string) => `/drivers/${id}/`;
 /** a vendor's page, by vendor slug */
 export const vendorHref = (slug: string) => `/vendors/${slug}/`;
+/** a supplier's page, by supplier slug (lib/suppliers): a company the robots' supply chains name */
+export const supplierHref = (slug: string) => `/suppliers/${slug}/`;
 /** a robot's page, by robot slug */
 export const robotHref = (slug: string) => `/robots/${slug}/`;
 /** a teleop device's page (glove, leader arm, headset), by record id ("manus/metaglove-pro") */
@@ -47,6 +49,8 @@ export const HOME = "/";
 /** the actuators table */
 export const ACTUATORS = "/actuators/";
 export const VENDORS = "/vendors/";
+/** every supplier across the robots' supply chains, by how many robots it reaches */
+export const SUPPLIERS = "/suppliers/";
 export const ROBOTS = "/robots/";
 /** the hands and grippers table */
 export const HANDS = "/hands/";

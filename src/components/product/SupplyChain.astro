@@ -9,6 +9,8 @@ import SupplyMap from "./SupplyMap.astro";
 import { graphView, GRADE_LABEL, type Entry } from "../../lib/graph";
 import type { RobotRecord } from "../../lib/data";
 import { editHref } from "../../lib/wiki";
+import { supplierNamed } from "../../lib/suppliers";
+import { supplierHref } from "../../lib/routes";
 
 interface Props {
   record: RobotRecord;
@@ -17,6 +19,11 @@ interface Props {
 }
 const { record, name, vendor } = Astro.props;
 const view = graphView(record, vendor);
+// a named company's page across every robot's supply chain (lib/suppliers)
+const supHref = (name?: string) => {
+  const s = name ? supplierNamed(record.id, name) : undefined;
+  return s && supplierHref(s.slug);
+};
 const f = view?.figure;
 const cols: { key: "is" | "design" | "supply"; label: string }[] = [
   { key: "is", label: `On the ${name}` },
@@ -24,7 +31,7 @@ const cols: { key: "is" | "design" | "supply"; label: string }[] = [
   { key: "supply", label: "Supplied or processed by" },
 ];
 // the left column, named and unnamed together, top to bottom, so Tab walks it as it is drawn
-const lefts = f ? [...f.orgs.map((o) => ({ ...o, unnamed: false })), ...f.unnamed.map((o) => ({ ...o, unnamed: true }))].sort((a, b) => a.y - b.y) : [];
+const lefts = f ? [...f.orgs.map((o) => ({ ...o, href: o.href ?? supHref(o.label), unnamed: false })), ...f.unnamed.map((o) => ({ ...o, unnamed: true }))].sort((a, b) => a.y - b.y) : [];
 // a part's box is 200 wide: about 26 characters fit; longer labels end in … (the full name is its title)
 const fit = (s: string) => {
   const n = 26;
@@ -115,7 +122,7 @@ const fit = (s: string) => {
                     <p class="e" data-quote-row>
                       <i class:list={["g", e.grade]} aria-label={GRADE_LABEL[e.grade]} />
                       <span>
-                        {e.name && (e.href ? <a class="k-a" href={e.href}>{e.name}</a> : <b lang={e.gloss ? "zh" : undefined}>{e.name}</b>)}
+                        {e.name && (e.href ? <a class="k-a" href={e.href}>{e.name}</a> : supHref(e.name) ? <a class="k-a" href={supHref(e.name)} lang={e.gloss ? "zh" : undefined}><b>{e.name}</b></a> : <b lang={e.gloss ? "zh" : undefined}>{e.name}</b>)}
                         {e.gloss && <span class="gloss">{e.gloss}</span>}
                         {e.name && e.says && <br />}
                         {e.says}
@@ -170,7 +177,7 @@ const fit = (s: string) => {
           {view.others.map((e) => (
             <div class="r built">
               <h3>
-                {e.name}
+                {supHref(e.name) ? <a class="k-a" href={supHref(e.name)}>{e.name}</a> : e.name}
                 {e.gloss && <small>{e.gloss}</small>}
               </h3>
               <div class="c">

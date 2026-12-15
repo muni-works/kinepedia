@@ -1,0 +1,154 @@
+---
+// A supplier (lib/suppliers): the company as its sources name it, in its own script with our
+// gloss, where it says it is, then every robot it supplies, one panel per robot, each line with
+// its grade, scope, the source's own words and a link to the source and to the robot's line.
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import KeySpecs from "../../components/kit/KeySpecs.astro";
+import Section from "../../components/kit/Section.astro";
+import { suppliers, CATEGORIES, type Supplier, type Supply } from "../../lib/suppliers";
+import { GRADE_LABEL } from "../../lib/graph";
+import { vendors } from "../../lib/data";
+import { SUPPLIERS, vendorHref } from "../../lib/routes";
+
+export function getStaticPaths() {
+  return suppliers().map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Supplier };
+const label = new Map(CATEGORIES.map((c) => [c.key, c.label]));
+const vendorName = s.vendor ? vendors.find((v) => v.slug === s.vendor)?.name : undefined;
+const title = s.native ?? s.name;
+// the line under the title: our gloss of the native name, and other names its sources print
+const also = [s.native && s.gloss, ...s.aka.filter((n) => n !== s.gloss), s.native && s.name !== s.gloss ? s.name : undefined].filter(Boolean) as string[];
+const byRobot = [...new Map(s.supplies.map((x) => [x.robot, s.supplies.filter((y) => y.robot === x.robot)])).values()];
+const ROLE_WORD: Record<Supply["role"], string> = { designs: "designs", supplies: "supplies", processes: "processes", makes: "makes" };
+const robotWord = (n: number) => `${n} robot${n === 1 ? "" : "s"}`;
+const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0]);
+const parts = s.categories.filter((c) => c !== "other").map((c) => label.get(c)!.toLowerCase());
+const lede = `Supplies ${robotWord(s.robots.length)} on file${parts.length ? `: ${and(parts)} parts` : ""}${s.categories.includes("other") ? `${parts.length ? ", and" : ":"} parts its source doesn't name` : ""}.`;
+---
+
+<Base section="vendors" edit="data/graph" crumbs={[{ label: "Suppliers", href: SUPPLIERS }, s.name]} title={`${s.name}: supplier to ${byRobot.length > 3 ? `${byRobot.length} robots` : byRobot.map((r) => r[0].robotName).join(", ")}`} description={`What ${s.name} supplies to ${byRobot.map((r) => r[0].robotName).join(", ")}, each line quoted from its source and graded.`}>
+  <PageTitle title={title} lede={lede}>
+    {s.vendor && <a slot="actions" class="k-btn" href={vendorHref(s.vendor)}>{vendorName ?? s.name} vendor page →</a>}
+  </PageTitle>
+  {also.length > 0 && <p class="also k-lbl" lang="en">{also.join(" · ")}</p>}
+
+  <div class="facts">
+    <KeySpecs
+      items={[
+        { label: "Robots", value: String(s.robots.length) },
+        { label: "Sourced lines", value: String(s.supplies.length) },
+        { label: "Where", value: s.place?.text ?? null, href: s.place?.url },
+      ]}
+    />
+    {s.place && <p class="k-lbl place">Where: “<span lang="zh">{s.place.quote}</span>” <a class="k-a" href={s.place.url} rel="noopener nofollow">{new URL(s.place.url).hostname.replace(/^www\./, "")}</a></p>}
+  </div>
+
+  <Section title="Supplies" id="supplies" note="by robot, as each source says it" quotes="supply-rows" />
+  <div id="supply-rows" class="rows">
+    {
+      byRobot.map((xs) => (
+        <section class="k-panel">
+          <div class="k-bar">
+            <a href={xs[0].robotHref}>{xs[0].robotName}</a>
+            <a class="k-bar-note" href={`${xs[0].robotHref}#supply-chain`}>supply chain →</a>
+          </div>
+          {xs.map((x) => (
+            <div class="r">
+              <div class="what">
+                <span class="k-lbl">{label.get(x.category)}</span>
+                <b>{x.part ? x.partHref ? <a class="k-a" href={x.partHref}>{x.part}</a> : x.part : <span class="k-z" title="the source names no part">·</span>}</b>
+              </div>
+              <p class="e" data-quote-row>
+                <i class:list={["g", x.grade]} aria-label={GRADE_LABEL[x.grade]} />
+                <span>
+                  <span class="k-lbl role">{ROLE_WORD[x.role]}</span> {x.says}
+                  <button type="button" class="k-ref" aria-expanded="false" aria-label="source: show its words">q</button>
+                  {(x.scope || x.period) && <small class="k-lbl scope">{[x.scope, x.period].filter(Boolean).join(" · ")}</small>}
+                  <span class="k-quote">
+                    “{x.quote}”
+                    <small>
+                      <a class="k-a" href={x.source.href} rel="noopener nofollow">{x.source.title}</a> · {GRADE_LABEL[x.grade]} · <a class="k-a" href={x.at}>on the robot's page</a>
+                    </small>
+                  </span>
+                </span>
+              </p>
+            </div>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+  <p class="note k-lbl">
+    A filled mark is the robot maker's own statement; a hollow one is a filing or a third party. A filing often speaks for every product of a maker, and says so under the line. Names are printed as their sources print them; the Latin-letter gloss of a name in Chinese is ours.
+  </p>
+</Base>
+
+<style>
+  .also {
+    margin: 8px 0 0;
+  }
+  .facts {
+    margin-top: 28px;
+  }
+  .place {
+    margin: 8px 0 0;
+  }
+  .rows {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .r {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+  }
+  .k-bar + .r {
+    border-top: 0;
+  }
+  .what {
+    display: flex;
+    flex-direction: column;
+  }
+  .what b {
+    font: 500 14px/20px var(--sans);
+  }
+  .e {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    margin: 0;
+    font: 400 14px/20px var(--sans);
+  }
+  .role {
+    margin-right: 2px;
+  }
+  .scope {
+    display: block;
+  }
+  /* the grade mark: filled for the maker's statement, hollow for a filing or a third party */
+  .g {
+    width: 7px;
+    height: 7px;
+    margin-top: 7px;
+    border: 1px solid var(--rule);
+    background: var(--text);
+  }
+  .g.documented,
+  .g.reported {
+    background: none;
+  }
+  .note {
+    display: block;
+    margin-top: 16px;
+    max-width: 720px;
+  }
+  @media (max-width: 599px) {
+    .r {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
