@@ -19,6 +19,14 @@ sources:
     url: https://github.com/dmBots/DM-J4340P-2EC/blob/master/manual/DM-J4340P-2EC%20V1.1%20Geared%20Motor%20User%20Manual%20V1.4%202026-09-14.pdf
     type: vendor
     retrieved: 2026-11-30
+  openelab_com:
+    url: https://openelab.com/products/damiao-brushless-servo-dm-j4340p?variant=56246252536132
+    type: reseller
+    retrieved: 2026-12-15
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-j4340p-2ec-servo-motor?variant=44539956363400
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   rated_torque_nm:
     - value: 12
@@ -192,4 +200,21 @@ attributes:
       source: damiaokeji_com
       quote: 编码器类型 磁编（单圈 输出轴一圈绝对位置）
       note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810938a10fd.png' embedded in the page (alt '官网参数表 PixPin_2026-09-14_18-03-48'); viewed in browser
+prices:
+  - amount: 235.99
+    currency: USD
+    source: openelab_com
+    quote: Regular price $277.99 Sale price $235.99
+    seller: OpenELAB
+    availability: in_stock
+    includes: 'V4 / 24V (page spec table row "motor revision": V4 = V1.1)'
+    note: openelab.com (US store), USD, page says "duties customs fees included"; sale price; regular $277.99. Page text shows default-variant price, which equals the V4/24V variant price (235.99 per Shopify variant data). Record is 24 V rated.
+  - amount: 175
+    currency: USD
+    source: aifitlab_com
+    quote: DAMIAO DM-J4340P-2EC Motor Regular price $175.00
+    seller: AIFIT Lab
+    availability: unknown
+    includes: V4 Drive (24V), no comm module, no accessory kit
+    note: aifitlab.com, USD (Shopify currency USD). V4 Drive (24V) variant priced $175 (same as V3); V4 = V1.1 per OpenELAB, aifitlab links a V1.1 manual but does not label V4 as V1.1 itself.
 notes: "Each page embeds two images in the 产品参数 tab: the first is a dimension drawing (viewed; consistent with the table's 外径/高度), the second the spec table. Specs are only in an embedded image on the '产品参数' (product parameters) tab; transcribed in-browser. Vendor page lists no price, IP rating, backlash, torque constant or inertia. Gear type not stated in the image ('减速比' only); transmission recorded as planetary is NOT vendor-stated - left null. V1.1 revision; 24V and 48V columns. Currents given as 'phase/supply' pairs. Conflicts with original version: rated/peak torque 12/40 vs 9/27 Nm, encoder 16 vs 14 bit, phase R/L 0.72Ω/290uH vs 0.88Ω/360uH."

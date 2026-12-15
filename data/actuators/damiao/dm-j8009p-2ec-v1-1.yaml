@@ -15,6 +15,14 @@ sources:
     type: vendor
     retrieved: 2026-11-29
     extraction: image
+  openelab_com:
+    url: https://openelab.com/products/damiao-brushless-servo-dm-j8009p?variant=56246136865092
+    type: reseller
+    retrieved: 2026-12-15
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-j8009p-2ec-servo-motor?variant=43744591675528
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   rated_torque_nm:
     - value: 20
@@ -180,4 +188,21 @@ attributes:
       source: damiaokeji_com
       quote: 编码器类型 磁编（单圈 输出轴一圈绝对位置）
       note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/178911957223813b.png' embedded in the page (no alt text); viewed in browser
+prices:
+  - amount: 509.99
+    currency: USD
+    source: openelab_com
+    quote: Product variants V3 509.99 V4 509.99
+    seller: OpenELAB
+    availability: in_stock
+    includes: 'V4 (page: V4 = "the V1.1 motor configuration")'
+    note: openelab.com (US store), USD, page says "duties customs fees included"; sale price; regular $648.00 (same for V3 and V4).
+  - amount: 395
+    currency: USD
+    source: aifitlab_com
+    quote: DAMIAO DM-J8009P-2EC Motor Regular price $395.00
+    seller: AIFIT Lab
+    availability: unknown
+    includes: V4 Drive, no comm module
+    note: aifitlab.com, USD (Shopify currency USD). V4 priced same as V3 ($395 in variant data); V4 = V1.1 per OpenELAB, not stated on aifitlab.
 notes: "Each page embeds two images in the 产品参数 tab: the first is a dimension drawing (viewed; consistent with the table's 外径/高度), the second the spec table. Specs are only in an embedded image on the '产品参数' (product parameters) tab; transcribed in-browser. Vendor page lists no price, IP rating, backlash, torque constant or inertia. Gear type not stated in the image ('减速比' only); transmission recorded as planetary is NOT vendor-stated - left null. V1.1 revision. Differences vs original: 16-bit vs 14-bit encoder, weight 950 vs 963 g, no-load 168/335 vs 160/320 rpm, rated speed given per voltage, adds 位置速度/力位混控 modes. Overcurrent line '建议不超过 0.98 峰值电流' (0.98 x peak current) - not recorded as a number."

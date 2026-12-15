@@ -13,6 +13,14 @@ sources:
     url: https://www.damiaokeji.com/index.php?c=show&id=106
     type: vendor
     retrieved: 2026-12-09
+  openelab_com:
+    url: https://openelab.com/products/damiao-brushless-servo-dm-j10010l
+    type: reseller
+    retrieved: 2026-12-15
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-j10010l-2ec-servo-motor?variant=43744819708040
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   rated_torque_nm:
     - value: 40
@@ -36,4 +44,21 @@ attributes:
       kind: claimed
       source: damiaokeji_com
       quote: 双编码器，输出轴单圈绝对位置，不惧掉电输出轴绝对位置丢失。
+prices:
+  - amount: 326.99
+    currency: USD
+    source: openelab_com
+    quote: Regular price $375.90 Sale price $326.99
+    seller: OpenELAB
+    availability: in_stock
+    includes: single variant, DM-J10010L-2EC
+    note: openelab.com (US store), USD, page says "duties customs fees included"; sale price; regular $375.90. Distinct from DM-J10010-2EC (no L).
+  - amount: 255
+    currency: USD
+    source: aifitlab_com
+    quote: DAMIAO DM-J10010L-2EC Motor Regular price $255.00
+    seller: AIFIT Lab
+    availability: backorder
+    includes: Include Driver, no comm module
+    note: aifitlab.com, USD (Shopify currency USD). aifitlab separately lists DM-J10010-2EC at $355; this is the L page. Page says "is backordered".
 notes: "Read from the page's text only (title, header and the 电机特色 feature list). The 产品参数 (product parameters) tab is an embedded image and was not transcribed, so voltage, speed, mass, size, gear ratio and currents are not recorded yet. Interface: the feature list says '可通过CAN总线反馈电机速度、位置、转矩、电机温度等信息' (speed, position, torque and temperature fed back over the CAN bus). Integrated: '电机和驱动器一体化设计' (motor and driver in one unit). The vendor page lists no price. Damiao lists a separate DM-J10010-2EC (no L) in the same category; this record is the L model only."

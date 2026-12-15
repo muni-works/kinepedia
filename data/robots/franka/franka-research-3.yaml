@@ -17,6 +17,14 @@ sources:
     url: https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.5_EN_June%202026.pdf
     type: vendor
     retrieved: 2026-12-10
+  vention_io:
+    url: https://vention.io/parts/franka-robotics-fr3-4193
+    type: reseller
+    retrieved: 2026-12-15
+  funduinoshop_com:
+    url: https://funduinoshop.com/en/robotics/franka-robotics/franka-research-3/franka-research-3
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   dof:
     - value: 7
@@ -50,6 +58,23 @@ specs:
       quote: "Joint torque limits ... A1-A4: ±87 Nm"
       conditions:
         note: joints A1-A4; A5-A7 are limited to 12 Nm
+prices:
+  - amount: 29218.06
+    currency: USD
+    source: vention_io
+    quote: 29,218.06 USD Ships in 7 weeks
+    seller: Vention
+    availability: unknown
+    includes: Franka Robotics FR3, part number PR-FR-003-1000 (arm + controller per spec table; page does not clearly say whether a gripper is included)
+    note: Vention parts page, 'Add to cart', 'Ships in 7 weeks', sold and shipped by Vention. Same page at /parts/franka-robotics-fr3-v2-4193.
+  - amount: 36700
+    currency: EUR
+    source: funduinoshop_com
+    quote: Franka Research 3 robot arm 7 axes force sensing with gripper 36,700.00
+    seller: Funduino
+    availability: unknown
+    includes: FR3 arm with gripper (bundle; item no. F25110843)
+    note: Incl. VAT (German store, priceCurrency EUR), plus shipping; 'available to order, with you in 7 working days', prepayment. Bundle with gripper, so not the bare-arm price; Vention entry is the closer match.
 documents:
   - kind: datasheet
     title: Datasheet Franka Research 3 (R02212, v2.5, June 2026)

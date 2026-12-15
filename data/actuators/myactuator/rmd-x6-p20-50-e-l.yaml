@@ -12,6 +12,14 @@ sources:
     url: https://www.myactuator.com/x6-50-l-details
     type: vendor
     retrieved: 2026-12-11
+  openelab_io:
+    url: https://openelab.io/products/myactuator-x6-50-l-actuator?country=DE
+    type: reseller
+    retrieved: 2026-12-15
+  switch_science_com:
+    url: https://www.switch-science.com/products/11464
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   outer_diameter_mm:
     - value: 80
@@ -57,4 +65,21 @@ specs:
       vendor_term: Weight
       stated_unit: g
       quote: "Weight : 780g"
+prices:
+  - amount: 629
+    currency: EUR
+    source: openelab_io
+    quote: "SKU: MyActuator RMD-X6-P20-50-E-L Regular price 629,00 €"
+    seller: OpenELAB
+    availability: unknown
+    includes: Single variant, MyActuator RMD-X6-P20-50-E-L 48V
+    note: German storefront (?country=DE), incl. VAT per page. Read 2026-12-15. Search snippet showed US storefront at $734.99 sale (not checked).
+  - amount: 100430
+    currency: JPY
+    source: switch_science_com
+    quote: ¥100,430 (税込)
+    seller: Switch Science
+    availability: in_stock
+    includes: MyActuator RMD-X6-P20-50-E-L 遊星歯車 (product code MyActuator-P01110010)
+    note: Tax included. Page shows 在庫数 10 (stock 10), release date 2026-12-03; V4 -> V4.1 upgrade note on page.
 notes: Only the five bullet specs on the product page are HTML text; full parameter table is an image and was not transcribed. Protocols not stated in text (-E-L suffix), left empty.

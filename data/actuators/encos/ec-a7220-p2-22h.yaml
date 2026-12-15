@@ -24,6 +24,10 @@ sources:
     url: https://www.encos.cn/filedownload/3063897
     type: vendor
     retrieved: 2026-11-30
+  aifitlab_com:
+    url: https://aifitlab.com/products/encos-ec-a7220-p2-22h-motor
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   outer_diameter_mm:
     - value: 88
@@ -203,4 +207,13 @@ specs:
       stated_unit: mm
       quote: 88×74（带电源接口）/ 88×64（不带电源接口）（B 款）
       note: EC-A7220-P2-22H datasheet (数据手册) PDF; B variant (C is the same), without power connector.
+prices:
+  - amount: 1130
+    currency: USD
+    source: aifitlab_com
+    quote: ENCOS EC-A7220-P2-22H Motor Regular price $1,130.00
+    seller: AIFIT Lab
+    availability: backorder
+    includes: Version EC-A7220-P2-22H-A or -B (same price for both)
+    note: Page says 'EC-A7220-P2-22H-A is backordered and will ship as soon as it is back in stock'. Reseller status (authorised or not) not established; no price on encos.cn. Spec text on the listing matches the record (72 V, 160 Nm peak, ratio 22).
 notes: "Gen-2 model (breadcrumb '第二代行星系列' = 2nd-gen planetary series; '更新时间：2026/11/20'), hollow ('H'), 72 V rated. Added so the set includes a current gen-2 part. Spec-table image is 4167x5402, fully visible in one view. No reseller listing checked. Downloads (not opened): datasheet https://www.encos.cn/filedownload/3063897; 3D A/B/C /filedownload/3033120, 3033121, 3045962; '使用手册下载' link is empty (/filedownload/). Vendor page text says thickness for B and C is 74mm '带电源接口'; the image also lists 88×64 without power connector for B/C and 88×67.8 for A. Gen-2 table has no torque-density row."

@@ -17,6 +17,14 @@ sources:
     url: https://openelab.io/products/damiao-brushless-servo-dm-h3510
     type: reseller
     retrieved: 2026-12-11
+  openelab_com:
+    url: https://openelab.com/products/damiao-brushless-servo-dm-h3510
+    type: reseller
+    retrieved: 2026-12-15
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-h3510-motor?variant=43962091372680
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   nominal_voltage_v:
     - value: 24
@@ -97,4 +105,21 @@ specs:
       vendor_term: Gear ratio
       quote: Gear ratio 1:1, direct drive
       note: stated as "1:1"; direct drive
+prices:
+  - amount: 69.99
+    currency: USD
+    source: openelab_com
+    quote: Regular price $74.99 Sale price $69.99
+    seller: OpenELAB
+    availability: in_stock
+    includes: single variant
+    note: openelab.com (US store), USD, page says "duties customs fees included"; sale price; regular $74.99.
+  - amount: 50
+    currency: USD
+    source: aifitlab_com
+    quote: DAMIAO DM-H3510 Motor Regular price $50.00
+    seller: AIFIT Lab
+    availability: backorder
+    includes: Include Driver, no comm module, no adapter
+    note: aifitlab.com, USD (Shopify currency USD). Page says "is backordered".
 notes: OpenELAB reseller page text. Page says 0.1 N.m rated / 0.454 N.m peak per the manufacturer selection guide; other resellers quote 0.18/0.45 and 1800 rpm no-load, so values conflict across sources; only OpenELAB used. A miniature direct-drive hub motor with integrated driver, 1:1.

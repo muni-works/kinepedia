@@ -15,6 +15,14 @@ sources:
     url: https://openelab.com/products/steadywin-gim8115-9-torque-servo
     type: reseller
     retrieved: 2026-12-11
+  openelab_com_2:
+    url: https://openelab.com/products/steadywin-gim8115-9-torque-servo?variant=56359896219972
+    type: reseller
+    retrieved: 2026-12-15
+  aifitlab_com:
+    url: https://aifitlab.com/products/steadywin-gim8115-9-planetary-reducer-servo-motor?variant=43469645021320
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   nominal_voltage_v:
     - value: 24
@@ -135,4 +143,21 @@ specs:
       stated_unit: arcmin
       quote: Planetary, steel gears, 15 arcmin listed backlash
       note: 24 V Delta Winding / GDS810 column
+prices:
+  - amount: 351.99
+    currency: USD
+    source: openelab_com_2
+    quote: Δ-24 Delta Winding GDS810 No Encoder 351.99
+    seller: OpenELAB
+    availability: in_stock
+    includes: Δ-24 Delta Winding / GDS810 / No Encoder
+    note: openelab.com (US store), USD, page says "duties customs fees included"; regular = sale. Same page source as the record.
+  - amount: 240
+    currency: USD
+    source: aifitlab_com
+    quote: Include SHS GDS810 (SDC103) Driver / 24-Slot Delta Winding
+    seller: AIFIT Lab
+    availability: unknown
+    includes: Include SHS GDS810 (SDC103) Driver / 24-Slot Delta Winding / without Second Encoder
+    note: 'aifitlab.com, USD (Shopify currency USD). aifitlab calls the winding "24-Slot Delta" (OpenELAB: "Δ-24 Delta"); both windings same price $240, so the amount does not depend on that reading.'
 notes: OpenELAB reseller text table with two official GDS810 columns (24 V delta, 48 V star); each fact quotes the full row. Listed weights are without/with driver. Page says steel planetary gears, 15 arcmin. Steadywin own page (spec image) not transcribed.

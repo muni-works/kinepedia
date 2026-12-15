@@ -25,6 +25,10 @@ sources:
     url: https://funduinoshop.com/media/pdf/ce/e7/5a/UBTECH_Industrial_Humanoid_Robot_Walker_S2_Introduction_631b03ee-d4da-4c4f-8acd-90a1335a2f76.pdf
     type: vendor
     retrieved: 2026-12-10
+  funduinoshop_com:
+    url: https://funduinoshop.com/en/products/ubtech-walker-s2
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   height_mm:
     - value: 1760
@@ -74,6 +78,15 @@ specs:
       vendor_term: payload
       stated_unit: kg
       quote: Walker S2 can lift 15kg payload and reach ±162° rotation angle
+prices:
+  - amount: 192437
+    currency: EUR
+    source: funduinoshop_com
+    quote: UBTECH Walker S2 humanoid robot 1.76 m, 52 degrees of freedom 192,437.00 incl. VAT
+    seller: Funduino
+    availability: unknown
+    includes: Walker S2 humanoid, 1.76 m, 52 DoF (item no. F25111334); dexterous hand set and charging station sold separately on the same shop
+    note: Incl. VAT, plus shipping; 'available to order, with you in 28 working days', prepayment. Funduino also hosts UBTECH's Walker S2 introduction PDF already cited by the record. RobotShop lists Walker S2 at $243,275 but returns HTTP 403 (Cloudflare) to the checker; satellite-store listings (europasatellite/canadasatellite) skipped as not credible.
 sensors:
   - part: sensors/stereo-camera
     label: pure RGB binocular stereo vision

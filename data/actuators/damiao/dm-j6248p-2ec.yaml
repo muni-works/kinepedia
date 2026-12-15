@@ -18,6 +18,10 @@ sources:
     url: https://www.roboticscenter.ai/store/product/damiao-dm-j6248p-2ec
     type: reseller
     retrieved: 2026-12-11
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-j6248p-2ec-motor?variant=44340190642312
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   rated_torque_nm:
     - value: 30
@@ -121,4 +125,13 @@ specs:
       stated_unit: bit
       quote: Number of bit in the Encoder 16 bit
       note: 2 magnetic single-turn encoders
+prices:
+  - amount: 265
+    currency: USD
+    source: aifitlab_com
+    quote: DAMIAO DM-J6248P-2EC Motor Regular price $265.00
+    seller: AIFIT Lab
+    availability: backorder
+    includes: Include Driver, no comm module, no power board
+    note: aifitlab.com, USD (Shopify currency USD). Page says "is backordered".
 notes: "rcdrone.top reseller spec table (text). Weight conflicts: rcdrone says Motor Weight 628g, roboticscenter.ai says approx. 660 g (and 1.5 kg net/shipping weight, not used); both facts kept. Rated/peak current has two values (24 V / 48 V) as written. Transmission not stated on pages; left unknown. Nominal Voltage is 24 V on a wide-voltage 24-48 V unit; rcdrone and roboticscenter differ on under-voltage floor (15 V vs 20 V), omitted."

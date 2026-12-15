@@ -16,6 +16,10 @@ sources:
     url: https://rcdrone.top/products/damiao-dm-jh11-2ec-motor
     type: reseller
     retrieved: 2026-12-11
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-jh11-2ec-motor?variant=44518299795592
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   outer_diameter_mm:
     - value: 52
@@ -143,4 +147,13 @@ specs:
       stated_unit: arcsec
       quote: "Backlash: less than 40 arc seconds"
       note: stated as "<40"; 51 column
+prices:
+  - amount: 325
+    currency: USD
+    source: aifitlab_com
+    quote: DAMIAO DM-JH11-2EC Motor Regular price $325.00
+    seller: AIFIT Lab
+    availability: backorder
+    includes: Include Driver (Reduction ratio 51), no comm module, no power board
+    note: aifitlab.com, USD (Shopify currency USD). 51 and 101 ratios same price. Page says "is backordered".
 notes: rcdrone.top reseller spec table (text) with two columns (101 and 51). The page labels the 101 column DM-JH11-101-ZEC (typo for 2EC); entered as DM-JH11-101-2EC variant. Each fact quotes the full row. Damiao harmonic (谐波关节电机) joint module; backlash stated in key features. Weight not given in the table.
