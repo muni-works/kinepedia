@@ -1,0 +1,129 @@
+# What the Agility Digit 5 is made of, who designs each part, who supplies it and where it is built.
+# The robot's actuators stay in data/robots/agility/digit-5.yaml. Agility is the only maker here
+# with a securities filing (its S-1/A, Nasdaq: AGLT); the rest is Agility's own newsroom.
+# See docs/graph.md and research/bom/agility-digit-5/notes.md for the reading notes.
+schema_version: 0
+robot: agility/digit-5
+sources:
+  agility_s1a:
+    title: Agility Robotics, Inc., Form S-1/A registration statement (SEC)
+    url: https://www.sec.gov/Archives/edgar/data/2074973/000121390026120842/ea0312344-s1a1_agility.htm
+    type: filing
+    published: 2026-11-16
+    retrieved: 2026-12-15
+  agility_digit5_unveil:
+    title: "Agility Unveils Digit 5 Humanoid Robot Built for Cooperatively Safe Work at Scale (Agility newsroom)"
+    url: https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale
+    type: maker
+    published: 2026-09-15
+    retrieved: 2026-12-15
+  agility_nyobolt:
+    title: "Agility Robotics Selects Nyobolt as its Ultra-Fast Charging Battery Technology Partner for Digit 5 (Agility newsroom)"
+    url: https://www.agilityrobotics.com/content/agility-robotics-selects-nyobolt-as-its-ultra-fast-charging-battery-technology-partner-for-digit-5
+    type: maker
+    published: 2026-10-15
+    retrieved: 2026-12-15
+  agility_nvidia_igx:
+    title: "Agility Robotics Expands NVIDIA Collaboration as it Prepares Digit 5 for Commercial Scale (Agility newsroom)"
+    url: https://www.agilityrobotics.com/content/agility-robotics-expands-nvidia-collaboration-as-it-prepares-digit-5-for-commercial-scale
+    type: maker
+    published: 2026-10-22
+    retrieved: 2026-12-15
+
+nodes:
+  # the maker
+  - id: agility
+    kind: org
+    name: Agility Robotics
+    vendor: agility
+    place: Salem, Oregon, United States
+    place_source:
+      url: https://www.sec.gov/Archives/edgar/data/2074973/000121390026120842/ea0312344-s1a1_agility.htm
+      quote: Agility’s headquarters and primary manufacturing facility are located in Salem, Oregon
+      retrieved: 2026-12-15
+  - id: nvidia
+    kind: org
+    name: NVIDIA
+  - id: nyobolt
+    kind: org
+    name: Nyobolt
+  - id: robofab
+    kind: facility
+    name: RoboFab
+    place: Salem, Oregon, United States
+    use: assembly
+
+  # joints
+  - id: cycloidal-actuator
+    kind: component
+    group: joints
+    name: Cycloidal actuators
+
+  # power
+  - id: battery-pack
+    kind: component
+    group: power
+    name: Battery system
+
+  # computing
+  - id: compute
+    kind: component
+    group: computing
+    name: Onboard compute
+
+edges:
+  # ---- where it is built
+  - from: robot
+    relation: made_at
+    to: robofab
+    says: Digit is assembled at RoboFab, Agility's 70,000 sq ft plant in Salem, Oregon
+    scope: line
+    source: agility_digit5_unveil
+    quote: Digit is assembled at RoboFab Ⓡ , Agility's 70,000-square-foot facility in Salem, Oregon
+  - from: robot
+    relation: made_at
+    to: robofab
+    says: Agility's primary manufacturing facility is RoboFab in Salem, Oregon
+    scope: company
+    source: agility_s1a
+    at: Facilities
+    quote: Agility’s headquarters and primary manufacturing facility are located in Salem, Oregon, where RoboFab serves as the Company’s purpose-built humanoid manufacturing facility.
+
+  # ---- joints
+  - from: cycloidal-actuator
+    relation: designed_by
+    to: agility
+    says: Digit 5's new legs use Agility's proprietary cycloidal actuators
+    scope: model
+    source: agility_digit5_unveil
+    quote: powered by proprietary cycloidal actuator technology, lets Digit 5 repeatedly lift up to 50 lb.
+  - from: cycloidal-actuator
+    relation: designed_by
+    to: agility
+    says: Agility calls Digit's cycloidal actuators proprietary, the main example of hardware it has developed or holds exclusive rights to
+    scope: line
+    source: agility_s1a
+    at: Business, Proprietary hardware and systems
+    quote: Digit’s proprietary cycloidal actuators are the most significant example and represent one of Agility’s core technical differentiators.
+    note: the sentence before reads "Agility has developed, or secured exclusive rights within the humanoid robotics sector to, several of the critical hardware systems"; it does not say which of the two the actuators are
+
+  # ---- power
+  - from: battery-pack
+    relation: supplied_by
+    to: nyobolt
+    says: Nyobolt is the exclusive provider of Digit 5's battery technology and is to supply its battery systems
+    scope: model
+    source: agility_nyobolt
+    at: Forward-Looking Statements
+    quote: the Company's reliance on Nyobolt as the exclusive provider of battery technology for Digit 5, and the risk that Nyobolt may be unable to supply battery systems
+    note: announced for Digit 5 units from early access (first half of 2027) on
+
+  # ---- computing
+  - from: compute
+    relation: supplied_by
+    to: nvidia
+    says: Digit 5's onboard compute is to standardize on NVIDIA IGX Thor modules
+    scope: model
+    source: agility_nvidia_igx
+    quote: The new architecture will unify Digit 5’s onboard compute by standardizing on NVIDIA IGX Thor modules.
+    note: an announcement of what Digit 5 will use, ahead of its general availability
