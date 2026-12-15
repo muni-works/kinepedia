@@ -1,0 +1,68 @@
+schema_version: 0
+id: unitree/n5020-16-parallel
+vendor: Unitree
+model: N5020-16-parallel
+variant: null
+class: integrated_rotary
+transmission:
+  type: planetary
+  source: zhongyou_teardown
+  quote: 拆解小腿处关节，采用“电机-两极行星减速器-编码器-驱动器”四合一集成模组
+driver:
+  integrated: true
+  source: zhongyou_teardown
+  quote: 拆解小腿处关节，采用“电机-两极行星减速器-编码器-驱动器”四合一集成模组
+sources:
+  zhongyou_teardown:
+    url: https://pdf.dfcfw.com/pdf/H3_AP202603311820899944_1.pdf
+    type: independent
+    retrieved: 2026-12-15
+    title: "中邮证券: 宇树G1人形机器人拆解报告 (China Post Securities teardown of the Unitree G1, 2026-03-30)"
+  sonnyrobotics_com_ankle_pitch:
+    url: https://sonnyrobotics.com/products/unitree-g1-ankle-pitch-joint-motor
+    type: reseller
+    retrieved: 2026-12-15
+  sonnyrobotics_com_ankle_roll:
+    url: https://sonnyrobotics.com/products/unitree-g1-ankle-roll-joint-motor
+    type: reseller
+    retrieved: 2026-12-15
+specs:
+  mass_g:
+    - value: 525
+      kind: measured
+      source: zhongyou_teardown
+      vendor_term: 重量
+      stated_unit: g
+      quote: 我们拆解了小腿处一个关节模组，直径~60mm，高度70mm，重量525g，通过连杆控制机器人脚踝运动。
+      note: "Weighed in a third-party teardown of a G1 base version: one of the two joint modules in the calf that drive the ankle through linkages. The report itemises it (motor 137.2 g, two-stage planetary 155.2 g, control board 12.8 g, housing 79.3 g, end caps 23.7 g, output flange 50.8 g). Matched to this model because Unitree's simulation config names N5020-16-parallel for the ankle joints; the report names no model."
+  outer_diameter_mm:
+    - value: 60
+      kind: measured
+      source: zhongyou_teardown
+      vendor_term: 直径
+      stated_unit: mm
+      quote: 我们拆解了小腿处一个关节模组，直径~60mm，高度70mm，重量525g，通过连杆控制机器人脚踝运动。
+      note: stated as "~60mm"
+  height_mm:
+    - value: 70
+      kind: measured
+      source: zhongyou_teardown
+      vendor_term: 高度
+      stated_unit: mm
+      quote: 我们拆解了小腿处一个关节模组，直径~60mm，高度70mm，重量525g，通过连杆控制机器人脚踝运动。
+prices:
+  - amount: 1517
+    currency: USD
+    source: sonnyrobotics_com_ankle_pitch
+    quote: "$1,517.00 Taxes and import duties are not included and are paid on delivery"
+    seller: Sonny Robotics
+    availability: in_stock
+    note: "Listed as the G1 ankle pitch motor, a replacement part; ships from Hong Kong, taxes and import duties extra. Sonny Robotics sells G1 motors by joint, not by model; Unitree's simulation config names N5020-16-parallel for both ankle joints, yet Sonny prices the two differently."
+  - amount: 1136
+    currency: USD
+    source: sonnyrobotics_com_ankle_roll
+    quote: "$1,136.00 Taxes and import duties are not included and are paid on delivery"
+    seller: Sonny Robotics
+    availability: in_stock
+    note: "Listed as the G1 ankle roll motor, a replacement part; ships from Hong Kong, taxes and import duties extra. See the ankle pitch listing's note."
+notes: "The G1's ankle actuator as Unitree's 23-DoF simulation config names it; the G1 ankle is a parallel linkage driven by two joint modules in the calf, so this is likely an N5020-16 working through a linkage rather than a separate product, but no source says so and the record keeps Unitree's label. No Unitree datasheet: mass and size come from a third-party teardown, prices from a reseller that lists by joint. The config gives only simulation limits for this group (effort_limit_sim=35, velocity_limit_sim=30), not recorded as specs. The config is quoted on the G1 robot record (unitree_rl_lab unitree.py)."

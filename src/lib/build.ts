@@ -141,7 +141,7 @@ export const PRESETS: Preset[] = [
     "g1",
     "unitree/g1",
     "A G1-like humanoid",
-    "23 joints, with the actuators the G1's record names. Counts expand the joint names in Unitree's simulation config; the ankle's N5020-16-parallel has no record of its own. The computer is the EDU version's Jetson Orin NX.",
+    "23 joints, with the actuators the G1's record names. Counts expand the joint names in Unitree's simulation config; prices are a reseller's G1 spare-part listings by joint, masses a third-party teardown; the arms' N5020-16 has no price. The computer is the EDU version's Jetson Orin NX.",
     (label) => G1_COUNTS[label] ?? 0,
     (label, where) => G1_PLACES[label] ?? where ?? label,
     // the Mid-360S replaces the Mid-360 on units made after April 2026

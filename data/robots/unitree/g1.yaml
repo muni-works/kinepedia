@@ -191,7 +191,8 @@ actuators:
     where: shoulder, elbow and wrist roll, in Unitree's simulation config
     source: github_com_unitree_rl_lab
     quote: 'UNITREE_G1_23DOF_CFG = UnitreeArticulationCfg( ... "N5020-16": ImplicitActuatorCfg( ... joint_names_expr=[".*_shoulder_.*", ".*_elbow_.*", ".*_wrist_roll_.*"],'
-  - label: N5020-16-parallel
+  - actuator: unitree/n5020-16-parallel
+    label: N5020-16-parallel
     where: ankle, in Unitree's simulation config
     source: github_com_unitree_rl_lab
     quote: 'UNITREE_G1_23DOF_CFG = UnitreeArticulationCfg( ... "N5020-16-parallel": ImplicitActuatorCfg( ... joint_names_expr=[".*ankle.*"],'
