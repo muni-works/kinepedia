@@ -13,8 +13,9 @@ import { listings } from "./product";
 import { robots } from "./robots";
 import { BUILD, robotHref } from "./routes";
 
-/** the one listing a line is priced from: amount, currency, seller, store link, date read, what it includes */
-export type BuildPrice = { a: number; c: string; s: string; u: string; sp?: 1; r: string; x?: string; nd?: 1 };
+/** the one listing a line is priced from: amount, currency, seller, store link, date read, what it
+ *  includes; q: the same seller's volume prices, per unit, from n units up */
+export type BuildPrice = { a: number; c: string; s: string; u: string; sp?: 1; r: string; x?: string; nd?: 1; q?: { n: number; a: number }[] };
 /** a pickable item: id, name, short vendor, price, mass in g, top torque in N·m (and whether that is stall torque), axes for drivers */
 export type BuildItem = { i: string; n: string; v: string; p?: BuildPrice; m?: number; t?: number; ts?: 1; ax?: number; b?: { l: string; u: string } };
 
@@ -22,12 +23,21 @@ export type BuildItem = { i: string; n: string; v: string; p?: BuildPrice; m?: n
  *  so "NOT Include" (a USB-CAN adapter) and "No brake" don't count */
 const NO_DRIVER = /driver board:\s*no\b|w\/o driver|without driver/i;
 
-type Priced = { id: string; sources: Record<string, Source>; prices?: Price[] };
+type Listing = Price & { quantity?: number };
+type Priced = { id: string; sources: Record<string, Source>; prices?: Listing[] };
 const priceOf = (rec: Priced): BuildPrice | undefined => {
-  const p = lowestPrice(rec.prices);
+  // a volume price (quantity 10, 100) is per unit only from that many up, so the line's price is
+  // a single-unit listing; the same seller's volume tiers ride along and apply when the count reaches them
+  const all = rec.prices ?? [];
+  const units = all.filter((x) => !x.quantity || x.quantity === 1);
+  const p = lowestPrice(units.length ? units : all);
   if (!p) return undefined;
   const l = listings(rec).find((x) => x.source === p.source && x.amount === p.amount && x.currency === p.currency);
   const s = rec.sources[p.source];
+  const q = all
+    .filter((x) => x.quantity && x.quantity > 1 && x.currency === p.currency && x.source === p.source && x.amount < p.amount)
+    .map((x) => ({ n: x.quantity!, a: x.amount }))
+    .sort((x, y) => x.n - y.n);
   return {
     a: p.amount,
     c: p.currency,
@@ -37,6 +47,7 @@ const priceOf = (rec: Priced): BuildPrice | undefined => {
     r: s.retrieved,
     ...(p.includes ? { x: p.includes } : {}),
     ...(p.includes && NO_DRIVER.test(p.includes) ? { nd: 1 as const } : {}),
+    ...(q.length ? { q } : {}),
   };
 };
 const num = (h: { value: number } | null | undefined) => (h ? Number(h.value.toPrecision(6)) : undefined);

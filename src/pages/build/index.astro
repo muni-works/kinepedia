@@ -7,6 +7,7 @@ import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import { buildActuators, buildDrivers, buildHands, buildChips, buildSensors, PRESETS } from "../../lib/build";
 import { ACTUATORS, DRIVERS, HANDS, partsHref, guideHref } from "../../lib/routes";
+import { DISCLOSURE } from "../../lib/affiliate";
 
 const data = { a: buildActuators, d: buildDrivers, h: buildHands, c: buildChips, s: buildSensors };
 const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
@@ -65,7 +66,7 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
       </section>
     </form>
 
-    <section class="bill" aria-live="polite">
+    <section class="bill" aria-live="polite" data-disclosure={DISCLOSURE}>
       <div class="k-panel">
         <div class="k-bar"><span>Parts bill</span><button type="button" class="copy" id="copy">Copy link</button></div>
         <div class="k-table-wrap">
@@ -240,6 +241,16 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
   .bld .bill td.part a {
     font: 500 14px/20px var(--sans);
   }
+  .bld .bill .paid {
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+  }
+  /* the kit's select arrow is drawn in daylight ink; this page is mostly selects, so it gets a night one */
+  @media (prefers-color-scheme: dark) {
+    .bld .k-sel {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23e9e2d5'/%3E%3C/svg%3E");
+    }
+  }
   .bld .bill td.seller {
     white-space: normal;
     min-width: 120px;
@@ -283,7 +294,10 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
   import { actuatorHref, driverHref, handHref, partHref } from "../../lib/routes";
   import { money } from "../../lib/price";
 
-  type P = { a: number; c: string; s: string; u: string; sp?: 1; r: string; x?: string; nd?: 1 };
+  type P = { a: number; c: string; s: string; u: string; sp?: 1; r: string; x?: string; nd?: 1; q?: { n: number; a: number }[] };
+  /** the price per unit for a line of qty: the single-unit price, or a volume tier once qty reaches it */
+  const unit = (p: P, qty: number) => [...(p.q ?? [])].reverse().find((t) => qty >= t.n) ?? { n: 1, a: p.a };
+  const DISCLOSURE = document.querySelector<HTMLElement>(".bill")!.dataset.disclosure!;
   type Item = { i: string; n: string; v: string; p?: P; m?: number; t?: number; ts?: 1; ax?: number; b?: { l: string; u: string } };
   type Group = { n: number; a: string; d: string; l: string };
   type State = { g: Group[]; h: { n: number; i: string }; c: string; s: { n: number; i: string }[] };
@@ -424,16 +438,17 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
     for (const l of ls) {
       if (l.kind !== kind) rows.push(`<tr class="sec"><td colspan="6">${(kind = l.kind)}</td></tr>`);
       const p = l.item.p;
+      const tier = p ? unit(p, l.qty) : { n: 1, a: 0 };
       const seller = p
-        ? `<a class="k-a" href="${esc(p.u)}" rel="noopener${p.sp ? " sponsored" : ""}">${esc(p.s)}&nbsp;↗</a>${p.x ? `<small class="k-lbl">${esc(p.x)}</small>` : ""}`
+        ? `<a class="k-a" href="${esc(p.u)}" rel="noopener${p.sp ? " sponsored" : ""}">${esc(p.s)}&nbsp;↗</a>${p.sp ? ` <a class="k-a paid" href="${DISCLOSURE}" title="We earn a commission if you buy through this link">paid link</a>` : ""}${[tier.n > 1 ? `${tier.n}+ price` : "", p.x].filter(Boolean).map((t) => `<small class="k-lbl">${esc(t)}</small>`).join("")}`
         : l.item.b
           ? `<a class="k-a" href="${esc(l.item.b.u)}" rel="noopener">${esc(l.item.b.l)}&nbsp;↗</a><small class="k-lbl">no price listed</small>`
           : DOT;
       rows.push(`<tr>
         <td class="l part"><span class="v">${esc(l.item.v)}</span> <a href="${l.href}">${esc(l.item.n)}</a>${l.note ? `<small>${esc(l.note)}</small>` : ""}</td>
         <td>${l.qty}</td>
-        <td>${p ? money(p.a, p.c) : DOT}</td>
-        <td>${p ? money(p.a * l.qty, p.c) : DOT}</td>
+        <td>${p ? money(tier.a, p.c) : DOT}</td>
+        <td>${p ? money(tier.a * l.qty, p.c) : DOT}</td>
         <td class="l seller">${seller}</td>
         <td class="l when">${p ? esc(p.r) : DOT}</td>
       </tr>`);
@@ -452,7 +467,7 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
 
     // totals: each currency apart; mass and torque only where the records state them
     const sums = new Map<string, number>();
-    for (const l of ls) if (l.item.p) sums.set(l.item.p.c, (sums.get(l.item.p.c) ?? 0) + l.item.p.a * l.qty);
+    for (const l of ls) if (l.item.p) sums.set(l.item.p.c, (sums.get(l.item.p.c) ?? 0) + unit(l.item.p, l.qty).a * l.qty);
     const cur = [...sums.entries()].sort(([a], [b]) => Number(b === "USD") - Number(a === "USD"));
     const unpriced = ls.filter((l) => !l.item.p).length + (unpickedGroups.length ? 1 : 0) + bare.length;
     const pricedLines = ls.filter((l) => l.item.p).length;
@@ -479,7 +494,7 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
   const drawNote = () => {
     const p = presets.find((x) => x.href === location.pathname + location.search);
     noteEl.hidden = !p;
-    if (p) noteEl.innerHTML = `${esc(p.note)} From the <a class="k-a" href="${p.robot.href}">${esc(p.robot.name)}</a> record.`;
+    if (p) noteEl.innerHTML = `${esc(p.note)} Record: <a class="k-a" href="${p.robot.href}">${esc(p.robot.name)}</a>.`;
   };
 
   const save = () => {
