@@ -13,7 +13,7 @@ const data = { a: buildActuators, d: buildDrivers, h: buildHands, c: buildChips,
 const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
 ---
 
-<Base title="Price a robot's parts" description="Pick joints, actuators, motor drivers, hands, a computer and sensors, and add up their sourced prices into a parts bill you can share." edit="src/pages/build/index.astro">
+<Base section="build" title="Price a robot's parts" description="Pick joints, actuators, motor drivers, hands, a computer and sensors, and add up their sourced prices into a parts bill you can share." edit="src/pages/build/index.astro">
   <div class="bld">
   <PageTitle title="Price a robot's parts" lede="Pick the joints, drivers, hands, computer and sensors, and the bill adds up the prices on the site. The link keeps your build." />
 
