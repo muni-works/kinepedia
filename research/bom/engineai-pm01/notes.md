@@ -17,3 +17,9 @@ for the docs site and what was not found for EngineAI as a whole.
   record's parts cover them. A chatbot knowledge file says Intel N97 + NVIDIA Jetson Orin; not
   cited.
 - No plant is named for the PM01; the Honghualing base news names the T800 only.
+
+## Read and dropped in review
+
+- IMU: the docs give part numbers YIS320-E11/E30 and the protocol "Yesense私有协议", but no
+  sentence says Yesense makes the module. Entered as a `contains` edge for the module as printed;
+  a Yesense supplier edge would be inferred.

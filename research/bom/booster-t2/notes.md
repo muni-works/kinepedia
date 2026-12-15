@@ -34,3 +34,5 @@ three hand makers.
   remote control (2BVIP-BRRC1DMBK), no robot. Not used.
 - Booster's news articles are on mp.weixin.qq.com, which served a verification page; not read.
 - robocup_demo camera config ("# d-robotics", alternatives orbbec, realsense, zed) names no robot.
+- Hesai JT128 lidar: the spec page's sentence is the record's own quote for the part; the figure
+  draws the part with its maker already, so no `supplied_by` edge repeats it.

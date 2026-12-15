@@ -23,3 +23,9 @@ reported as planned), and apps.fcc.gov answered 403 to the probe.
 - Zhengzhou base: the same news item calls it planned; press on a July 2026 line-off not used.
 - Company names: 深圳众擎机器人科技股份有限公司 (privacy page) vs 深圳市众擎…; the node keeps
   "EngineAI", the name its vendor record uses.
+
+## Read and dropped in review
+
+- IMU: the docs give part numbers YIS320-E11/E30 and the protocol "Yesense私有协议", but no
+  sentence says Yesense makes the module. Entered as a `contains` edge for the module as printed;
+  a Yesense supplier edge would be inferred.

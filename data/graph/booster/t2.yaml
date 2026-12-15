@@ -10,11 +10,6 @@ sources:
     url: https://www.booster.tech/about-us/
     type: maker
     retrieved: 2026-12-15
-  booster_t2_specs:
-    title: T2 product manual, Specifications
-    url: https://docs.booster.tech/docs/product-manual/t2/getting-started/specifications/
-    type: maker
-    retrieved: 2026-12-15
   booster_t2_effectors:
     title: T2 product manual, Gripper and dexterous hand
     url: https://docs.booster.tech/docs/product-manual/t2/advanced-features/gripper-dexterous-hand/
@@ -25,9 +20,6 @@ nodes:
   - id: nvidia
     kind: org
     name: NVIDIA
-  - id: hesai
-    kind: org
-    name: Hesai
   - id: inspire
     kind: org
     name: Inspire Robots
@@ -85,17 +77,6 @@ edges:
     source: booster_about
     at: Company History, 2026
     quote: The Professional Edition is powered by NVIDIA Thor, delivering 2,070 TFLOPS of on-device compute.
-
-  # ---- sensing
-  - from: lidar
-    relation: supplied_by
-    to: hesai
-    says: the head lidar is a Hesai JT128
-    scope: model
-    source: booster_t2_specs
-    at: LiDAR Overview
-    quote: The head is equipped with a Hesai JT128 LiDAR
-    note: the same page's table lists the lidar as optional in both editions
 
   # ---- body
   - from: robot

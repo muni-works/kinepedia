@@ -39,9 +39,6 @@ nodes:
   - id: nvidia
     kind: org
     name: NVIDIA
-  - id: yesense
-    kind: org
-    name: Yesense
   - id: honghualing-base
     kind: facility
     name: EngineAI intelligent manufacturing base, Honghualing
@@ -79,7 +76,7 @@ edges:
     says: the Honghualing base in Shenzhen opened and the first T800s came off its line
     scope: model
     source: engineai_news_honghualing
-    quote: 众擎智能制造 （深圳红花岭）基地正式启用 ... 首批T800人形机器人顺利下线
+    quote: 众擎智能制造 （深圳红花岭）基地正式启用 ， 众擎机器人迈向万台级规模化交付能力新征程 ， 首批T800人形机器人顺利下线
     note: the same article says a second base, in Zhengzhou, is only planned
 
   # ---- joints
@@ -109,11 +106,11 @@ edges:
     source: engineai_t800_sensors
     quote: 头部搭载Odin2相机
     note: the docs name the product, not its maker
-  - from: imu
-    relation: supplied_by
-    to: yesense
-    says: the IMU module is part YIS320-E11 (UART) or YIS320-E30 (USB) and speaks Yesense's own protocol
+  - from: robot
+    relation: contains
+    to: imu
+    says: an IMU module, part YIS320-E11 (UART) or YIS320-E30 (USB)
     scope: model
     source: engineai_t800_sensors
-    quote: UART对应货号YIS320-E11，USB对应YIS320-E30 ... Yesense私有协议
-    note: the page names Yesense through the protocol and the YIS320 part numbers, not in a sentence saying who makes the module
+    quote: UART对应货号YIS320-E11，USB对应YIS320-E30
+    note: the same table gives its output protocol as "Yesense私有协议"; no sentence names the module's maker, so no supplier is entered

@@ -33,9 +33,6 @@ nodes:
   - id: intel
     kind: org
     name: Intel
-  - id: yesense
-    kind: org
-    name: Yesense
 
   # joints
   - id: joint-motor
@@ -84,11 +81,11 @@ edges:
     source: engineai_pm01_camera_help
     quote: PM01 内置 Intel RealSense D435i 深度相机
     note: the sensor page says it is on the education edition's head ("PM01教育版头部搭载D435i深度相机"); the product page lists binocular cameras instead
-  - from: imu
-    relation: supplied_by
-    to: yesense
-    says: the IMU module is part YIS320-E11 (UART) or YIS320-E30 (USB) and speaks Yesense's own protocol
+  - from: robot
+    relation: contains
+    to: imu
+    says: an IMU module, part YIS320-E11 (UART) or YIS320-E30 (USB)
     scope: model
     source: engineai_pm01_sensors
-    quote: UART对应货号YIS320-E11，USB对应YIS320-E30 ... Yesense私有协议
-    note: the page names Yesense through the protocol and the YIS320 part numbers, not in a sentence saying who makes the module
+    quote: UART对应货号YIS320-E11，USB对应YIS320-E30
+    note: the same table gives its output protocol as "Yesense私有协议"; no sentence names the module's maker, so no supplier is entered

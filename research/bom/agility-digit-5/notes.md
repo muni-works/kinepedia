@@ -28,3 +28,13 @@ Research session: 2026-12-15. The graph is `data/graph/agility/digit-5.yaml`; sa
   grantee 2BKMI with one ID, 2BKMIDIGITV4, a Doodle Labs radio module (Digit v4, not Digit 5).
   Not used.
 - Press (The Robot Report etc.) not used as a source.
+
+## Read and dropped in review
+
+- Actuators: the S-1/A calls Digit's cycloidal actuators "proprietary" and Agility may license
+  them; the unveil says "proprietary cycloidal actuator technology". Neither says Agility designed
+  them (the S-1/A's lead-in is "developed, or secured exclusive rights … to"), so no `designed_by`.
+  The record's actuator row stands alone.
+- Nyobolt: the release body says Nyobolt "is the technology provider to Agility"; that is entered
+  as `designed_by` for the battery. Its forward-looking boilerplate ("the risk that Nyobolt may be
+  unable to supply battery systems") is not quoted.

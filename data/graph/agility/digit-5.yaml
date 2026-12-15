@@ -31,16 +31,6 @@ sources:
     retrieved: 2026-12-15
 
 nodes:
-  # the maker
-  - id: agility
-    kind: org
-    name: Agility Robotics
-    vendor: agility
-    place: Salem, Oregon, United States
-    place_source:
-      url: https://www.sec.gov/Archives/edgar/data/2074973/000121390026120842/ea0312344-s1a1_agility.htm
-      quote: Agility’s headquarters and primary manufacturing facility are located in Salem, Oregon
-      retrieved: 2026-12-15
   - id: nvidia
     kind: org
     name: NVIDIA
@@ -52,12 +42,6 @@ nodes:
     name: RoboFab
     place: Salem, Oregon, United States
     use: assembly
-
-  # joints
-  - id: cycloidal-actuator
-    kind: component
-    group: joints
-    name: Cycloidal actuators
 
   # power
   - id: battery-pack
@@ -89,34 +73,15 @@ edges:
     at: Facilities
     quote: Agility’s headquarters and primary manufacturing facility are located in Salem, Oregon, where RoboFab serves as the Company’s purpose-built humanoid manufacturing facility.
 
-  # ---- joints
-  - from: cycloidal-actuator
-    relation: designed_by
-    to: agility
-    says: Digit 5's new legs use Agility's proprietary cycloidal actuators
-    scope: model
-    source: agility_digit5_unveil
-    quote: powered by proprietary cycloidal actuator technology, lets Digit 5 repeatedly lift up to 50 lb.
-  - from: cycloidal-actuator
-    relation: designed_by
-    to: agility
-    says: Agility calls Digit's cycloidal actuators proprietary, the main example of hardware it has developed or holds exclusive rights to
-    scope: line
-    source: agility_s1a
-    at: Business, Proprietary hardware and systems
-    quote: Digit’s proprietary cycloidal actuators are the most significant example and represent one of Agility’s core technical differentiators.
-    note: the sentence before reads "Agility has developed, or secured exclusive rights within the humanoid robotics sector to, several of the critical hardware systems"; it does not say which of the two the actuators are
-
   # ---- power
   - from: battery-pack
-    relation: supplied_by
+    relation: designed_by
     to: nyobolt
-    says: Nyobolt is the exclusive provider of Digit 5's battery technology and is to supply its battery systems
+    says: Nyobolt is Agility's battery technology provider, chosen for Digit 5
     scope: model
     source: agility_nyobolt
-    at: Forward-Looking Statements
-    quote: the Company's reliance on Nyobolt as the exclusive provider of battery technology for Digit 5, and the risk that Nyobolt may be unable to supply battery systems
-    note: announced for Digit 5 units from early access (first half of 2027) on
+    quote: Nyobolt , a pioneer of high-power, ultra-fast charging solutions, is the technology provider to Agility.
+    note: the release's title names it Agility's "Ultra-Fast Charging Battery Technology Partner for Digit 5"; Digit 5 with Nyobolt's battery technology is expected from early access, first half of 2027. It says technology provider, not who makes the packs
 
   # ---- computing
   - from: compute
