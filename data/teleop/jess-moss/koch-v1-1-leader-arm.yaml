@@ -13,6 +13,10 @@ sources:
     url: https://github.com/jess-moss/koch-v1-1
     type: vendor
     retrieved: 2026-12-10
+  robotis_us:
+    url: https://robotis.us/koch-v1-1-low-cost-robot-arm-leader/
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   tracked_dof:
     - value: 6
@@ -46,6 +50,15 @@ drives:
     label: Koch v1.1 follower arm
     source: github_com
     quote: added a platform for the leader arm. While not strictly necessary, this platform allows the follower arm to pick objects off the ground
+prices:
+  - amount: 204.85
+    currency: USD
+    source: robotis_us
+    quote: "Koch v1.1 Low-Cost Robot Arm: Leader Regular price $204.85"
+    seller: ROBOTIS America
+    availability: out_of_stock
+    includes: "Koch v1.1 Leader bundle (SKU INC-311): Dynamixel parts for the leader arm; 3D-printed parts optional (+$40); follower not included"
+    note: "ROBOTIS's official parts bundle, not assembled; third-party components not included. Page shows 'Sold out', 'Expected ship date: Q1 2026'."
 documents:
   - kind: repository
     title: Koch v1.1 low-cost robot arm

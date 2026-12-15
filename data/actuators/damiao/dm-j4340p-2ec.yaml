@@ -19,6 +19,14 @@ sources:
     url: https://github.com/dmBots/DM-J4340P-2EC/blob/master/manual/DM-J4340P-2EC%20Geared%20Motor%20User%20Manual%20V1.2%202026-09-14.pdf
     type: vendor
     retrieved: 2026-11-30
+  openelab_com:
+    url: https://openelab.com/products/damiao-brushless-servo-dm-j4340p?variant=56155041595716
+    type: reseller
+    retrieved: 2026-12-15
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-j4340p-2ec-servo-motor?variant=43549480616072
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   rated_torque_nm:
     - value: 9
@@ -202,4 +210,21 @@ attributes:
       source: damiaokeji_com
       quote: 编码器类型 磁编（单圈）
       note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202609/17893810124c51ff.png' embedded in the page (alt '官网参数表 2026-09-14'); viewed in browser
+prices:
+  - amount: 235.99
+    currency: USD
+    source: openelab_com
+    quote: Regular price $277.99 Sale price $235.99
+    seller: OpenELAB
+    availability: in_stock
+    includes: 'V3 / 24V (page spec table: V3 = motor revision "original", V4 = "V1.1")'
+    note: openelab.com (US store), USD, page says "duties customs fees included"; sale price; regular $277.99. V3/24V and V4/24V both $235.99; 48V variants $248.99. Availability from Shopify variant available:true and "US Stock" label.
+  - amount: 175
+    currency: USD
+    source: aifitlab_com
+    quote: DAMIAO DM-J4340P-2EC Motor Regular price $175.00
+    seller: AIFIT Lab
+    availability: backorder
+    includes: V3 Drive (24V), no comm module, no accessory kit
+    note: aifitlab.com, USD (Shopify currency USD). Page says this variant "is backordered and will ship as soon as it is back in stock". Page does not itself map V3/V4 to original/V1.1 (mapping from OpenELAB); V3 and V4 24V are the same price.
 notes: "Each page embeds two images in the 产品参数 tab: the first is a dimension drawing (viewed; consistent with the table's 外径/高度), the second the spec table. Specs are only in an embedded image on the '产品参数' (product parameters) tab; transcribed in-browser. Vendor page lists no price, IP rating, backlash, torque constant or inertia. Gear type not stated in the image ('减速比' only); transmission recorded as planetary is NOT vendor-stated - left null. Original (pre-V1.1) version. Table gives two columns: 24V and 48V versions ('DM-J4340P-2EC（48V）'). Damiao also lists a newer 'DM-J4340P-2EC V1.1' (separate entry) with higher torque (12/40 Nm vs 9/27 Nm) - which version OpenArm uses is not established here. Overcurrent line reads '建议不超过 0.98' (ratio, no unit) - not recorded."

@@ -15,6 +15,10 @@ sources:
     type: vendor
     retrieved: 2026-11-29
     extraction: image
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-j6006-2ec-servo-motor?variant=43744699121800
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   rated_torque_nm:
     - value: 4
@@ -166,4 +170,13 @@ attributes:
       source: damiaokeji_com
       quote: 编码器类型 磁编（单圈）
       note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202607/1785291957d654f6.png' embedded in the page (alt '参数表更正1' (parameter table correction 1); no model header row); viewed in browser
+prices:
+  - amount: 150
+    currency: USD
+    source: aifitlab_com
+    quote: DAMIAO DM-J6006-2EC Motor Regular price $150.00
+    seller: AIFIT Lab
+    availability: backorder
+    includes: Include Driver, no comm module, no dev board
+    note: aifitlab.com, USD (Shopify currency USD). Page says "is backordered". Not on OpenELAB Damiao collections.
 notes: "Each page embeds two images in the 产品参数 tab: the first is a dimension drawing (viewed; consistent with the table's 外径/高度), the second the spec table. Specs are only in an embedded image on the '产品参数' (product parameters) tab; transcribed in-browser. Vendor page lists no price, IP rating, backlash, torque constant or inertia. Gear type not stated in the image ('减速比' only); transmission recorded as planetary is NOT vendor-stated - left null. Model exists. Spec image alt text is '参数表更正1' (corrected parameter table); page also embeds 175393965670552b.png (dimension drawing)."

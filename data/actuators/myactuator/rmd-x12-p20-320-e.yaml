@@ -19,6 +19,14 @@ sources:
     url: https://dings-motion.squarespace.com/s/MyActuator-2025-product-manual.pdf
     type: reseller
     retrieved: 2026-11-30
+  myactuator_us:
+    url: https://myactuator.us/products/rmd-x-series/rmd-x12-p20-320
+    type: vendor
+    retrieved: 2026-12-15
+  openelab_io:
+    url: https://openelab.io/products/myactuator-rmd-x12-p20-actuator?country=DE
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   gear_ratio:
     - value: 20
@@ -275,4 +283,21 @@ attributes:
       source: myactuator_com
       quote: Encoder Type & Interface — Dual Encoder ABS-17BIT (Input) /17BIT (Output)
       note: transcribed from spec-sheet image 'X12-320-V4-260901-02.jpg' embedded in the page (Wix static media), viewed in browser
+prices:
+  - amount: 1285
+    currency: USD
+    source: myactuator_us
+    quote: RMD-X12-P20-320 In Stock RMD-X12-P20-320 USD 1,285.00
+    seller: MyActuator USA (myactuator.us)
+    availability: in_stock
+    includes: Product number RMD-X12-P20-320-E; dual encoder ABS 17bit/17bit; CAN BUS / EtherCAT; Brake N (without brake)
+    note: Vendor's US site (same as other MyActuator records cite). Page says 'In Stock'; max 50 units per product.
+  - amount: 1359
+    currency: EUR
+    source: openelab_io
+    quote: Motor (w/o USB-CAN RJ45 Debug Board) 1.359,00 €
+    seller: OpenELAB
+    availability: unknown
+    includes: Motor (w/o USB-CAN RJ45 Debug Board)
+    note: "German storefront (?country=DE), incl. VAT per page. Other variants: CAN BUS Communication Module Only 20,95 € (unavailable), RJ45 Adapter Plate V1.0 Only 17,80 €. Product data available=true but page has China-warehouse sourcing text; availability left unknown."
 notes: Chosen as the second current RMD-X model (V4 series; listed on rmd-x-planetarymotor page, not marked discontinued). Specs only in spec-sheet image 'X12-320-V4-260901-02.jpg'; transcribed in-browser. No price on vendor site (not searched at resellers). No IP rating published. Stall table temperature-rise column is non-monotonic as published (13/5/7/43 °C for 150/200/250/300 N.m) - re-checked on a tighter crop.

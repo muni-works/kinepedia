@@ -23,6 +23,10 @@ sources:
     url: https://www.shadowrobot.com/dexterous-hand-series/
     type: vendor
     retrieved: 2026-12-10
+  shadowrobot_com_3:
+    url: https://shadowrobot.com/how-much-does-a-robot-hand-cost/
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   dof:
     - value: 24
@@ -89,6 +93,15 @@ attributes:
       kind: claimed
       source: shadowrobot_com
       quote: All Shadow Hands come with two Shadow Tactile Fingertips (STFs) fitted on the thumb and index finger as standard. Additional sensors can be purchased. The STF has 17 x 3 DoF taxels.
+prices:
+  - amount: 110000
+    currency: EUR
+    source: shadowrobot_com_3
+    quote: the price for the full Shadow Hand Plus today is … €110k
+    seller: Shadow Robot Company
+    availability: unknown
+    includes: full Shadow Hand Plus (20 DoF), including shipping, installation, training and support
+    note: Maker's own blog post dated 5 Dec 2022, for the Shadow Hand Plus version of the Dexterous Hand; a package price that includes shipping, installation, training and support, not the bare hand. Current sales are by quote.
 actuators:
   - label: Smart Motor
     where: hand base (forearm)

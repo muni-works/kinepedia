@@ -16,6 +16,10 @@ sources:
     url: https://www.cubemars.com/product/ak60-39-v3-0-kv80-robotic-actuator.html
     type: vendor
     retrieved: 2026-12-11
+  store_cubemars_com:
+    url: https://store.cubemars.com/products/ak60-39-v3-0
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   peak_torque_nm:
     - value: 72
@@ -180,4 +184,21 @@ specs:
       vendor_term: Outer ring encoder resolution
       stated_unit: bit
       quote: Outer ring encoder resolution 21bit
+prices:
+  - amount: 448.9
+    currency: USD
+    source: cubemars_com
+    quote: AK60-39 V3.0 KV80 $448.90
+    seller: CubeMars
+    availability: unknown
+    includes: AK60-39 V3.0 KV80
+    note: Vendor product page, read 2026-12-15.
+  - amount: 448.9
+    currency: USD
+    source: store_cubemars_com
+    quote: AK60-39 V3.0 Regular price $448.90 USD
+    seller: CubeMars Store (store.cubemars.com)
+    availability: in_stock
+    includes: Default Title (single variant); store title says 'AK60-39 V3.0' without KV
+    note: available=true in Shopify product data. KV not in store title; price matches cubemars.com KV80 page.
 notes: Read vendor product page text (Specification block). Peak/rated figures as published; AK-series page lists CAN and UART connectors.

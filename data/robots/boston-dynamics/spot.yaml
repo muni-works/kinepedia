@@ -17,6 +17,10 @@ sources:
     url: https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/about_spot.md
     type: independent
     retrieved: 2026-12-10
+  spectrum_ieee_org:
+    url: https://spectrum.ieee.org/boston-dynamics-spot-robot-dog-now-available
+    type: independent
+    retrieved: 2026-12-15
 specs:
   height_mm:
     - value: 840
@@ -78,6 +82,15 @@ specs:
       stated_unit: kg
       quote: Spot's 20.43kg of payload capacity, robust API, and comprehensive documentation
       note: product-page figure; conflicts with the SDK docs' 14 kg max payload weight
+prices:
+  - amount: 74500
+    currency: USD
+    source: spectrum_ieee_org
+    quote: order a Spot Explorer kit from the Boston Dynamics online store for US $74,500 plus tax, shipping included
+    seller: Boston Dynamics (online store)
+    availability: unknown
+    includes: "Spot Explorer kit: robot, 2 batteries, charger, tablet controller and charger, robot case"
+    note: Launch list price, 16 June 2020 (IEEE Spectrum, Evan Ackerman); plus tax, shipping included; US businesses, two per customer. Spot is now sold via Contact Sales with no public price, so this is the 2020 launch price only. Same figure in TechCrunch 2020-06-16.
 documents:
   - kind: repository
     title: Spot SDK

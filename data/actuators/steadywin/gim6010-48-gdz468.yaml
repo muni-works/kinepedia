@@ -16,6 +16,14 @@ sources:
     url: https://openelab.io/products/steadywin-gim6010-48-robot-joint-motor-88nm-planetary-gear-servo
     type: reseller
     retrieved: 2026-12-11
+  openelab_com:
+    url: https://openelab.com/products/steadywin-gim6010-48-robot-joint?variant=56276222443844
+    type: reseller
+    retrieved: 2026-12-15
+  aifitlab_com:
+    url: https://aifitlab.com/products/steadywin-gim6010-48-planetary-reducer-servo-motor?variant=44390407176328
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   nominal_voltage_v:
     - value: 24
@@ -136,4 +144,21 @@ specs:
       stated_unit: arcmin
       quote: Planetary, steel gears, 15 arcmin listed backlash
       note: 24 V / GDZ468 column
+prices:
+  - amount: 305.99
+    currency: USD
+    source: openelab_com
+    quote: GDZ468 None 305.99
+    seller: OpenELAB
+    availability: in_stock
+    includes: GDZ468 driver / no dual encoder (not GDZ468H high-voltage, $330.99)
+    note: openelab.com (US store), USD, page says "duties customs fees included"; regular = sale (no discount). openelab.io EU store (the record source) is EUR geo-priced and not used.
+  - amount: 205
+    currency: USD
+    source: aifitlab_com
+    quote: GDZ468 (SDC215) Driver (12-40V) / Without Secondary Encoder
+    seller: AIFIT Lab
+    availability: unknown
+    includes: without Break / GDZ468 (SDC215) Driver (12-40V) / Without Secondary Encoder
+    note: aifitlab.com, USD (Shopify currency USD). Price from JSON-LD offer for this variant (visible text shows default $135). GDZ468H (12-52V) is a separate $225 variant.
 notes: OpenELAB reseller text table with two official configurations (GDS68, GDZ468), full-row quotes. Hardware same 48:1 planetary motor, different drivers, so electrical/speed values differ. Steadywin own page not read.

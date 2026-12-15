@@ -16,6 +16,10 @@ sources:
     url: https://www.cubemars.com/product/ak80-8-kv60-robotic-actuator.html
     type: vendor
     retrieved: 2026-12-11
+  store_cubemars_com:
+    url: https://store.cubemars.com/products/ak80-8
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   peak_torque_nm:
     - value: 25
@@ -173,4 +177,21 @@ specs:
       vendor_term: Outer loop encoder resolution
       stated_unit: bit
       quote: Outer ring encoder resolution 15bit
+prices:
+  - amount: 469.9
+    currency: USD
+    source: store_cubemars_com
+    quote: AK80-8 KV60 Regular price $469.90 USD
+    seller: CubeMars Store (store.cubemars.com)
+    availability: in_stock
+    includes: "Driver Board: NO"
+    note: Default variant NO; available=true in Shopify product data.
+  - amount: 569.9
+    currency: USD
+    source: store_cubemars_com
+    quote: $569.90
+    seller: CubeMars Store (store.cubemars.com)
+    availability: in_stock
+    includes: "Driver Board: YES"
+    note: Variant price from product data only. Data oddly lists compare_at_price 469.90 (lower than price), so not a sale.
 notes: Read vendor product page text (Specification block). Peak/rated figures as published; AK-series page lists CAN and UART connectors.

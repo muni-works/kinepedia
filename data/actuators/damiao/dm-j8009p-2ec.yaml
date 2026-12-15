@@ -15,6 +15,14 @@ sources:
     type: vendor
     retrieved: 2026-11-29
     extraction: image
+  openelab_com:
+    url: https://openelab.com/products/damiao-brushless-servo-dm-j8009p?variant=56246136832324
+    type: reseller
+    retrieved: 2026-12-15
+  aifitlab_com:
+    url: https://aifitlab.com/products/damiao-dm-j8009p-2ec-servo-motor?variant=43744591642760
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   rated_torque_nm:
     - value: 20
@@ -173,4 +181,21 @@ attributes:
       source: damiaokeji_com
       quote: 编码器类型 磁编（单圈 输出轴一圈绝对位置）
       note: transcribed from spec-sheet image 'uploadfile/ueditor/image/202606/1781768522e6afa8.png' embedded in the page (no alt text; table has no model header row); viewed in browser
+prices:
+  - amount: 509.99
+    currency: USD
+    source: openelab_com
+    quote: Regular price $648.00 Sale price $509.99
+    seller: OpenELAB
+    availability: in_stock
+    includes: 'V3 (page: "choose V3 for the original model or V4 for the V1.1 motor configuration")'
+    note: openelab.com (US store), USD, page says "duties customs fees included"; sale price; regular $648.00.
+  - amount: 395
+    currency: USD
+    source: aifitlab_com
+    quote: DAMIAO DM-J8009P-2EC Motor Regular price $395.00
+    seller: AIFIT Lab
+    availability: backorder
+    includes: V3 Drive, no comm module
+    note: aifitlab.com, USD (Shopify currency USD). Page says V3 Drive variant "is backordered".
 notes: "Each page embeds two images in the 产品参数 tab: the first is a dimension drawing (viewed; consistent with the table's 外径/高度), the second the spec table. Specs are only in an embedded image on the '产品参数' (product parameters) tab; transcribed in-browser. Vendor page lists no price, IP rating, backlash, torque constant or inertia. Gear type not stated in the image ('减速比' only); transmission recorded as planetary is NOT vendor-stated - left null. Original version. The spec image lacks a model header row; it is the image embedded on the DM-J8009P-2EC page (page also embeds 1781768522c3dbbe.png - dimension drawing). Weight 约963g vs V1.1 约950g."
