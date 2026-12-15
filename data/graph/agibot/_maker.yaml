@@ -26,38 +26,39 @@ nodes:
     kind: facility
     name: Shanghai Lingang factory (上海临港工厂)
     place: Shanghai, China
-    use: joint module assembly and final assembly of full-size biped humanoids
+    use: the full-size biped humanoids Ningbo Huaxiang assembles for AgiBot are shipped from here
 edges:
   # the interim report and the annual report each say it for their own period; one edge each
   - from: robot
     relation: made_at
     to: lingang-factory
-    says: AgiBot's full-size biped humanoids are assembled at the Shanghai Lingang factory, 950 shipped in the first half of 2026
+    says: Ningbo Huaxiang does final assembly of full-size biped humanoids for AgiBot; the Shanghai Lingang factory shipped 950 of them in the first half of 2026
     scope: line
     period: January to June 2026
     source: huaxiang_2026_interim
     at: p. 20
     quote: 负责全尺寸双足人形机器人的关节模组总成生产与整机装配，2026 年上半年上海临港工厂全尺寸双足机器人出货量达到 950 台
-    note: 负责…整机装配 is "responsible for … final assembly"; the sentence before names 上海智元新创技术有限公司 (智元机器人, AgiBot). The report does not say whose the factory is
+    note: 负责…整机装配 is "responsible for … final assembly"; the sentence before names 上海智元新创技术有限公司 (智元机器人, AgiBot). The report does not say whose the factory is, and Huaxiang's contract announcement of 2025-06-27 has it make 部分 ("some") of AgiBot's full-size bipeds, so not every A2 need be built here
     applies_to:
       - agibot/a2-ultra
       - agibot/a2-lite
   - from: robot
     relation: made_at
     to: lingang-factory
-    says: AgiBot's full-size biped humanoids are assembled at the Shanghai Lingang factory, 1,198 shipped in 2025
+    says: Ningbo Huaxiang does final assembly for AgiBot; the Shanghai Lingang factory shipped 1,198 full-size biped humanoids in 2025
     scope: line
     period: "2025"
     source: huaxiang_2025_annual
     at: p. 28
     quote: 负责关节模组总成生产与整机装配，2025 年上海临港工厂全尺寸双足机器人出货量为 1198 台
+    note: Huaxiang's contract (2025-06-27) covers 部分 ("some") of AgiBot's full-size bipeds, so not every A2 need be built here
     applies_to:
       - agibot/a2-ultra
       - agibot/a2-lite
   - from: joint-modules
     relation: processed_by
     to: huaxiang
-    says: Ningbo Huaxiang assembles the joint modules of AgiBot's full-size biped humanoids, 37,200 sets in the first half of 2026
+    says: Ningbo Huaxiang assembles joint modules for AgiBot's full-size biped humanoids, 37,200 sets in the first half of 2026
     scope: line
     period: January to June 2026
     source: huaxiang_2026_interim

@@ -8,3 +8,5 @@ Research session: 2026-12-15. The graph is `data/graph/tesla/optimus-gen-2.yaml`
   actuators and once for sensors. No plant or outside supplier is named for Gen 2.
 
 See `research/bom/tesla-optimus/notes.md` for what was read and dropped across Tesla's decks.
+
+The Sensors row carries no `parts`: "Tesla-designed sensors" does not say which.

@@ -49,7 +49,6 @@ nodes:
     kind: component
     group: sensing
     name: Sensors
-    parts: [ sensors/stereo-camera, sensors/imu, sensors/microphone ]
 
   # body
   - id: structure
@@ -101,7 +100,7 @@ edges:
     scope: model
     source: onex_neo_factory
     quote: We design and manufacture NEO’s critical components in-house — including motors, batteries, structures, transmission systems, soft goods, sensors and more.
-    note: the sentence does not say which sensors; the cameras are not said to be 1X's own
+    note: the sentence does not say which sensors, so the record's cameras, IMUs and microphones are not drawn under this row
   - from: hand
     relation: processed_by
     to: onex

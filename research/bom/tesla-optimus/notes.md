@@ -17,3 +17,5 @@ shareholder decks (assets-ir.tesla.com), saved with both pdftotext readings.
 - Q1 2025 and Q1/Q2 2026 decks: Fremont pilot line and line installation, plans or superseded.
 - Supplier lists (Sanhua, Tuopu, etc.) come from analysts and the press, never from Tesla or a
   supplier naming Optimus in a filing we could read: not sources.
+
+The made_at edge is `scope: line`: the deck says "Optimus" and names no generation.

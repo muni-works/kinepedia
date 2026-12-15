@@ -10,7 +10,9 @@ Research session: 2026-12-15. Graphs: `data/graph/agibot/_maker.yaml` (Ningbo Hu
   Huaxiang is responsible for joint-module assembly and final assembly of AgiBot's full-size biped
   humanoids; the Shanghai Lingang factory shipped 1,198 in 2025 and 950 in H1 2026. Entered for the
   A2 Ultra and A2 Lite (both full-size bipeds), not the X2. The reports print 上海临港工厂 without
-  saying whose it is; the facility node keeps that name.
+  saying whose it is; the facility node keeps that name. Huaxiang's contract announcement
+  (2025-06-27) covers 部分 ("some") of AgiBot's full-size bipeds, so the edges' notes say not every
+  A2 need be built there.
 - zhiyuan-robot.com/products/A2 (legacy 远征 A2 page, 69 kg): 量产自研一体化关节. Entered for the A2
   Ultra only; the page predates the Ultra/Lite split and its mass is the Ultra's.
 - agibot.com/products/A2_Ultra: High-Performance Board NVIDIA Jetson Orin 64G; the LITE column "/".

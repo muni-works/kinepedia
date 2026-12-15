@@ -9,8 +9,8 @@ kuavo-ros-opensource repo at the commit the robot record cites.
 - p. 1-1-41: since March 2026 Leju commissions 东方元启 (its JV with Dongfang Precision, Foshan per
   p. 1-1-60) to produce whole humanoids. p. 1-1-59: 乐聚（江苏）, Suzhou, humanoid production and
   sales. Both `scope: line` (Leju's humanoids).
-- p. 1-1-335: joint modules from 无锡泉智博, rising with Kuavo series sales (line scope). Its HQ
-  from p. 1-1-60.
+- p. 1-1-335: joint modules bought from 无锡泉智博, rising each year (company scope: that sentence
+  names no robot; the next one ties the growth to Kuavo series sales). Its HQ from p. 1-1-60.
 - p. 1-1-189, 2025 top five suppliers: 中天晨拓 (sensors), 浙江强脑 (dexterous hands; also 2024).
   Company scope: the table does not say which robots.
 - Kuavo 5 进阶 doc: lower computer CPU Intel Core Ultra 7 255H; upper computer Orin NX with an NVIDIA

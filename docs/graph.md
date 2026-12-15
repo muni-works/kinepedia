@@ -37,6 +37,11 @@ A part with a maker or product name (Mid-360) is drawn as a name in the figure; 
 ("IMU", "dual encoder") only fills its row. A `contains` edge that repeats the record's own
 quote for such a part fails validation.
 
+The robot record's actuators make a "Joint actuators" row of their own. A component with the id
+`actuators` is that row: its edges (Tesla-designed actuators) join it rather than drawing a second
+row. Use another id only for a part of the actuators the record does not list (a reducer, an
+encoder). A graph with no components (only `made_at`) draws the map and no figure.
+
 ## Grades
 
 - **stated**: the maker says it. Follows from a `maker` source.
@@ -68,7 +73,9 @@ each robot's file:
 - an edge whose source names several robots ("G1、H1 系列") goes here too, as `scope: series` with
   those robots listed;
 - a robot's own file keeps what is said of that model, and names the maker's orgs by id (a hand
-  supplier named on the robot's own page is still the node in the maker's file).
+  supplier named on the robot's own page is still the node in the maker's file). It may cite no
+  source of its own (`sources: {}`, `edges: []`) when all its edges come from the maker's file; it
+  still declares the components those edges start from (the AgiBot A2 Lite).
 
 A robot's graph is its own file with the maker's edges for it laid over (`src/lib/graph-merge.ts`,
 the one place this is done: the page, the validator and the change log all read through it). A

@@ -18,3 +18,7 @@ Research session: 2026-12-15. The graph is `data/graph/1x/neo.yaml`; saved text 
 - Moss, Norway: where Revo motor work began in 2015, not a plant.
 - FCC: a fccid.io search for 1X Technologies and Halodi found no grantee; the FCC's own database
   was not queried.
+
+The in-house sentence's "sensors" names none, so the Sensors row carries no `parts` (the record's
+cameras, IMUs and microphones are not said to be 1X's). The motors/transmissions component has
+the id `actuators`, so it joins the record's Joint actuators row (1X Tendon Drive).
