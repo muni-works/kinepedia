@@ -1,0 +1,29 @@
+# Where Dobot's embodied robots, the Atom-W among them, are built, from Dobot's ChiNext prospectus.
+# Dobot names no supplier for the Atom-W's parts. See research/bom/dobot-atom-w/notes.md.
+schema_version: 0
+robot: dobot/atom-w
+sources:
+  dobot_prospectus:
+    title: 深圳市越疆科技股份有限公司 首次公开发行股票并在创业板上市招股说明书（上会稿）(Dobot prospectus, for the listing committee)
+    url: https://static.cninfo.com.cn/finalpage/2026-07-15/1225427319.PDF
+    type: filing
+    published: 2026-07-15
+    retrieved: 2026-12-15
+
+nodes:
+  - id: rizhao-dobot
+    kind: facility
+    name: 日照市越疆智能科技有限公司 (Rizhao Dobot Intelligent Technology)
+    place: Rizhao, China
+    use: cobot core parts and whole robots; embodied-intelligence robots
+
+edges:
+  - from: robot
+    relation: made_at
+    to: rizhao-dobot
+    says: Dobot's wholly owned Rizhao subsidiary produces its embodied-intelligence robots
+    scope: line
+    source: dobot_prospectus
+    at: p. 1-1-69
+    quote: 山东省日照市经济开发区汕头路以北，杭州路以西，泸州路以东 ... 协作机器人核心零部件及其整机产品的生产，具身智能机器人的生产
+    note: 具身智能机器人的生产 is "production of embodied-intelligence robots", the subsidiary's role in Dobot's business; the prospectus does not name the Atom-W here

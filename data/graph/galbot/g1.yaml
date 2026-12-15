@@ -1,0 +1,32 @@
+# What the Galbot G1 computes on, as Galbot's own product page says. Galbot names no other part
+# maker and no plant. See research/bom/galbot-g1/notes.md.
+schema_version: 0
+robot: galbot/g1
+sources:
+  galbot_g1_page:
+    title: Galbot G1 product page (specifications)
+    url: https://www.galbot.com/g1
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: nvidia
+    kind: org
+    name: NVIDIA
+
+  # computing
+  - id: compute
+    kind: component
+    group: computing
+    name: Computing platform
+    parts: [ chips/jetson-agx-orin ]
+
+edges:
+  - from: compute
+    relation: supplied_by
+    to: nvidia
+    says: the computing platform is an NVIDIA (Jetson) AGX Orin 64GB
+    scope: model
+    source: galbot_g1_page
+    at: 规格参数 (specifications)
+    quote: 算力平台 ... NVIDIA AGX Orin 64GB

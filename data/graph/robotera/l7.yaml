@@ -1,0 +1,47 @@
+# What ROBOTERA says it makes for the L7, from its own product page. ROBOTERA files nothing public
+# and names no plant or outside part maker. See research/bom/robotera-l7/notes.md.
+schema_version: 0
+robot: robotera/l7
+sources:
+  robotera_l7_page:
+    title: 星动L7 product page (ROBOTERA)
+    url: https://www.robotera.com/#/product/L7
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: robotera
+    kind: org
+    name: ROBOTERA
+    vendor: robotera
+
+  # joints
+  - id: joint-modules
+    kind: component
+    group: joints
+    name: Joint modules
+
+  # body
+  - id: hand
+    kind: component
+    group: body
+    name: Dexterous hands
+
+edges:
+  - from: joint-modules
+    relation: designed_by
+    to: robotera
+    says: the L7's joint modules are ROBOTERA's own
+    scope: model
+    source: robotera_l7_page
+    quote: 自研关节模组 全国性能第一
+    note: 自研关节模组 is "self-developed joint modules"; the rest claims the best performance in China
+  - from: hand
+    relation: designed_by
+    to: robotera
+    says: the hand is ROBOTERA's own XHAND 1, a direct-drive five-finger hand with 12 active degrees of freedom
+    scope: model
+    source: robotera_l7_page
+    at: 产品配置与参数 (configuration and specifications)
+    quote: 灵巧手 ... 星动XHAND 1 (全直驱、12主动自由度仿人五指灵巧手)
+    note: the same page lists 星动XHAND 1 among ROBOTERA's own products (全部产品)

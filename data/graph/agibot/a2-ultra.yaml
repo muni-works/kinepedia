@@ -1,0 +1,57 @@
+# What the AgiBot A2 Ultra is made of and who designs its parts, as AgiBot's own pages say. Where it
+# is assembled, and who assembles its joint modules, come from Ningbo Huaxiang's reports in
+# data/graph/agibot/_maker.yaml. See research/bom/agibot/notes.md.
+schema_version: 0
+robot: agibot/a2-ultra
+sources:
+  agibot_a2_cn:
+    title: 远征 A2 product page (AgiBot, Chinese)
+    url: https://www.zhiyuan-robot.com/products/A2
+    type: maker
+    retrieved: 2026-12-15
+  agibot_a2_ultra:
+    title: AGIBOT A2 Ultra product page
+    url: https://www.agibot.com/products/A2_Ultra
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: agibot
+    kind: org
+    name: AgiBot
+    vendor: agibot
+  - id: nvidia
+    kind: org
+    name: NVIDIA
+
+  # joints
+  - id: joint-modules
+    kind: component
+    group: joints
+    name: Joint modules
+
+  # computing
+  - id: compute
+    kind: component
+    group: computing
+    name: High-performance board
+
+edges:
+  - from: joint-modules
+    relation: designed_by
+    to: agibot
+    says: the A2's integrated joints are AgiBot's own, in mass production, with peak torque up to 430 N·m
+    scope: model
+    source: agibot_a2_cn
+    at: 自主移动、可靠行走
+    quote: 高可靠、轻量化、超高槽满率绕线工艺的量产自研一体化关节，最高峰值扭矩430N●m
+    note: 量产自研一体化关节 is "mass-produced, self-developed integrated joints". The page names the 远征 A2 at 69 kg, the A2 Ultra's figure; it is not entered for the A2 Lite
+  - from: compute
+    relation: supplied_by
+    to: nvidia
+    says: the A2 Ultra's high-performance board is an NVIDIA Jetson Orin 64G
+    scope: model
+    source: agibot_a2_ultra
+    at: Intelligent Control
+    quote: High-Performance Board ... NVIDIA Jetson Orin 64G
+    note: the A2 LITE column of the same table reads "/"

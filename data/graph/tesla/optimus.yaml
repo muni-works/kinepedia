@@ -1,0 +1,28 @@
+# Where the Optimus is built, as Tesla's own shareholder update says. Tesla names no part maker for
+# the current Optimus; analysts' supplier lists are not sources. See research/bom/tesla-optimus/notes.md.
+schema_version: 0
+robot: tesla/optimus
+sources:
+  tesla_q3_2026:
+    title: Tesla Q3 2026 Update (shareholder deck)
+    url: https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: fremont
+    kind: facility
+    name: Tesla Fremont factory, Optimus lines
+    place: Fremont, United States
+    use: Optimus production
+
+edges:
+  - from: robot
+    relation: made_at
+    to: fremont
+    says: Optimus production began in Fremont on Tesla's high-volume lines
+    scope: model
+    source: tesla_q3_2026
+    at: p. 6
+    quote: Optimus production began in Fremont on our high-volume lines.
+    note: the deck names no generation; the robot record takes the production robot to be Gen 3

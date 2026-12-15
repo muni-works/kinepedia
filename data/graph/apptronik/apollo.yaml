@@ -1,0 +1,31 @@
+# Who designs the Apollo 2's actuators, as Apptronik's own product page says. Apptronik names no
+# outside part maker and no plant for Apollo 2. See research/bom/apptronik-apollo/notes.md.
+schema_version: 0
+robot: apptronik/apollo
+sources:
+  apptronik_apollo_2:
+    title: Apollo 2 (Apptronik product page)
+    url: https://apptronik.com/apollo/apollo-2
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: apptronik
+    kind: org
+    name: Apptronik
+    vendor: apptronik
+
+  # joints
+  - id: actuators
+    kind: component
+    group: joints
+    name: Actuators
+
+edges:
+  - from: actuators
+    relation: designed_by
+    to: apptronik
+    says: Apollo 2 uses Apptronik's own patented actuators
+    scope: model
+    source: apptronik_apollo_2
+    quote: Apollo 2 uses Apptronik’s patented actuator technology

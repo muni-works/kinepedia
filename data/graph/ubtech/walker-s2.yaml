@@ -1,0 +1,35 @@
+# What UBTech says it designs in the Walker S2, from its own product page. UBTech's HKEX filings
+# name no supplier (the prospectus tables are anonymised) and no plant for the Walker S2. See
+# research/bom/ubtech-walker-s2/notes.md.
+schema_version: 0
+robot: ubtech/walker-s2
+sources:
+  ubtech_walker_s2_cn:
+    title: Walker S2 product page (UBTech, Chinese)
+    url: https://www.ubtrobot.com/cn/humanoid/products/walker-s2
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: ubtech
+    kind: org
+    name: UBTech
+    vendor: ubtech
+
+  # sensing
+  - id: stereo-vision
+    kind: component
+    group: sensing
+    name: Stereo vision system
+    parts: [ sensors/stereo-camera ]
+
+edges:
+  - from: stereo-vision
+    relation: designed_by
+    to: ubtech
+    says: the passive stereo vision system is UBTech's own, with a learned stereo depth algorithm
+    scope: model
+    source: ubtech_walker_s2_cn
+    at: 国内首个端到端“类人眼”双目立体视觉感知
+    quote: 自研被动双目视觉系统，采用基于深度学习的双目深度估计算法
+    note: 自研被动双目视觉系统 means "self-developed passive binocular vision system"

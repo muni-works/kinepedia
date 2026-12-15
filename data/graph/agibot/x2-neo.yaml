@@ -1,0 +1,34 @@
+# Who designs the AgiBot X2's joint motors, as AgiBot's own product page says. The page's NVIDIA
+# board is in the X2 Ultra column only; the Neo's RK3588 has no maker sentence. See
+# research/bom/agibot/notes.md.
+schema_version: 0
+robot: agibot/x2-neo
+sources:
+  agibot_x2:
+    title: AGIBOT X2 product page (X2 Neo and X2 Ultra)
+    url: https://www.agibot.com/products/X2
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: agibot
+    kind: org
+    name: AgiBot
+    vendor: agibot
+
+  # joints
+  - id: joint-motors
+    kind: component
+    group: joints
+    name: PowerFlow joint motors
+
+edges:
+  - from: joint-motors
+    relation: designed_by
+    to: agibot
+    says: the X2's PowerFlow joint motors are AgiBot's own
+    scope: model
+    source: agibot_x2
+    at: POWERFLOW · AGIBOT Joint Motors
+    quote: Developed by AGIBOT, PowerFlow motors combine high output with precise control for fluid whole-body movement.
+    note: the page covers the X2 Neo and the X2 Ultra

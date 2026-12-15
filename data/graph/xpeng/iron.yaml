@@ -1,0 +1,75 @@
+# What XPENG says it designs in the IRON humanoid, from its own news releases. XPENG names no outside
+# part maker, and its releases on the robot production line give no city. See
+# research/bom/xpeng-iron/notes.md.
+schema_version: 0
+robot: xpeng/iron
+sources:
+  xpeng_iron_mass_production:
+    title: XPENG Achieves New Milestone in Humanoid Robotics as IRON Brings Human-Centric Intelligence into the Mass Production Era (XPENG news)
+    url: https://www.xpeng.com/news/01a22a694384a1e838d68a02a211027c
+    type: maker
+    published: 2026-11-25
+    retrieved: 2026-12-15
+  xpeng_robotics_funding:
+    title: 小鹏机器人业务首轮融资超9亿美元，引领物理AI规模量产和应用 (XPENG news)
+    url: https://www.xiaopeng.com/news/company_news/5585.html
+    type: maker
+    published: 2026-08-25
+    retrieved: 2026-12-15
+  xpeng_q1_2026:
+    title: 小鹏集团完成从智能电动车企到物理AI公司的蜕变：第二代VLA规模落地、Robotaxi量产下线、人形机器人年底量产同步推进 (XPENG news)
+    url: https://www.xiaopeng.com/news/company_news/5566.html
+    type: maker
+    published: 2026-06-02
+    retrieved: 2026-12-15
+
+nodes:
+  - id: xpeng
+    kind: org
+    name: XPENG
+    vendor: xpeng
+
+  # joints
+  - id: motion-modules
+    kind: component
+    group: joints
+    name: Motion modules and controllers
+
+  # computing
+  - id: compute
+    kind: component
+    group: computing
+    name: Turing AI chips
+
+  # body
+  - id: hand
+    kind: component
+    group: body
+    name: Dexterous hands
+
+edges:
+  - from: compute
+    relation: designed_by
+    to: xpeng
+    says: IRON runs on three of XPENG's own Turing AI chips
+    scope: model
+    source: xpeng_iron_mass_production
+    at: Developing the Brain and Body Together
+    quote: Its IRON OS runs on three proprietary Turing AI chips, delivering 2,250 TOPS of effective computing power
+  - from: motion-modules
+    relation: designed_by
+    to: xpeng
+    says: XPENG's robotics business designed all the core components itself, chips, controllers, motion modules and dexterous hands among them
+    scope: line
+    source: xpeng_robotics_funding
+    at: 在本体方面 (on the body)
+    quote: 小鹏机器人业务围绕具身智能自主设计开发了AI原生硬件平台和全部的核心零部件，包括芯片、控制器、运动模组及灵巧手
+    note: 运动模组 is "motion modules"; the sentence speaks for XPENG's robotics business, and the one before it names IRON
+  - from: hand
+    relation: designed_by
+    to: xpeng
+    says: the production IRON's dexterous hand is XPENG's own, its development recently finished
+    scope: model
+    source: xpeng_q1_2026
+    quote: 量产版IRON按照车规级安全性与可靠性设计，近期已完成自研灵巧手的开发
+    note: 自研灵巧手 is "self-developed dexterous hand"

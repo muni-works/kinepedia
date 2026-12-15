@@ -1,0 +1,31 @@
+# What the first Apollo computes on, as Apptronik's own news post says. Apptronik names no other
+# part maker and no plant for it. See research/bom/apptronik-apollo-2023/notes.md.
+schema_version: 0
+robot: apptronik/apollo-2023
+sources:
+  apptronik_nvidia_2024:
+    title: Apptronik collaborates with NVIDIA (Apptronik news)
+    url: https://apptronik.com/news-collection/apptronik-collaborates-with-nvidia
+    type: maker
+    published: 2024-03-18
+    retrieved: 2026-12-15
+
+nodes:
+  - id: nvidia
+    kind: org
+    name: NVIDIA
+
+  # computing
+  - id: compute
+    kind: component
+    group: computing
+    name: Main computer
+
+edges:
+  - from: compute
+    relation: supplied_by
+    to: nvidia
+    says: Apollo's main computer carries NVIDIA Jetson AGX Orin and Jetson Orin NX modules
+    scope: model
+    source: apptronik_nvidia_2024
+    quote: Apollo’s main computing system, including onboard NVIDIA Jetson AGX Orin and Jetson Orin NX modules
