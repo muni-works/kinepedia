@@ -37,6 +37,8 @@ export type Feed = {
   events: FeedEvent[];
   /** everything with a page that can be watched: "robot:unitree-g1" → name and address */
   pages: Record<string, { name: string; href: string }>;
+  /** a page's picture for the emails, by page address: "/robots/unitree-g1/" → a square JPEG's path */
+  pics?: Record<string, string>;
   tables: Record<TableName, FeedTable>;
 };
 
@@ -373,13 +375,30 @@ const change = (text: string) => {
 const sourceLink = (href: string) => ` <span class="k-faint" style="color:${C.faint}">·</span> ${link(href, "source", `font:12px/21px ${FONT.mono};color:${C.label}`, "k-label")}`;
 
 /** lines of one record, the record named above them when `named`; a run of lines from one source links it once, on the last */
-const recordRow = (site: Site, rec: { name: string; href?: string; items: AlertItem[] }, named: boolean, first: boolean) => {
+/**
+ * A record's picture, a square tile: one framed image on a raised ground that shows when a client
+ * holds images back. Decorative (alt ""), as the record is named beside it. Kept to one element:
+ * a digest carries dozens, and Gmail clips a message past ~100 KB.
+ */
+const tile = (site: Site, src: string, size: number) =>
+  `<img class="k-raised k-line" src="${esc(abs(site.url, src))}" width="${size}" height="${size}" alt="" style="display:block;border:1px solid ${C.line};background:${C.raised}">`;
+
+/** a tile beside a block, the block taking the rest of the width */
+const besideTile = (site: Site, src: string | undefined, size: number, html: string, valign = "top") =>
+  src
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="${size + 14}" valign="${valign}">${tile(site, src, size)}</td><td valign="${valign}" style="font:14px/21px ${FONT.sans}">${html}</td></tr></table>`
+    : html;
+
+/** a page's picture, if the feed has one (a supply-chain line points into its record's page) */
+const picOf = (pics: Record<string, string> | undefined, href: string | undefined) => (href ? pics?.[href.split("#")[0]] : undefined);
+
+const recordRow = (site: Site, rec: { name: string; href?: string; items: AlertItem[] }, named: boolean, first: boolean, img?: string) => {
   const name = named ? `<div style="font-weight:600;font-size:15px">${rec.href ? link(abs(site.url, rec.href), esc(rec.name), "text-decoration:none") : esc(rec.name)}</div>` : "";
   const lines = rec.items
     .filter((i) => i.text)
     .map((i, n, all) => `<div${named ? ` style="margin-top:2px"` : ""}>${change(i.text)}${i.source && i.source !== all[n + 1]?.source ? sourceLink(i.source) : ""}</div>`)
     .join("");
-  return row(`${name}${lines}`, first, named || rec.items.length > 1 ? "11px 14px 12px" : "10px 14px");
+  return row(besideTile(site, img, 48, `${name}${lines}`), first, named || rec.items.length > 1 || img ? "11px 14px 12px" : "10px 14px");
 };
 
 /** a group's lines by record, each record where it first comes; the lines keep their order */
@@ -396,7 +415,7 @@ const byRecord = (items: AlertItem[]) => {
 export type Site = { url: string; name: string; steward: string };
 
 /** the one email a signup sends: nothing else goes to the address until its link is pressed */
-export const confirmMail = (o: { site: Site; to: string; label: string; href: string; frequency: Frequency; confirmUrl: string; broad?: boolean }): Mail => {
+export const confirmMail = (o: { site: Site; to: string; label: string; href: string; frequency: Frequency; confirmUrl: string; broad?: boolean; img?: string }): Mail => {
   const pageUrl = abs(o.site.url, o.href);
   const how = o.frequency === "daily" ? "at most once a day" : "at most once a week";
   // a broad watch is about kinds of change, not one thing that changes
@@ -434,7 +453,13 @@ export const confirmMail = (o: { site: Site; to: string; label: string; href: st
         esc(o.frequency === "daily" ? "Daily" : "Weekly"),
         [
           row(
-            `<div style="font:400 20px/27px ${FONT.serif}">${link(pageUrl, esc(o.label), "text-decoration:none")}</div><div class="k-label" style="font:12px/18px ${FONT.mono};color:${C.label};margin-top:4px;word-break:break-all">${esc(pageUrl.replace(/^https?:\/\//, ""))}</div>`,
+            besideTile(
+              o.site,
+              o.img,
+              64,
+              `<div style="font:400 20px/27px ${FONT.serif}">${link(pageUrl, esc(o.label), "text-decoration:none")}</div><div class="k-label" style="font:12px/18px ${FONT.mono};color:${C.label};margin-top:4px;word-break:break-all">${esc(pageUrl.replace(/^https?:\/\//, ""))}</div>`,
+              "middle",
+            ),
             true,
             "14px 14px 16px",
           ),
@@ -489,7 +514,7 @@ const lineKey = (i: AlertItem) => `${i.date}|${i.name}|${i.text}`;
 export const MAX_ITEMS = 60;
 
 /** one email for one address: every watch with news, its lines, and a way out of each */
-export const digestMail = (o: { site: Site; to: string; frequency: Frequency; groups: DigestGroup[]; unsubscribeAllUrl: string }): Mail => {
+export const digestMail = (o: { site: Site; to: string; frequency: Frequency; groups: DigestGroup[]; unsubscribeAllUrl: string; pics?: Feed["pics"] }): Mail => {
   // what the specific watches already say isn't repeated under a broad one
   const said = new Set(o.groups.filter((g) => !g.broad).flatMap((g) => g.items.map(lineKey)));
   const deduped = o.groups.map((g) => (g.broad ? { ...g, items: g.items.filter((i) => !said.has(lineKey(i))) } : g)).filter((g) => g.items.length);
@@ -568,14 +593,20 @@ export const digestMail = (o: { site: Site; to: string; frequency: Frequency; gr
           // a summary line, on one line: the record, then its one change (and source) or its count
           ...s.lines.map((i, n) =>
             row(
-              `<span style="font-weight:600">${i.href ? link(abs(o.site.url, i.href), esc(i.name), "text-decoration:none") : esc(i.name)}</span>${i.text ? `<span class="k-gap">&nbsp;&nbsp; </span><span class="k-stack">${change(i.text)}${i.source ? sourceLink(i.source) : ""}</span>` : ""}`,
+              besideTile(
+                o.site,
+                picOf(o.pics, i.href),
+                32,
+                `<span style="font-weight:600">${i.href ? link(abs(o.site.url, i.href), esc(i.name), "text-decoration:none") : esc(i.name)}</span>${i.text ? `<span class="k-gap">&nbsp;&nbsp; </span><span class="k-stack">${change(i.text)}${i.source ? sourceLink(i.source) : ""}</span>` : ""}`,
+                "middle",
+              ),
               n === 0,
               "8px 14px",
             ),
           ),
           ...(s.more > 0 ? [more(s.href, `and ${s.more} more`)] : []),
         ])
-      : [...byRecord(g.items).map((r, n) => recordRow(o.site, r, r.items.some((i) => named(g, i)), n === 0)), ...(g.more > 0 ? [more("/changes/", `and ${g.more} more on /changes/`)] : [])];
+      : [...byRecord(g.items).map((r, n) => recordRow(o.site, r, r.items.some((i) => named(g, i)), n === 0, picOf(o.pics, r.href))), ...(g.more > 0 ? [more("/changes/", `and ${g.more} more on /changes/`)] : [])];
     return panel(link(abs(o.site.url, g.href), esc(g.label), `color:${C.paper};text-decoration:none`, "k-bar"), esc(plural(g.count, "change")), [...rows, stop(g.unsubscribeUrl)]);
   });
   const names = [...new Set(groups.flatMap((g) => [...g.items.map((i) => i.name), ...g.sections.flatMap((s) => s.lines.map((i) => i.name))]))];
@@ -588,6 +619,8 @@ export const digestMail = (o: { site: Site; to: string; frequency: Frequency; gr
     body: [h1(esc(subject)), ...panels, `<tr><td style="padding:4px 0 26px">${button(changes, "Every change on /changes/ →")}</td></tr>`].join("\n"),
     foot: `${esc(youAsked)} ${link(o.unsubscribeAllUrl, "Stop every watch", "", "k-label")}.<br>${esc(o.site.name)}, stewarded by ${esc(o.site.steward)}.`,
   });
+  // Gmail clips a message past ~100 KB, footer and stop links with it: a digest that big goes without pictures
+  if (o.pics && html.length > 95_000) return digestMail({ ...o, pics: undefined });
   return {
     to: o.to,
     subject,

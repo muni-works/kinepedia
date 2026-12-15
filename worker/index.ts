@@ -199,7 +199,7 @@ const signup = async (req: Request, env: Env) => {
     await insert.run();
   }
   const site = SITE(env);
-  await send(env, confirmMail({ site, to: email, label, href, frequency, confirmUrl: `${site.url}/api/confirm?t=${watchToken}`, broad: isBroadKey(key) }));
+  await send(env, confirmMail({ site, to: email, label, href, frequency, confirmUrl: `${site.url}/api/confirm?t=${watchToken}`, broad: isBroadKey(key), img: feed.pics?.[href] }));
   return reply(true, CHECK_INBOX);
 };
 
@@ -348,7 +348,7 @@ export const run = async (env: Env, at = new Date()) => {
         g.items.push(...(JSON.parse(r.items) as AlertItem[]));
         groups.set(r.watch_id, g);
       }
-      if (groups.size) await send(env, digestMail({ site, to: s.email, frequency: s.frequency, groups: [...groups.values()], unsubscribeAllUrl: `${site.url}/api/stop?t=${s.token}` }));
+      if (groups.size) await send(env, digestMail({ site, to: s.email, frequency: s.frequency, groups: [...groups.values()], unsubscribeAllUrl: `${site.url}/api/stop?t=${s.token}`, pics: feed.pics }));
       // by id, not a list of ids: one bound value however many rows there were
       await env.DB.batch([
         env.DB.prepare("DELETE FROM outbox WHERE subscriber_id = ? AND id <= ?").bind(s.subscriber_id, last),

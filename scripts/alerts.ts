@@ -69,11 +69,11 @@ for (const raw of watches) {
   const label = targetLabel(target, feed);
   const href = targetHref(target, feed);
   const w = token("w");
-  if (values.confirm) print(confirmMail({ site, to: values.email!, label, href, frequency, confirmUrl: `${site.url}/api/confirm?t=${w}`, broad: isBroad(target) }));
+  if (values.confirm) print(confirmMail({ site, to: values.email!, label, href, frequency, confirmUrl: `${site.url}/api/confirm?t=${w}`, broad: isBroad(target), img: feed.pics?.[href] }));
   // a filter compares with what it matched on the previous run; a dry run has none, so it shows changes only
   const { items } = collect(target, events, feed, null);
   console.log(`${targetKey(target, feed)} → ${items.length} lines`);
   if (items.length) groups.push({ label, href, items, unsubscribeUrl: `${site.url}/api/stop?t=${w}`, broad: isBroad(target) });
 }
-if (groups.length) print(digestMail({ site, to: values.email!, frequency, groups, unsubscribeAllUrl: `${site.url}/api/stop?t=${token("s")}` }));
+if (groups.length) print(digestMail({ site, to: values.email!, frequency, groups, unsubscribeAllUrl: `${site.url}/api/stop?t=${token("s")}`, pics: feed.pics }));
 else console.log("no watch has news in these events: no digest.");
