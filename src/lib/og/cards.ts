@@ -134,6 +134,7 @@ const build = (): Map<string, Card> => {
   }
   cards.push({ path: "/compare/", kicker: "compare", title: "Compare actuators side by side", lede: "Torque, speed, mass, price and every sourced spec, in one table.", mosaic: actuatorPics(actuators, 4), alt: "Actuators to compare" });
   cards.push({ path: "/compare/robots/", kicker: "compare", title: "Compare robots side by side", lede: "Price, height, mass, joints, payload, run time and every sourced spec, in one table.", mosaic: robotPics(4), alt: "Robots to compare" });
+  cards.push({ path: "/build/", kicker: "build", title: "Price a robot's parts", lede: "Pick joints, actuators, drivers, hands, a computer and sensors, and add up their sourced prices. A parts bill, not a robot's cost.", mosaic: actuatorPics(actuators.filter((a) => a.prices?.length), 4), alt: "Actuators to build a robot from" });
   cards.push({ path: "/changes/", kicker: "changes", title: "Every change to the records, dated", lede: "Each spec, price, availability and source change, with what the value was before.", alt: "" });
   cards.push({ path: "/learn/", kicker: "learn", serif: true, title: "Learn how robots are built", lede: "What a robot is made of, how to choose one, and how to choose its parts, from the records on this site.", alt: "" });
   cards.push({ path: "/learn/glossary/", kicker: "learn / glossary", serif: true, title: "Glossary", lede: `${TERMS.length} terms for robots and their parts, from back-drivability to torque density, in a sentence each.`, alt: "" });
