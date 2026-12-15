@@ -1,5 +1,5 @@
-# Where Dobot's embodied robots, the Atom-W among them, are built, from Dobot's ChiNext prospectus.
-# Dobot names no supplier for the Atom-W's parts. See research/bom/dobot-atom-w/notes.md.
+# Where Dobot's embodied robots, the Atom-W among them, are built, from Dobot's ChiNext prospectus,
+# and the hands and chassis the Atom-W user guide names. The guide names no chassis maker. See research/bom/dobot-atom-w/notes.md.
 schema_version: 0
 robot: dobot/atom-w
 sources:
@@ -9,6 +9,12 @@ sources:
     type: filing
     published: 2026-07-15
     retrieved: 2026-12-15
+  atom_w_user_guide:
+    title: DOBOT ATOM-W Wheeled Humanoid Robot User Guide, Issue V1.0 (2026-08-07), hosted by RBTX
+    url: https://a.storyblok.com/f/298593/x/c630717603/dobot-atom-w-wheeled-humanoid-robot-user-guide_v1-0_20260807_en.pdf
+    type: maker
+    published: 2026-08-07
+    retrieved: 2026-12-15
 
 nodes:
   - id: rizhao-dobot
@@ -16,6 +22,26 @@ nodes:
     name: 日照市越疆智能科技有限公司 (Rizhao Dobot Intelligent Technology)
     place: Rizhao, China
     use: cobot core parts and whole robots; embodied-intelligence robots
+  - id: oymotion
+    kind: org
+    name: OYMotion
+  - id: linkerbot
+    kind: org
+    name: LinkerBot
+  - id: dh-robotics
+    kind: org
+    name: DH-Robotics
+
+  # body
+  - id: hand
+    kind: component
+    group: body
+    name: Dexterous hands and gripper
+    note: optional
+  - id: chassis
+    kind: component
+    group: body
+    name: Wheeled chassis
 
 edges:
   - from: robot
@@ -27,3 +53,46 @@ edges:
     at: p. 1-1-69
     quote: 日照市越疆智能科技有限公司 ... 山东省日照市经济开发区汕头路以北，杭州路以西，泸州路以东 ... 协作机器人核心零部件及其整机产品的生产，具身智能机器人的生产
     note: 具身智能机器人的生产 is "production of embodied-intelligence robots", the subsidiary's role in Dobot's business; the prospectus does not name the Atom-W here
+  - from: robot
+    relation: contains
+    to: hand
+    says: the 6-DoF dexterous hand is an option, fitted before shipment when ordered
+    scope: model
+    source: atom_w_user_guide
+    at: p. 21, 4.2 Installation
+    quote: The 6-DoF dexterous hand is an optional accessory. If ordered, it is pre-installed on the robot before shipment.
+  - from: hand
+    relation: supplied_by
+    to: oymotion
+    says: the guide lists OYMotion's dexterous hand (ROH-A001) among the Atom-W's hand options
+    scope: model
+    source: atom_w_user_guide
+    at: p. 14, 2.5 Hand accessories
+    quote: The hand accessories are compatible with the OYMotion dexterous hand, the Linker dexterous hand, or the DH gripper.
+    note: the guide says "compatible with"; Appendix C, "C.2 OYMotion dexterous hand (ROH-A001)", gives its flange dimensions
+  - from: hand
+    relation: supplied_by
+    to: linkerbot
+    says: the guide lists LinkerBot's Linker Hand O6 among the Atom-W's hand options
+    scope: model
+    source: atom_w_user_guide
+    at: p. 56, Appendix C
+    quote: C.3 LinkerBot dexterous hand (Linker Hand O6)
+    note: an appendix of end-flange dimensions; section 2.5 calls the hand accessories "compatible with ... the Linker dexterous hand"
+  - from: hand
+    relation: supplied_by
+    to: dh-robotics
+    says: the guide lists DH-Robotics' AG-160-95 gripper among the Atom-W's hand options
+    scope: model
+    source: atom_w_user_guide
+    at: p. 57, Appendix C
+    quote: C.4 DH-Robotics gripper (AG-160-95)
+    note: an appendix of end-flange dimensions; section 2.5 calls the hand accessories "compatible with ... the DH gripper"
+  - from: chassis
+    relation: bought_in
+    says: the chassis has a manufacturer of its own, with its own manual; Dobot does not name it
+    scope: model
+    source: atom_w_user_guide
+    at: p. 6, 2.2.2 Chassis (Model 1, large chassis, Touchscreen)
+    quote: For other detailed operations on the touchscreen, please refer to the manufacturer's chassis user manual.
+    note: section 4.5.2 likewise refers to "the manufacturer's Chassis Mapping Guide". The guide describes two chassis types and names no maker for either.
