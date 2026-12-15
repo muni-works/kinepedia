@@ -44,7 +44,7 @@ const fit = (s: string) => {
         </div>
         <p class="hint k-lbl"><span class="tap">Tap a name to trace it. </span>Scroll sideways for the parts, or <a class="k-a" href="#chain-rows">read it as a list</a>.</p>
         <div class="scroll">
-          <svg viewBox={`0 0 ${f.w} ${f.h}`} style={`max-width: ${Math.round(f.w * 1.15)}px`} role="group" aria-label={`Suppliers of the ${name}, by part. The table below says the same.`}>
+          <svg viewBox={`0 0 ${f.w} ${f.h}`} style={`max-width: ${Math.round(f.w * 1.15)}px; --w: ${f.w}`} role="group" aria-label={`Suppliers of the ${name}, by part. The table below says the same.`}>
             <g class="links">
               {f.links.map((l) => (
                 <path d={l.d} class={l.grade} data-from={l.from} data-to={l.to} />
@@ -267,10 +267,10 @@ const fit = (s: string) => {
       display: inline;
     }
   }
-  /* below this the figure is wider than its panel and scrolls; it keeps its names near 10px */
+  /* below this the figure is wider than its panel and scrolls; it keeps its names near 10px (960px for a 1240-wide figure) */
   @media (max-width: 1000px) {
     .scroll svg {
-      min-width: 960px;
+      min-width: calc(var(--w) * 0.775px);
     }
     .hint {
       display: block;
