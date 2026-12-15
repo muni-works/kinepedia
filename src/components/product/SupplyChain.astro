@@ -37,6 +37,8 @@ const fit = (s: string) => {
     <>
       <Section title="Supply chain" id="supply-chain" note="who designs, supplies and builds each part, as the sources say" quotes="chain-rows" link={{ label: "Add a source ↗", href: editHref(`data/graph/${record.id}.yaml`) }} />
 
+      {/* a graph with no parts (only where the robot is built) has no figure to draw */}
+      {f.parts.length > 0 && (
       <section class="k-panel chain">
         <div class="k-bar">
           Who makes what
@@ -88,6 +90,7 @@ const fit = (s: string) => {
           <span><i class="ln in" /> part of the robot</span>
         </p>
       </section>
+      )}
       <SupplyMap robot={record.id} name={name} />
 
       <div id="chain-rows" class="rows">

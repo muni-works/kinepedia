@@ -17,13 +17,13 @@ nodes:
     vendor: agibot
 
   # joints
-  - id: joint-motors
+  - id: actuators
     kind: component
     group: joints
-    name: PowerFlow joint motors
+    name: Joint actuators
 
 edges:
-  - from: joint-motors
+  - from: actuators
     relation: designed_by
     to: agibot
     says: the X2's PowerFlow joint motors are AgiBot's own
