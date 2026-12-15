@@ -8,7 +8,7 @@
 //      node scripts/check-claims.mjs --all    every claim in every record and every graph edge, for
 //                                             drift (the weekly drift workflow); needs no git history
 //
-// Every quoted field is a claim: specs, attributes, prices, transmission, a robot's availability and
+// Every quoted field is a claim: specs, attributes, prices, transmission, an actuator's driver, a robot's availability and
 // its actuators/chips/sensors/models/software and hands lists, an actuator's used_in, a hand's drive, a driver's lists and drives, a vendor's facts, and a
 // graph file's edges and node places (docs/fields.md, "Checked quotes"). A field with a quote that
 // isn't in claimsOf below is never re-read, so a stale "on sale" can sit for weeks.
@@ -53,7 +53,7 @@ const claimsOf = (doc) => {
       for (const c of list) if (c.quote && src(c.source)) out.push({ where: `${group}.${field}`, url: src(c.source).url, quote: c.quote, image: src(c.source).extraction === "image" });
   // a single quoted value: whether the thing is on sale, the actuator's gear type, a hand's drive
   // a driver's buses, control modes, feedback and motor types are each one quoted list
-  for (const field of ["availability", "transmission", "drive", "open_source", "interfaces", "control", "feedback", "motors"]) {
+  for (const field of ["availability", "transmission", "driver", "drive", "open_source", "interfaces", "control", "feedback", "motors"]) {
     const c = doc[field];
     if (c?.quote && src(c.source)) out.push({ where: field, url: src(c.source).url, quote: c.quote, image: src(c.source).extraction === "image" });
   }

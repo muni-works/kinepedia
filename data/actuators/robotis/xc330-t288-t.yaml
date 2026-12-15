@@ -7,6 +7,11 @@ class: smart_servo
 transmission:
   type: unknown
   note: 'No page read gives the gear type: the e-Manual lists only gear material, and the en.robotis.com shop pages (which print "Gear Type") answered 503.'
+driver:
+  integrated: true
+  source: robotis_us_2
+  quote: Motor, gearbox, controller, driver, feedback, and network in one compact actuator. ... DYNAMIXEL XC330-T288-T
+  note: ROBOTIS US DYNAMIXEL-X series collection page (paginated listing; model on page 1 and could move pages). The model's own shop and e-Manual pages do not say it.
 interfaces:
   - ttl
 sources:
@@ -18,6 +23,10 @@ sources:
     url: https://robotis.us/products/dynamixel-xc330-t288-t
     type: vendor
     retrieved: 2026-12-11
+  robotis_us_2:
+    url: https://robotis.us/collections/x-series
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   stall_torque_nm:
     - value: 0.76

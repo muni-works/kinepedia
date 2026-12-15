@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { Ajv } from "ajv";
 import addFormats from "ajv-formats";
@@ -29,6 +29,7 @@ type Actuator = {
   attributes?: Record<string, Claim[]>;
   prices?: { source: string }[];
   transmission?: { source?: string };
+  driver?: { source: string; id?: string };
   used_in?: { robot: string; count?: number; quote: string }[];
 };
 
@@ -55,6 +56,9 @@ const semanticErrors = (doc: Actuator, expectedId: string): string[] => {
   }
   (doc.prices ?? []).forEach((price, i) => ref(price.source, `prices[${i}]`));
   ref(doc.transmission?.source, "transmission");
+  ref(doc.driver?.source, "driver");
+  // a named driver has to be on record under data/drivers/
+  if (doc.driver?.id && !existsSync(join(root, "data", "drivers", `${doc.driver.id}.yaml`))) errors.push(`driver: unknown driver "${doc.driver.id}"`);
 
   // a count is the source's number, not ours: the quote has to print it
   for (const u of doc.used_in ?? [])

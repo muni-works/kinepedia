@@ -60,6 +60,8 @@ export type Actuator = {
   variant: string | null;
   class: string;
   transmission?: { type: string; source?: string; quote?: string };
+  /** the motor driver a source names: built in, a driver record, or both */
+  driver?: { integrated: boolean; id?: string; source: string; quote: string; note?: string };
   interfaces?: string[];
   sources: Record<string, Source>;
   specs: Record<string, Claim[]>;

@@ -63,12 +63,12 @@ const host = (u: string) => {
   }
 };
 const LIST_LABEL: Record<string, string> = { actuators: "Actuator", chips: "Chip", sensors: "Sensor", models: "Model", software: "Software", used_in: "Used in", hands: "Hand", drives: "Drives", "facts.product_lines": "Product line", prices: "Price", stock: "Stock" };
-const FACT_LABEL: Record<string, string> = { availability: "Availability", transmission: "Drive", drive: "Drive", interfaces: "Bus", control: "Control", feedback: "Feedback", motors: "Motors", "facts.legal_name": "Legal name", "facts.parent": "Parent", "facts.headquarters": "Headquarters", "facts.founded": "Founded" };
+const FACT_LABEL: Record<string, string> = { availability: "Availability", transmission: "Drive", driver: "Driver", drive: "Drive", interfaces: "Bus", control: "Control", feedback: "Feedback", motors: "Motors", "facts.legal_name": "Legal name", "facts.parent": "Parent", "facts.headquarters": "Headquarters", "facts.founded": "Founded" };
 
 /** the group a path belongs to, for the table's filter: spec, price, stock, … */
 export const fieldGroup = (path?: string) => {
   if (!path) return "record";
-  if (path.startsWith("specs.") || path.startsWith("attributes.") || path === "transmission" || path === "drive") return "spec";
+  if (path.startsWith("specs.") || path.startsWith("attributes.") || path === "transmission" || path === "driver" || path === "drive") return "spec";
   if (path.startsWith("prices[")) return "price";
   if (path.startsWith("stock[") || path === "availability") return "availability";
   if (path.startsWith("facts.")) return "vendor fact";

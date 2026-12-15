@@ -8,12 +8,22 @@ transmission:
   type: planetary
   source: cubemars_com
   quote: brushless DC motor with a planetary gearbox
+driver:
+  integrated: false
+  id: cubemars/ak-series-driver-board-ak60-4820-1c-a2
+  source: cubemars_com_2
+  quote: "AK60-4820-1C-A2 With Capacitor: AK10-9 V3.0 Without Capacitor: AK80-9 V3.0, AK70-9, AKE80-8"
+  note: Board spec table on the CubeMars driver board page. The AKE80-8 page offers it as a Driver Board option and calls the unit "Motor + gearbox integrated" without saying the driver is inside, so it is recorded as the named board, not built in.
 interfaces: []
 sources:
   cubemars_com:
     url: https://www.cubemars.com/product/ake80-8-kv30-quasi-direct-drive-actuator.html
     type: vendor
     retrieved: 2026-12-11
+  cubemars_com_2:
+    url: https://www.cubemars.com/product/driver-board-v3-0.html
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   peak_torque_nm:
     - value: 30

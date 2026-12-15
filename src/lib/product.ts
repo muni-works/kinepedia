@@ -11,6 +11,7 @@ import { ATTRIBUTES, INTERFACES, SPEC_GROUPS, SPECS } from "./specs";
 import { sourceNumbers, type SheetGroup, type SheetRow } from "./kit";
 import { actuatorHref, robotHref, slugify, termHref } from "./routes";
 import { TERMS } from "./glossary";
+import { driverOfActuator } from "./drivers";
 import plates from "../data/plates.json";
 import type { PlateLink } from "./plate";
 
@@ -204,9 +205,11 @@ export const actuatorExtras = (a: Actuator): SheetGroup[] => {
   });
   const build = Object.entries(a.attributes ?? {}).flatMap(([k, list]): SheetRow[] => (list[0] ? [{ label: ATTRIBUTES[k]?.label ?? k, value: list[0].value, term: termFor(ATTRIBUTES[k]?.label ?? k), ...num(list[0].source) }] : []));
   const transmission = a.transmission?.type && a.transmission.type !== "unknown" ? a.transmission : null;
+  const driver = driverOfActuator(a);
   const iface: SheetRow[] = [
     ...(a.interfaces?.length ? [{ label: "Bus", value: a.interfaces.map((i) => INTERFACES[i] ?? i).join(", ") }] : []),
     ...(transmission ? [{ label: "Transmission", value: transmission.type.replace(/_/g, " "), ...num(transmission.source) }] : []),
+    ...(driver ? [{ label: "Driver", value: driver.text, href: driver.href, ...num(a.driver!.source) }] : []),
   ];
   return [
     { title: "Other", rows: otherRows },

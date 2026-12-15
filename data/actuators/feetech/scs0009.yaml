@@ -6,6 +6,11 @@ variant: 6V
 class: smart_servo
 transmission:
   type: unknown
+driver:
+  integrated: true
+  source: feetechrc_com
+  quote: SCS009 is 6V 2.3kg serial bus servo，adopt plastic case，metal gearbox、core motor, Feetech self researched and developed TTL control board
+  note: Feetech's own product page lists a Feetech-developed control board among the servo's parts (onboard controller; the page does not use the word driver). Live feetechrc.com page cited because web.archive.org returned 429. Page text names it SCS009 / SC-0090-C001 (also SCS0009 elsewhere on the page).
 interfaces:
   - ttl
 sources:
@@ -21,6 +26,10 @@ sources:
     url: https://aifitlab.com/products/feetech-scs0009-servo-motor?variant=43457621131400
     type: reseller
     retrieved: 2026-12-10
+  feetechrc_com:
+    url: https://www.feetechrc.com/6v-23kg-serial-bus-steering-gear_65522.html
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   voltage_min_v:
     - value: 4

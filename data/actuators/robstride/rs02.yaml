@@ -6,6 +6,11 @@ variant: null
 class: integrated_rotary
 transmission:
   type: planetary
+driver:
+  integrated: true
+  source: seeedstudio_com
+  quote: RobStride 02 is a highly-integrated QDD actuator module that includes a motor, driver circuitry, planetary reducer, and dual magnetic encoders.
+  note: New source (Seeed RS02 dual-encoder listing).
 interfaces:
   - can
   - can_fd
@@ -18,6 +23,10 @@ sources:
     url: https://openelab.io/products/robstride03-qdd-60n-m-integrated-joint-motor-module?variant=44788214792390
     type: reseller
     retrieved: 2026-11-30
+  seeedstudio_com:
+    url: https://www.seeedstudio.com/Robostride-02-Actuator-p-6665.html
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   peak_torque_nm:
     - value: 17

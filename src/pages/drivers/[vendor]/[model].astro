@@ -3,10 +3,10 @@
 // buying column, key specs, the datasheet (one value per spec, the headline value, with its source
 // number, and the quoted buses, control modes, feedback and motor types), what it runs, the drivers
 // nearest in price, the sources the numbers point to, and the edit line.
-import { compareDriversHref, driverHref, vendorHref, DRIVERS } from "../../../lib/routes";
+import { actuatorHref, compareDriversHref, driverHref, vendorHref, DRIVERS } from "../../../lib/routes";
 import Base from "../../../layouts/Base.astro";
 import { type RobotRecord, shortVendor } from "../../../lib/data";
-import { drivers, driverModel, driverName, driverSummary, spec, statedUnit, voltText, drivesOf, busLabels, controlLabels, feedbackLabels, motorLabels, openSource, DRIVER_SPECS, DRIVER_SPEC_GROUPS, DRIVER_KIND_LABEL, type Driver } from "../../../lib/drivers";
+import { drivers, driverModel, driverName, driverSummary, spec, statedUnit, voltText, drivesOf, actuatorsWithDriver, busLabels, controlLabels, feedbackLabels, motorLabels, openSource, DRIVER_SPECS, DRIVER_SPEC_GROUPS, DRIVER_KIND_LABEL, type Driver } from "../../../lib/drivers";
 import { fmt } from "../../../lib/headline";
 import { lowestPrice, lowestUsd, money } from "../../../lib/price";
 import { roundText } from "../../../lib/round";
@@ -93,6 +93,8 @@ const sellers = listings(d).map((l) => ({
 }));
 const downloads = robotDownloads(asRecord);
 const runs = drivesOf(d);
+// the actuators whose own records name this driver, built in or as the drive their maker names
+const inActuators = actuatorsWithDriver(d.id).map((a) => ({ name: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`, href: actuatorHref(a.id), how: a.driver!.integrated ? "built in" : "named by maker", quote: a.driver!.quote }));
 const WHAT: Record<string, string> = { actuator: "actuator", robot: "robot", hand: "hand" };
 
 // drivers of the same kind nearest in dollar price, this one picked
@@ -196,6 +198,21 @@ const productLd = {
         </div>
       )
     }
+    {
+      inActuators.length > 0 && (
+        <div class="k-panel" id="actuators">
+          <div class="k-bar">In actuators</div>
+          {inActuators.map((x) => (
+            <div class="k-dr">
+              <span>
+                <a class="k-a" href={x.href} data-card={x.href} style="text-decoration: none">{x.name}</a>
+              </span>
+              <span class="k-dv where" title={`“${x.quote}”`}>{x.how}</span>
+            </div>
+          ))}
+        </div>
+      )
+    }
     <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
     <PriceHistory kind="driver" id={d.id} sources={d.sources} />
     <LinkPanel title="Downloads" rows={downloads} />
@@ -232,6 +249,10 @@ const productLd = {
 </Base>
 
 <style>
+  .where {
+    font: 400 13px/20px var(--sans);
+    color: var(--label);
+  }
   .table {
     margin-top: 20px;
   }

@@ -6,6 +6,11 @@ variant: null
 class: integrated_rotary
 transmission:
   type: planetary
+driver:
+  integrated: true
+  source: openelab_io
+  quote: MyActuator RMD-X4-P36-36-E-L 24V Planetary Servo Actuator, 30 N·m Peak ... The 36:1 reduction, servo electronics and dual feedback are packaged in a 55 mm diameter body.
+  note: Says 'servo electronics' rather than 'driver'.
 interfaces:
   - ethercat
   - can

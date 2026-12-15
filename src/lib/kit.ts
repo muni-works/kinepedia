@@ -38,6 +38,8 @@ export type SheetRow = Value & {
   sourceHref?: string;
   /** a link on the label, normally termHref(slugify(label)) */
   term?: string;
+  /** a link on the value, e.g. a driver's page */
+  href?: string;
 };
 export type SheetGroup = { title: string; rows: SheetRow[] };
 

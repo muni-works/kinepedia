@@ -2,7 +2,7 @@
 // drivers sold on their own, and what the pages work out from them: labels, the datasheet's rows,
 // the quoted lists (buses, control modes, feedback, motor types) as words, and the links to the
 // actuators, robots and hands a source documents running on each. A driver built into an actuator
-// is the actuator's, not here. Nothing scores a driver: each number is a sourced value.
+// is the actuator's (actuator.driver, which names the driver record when the board is sold too). Nothing scores a driver: each number is a sourced value.
 import { driverRecords, shortVendor, actuators, type DriverRecord } from "./data";
 import { robots } from "./robots";
 import { headline, type Headline } from "./headline";
@@ -137,6 +137,20 @@ export const drivesOf = (d: Driver): DriveLink[] =>
 export const driversForActuator = (id: string) => drivers.filter((d) => d.drives?.some((x) => x.actuator === id));
 export const driversForRobot = (slug: string) => drivers.filter((d) => d.drives?.some((x) => x.robot === slug));
 export const driversForHand = (id: string) => drivers.filter((d) => d.drives?.some((x) => x.hand === id));
+/** the actuators whose own record names this driver (actuator.driver.id): built in, or the drive the maker names */
+export const actuatorsWithDriver = (id: string) => actuators.filter((a) => a.driver?.id === id);
+
+/** an actuator's driver as one datasheet value: the driver's name (linked) and whether it is built in */
+export const driverOfActuator = (a: (typeof actuators)[number]): { text: string; href?: string; integrated: boolean } | null => {
+  const x = a.driver;
+  if (!x) return null;
+  const d = x.id ? driverById(x.id) : undefined;
+  if (!d) return x.integrated ? { text: "built in", integrated: true } : null;
+  // the actuator's own maker's board needs no vendor name ("AK Series Driver Board AK60-4820-1C-A2")
+  const name = d.id.split("/")[0] === a.id.split("/")[0] ? driverModel(d) : driverName(d);
+  return { text: x.integrated ? `${name}, built in` : name, href: driverHref(d.id), integrated: x.integrated };
+};
+
 /** drivers a vendor makes */
 export const driversOf = (vendorSlug: string) => drivers.filter((d) => d.id.split("/")[0] === vendorSlug);
 

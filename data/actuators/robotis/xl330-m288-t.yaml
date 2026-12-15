@@ -9,6 +9,11 @@ transmission:
   source: en_robotis_com
   quote: Model Name XL330-M288-T ... Gear Type Spur
   note: ROBOTIS shop spec table.
+driver:
+  integrated: true
+  source: robotis_us_2
+  quote: Motor, gearbox, controller, driver, feedback, and network in one compact actuator. ... DYNAMIXEL XL330-M288-T
+  note: ROBOTIS US DYNAMIXEL-X series collection page 2 (paginated listing; model could move pages). The model's own shop and e-Manual pages do not say it.
 interfaces:
   - ttl
   - pwm
@@ -33,6 +38,10 @@ sources:
     url: https://www.generationrobots.com/en/403817-.html
     type: reseller
     retrieved: 2026-12-10
+  robotis_us_2:
+    url: https://robotis.us/collections/x-series?page=2
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   encoder_counts_per_rev:
     - value: 4096

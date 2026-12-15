@@ -6,6 +6,11 @@ variant: null
 class: integrated_rotary
 transmission:
   type: planetary
+driver:
+  integrated: true
+  source: mjbots_com
+  quote: "Open source motor driver and firmware with programming port and CAN bootloader: https://github.com/mjbots/moteus"
+  note: The servo's own driver runs moteus firmware; the page does not name which moteus board, so none is linked.
 interfaces: []
 sources:
   mjbots_com:

@@ -6,6 +6,11 @@ variant: 1:100
 class: integrated_rotary
 transmission:
   type: harmonic
+driver:
+  integrated: true
+  source: zeroerr_com_2
+  quote: eRob80I is a compact, powerful rotary actuator ... The integrated servo driver supports EtherCAT and CANopen
+  note: ZeroErr's eRob 80 I model page (new source)
 interfaces:
   - ethercat
 sources:
@@ -17,6 +22,10 @@ sources:
     url: https://www.zeroerr.com/rotary_actuators
     type: vendor
     retrieved: 2026-12-11
+  zeroerr_com_2:
+    url: https://www.zeroerr.com/rotary_actuators/erob80i
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   rated_torque_nm:
     - value: 31

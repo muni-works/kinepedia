@@ -6,6 +6,11 @@ variant: null
 class: integrated_rotary
 transmission:
   type: harmonic
+driver:
+  integrated: true
+  source: openelab_io
+  quote: The MyActuator RH-17-100-E is a 48V hollow harmonic joint actuator combining a frameless motor, 100:1 harmonic reducer , servo driver and dual absolute encoders.
+  note: OpenELAB RH-17-100-E page (N/B brake options); MyActuator vendor pages carry no driver wording.
 interfaces:
   - can
   - ethercat

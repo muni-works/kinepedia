@@ -6,6 +6,11 @@ variant: 1:100
 class: integrated_rotary
 transmission:
   type: harmonic
+driver:
+  integrated: true
+  source: zeroerr_com
+  quote: eRob110I is a compact, powerful rotary actuator ... The integrated servo driver supports EtherCAT and CANopen
+  note: ZeroErr's eRob 110 I model page (new source)
 interfaces:
   - ethercat
 sources:
@@ -13,6 +18,10 @@ sources:
     url: https://rcdrone.top/products/zeroerr-erob-110-i-motor
     type: reseller
     retrieved: 2026-12-11
+  zeroerr_com:
+    url: https://www.zeroerr.com/rotary_actuators/erob110i
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   rated_torque_nm:
     - value: 87

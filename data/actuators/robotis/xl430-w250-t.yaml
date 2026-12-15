@@ -7,6 +7,11 @@ class: smart_servo
 transmission:
   type: unknown
   note: 'No page read gives the gear type: the e-Manual lists only gear material, and the en.robotis.com shop pages (which print "Gear Type") answered 503.'
+driver:
+  integrated: true
+  source: shop_global_robotis_com
+  quote: XL430-W250-T ... DYNAMIXEL is a robot exclusive smart actuator with fully integrated DC Motor + Controller + Driver + Sensor + Reduction Gear + Network in one DC servo module.
+  note: ROBOTIS global shop product page for this model.
 interfaces:
   - ttl
 sources:
@@ -18,6 +23,10 @@ sources:
     url: https://robotis.us/products/dynamixel-xl430-w250-t
     type: vendor
     retrieved: 2026-12-11
+  shop_global_robotis_com:
+    url: https://shop-global.robotis.com/shop/item.php?it_id=902-0135-000
+    type: vendor
+    retrieved: 2026-12-15
 specs:
   stall_torque_nm:
     - value: 1

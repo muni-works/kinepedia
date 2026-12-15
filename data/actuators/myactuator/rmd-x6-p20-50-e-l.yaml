@@ -6,12 +6,21 @@ variant: null
 class: integrated_rotary
 transmission:
   type: planetary
+driver:
+  integrated: true
+  source: openelab_io
+  quote: MyActuator RMD-X6-P20-50-E-L 48V Planetary Servo Actuator, 45 N·m Peak ... The 19.612:1 reduction, servo electronics and dual feedback are packaged in a 80 mm diameter body.
+  note: New source (OpenELAB). Says 'servo electronics' rather than 'driver'.
 interfaces: []
 sources:
   myactuator_com:
     url: https://www.myactuator.com/x6-50-l-details
     type: vendor
     retrieved: 2026-12-11
+  openelab_io:
+    url: https://openelab.io/products/myactuator-x6-50-l-actuator
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   outer_diameter_mm:
     - value: 80

@@ -6,6 +6,11 @@ variant: null
 class: integrated_rotary
 transmission:
   type: planetary
+driver:
+  integrated: true
+  source: openelab_io
+  quote: MyActuator-RMD-X12-P20-320-E is an integrated planetary servo actuator for high-torque research joints and larger rotary mechanisms. It combines a brushless motor, planetary reducer, servo drive and dual absolute encoder feedback
+  note: New source (OpenELAB X12-320 page).
 interfaces:
   - ethercat
   - can
@@ -19,6 +24,10 @@ sources:
     url: https://dings-motion.squarespace.com/s/MyActuator-2025-product-manual.pdf
     type: reseller
     retrieved: 2026-11-30
+  openelab_io:
+    url: https://openelab.io/products/myactuator-rmd-x12-p20-actuator
+    type: reseller
+    retrieved: 2026-12-15
 specs:
   gear_ratio:
     - value: 20

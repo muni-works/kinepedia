@@ -74,6 +74,49 @@
         }
       }
     },
+    "driver": {
+      "description": "The motor driver that runs this actuator, as a source names it: built in (integrated: true), a driver record (id), or both when the board built in is also sold on its own. Left out when no source says.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "integrated",
+        "source",
+        "quote"
+      ],
+      "properties": {
+        "integrated": {
+          "description": "true when the driver sits inside the actuator; false for a separate drive the maker names or recommends (then id is required).",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "A driver record under data/drivers/: <vendor-slug>/<model-slug>.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "source": {
+          "$ref": "#/definitions/sourceKey"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "if": {
+        "properties": {
+          "integrated": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "id"
+        ]
+      }
+    },
     "interfaces": {
       "type": "array",
       "uniqueItems": true,

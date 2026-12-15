@@ -11,6 +11,7 @@ The schema is `schema/actuator.schema.json`. This file says what the fields mean
 | `variant` | Version, winding or revision that separates this record from its siblings, e.g. `V3.0 KV80`. |
 | `class` | `integrated_rotary` (motor, gearbox, driver and encoder in one unit) or `smart_servo` (hobby-format bus servo). |
 | `transmission.type` | `planetary`, `harmonic`, `cycloidal`, `spur`, `direct`, `other`, or `unknown` when the vendor does not say. |
+| `driver` | The motor driver a source names for this actuator: `integrated` (`true` when it sits inside the actuator), `id` of a driver record under `data/drivers/` when the source names one, and `source`, `quote`, `note`. `integrated: false` needs an `id`: a separate drive the maker names. Left out when no source says. Set by `research/actuator-drivers.mjs`. |
 | `interfaces` | Control buses the vendor lists. |
 | `sources` | Pages the values were read from, keyed by a short local name. |
 | `specs` | Numeric claims, keyed by spec name. |
@@ -143,7 +144,7 @@ weekly drift job. Add a new quoted field to `claimsOf` there, or it is never re-
 
 | Record | Quoted fields |
 |---|---|
-| actuator | `specs.*`, `attributes.*`, `prices`, `transmission`, `used_in` |
+| actuator | `specs.*`, `attributes.*`, `prices`, `transmission`, `driver`, `used_in` |
 | robot | `specs.*`, `prices`, `availability`, `actuators`, `chips`, `sensors`, `models`, `software`, `hands` |
 | hand | `specs.*`, `attributes.*`, `prices`, `availability`, `drive`, `actuators`, `sensors` |
 | driver | `specs.*`, `attributes.*`, `prices`, `availability`, `interfaces`, `control`, `feedback`, `motors`, `drives` |
