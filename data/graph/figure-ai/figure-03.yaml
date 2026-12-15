@@ -1,0 +1,115 @@
+# What the Figure 03 is made of and who designs it, as Figure's own posts say. Figure names no
+# outside supplier, and says the robot is built at BotQ without saying where BotQ is, so the graph
+# has no `made_at` and the map stays empty. See research/bom/figure-ai-figure-03/notes.md.
+schema_version: 0
+robot: figure-ai/figure-03
+sources:
+  figure_03_intro:
+    title: Introducing Figure 03 (Figure news)
+    url: https://www.figure.ai/news/introducing-figure-03
+    type: maker
+    retrieved: 2026-12-15
+  figure_03_battery:
+    title: F.03 Battery Development (Figure news)
+    url: https://www.figure.ai/news/f-03-battery-development
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: figure
+    kind: org
+    name: Figure
+    vendor: figure-ai
+
+  # joints
+  - id: actuators
+    kind: component
+    group: joints
+    name: Actuators
+
+  # power
+  - id: battery-pack
+    kind: component
+    group: power
+    name: Battery system
+
+  # computing
+  - id: electronics
+    kind: component
+    group: computing
+    name: Electronics
+
+  # sensing
+  - id: sensors
+    kind: component
+    group: sensing
+    name: Sensors
+  - id: tactile-sensor
+    kind: component
+    group: sensing
+    within: sensors
+    name: Tactile sensors
+
+  # body
+  - id: structure
+    kind: component
+    group: body
+    name: Structure
+
+edges:
+  # one sentence of the launch post names five modules; entered once for each
+  - from: actuators
+    relation: designed_by
+    to: figure
+    says: designed in-house
+    scope: model
+    source: figure_03_intro
+    at: Designed for Mass Manufacturing
+    quote: Figure chose to vertically integrate across many critical module builds including actuators, batteries, sensors, structures, and electronics, all of which were designed completely in-house.
+  - from: battery-pack
+    relation: designed_by
+    to: figure
+    says: designed in-house
+    scope: model
+    source: figure_03_intro
+    at: Designed for Mass Manufacturing
+    quote: Figure chose to vertically integrate across many critical module builds including actuators, batteries, sensors, structures, and electronics, all of which were designed completely in-house.
+  - from: battery-pack
+    relation: designed_by
+    to: figure
+    says: the battery system is engineered and made in-house at BotQ
+    scope: model
+    source: figure_03_battery
+    quote: we decided to engineer and manufacture the battery system in-house at BotQ
+  - from: sensors
+    relation: designed_by
+    to: figure
+    says: designed in-house
+    scope: model
+    source: figure_03_intro
+    at: Designed for Mass Manufacturing
+    quote: Figure chose to vertically integrate across many critical module builds including actuators, batteries, sensors, structures, and electronics, all of which were designed completely in-house.
+  - from: tactile-sensor
+    relation: designed_by
+    to: figure
+    says: Figure developed its own first-generation tactile sensor
+    scope: model
+    source: figure_03_intro
+    at: Designed for Helix
+    quote: This led to the internal development of our first-generation tactile sensor
+  - from: structure
+    relation: designed_by
+    to: figure
+    says: designed in-house
+    scope: model
+    source: figure_03_intro
+    at: Designed for Mass Manufacturing
+    quote: Figure chose to vertically integrate across many critical module builds including actuators, batteries, sensors, structures, and electronics, all of which were designed completely in-house.
+  - from: electronics
+    relation: designed_by
+    to: figure
+    says: designed in-house
+    scope: model
+    source: figure_03_intro
+    at: Designed for Mass Manufacturing
+    quote: Figure chose to vertically integrate across many critical module builds including actuators, batteries, sensors, structures, and electronics, all of which were designed completely in-house.
