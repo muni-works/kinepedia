@@ -3,7 +3,8 @@
 // step chart, one per currency whose lowest has moved, the headline's currency first. Each point
 // is a button; hover, focus or tap shows its date, price and the store that set it. A table under
 // each chart says the same for screen readers. Nothing is converted between currencies.
-// When the headline price never moved, one line: "Listed at $699 since 2026-11-30".
+// When the headline price never moved, one line: "Listed at $699 since 2026-11-30". A step where a
+// different listing became the lowest (one added or delisted) is marked as such, never as a price move.
 // The script only fills the readout; every point and label is rendered here.
 //   <PriceHistory kind="actuator" id={a.id} rec={a} />
 import { priceHistory, type Series } from "../../lib/price-history";
@@ -22,8 +23,11 @@ const now = lowestPrice(rec.prices);
 const day = (d: string) => Date.parse(`${d}T00:00:00Z`) / 86400000;
 
 // the one line: only when the log's lowest is the price the page shows, so the two never disagree
+// (dated from the last time the lowest changed, a listing swap included); when the headline's
+// currency is charted the chart says it instead
+const headLast = head?.steps.at(-1);
 const since =
-  now && head && head.steps.length === 1 && Math.round(head.steps[0].amount) === Math.round(now.amount) ? { price: money(now.amount, now.currency), date: head.steps[0].date } : null;
+  now && head && headLast && !series.includes(head) && Math.round(headLast.amount) === Math.round(now.amount) ? { price: money(now.amount, now.currency), date: headLast.date } : null;
 
 const chart = (s: Series) => {
   const t0 = day(s.steps[0].date);
@@ -43,6 +47,7 @@ const chart = (s: Series) => {
     currency: s.currency,
     d,
     was: money(first.amount, s.currency),
+    swaps: s.steps.some((p) => p.swap),
     now: money(last.amount, s.currency),
     hi: money(hi, s.currency),
     // back where it started: say how far it went in between
@@ -61,6 +66,7 @@ const chart = (s: Series) => {
       store: host(p.url),
       url: p.url,
       latest: i === s.steps.length - 1,
+      swap: p.swap,
     })),
   };
 };
@@ -82,7 +88,11 @@ const charts = series.map(chart);
         <figure class="k-dr fig" data-ph>
           <div class="head">
             <span>Lowest in {c.currency}</span>
-            {c.was === c.now ? (
+            {c.swaps ? (
+              <span class="k-dv">
+                {c.now} <small>now</small>
+              </span>
+            ) : c.was === c.now ? (
               <span class="k-dv">
                 {c.now} <small>{c.swing}</small>
               </span>
@@ -104,12 +114,12 @@ const charts = series.map(chart);
               {c.points.map((p) => (
                 <button
                   type="button"
-                  aria-label={`${p.price} from ${p.date}, ${p.store}`}
+                  aria-label={`${p.price} from ${p.date}, ${p.swap ? `lowest listing now ${p.store}` : p.store}`}
                   class:list={["pt", { latest: p.latest }]}
                   style={`left:${p.left}%;top:${p.top}%`}
                   data-price={p.price}
                   data-date={p.date}
-                  data-store={p.store}
+                  data-store={p.swap ? `lowest listing now ${p.store}` : p.store}
                 />
               ))}
             </div>
@@ -135,7 +145,7 @@ const charts = series.map(chart);
                 <tr>
                   <td>{p.date}</td>
                   <td>{p.price}</td>
-                  <td>{p.store}</td>
+                  <td>{p.swap ? `${p.store} (lowest listing changed)` : p.store}</td>
                 </tr>
               ))}
             </tbody>

@@ -13,7 +13,9 @@ import { lowestPrice } from "./price";
 
 const snapshot = JSON.parse(pageUrls(snapshotRaw)) as Record<string, Record<string, { v: unknown; u: unknown }>>;
 
-export type Step = { date: string; amount: number; url: string };
+/** swap: the lowest moved because a different listing became the lowest (one added, one removed,
+ * or another listing's price crossed it), not because the same page changed its price */
+export type Step = { date: string; amount: number; url: string; swap: boolean };
 export type Series = {
   currency: string;
   /** one step per change of the lowest price; the first is when it was first on record */
@@ -22,7 +24,8 @@ export type Series = {
   end: string;
 };
 export type History = {
-  /** the headline's currency first (lib/price lowestPrice), then the others whose lowest moved */
+  /** the headline's currency first (lib/price lowestPrice), then the others; only those where one
+   * listing changed its own price at least once, so a chart never shows a listing swap alone as a move */
   series: Series[];
   /** the headline currency's series, moved or not */
   head: Series | null;
@@ -86,7 +89,8 @@ export const priceHistory = (kind: Kind, id: string, rec: Rec): History => {
       // on a tie, the page that already held the lowest keeps it
       const held = steps.at(-1) && `prices[${steps.at(-1)!.url}]`;
       const path = held && now.get(held) === amount ? held : [...now].find(([, a]) => a === amount)![0];
-      steps.push({ date: day, amount, url: path.slice("prices[".length, -1) });
+      const url = path.slice("prices[".length, -1);
+      steps.push({ date: day, amount, url, swap: !!steps.length && steps.at(-1)!.url !== url });
     }
     if (!steps.length) continue;
     const ends = [...now.keys()].map((p) => read.get(key(p.slice("prices[".length, -1)))).filter((d): d is string => !!d);
@@ -97,6 +101,6 @@ export const priceHistory = (kind: Kind, id: string, rec: Rec): History => {
   const headSeries = series.find((s) => s.currency === head) ?? null;
   return {
     head: headSeries,
-    series: [headSeries, ...series.filter((s) => s.currency !== head)].filter((s): s is Series => !!s && s.steps.length > 1),
+    series: [headSeries, ...series.filter((s) => s.currency !== head)].filter((s): s is Series => !!s && s.steps.some((p, i) => i > 0 && !p.swap)),
   };
 };
