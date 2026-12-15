@@ -1,0 +1,116 @@
+# What the EngineAI T800 is made of, who designs and supplies its parts, and where it is built, as
+# EngineAI's own docs and news say. The robot's on-board parts stay in data/robots/engineai/t800.yaml;
+# a component here points at them with `parts`. See research/bom/engineai-t800/notes.md.
+schema_version: 0
+robot: engineai/t800
+sources:
+  engineai_t800_specs:
+    title: T800 open-platform docs, 2. Robot specifications and electrical interfaces
+    url: https://engineai.com.cn/open/docs/t800/05/02?entry=docs
+    type: maker
+    retrieved: 2026-12-15
+  engineai_t800_sensors:
+    title: T800 open-platform docs, 4. T800 sensor configuration
+    url: https://engineai.com.cn/open/docs/t800/05/04?entry=docs
+    type: maker
+    retrieved: 2026-12-15
+  engineai_t800_joints:
+    title: T800 open-platform docs, 5. Joint motors
+    url: https://engineai.com.cn/open/docs/t800/05/05?entry=docs
+    type: maker
+    retrieved: 2026-12-15
+  engineai_news_honghualing:
+    title: EngineAI news, Honghualing manufacturing base opens and the first T800s roll off the line
+    url: https://www.engineai.com.cn/about-news-media/59.html
+    type: maker
+    published: 2026-05-22
+    retrieved: 2026-12-15
+
+nodes:
+  - id: engineai
+    kind: org
+    name: EngineAI
+    vendor: engineai
+    place: Shenzhen, China
+    place_source:
+      url: https://en.engineai.com.cn/about-us.html
+      quote: was founded in October 2023 and is headquartered in Shenzhen, China
+      retrieved: 2026-12-15
+  - id: nvidia
+    kind: org
+    name: NVIDIA
+  - id: honghualing-base
+    kind: facility
+    name: EngineAI intelligent manufacturing base, Honghualing
+    place: Shenzhen, China
+    use: parts assembly and test, final assembly, end-of-line test
+
+  # joints
+  - id: joint-motor
+    kind: component
+    group: joints
+    name: Joint motors
+
+  # computing
+  - id: compute
+    kind: component
+    group: computing
+    name: Computers
+    parts: [ chips/cpu, chips/jetson-orin-nx, chips/jetson-agx-orin ]
+
+  # sensing
+  - id: head-camera
+    kind: component
+    group: sensing
+    name: Head lidar camera
+  - id: imu
+    kind: component
+    group: sensing
+    name: Inertial measurement unit
+
+edges:
+  # ---- where it is built
+  - from: robot
+    relation: made_at
+    to: honghualing-base
+    says: the Honghualing base in Shenzhen opened and the first T800s came off its line
+    scope: model
+    source: engineai_news_honghualing
+    quote: 众擎智能制造 （深圳红花岭）基地正式启用 ， 众擎机器人迈向万台级规模化交付能力新征程 ， 首批T800人形机器人顺利下线
+    note: the same article says a second base, in Zhengzhou, is only planned
+
+  # ---- joints
+  - from: joint-motor
+    relation: designed_by
+    to: engineai
+    says: the joint motors are EngineAI's own Q-series servo motors
+    scope: model
+    source: engineai_t800_joints
+    quote: T800关节电机系统采用了众擎自研的Q系列高性能伺服电机
+
+  # ---- computing
+  - from: compute
+    relation: supplied_by
+    to: nvidia
+    says: the high-compute module is an NVIDIA Jetson AGX Orin 64GB
+    scope: model
+    source: engineai_t800_specs
+    quote: 高算力模组 ... NVIDIA Jetson AGX Orin 64GB
+
+  # ---- sensing
+  - from: robot
+    relation: contains
+    to: head-camera
+    says: the head carries an Odin2 camera
+    scope: model
+    source: engineai_t800_sensors
+    quote: 头部搭载Odin2相机
+    note: the docs name the product, not its maker
+  - from: robot
+    relation: contains
+    to: imu
+    says: an IMU module, part YIS320-E11 (UART) or YIS320-E30 (USB)
+    scope: model
+    source: engineai_t800_sensors
+    quote: UART对应货号YIS320-E11，USB对应YIS320-E30
+    note: the same table gives its output protocol as "Yesense私有协议"; no sentence names the module's maker, so no supplier is entered

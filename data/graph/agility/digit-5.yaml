@@ -1,0 +1,94 @@
+# What the Agility Digit 5 is made of, who designs each part, who supplies it and where it is built.
+# The robot's actuators stay in data/robots/agility/digit-5.yaml. Agility is the only maker here
+# with a securities filing (its S-1/A, Nasdaq: AGLT); the rest is Agility's own newsroom.
+# See docs/graph.md and research/bom/agility-digit-5/notes.md for the reading notes.
+schema_version: 0
+robot: agility/digit-5
+sources:
+  agility_s1a:
+    title: Agility Robotics, Inc., Form S-1/A registration statement (SEC)
+    url: https://www.sec.gov/Archives/edgar/data/2074973/000121390026120842/ea0312344-s1a1_agility.htm
+    type: filing
+    published: 2026-11-16
+    retrieved: 2026-12-15
+  agility_digit5_unveil:
+    title: "Agility Unveils Digit 5 Humanoid Robot Built for Cooperatively Safe Work at Scale (Agility newsroom)"
+    url: https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale
+    type: maker
+    published: 2026-09-15
+    retrieved: 2026-12-15
+  agility_nyobolt:
+    title: "Agility Robotics Selects Nyobolt as its Ultra-Fast Charging Battery Technology Partner for Digit 5 (Agility newsroom)"
+    url: https://www.agilityrobotics.com/content/agility-robotics-selects-nyobolt-as-its-ultra-fast-charging-battery-technology-partner-for-digit-5
+    type: maker
+    published: 2026-10-15
+    retrieved: 2026-12-15
+  agility_nvidia_igx:
+    title: "Agility Robotics Expands NVIDIA Collaboration as it Prepares Digit 5 for Commercial Scale (Agility newsroom)"
+    url: https://www.agilityrobotics.com/content/agility-robotics-expands-nvidia-collaboration-as-it-prepares-digit-5-for-commercial-scale
+    type: maker
+    published: 2026-10-22
+    retrieved: 2026-12-15
+
+nodes:
+  - id: nvidia
+    kind: org
+    name: NVIDIA
+  - id: nyobolt
+    kind: org
+    name: Nyobolt
+  - id: robofab
+    kind: facility
+    name: RoboFab
+    place: Salem, Oregon, United States
+    use: assembly
+
+  # power
+  - id: battery-pack
+    kind: component
+    group: power
+    name: Battery system
+
+  # computing
+  - id: compute
+    kind: component
+    group: computing
+    name: Onboard compute
+
+edges:
+  # ---- where it is built
+  - from: robot
+    relation: made_at
+    to: robofab
+    says: Digit is assembled at RoboFab, Agility's 70,000 sq ft plant in Salem, Oregon
+    scope: line
+    source: agility_digit5_unveil
+    quote: Digit is assembled at RoboFab Ⓡ , Agility's 70,000-square-foot facility in Salem, Oregon
+  - from: robot
+    relation: made_at
+    to: robofab
+    says: Agility's primary manufacturing facility is RoboFab in Salem, Oregon
+    scope: company
+    source: agility_s1a
+    at: Facilities
+    quote: Agility’s headquarters and primary manufacturing facility are located in Salem, Oregon, where RoboFab serves as the Company’s purpose-built humanoid manufacturing facility.
+
+  # ---- power
+  - from: battery-pack
+    relation: designed_by
+    to: nyobolt
+    says: Nyobolt is Agility's battery technology provider, chosen for Digit 5
+    scope: model
+    source: agility_nyobolt
+    quote: Nyobolt , a pioneer of high-power, ultra-fast charging solutions, is the technology provider to Agility.
+    note: the release's title names it Agility's "Ultra-Fast Charging Battery Technology Partner for Digit 5"; Digit 5 with Nyobolt's battery technology is expected from early access, first half of 2027. It says technology provider, not who makes the packs
+
+  # ---- computing
+  - from: compute
+    relation: supplied_by
+    to: nvidia
+    says: Digit 5's onboard compute is to standardize on NVIDIA IGX Thor modules
+    scope: model
+    source: agility_nvidia_igx
+    quote: The new architecture will unify Digit 5’s onboard compute by standardizing on NVIDIA IGX Thor modules.
+    note: an announcement of what Digit 5 will use, ahead of its general availability

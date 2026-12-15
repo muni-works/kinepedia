@@ -1,0 +1,109 @@
+# What the Booster T2 is made of and who supplies its parts, as Booster's own pages name them.
+# The robot's on-board parts stay in data/robots/booster/t2.yaml; a component here points at them
+# with `parts`. Booster files nothing public and names no plant, so the graph has no `made_at`.
+# See docs/graph.md and research/bom/booster-t2/notes.md for the reading notes.
+schema_version: 0
+robot: booster/t2
+sources:
+  booster_about:
+    title: Booster Robotics, About us (company history)
+    url: https://www.booster.tech/about-us/
+    type: maker
+    retrieved: 2026-12-15
+  booster_t2_effectors:
+    title: T2 product manual, Gripper and dexterous hand
+    url: https://docs.booster.tech/docs/product-manual/t2/advanced-features/gripper-dexterous-hand/
+    type: maker
+    retrieved: 2026-12-15
+
+nodes:
+  - id: nvidia
+    kind: org
+    name: NVIDIA
+  - id: inspire
+    kind: org
+    name: Inspire Robots
+    place: Beijing, China
+    place_source:
+      url: https://inspire-robots.com/about%20us/contactus/
+      quote: 北京因时科技股份有限公司创立于2016年，公司总部位于北京石景山
+      retrieved: 2026-12-09
+  - id: brainco
+    kind: org
+    name: BrainCo
+    place: Hangzhou, China
+    place_source:
+      url: https://www.brainco-hz.com/#/company/contact
+      quote: 浙江强脑科技有限公司 地址： ... 杭州市余杭区人工智能小镇1号楼 201
+      retrieved: 2026-12-09
+  - id: wuji
+    kind: org
+    name: WUJI TECH
+
+  # computing
+  - id: compute
+    kind: component
+    group: computing
+    name: Computers
+    parts: [ chips/cpu, chips/jetson-thor ]
+
+  # sensing
+  - id: lidar
+    kind: component
+    group: sensing
+    name: Lidar
+    parts: [ sensors/hesai-jt128 ]
+    note: optional
+  - id: camera
+    kind: component
+    group: sensing
+    name: Cameras
+    parts: [ sensors/depth-camera, sensors/oak-1-w ]
+
+  # body
+  - id: hand
+    kind: component
+    group: body
+    name: Grippers and dexterous hands
+    note: optional
+
+edges:
+  # ---- computing
+  - from: compute
+    relation: supplied_by
+    to: nvidia
+    says: the Professional Edition runs on NVIDIA Thor
+    scope: model
+    source: booster_about
+    at: Company History, 2026
+    quote: The Professional Edition is powered by NVIDIA Thor, delivering 2,070 TFLOPS of on-device compute.
+
+  # ---- body
+  - from: robot
+    relation: contains
+    to: hand
+    says: optional end effectors are fitted and tested at the factory
+    scope: model
+    source: booster_t2_effectors
+    quote: Optional T2 end effectors are installed, wired, configured, and factory-tested at the factory.
+  - from: hand
+    relation: supplied_by
+    to: inspire
+    says: Inspire's EG2-5C servo electric gripper, an option
+    scope: model
+    source: booster_t2_effectors
+    quote: The EG2-5C from Inspire Robots is a lightweight servo electric two-finger gripper
+  - from: hand
+    relation: supplied_by
+    to: brainco
+    says: BrainCo's Revo 2 and Revo 3 dexterous hands, options
+    scope: model
+    source: booster_t2_effectors
+    quote: BrainCo bionic dexterous hands Revo 2 and Revo 3
+  - from: hand
+    relation: supplied_by
+    to: wuji
+    says: WUJI TECH's Wuji Hand 2 dexterous hand, an option
+    scope: model
+    source: booster_t2_effectors
+    quote: Wuji Hand 2 is WUJI TECH's biomimetic dexterous hand with 20 active degrees of freedom
