@@ -1,115 +1,295 @@
 ---
-// Price history: one row per store page whose price changed, with a step line from the first
-// price on record to the last day it was read (lib/price-history, from the change log). Each
-// store in its own currency; nothing is converted. Draws nothing until a price has moved.
-//   <PriceHistory kind="actuator" id={a.id} sources={a.sources} />
-import { priceHistory } from "../../lib/price-history";
-import { money } from "../../lib/price";
+// Price history (lib/price-history, from the change log): the lowest price in each currency as a
+// step chart, one per currency whose lowest has moved, the headline's currency first. Each point
+// is a button; hover, focus or tap shows its date, price and the store that set it. A table under
+// each chart says the same for screen readers. Nothing is converted between currencies.
+// When the headline price never moved, one line: "Listed at $699 since 2026-11-30".
+// The script only fills the readout; every point and label is rendered here.
+//   <PriceHistory kind="actuator" id={a.id} rec={a} />
+import { priceHistory, type Series } from "../../lib/price-history";
+import { lowestPrice, money } from "../../lib/price";
 import { host } from "../../lib/product";
 import type { Kind } from "../../lib/changes";
 
 interface Props {
   kind: Kind;
   id: string;
-  sources: Record<string, { url: string; retrieved: string }>;
+  rec: Parameters<typeof priceHistory>[2];
 }
-const { kind, id, sources } = Astro.props;
-const W = 132;
-const H = 28;
+const { kind, id, rec } = Astro.props;
+const { series, head } = priceHistory(kind, id, rec);
+const now = lowestPrice(rec.prices);
 const day = (d: string) => Date.parse(`${d}T00:00:00Z`) / 86400000;
 
-const rows = priceHistory(kind, id, sources).map((s) => {
+// the one line: only when the log's lowest is the price the page shows, so the two never disagree
+const since =
+  now && head && head.steps.length === 1 && Math.round(head.steps[0].amount) === Math.round(now.amount) ? { price: money(now.amount, now.currency), date: head.steps[0].date } : null;
+
+const chart = (s: Series) => {
   const t0 = day(s.steps[0].date);
   const span = Math.max(1, day(s.end) - t0);
-  const lo = Math.min(...s.steps.map((p) => p.amount));
-  const hi = Math.max(...s.steps.map((p) => p.amount));
-  const x = (d: string) => 2 + ((day(d) - t0) / span) * (W - 4);
-  const y = (a: number) => (hi === lo ? H / 2 : 3 + (1 - (a - lo) / (hi - lo)) * (H - 6));
-  // a step line: across at the old price, then up or down at the day it changed
+  const amounts = s.steps.map((p) => p.amount);
+  const lo = Math.min(...amounts);
+  const hi = Math.max(...amounts);
+  // x and y in percent of the plot; the line keeps 12% clear above and below
+  const x = (d: string) => ((day(d) - t0) / span) * 100;
+  const y = (a: number) => (hi === lo ? 50 : 12 + (1 - (a - lo) / (hi - lo)) * 76);
   let d = `M${x(s.steps[0].date)} ${y(s.steps[0].amount)}`;
   for (const p of s.steps.slice(1)) d += ` H${x(p.date)} V${y(p.amount)}`;
   d += ` H${x(s.end)}`;
   const first = s.steps[0];
   const last = s.steps.at(-1)!;
   return {
-    url: s.url,
-    store: host(s.url),
+    currency: s.currency,
     d,
-    dots: s.steps.map((p) => ({ cx: x(p.date), cy: y(p.amount) })),
-    endX: x(s.end),
-    endY: y(last.amount),
     was: money(first.amount, s.currency),
     now: money(last.amount, s.currency),
-    up: last.amount > first.amount,
-    label: `${host(s.url)}: ${s.steps.map((p) => `${money(p.amount, s.currency)} from ${p.date}`).join(", ")}; last read ${s.end}${s.several ? " (lowest of several prices on the page)" : ""}`,
-    span: `${first.date} to ${s.end}`,
-    several: s.several,
+    hi: money(hi, s.currency),
+    // back where it started: say how far it went in between
+    swing: lo < last.amount ? `low ${money(lo, s.currency)}` : `high ${money(hi, s.currency)}`,
+    lo: money(lo, s.currency),
+    yHi: y(hi),
+    yLo: y(lo),
+    from: first.date,
+    end: s.end,
+    // the last point sits at the right edge only when nothing was read after it
+    points: s.steps.map((p, i) => ({
+      left: x(p.date),
+      top: y(p.amount),
+      price: money(p.amount, s.currency),
+      date: p.date,
+      store: host(p.url),
+      url: p.url,
+      latest: i === s.steps.length - 1,
+    })),
   };
-});
+};
+const charts = series.map(chart);
 ---
 
 {
-  rows.length > 0 && (
-    <div class="k-panel">
+  (charts.length > 0 || since) && (
+    <div class="k-panel ph">
       <div class="k-bar">Price history</div>
-      {rows.map((r) => (
-        <div class="k-dr ph-row">
+      {since && (
+        <p class="k-dr one">
           <span>
-            <a class="k-a" href={r.url} rel="noopener nofollow">
-              {r.store}
-            </a>
-            <span class="sub">
-              {r.span}
-              {r.several && " · lowest on the page"}
-            </span>
-            <svg class="spark" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={r.label}>
-            <title>{r.label}</title>
-            <path d={r.d} fill="none" />
-            {r.dots.map((p) => (
-              <circle cx={p.cx} cy={p.cy} r="2" />
-            ))}
-            <circle class="end" cx={r.endX} cy={r.endY} r="2.5" />
-          </svg>
+            Listed at <b>{since.price}</b> since <span class="date">{since.date}</span>
           </span>
-          <span class="k-dv now">
-            <span class="was">{r.was}</span> → {r.now}
-          </span>
-        </div>
+        </p>
+      )}
+      {charts.map((c) => (
+        <figure class="k-dr fig" data-ph>
+          <div class="head">
+            <span>Lowest in {c.currency}</span>
+            {c.was === c.now ? (
+              <span class="k-dv">
+                {c.now} <small>{c.swing}</small>
+              </span>
+            ) : (
+              <span class="k-dv">
+                <span class="was">{c.was}</span> → {c.now}
+              </span>
+            )}
+          </div>
+          <div class="plot">
+            <span class="y" aria-hidden="true" style={`top:${c.yHi}%`}>{c.hi}</span>
+            {c.hi !== c.lo && <span class="y" aria-hidden="true" style={`top:${c.yLo}%`}>{c.lo}</span>}
+            <div class="area">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <line class="grid" x1="0" x2="100" y1={c.yHi} y2={c.yHi} />
+                {c.hi !== c.lo && <line class="grid" x1="0" x2="100" y1={c.yLo} y2={c.yLo} />}
+                <path d={c.d} />
+              </svg>
+              {c.points.map((p) => (
+                <button
+                  type="button"
+                  aria-label={`${p.price} from ${p.date}, ${p.store}`}
+                  class:list={["pt", { latest: p.latest }]}
+                  style={`left:${p.left}%;top:${p.top}%`}
+                  data-price={p.price}
+                  data-date={p.date}
+                  data-store={p.store}
+                />
+              ))}
+            </div>
+          </div>
+          <div class="x" aria-hidden="true">
+            <span>{c.from}</span>
+            <span>read {c.end}</span>
+          </div>
+          <div class="out" aria-hidden="true" data-idle="Tap or hover a point for its date and store.">
+            Tap or hover a point for its date and store.
+          </div>
+          <table class="sr">
+            <caption>Lowest price in {c.currency}, by the day it changed</caption>
+            <thead>
+              <tr>
+                <th scope="col">From</th>
+                <th scope="col">Price</th>
+                <th scope="col">Store</th>
+              </tr>
+            </thead>
+            <tbody>
+              {c.points.map((p) => (
+                <tr>
+                  <td>{p.date}</td>
+                  <td>{p.price}</td>
+                  <td>{p.store}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Last read {c.end}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </figure>
       ))}
     </div>
   )
 }
 
 <style>
-  .ph-row a {
-    text-decoration: none;
+  .one b {
+    font: 600 14px/20px var(--mono);
   }
-  .sub {
+  .date {
+    font: 400 13px/20px var(--mono);
+  }
+  .fig {
     display: block;
-    font: 400 11px/16px var(--mono);
-    color: var(--label);
+    margin: 0;
+    padding: 8px 12px 10px;
   }
-  .spark {
-    display: block;
-    margin-top: 4px;
-  }
-  .now {
-    white-space: nowrap;
-  }
-  .spark path {
-    stroke: var(--text);
-    stroke-width: 1.25;
-  }
-  .spark circle {
-    fill: var(--text);
-  }
-  .spark circle.end {
-    fill: var(--surface);
-    stroke: var(--text);
-    stroke-width: 1.25;
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 16px;
   }
   .was {
     color: var(--label);
     text-decoration: line-through;
   }
+  /* the plot: price labels in a left gutter, the line and its points to the right */
+  .plot {
+    position: relative;
+    height: 76px;
+    margin-top: 8px;
+    padding-left: 52px;
+  }
+  .y {
+    position: absolute;
+    left: 0;
+    width: 46px;
+    transform: translateY(-50%);
+    text-align: right;
+    font: 400 11px/14px var(--mono);
+    color: var(--label);
+  }
+  .area {
+    position: relative;
+    height: 100%;
+    margin-right: 6px;
+    border-left: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .area svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .area path {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .grid {
+    stroke: var(--line);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+    vector-effect: non-scaling-stroke;
+  }
+  /* a point: a small ink square, hollow for the price today; a larger hit area around it */
+  .pt {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .pt::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    background: var(--text);
+    border: 1.5px solid var(--text);
+  }
+  .pt.latest::after {
+    background: var(--surface);
+  }
+  .pt:hover::after,
+  .pt.pick::after {
+    background: var(--sel);
+    border-color: var(--sel);
+  }
+  .pt:focus-visible {
+    outline: 2px solid var(--sel);
+    outline-offset: -3px;
+  }
+  .x {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 6px 0 52px;
+    font: 400 11px/14px var(--mono);
+    color: var(--label);
+  }
+  .out {
+    min-height: 20px;
+    margin-top: 8px;
+    font: 400 12px/18px var(--mono);
+    color: var(--label);
+  }
+  .out b {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 </style>
+
+<script>
+  // fill the readout from the point under the pointer or the finger; the table carries the same for screen readers
+  document.querySelectorAll<HTMLElement>("[data-ph]").forEach((fig) => {
+    const out = fig.querySelector<HTMLElement>(".out")!;
+    const pts = [...fig.querySelectorAll<HTMLButtonElement>(".pt")];
+    const show = (p: HTMLButtonElement | null) => {
+      pts.forEach((x) => x.classList.toggle("pick", x === p));
+      if (!p) return void (out.textContent = out.dataset.idle ?? "");
+      const b = document.createElement("b");
+      b.textContent = p.dataset.price ?? "";
+      out.replaceChildren(b, ` from ${p.dataset.date} · ${p.dataset.store}`);
+    };
+    pts.forEach((p) => {
+      p.addEventListener("mouseenter", () => show(p));
+      p.addEventListener("focus", () => show(p));
+      p.addEventListener("click", () => show(p));
+    });
+    fig.querySelector(".area")!.addEventListener("mouseleave", () => fig.contains(document.activeElement) || show(null));
+    fig.addEventListener("focusout", (e) => fig.contains(e.relatedTarget as Node) || show(null));
+  });
+</script>

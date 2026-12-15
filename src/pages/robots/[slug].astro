@@ -252,7 +252,7 @@ const robotLd = {
       ) : null
     }
     <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
-    <PriceHistory kind="robot" id={rec.id} sources={rec.sources} />
+    <PriceHistory kind="robot" id={rec.id} rec={rec} />
     <LinkPanel title="Downloads" rows={downloads} />
     {
       drivenBy.length > 0 && (
