@@ -13,9 +13,7 @@ prospectus (上会稿, 2026-07-15).
   is an option fitted before shipment (contains). p. 14, 2.5 Hand accessories: "compatible with the
   OYMotion dexterous hand, the Linker dexterous hand, or the DH gripper"; Appendix C names them
   OYMotion (ROH-A001), LinkerBot (Linker Hand O6), DH-Robotics (AG-160-95): supplied_by, options.
-  The guide says "compatible", the weakest wording entered. p. 6 and 4.5.2: "the manufacturer's
-  chassis user manual" / "Chassis Mapping Guide": chassis bought_in, maker unnamed. Not joined to
-  the prospectus's 底盘采用外购定制方案 (that project is not named Atom-W).
+  The guide says "compatible", the weakest wording entered, and `says` keeps that word.
 
 ## Left out, and why
 
@@ -34,3 +32,6 @@ prospectus (上会稿, 2026-07-15).
 - SZSE 互动易 (越疆): 信维通信 "战略合作意向" (cooperation intent, not supply); 力源信息 lists 越疆
   among customers with no part. SSE e互动: nothing.
 - GitHub dobot_atom_urdf models a dh_robotics_ag95 gripper: a code identifier, not a sentence.
+- User guide p. 6 and 4.5.2: "the manufacturer's chassis user manual" / "Chassis Mapping Guide".
+  Suggests an outside chassis maker but never says bought (no 外购 / "purchased"): not entered as
+  bought_in. Not joined to the prospectus's 底盘采用外购定制方案 either (not named Atom-W).

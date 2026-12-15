@@ -1,16 +1,11 @@
-# What the Galbot G1 computes on and which cameras its arms carry, as Galbot's own pages say, and
-# the producer's address its manual prints. See research/bom/galbot-g1/notes.md.
+# What the Galbot G1 computes on and which cameras its arms may carry, as Galbot's own pages say.
+# Galbot names no plant. See research/bom/galbot-g1/notes.md.
 schema_version: 0
 robot: galbot/g1
 sources:
   galbot_g1_page:
     title: Galbot G1 product page (specifications)
     url: https://www.galbot.com/g1
-    type: maker
-    retrieved: 2026-12-15
-  galbot_g1_manual:
-    title: Galbot G1 快速使用手册 (G1 quick-start manual), developer docs v2.2.4
-    url: https://developer.galbot.com/docs/g1/2.2.4/zh/g1
     type: maker
     retrieved: 2026-12-15
   galbot_sdk_set_config:
@@ -26,11 +21,6 @@ nodes:
   - id: realsense
     kind: org
     name: RealSense
-  - id: galbot-baoan
-    kind: facility
-    name: 深圳市宝安区西乡街道蓝色未来科技园二期4栋 (Galbot producer address, Bao'an, Shenzhen)
-    place: Shenzhen, China
-    use: the producer's address printed in the G1 manual
 
   # computing
   - id: compute
@@ -43,8 +33,7 @@ nodes:
   - id: arm-camera
     kind: component
     group: sensing
-    name: Wrist cameras
-    parts: [ sensors/depth-camera ]
+    name: Arm cameras
 
 edges:
   - from: compute
@@ -63,13 +52,4 @@ edges:
     source: galbot_sdk_set_config
     at: LEFT_ARM_CAMERA / RIGHT_ARM_CAMERA
     quote: 左右臂相机既可能装的是单目（monocular）相机，也可能是 RealSense 深度相机
-    note: '"the left and right arm cameras may be monocular cameras, or may be RealSense depth cameras": on some units only. That these are the spec table''s 腕部 深度相机 ×2 is our reading.'
-  - from: robot
-    relation: made_at
-    to: galbot-baoan
-    says: the producer's address in the G1 manual's warranty notice is in Bao'an District, Shenzhen
-    scope: line
-    source: galbot_g1_manual
-    at: GALBOT 机器人产品保修说明 (warranty notice)
-    quote: 生产者地址：深圳市宝安区西乡街道蚝业社区大铲湾蓝色未来科技园二期4栋1层、2层、3层
-    note: 生产者地址 means "producer address" (the English page, "Manufacturer Address"). The warranty notice covers all Galbot robot products; it does not call the address a plant.
+    note: '"the left and right arm cameras may be monocular cameras, or may be RealSense depth cameras": on some units only.'

@@ -1,5 +1,5 @@
 # Where Dobot's embodied robots, the Atom-W among them, are built, from Dobot's ChiNext prospectus,
-# and the hands and chassis the Atom-W user guide names. The guide names no chassis maker. See research/bom/dobot-atom-w/notes.md.
+# and the hands the Atom-W user guide says it is compatible with. See research/bom/dobot-atom-w/notes.md.
 schema_version: 0
 robot: dobot/atom-w
 sources:
@@ -38,10 +38,6 @@ nodes:
     group: body
     name: Dexterous hands and gripper
     note: optional
-  - id: chassis
-    kind: component
-    group: body
-    name: Wheeled chassis
 
 edges:
   - from: robot
@@ -64,7 +60,7 @@ edges:
   - from: hand
     relation: supplied_by
     to: oymotion
-    says: the guide lists OYMotion's dexterous hand (ROH-A001) among the Atom-W's hand options
+    says: the Atom-W's hand accessories are compatible with OYMotion's dexterous hand (ROH-A001)
     scope: model
     source: atom_w_user_guide
     at: p. 14, 2.5 Hand accessories
@@ -73,7 +69,7 @@ edges:
   - from: hand
     relation: supplied_by
     to: linkerbot
-    says: the guide lists LinkerBot's Linker Hand O6 among the Atom-W's hand options
+    says: the Atom-W's hand accessories are compatible with LinkerBot's Linker Hand O6
     scope: model
     source: atom_w_user_guide
     at: p. 56, Appendix C
@@ -82,17 +78,9 @@ edges:
   - from: hand
     relation: supplied_by
     to: dh-robotics
-    says: the guide lists DH-Robotics' AG-160-95 gripper among the Atom-W's hand options
+    says: the Atom-W's hand accessories are compatible with DH-Robotics' AG-160-95 gripper
     scope: model
     source: atom_w_user_guide
     at: p. 57, Appendix C
     quote: C.4 DH-Robotics gripper (AG-160-95)
     note: an appendix of end-flange dimensions; section 2.5 calls the hand accessories "compatible with ... the DH gripper"
-  - from: chassis
-    relation: bought_in
-    says: the chassis has a manufacturer of its own, with its own manual; Dobot does not name it
-    scope: model
-    source: atom_w_user_guide
-    at: p. 6, 2.2.2 Chassis (Model 1, large chassis, Touchscreen)
-    quote: For other detailed operations on the touchscreen, please refer to the manufacturer's chassis user manual.
-    note: section 4.5.2 likewise refers to "the manufacturer's Chassis Mapping Guide". The guide describes two chassis types and names no maker for either.
