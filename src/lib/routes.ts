@@ -55,6 +55,8 @@ export const DRIVERS = "/drivers/";
 /** gloves, leader arms, headsets and handheld grippers: how robots are driven and taught */
 export const TELEOP = "/teleop/";
 export const COMPARE = "/compare/";
+/** the build-a-robot parts bill: pick joints, drivers, hands, a computer and sensors; the address holds the build */
+export const BUILD = "/build/";
 /** the change log table; its Atom feed is CHANGES_FEED */
 export const CHANGES = "/changes/";
 export const CHANGES_FEED = "/changes.xml";

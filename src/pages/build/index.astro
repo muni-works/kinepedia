@@ -1,0 +1,579 @@
+---
+// Build a robot, priced part by part: joint groups (a count and an actuator each, and a motor
+// driver where wanted), hands, a computer and sensors, summed into a parts bill from the prices
+// the records hold (lib/build makes the slim lists the island reads). The address holds the build,
+// so a link shares it. It is a parts bill, not a robot's cost, and the page says so up top.
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import { buildActuators, buildDrivers, buildHands, buildChips, buildSensors, PRESETS } from "../../lib/build";
+import { ACTUATORS, DRIVERS, HANDS, partsHref, guideHref } from "../../lib/routes";
+
+const data = { a: buildActuators, d: buildDrivers, h: buildHands, c: buildChips, s: buildSensors };
+const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
+---
+
+<Base title="Price a robot's parts" description="Pick joints, actuators, motor drivers, hands, a computer and sensors, and add up their sourced prices into a parts bill you can share." edit="src/pages/build/index.astro">
+  <div class="bld">
+  <PageTitle title="Price a robot's parts" lede="Pick the joints, drivers, hands, computer and sensors, and the bill adds up the prices on the site. The link keeps your build." />
+
+  <p class="caveat">
+    This is a parts bill, not the cost of building a robot: no frame, wiring, batteries, power supply, fasteners, shipping, tax or labour. Each price is the lowest listing on the part's own page, as read on the date shown. A part with no public price shows a dot and isn't counted. Currencies are added up apart, never converted.
+  </p>
+
+  <nav class="presets" aria-label="Start from">
+    <span class="k-lbl">Start from</span>
+    {PRESETS.map((p) => <a class="k-btn" href={p.href} title={p.note}>{p.title}</a>)}
+    <a class="k-btn" href="/build/" data-clear>Empty</a>
+  </nav>
+  <p class="k-lbl preset-note" id="preset-note" hidden></p>
+  <script type="application/json" id="build-presets" set:html={JSON.stringify(PRESETS.map((p) => ({ href: p.href, note: p.note, robot: p.robot })))} />
+
+  <div class="build">
+    <form class="pick" id="build-form" onsubmit="return false">
+      <section class="k-panel">
+        <div class="k-bar"><span>Joints</span><span class="k-bar-note" id="joint-count"></span></div>
+        <div class="body">
+          <ol class="groups" id="groups"></ol>
+          <button type="button" class="k-btn" id="add-group">Add a joint group</button>
+          <p class="hint">A group is joints that share an actuator. A driver is only needed where the actuator has none built in; a listing that says it comes without one is marked. <a class="k-a" href={DRIVERS}>Drivers</a> aren't matched to actuators: check the bus and voltage on each page.</p>
+        </div>
+      </section>
+
+      <section class="k-panel">
+        <div class="k-bar">Hands</div>
+        <div class="body row">
+          <input class="k-in qty" id="hand-n" type="number" min="0" max="4" step="1" aria-label="How many hands" />
+          <span class="x">×</span>
+          <select class="k-sel" id="hand" aria-label="Hand or gripper"></select>
+        </div>
+      </section>
+
+      <section class="k-panel">
+        <div class="k-bar">Computer</div>
+        <div class="body">
+          <select class="k-sel" id="chip" aria-label="Computer"></select>
+        </div>
+      </section>
+
+      <section class="k-panel">
+        <div class="k-bar">Sensors</div>
+        <div class="body">
+          <ol class="groups" id="sensors"></ol>
+          <button type="button" class="k-btn" id="add-sensor">Add a sensor</button>
+          <p class="hint">Chips and sensors have no prices on the site yet, so they show a dot and a link to a store where one is on record.</p>
+        </div>
+      </section>
+    </form>
+
+    <section class="bill" aria-live="polite">
+      <div class="k-panel">
+        <div class="k-bar"><span>Parts bill</span><button type="button" class="copy" id="copy">Copy link</button></div>
+        <div class="k-table-wrap">
+          <table class="k-table">
+            <thead>
+              <tr>
+                <th class="l">Part</th>
+                <th>Qty</th>
+                <th>Each</th>
+                <th>Line</th>
+                <th class="l">Seller</th>
+                <th class="l when">Listed</th>
+              </tr>
+            </thead>
+            <tbody id="bill"></tbody>
+          </table>
+        </div>
+        <dl class="totals" id="totals"></dl>
+      </div>
+      <p class="hint">
+        Prices are from <a class="k-a" href={ACTUATORS}>actuators</a> ({priced(buildActuators)} of {buildActuators.length} priced), <a class="k-a" href={DRIVERS}>drivers</a> ({priced(buildDrivers)} of {buildDrivers.length}) and <a class="k-a" href={HANDS}>hands</a> ({priced(buildHands)} of {buildHands.length}). Mass and peak torque add up only what the records state. To size a joint first, see <a class="k-a" href={guideHref("choosing-an-actuator")}>choosing an actuator</a>; for computers and sensors, the <a class="k-a" href={partsHref("chips")}>chips</a> and <a class="k-a" href={partsHref("sensors")}>sensors</a> tables.
+      </p>
+    </section>
+  </div>
+  <script type="application/json" id="build-data" set:html={JSON.stringify(data)} />
+  </div>
+</Base>
+
+<style is:global>
+  /* global, under .bld: the island draws rows after load, and scoped styles would miss them */
+  .bld .caveat {
+    max-width: 760px;
+    margin: 18px 0 0;
+    padding: 10px 12px;
+    border-left: 2px solid var(--text);
+    font: 400 15px/23px var(--sans);
+    color: var(--text);
+  }
+  .bld .presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 24px 0 0;
+  }
+  .bld .presets .k-lbl {
+    margin-right: 4px;
+  }
+  .bld .preset-note {
+    margin: 8px 0 0;
+    max-width: 760px;
+  }
+  .bld .build {
+    display: grid;
+    grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin: 24px 0 64px;
+  }
+  @media (max-width: 920px) {
+    .bld .build {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .bld .pick {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .bld .body {
+    padding: 10px;
+  }
+  .bld .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bld .k-sel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 26px;
+  }
+  .bld .qty {
+    width: 56px;
+    flex: none;
+  }
+  .bld .x {
+    font: 500 12px/20px var(--mono);
+    color: var(--label);
+  }
+  .bld .groups {
+    list-style: none;
+    margin: 0 0 10px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .bld .groups:empty {
+    display: none;
+  }
+  .bld .groups li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .bld .groups li .row .k-in.name {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--sans);
+    font-size: 13px;
+  }
+  .bld .rm {
+    flex: none;
+    border: 0;
+    background: none;
+    padding: 0 4px;
+    font: 500 14px/24px var(--mono);
+    color: var(--label);
+    cursor: pointer;
+  }
+  .bld .rm:hover,
+  .bld .rm:focus-visible {
+    color: var(--sel);
+  }
+  .bld .needs {
+    margin: 0;
+    font: 400 12px/18px var(--mono);
+    color: var(--label);
+  }
+  .bld .hint {
+    margin: 10px 0 0;
+    font: 400 13px/20px var(--sans);
+    color: var(--label);
+  }
+  .bld .copy {
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    color: var(--bar-ink);
+    opacity: 0.75;
+    cursor: pointer;
+  }
+  .bld .copy:hover,
+  .bld .copy:focus-visible {
+    opacity: 1;
+    color: var(--sel);
+  }
+  .bld .bill tr.sec td {
+    padding-top: 12px;
+    text-align: left;
+    font: 600 11px/16px var(--mono);
+    color: var(--label);
+  }
+  .bld .bill td.part {
+    white-space: normal;
+    min-width: 180px;
+  }
+  .bld .bill td.part small,
+  .bld .bill td.seller small {
+    display: block;
+    font: 400 12px/16px var(--mono);
+    color: var(--label);
+  }
+  .bld .bill td.part .v {
+    font: 400 14px/20px var(--sans);
+    color: var(--label);
+  }
+  .bld .bill td.part a {
+    font: 500 14px/20px var(--sans);
+  }
+  .bld .bill td.seller {
+    white-space: normal;
+    min-width: 120px;
+  }
+  .bld .bill tr.empty td {
+    padding: 16px 9px;
+    text-align: left;
+    color: var(--label);
+  }
+  .bld .totals {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 12px 9px;
+    border-top: 1px solid var(--rule);
+    font: 400 13px/20px var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .bld .totals dt {
+    color: var(--label);
+  }
+  .bld .totals dd {
+    margin: 0;
+  }
+  .bld .totals dd b {
+    font: 600 20px/24px var(--mono);
+  }
+  .bld .totals dd small {
+    color: var(--label);
+    font-size: 12px;
+  }
+  @media (max-width: 600px) {
+    .bld .bill .when {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { actuatorHref, driverHref, handHref, partHref } from "../../lib/routes";
+  import { money } from "../../lib/price";
+
+  type P = { a: number; c: string; s: string; u: string; sp?: 1; r: string; x?: string; nd?: 1 };
+  type Item = { i: string; n: string; v: string; p?: P; m?: number; t?: number; ts?: 1; ax?: number; b?: { l: string; u: string } };
+  type Group = { n: number; a: string; d: string; l: string };
+  type State = { g: Group[]; h: { n: number; i: string }; c: string; s: { n: number; i: string }[] };
+
+  const D: Record<"a" | "d" | "h" | "c" | "s", Item[]> = JSON.parse(document.getElementById("build-data")!.textContent!);
+  const by = Object.fromEntries(Object.entries(D).map(([k, xs]) => [k, new Map(xs.map((x) => [x.i, x]))])) as Record<keyof typeof D, Map<string, Item>>;
+  const presets: { href: string; note: string; robot: { name: string; href: string } }[] = JSON.parse(document.getElementById("build-presets")!.textContent!);
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const DOT = '<span class="k-z">·</span>';
+  const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Number.isFinite(n) ? Math.round(n) : lo));
+
+  // ---------- the address ----------
+  const enc = (s: string) => encodeURIComponent(s).replace(/%2F/g, "/").replace(/%20/g, "+");
+  const read = (search: string): State => {
+    const q = new URLSearchParams(search);
+    // an id the records don't know is dropped, quietly
+    const ok = (k: keyof typeof D, id?: string) => (id && by[k].has(id) ? id : "");
+    const g = q.getAll("g").map((v) => {
+      const [n, a, d, ...l] = v.split("~");
+      return { n: clamp(parseInt(n), 1, 99), a: ok("a", a), d: ok("d", d), l: l.join("~") };
+    });
+    const [hn, hi] = (q.get("h") ?? "").split("~");
+    const s = q.getAll("s").map((v) => {
+      const [n, i] = v.split("~");
+      return { n: clamp(parseInt(n), 1, 20), i: ok("s", i) };
+    });
+    const empty = !g.length && !q.has("h") && !q.has("c") && !s.length;
+    return {
+      g: empty ? [{ n: 6, a: "", d: "", l: "" }] : g,
+      h: { n: ok("h", hi) ? clamp(parseInt(hn), 0, 4) : 0, i: ok("h", hi) },
+      c: ok("c", q.get("c") ?? ""),
+      s: s.filter((x) => x.i),
+    };
+  };
+  const write = (st: State) =>
+    [
+      ...st.g.map((g) => `g=${[g.n, g.a, g.d, g.l].map((x) => enc(String(x))).join("~")}`),
+      ...(st.h.i && st.h.n ? [`h=${st.h.n}~${enc(st.h.i)}`] : []),
+      ...(st.c ? [`c=${enc(st.c)}`] : []),
+      ...st.s.filter((s) => s.i).map((s) => `s=${s.n}~${enc(s.i)}`),
+    ].join("&");
+
+  let st = read(location.search);
+
+  // ---------- pickers ----------
+  const label = (x: Item) => `${x.n} · ${x.p ? money(x.p.a, x.p.c) : "no price"}`;
+  const options = (xs: Item[], none: string, picked: string) => {
+    const vendors = new Map<string, Item[]>();
+    for (const x of xs) vendors.set(x.v || "Other", [...(vendors.get(x.v || "Other") ?? []), x]);
+    return (
+      `<option value="">${esc(none)}</option>` +
+      [...vendors.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([v, ys]) => `<optgroup label="${esc(v)}">${ys.map((x) => `<option value="${esc(x.i)}"${x.i === picked ? " selected" : ""}>${esc(label(x))}</option>`).join("")}</optgroup>`)
+        .join("")
+    );
+  };
+
+  const groupsEl = document.getElementById("groups")!;
+  const sensorsEl = document.getElementById("sensors")!;
+  const handN = document.getElementById("hand-n") as HTMLInputElement;
+  const handSel = document.getElementById("hand") as HTMLSelectElement;
+  const chipSel = document.getElementById("chip") as HTMLSelectElement;
+
+  const drawGroups = () => {
+    groupsEl.innerHTML = st.g
+      .map((g, k) => {
+        const a = by.a.get(g.a);
+        const needs = a?.p?.nd ? `<p class="needs">${DOT} listed without a driver: “${esc(a.p.x ?? "")}”${g.d ? "" : ", pick one"}</p>` : "";
+        return `<li data-k="${k}">
+          <div class="row">
+            <input class="k-in qty" data-f="n" type="number" min="1" max="99" step="1" value="${g.n}" aria-label="How many joints" />
+            <span class="x">×</span>
+            <input class="k-in name" data-f="l" type="text" value="${esc(g.l)}" placeholder="where: hip, knee, wrist…" aria-label="Where these joints are" />
+            <button type="button" class="rm" data-rm="g" aria-label="Remove this group" title="Remove">×</button>
+          </div>
+          <select class="k-sel" data-f="a" aria-label="Actuator">${options(D.a, "Pick an actuator", g.a)}</select>
+          <select class="k-sel" data-f="d" aria-label="Motor driver">${options(D.d, "No separate driver (built in)", g.d)}</select>
+          ${needs}
+        </li>`;
+      })
+      .join("");
+  };
+  const drawSensors = () => {
+    sensorsEl.innerHTML = st.s
+      .map(
+        (s, k) => `<li data-k="${k}"><div class="row">
+          <input class="k-in qty" data-f="n" type="number" min="1" max="20" step="1" value="${s.n}" aria-label="How many" />
+          <span class="x">×</span>
+          <select class="k-sel" data-f="i" aria-label="Sensor">${options(D.s, "Pick a sensor", s.i)}</select>
+          <button type="button" class="rm" data-rm="s" aria-label="Remove this sensor" title="Remove">×</button>
+        </div></li>`,
+      )
+      .join("");
+  };
+  const drawPickers = () => {
+    drawGroups();
+    drawSensors();
+    handSel.innerHTML = options(D.h, "No hands", st.h.i);
+    handN.value = String(st.h.n);
+    chipSel.innerHTML = options(D.c, "No computer", st.c);
+  };
+
+  // ---------- the bill ----------
+  type Line = { kind: string; href: string; item: Item; qty: number; note?: string };
+  const lines = (): Line[] => [
+    ...st.g.flatMap((g): Line[] => {
+      const a = by.a.get(g.a);
+      return a ? [{ kind: "Joints", href: actuatorHref(a.i), item: a, qty: g.n, note: g.l }] : [];
+    }),
+    ...st.g.flatMap((g): Line[] => {
+      const d = by.d.get(g.d);
+      if (!d) return [];
+      // a multi-axis driver runs several joints
+      const axes = d.ax && d.ax > 1 ? d.ax : 1;
+      const a = by.a.get(g.a);
+      return [{ kind: "Drivers", href: driverHref(d.i), item: d, qty: Math.ceil(g.n / axes), note: [a ? `for ${a.n}${g.l ? `, ${g.l}` : ""}` : g.l, axes > 1 ? `${axes} axes each` : ""].filter(Boolean).join(" · ") }];
+    }),
+    ...(by.h.get(st.h.i) && st.h.n ? [{ kind: "Hands", href: handHref(st.h.i), item: by.h.get(st.h.i)!, qty: st.h.n }] : []),
+    ...(by.c.get(st.c) ? [{ kind: "Computer", href: partHref(st.c), item: by.c.get(st.c)!, qty: 1 }] : []),
+    ...st.s.flatMap((s): Line[] => (by.s.get(s.i) ? [{ kind: "Sensors", href: partHref(s.i), item: by.s.get(s.i)!, qty: s.n }] : [])),
+  ];
+
+  const billEl = document.getElementById("bill")!;
+  const totalsEl = document.getElementById("totals")!;
+  const jointEl = document.getElementById("joint-count")!;
+  const fmtN = (n: number, digits = 1) => n.toLocaleString("en-US", { maximumFractionDigits: digits, useGrouping: false });
+
+  const drawBill = () => {
+    const ls = lines();
+    const joints = st.g.reduce((s, g) => s + g.n, 0);
+    const picked = st.g.filter((g) => g.a).reduce((s, g) => s + g.n, 0);
+    jointEl.textContent = `${joints} joint${joints === 1 ? "" : "s"}`;
+
+    let kind = "";
+    const rows: string[] = [];
+    for (const l of ls) {
+      if (l.kind !== kind) rows.push(`<tr class="sec"><td colspan="6">${(kind = l.kind)}</td></tr>`);
+      const p = l.item.p;
+      const seller = p
+        ? `<a class="k-a" href="${esc(p.u)}" rel="noopener${p.sp ? " sponsored" : ""}">${esc(p.s)}&nbsp;↗</a>${p.x ? `<small class="k-lbl">${esc(p.x)}</small>` : ""}`
+        : l.item.b
+          ? `<a class="k-a" href="${esc(l.item.b.u)}" rel="noopener">${esc(l.item.b.l)}&nbsp;↗</a><small class="k-lbl">no price listed</small>`
+          : DOT;
+      rows.push(`<tr>
+        <td class="l part"><span class="v">${esc(l.item.v)}</span> <a href="${l.href}">${esc(l.item.n)}</a>${l.note ? `<small>${esc(l.note)}</small>` : ""}</td>
+        <td>${l.qty}</td>
+        <td>${p ? money(p.a, p.c) : DOT}</td>
+        <td>${p ? money(p.a * l.qty, p.c) : DOT}</td>
+        <td class="l seller">${seller}</td>
+        <td class="l when">${p ? esc(p.r) : DOT}</td>
+      </tr>`);
+    }
+    const unpickedGroups = st.g.filter((g) => !g.a);
+    if (unpickedGroups.length) {
+      const n = unpickedGroups.reduce((s, g) => s + g.n, 0);
+      rows.push(`<tr class="sec"><td colspan="6">No actuator picked</td></tr><tr><td class="l part">${unpickedGroups.map((g) => esc(g.l || "joints")).join(", ")}</td><td>${n}</td><td>${DOT}</td><td>${DOT}</td><td class="l">${DOT}</td><td class="l when">${DOT}</td></tr>`);
+    }
+    // a group whose listing comes without a driver and has none picked
+    const bare = st.g.filter((g) => by.a.get(g.a)?.p?.nd && !g.d);
+    if (bare.length) {
+      rows.push(`<tr class="sec"><td colspan="6">Drivers still to pick</td></tr>${bare.map((g) => `<tr><td class="l part">for ${esc(by.a.get(g.a)!.n)}${g.l ? `<small>${esc(g.l)}</small>` : ""}</td><td>${g.n}</td><td>${DOT}</td><td>${DOT}</td><td class="l">${DOT}</td><td class="l when">${DOT}</td></tr>`).join("")}`);
+    }
+    billEl.innerHTML = rows.length ? rows.join("") : `<tr class="empty"><td colspan="6">Nothing picked yet. Start from a preset above, or pick an actuator for a joint group.</td></tr>`;
+
+    // totals: each currency apart; mass and torque only where the records state them
+    const sums = new Map<string, number>();
+    for (const l of ls) if (l.item.p) sums.set(l.item.p.c, (sums.get(l.item.p.c) ?? 0) + l.item.p.a * l.qty);
+    const cur = [...sums.entries()].sort(([a], [b]) => Number(b === "USD") - Number(a === "USD"));
+    const unpriced = ls.filter((l) => !l.item.p).length + (unpickedGroups.length ? 1 : 0) + bare.length;
+    const pricedLines = ls.filter((l) => l.item.p).length;
+    const allLines = ls.length + (unpickedGroups.length ? 1 : 0) + bare.length;
+    const massLines = ls.filter((l) => l.item.m !== undefined);
+    const mass = massLines.reduce((s, l) => s + l.item.m! * l.qty, 0);
+    const jointLines = ls.filter((l) => l.kind === "Joints");
+    const torqued = jointLines.filter((l) => l.item.t !== undefined);
+    const torque = torqued.reduce((s, l) => s + l.item.t! * l.qty, 0);
+    const torqueJoints = torqued.reduce((s, l) => s + l.qty, 0);
+    const stall = torqued.some((l) => l.item.ts);
+
+    totalsEl.innerHTML = [
+      `<dt>Parts total</dt><dd>${cur.length ? cur.map(([c, a], k) => (k ? ` + ${money(a, c)}` : `<b>${money(a, c)}</b>`)).join("") : `<b>${DOT}</b>`}${cur.length > 1 ? ` <small>currencies not converted</small>` : ""}</dd>`,
+      `<dt>Priced</dt><dd>${pricedLines} of ${allLines} line${allLines === 1 ? "" : "s"}${unpriced ? ` <small>${unpriced} with no price, not counted</small>` : ""}</dd>`,
+      `<dt>Joints</dt><dd>${joints}${picked < joints ? ` <small>${joints - picked} with no actuator picked</small>` : ""}</dd>`,
+      `<dt>Mass of parts</dt><dd>${massLines.length ? `${fmtN(mass / 1000, 2)} kg` : DOT} <small>${massLines.length} of ${ls.length} line${ls.length === 1 ? "" : "s"} weighed</small></dd>`,
+      `<dt>Peak torque, summed</dt><dd>${torqued.length ? `${fmtN(torque, 0)} N·m` : DOT} <small>over ${torqueJoints} of ${joints} joints${stall ? "; stall torque where no peak is given" : ""}</small></dd>`,
+    ].join("");
+  };
+
+  // ---------- the preset's note, when the address is one ----------
+  const noteEl = document.getElementById("preset-note")!;
+  const drawNote = () => {
+    const p = presets.find((x) => x.href === location.pathname + location.search);
+    noteEl.hidden = !p;
+    if (p) noteEl.innerHTML = `${esc(p.note)} From the <a class="k-a" href="${p.robot.href}">${esc(p.robot.name)}</a> record.`;
+  };
+
+  const save = () => {
+    const q = write(st);
+    history.replaceState(null, "", q ? `?${q}` : location.pathname);
+    drawNote();
+    drawBill();
+  };
+
+  // ---------- events ----------
+  const form = document.getElementById("build-form")!;
+  form.addEventListener("input", (e) => {
+    const t = e.target as HTMLInputElement | HTMLSelectElement;
+    const li = t.closest<HTMLElement>("li[data-k]");
+    const f = t.dataset.f;
+    if (li && groupsEl.contains(li) && f) {
+      const g = st.g[+li.dataset.k!];
+      if (f === "n") g.n = clamp(parseInt(t.value), 1, 99);
+      else if (f === "l") g.l = t.value;
+      else if (f === "a" || f === "d") {
+        g[f] = t.value;
+        // the "listed without a driver" line follows the actuator and driver picked
+        const old = li.querySelector(".needs");
+        const a = by.a.get(g.a);
+        const html = a?.p?.nd ? `<p class="needs">${DOT} listed without a driver: “${esc(a.p.x ?? "")}”${g.d ? "" : ", pick one"}</p>` : "";
+        old?.remove();
+        if (html) li.insertAdjacentHTML("beforeend", html);
+      }
+    } else if (li && sensorsEl.contains(li) && f) {
+      const s = st.s[+li.dataset.k!];
+      if (f === "n") s.n = clamp(parseInt(t.value), 1, 20);
+      else s.i = t.value;
+    } else if (t === handSel) {
+      st.h.i = handSel.value;
+      if (st.h.i && !st.h.n) handN.value = String((st.h.n = 2));
+    } else if (t === handN) st.h.n = clamp(parseInt(handN.value), 0, 4);
+    else if (t === chipSel) st.c = chipSel.value;
+    save();
+  });
+  form.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
+    if (!b) return;
+    if (b.id === "add-group") {
+      st.g.push({ n: 1, a: "", d: "", l: "" });
+      drawGroups();
+      groupsEl.querySelector<HTMLInputElement>("li:last-child .name")?.focus();
+    } else if (b.id === "add-sensor") {
+      st.s.push({ n: 1, i: "" });
+      drawSensors();
+      sensorsEl.querySelector<HTMLSelectElement>("li:last-child select")?.focus();
+    } else if (b.dataset.rm) {
+      const k = +b.closest<HTMLElement>("li")!.dataset.k!;
+      if (b.dataset.rm === "g") {
+        st.g.splice(k, 1);
+        drawGroups();
+      } else {
+        st.s.splice(k, 1);
+        drawSensors();
+      }
+    } else return;
+    save();
+  });
+
+  // presets and "empty" load in place, so the back button and a shared link both work
+  document.querySelector(".presets")!.addEventListener("click", (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const url = new URL(a.href);
+    history.pushState(null, "", url.pathname + url.search);
+    st = read(url.search);
+    drawPickers();
+    drawNote();
+    drawBill();
+  });
+  addEventListener("popstate", () => {
+    st = read(location.search);
+    drawPickers();
+    drawNote();
+    drawBill();
+  });
+
+  const copy = document.getElementById("copy") as HTMLButtonElement;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      copy.textContent = "Link copied";
+    } catch {
+      copy.textContent = "Copy the address bar";
+    }
+    setTimeout(() => (copy.textContent = "Copy link"), 1800);
+  });
+
+  drawPickers();
+  drawNote();
+  drawBill();
+</script>
