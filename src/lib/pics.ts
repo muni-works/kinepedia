@@ -72,5 +72,8 @@ export const onWhite = (p: Pic) => (p.edges ? [p.edges.top, p.edges.bottom, ...p
  *  since a scene goes on past them anyway; a studio shot is kept whole on its edge colours */
 export const fills = (p: Pic) => !p.studio && !onWhite(p);
 
+/** a hosted picture's square JPEG for the alert emails (scripts/thumbs.mjs, in public/thumbs/_mail) */
+export const mailThumbSrc = (src: string) => (src.startsWith("/images/") ? src.replace(/^\/images\//, "/thumbs/_mail/").replace(/\.(webp|png|jpe?g)$/i, ".jpg") : null);
+
 /** a hosted picture's small copy, at most 112 px square (scripts/thumbs.mjs, in public/thumbs) */
 export const thumbSrc = (src: string) => (src.startsWith("/images/") ? src.replace(/^\/images\//, "/thumbs/").replace(/\.(png|jpe?g)$/i, ".webp") : src);

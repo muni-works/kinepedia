@@ -11,6 +11,7 @@ import { robots } from "../../lib/robots";
 import { ACTUATOR_FACETS, HAND_FACETS, ROBOT_FACETS, VENDOR_FACETS, actuatorRows, handRows, robotRows, vendorRows } from "../../lib/tables";
 import { hands, handName } from "../../lib/hands";
 import { actuatorHref, handHref, partHref, robotHref, vendorHref } from "../../lib/routes";
+import { actuatorPic, handPic, mailThumbSrc, partPic, robotPic, type Pic } from "../../lib/pics";
 import type { Facet, Row } from "../../lib/kit";
 import type { Feed, FeedEvent, FeedTable } from "../../../worker/core";
 
@@ -71,10 +72,22 @@ export const GET: APIRoute = () => {
   for (const v of vendors) pages[`vendor:${v.slug}`] = { name: shortVendor(v.name), href: vendorHref(v.slug) };
   for (const p of parts) pages[`part:${p.id}`] = { name: p.name, href: partHref(p.id) };
 
+  // a picture for each page that has one, for the emails' rows
+  const pics: Feed["pics"] = {};
+  const pic = (href: string, p: Pic | null) => {
+    const src = p && mailThumbSrc(p.src);
+    if (src) pics[href] = src;
+  };
+  for (const r of robots) pic(robotHref(r.slug), robotPic(r.slug));
+  for (const a of actuators) pic(actuatorHref(a.id), actuatorPic(a.id));
+  for (const h of hands) pic(handHref(h.id), handPic(h.id));
+  for (const p of parts) pic(partHref(p.id), partPic(p));
+
   const feed: Feed = {
     latest,
     events: list,
     pages,
+    pics,
     tables: {
       robots: table(robotRows(), ROBOT_FACETS, robotHref),
       actuators: table(actuatorRows(actuators), ACTUATOR_FACETS, actuatorHref),
