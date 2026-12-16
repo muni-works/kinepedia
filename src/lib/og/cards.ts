@@ -16,6 +16,7 @@ import { GUIDES, GUIDE_CATEGORIES } from "../guides";
 import { published, intro } from "../topics";
 import { TERMS, TERM_TOPICS } from "../glossary";
 import { DISCLOSURE } from "../affiliate";
+import { AI_PAGE } from "../ai";
 import { hands, handName, handModel, HAND_KIND_LABEL } from "../hands";
 import { drivers, driverName, driverModel, DRIVER_KIND_LABEL } from "../drivers";
 import { robotHref, actuatorHref, handHref, driverHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref, teleopHref, TELEOP, SUPPLIERS, supplierHref } from "../routes";
@@ -164,6 +165,7 @@ const build = (): Map<string, Card> => {
   cards.push({ path: "/learn/glossary/", kicker: "learn / glossary", serif: true, title: "Glossary", lede: `${TERMS.length} terms for robots and their parts, from back-drivability to torque density, in a sentence each.`, alt: "" });
   cards.push({ path: "/about/", kicker: "about", serif: true, title: `About ${SITE.name}`, lede: "What is on record here, where each value comes from, and how to ask for a fix or for something that is missing.", alt: "" });
   cards.push({ path: DISCLOSURE, kicker: "about", serif: true, title: "Affiliate links", lede: `How ${SITE.name} makes money from buy links, and what that never changes.`, alt: "" });
+  cards.push({ path: AI_PAGE, kicker: "about", serif: true, title: `${SITE.name} for AI assistants`, lede: "Connect the MCP server, or read llms.txt and the JSON every record has, and cite the source of each value.", alt: "" });
 
   // ---------- guides, terms and lists ----------
   const cat = new Map(GUIDE_CATEGORIES.map((c) => [c.key, c.title]));

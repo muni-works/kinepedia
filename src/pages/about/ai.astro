@@ -1,0 +1,137 @@
+---
+// How AI assistants read Kinepedia: the MCP server on /mcp (worker/mcp.ts), how to connect it in
+// Claude and other clients, the JSON every record has (lib/ai) and the llms.txt guides (lib/llms),
+// and how to cite. Linked from the footer, the about page and llms.txt.
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import { LICENSE, LLMS_FULL_TXT, LLMS_TXT, MCP_PATH, RECORDS_JSON, records } from "../../lib/ai";
+import { SITE } from "../../lib/site";
+
+const MCP = `${SITE.url}${MCP_PATH}`;
+const title = `${SITE.name} for AI assistants`;
+const lede = "Connect the MCP server, or read llms.txt and the JSON every record has, and cite the source of each value.";
+const count = records().length;
+const TOOLS = [
+  { name: "search", does: "Finds robots, actuators, hands, drivers, teleop gear, chips, sensors, models, software and vendors by name, maker or kind." },
+  { name: "get_record", does: "One record in full: every value with its quote, source URL and the date it was read, prices, documents, and the records it links to. For a robot, its supply chain on request." },
+  { name: "robot_parts", does: "What a robot or hand is built from: actuators with counts and joints, hands, chips, sensors, AI models, software, drivers and teleop gear." },
+  { name: "compare", does: "Two records side by side: each spec either has, with units and sources, their lowest prices and what each links to." },
+  { name: "where_used", does: "The reverse: the robots and hands a part is in, the robots a hand fits, what a driver drives, what a vendor makes." },
+];
+const json = `{
+  "mcpServers": {
+    "kinepedia": { "url": "${MCP}" }
+  }
+}`;
+const vscode = `{
+  "servers": {
+    "kinepedia": { "type": "http", "url": "${MCP}" }
+  }
+}`;
+---
+
+<Base title={title} description={lede} edit="src/pages/about/ai.astro" crumbs={[{ label: "About", href: "/about/" }, title]}>
+  <section class="page">
+    <PageTitle title={title} lede={lede} />
+    <article class="k-read body">
+      <p>
+        Ask an assistant which actuators the Unitree G1 uses, or which robots carry a Jetson Orin NX, and it can answer from {SITE.name}'s {count} records and link to the page each value is on. Everything
+        here is read-only and needs no account or key.
+      </p>
+
+      <h2 id="mcp">The MCP server</h2>
+      <p>Its address is:</p>
+      <pre><code>{MCP}</code></pre>
+      <p>It speaks Streamable HTTP, the transport for remote MCP servers. It has five tools:</p>
+      <table>
+        <tbody>
+          {
+            TOOLS.map((t) => (
+              <tr>
+                <td>
+                  <code>{t.name}</code>
+                </td>
+                <td>{t.does}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p>Every answer carries the {SITE.domain} address of each record, so the assistant can link to it.</p>
+
+      <h2 id="claude">Claude</h2>
+      <p>
+        <b>Claude.ai and the Claude apps:</b> open Settings, then Connectors, choose <i>Add custom connector</i>, name it {SITE.name} and paste the address above. Turn it on for a chat from the
+        tools menu under the message box. On Team and Enterprise plans an owner adds it for the organisation first.
+      </p>
+      <p><b>Claude Code:</b></p>
+      <pre><code>claude mcp add --transport http kinepedia {MCP}</code></pre>
+
+      <h2 id="other-clients">Other clients</h2>
+      <p>
+        <b>ChatGPT:</b> with developer mode on (Settings, Apps and connectors, Advanced), create a connector with the address above and no authentication.
+      </p>
+      <p><b>Cursor, Windsurf, Cline and most clients</b> that read an <code>mcpServers</code> file:</p>
+      <pre><code>{json}</code></pre>
+      <p><b>VS Code</b> (<code>.vscode/mcp.json</code>):</p>
+      <pre><code>{vscode}</code></pre>
+      <p><b>A client that only runs local servers</b> can reach it through <code>mcp-remote</code>:</p>
+      <pre><code>npx mcp-remote {MCP}</code></pre>
+
+      <h2 id="json">JSON and llms.txt</h2>
+      <p>No MCP needed to read the data:</p>
+      <ul>
+        <li>
+          Every record's page has a JSON twin: drop the last slash and add <code>.json</code>. <a href="/robots/unitree-g1/">/robots/unitree-g1/</a> is
+          <a href="/robots/unitree-g1.json">/robots/unitree-g1.json</a>. It holds the record as stored, each claim's <code>source_url</code>, the records it links to both ways, the licence, and for
+          some robots a sourced supply chain.
+        </li>
+        <li><a href={RECORDS_JSON}>{RECORDS_JSON}</a> lists every record with a one-line summary and both addresses.</li>
+        <li><a href={LLMS_TXT}>{LLMS_TXT}</a> says what the site is and where things are; <a href={LLMS_FULL_TXT}>{LLMS_FULL_TXT}</a> adds a line per record.</li>
+        <li>The source YAML and its schemas are on <a href={`https://github.com/${SITE.repo}`} rel="noopener">GitHub</a>.</li>
+      </ul>
+
+      <h2 id="license">Licence and citing</h2>
+      <p>
+        The data is <a href={LICENSE.url} rel="license noopener">CC BY-SA 4.0</a>. Credit it as "{LICENSE.credit}" with a link to {SITE.domain}, and share what you build from it under the same
+        licence. {LICENSE.not_covered}
+      </p>
+      <p>
+        When an assistant states a value, it should link the record's page and, for a single value, the source the value was quoted from. Values marked <i>derived</i> were calculated here, and say how.
+      </p>
+    </article>
+  </section>
+</Base>
+
+<style>
+  .page {
+    max-width: 680px;
+  }
+  .body {
+    margin-top: 36px;
+  }
+  .body :global(ul) {
+    margin: 0 0 14px;
+    padding-left: 22px;
+  }
+  pre {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font: 400 13px/20px var(--mono);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 14px;
+    font: 400 14px/20px var(--sans);
+  }
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 6px 12px 6px 0;
+    border-bottom: 1px solid var(--line);
+  }
+</style>
