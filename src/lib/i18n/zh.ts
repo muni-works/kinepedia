@@ -224,6 +224,7 @@ export const ZH: Record<string, string> = {
   "in stock": "有货",
   "out of stock": "缺货",
   backorder: "可预订",
+  used: "二手",
   "listed {date}": "{date} 查价",
   Height: "高度",
   Mass: "质量",

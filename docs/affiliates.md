@@ -136,6 +136,15 @@ We link nothing on Amazon today, so nothing needs changing now. If parts pages e
 
 ---
 
+## 6. GRID (used humanoids), added 2026-12-16
+
+[GRID](https://grid.auction/) (GRID Robotics LLC, Los Angeles) sells used Unitree and AgiBot humanoids, one listing per unit (`/robots/unitree-g1-edu-u2-g1-003`), with free US shipping and a 6-month warranty on some units. It has no public program; the founder knows the owner, so this is a direct agreement.
+
+- **Built:** `grid.auction` in `src/lib/affiliate.ts` with `param` and `id` empty. Paste both once GRID says what its referral link looks like. The program text on the disclosure page names the personal tie.
+- **Used units:** records hold them in `used_prices`, apart from `prices`, so a used G1 at $29,500 never becomes the G1's price (headline, filters, "nearest in price", price history and alerts read `prices` only). Robot pages list them under Where to buy after the new listings, marked "used". A unit GRID lists as brand new goes in `prices` like any reseller.
+- **On record (2026-12-16):** G1 EDU U2 $29,500 and G1 EDU Plus U2 $34,500 (used, `unitree/g1`); R1 Air $5,500 (used) and R1 EDU Standard $14,500 (new) on `unitree/r1`. GRID's AgiBot A3 has no Kinepedia record yet.
+- **Ask GRID:** the link format and cookie length; the rate; and a URL per model that outlives a unit selling, since unit pages end with the sale.
+
 ## Appendix: the 2026-12-08 research
 
 Kept for its sources. Where 2026-12-10 found otherwise, §1–§2 win: Knoxlabs runs on GoAffPro with a 7-day cookie; RobotShop's FlexOffers program is no longer offered; Top3DShop's is closed; the site is live.

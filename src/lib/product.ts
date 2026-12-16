@@ -18,7 +18,7 @@ import { isZh, t } from "./i18n";
 
 export const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
-type Priced = { sources: Record<string, Source>; prices?: Price[] };
+type Priced = { sources: Record<string, Source>; prices?: Price[]; used_prices?: Price[] };
 
 /** the glossary page for a label, when one exists (lib/glossary TERMS) */
 export const termFor = (label: string) => {
@@ -128,10 +128,11 @@ const sellerKind = (rec: Priced & { id?: string }, url: string, type: string): S
   type === "reseller" ? "reseller" : onVendorSite(rec, url) ? "maker store" : "announced price";
 
 /** every listing, in stock first, then dollars, then by price; each with its source number and seller kind.
- *  who sells it never enters the sort, nor does whether the store pays us */
-export const listings = (rec: Priced & { id?: string }) => {
+ *  who sells it never enters the sort, nor does whether the store pays us. used: the second-hand units
+ *  (used_prices) in place of the new ones */
+export const listings = (rec: Priced & { id?: string }, { used = false } = {}) => {
   const numbers = sourceNumbers(rec.sources);
-  return (rec.prices ?? [])
+  return ((used ? rec.used_prices : rec.prices) ?? [])
     .map((p) => {
       const s = rec.sources[p.source];
       return { ...p, ...outLink(s.url), seller: p.seller ?? host(s.url), kind: sellerKind(rec, s.url, s.type), n: numbers.get(p.source) };

@@ -98,6 +98,14 @@ const aliexpress: Affiliate = {
   rate: "by category",
   tag: { kind: "links", links: {} },
 };
+// GRID: used humanoid robots, Los Angeles. No public program: a deal with the founder, who knows the
+// owner. Fill in the parameter and code GRID gives; the disclosure page names the tie while it's on.
+const grid: Affiliate = {
+  name: "GRID",
+  program: "GRID referral agreement (direct; the founder knows Kinepedia's owner)",
+  rate: "as agreed",
+  tag: { kind: "param", param: "", id: "" },
+};
 
 /** store host (subdomains match) → its program. IDs empty: nothing is tagged until one is filled in. */
 export const AFFILIATES: Record<string, Affiliate> = {
@@ -112,6 +120,7 @@ export const AFFILIATES: Record<string, Affiliate> = {
   "logitech.com": logitech,
   "amazon.com": amazon,
   "aliexpress.com": aliexpress,
+  "grid.auction": grid,
 };
 
 export const DISCLOSURE = "/about/affiliate-links/";

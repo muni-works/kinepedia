@@ -74,14 +74,16 @@ const chips = [
 ];
 
 const sheet = rec.specs ? datasheet(rec, { specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS, terms: true }) : [];
-const sellers = listings(rec).map((l) => ({
+const seller = (used: boolean) => (l: ReturnType<typeof listings>[number]) => ({
   title: l.seller,
   href: l.url,
-  meta: [t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
+  meta: [used && t("used"), t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
   source: l.n,
   sponsored: l.sponsored,
-}));
+});
+// second-hand units after the new listings, marked used: never the robot's price, only a place to buy one
+const sellers = [...listings(rec).map(seller(false)), ...listings(rec, { used: true }).map(seller(true))];
 const downloads = robotDownloads(rec);
 // gloves, leader arms and headsets whose sources show them driving this robot
 const drivenBy = teleopDriving(robot.slug).map((t) => ({ title: teleopName(t), href: teleopHref(t.id), meta: TELEOP_TYPE[t.type] }));

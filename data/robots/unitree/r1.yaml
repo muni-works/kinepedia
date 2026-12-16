@@ -61,6 +61,14 @@ sources:
     type: vendor
     retrieved: 2026-12-07
     page: https://github.com/unitreerobotics/unitree_rl_mjlab
+  grid_auction:
+    url: https://grid.auction/robots/unitree-r1-edu-standard
+    type: reseller
+    retrieved: 2026-12-16
+  grid_auction_2:
+    url: https://grid.auction/robots/unitree-r1-air
+    type: reseller
+    retrieved: 2026-12-16
 specs:
   height_mm:
     - value: 1230
@@ -125,6 +133,22 @@ prices:
     seller: Unitree official store (shop.unitree.com)
     availability: in_stock
     note: R1 EDU (vendor page says Contact Sales; store lists this price)
+  - amount: 14500
+    currency: USD
+    source: grid_auction
+    quote: Unitree R1 EDU Standard Free shipping6 month GRID warrantyLive video call Available nowDelivery in 1 to 2 weeks This unit$14,500
+    seller: GRID
+    availability: in_stock
+    note: R1 EDU Standard, unit GRID-R1-002, listed as "Brand new"; free US shipping and a 6-month GRID warranty.
+used_prices:
+  - amount: 5500
+    currency: USD
+    source: grid_auction_2
+    quote: Unitree R1 Air Free shippingLive video call Available nowDelivery in 1 to 2 weeksLocated in China This unit$5,500
+    seller: GRID
+    availability: in_stock
+    includes: Robot, battery, charger, remote control
+    note: R1 Air, unit GRID-R1-001, "Used. Clean condition"; ships from China, shipping included.
 chips:
   - part: chips/cpu
     label: 8-Core High-Performance Processor
