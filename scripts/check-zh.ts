@@ -112,18 +112,58 @@ for (const enFile of pages(dist)) {
 }
 if (!gone) console.log("every page with a zh copy has one built");
 
+// and every English page has a zh copy (but the 404), so a reader on zh never has to leave it: a new page
+// type fails here until it gets a wrapper in src/pages/zh/ and a pattern in lib/editions.ts
+const EN_ONLY = new Set(["/404.html"]);
+let uncovered = 0;
+for (const enFile of pages(dist)) {
+  const path = `/${relative(dist, enFile).replace(/index\.html$/, "")}`;
+  if (langOf(path) === "zh" || EN_ONLY.has(path) || hasZh(path)) continue;
+  uncovered++;
+  if (uncovered <= 20) console.error(`${path}: no zh copy (lib/editions.ts); a zh page linking here leaves the zh edition`);
+}
+if (uncovered) console.error(`${uncovered} English pages have no zh copy`);
+else console.log("every English page has a zh copy");
+
 // and no zh page sends a reader to the English copy of a page that has a zh one (marked "EN"); the
 // language switch, which links to the page's own English copy, is the one that should
 let enLinks = 0;
 for (const zhFile of all) {
   const own = `/${relative(zhRoot, zhFile).replace(/index\.html$/, "")}`;
   for (const [, href] of readFileSync(zhFile, "utf8").matchAll(/<a\b[^>]*\shref="(\/[^"?#]*)[^"]*"[^>]*\shreflang="en"/g)) {
-    if (!hasZh(href) || href === own) continue;
+    if (href === own) continue;
     enLinks++;
-    console.error(`/zh${own}: links to the English ${href}, which has a zh copy`);
+    if (enLinks <= 20) console.error(`/zh${own}: links to the English ${href}`);
   }
 }
-if (!enLinks) console.log("no zh page links to the English copy of a translated page");
+if (!enLinks) console.log("no zh page links to an English page but its own (the language switch)");
+
+// nor do the addresses its scripts read: JSON for a script ("href":"/…/", also HTML-escaped) and data-*href
+// attributes; the middleware rewrites these, and a page's script that builds one itself must use local()
+let scripted = 0;
+const SCRIPT_HREF = /"href":"(\/[^"?#]*\/)[?#"]|&quot;href&quot;:&quot;(\/[^&?#]*\/)[?#&]|\sdata-[\w-]*href="(\/[^"?#]*\/)[?#"]/g;
+for (const zhFile of all) {
+  const own = `/${relative(zhRoot, zhFile).replace(/index\.html$/, "")}`;
+  for (const m of readFileSync(zhFile, "utf8").matchAll(SCRIPT_HREF)) {
+    const href = m[1] ?? m[2] ?? m[3];
+    if (langOf(href) === "zh" || !hasZh(href)) continue;
+    scripted++;
+    if (scripted <= 20) console.error(`/zh${own}: a script's address ${href} is the English copy`);
+  }
+}
+if (!scripted) console.log("no zh page hands its scripts an English address");
+
+// and the zh find index (src/pages/zh/find.json.ts) sends every match to its zh copy
+const findZh = join(zhRoot, "find.json");
+let findBad = existsSync(findZh) ? 0 : 1;
+if (findBad) console.error(`${findZh} wasn't built`);
+else
+  for (const e of JSON.parse(readFileSync(findZh, "utf8")) as { h: string }[]) {
+    if (langOf(e.h) === "zh" || !hasZh(e.h)) continue;
+    findBad++;
+    if (findBad <= 20) console.error(`zh/find.json: ${e.h} has a zh copy`);
+  }
+if (!findBad) console.log("the zh find index points into the zh edition");
 
 // zh pages by type, for the record of how far the edition reaches
 const TYPES: [string, RegExp][] = [
@@ -138,6 +178,11 @@ const TYPES: [string, RegExp][] = [
   ["drivers", /^\/drivers\//],
   ["teleop", /^\/teleop\//],
   ["learn", /^\/learn\//],
+  ["compare", /^\/compare\//],
+  ["papers", /^\/papers\//],
+  ["changes", /^\/changes\//],
+  ["build", /^\/build\//],
+  ["about", /^\/about\//],
 ];
 const by = new Map<string, number>();
 for (const p of zhPaths) {
@@ -145,4 +190,4 @@ for (const p of zhPaths) {
   by.set(type, (by.get(type) ?? 0) + 1);
 }
 console.log(`zh pages by type: ${[...by].map(([k, n]) => `${k} ${n}`).join(", ")}`);
-if (bad || badLinks || guideErrors.length || gone || enLinks) process.exit(1);
+if (bad || badLinks || guideErrors.length || gone || uncovered || enLinks || scripted || findBad) process.exit(1);

@@ -46,13 +46,15 @@ export const ZH_GUIDES: string[] = [
   "reading-datasheets",
 ];
 
-// the English pages that have a zh copy; the rest fall back to English, marked "EN" on zh pages
+// the English pages that have a zh copy (since 2026-12-16 every page; check-zh fails on one without);
+// a link to anything else stays English, marked "EN" on zh pages
 const ZH_PAGES = [
   /^\/$/,
   /^\/robots\/$/,
   /^\/robots\/[^/]+\/$/,
-  /^\/hands\/[^/]+\/[^/]+\/$/,
-  /^\/actuators\/[^/]+\/[^/]+\/$/,
+  // hands and actuators: the tables, the actuator topic lists and each record
+  /^\/hands\/([^/]+\/[^/]+\/)?$/,
+  /^\/actuators\/([^/]+\/){0,2}$/,
   // parts: the four tables and their pages (the kinds spelled out, so /learn/x/ and the rest aren't claimed)
   /^\/(chips|sensors|models|software)\/([^/]+\/)?$/,
   // companies and the supply chain
@@ -64,6 +66,13 @@ const ZH_PAGES = [
   /^\/learn\/$/,
   /^\/learn\/glossary\/$/,
   /^\/learn\/glossary\/[^/]+\/$/,
+  // compare (the pickers and every pair), papers, the change log, the parts bill and the about pages:
+  // their prose stays English where it isn't in the catalog, but a reader on zh stays on zh
+  /^\/compare\/([^/]+\/)?$/,
+  /^\/papers\/([^/]+\/)?$/,
+  /^\/changes\/$/,
+  /^\/build\/$/,
+  /^\/about\/((ai|affiliate-links)\/)?$/,
 ];
 const ZH_GUIDE_PATHS = new Set(ZH_GUIDES.map((s) => `/learn/${s}/`));
 
@@ -75,3 +84,6 @@ export const enPath = (path: string) => (langOf(path) === "zh" ? path.slice(ZH_P
 export const hasZh = (path: string) => ZH_GUIDE_PATHS.has(enPath(path)) || ZH_PAGES.some((r) => r.test(enPath(path)));
 /** "/robots/x/" → "/zh/robots/x/" */
 export const zhPath = (path: string) => `${ZH_PREFIX}${enPath(path)}`;
+/** a site address as a page in `page`'s edition links to it: into /zh/ from a zh page when it has a zh copy;
+ *  for client scripts, which the middleware's rewrite doesn't reach (local(href, location.pathname)) */
+export const local = (href: string, page: string) => (langOf(page) === "zh" && hasZh(href.replace(/[?#].*$/, "")) ? zhPath(href) : href);

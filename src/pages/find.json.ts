@@ -14,7 +14,7 @@ import { drivers, driverModel, DRIVER_KIND_LABEL } from "../lib/drivers";
 
 export type FindEntry = { k: "actuator" | "robot" | "hand" | "driver" | "teleop" | "vendor" | "part" | "supplier"; t: string; s: string; h: string };
 
-export const GET: APIRoute = () => {
+export const findEntries = (): FindEntry[] => {
   const vendorName = new Map(vendors.map((v) => [v.slug, v.name]));
   const one = new Map(PART_KINDS.map((k) => [k.kind, k.one.toLowerCase()]));
   const entries: FindEntry[] = [
@@ -31,5 +31,7 @@ export const GET: APIRoute = () => {
       return { k: "supplier" as const, t: x.native ?? x.name, s: [x.native ? x.gloss : undefined, `supplies the ${names.join(" and ")}`].filter(Boolean).join(", "), h: supplierHref(x.slug) };
     }),
   ];
-  return new Response(JSON.stringify(entries), { headers: { "content-type": "application/json" } });
+  return entries;
 };
+
+export const GET: APIRoute = () => new Response(JSON.stringify(findEntries()), { headers: { "content-type": "application/json" } });

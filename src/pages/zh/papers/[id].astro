@@ -1,0 +1,8 @@
+---
+// The zh edition of a paper's page: the English page, rendered in zh (lib/i18n; src/middleware.ts).
+import Page, { getStaticPaths as paths } from "../../papers/[id].astro";
+
+export const getStaticPaths = paths;
+---
+
+<Page {...Astro.props} />

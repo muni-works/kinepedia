@@ -473,6 +473,13 @@ export const ZH: Record<string, string> = {
   "Every term the site uses, in a sentence each.": "本站用到的每个术语，各用一句话解释。",
   "look up a term": "查找术语",
   "Open the glossary →": "打开术语表 →",
+  // the find box's rows when nothing matches
+  "Ask for it to be added": "申请收录",
+  about: "关于",
+  table: "表格",
+  "Browse all robots": "浏览全部机器人",
+  "Browse all actuators": "浏览全部执行器",
+  "Open-source robots you can build": "可自己动手制作的开源机器人",
   "More guides": "更多指南",
   "← previous": "← 上一篇",
   "next →": "下一篇 →",

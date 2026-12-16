@@ -129,6 +129,13 @@ const BUILT = new Date().toLocaleDateString(lang === "zh" ? "zh-CN" : "en-GB", {
 const cur = (i: Item) => (i.key === section ? (trail.length ? "true" : "page") : undefined);
 const inPanel = GROUPS.some((g) => g.items.some((i) => i.key === section && !PRIMARY.includes(i)));
 import HoverCard from "../components/HoverCard.astro";
+// the find box's rows when nothing matches: the ways to browse, and how to ask for what is missing
+const FIND_NONE = [
+  { text: t("Ask for it to be added"), what: t("about"), href: `${ABOUT}#missing` },
+  { text: t("Browse all robots"), what: t("table"), href: ROBOTS },
+  { text: t("Browse all actuators"), what: t("table"), href: ACTUATORS },
+  { text: t("Open-source robots you can build"), what: t("guide"), href: `${LEARN}open-source-robots/` },
+];
 ---
 
 <!doctype html>
@@ -186,7 +193,7 @@ import HoverCard from "../components/HoverCard.astro";
       <nav class="k-tools" aria-label={t("Tools")}>
         {TOOLS.map((i) => <a href={i.href} aria-current={cur(i)}>{t(i.label)}</a>)}
       </nav>
-      <div class="k-find" role="search" data-index={FIND_INDEX}>
+      <div class="k-find" role="search" data-index={lang === "zh" ? zhPath(FIND_INDEX) : FIND_INDEX}>
         <label>
           <span>{t("Find")}</span>
           <input
@@ -203,6 +210,7 @@ import HoverCard from "../components/HoverCard.astro";
           <kbd aria-hidden="true">/</kbd>
         </label>
         <ul id="k-find-list" role="listbox" aria-label="Matches" hidden></ul>
+        <script type="application/json" data-find-none set:html={JSON.stringify(FIND_NONE)} />
       </div>
       <a class="k-lang" href={other.href} hreflang={other.tag} lang={other.tag} title={other.title}>{other.name}</a>
     </header>
@@ -317,12 +325,8 @@ import HoverCard from "../components/HoverCard.astro";
             render();
           }));
       const KIND: Record<string, number> = { actuator: 0, robot: 1, hand: 2, driver: 3, vendor: 4, part: 5, supplier: 6 };
-      const NONE = [
-        ["Ask for it to be added", "about", "/about/#missing"],
-        ["Browse all robots", "table", "/robots/"],
-        ["Browse all actuators", "table", "/actuators/"],
-        ["Open-source robots you can build", "guide", "/learn/open-source-robots/"],
-      ];
+      // rendered with the page (FIND_NONE), so its labels and addresses are in the page's edition
+      const NONE: { text: string; what: string; href: string }[] = JSON.parse(box.querySelector("[data-find-none]")!.textContent!);
       const matches = (q: string) => {
         const words = q.toLowerCase().split(/\s+/).filter(Boolean);
         if (!words.length || !index) return [];
@@ -369,7 +373,7 @@ import HoverCard from "../components/HoverCard.astro";
           li.textContent = "nothing by that name";
           list.append(li);
           // not a dead end: the ways to browse, and how to ask for what is missing
-          for (const [text, what, href] of NONE) {
+          for (const { text, what, href } of NONE) {
             const row = document.createElement("li");
             const a = document.createElement("a");
             a.href = href;

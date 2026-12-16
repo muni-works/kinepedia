@@ -26,12 +26,12 @@ const max = 4;
   <span data-tray-count></span>
   <span class="k-tray-names" data-tray-names></span>
   <button type="button" class="k-tray-clear" data-tray-clear>{t("clear")}</button>
-  {kind !== "robot" && <a class="k-tray-build" href={BUILD} data-tray-build>{t("Add to a build")}</a>}
+  {kind !== "robot" && <a class="k-tray-build" href={BUILD} data-href={BUILD} data-tray-build>{t("Add to a build")}</a>}
   <a class="k-tray-go" href={base} data-tray-go>{t("Compare →")}</a>
 </div>
 
 <script>
-  import { buildHref } from "../../lib/routes";
+  import { BUILD, buildHref } from "../../lib/routes";
   document.querySelectorAll<HTMLElement>("[data-kit-tray]").forEach((tray) => {
     const table = document.getElementById(tray.dataset.kitTray!);
     if (!table) return;
@@ -51,7 +51,8 @@ const max = 4;
       if (build) {
         const ids = picked.map((b) => b.value);
         const kind = tray.dataset.kind;
-        build.href = buildHref(kind === "hand" ? { hand: ids[0] } : kind === "driver" ? { drivers: ids } : { actuators: ids });
+        // the page's own address for the parts bill (data-href, which a zh page has as /zh/build/), with the picks
+        build.href = build.dataset.href! + buildHref(kind === "hand" ? { hand: ids[0] } : kind === "driver" ? { drivers: ids } : { actuators: ids }).slice(BUILD.length);
         // a build holds one hand model: with two or more picked there is nothing honest to send
         build.hidden = kind === "hand" && ids.length > 1;
       }

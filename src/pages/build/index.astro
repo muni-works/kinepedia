@@ -292,6 +292,7 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
 
 <script>
   import { actuatorHref, driverHref, handHref, partHref } from "../../lib/routes";
+  import { local } from "../../lib/editions";
   import { money } from "../../lib/price";
 
   type P = { a: number; c: string; s: string; u: string; sp?: 1; r: string; x?: string; nd?: 1; q?: { n: number; a: number }[] };
@@ -407,7 +408,7 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
   const lines = (): Line[] => [
     ...st.g.flatMap((g): Line[] => {
       const a = by.a.get(g.a);
-      return a ? [{ kind: "Joints", href: actuatorHref(a.i), item: a, qty: g.n, note: g.l }] : [];
+      return a ? [{ kind: "Joints", href: local(actuatorHref(a.i), location.pathname), item: a, qty: g.n, note: g.l }] : [];
     }),
     ...st.g.flatMap((g): Line[] => {
       const d = by.d.get(g.d);
@@ -415,11 +416,11 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
       // a multi-axis driver runs several joints
       const axes = d.ax && d.ax > 1 ? d.ax : 1;
       const a = by.a.get(g.a);
-      return [{ kind: "Drivers", href: driverHref(d.i), item: d, qty: Math.ceil(g.n / axes), note: [a ? `for ${a.n}${g.l ? `, ${g.l}` : ""}` : g.l, axes > 1 ? `${axes} axes each` : ""].filter(Boolean).join(" · ") }];
+      return [{ kind: "Drivers", href: local(driverHref(d.i), location.pathname), item: d, qty: Math.ceil(g.n / axes), note: [a ? `for ${a.n}${g.l ? `, ${g.l}` : ""}` : g.l, axes > 1 ? `${axes} axes each` : ""].filter(Boolean).join(" · ") }];
     }),
-    ...(by.h.get(st.h.i) && st.h.n ? [{ kind: "Hands", href: handHref(st.h.i), item: by.h.get(st.h.i)!, qty: st.h.n }] : []),
-    ...(by.c.get(st.c) ? [{ kind: "Computer", href: partHref(st.c), item: by.c.get(st.c)!, qty: 1 }] : []),
-    ...st.s.flatMap((s): Line[] => (by.s.get(s.i) ? [{ kind: "Sensors", href: partHref(s.i), item: by.s.get(s.i)!, qty: s.n }] : [])),
+    ...(by.h.get(st.h.i) && st.h.n ? [{ kind: "Hands", href: local(handHref(st.h.i), location.pathname), item: by.h.get(st.h.i)!, qty: st.h.n }] : []),
+    ...(by.c.get(st.c) ? [{ kind: "Computer", href: local(partHref(st.c), location.pathname), item: by.c.get(st.c)!, qty: 1 }] : []),
+    ...st.s.flatMap((s): Line[] => (by.s.get(s.i) ? [{ kind: "Sensors", href: local(partHref(s.i), location.pathname), item: by.s.get(s.i)!, qty: s.n }] : [])),
   ];
 
   const billEl = document.getElementById("bill")!;
