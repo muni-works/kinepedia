@@ -103,7 +103,7 @@ const bigTable = L("/actuators/?peak_min=50&sort=peak&dir=desc");
   <p>本站记录也呈现出同样的规律。把每款有关联的执行器按来源所列的关节分组，并取本站对每款执行器的主扭矩值（峰值扭矩；没有公布峰值时用堵转扭矩）：</p>
   <JointTorqueFigure />
   <table>
-    <thead><tr><th>所列关节</th><th>执行器</th><th>最大扭矩中位数</th><th>范围</th></tr></thead>
+    <thead><tr><th>所列关节</th><th>执行器</th><th>最高扭矩中位数</th><th>范围</th></tr></thead>
     <tbody>
       {regions.map((g) => (
         <tr>

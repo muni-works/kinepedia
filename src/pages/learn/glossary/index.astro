@@ -96,9 +96,11 @@ const local = (ts: Term[]) => ts.map(localTerm);
 
 <script>
   import { termHref } from "../../../lib/routes";
+  import { hasZh, langOf, zhPath } from "../../../lib/editions";
+  const local = (href: string) => (langOf(location.pathname) === "zh" && hasZh(href) ? zhPath(href) : href);
   // an old link to /learn/glossary/#<slug> goes on to the term's own page
   const hash = decodeURIComponent(location.hash.slice(1));
-  if (hash && document.querySelector(`[data-q][id="${CSS.escape(hash)}"]`)) location.replace(termHref(hash));
+  if (hash && document.querySelector(`[data-q][id="${CSS.escape(hash)}"]`)) location.replace(local(termHref(hash)));
 
   const q = document.getElementById("gq") as HTMLInputElement;
   const buttons = [...document.querySelectorAll<HTMLButtonElement>("#gbar [data-topic]")];

@@ -13,7 +13,7 @@ export const TERMS_ZH: Record<string, TermZh> = {
   "back-drivability": { term: "反向驱动性", text: "外力能多容易地转动输出端，并反过来带动电机。低减速比容易被反向驱动；高减速比的谐波、摆线和直齿轮传动则会抵抗它。" },
   "planetary-gearbox": { term: "行星减速器", text: "由太阳轮、行星轮和齿圈组成。结构紧凑、效率高；单级减速比约为 3:1 到 10:1。" },
   "harmonic-drive": { term: "谐波减速器", text: "又称应变波齿轮。一个会弹性变形的带齿柔轮，能实现很高的减速比，几乎没有回程间隙。" },
-  "cycloidal-drive": { term: "摆线减速器", text: "一个带凸瓣的摆线盘绕着一圈销子滚动。减速比高、回程间隙小、抗冲击能力好。" },
+  "cycloidal-drive": { term: "摆线减速器", text: "一个带凸瓣的摆线盘绕着一圈针齿滚动。减速比高、回程间隙小、抗冲击能力好。" },
   "torque-density": {
     term: "扭矩密度",
     text: "最高扭矩除以质量，单位 N·m/kg。足式机器人最主要的比较指标。",

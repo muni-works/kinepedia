@@ -9,7 +9,8 @@ import { isZh, t } from "../../lib/i18n";
 import { published } from "../../lib/topics";
 import { actuators, shortVendor } from "../../lib/data";
 import { headline, topTorque } from "../../lib/headline";
-import { TERMS } from "../../lib/glossary";
+import { TERMS, localTerm } from "../../lib/glossary";
+import { zhPath } from "../../lib/editions";
 import { guideHref, topicHref, compareRobotsHref, ACTUATORS, GLOSSARY, COMPARE } from "../../lib/routes";
 
 const lists = published.map((x) => ({ label: t(x.title), value: String(actuators.filter(x.match).length), href: topicHref(x.slug) }));
@@ -27,7 +28,7 @@ const pool = actuators
 // titles and descriptions in the page's edition: on /zh/learn/, the zh copy's where a guide has one
 const guides = GUIDES.map(localGuide);
 const start = START_HERE.map((slug) => guides.find((g) => g.slug === slug)).filter((g) => !!g);
-const terms = TERMS.map((x) => ({ term: x.term, slug: x.slug }));
+const terms = TERMS.map(localTerm).map((x) => ({ term: x.term, slug: x.slug }));
 ---
 
 <Base
@@ -91,7 +92,7 @@ const terms = TERMS.map((x) => ({ term: x.term, slug: x.slug }));
       <RailList title={t("Ready-made lists")} note={t("actuators")} rows={lists} />
 
       <RailList title={t("Glossary")}>
-        <form class="gl" action={GLOSSARY} method="get">
+        <form class="gl" action={isZh() ? zhPath(GLOSSARY) : GLOSSARY} method="get">
           <label for="gq">{t("Every term the site uses, in a sentence each.")}</label>
           <input id="gq" name="q" class="k-in" type="search" placeholder={t("look up a term")} list="gterms" autocomplete="off" />
           <datalist id="gterms">{terms.map((t) => <option value={t.term} />)}</datalist>
@@ -105,6 +106,9 @@ const terms = TERMS.map((x) => ({ term: x.term, slug: x.slug }));
 
 <script>
   import { actuatorHref, termHref } from "../../lib/routes";
+  import { hasZh, langOf, zhPath } from "../../lib/editions";
+  // links built here, after the middleware ran: on a zh page they go to the zh copy where there is one
+  const local = (href: string) => (langOf(location.pathname) === "zh" && hasZh(href) ? zhPath(href) : href);
   type D = { id: string; vendor: string; name: string; torque: number | null; speed: number | null; mass: number | null };
   const pool: D[] = JSON.parse(document.getElementById("sizer-data")!.textContent!);
   const form = document.getElementById("sizer") as HTMLFormElement;
@@ -129,7 +133,7 @@ const terms = TERMS.map((x) => ({ term: x.term, slug: x.slug }));
     out.textContent = out.dataset.fit!.replace("{n}", String(hits.length)).replace("{total}", String(pool.length));
     fit.innerHTML = hits
       .slice(0, 5)
-      .map((d) => `<a href="${actuatorHref(d.id)}"><span><span class="v">${esc(d.vendor)}</span> ${esc(d.name)}</span><span class="n">${d.mass !== null ? `${Math.round(d.mass)} g` : ""}</span></a>`)
+      .map((d) => `<a href="${local(actuatorHref(d.id))}"><span><span class="v">${esc(d.vendor)}</span> ${esc(d.name)}</span><span class="n">${d.mass !== null ? `${Math.round(d.mass)} g` : ""}</span></a>`)
       .join("");
   };
   form.addEventListener("input", run);
@@ -139,7 +143,7 @@ const terms = TERMS.map((x) => ({ term: x.term, slug: x.slug }));
   const gq = document.getElementById("gq") as HTMLInputElement;
   gq.addEventListener("change", () => {
     const hit = terms.find((x) => x.term.toLowerCase() === gq.value.trim().toLowerCase());
-    if (hit) location.href = termHref(hit.slug);
+    if (hit) location.href = local(termHref(hit.slug));
   });
 </script>
 

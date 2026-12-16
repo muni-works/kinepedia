@@ -26,14 +26,14 @@ const ticks = logTicks(lo, hi);
 ---
 
 <figure class="fig">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={zh ? `按来源所列关节分组的执行器最大扭矩：${groups.map((g) => `${title(g)}中位数 ${g.torque ? num(g.torque.median) : "无"} N·m`).join("；")}` : `Top torque of actuators by the joints their sources name: ${groups.map((g) => `${g.title} median ${g.torque ? num(g.torque.median) : "none"} N·m`).join("; ")}`}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={zh ? `按来源所列关节分组的执行器最高扭矩：${groups.map((g) => `${title(g)}中位数 ${g.torque ? num(g.torque.median) : "无"} N·m`).join("；")}` : `Top torque of actuators by the joints their sources name: ${groups.map((g) => `${g.title} median ${g.torque ? num(g.torque.median) : "none"} N·m`).join("; ")}`}>
     {ticks.map((v) => (
       <g>
         <line class="grid" x1={sx(v)} x2={sx(v)} y1="12" y2={20 + groups.length * ROW} />
         <text x={sx(v)} y={20 + groups.length * ROW + 18} text-anchor="middle">{num(v)}</text>
       </g>
     ))}
-    <text x={W - 20} y={20 + groups.length * ROW + 36} text-anchor="end">{zh ? "最大扭矩，N·m（对数坐标）→" : "top torque, N·m (log scale) →"}</text>
+    <text x={W - 20} y={20 + groups.length * ROW + 36} text-anchor="end">{zh ? "最高扭矩，N·m（对数坐标）→" : "top torque, N·m (log scale) →"}</text>
     {groups.map((g, i) => {
       const y = 20 + i * ROW + ROW / 2;
       return (
