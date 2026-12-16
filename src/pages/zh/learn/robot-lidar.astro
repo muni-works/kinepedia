@@ -1,0 +1,103 @@
+---
+// zh edition of src/pages/learn/robot-lidar.astro: the same frame, tables and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import MaybeLink from "../../../components/learn/MaybeLink.astro";
+import { parts } from "../../../lib/data";
+import { TYPE_LABEL } from "../../../lib/robots";
+import { part, uses, robotsWith, robotName, placeOf, makerHref, once, partHref, robotHref } from "../../../lib/onboard";
+import { guideHref } from "../../../lib/routes";
+import { list } from "../../../lib/i18n";
+import { vendorLocal } from "../../../lib/names";
+
+const a = once();
+const has = (id: string) => parts.some((p) => p.id === id);
+// lidars that scan a volume, and scanners that sweep one flat plane; the generic entries last
+const VOLUME = ["sensors/livox-mid-360", "sensors/livox-mid-360s", "sensors/hesai-jt128", "sensors/unitree-l2"].filter(has);
+const PLANE = ["sensors/rplidar-s2", "sensors/lakibeam-1", "sensors/sick-571"].filter(has);
+const GENERIC = ["sensors/lidar-3d", "sensors/lidar", "sensors/laser-range-finder"].filter(has);
+const ALL = [...VOLUME, ...PLANE, ...GENERIC];
+const carriers = robotsWith(ALL);
+const vol = robotsWith([...VOLUME, "sensors/lidar-3d"]);
+const plane = robotsWith([...PLANE, "sensors/laser-range-finder"]);
+const types = [...new Set(carriers.map((r) => r.record!.type))].map((t) => ({ t, n: carriers.filter((r) => r.record!.type === t).length })).sort((x, y) => y.n - x.n);
+const volUses = [...VOLUME, "sensors/lidar-3d"].flatMap((id) => uses(id));
+const inHead = volUses.filter((u) => placeOf(u.where) === "head").length;
+const volBase = volUses.filter((u) => placeOf(u.where) === "base").length;
+const planeUses = [...PLANE, "sensors/laser-range-finder"].flatMap((id) => uses(id));
+const onBase = planeUses.filter((u) => placeOf(u.where) === "base").length;
+const rows = ALL.map((id) => ({ id, p: part(id), uses: uses(id) })).filter((r) => r.uses.length);
+
+// zh: a maker that is also a vendor with a Chinese name on record goes by both ("宇树科技 Unitree")
+const local = (m?: string) => {
+  const slug = makerHref(m)?.match(/^\/vendors\/([^/]+)\/$/)?.[1];
+  return m && slug ? vendorLocal(slug, m) : (m ?? "");
+};
+// zh: robot types as nouns that read after a count ("3 款人形机器人")
+const TYPE_ZH: Record<string, string> = { humanoid: "人形机器人", quadruped: "四足机器人", arm: "机械臂", exoskeleton: "外骨骼", mobile_manipulator: "移动操作机器人", other: "其他机器人" };
+---
+
+<Guide slug="robot-lidar">
+  <p><T t="Lidar">激光雷达</T>是机器人测量周围空间的方式：激光器发出脉冲，传感器对其返回计时，旋转或扫描的头部把脉冲扫过整个场景。本站收录中有 {carriers.length} 款机器人搭载激光雷达。本指南介绍激光雷达相比相机多了什么、2D 与 3D 的区别，以及本站收录的型号。</p>
+
+  <h2 id="what-lidar-adds-over-cameras">激光雷达比相机多了什么</h2>
+  <p>相机给出大量像素，距离只能靠推测；激光雷达给出的点更少，但每个点都有实测的距离，误差通常在几厘米以内，可达几十米。它在黑暗中和白天一样工作，也不需要表面有纹理。结果是一片<T t="Point cloud">点云</T>，建图软件可以在前后时刻之间进行匹配，于是机器人能建立整栋楼的地图，并知道自己在其中的位置。这项工作称为 <T t="SLAM">SLAM</T>，大多数机器人都用激光雷达来做。</p>
+  <p>激光雷达给不出的是颜色和含义。它看到的是一个形状，却不知道这个形状是椅子。机器人把它和相机搭配使用：相机说明东西是什么，激光雷达说明东西在哪里。<a href={guideHref("how-robots-see")}>机器人如何看见</a>把这些传感器放在一起比较。</p>
+
+  <h2 id="2d-and-3d-lidar">2D 与 3D 激光雷达</h2>
+  <p>2D 激光雷达让单束激光在一个平面上旋转一圈，通常离地约一掌宽。它给出房间的一个切片，这正是轮式机器人绘制墙体地图、避开家具所需的全部信息，而且小巧便宜。本站收录的 {planeUses.length} 条平面扫描仪条目中，有 {onBase} 条装在机器人的底盘或平台上。</p>
+  <p>3D 激光雷达用多束激光或一种扫描图案来覆盖一个空间：水平一整圈，上下各一条带。行走机器人需要的正是这个，因为对脚来说重要的不只是墙，还有台阶、路缘、斜坡和坑洞。3D 激光雷达体积更大、价格更高，产生的数据也多得多。较早的 3D 激光雷达旋转一叠激光器，每个激光器对应一圈点；很多用在机器人上的新型号则按一种扫描图案工作，在零点几秒内填补空隙，所以静止的机器人看到的画面越来越密。无论哪种，机器人的软件都要理解一团不断运动的点云，这是感知计算机的工作，而不是运动控制器的。本站收录中有 {vol.length} 款机器人搭载 3D 激光雷达，搭载平面扫描仪的有 {plane.length} 款。</p>
+
+  <h2 id="where-legged-robots-carry-it">腿足机器人把它装在哪里</h2>
+  <p>3D 激光雷达需要开阔的视野，而人形机器人的最高点是头部，所以行走机器人把它装在那里。轮式人形机器人则把它们装在底盘上，常常前后各一个。本站收录的 {volUses.length} 条 3D 激光雷达条目中，{inHead} 条在头部，{volBase} 条在底盘或底座上；其余写了别的位置或没写。有些新型激光雷达覆盖的是一个穹顶而不是一条带，因此一台就能同时看到脚边的地面和整个房间。</p>
+  <p>行走机器人的身体每走一步都会俯仰和侧倾，所以每个激光雷达点都要根据采集时传感器的运动进行校正。这需要一个好的 <T t="IMU">IMU</T>，不少激光雷达内置了 IMU；<a href={guideHref("imu")}>IMU 的作用</a>解释了原因。</p>
+  <p>按机器人类型，本站收录中搭载激光雷达的有 {list(types.map((x) => `${x.n} 款${TYPE_ZH[x.t] ?? TYPE_LABEL[x.t] ?? x.t}`))}。</p>
+
+  <h2 id="the-lidars-on-record">本站收录的激光雷达</h2>
+  <p>摘自其零件记录原文，扫描一个空间的型号：</p>
+  <ul class="records">
+    {VOLUME.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>{part(id).maker && <>（<MaybeLink href={makerHref(part(id).maker) && a(makerHref(part(id).maker)!)}>{local(part(id).maker)}</MaybeLink>）</>}：{part(id).about}</li>)}
+  </ul>
+  <p>以及平面扫描仪：</p>
+  <ul class="records">
+    {PLANE.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>{part(id).maker && <>（<MaybeLink href={makerHref(part(id).maker) && a(makerHref(part(id).maker)!)}>{local(part(id).maker)}</MaybeLink>）</>}：{part(id).about}</li>)}
+  </ul>
+  <p>很多厂商只写了 <MaybeLink href={a(partHref("sensors/lidar-3d"))}>3D 激光雷达</MaybeLink>、普通的<MaybeLink href={a(partHref("sensors/lidar"))}>激光雷达</MaybeLink>或<MaybeLink href={a(partHref("sensors/laser-range-finder"))}>激光测距仪</MaybeLink>，没有写型号。</p>
+
+  <h2 id="which-robots-carry-them">哪些机器人搭载它们</h2>
+  <table>
+    <thead><tr><th>激光雷达</th><th>机器人</th></tr></thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <td><MaybeLink href={a(partHref(r.id))}>{r.p.name}</MaybeLink></td>
+            <td>
+              {r.uses.map((u, i) => (
+                <>
+                  {i > 0 && <br />}
+                  <MaybeLink href={a(robotHref(u.robot.slug))}>{robotName(u.robot)}</MaybeLink>
+                  {u.where && <span class="meta"> · {u.where}</span>}
+                </>
+              ))}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="lidar-or-cameras-alone">激光雷达，还是只用相机？</h2>
+  <p>有些机器人不用激光雷达，只靠相机建图，利用双目或深度图像加上 IMU 跟踪自身的运动。这能节省成本、重量和功耗，相机建图也进步了很多，但在黑暗中、在缺少特征的长走廊里以及强烈的阳光下不那么可靠。需要每次都能独立在楼宇中导航的机器人，通常搭载激光雷达；主要在面前的桌子上工作的机器人，往往不装。</p>
+
+  <h2 id="what-to-check">要检查什么</h2>
+  <ul>
+    <li><strong>视场角。</strong>垂直方向的带太窄，会漏掉脚边的地面。除了水平方向的 360°，也要看垂直角度。</li>
+    <li><strong>最小量程。</strong>每个激光雷达近处都有盲区，而在机器人上，这个盲区恰好是它自己的手和脚所在的位置。</li>
+    <li><strong>安装。</strong>机器人自己的头、手臂和身体会挡住部分视野。在轮式底盘上，前后各装一台可以填补空隙。</li>
+    <li><strong>软件。</strong>厂商的建图和导航软件栈与传感器本身同样重要。换装之前，先确认它支持哪些激光雷达。</li>
+  </ul>
+  <p>对于几米以内的距离，尤其是抓取，机器人改用<a href={guideHref("depth-cameras")}>深度相机</a>。</p>
+</Guide>

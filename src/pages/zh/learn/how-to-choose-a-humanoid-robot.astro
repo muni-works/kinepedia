@@ -1,0 +1,103 @@
+---
+// zh edition of src/pages/learn/how-to-choose-a-humanoid-robot.astro: the same frame, figures and links,
+// the prose in Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts
+// fails the build if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import SpecLineup from "../../../components/learn/robots/SpecLineup.astro";
+import { humanoids, nameOf, spec, spread, specNote, n } from "../../../lib/guides/robot-data";
+import { robotHref, partHref, guideHref } from "../../../lib/routes";
+import { AVAILABILITY_WORD } from "../../../lib/robots";
+import { t, tr } from "../../../lib/i18n";
+
+const KEYS = ["height_mm", "mass_kg", "dof", "payload_kg", "runtime_h", "battery_wh", "walking_speed_m_s"] as const;
+const TERM: Record<string, { t: string; unit: string }> = {
+  height_mm: { t: "Height", unit: "cm" },
+  mass_kg: { t: "Mass", unit: "kg" },
+  dof: { t: "Degrees of freedom", unit: "" },
+  payload_kg: { t: "Payload", unit: "kg" },
+  runtime_h: { t: "Run time", unit: "h" },
+  battery_wh: { t: "Battery", unit: "Wh" },
+  walking_speed_m_s: { t: "Walking speed", unit: "m/s" },
+};
+const s = Object.fromEntries(KEYS.map((k) => [k, spread(humanoids, k)]));
+const total = humanoids.length;
+const WORD = tr(AVAILABILITY_WORD);
+
+// the table: humanoids that state at least two of height, mass, joints and payload, tallest first
+const rows = humanoids
+  .map((r) => ({ r, h: spec(r, "height_mm"), m: spec(r, "mass_kg"), d: spec(r, "dof"), p: spec(r, "payload_kg") }))
+  .filter((x) => [x.h, x.m, x.d, x.p].filter((v) => v !== undefined).length >= 2)
+  .sort((a, b) => (b.h ?? 0) - (a.h ?? 0));
+
+const noted = (key: string) => humanoids.filter((r) => spec(r, key) !== undefined && specNote(r, key)).length;
+const payloadNoted = noted("payload_kg");
+const runtimeNoted = noted("runtime_h");
+const unit = (k: string, v: number) => `${n(v)}${TERM[k].unit ? ` ${TERM[k].unit}` : ""}`;
+---
+
+<Guide slug="how-to-choose-a-humanoid-robot">
+  <p><T t="Humanoid">人形机器人</T>是最难单凭参数表来比较的一类机器人。两台高度相同的机器，质量、关节数量和手臂能举起的重量都可能相差很大；而对实际工作最重要的数字，比如能连续运行多久、手抓得有多稳，恰恰是厂商最少给出的。本指南逐项讲解各个参数，并给出它在本站收录的 {total} 款人形机器人中的分布范围。<a href="/robots/?type=humanoid">人形机器人列表</a>收录了其中每一款，附价格和来源。</p>
+  <SpecLineup />
+
+  <h2 id="height-and-mass">高度与质量</h2>
+  <p><T t="Height">高度</T>决定了人形机器人能够到哪里、能进入什么样的空间。全尺寸机器人可以在为人设计的厨房台面或工厂货架前工作；小型机器人更容易运输，摔倒后维修更便宜，站在旁边也更安全。本站收录的人形机器人中，有 {s.height_mm.count} 款注明了高度，范围从 {unit("height_mm", s.height_mm.min)} 到 {unit("height_mm", s.height_mm.max)}，中位数为 {unit("height_mm", s.height_mm.median)}。</p>
+  <p><T t="Mass">质量</T>重要的原因与此相同。更重的机器人能装更大的电机和电池，但测试时需要更结实的支架或龙门架，摔倒时要更加小心，搬运也要两个人。有 {s.mass_kg.count} 款人形机器人注明了质量，范围从 {unit("mass_kg", s.mass_kg.min)} 到 {unit("mass_kg", s.mass_kg.max)}。请确认这个数字是否包含电池和手：各家厂商的说法不同，机器人页面引用了原文措辞。</p>
+
+  <h2 id="degrees-of-freedom">自由度</h2>
+  <p>每个能独立运动的关节就是一个<T t="Degrees of freedom">自由度</T>。关节越多，机器人的动作就越接近人：腰部关节让它能弯腰捡东西，腕部关节让它能转动把手，手指也算在内，这就是各款总数差别如此之大的原因。在 {s.dof.count} 款人形机器人中，自由度从 {n(s.dof.min)} 到 {n(s.dof.max)} 不等，中位数为 {n(s.dof.median)}。除了含手的总数，也要问一下不含手的数量，因为一双带关节的手增加的自由度可能比身体其余部分还多。每个关节同时也是一个会磨损、会故障的<a href="/actuators/">执行器</a>，所以如果你的任务只需要行走，关节多并不一定更好。</p>
+
+  <h2 id="payload">负载</h2>
+  <p><T t="Payload">负载</T>是机器人能搬运的重量，也是最常以无法相互比较的方式标注的参数。有的厂商给出单臂瞬间能举起的最大重量，有的给出双臂的持续负载，有的给出整机能带着行走的负载。在注明负载的 {s.payload_kg.count} 款人形机器人中，有 {payloadNoted} 款附有测量方式的说明，比如峰值还是额定、是否按单臂计。范围为 {unit("payload_kg", s.payload_kg.min)} 到 {unit("payload_kg", s.payload_kg.max)}。如果你的任务是搬举，请向厂商询问手臂完全伸展时的额定负载，而不是峰值。<a href={guideHref("robot-payload")}>机器人负载是什么意思</a>进一步讲解了它的测量方式。</p>
+
+  <h2 id="battery-and-run-time">电池与续航时间</h2>
+  <p>很少有厂商注明<T t="Run time">续航时间</T>。{total} 款人形机器人中只有 {s.runtime_h.count} 款给出了这个数字，范围从 {unit("runtime_h", s.runtime_h.min)} 到 {unit("runtime_h", s.runtime_h.max)}。{runtimeNoted > 0 && <>其中有 {runtimeNoted} 个数字说明了测量条件，常见的是行走还是静止站立，机器人页面会在数字旁给出这条说明。</>}有 {s.battery_wh.count} 款注明了以瓦时计的<T t="Battery">电池</T>容量，范围从 {unit("battery_wh", s.battery_wh.min)} 到 {unit("battery_wh", s.battery_wh.max)}。如果机器人要连续工作一整个班次，<T t="Hot-swappable battery">可更换电池</T>和大容量电池同样重要。厂商通常在平地、无负载的条件下测量<T t="Walking speed">行走速度</T>（有 {s.walking_speed_m_s.count} 款注明，最高 {unit("walking_speed_m_s", s.walking_speed_m_s.max)}）。</p>
+
+  <h2 id="hands">手</h2>
+  <p>大多数有用的工作都需要手。简单的二指夹爪结实耐用、容易编程；带关节手指的<T t="Dexterous hand">灵巧手</T>能使用工具、抓取形状不规则的物体，但更贵、更容易坏，而且需要多得多的训练数据才能用好。许多厂商把手作为选配出售，或只在更高的版本中提供，所以基础价格买到的机器人往往根本没有手，或者只有钝头的端盖。请确认包装里有什么、每只手有多少个关节，以及指尖是否带有<a href={partHref("sensors/tactile-sensor")}>触觉传感器</a>，它能让机器人知道自己抓得有多紧。<a href={guideHref("robot-hands")}>机器人的手和夹爪</a>更详细地比较了各种类型。</p>
+
+  <h2 id="the-humanoids-on-record">本站收录的人形机器人</h2>
+  <p>以下是在高度、质量、关节数和负载中至少注明两项的人形机器人，按高度从高到低排列。圆点表示厂商没有注明该项；机器人页面列出了每个数字及其来源。</p>
+  <table>
+    <thead><tr><th>机器人</th><th>高度 cm</th><th>质量 kg</th><th>自由度</th><th>负载 kg</th></tr></thead>
+    <tbody>
+      {
+        rows.map((x) => (
+          <tr>
+            <td><a href={robotHref(x.r.slug)}>{nameOf(x.r)}</a> <span class="k-lbl">{WORD[x.r.record!.availability.status]}</span></td>
+            <td>{x.h !== undefined ? n(x.h) : <span class="k-z">·</span>}</td>
+            <td>{x.m !== undefined ? n(x.m) : <span class="k-z">·</span>}</td>
+            <td>{x.d !== undefined ? n(x.d) : <span class="k-z">·</span>}</td>
+            <td>{x.p !== undefined ? n(x.p) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>在全部 {total} 款人形机器人中，注明各项参数的数量如下：</p>
+  <table>
+    <thead><tr><th>参数</th><th>注明数量</th><th>最低</th><th>中位数</th><th>最高</th></tr></thead>
+    <tbody>
+      {
+        KEYS.map((k) => (
+          <tr>
+            <td>{t(TERM[k].t)}{TERM[k].unit && `（${TERM[k].unit}）`}</td>
+            <td>{s[k].count}</td>
+            <td>{s[k].count ? n(s[k].min) : <span class="k-z">·</span>}</td>
+            <td>{s[k].count ? n(s[k].median) : <span class="k-z">·</span>}</td>
+            <td>{s[k].count ? n(s[k].max) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="what-to-check-before-you-buy">购买前要确认什么</h2>
+  <ul>
+    <li><strong>你能编程控制什么。</strong>许多人形机器人有两个版本：基础版只运行厂商自带的动作，<T t="EDU edition">EDU 版</T>则增加一台计算机和 SDK 权限，可以运行你自己的代码。参见<a href={guideHref("robot-editions")}>基础版与 EDU 版</a>。</li>
+    <li><strong>价格包含什么。</strong>税费、运费、手、备用电池和开发用计算机往往要另外付费。<a href={guideHref("humanoid-robot-cost")}>人形机器人要多少钱</a>逐一梳理了本站收录的价格备注。</li>
+    <li><strong>能不能买到。</strong>处于<T t="Preorder">预售</T>状态的机器人在发货前可能会有改动，而在售的机器人也可能需要等货。参见<a href={guideHref("robot-availability")}>机器人供货状态详解</a>。</li>
+    <li><strong>售后与备件。</strong>问清楚谁负责维修、备用执行器多久能到货，以及是否发布了用于仿真的机器人模型（URDF 或 MJCF）；机器人页面列出了本站收录的文件。</li>
+    <li><strong>在哪里工作。</strong>地面、楼梯、户外地形和周围的空间，比任何单项参数都更能决定哪款机器人合适。</li>
+  </ul>
+</Guide>

@@ -3,18 +3,25 @@
 // copies its joint angles, not its tip position, after a delay you set. Recording drops a dot
 // at the follower's tip each frame, the way a demonstration is stored: joint angles (and camera
 // images) at a fixed rate. Left alone, the leader traces a loop by itself. Illustration.
+import { isZh } from "../../lib/i18n";
+// the words, in the page's edition; zh also hands its readout words to the script (which can't call isZh())
+const zh = isZh();
+const L = zh
+  ? { delay: "延迟", rec: "录制", clr: "清除", aria: "一条可以拖动的主臂，以及复制其关节角度的从臂", leader: "主臂：拖动它的末端", follower: "从臂：复制关节角度", frames: "已录制 0 帧", each: "每一帧：两个关节角度（真实设备上还有相机图像）" }
+  : { delay: "Delay", rec: "Record", clr: "Clear", aria: "A leader arm you can drag and a follower arm that copies its joint angles", leader: "leader: drag its tip", follower: "follower: copies the joint angles", frames: "0 frames recorded", each: "each frame: two joint angles (and, on a real rig, camera images)" };
+const words = zh ? JSON.stringify({ frames: "已录制 {n} 帧", angles: "肩 {a}°  肘 {b}°" }) : undefined;
 ---
 
-<figure class="fig lf">
+<figure class="fig lf" data-words={words}>
   <div class="k-tool ctl">
-    <label>Delay <input type="range" class="lag" min="0" max="600" step="10" value="80" /> <output class="lag-v">80</output> ms</label>
-    <button type="button" class="k-btn rec" aria-pressed="false">Record</button>
-    <button type="button" class="k-btn clr">Clear</button>
+    <label>{L.delay} <input type="range" class="lag" min="0" max="600" step="10" value="80" /> <output class="lag-v">80</output> ms</label>
+    <button type="button" class="k-btn rec" aria-pressed="false">{L.rec}</button>
+    <button type="button" class="k-btn clr">{L.clr}</button>
   </div>
-  <svg viewBox="0 0 640 300" role="img" aria-label="A leader arm you can drag and a follower arm that copies its joint angles">
+  <svg viewBox="0 0 640 300" role="img" aria-label={L.aria}>
     <line class="grid" x1="320" x2="320" y1="10" y2="280" />
-    <text x="20" y="24" class="strong">leader: drag its tip</text>
-    <text x="340" y="24" class="strong">follower: copies the joint angles</text>
+    <text x="20" y="24" class="strong">{L.leader}</text>
+    <text x="340" y="24" class="strong">{L.follower}</text>
     <line class="ink" x1="40" x2="300" y1="262" y2="262" />
     <line class="ink" x1="340" x2="600" y1="262" y2="262" />
     <g class="trail"></g>
@@ -37,8 +44,14 @@
     <text class="ang-l" x="20" y="286"></text>
     <text class="ang-f" x="340" y="286"></text>
   </svg>
-  <p class="k-tool out"><span class="frames">0 frames recorded</span><span>each frame: two joint angles (and, on a real rig, camera images)</span></p>
-  <figcaption>The follower never sees where the leader's tip is, only its joint angles, so the two arms must share the same joints. <b>Delay</b> is how far behind the follower runs; the longer it is, the harder precise placing gets, because the operator steers by what they saw a moment ago. Illustration.</figcaption>
+  <p class="k-tool out"><span class="frames">{L.frames}</span><span>{L.each}</span></p>
+  {
+    zh ? (
+      <figcaption>从臂从不知道主臂末端在哪里，只知道它的关节角度，所以两条臂必须具有相同的关节。<b>延迟</b>是从臂落后的时间；延迟越长，精确放置就越难，因为操作员是根据片刻之前看到的画面来操控的。示意图。</figcaption>
+    ) : (
+      <figcaption>The follower never sees where the leader's tip is, only its joint angles, so the two arms must share the same joints. <b>Delay</b> is how far behind the follower runs; the longer it is, the harder precise placing gets, because the operator steers by what they saw a moment ago. Illustration.</figcaption>
+    )
+  }
 </figure>
 
 <style>
@@ -136,6 +149,10 @@
     const lag = fig.querySelector<HTMLInputElement>(".lag")!;
     const rec = fig.querySelector<HTMLButtonElement>(".rec")!;
     const trail = fig.querySelector(".trail")!;
+    // the zh page's words, when it sends them; English otherwise
+    const w = fig.dataset.words ? (JSON.parse(fig.dataset.words) as { frames: string; angles: string }) : undefined;
+    const framesText = (n: number) => (w ? w.frames.replace("{n}", String(n)) : `${n} frames recorded`);
+    const angles = (q: Q) => (w ? w.angles.replace("{a}", String(deg(-q[0]))).replace("{b}", String(deg(-q[1]))) : `shoulder ${deg(-q[0])}°  elbow ${deg(-q[1])}°`);
     const set = (g: Element, sel: string, attrs: Record<string, number | string>) => {
       const e = g.querySelector(sel)!;
       for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
@@ -193,7 +210,7 @@
     fig.querySelector(".clr")!.addEventListener("click", () => {
       trail.replaceChildren();
       frames = 0;
-      fig.querySelector(".frames")!.textContent = "0 frames recorded";
+      fig.querySelector(".frames")!.textContent = framesText(0);
     });
     lag.addEventListener("input", () => (fig.querySelector(".lag-v")!.textContent = lag.value));
 
@@ -214,8 +231,8 @@
       const fq = hist[0].q;
       drawArm("leader", q);
       const tip = drawArm("follower", fq);
-      fig.querySelector(".ang-l")!.textContent = `shoulder ${deg(-q[0])}°  elbow ${deg(-q[1])}°`;
-      fig.querySelector(".ang-f")!.textContent = `shoulder ${deg(-fq[0])}°  elbow ${deg(-fq[1])}°`;
+      fig.querySelector(".ang-l")!.textContent = angles(q);
+      fig.querySelector(".ang-f")!.textContent = angles(fq);
       if (rec.getAttribute("aria-pressed") === "true" && now - lastFrame > 66) {
         lastFrame = now;
         const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -226,7 +243,7 @@
         trail.append(c);
         if (trail.childElementCount > 400) trail.firstElementChild!.remove();
         frames++;
-        fig.querySelector(".frames")!.textContent = `${frames} frames recorded`;
+        fig.querySelector(".frames")!.textContent = framesText(frames);
       }
     };
     requestAnimationFrame(tick);

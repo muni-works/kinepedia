@@ -7,8 +7,9 @@ import Base from "../../../layouts/Base.astro";
 import DataTable from "../../../components/kit/DataTable.astro";
 import Strip from "../../../components/learn/Strip.astro";
 import RailList from "../../../components/learn/RailList.astro";
-import { TERMS, distribution, coverage, related, short, type Term } from "../../../lib/glossary";
-import { GUIDES } from "../../../lib/guides";
+import { TERMS, distribution, coverage, related, short, localTerm, type Term } from "../../../lib/glossary";
+import { GUIDES, localGuide } from "../../../lib/guides";
+import { isZh, t as tt } from "../../../lib/i18n";
 import { listHref, published } from "../../../lib/topics";
 import { actuators } from "../../../lib/data";
 import { headline, topTorque } from "../../../lib/headline";
@@ -18,15 +19,19 @@ import type { Column, Row } from "../../../lib/kit";
 
 export const getStaticPaths = () => TERMS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
 const { t } = Astro.props as { t: Term };
+// the term's words in the page's edition (lib/terms/zh.ts on /zh/); `t` stays the record-side term
+const L = localTerm(t);
+const zh = isZh();
 
 const i = TERMS.indexOf(t);
 const prev = i > 0 ? TERMS[i - 1] : null;
 const next = i < TERMS.length - 1 ? TERMS[i + 1] : null;
 const dist = distribution(t);
 const cov = coverage(t);
-const guide = t.guide ? GUIDES.find((g) => g.slug === t.guide) : undefined;
+const found = t.guide ? GUIDES.find((g) => g.slug === t.guide) : undefined;
+const guide = found ? localGuide(found) : undefined;
 const list = t.list ? listHref(t.list) : null;
-const listTitle = t.list ? published.find((p) => p.slug === t.list)?.title : undefined;
+const listTitle = ((x) => (x ? tt(x) : undefined))(t.list ? published.find((p) => p.slug === t.list)?.title : undefined);
 
 // the guides whose prose links this term (<T t="…"> in src/pages/learn/<guide>.astro)
 const sources = import.meta.glob("../*.astro", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
@@ -37,23 +42,27 @@ const inGuides = GUIDES.filter((g) => {
 // where it appears: the pages that label something with this term and link here
 const kind = t.stat?.kind;
 const appears = [
-  ...(kind === "density" ? [{ label: "Every actuator page, headline figures", href: ACTUATORS }, { label: "Actuators table, density column", href: ACTUATORS }] : []),
-  ...(kind === "spec" ? [{ label: "Actuator datasheets", href: ACTUATORS }] : []),
-  ...(kind === "attribute" ? [{ label: "Actuator pages, where on record", href: ACTUATORS }] : []),
-  ...(kind === "robot" || t.robot ? [{ label: "Robot datasheets", href: ROBOTS }] : []),
+  ...(kind === "density" ? [{ label: tt("Every actuator page, headline figures"), href: ACTUATORS }, { label: tt("Actuators table, density column"), href: ACTUATORS }] : []),
+  ...(kind === "spec" ? [{ label: tt("Actuator datasheets"), href: ACTUATORS }] : []),
+  ...(kind === "attribute" ? [{ label: tt("Actuator pages, where on record"), href: ACTUATORS }] : []),
+  ...(kind === "robot" || t.robot ? [{ label: tt("Robot datasheets"), href: ROBOTS }] : []),
   ...(list && listTitle ? [{ label: listTitle, href: list }] : []),
-  ...inGuides.map((g) => ({ label: g.title, href: guideHref(g.slug) })),
+  ...inGuides.map((g) => ({ label: localGuide(g).title, href: guideHref(g.slug) })),
 ];
 
-// the formula's note links the terms it names
-const others = TERMS.filter((o) => o !== t).sort((a, b) => b.term.length - a.term.length);
+// the formula's note links the terms it names (by their names in the page's edition; Chinese has no
+// word boundaries, so a zh name is matched anywhere, longest first)
+const others = TERMS.filter((o) => o !== t)
+  .map(localTerm)
+  .sort((a, b) => b.term.length - a.term.length);
 const linkify = (s: string) => {
   const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   // longest terms first, each swapped for a placeholder so a shorter term never matches inside a link
   const links: string[] = [];
   let out = esc(s);
   for (const o of others) {
-    const re = new RegExp(`\\b(${o.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\b`, "i");
+    const word = o.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(zh ? `(${word})` : `\\b(${word})\\b`, "i");
     out = out.replace(re, (m) => {
       links.push(`<a class="k-term" href="${termHref(o.slug)}">${m}</a>`);
       return `\u0000${links.length - 1}\u0000`;
@@ -73,7 +82,7 @@ const isDensity = t.stat?.kind === "density";
 const columns: Column[] = [
   ...(dist?.noun === "actuators" ? [{ key: "vendor", label: "Vendor", align: "text", role: "vendor" } as Column] : []),
   { key: "name", label: dist?.noun === "robots" ? "Robot" : "Actuator", align: "text", role: "name" },
-  { key: "value", label: isDensity ? "Density" : t.term, unit: t.unit, align: "text" },
+  { key: "value", label: isDensity ? "Density" : L.term, unit: t.unit, align: "text" },
   ...(isDensity ? ([{ key: "peak", label: "Top torque", unit: "N·m" }, { key: "mass", label: "Mass", unit: "g" }] as Column[]) : []),
 ];
 const rows: Row[] = top.map((p) => {
@@ -98,53 +107,61 @@ const values =
         .slice(0, 8)
     : [];
 
-const title = `${t.term}: what it means${dist ? " and the values on record" : ""}`;
-const description = `${t.text}${
-  dist
-    ? ` ${dist.points.length} ${dist.noun} on record state it, from ${short(dist.min)} to ${short(dist.max)}${t.unit ? ` ${t.unit}` : ""}.`
-    : cov
-      ? ` ${cov.n} of ${cov.total} ${cov.noun} on record state it.`
-      : ""
-}`;
+const title = zh ? `${L.term}：${dist ? "含义与本站收录的数值" : "含义"}` : `${t.term}: what it means${dist ? " and the values on record" : ""}`;
+const description = zh
+  ? `${L.text}${
+      dist
+        ? `本站收录的 ${dist.points.length} ${dist.noun === "robots" ? "台机器人" : "款执行器"}标明了此项，范围从 ${short(dist.min)} 到 ${short(dist.max)}${t.unit ? ` ${t.unit}` : ""}。`
+        : cov
+          ? `本站收录的 ${cov.total} ${cov.noun === "robots" ? "台机器人" : "款执行器"}中有 ${cov.n} ${cov.noun === "robots" ? "台" : "款"}标明了此项。`
+          : ""
+    }`
+  : `${t.text}${
+      dist
+        ? ` ${dist.points.length} ${dist.noun} on record state it, from ${short(dist.min)} to ${short(dist.max)}${t.unit ? ` ${t.unit}` : ""}.`
+        : cov
+          ? ` ${cov.n} of ${cov.total} ${cov.noun} on record state it.`
+          : ""
+    }`;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "DefinedTerm",
-  name: t.term,
-  description: t.text,
-  inDefinedTermSet: { "@type": "DefinedTermSet", name: `${SITE.name} glossary`, url: new URL(GLOSSARY, Astro.site).href },
+  name: L.term,
+  description: L.text,
+  inDefinedTermSet: { "@type": "DefinedTermSet", name: zh ? `${SITE.name} 术语表` : `${SITE.name} glossary`, url: new URL(GLOSSARY, Astro.site).href },
 };
 ---
 
-<Base section="learn" edit="src/lib/glossary.ts" crumbs={[{ label: "Learn", href: LEARN }, { label: "Glossary", href: GLOSSARY }, t.term]} title={title} description={description}>
+<Base section="learn" edit={zh ? "src/lib/terms/zh.ts" : "src/lib/glossary.ts"} crumbs={[{ label: tt("Learn"), href: LEARN }, { label: tt("Glossary"), href: GLOSSARY }, L.term]} title={title} description={description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <section class="page">
     <div class="main">
       <header class="head">
-        <h1 class="k-tt">{t.term}</h1>
-        <p class="def">{t.text}</p>
+        <h1 class="k-tt">{L.term}</h1>
+        <p class="def">{L.text}</p>
       </header>
-      {t.formula && <p class="formula">{t.formula}</p>}
-      {t.formulaNote && <p class="note" set:html={linkify(t.formulaNote)} />}
+      {L.formula && <p class="formula">{L.formula}</p>}
+      {L.formulaNote && <p class="note" set:html={linkify(L.formulaNote)} />}
 
       {
         dist && (
           <>
             <div class="grp">
-              <h2 class="k-h2">In the database</h2>
+              <h2 class="k-h2">{tt("In the database")}</h2>
               <span class="k-lbl">
-                {dist.points.length} of {dist.total} {dist.noun}
-                {dist.log && " · log scale"}
+                {tt(`{n} of {total} ${dist.noun}`, { n: dist.points.length, total: dist.total })}
+                {dist.log && tt(" · log scale")}
               </span>
             </div>
             <div class="k-panel strip">
               <Strip dist={dist} unit={t.unit} links={dist.noun === "actuators"} hot={dist.points[0]?.id} />
             </div>
-            <div class="k-lbl tl">{t.low ? "lowest five" : "highest five"}</div>
+            <div class="k-lbl tl">{tt(t.low ? "lowest five" : "highest five")}</div>
             <div class:list={["top", { vend: dist.noun === "actuators" }]}>
-              <DataTable id="top" columns={columns} rows={rows} label={`${t.term}: ${t.low ? "lowest" : "highest"} five`} />
+              <DataTable id="top" columns={columns} rows={rows} label={zh ? `${L.term}：${t.low ? "最低五项" : "最高五项"}` : `${t.term}: ${t.low ? "lowest" : "highest"} five`} />
             </div>
             <a class="all k-a" href={dist.noun === "robots" ? ROBOTS : ACTUATORS}>
-              All {dist.noun} →
+              {tt(`All ${dist.noun} →`)}
             </a>
           </>
         )
@@ -153,9 +170,9 @@ const jsonLd = {
         !dist && cov && (
           <>
             <div class="grp">
-              <h2 class="k-h2">In the database</h2>
+              <h2 class="k-h2">{tt("In the database")}</h2>
               <span class="k-lbl">
-                {cov.n} of {cov.total} {cov.noun}
+                {tt(`{n} of {total} ${cov.noun}`, { n: cov.n, total: cov.total })}
               </span>
             </div>
             {values.length > 0 && (
@@ -181,7 +198,7 @@ const jsonLd = {
         guide && (
           <>
             <div class="grp">
-              <h2 class="k-h2">Read more</h2>
+              <h2 class="k-h2">{tt("Read more")}</h2>
             </div>
             <a class="guide" href={guideHref(guide.slug)}>
               <span class="gt">{guide.title}</span>
@@ -192,11 +209,11 @@ const jsonLd = {
       }
     </div>
     <aside class="rail">
-      {related(t).length > 0 && <RailList title="Related terms" links={related(t).map((o) => ({ label: o.term, href: termHref(o.slug) }))} />}
-      {appears.length > 0 && <RailList title="Where it appears" links={appears} />}
+      {related(t).length > 0 && <RailList title={tt("Related terms")} links={related(t).map((o) => ({ label: localTerm(o).term, href: termHref(o.slug) }))} />}
+      {appears.length > 0 && <RailList title={tt("Where it appears")} links={appears} />}
       <RailList
-        title="Glossary"
-        links={[...(prev ? [{ label: `← ${prev.term}`, href: termHref(prev.slug) }] : []), { label: "All terms", href: GLOSSARY }, ...(next ? [{ label: `${next.term} →`, href: termHref(next.slug) }] : [])]}
+        title={tt("Glossary")}
+        links={[...(prev ? [{ label: `← ${localTerm(prev).term}`, href: termHref(prev.slug) }] : []), { label: tt("All terms"), href: GLOSSARY }, ...(next ? [{ label: `${localTerm(next).term} →`, href: termHref(next.slug) }] : [])]}
       />
     </aside>
   </section>

@@ -1,0 +1,62 @@
+---
+// zh edition of src/pages/learn/gear-types.astro: the same frame, figure, table and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import { byDrive, r1 } from "../../../lib/stats";
+import { listHref } from "../../../lib/topics";
+import { t as tr } from "../../../lib/i18n";
+import GearsFigure from "../../../components/learn/GearsFigure.astro";
+const d = byDrive();
+const rows = ["planetary", "harmonic", "cycloidal", "spur", "direct"].filter((t) => d[t]);
+const fmt = (n: number, suffix = "") => (Number.isNaN(n) ? "" : `${r1(n)}${suffix}`);
+---
+
+<Guide slug="gear-types">
+  <p>减速器在很大程度上决定了执行器的特性：它能从电机获得多大的扭矩、输出端有多大的间隙、能否用手反推，以及体积有多大。四种类型几乎涵盖了所有的机器人执行器。</p>
+  <GearsFigure />
+
+  <h2 id="planetary">行星减速器</h2>
+  <p>中心的太阳轮带动几个行星轮，行星轮在齿圈内滚动。<T t="Planetary gearbox">行星减速级</T>结构紧凑、效率高、制造成本低，单级减速比大约为 3:1 到 10:1。这个范围正是<a href="/learn/quasi-direct-drive/">准直驱</a>执行器所需要的，所以行星减速器是腿式机器人最常见的选择。更高的减速比要靠多级叠加，这会增加回程间隙，并失去反向驱动性。</p>
+
+  <h2 id="harmonic-strain-wave">谐波减速器（应变波齿轮）</h2>
+  <p>椭圆形的波发生器使一个薄壁带齿的杯形柔轮变形，与齿数略多的刚性齿圈啮合，于是波发生器每转一圈，柔轮就相对齿圈缓慢错过一个齿。单级就能实现很高的减速比，常见为 50:1 到 160:1，而且在小巧轻便的体积内几乎没有<T t="Backlash">回程间隙</T>。代价是存在扭转弹性、对冲击载荷敏感，以及<T t="Back-drivability">反向驱动性</T>差。<T t="Harmonic drive">谐波减速器</T>常用于机械臂和精密关节。</p>
+
+  <h2 id="cycloidal">摆线减速器</h2>
+  <p>一个边缘带凸瓣的圆盘装在偏心轴上，沿一圈针齿滚动。<T t="Cycloidal drive">摆线减速器</T>能提供高减速比和低回程间隙，而且由于许多凸瓣同时分担载荷，它比谐波减速器更耐冲击。它更重，制造也更复杂，并且和谐波减速器一样难以反向驱动。</p>
+
+  <h2 id="spur-gear-trains">直齿轮系</h2>
+  <p>业余和教育用舵机通常把几级普通直齿轮叠加起来，达到几百比一的减速比。它们便宜、简单，但回程间隙明显，而且高减速比使它们难以反向驱动。</p>
+
+  <h2 id="direct-drive">直驱</h2>
+  <p>完全没有减速器：电机本身就是执行器。反向驱动性完美，也没有回程间隙，但<T t="Torque density">扭矩密度</T>低，所以直驱主要用在重量不如力传递透明度重要的场合。</p>
+
+  <h2 id="by-drive-type">按传动方式统计</h2>
+  <p>本站数据库中的执行器按记录的传动方式分组后的中位数。样本少的组数据波动大，而且很多厂商根本没有说明传动方式。</p>
+  <table>
+    <thead><tr><th>传动方式</th><th>执行器数量</th><th>减速比</th><th>扭矩密度</th><th>质量</th></tr></thead>
+    <tbody>
+      {
+        rows.map((t) => (
+          <tr>
+            <td>{listHref(t) ? <a href={listHref(t)!}>{tr(t)}</a> : tr(t)}</td>
+            <td>{d[t].count}</td>
+            <td>{fmt(d[t].ratio, ":1")}</td>
+            <td>{fmt(d[t].density, " N·m/kg")}</td>
+            <td>{fmt(d[t].mass, " g")}</td>
+          </tr>
+        ))
+      }
+      {d.unknown && (
+        <tr>
+          <td>未注明</td>
+          <td>{d.unknown.count}</td>
+          <td>{fmt(d.unknown.ratio, ":1")}</td>
+          <td>{fmt(d.unknown.density, " N·m/kg")}</td>
+          <td>{fmt(d.unknown.mass, " g")}</td>
+        </tr>
+      )}
+    </tbody>
+  </table>
+</Guide>

@@ -5,16 +5,26 @@
 import "./fig.css";
 import { openRobots, nameOf, rec, actuatorsOf, actuatorPrice, priceText } from "../../../lib/guides/robot-data";
 import { TYPE_LABEL } from "../../../lib/robots";
+import { isZh, tr } from "../../../lib/i18n";
 
 type R = (typeof openRobots)[number];
 const docs = (r: R) => rec(r).documents ?? [];
+const zh = isZh();
+const TYPE = tr(TYPE_LABEL);
+// the words, in the page's edition
+const W = zh
+  ? { code: "代码", sim: "仿真模型", cad: "STEP CAD", paper: "论文", manual: "手册", priced: "关节有价格" }
+  : { code: "code", sim: "sim model", cad: "STEP CAD", paper: "paper", manual: "manual", priced: "priced joints" };
+const L = zh
+  ? { table: (k: number) => `${k} 款开源机器人公开了什么`, robot: "机器人", keep: (c: string) => `只保留有“${c}”的机器人`, yes: "有", no: "无", from: (p: string) => `${p} 起` }
+  : { table: (k: number) => `What ${k} open-source robots publish`, robot: "robot", keep: (c: string) => `Keep only robots with ${c}`, yes: "yes", no: "no", from: (p: string) => `from ${p}` };
 const COLS: { key: string; label: string; test: (r: R) => boolean }[] = [
-  { key: "code", label: "code", test: (r) => docs(r).some((d) => d.kind === "repository" || d.format === "repository") },
-  { key: "sim", label: "sim model", test: (r) => docs(r).some((d) => d.format === "urdf" || d.format === "mjcf") },
-  { key: "cad", label: "STEP CAD", test: (r) => docs(r).some((d) => d.format === "step") },
-  { key: "paper", label: "paper", test: (r) => docs(r).some((d) => d.kind === "paper") },
-  { key: "manual", label: "manual", test: (r) => docs(r).some((d) => d.kind === "manual") },
-  { key: "priced", label: "priced joints", test: (r) => actuatorsOf(r).some((a) => actuatorPrice(a)) },
+  { key: "code", label: W.code, test: (r) => docs(r).some((d) => d.kind === "repository" || d.format === "repository") },
+  { key: "sim", label: W.sim, test: (r) => docs(r).some((d) => d.format === "urdf" || d.format === "mjcf") },
+  { key: "cad", label: W.cad, test: (r) => docs(r).some((d) => d.format === "step") },
+  { key: "paper", label: W.paper, test: (r) => docs(r).some((d) => d.kind === "paper") },
+  { key: "manual", label: W.manual, test: (r) => docs(r).some((d) => d.kind === "manual") },
+  { key: "priced", label: W.priced, test: (r) => actuatorsOf(r).some((a) => actuatorPrice(a)) },
 ];
 const rows = [...openRobots]
   .map((r) => {
@@ -28,12 +38,12 @@ const count = (k: string) => rows.filter((x) => x.has.includes(k)).length;
 ---
 
 <figure class="rf pm" data-rf="publish">
-  <div class="grid" role="table" aria-label={`What ${rows.length} open-source robots publish`}>
+  <div class="grid" role="table" aria-label={L.table(rows.length)}>
     <div class="tr hd" role="row">
-      <span class="nm" role="columnheader">robot</span>
+      <span class="nm" role="columnheader">{L.robot}</span>
       {
         COLS.map((c) => (
-          <button type="button" class="rf-btn col" aria-pressed="false" data-col={c.key} role="columnheader" title={`Keep only robots with ${c.label}`}>
+          <button type="button" class="rf-btn col" aria-pressed="false" data-col={c.key} role="columnheader" title={L.keep(c.label)}>
             <span>{c.label}</span>
             <span class="n">{count(c.key)}</span>
           </button>
@@ -45,18 +55,24 @@ const count = (k: string) => rows.filter((x) => x.has.includes(k)).length;
         <div class="tr" role="row" data-has={x.has.join(" ")}>
           <span class="nm" role="cell">
             {nameOf(x.r)}
-            <small>{TYPE_LABEL[rec(x.r).type]}</small>
+            <small>{TYPE[rec(x.r).type]}</small>
           </span>
           {COLS.map((c) => (
-            <span role="cell" class:list={["c", { on: x.has.includes(c.key) }]} aria-label={x.has.includes(c.key) ? "yes" : "no"}>
-              {c.key === "priced" && x.cheapest ? <em>from {priceText(x.cheapest)}</em> : null}
+            <span role="cell" class:list={["c", { on: x.has.includes(c.key) }]} aria-label={x.has.includes(c.key) ? L.yes : L.no}>
+              {c.key === "priced" && x.cheapest ? <em>{L.from(priceText(x.cheapest))}</em> : null}
             </span>
           ))}
         </div>
       ))
     }
   </div>
-  <figcaption class="rf-cap">A filled square means the record lists that kind of document; "priced joints" means at least one of the robot's actuators has a price on record, and gives the cheapest. A repository can hold CAD, firmware or a parts list too. Tap a column to keep only the robots that have it.</figcaption>
+  {
+    zh ? (
+      <figcaption class="rf-cap">实心方块表示记录中列有该类文件；“关节有价格”表示该机器人至少有一款执行器在本站有价格，并给出其中最便宜的。代码仓库里也可能包含 CAD、固件或零件清单。点按某一列，只保留具备该项的机器人。</figcaption>
+    ) : (
+      <figcaption class="rf-cap">A filled square means the record lists that kind of document; "priced joints" means at least one of the robot's actuators has a price on record, and gives the cheapest. A repository can hold CAD, firmware or a parts list too. Tap a column to keep only the robots that have it.</figcaption>
+    )
+  }
 </figure>
 
 <style>

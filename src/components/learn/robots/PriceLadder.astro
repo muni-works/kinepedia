@@ -6,6 +6,7 @@
 import "./fig.css";
 import { humanoids, nameOf, rec, isReseller, noteHead } from "../../../lib/guides/robot-data";
 import { money } from "../../../lib/price";
+import { isZh } from "../../../lib/i18n";
 
 interface Props {
   /** band edges in dollars, as the guide's table uses */
@@ -32,15 +33,20 @@ const ticks = steps.filter((t) => t >= lo && t <= hi);
 const short = (v: number) => (v >= 1000 ? `$${v / 1000}k` : `$${v}`);
 const inner = edges.filter((e) => e > lo && e < hi);
 const multi = rows.filter((x) => x.ps.length > 1).length;
+const zh = isZh();
+// the words, in the page's edition
+const L = zh
+  ? { which: "显示哪些报价", show: "显示", all: "全部报价", low: "仅最低价", chart: (k: number, lo: string, hi: string) => `${k} 款有美元价格的人形机器人，价格从 ${lo} 到 ${hi}，对数坐标`, reseller: "经销商报价", maker: "厂商或其官方商店", out: "点按或悬停标记，查看对应报价。" }
+  : { which: "Which listings to show", show: "show", all: "every listing", low: "lowest only", chart: (k: number, lo: string, hi: string) => `${k} humanoids with dollar prices, from ${lo} to ${hi}, on a log scale`, reseller: "reseller listing", maker: "maker or its own store", out: "Tap or hover a mark for the listing." };
 ---
 
 <figure class="rf pl" data-rf="price">
-  <div class="rf-tools" role="group" aria-label="Which listings to show">
-    <span class="rf-lab">show</span>
-    <button type="button" class="rf-btn" aria-pressed="true" data-mode="all">every listing</button>
-    <button type="button" class="rf-btn" aria-pressed="false" data-mode="low">lowest only</button>
+  <div class="rf-tools" role="group" aria-label={L.which}>
+    <span class="rf-lab">{L.show}</span>
+    <button type="button" class="rf-btn" aria-pressed="true" data-mode="all">{L.all}</button>
+    <button type="button" class="rf-btn" aria-pressed="false" data-mode="low">{L.low}</button>
   </div>
-  <div class="chart" role="img" aria-label={`${rows.length} humanoids with dollar prices, from ${money(all.length ? Math.min(...all) : 0, "USD")} to ${money(all.length ? Math.max(...all) : 0, "USD")}, on a log scale`}>
+  <div class="chart" role="img" aria-label={L.chart(rows.length, money(all.length ? Math.min(...all) : 0, "USD"), money(all.length ? Math.max(...all) : 0, "USD"))}>
     {
       rows.map((x) => (
         <div class="row">
@@ -56,7 +62,7 @@ const multi = rows.filter((x) => x.ps.length > 1).length;
                 data-name={nameOf(x.r)}
                 data-price={money(p.amount, p.currency)}
                 data-note={noteHead(p)}
-                data-who={isReseller(rec(x.r), p) || /reseller/i.test(p.note ?? "") ? "reseller listing" : "maker or its own store"}
+                data-who={isReseller(rec(x.r), p) || /reseller/i.test(p.note ?? "") ? L.reseller : L.maker}
                 aria-label={`${nameOf(x.r)} ${money(p.amount, p.currency)}`}
               />
             ))}
@@ -71,10 +77,18 @@ const multi = rows.filter((x) => x.ps.length > 1).length;
       </span>
     </div>
   </div>
-  <div class="rf-out" aria-live="polite">Tap or hover a mark for the listing.</div>
-  <figcaption class="rf-cap">
-    {rows.length} humanoids with a dollar price, cheapest first, on a log scale; the thin lines are the guide's price bands. Solid marks are the maker's own listings, hollow marks resellers'. {multi} have more than one listing.{left > 0 && ` ${left} priced only in other currencies are left off rather than converted.`}
-  </figcaption>
+  <div class="rf-out" aria-live="polite">{L.out}</div>
+  {
+    zh ? (
+      <figcaption class="rf-cap">
+        {rows.length} 款有美元价格的人形机器人，从便宜到贵排列，对数坐标；细线是本指南的价格区间。实心标记是厂商自己的报价，空心标记是经销商的报价。其中 {multi} 款有不止一条报价。{left > 0 && `另有 ${left} 款只有其他币种的价格，未换算，因此没有画出。`}
+      </figcaption>
+    ) : (
+      <figcaption class="rf-cap">
+        {rows.length} humanoids with a dollar price, cheapest first, on a log scale; the thin lines are the guide's price bands. Solid marks are the maker's own listings, hollow marks resellers'. {multi} have more than one listing.{left > 0 && ` ${left} priced only in other currencies are left off rather than converted.`}
+      </figcaption>
+    )
+  }
 </figure>
 
 <style>

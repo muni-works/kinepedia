@@ -1,0 +1,114 @@
+---
+// zh edition of src/pages/learn/robot-availability.astro: the same frame, figures and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import StatusWaffle from "../../../components/learn/robots/StatusWaffle.astro";
+import { robots, TYPE_LABEL, AVAILABILITY_LABEL } from "../../../lib/robots";
+import { STATUSES, TYPES, byStatus, statusHref, nameOf, rec, linker } from "../../../lib/guides/robot-data";
+import { robotHref, guideHref } from "../../../lib/routes";
+import { tr } from "../../../lib/i18n";
+
+const TYPE = tr(TYPE_LABEL);
+const STATUS = tr(AVAILABILITY_LABEL);
+const link = linker();
+const total = robots.length;
+const counts = STATUSES.map((s) => {
+  const rs = byStatus(s);
+  const types = TYPES.map((t) => ({ label: TYPE[t], count: rs.filter((r) => rec(r).type === t).length })).filter((t) => t.count).sort((a, b) => b.count - a.count);
+  return { s, label: STATUS[s], total: rs.length, types };
+}).filter((c) => c.total);
+const count = (s: string) => byStatus(s).length;
+const humanoidCount = robots.filter((r) => rec(r).type === "humanoid").length;
+const quadCount = robots.filter((r) => rec(r).type === "quadruped").length;
+
+// examples per status: up to three robots, each with the words of the source that set the status
+const clip = (q: string) => (q.length > 110 ? `${q.slice(0, 107).replace(/\s+\S*$/, "")}…` : q);
+// one of each type first, humanoids first, so the examples show the range
+const ORDER = ["humanoid", "quadruped", "arm", "mobile_manipulator", "exoskeleton", "other"];
+const varied = (rs: ReturnType<typeof byStatus>) => {
+  const sorted = [...rs].sort((a, b) => ORDER.indexOf(rec(a).type) - ORDER.indexOf(rec(b).type));
+  const firsts = sorted.filter((r, i) => sorted.findIndex((x) => rec(x).type === rec(r).type) === i);
+  return [...firsts, ...sorted.filter((r) => !firsts.includes(r))];
+};
+const examples = (s: string, k = 3) =>
+  varied(byStatus(s))
+    .slice(0, k)
+    .map((r) => ({ name: nameOf(r), href: link(robotHref(r.slug)), quote: clip(rec(r).availability.quote), type: TYPE[rec(r).type] }));
+const ex = Object.fromEntries(STATUSES.map((s) => [s, examples(s)]));
+
+// on sale is not in stock: robots on sale whose listings say backorder or out of stock
+const onSale = byStatus("on_sale");
+const waiting = onSale.filter((r) => (rec(r).prices ?? []).some((p) => p.availability === "backorder" || p.availability === "out_of_stock" || /backorder|lead time/i.test(`${p.note ?? ""} ${p.quote ?? ""}`)));
+const noPrice = onSale.filter((r) => !rec(r).prices?.length);
+const preWithPrice = byStatus("preorder").filter((r) => rec(r).prices?.length).length;
+const reserve = byStatus("preorder").filter((r) => (rec(r).prices ?? []).some((p) => /reserv|deposit|estimat/i.test(p.note ?? ""))).length;
+---
+
+<Guide slug="robot-availability">
+  <p>本站的每款机器人都标有一个供货状态，依据机器人页面所链接的来源设定：厂商商店、新闻稿、代码仓库或经销商。这个状态回答了买家的第一个问题：到底能不能买到。下面说明每种状态的含义，以及本站收录的 {total} 款机器人中各有多少款处于该状态。</p>
+  <StatusWaffle />
+
+  <table>
+    <thead><tr><th>状态</th><th>机器人数</th><th>按类型</th></tr></thead>
+    <tbody>
+      {
+        counts.map((c) => (
+          <tr>
+            <td><a href={statusHref(c.s)}>{c.label}</a></td>
+            <td>{c.total}</td>
+            <td>{c.types.map((t) => `${t.label} ${t.count}`).join("、")}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>每种状态都链接到按该状态筛选的机器人列表。{total} 款机器人中，{humanoidCount} 款是<T t="Humanoid">人形机器人</T>，{quadCount} 款是<T t="Quadruped">四足机器人</T>；本站只收录不止生产过一台、且有来源可查的机器人。</p>
+
+  <h2 id="on-sale">在售</h2>
+  <p>在售是指厂商或经销商现在就接受订购，给出价格或报价。本站收录的机器人中有 {count("on_sale")} 款在售，例如：</p>
+  <ul>{ex.on_sale.map((e) => <li>{e.href ? <a href={e.href}>{e.name}</a> : e.name}（{e.type}）：“{e.quote}”</li>)}</ul>
+  <p>在售并不等于有现货。在售的机器人中，有 {waiting.length} 款的报价写明需等货、缺货或给出了交货周期，还有 {noPrice.length} 款根本没有公开价格，这通常意味着要向企业买家单独报价。通过<T t="Reseller listing">经销商</T>销售的机器人，也可能在付款几周后才发货。</p>
+
+  <h2 id="preorder">预售</h2>
+  <p>处于<T t="Preorder">预售</T>状态的机器人可以预订或付款，但还没有批量发货。有 {count("preorder")} 款机器人处于预售状态；其中 {preWithPrice} 款给出了价格，而这些价格中又有 {reserve} 款标明是估价、预订费或订金，而不是最终价格。例如：</p>
+  <ul>{ex.preorder.map((e) => <li>{e.href ? <a href={e.href}>{e.name}</a> : e.name}（{e.type}）：“{e.quote}”</li>)}</ul>
+  <p>付钱之前，请确认订金能否退还、承诺何时交货，以及页面上的参数是否已经定型。原型机的参数在量产前经常会变，你预订的版本也不一定是最先发货的那个。</p>
+
+  {
+    count("announced") > 0 && (
+      <>
+        <h2 id="announced">已发布</h2>
+        <p>已发布是指厂商已经展示了这款机器人，并表示将会销售，但还不接受订购。本站收录的机器人中有 {count("announced")} 款处于已发布状态。对这些机器人，请把每一项参数和价格都看作计划，而不是产品。</p>
+        <ul>{ex.announced.map((e) => <li>{e.href ? <a href={e.href}>{e.name}</a> : e.name}（{e.type}）：“{e.quote}”</li>)}</ul>
+      </>
+    )
+  }
+
+  <h2 id="open-source">开源</h2>
+  <p>开源是指设计已经公开，任何人都可以自己造一台，通常以代码仓库的形式发布，附带机械文件、零件清单或论文。这类机器人没有商店：你要自己买零件、自己组装，不过有些项目也通过合作伙伴出售套件。本站收录的机器人中有 {count("open_source")} 款是开源的，例如：</p>
+  <ul>{ex.open_source.map((e) => <li>{e.href ? <a href={e.href}>{e.name}</a> : e.name}（{e.type}）：“{e.quote}”</li>)}</ul>
+  <p>各个项目的开放程度差别很大：有的连<T t="Bill of materials (BOM)">物料清单（BOM）</T>都全部公开，有的只公开代码和仿真模型。<a href={guideHref("open-source-robots")}>可以自己动手造的开源机器人</a>梳理了每个项目公开了什么，以及它所用执行器的价格。</p>
+
+  {
+    count("research") > 0 && (
+      <>
+        <h2 id="research">科研</h2>
+        <p>科研机器人是实验室为自身研究而造的，既不出售，也没有完整公开。本站收录的机器人中有 {count("research")} 款是科研机器人。</p>
+        <ul>{ex.research.map((e) => <li>{e.href ? <a href={e.href}>{e.name}</a> : e.name}（{e.type}）：“{e.quote}”</li>)}</ul>
+      </>
+    )
+  }
+
+  <h2 id="which-status-suits-you">哪种状态适合你</h2>
+  <p>如果你这个季度就需要一台能用的机器人，先从有现货报价的在售机器人里挑，并在付款前向卖家确认交货日期。如果你能等，又想要最新的设计，预售也可以考虑，但要为价格和参数的变动留出余地。如果你想了解机器人是怎么造出来的，或者需要改动硬件，开源设计能给你的比任何商店都多。如果你的课程或论文已经在用一款已停产的机器人，买一台二手的可以让你的实验配置保持不变。</p>
+
+  <h2 id="discontinued">已停产</h2>
+  <p>已停产是指厂商不再销售这款机器人，或者其商店页面写明已经退市。本站收录的机器人中有 {count("discontinued")} 款已停产{ex.discontinued.length > 0 && "，例如："}{ex.discontinued.length === 0 && "。"}</p>
+  {ex.discontinued.length > 0 && <ul>{ex.discontinued.map((e) => <li>{e.href ? <a href={e.href}>{e.name}</a> : e.name}（{e.type}）：“{e.quote}”</li>)}</ul>}
+  <p>已停产的机器人买二手的仍然可能很划算，尤其是用于教学，但要确认备件、替换用的执行器和软件更新是否还能买到。它已发布的机器人模型和使用手册依然有用，本站会继续在机器人页面保留这些文件。</p>
+
+  <h2 id="how-the-status-is-kept">本站如何保存状态</h2>
+  <p>每个状态都有来源和设定它的原文，显示在机器人页面的状态旁边。状态描述的是机器人本身，而不是某家店铺：一条报价自己的库存说明（比如需等货或有现货）会和价格保存在一起，所以一款机器人可能处于在售状态，而它唯一的一条报价却显示缺货。随着机器人发货或退市，状态会过时；如果你知道更新的状态，页面上的编辑链接说明了如何更正。至于能买到之后机器人要花多少钱，请参见<a href={guideHref("humanoid-robot-cost")}>人形机器人要多少钱</a>。</p>
+</Guide>

@@ -1,0 +1,115 @@
+---
+// zh edition of src/pages/learn/robot-hands.astro: the same frame, figures and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import GripperHandFigure from "../../../components/learn/GripperHandFigure.astro";
+import HandBasisFigure from "../../../components/learn/HandBasisFigure.astro";
+import { actuatorHref, guideHref, partHref } from "../../../lib/routes";
+import { partById } from "../../../lib/parts";
+import { dofHandRows, handActuators, handBasis, handSensors, linker, num, robotName, robotPath } from "../../../lib/systems";
+
+const L = linker();
+const generic = (id: string) => {
+  const p = partById.get(id);
+  return p ? { name: p.name.toLowerCase(), href: L(partHref(p.id)) } : undefined;
+};
+const tactile = generic("sensors/tactile-sensor");
+const ft = generic("sensors/force-torque-sensor");
+const robotsTable = L("/robots/?type=humanoid");
+// what a DOF claim says about hands (lib/systems HAND_BASES), in Chinese
+const BASIS_ZH: Record<string, string> = { "hands counted": "计入手部", "gripper counted": "计入夹爪", "hands left out": "不计手部", "hands in other versions": "手部见其他版本" };
+
+const dofs = dofHandRows()
+  .map((r) => ({ name: robotName(r.robot), href: L(robotPath(r.robot)), value: num(r.claim.value), basis: handBasis(r), note: r.note }))
+  .sort((a, b) => a.basis.localeCompare(b.basis) || Number(b.value) - Number(a.value));
+const acts = handActuators().map((p) => ({
+  robot: p.robotLabel,
+  robotHref: p.robot ? L(robotPath(p.robot)) : undefined,
+  actuator: p.label,
+  actuatorHref: p.actuator ? L(actuatorHref(p.actuator.id)) : undefined,
+  where: p.where,
+}));
+const wristToo = acts.filter((r) => /wrist/i.test(r.where ?? "")).length;
+const sensors = handSensors().map((s) => ({
+  robot: robotName(s.robot),
+  robotHref: L(robotPath(s.robot)),
+  label: s.label,
+  part: s.part?.name,
+  partHref: s.part ? L(partHref(s.part.id)) : undefined,
+  where: s.where,
+}));
+---
+
+<Guide slug="robot-hands">
+  <p>机器人手臂末端装的是什么，决定了机器人实际能拿起什么。这个部件叫作<T t="End effector">末端执行器</T>，在本站数据库收录的机器人上，它几乎总是两者之一：夹爪或手。两者解决的是同一个问题，方式却截然不同，而这个选择会改变机器人的价格、关节数以及所需的软件。</p>
+  <GripperHandFigure />
+
+  <h2 id="what-a-gripper-is-for">夹爪适合做什么</h2>
+  <p><T t="Gripper">夹爪</T>用两根或三根手指夹住物体。常见的是平行夹爪：两块平的夹指相向滑动，通常由一个执行器通过丝杠或连杆驱动。它给手臂增加一个自由度。</p>
+  <p>夹爪受欢迎是因为简单。夹爪便宜、刚性好、不容易坏，唯一的关节也容易控制，学习系统只需要决定把它放在哪里、什么时候闭合。正因如此，大多数机器人学习以及<a href={guideHref("teleoperation-and-data-collection")}>遥操作与数据采集</a>都用夹爪完成。但夹爪只能夹持物体。它不能用手指转笔，不能一边拿着东西一边按按钮，也不能使用为人手设计的工具。夹爪上常装有小型相机或称重传感器，让控制器能看到、感觉到它夹着的东西。</p>
+
+  <h2 id="what-a-dexterous-hand-is-for">灵巧手适合做什么</h2>
+  <p><T t="Dexterous hand">灵巧手</T>有几根多关节手指和一根可对掌的拇指。人形机器人使用灵巧手，是因为世界上到处是为人手设计的把手、开关、工具和包装，机器人的手原则上无需专用夹具就能使用它们。灵巧手还能在手中移动物体，不放下就重新调整握持或旋转物体。</p>
+  <p>一只灵巧手要把许多小执行器塞进很小的空间，常常通过腱绳或连杆驱动手指。这使得灵巧手价格昂贵，也比它所连接的手臂更脆弱。很多灵巧手是欠驱动的：电机少于关节，用连杆把手指各节耦合起来，一个电机就能让整根手指弯曲。这也是厂商要区分主动自由度和被动自由度的原因。灵巧手还需要感知才能真正派上用场，从仅靠电机电流，到指尖的{tactile?.href ? <a href={tactile.href}>触觉传感器</a> : "触觉传感器"}和腕部的{ft?.href ? <a href={ft.href}>六维力传感器</a> : "六维力传感器"}，还需要能同时协调十几个甚至更多关节的控制软件。</p>
+
+  <h2 id="how-hands-are-counted">手部如何计数</h2>
+  <p>一对灵巧手每只就能增加十几个甚至更多关节，所以是否计入手部，比任何其他因素都更能改变一台人形机器人的<T t="Degrees of freedom">自由度</T>。有的厂商把手部算进主打数字，有的报的是不含手部的身体，还有的把同一个身体配上夹爪、简易手或灵巧手出售，并给出一个范围。以下是本站收录的说明了这一点的自由度声明：</p>
+  <HandBasisFigure />
+  <table>
+    <thead><tr><th>机器人</th><th>自由度</th><th>手部</th><th>记录原文</th></tr></thead>
+    <tbody>
+      {dofs.map((r) => (
+        <tr>
+          <td>{r.href ? <a href={r.href}>{r.name}</a> : r.name}</td>
+          <td>{r.value}</td>
+          <td>{BASIS_ZH[r.basis] ?? r.basis}</td>
+          <td>{r.note ?? <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>比较两台机器人的自由度数之前，先把手部减掉或加回去。<a href={guideHref("degrees-of-freedom")}>自由度</a>指南介绍了总数里还包含哪些东西。</p>
+
+  <h2 id="what-the-robots-on-record-carry">本站收录的机器人装了什么</h2>
+  <p>本站数据库目前还没有把手和夹爪作为单独的记录，所以下面列出的是机器人记录和执行器记录对手臂末端的描述。请把它看作不完整的图景：很多厂商用营销语言描述自己的手，却不说明里面用了什么零件。</p>
+  <h3>装在夹爪或手部的执行器</h3>
+  <table>
+    <thead><tr><th>机器人</th><th>执行器</th><th>位置（来源原文）</th></tr></thead>
+    <tbody>
+      {acts.map((r) => (
+        <tr>
+          <td>{r.robotHref ? <a href={r.robotHref}>{r.robot}</a> : r.robot}</td>
+          <td>{r.actuatorHref ? <a href={r.actuatorHref}>{r.actuator}</a> : r.actuator}</td>
+          <td>{r.where}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>这 {acts.length} 行中有 {wristToo} 行，同一款执行器也驱动腕部，所以夹爪往往只是同一条总线上、由同类电机驱动的又一个关节。完整的逐关节清单见<a href={guideHref("actuators-in-robots")}>哪些执行器用在哪些机器人上</a>。</p>
+  <h3>手部、夹爪或腕部的传感器</h3>
+  <table>
+    <thead><tr><th>机器人</th><th>传感器</th><th>位置（来源原文）</th></tr></thead>
+    <tbody>
+      {sensors.map((s) => (
+        <tr>
+          <td>{s.robotHref ? <a href={s.robotHref}>{s.robot}</a> : s.robot}</td>
+          <td>{s.partHref ? <a href={s.partHref}>{s.label}</a> : s.label}</td>
+          <td>{s.where}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>腕部相机让策略能近距离看到抓取过程，而头部相机的视线会被手本身挡住。触觉和力觉感知告诉控制器何时发生了接触、力度多大，这对易碎或光滑的物体最为重要。</p>
+
+  <h2 id="gripper-or-hand">夹爪还是灵巧手？</h2>
+  <p>对于物体已知的固定任务，夹爪几乎总是更划算的选择：更便宜、更结实、更容易编程，需要磨损的关节也更少。当机器人必须使用为人设计的工具和设施、处理多种不同物体，或在手中移动物体，并且预算和软件都能承担每侧多出十几个关节时，再选择灵巧手。有些厂商的同一个身体两种都卖，如上面的版本备注所示，买家可以先用夹爪，以后再升级；<a href={robotsTable}>人形机器人表</a>列出了全部机型。</p>
+  <p>无论是哪一种，末端执行器的重量都会占用手臂的负载。轻型手臂配上沉重的手，就没剩多少能举的了；<a href={guideHref("robot-payload")}>负载与工作半径</a>指南说明了厂商如何标注剩下的部分。</p>
+</Guide>
+
+<style>
+  td {
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+// zh edition of src/pages/learn/communication-buses.astro: the same frame, figure, table and links, the
+// prose in Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails
+// the build if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import { actuators, vendorSlug } from "../../../lib/data";
+import { INTERFACES } from "../../../lib/specs";
+import { listHref } from "../../../lib/topics";
+import { slugify } from "../../../lib/routes";
+import { vendorLocal } from "../../../lib/names";
+import { TERMS_ZH } from "../../../lib/terms/zh";
+import BusFigure from "../../../components/learn/BusFigure.astro";
+
+const keys = Object.keys(INTERFACES);
+const count = Object.fromEntries(keys.map((k) => [k, actuators.filter((a) => (a.interfaces ?? []).includes(k))]));
+// the makers as the English page names them, each with its Chinese name where its record has one
+const vendorsOf = (k: string) => [...new Map(count[k].map((a) => [a.vendor.replace(/\s+Robotics$/, ""), vendorLocal(vendorSlug(a), a.vendor.replace(/\s+Robotics$/, ""))])).values()].join("、");
+// the descriptions live in lib/terms/zh, so the bus terms' zh pages read the same words
+const ROWS = ["can", "can_fd", "ethercat", "rs485", "ttl", "uart", "pwm"].map((key) => ({ key, text: TERMS_ZH[slugify(INTERFACES[key])]?.text }));
+---
+
+<Guide slug="communication-buses">
+  <p>本站收录的每款<T t="Actuator">执行器</T>都内置了驱动器，所以机器人的计算机并不直接驱动电机。它通过总线发送目标值（位置、速度或扭矩），并读回状态。总线决定了一根线缆上能挂多少个关节、控制回路能跑多快，以及你需要什么样的控制器。</p>
+
+  <BusFigure />
+  <h2 id="the-common-buses">常见的总线</h2>
+  <table>
+    <thead><tr><th>总线</th><th>说明</th><th>本站收录</th></tr></thead>
+    <tbody>
+      {
+        ROWS.filter((r) => count[r.key]?.length).map((r) => (
+          <tr>
+            <td>{listHref(r.key.replace("_", "-")) ? <a href={listHref(r.key.replace("_", "-"))!}>{INTERFACES[r.key]}</a> : INTERFACES[r.key]}</td>
+            <td style="font-family: var(--serif); font-size: 15px; line-height: 22px">{r.text}</td>
+            <td>{count[r.key].length} 款，来自 {vendorsOf(r.key)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="how-to-choose">如何选择</h2>
+  <ul>
+    <li><strong>匹配你手头的控制器。</strong>Raspberry Pi 或 Jetson 需要适配器才能使用 CAN；EtherCAT 需要主站协议栈；TTL 舵机几乎可以和任何带 UART 的设备通信。</li>
+    <li><strong>算一算关节数和控制频率。</strong>关节数 × 每个周期的消息数 × 周期频率，必须在总线带宽之内。一台 12 关节的四足机器人以 1 kHz 运行，用两三条 CAN FD 总线很宽裕，只用一条经典 CAN 总线就很紧张。</li>
+    <li><strong>尽量整机只用一种总线。</strong>混用不同厂商的执行器，即使物理总线相同，通常也意味着混用协议，因为大多数厂商都定义了自己的消息格式。</li>
+  </ul>
+  <p>总线只是一根线。跑在它上面的消息格式通常是厂商专有的，所以购买之前，要确认厂商的 SDK 支持你的平台。</p>
+</Guide>

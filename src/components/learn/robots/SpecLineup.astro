@@ -5,14 +5,29 @@
 import "./fig.css";
 import { humanoids, nameOf, spec, specNote, spread, n, rec } from "../../../lib/guides/robot-data";
 import { AVAILABILITY_LABEL } from "../../../lib/robots";
+import { isZh, tr } from "../../../lib/i18n";
 
-const SPECS = [
-  { key: "height_mm", label: "height", unit: "cm" },
-  { key: "mass_kg", label: "mass", unit: "kg" },
-  { key: "dof", label: "joints", unit: "DOF" },
-  { key: "payload_kg", label: "payload", unit: "kg" },
-  { key: "runtime_h", label: "run time", unit: "h" },
-];
+const zh = isZh();
+const SPECS = zh
+  ? [
+      { key: "height_mm", label: "高度", unit: "cm" },
+      { key: "mass_kg", label: "质量", unit: "kg" },
+      { key: "dof", label: "关节", unit: "自由度" },
+      { key: "payload_kg", label: "负载", unit: "kg" },
+      { key: "runtime_h", label: "续航时间", unit: "h" },
+    ]
+  : [
+      { key: "height_mm", label: "height", unit: "cm" },
+      { key: "mass_kg", label: "mass", unit: "kg" },
+      { key: "dof", label: "joints", unit: "DOF" },
+      { key: "payload_kg", label: "payload", unit: "kg" },
+      { key: "runtime_h", label: "run time", unit: "h" },
+    ];
+const STATUS = tr(AVAILABILITY_LABEL);
+// the words, in the page's edition
+const L = zh
+  ? { pick: "选择参数", by: "排列依据", bars: (k: number, total: number, label: string, lo: string, hi: string, unit: string, med: string) => `${total} 款人形机器人中有 ${k} 款注明${label}：${lo} 至 ${hi} ${unit}，中位数 ${med}`, median: "中位数", stated: (k: number, total: number) => `${total} 款中 ${k} 款注明`, out: "点按或悬停柱条，查看对应机器人。" }
+  : { pick: "Pick a spec", by: "line up by", bars: (k: number, total: number, label: string, lo: string, hi: string, unit: string, med: string) => `${k} of ${total} humanoids state ${label}: ${lo} to ${hi} ${unit}, median ${med}`, median: "median", stated: (k: number, total: number) => `${k} of ${total} state it`, out: "Tap or hover a bar for the robot." };
 const sets = SPECS.map((s) => {
   const bars = humanoids
     .map((r) => ({ r, v: spec(r, s.key), note: specNote(r, s.key) }))
@@ -25,15 +40,15 @@ const total = humanoids.length;
 ---
 
 <figure class="rf lu" data-rf="lineup">
-  <div class="rf-tools" role="group" aria-label="Pick a spec">
-    <span class="rf-lab">line up by</span>
+  <div class="rf-tools" role="group" aria-label={L.pick}>
+    <span class="rf-lab">{L.by}</span>
     {sets.map((s, i) => <button type="button" class="rf-btn" aria-pressed={String(i === 0)} data-set={s.key}>{s.label}</button>)}
   </div>
   {
     sets.map((s, i) => (
       <div class="set" data-set={s.key} hidden={i > 0}>
-        <div class="bars" role="img" aria-label={`${s.bars.length} of ${total} humanoids state ${s.label}: ${n(s.st.min)} to ${n(s.st.max)} ${s.unit}, median ${n(s.st.median)}`}>
-          <i class="median" style={`bottom:${(s.st.median / s.max) * 100}%`}><span>median {n(s.st.median)} {s.unit}</span></i>
+        <div class="bars" role="img" aria-label={L.bars(s.bars.length, total, s.label, n(s.st.min), n(s.st.max), s.unit, n(s.st.median))}>
+          <i class="median" style={`bottom:${(s.st.median / s.max) * 100}%`}><span>{L.median} {n(s.st.median)} {s.unit}</span></i>
           {s.bars.map((b) => (
             <button
               type="button"
@@ -41,7 +56,7 @@ const total = humanoids.length;
               style={`height:${Math.max((b.v / s.max) * 100, 1.5)}%`}
               data-name={nameOf(b.r)}
               data-value={`${n(b.v)} ${s.unit}`}
-              data-status={AVAILABILITY_LABEL[rec(b.r).availability.status]}
+              data-status={STATUS[rec(b.r).availability.status]}
               data-note={b.note ?? ""}
               aria-label={`${nameOf(b.r)}: ${n(b.v)} ${s.unit}`}
             />
@@ -49,14 +64,20 @@ const total = humanoids.length;
         </div>
         <div class="scale">
           <span>{n(s.st.max)} {s.unit}</span>
-          <span>{s.bars.length} of {total} state it</span>
+          <span>{L.stated(s.bars.length, total)}</span>
           <span>{n(s.st.min)} {s.unit}</span>
         </div>
       </div>
     ))
   }
-  <div class="rf-out" aria-live="polite">Tap or hover a bar for the robot.</div>
-  <figcaption class="rf-cap">Each bar is one humanoid that states the spec, highest first; humanoids that don't state it are left out, so the count of bars shows how many makers give the figure.</figcaption>
+  <div class="rf-out" aria-live="polite">{L.out}</div>
+  {
+    zh ? (
+      <figcaption class="rf-cap">每根柱条代表一款注明该参数的人形机器人，从高到低排列；没有注明的人形机器人不计入，所以柱条的数量就是给出该数值的厂商数量。</figcaption>
+    ) : (
+      <figcaption class="rf-cap">Each bar is one humanoid that states the spec, highest first; humanoids that don't state it are left out, so the count of bars shows how many makers give the figure.</figcaption>
+    )
+  }
 </figure>
 
 <style>

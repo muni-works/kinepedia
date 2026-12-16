@@ -6,18 +6,26 @@ import "./fig.css";
 import { robots, TYPE_LABEL, TYPE_ICON, AVAILABILITY_LABEL } from "../../../lib/robots";
 import { STATUSES, byStatus, nameOf, rec } from "../../../lib/guides/robot-data";
 import { robotHref } from "../../../lib/routes";
+import { isZh, tr } from "../../../lib/i18n";
 
-const groups = STATUSES.map((s) => ({ s, label: AVAILABILITY_LABEL[s], rs: byStatus(s) })).filter((g) => g.rs.length);
+const zh = isZh();
+const STATUS = tr(AVAILABILITY_LABEL);
+const TYPE = tr(TYPE_LABEL);
+// the words, in the page's edition; the script reads the readout's words from the figure (English when absent)
+const L = zh
+  ? { pick: "按类型挑出", type: "类型", all: "全部", sep: "，", hint: "点按或悬停方块，查看对应机器人及其状态所依据的来源原文。", page: "机器人页面 →", q1: "“", q2: "”" }
+  : { pick: "Pick out a type", type: "type", all: "all", sep: ", ", hint: "Tap or hover a square for the robot and the words that set its status.", page: undefined, q1: undefined, q2: undefined };
+const groups = STATUSES.map((s) => ({ s, label: STATUS[s], rs: byStatus(s) })).filter((g) => g.rs.length);
 const types = [...new Set(robots.map((r) => rec(r).type))]
-  .map((t) => ({ t, label: TYPE_LABEL[t], n: robots.filter((r) => rec(r).type === t).length }))
+  .map((t) => ({ t, label: TYPE[t], n: robots.filter((r) => rec(r).type === t).length }))
   .sort((a, b) => b.n - a.n);
 const clip = (q: string) => (q.length > 140 ? `${q.slice(0, 137).replace(/\s+\S*$/, "")}…` : q);
 ---
 
-<figure class="rf sw" data-rf="status">
-  <div class="rf-tools" role="group" aria-label="Pick out a type">
-    <span class="rf-lab">type</span>
-    <button type="button" class="rf-btn" aria-pressed="true" data-type="">all {robots.length}</button>
+<figure class="rf sw" data-rf="status" data-page={L.page} data-q1={L.q1} data-q2={L.q2}>
+  <div class="rf-tools" role="group" aria-label={L.pick}>
+    <span class="rf-lab">{L.type}</span>
+    <button type="button" class="rf-btn" aria-pressed="true" data-type="">{L.all} {robots.length}</button>
     {types.map((t) => <button type="button" class="rf-btn" aria-pressed="false" data-type={t.t}>{t.label} {t.n}</button>)}
   </div>
   <div class="groups">
@@ -35,10 +43,10 @@ const clip = (q: string) => (q.length > 140 ? `${q.slice(0, 137).replace(/\s+\S*
                 class:list={["rf-mark", "cell", g.s]}
                 data-type={rec(r).type}
                 data-name={nameOf(r)}
-                data-what={`${TYPE_LABEL[rec(r).type]} · ${g.label}`}
+                data-what={`${TYPE[rec(r).type]} · ${g.label}`}
                 data-quote={clip(rec(r).availability.quote)}
                 data-href={robotHref(r.slug)}
-                aria-label={`${nameOf(r)}, ${TYPE_LABEL[rec(r).type]}, ${g.label}`}
+                aria-label={`${nameOf(r)}${L.sep}${TYPE[rec(r).type]}${L.sep}${g.label}`}
               >
                 <svg viewBox="0 0 16 16" aria-hidden="true" set:html={TYPE_ICON[rec(r).type] ?? TYPE_ICON.other} />
               </button>
@@ -48,8 +56,14 @@ const clip = (q: string) => (q.length > 140 ? `${q.slice(0, 137).replace(/\s+\S*
       ))
     }
   </div>
-  <div class="rf-out" aria-live="polite"><span class="hint">Tap or hover a square for the robot and the words that set its status.</span></div>
-  <figcaption class="rf-cap">{robots.length} robots, one square each, grouped by status; the drawing inside is the robot's type. On sale is solid, preorder hatched, open source outlined, discontinued faint.</figcaption>
+  <div class="rf-out" aria-live="polite"><span class="hint">{L.hint}</span></div>
+  {
+    zh ? (
+      <figcaption class="rf-cap">{robots.length} 款机器人，每款一个方块，按状态分组；方块里的图形表示机器人类型。在售为实心，预售为斜线填充，开源为空心描边，已停产为浅色。</figcaption>
+    ) : (
+      <figcaption class="rf-cap">{robots.length} robots, one square each, grouped by status; the drawing inside is the robot's type. On sale is solid, preorder hatched, open source outlined, discontinued faint.</figcaption>
+    )
+  }
 </figure>
 
 <style>
@@ -127,8 +141,8 @@ const clip = (q: string) => (q.length > 140 ? `${q.slice(0, 137).replace(/\s+\S*
       b.textContent = d.name!;
       const a = document.createElement("a");
       a.href = d.href!;
-      a.textContent = "robot page →";
-      out.append(b, ` · ${d.what} · `, a, document.createElement("br"), `"${d.quote}"`);
+      a.textContent = fig.dataset.page ?? "robot page →";
+      out.append(b, ` · ${d.what} · `, a, document.createElement("br"), `${fig.dataset.q1 ?? '"'}${d.quote}${fig.dataset.q2 ?? '"'}`);
     };
     cells.forEach((c) => {
       c.addEventListener("click", () => show(c));

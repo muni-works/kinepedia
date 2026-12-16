@@ -4,36 +4,49 @@
 // sits somewhere the model did not quite predict. Too narrow a range misses it; a wider range
 // covers it but asks the policy to cope with more, so it plays safer. Illustration with
 // made-up values, not any robot.
+import { isZh } from "../../lib/i18n";
 const W = 640;
 const H = 300;
+// the words, in the page's edition; zh also hands its yes/no to the script (which can't call isZh())
+const zh = isZh();
+const L = zh
+  ? { by: "随机化幅度 ±", again: "重新抽样", aria: "围绕模型质量和摩擦取值抽样得到的仿真机器人，以及真实机器人所在的位置", model: "模型的取值", real: "真实机器人", mass: "质量：比模型轻 ← → 比模型重", grip: "地面抓地力：更滑 ← → 更强", covers: "覆盖真实机器人", cautious: "策略需要多谨慎" }
+  : { by: "Randomize by ±", again: "New draw", aria: "Simulated robots drawn around the model's mass and friction, and where the real robot falls", model: "the model's values", real: "the real robot", mass: "mass: lighter ← → heavier than modelled", grip: "floor grip: slippier ← → grippier", covers: "Covers the real robot", cautious: "How cautious the policy must be" };
+const words = zh ? JSON.stringify({ yes: "是", no: "否" }) : undefined;
 ---
 
-<figure class="fig rand">
+<figure class="fig rand" data-words={words}>
   <div class="k-tool ctl">
-    <label>Randomize by ± <input type="range" class="amt" min="0" max="45" step="1" value="8" /> <output class="amt-v">8</output>%</label>
-    <button type="button" class="k-btn again">New draw</button>
+    <label>{L.by} <input type="range" class="amt" min="0" max="45" step="1" value="8" /> <output class="amt-v">8</output>%</label>
+    <button type="button" class="k-btn again">{L.again}</button>
   </div>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Simulated robots drawn around the model's mass and friction, and where the real robot falls">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={L.aria}>
     <rect class="grid" x="60" y="20" width="540" height="230" />
     <line class="grid" x1="330" x2="330" y1="20" y2="250" />
     <line class="grid" x1="60" x2="600" y1="135" y2="135" />
     <rect class="box" />
     <g class="sims"></g>
     <circle class="fill" cx="330" cy="135" r="4" />
-    <text x="336" y="34" class="strong">the model's values</text>
+    <text x="336" y="34" class="strong">{L.model}</text>
     <g class="real">
       <circle class="ring" r="9" />
       <circle class="fill" r="3" />
-      <text class="strong" dx="14" dy="4">the real robot</text>
+      <text class="strong" dx="14" dy="4">{L.real}</text>
     </g>
-    <text x="600" y="272" text-anchor="end">mass: lighter ← → heavier than modelled</text>
-    <text x="40" y="250" transform="rotate(-90 40 250)">floor grip: slippier ← → grippier</text>
+    <text x="600" y="272" text-anchor="end">{L.mass}</text>
+    <text x="40" y="250" transform="rotate(-90 40 250)">{L.grip}</text>
   </svg>
   <div class="meters">
-    <p><span class="k-lbl">Covers the real robot</span> <b class="cov"></b></p>
-    <p><span class="k-lbl">How cautious the policy must be</span> <span class="meter"><span class="m"></span></span></p>
+    <p><span class="k-lbl">{L.covers}</span> <b class="cov"></b></p>
+    <p><span class="k-lbl">{L.cautious}</span> <span class="meter"><span class="m"></span></span></p>
   </div>
-  <figcaption>Each dot is one simulated robot a policy trains on. <b>Too narrow</b> and the real robot falls outside everything the policy has seen; <b>too wide</b> and the policy must handle robots far from the real one, so it plays safe and slow. Made-up values, not any one robot.</figcaption>
+  {
+    zh ? (
+      <figcaption>每个点代表策略训练时用到的一个仿真机器人。范围<b>太窄</b>，真实机器人就落在策略见过的所有情况之外；范围<b>太宽</b>，策略就得应付与真实机器人相差很远的机器人，于是变得保守、缓慢。数值为虚构，并非某一款机器人。</figcaption>
+    ) : (
+      <figcaption>Each dot is one simulated robot a policy trains on. <b>Too narrow</b> and the real robot falls outside everything the policy has seen; <b>too wide</b> and the policy must handle robots far from the real one, so it plays safe and slow. Made-up values, not any one robot.</figcaption>
+    )
+  }
 </figure>
 
 <style>
@@ -112,6 +125,8 @@ const H = 300;
 
   document.querySelectorAll<HTMLElement>(".rand").forEach((fig) => {
     const amt = fig.querySelector<HTMLInputElement>(".amt")!;
+    // the zh page's words, when it sends them; English otherwise
+    const w = fig.dataset.words ? (JSON.parse(fig.dataset.words) as { yes: string; no: string }) : undefined;
     const ns = "http://www.w3.org/2000/svg";
     const g = fig.querySelector(".real")!;
     g.setAttribute("transform", `translate(${cx + real.dm * px} ${cy - real.dg * py})`);
@@ -136,7 +151,7 @@ const H = 300;
         }),
       );
       const inside = Math.abs(real.dm) <= a && Math.abs(real.dg) <= a;
-      fig.querySelector(".cov")!.textContent = inside ? "yes" : "no";
+      fig.querySelector(".cov")!.textContent = inside ? (w?.yes ?? "yes") : (w?.no ?? "no");
       fig.querySelector<HTMLElement>(".m")!.style.width = `${Math.min(100, (a / 45) * 100)}%`;
     };
     fig.querySelector(".again")!.addEventListener("click", () => (redraw(), draw()));

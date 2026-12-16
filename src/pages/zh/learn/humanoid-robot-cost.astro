@@ -1,0 +1,162 @@
+---
+// zh edition of src/pages/learn/humanoid-robot-cost.astro: the same frame, figures and links, the prose
+// in Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the
+// build if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import PriceLadder from "../../../components/learn/robots/PriceLadder.astro";
+import { humanoids, nameOf, usd, lowest, priceText, isReseller, noteHead, spec, n, linker } from "../../../lib/guides/robot-data";
+import { median } from "../../../lib/stats";
+import { money } from "../../../lib/price";
+import { robotHref, guideHref } from "../../../lib/routes";
+
+const link = linker();
+const priced = humanoids.filter((r) => r.record!.prices?.length);
+const inUsd = priced.filter((r) => usd(r) !== undefined).sort((a, b) => usd(a)! - usd(b)!);
+const other = priced.filter((r) => usd(r) === undefined);
+const med = inUsd.length ? median(inUsd.map((r) => usd(r)!)) : NaN;
+
+const cheapest = inUsd[0];
+const dearest = inUsd[inUsd.length - 1];
+const cheapHref = cheapest ? link(robotHref(cheapest.slug)) : null;
+const dearHref = dearest ? link(robotHref(dearest.slug)) : null;
+const ratio = cheapest && dearest ? Math.round(usd(dearest)! / usd(cheapest)!) : 0;
+
+// price bands on the lowest dollar price, the same figure the robots table filters on
+const BANDS = [
+  { label: "$10000 以下", min: 0, max: 10000 },
+  { label: "$10000 至 $30000", min: 10000, max: 30000 },
+  { label: "$30000 至 $60000", min: 30000, max: 60000 },
+  { label: "$60000 至 $100000", min: 60000, max: 100000 },
+  { label: "$100000 及以上", min: 100000, max: Infinity },
+];
+const bands = BANDS.map((b) => {
+  const rs = inUsd.filter((r) => usd(r)! >= b.min && usd(r)! < b.max);
+  return { ...b, rs, examples: rs.slice(0, 3).map((r) => ({ name: nameOf(r), href: link(robotHref(r.slug)), price: money(usd(r)!, "USD") })) };
+});
+const otherRows = other.map((r) => ({ name: nameOf(r), href: link(robotHref(r.slug)), price: priceText(lowest(r)) }));
+const bandHref = (b: (typeof BANDS)[number]) => `/robots/?type=humanoid&price_min=${b.min}${Number.isFinite(b.max) ? `&price_max=${b.max - 0.01}` : ""}`;
+
+// low end against high end: medians of the robots below $20000 and above $50000
+const lowEnd = inUsd.filter((r) => usd(r)! < 20000);
+const highEnd = inUsd.filter((r) => usd(r)! >= 50000);
+const med1 = (rs: typeof inUsd, key: string) => {
+  const v = rs.map((r) => spec(r, key)).filter((x): x is number => x !== undefined);
+  return v.length ? n(median(v)) : "";
+};
+const compare = [
+  { label: "高度（cm）", key: "height_mm" },
+  { label: "质量（kg）", key: "mass_kg" },
+  { label: "自由度", key: "dof" },
+  { label: "负载（kg）", key: "payload_kg" },
+].map((c) => ({ ...c, low: med1(lowEnd, c.key), high: med1(highEnd, c.key) }));
+
+// editions: humanoids with more than one price in the same currency, widest spread first
+const spreads = priced
+  .map((r) => {
+    const own = r.record!.prices!.filter((p) => !isReseller(r.record!, p) && !/reseller/i.test(p.note ?? ""));
+    const ps = own.filter((p) => p.currency === own[0]?.currency && p.note);
+    const lo = ps.reduce((a, b) => (b.amount < a.amount ? b : a), ps[0]);
+    const hi = ps.reduce((a, b) => (b.amount > a.amount ? b : a), ps[0]);
+    return { r, count: ps.length, lo, hi, ratio: ps.length > 1 ? hi.amount / lo.amount : 1 };
+  })
+  .filter((x) => x.count > 1 && x.ratio > 1)
+  .sort((a, b) => b.ratio - a.ratio);
+const multi = spreads.length;
+const top = spreads.slice(0, 4).map((x) => ({ ...x, href: link(robotHref(x.r.slug)) }));
+// what the price notes say, every listing on every humanoid
+const listings = priced.flatMap((r) => r.record!.prices!.map((p) => ({ r, p })));
+const NOTES = [
+  { key: "tax", label: "注明税费或增值税", test: (x: (typeof listings)[number]) => /\btax\b|\bVAT\b/i.test(`${x.p.note ?? ""} ${x.p.quote ?? ""}`) },
+  { key: "shipping", label: "注明运费", test: (x: (typeof listings)[number]) => /\bshipping\b/i.test(`${x.p.note ?? ""} ${x.p.quote ?? ""}`) },
+  { key: "reseller", label: "来自经销商", test: (x: (typeof listings)[number]) => isReseller(x.r.record!, x.p) || /reseller/i.test(x.p.note ?? "") },
+  { key: "estimate", label: "估价或预订金", test: (x: (typeof listings)[number]) => /estimat|reserv/i.test(x.p.note ?? "") },
+  { key: "backorder", label: "需等货", test: (x: (typeof listings)[number]) => x.p.availability === "backorder" || /backorder/i.test(x.p.note ?? "") },
+  { key: "subscription", label: "订阅", test: (x: (typeof listings)[number]) => /subscription/i.test(x.p.note ?? "") },
+].map((k) => {
+  const hits = listings.filter(k.test);
+  const robots = [...new Map(hits.map((h) => [h.r.slug, h.r])).values()];
+  return { key: k.key, label: k.label, count: hits.length, robots: robots.length, example: robots[0] ? { name: nameOf(robots[0]), href: link(robotHref(robots[0].slug)) } : null };
+}).filter((k) => k.count);
+
+---
+
+<Guide slug="humanoid-robot-cost">
+  <p>本站收录的最便宜的人形机器人，是面向教学销售的小型机器人；最贵的则是全尺寸机器，定价与工业设备相当。{ratio > 1 && <>在本站收录的美元价格中，最高价约为最低价的 {ratio} 倍。</>}本指南按有来源的价格对人形机器人排序，并逐一说明标价没有包含的内容。这里的每个价格都来自本站收录的厂商页面或店铺报价，日期见机器人页面。</p>
+
+  <h2 id="price-bands">价格区间</h2>
+  <p>本站收录的 {humanoids.length} 款人形机器人中，有 {priced.length} 款有来源可查的价格，其中 {inUsd.length} 款以美元标价。下表按它们的最低美元价格排序，与<a href="/robots/?type=humanoid&sort=price&dir=asc">人形机器人列表（按价格从低到高）</a>使用的是同一个数字。中位数为{Number.isNaN(med) ? "未知" : ` ${money(med, "USD")}`}{cheapest && dearest && <>，最低的是 {cheapHref ? <a href={cheapHref}>{nameOf(cheapest)}</a> : nameOf(cheapest)}，{money(usd(cheapest)!, "USD")}；最高的是 {dearHref ? <a href={dearHref}>{nameOf(dearest)}</a> : nameOf(dearest)}，{money(usd(dearest)!, "USD")}</>}。</p>
+  <PriceLadder edges={BANDS.map((b) => b.min).filter((m) => m > 0)} />
+  <table>
+    <thead><tr><th>最低价格</th><th>人形机器人</th><th>区间内最便宜的</th></tr></thead>
+    <tbody>
+      {
+        bands.map((b) => (
+          <tr>
+            <td>{b.rs.length ? <a href={bandHref(b)}>{b.label}</a> : b.label}</td>
+            <td>{b.rs.length}</td>
+            <td>{b.examples.length ? b.examples.map((e, i) => <>{i > 0 && "、"}{e.href ? <a href={e.href}>{e.name}</a> : e.name}{" "}{e.price}</>) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  {otherRows.length > 0 && <p>以下机器人只有其他币种的价格，因此未换算，也没有归入上述区间：{otherRows.map((o, i) => <>{i > 0 && "、"}{o.href ? <a href={o.href}>{o.name}</a> : o.name}{" "}{o.price} 起</>)}。</p>}
+
+  <h2 id="low-cost-against-industrial-humanoids">低价人形机器人与工业人形机器人</h2>
+  <p>最便宜的人形机器人大多是小型的：为课堂、科研实验室和爱好者打造，轻到可以随手搬动、摔倒也不易损坏，使用业余级或小型<a href="/actuators/">执行器</a>和性能一般的计算机。再往上是全尺寸的科研平台，面向自己编写软件的高校和企业定价。最顶端是面向工厂和仓库的机器人，它的价格买到的不只是硬件，还有更高的负载、更长的续航、安全认证、服务合同和集成支持。</p>
+  <p>本站收录的价格在 $20000 以下（{lowEnd.length} 款）和 $50000 及以上（{highEnd.length} 款）的人形机器人，在注明该参数的范围内的中位数：</p>
+  <table>
+    <thead><tr><th>参数</th><th>$20000 以下</th><th>$50000 及以上</th></tr></thead>
+    <tbody>
+      {compare.map((c) => <tr><td>{c.label}</td><td>{c.low || <span class="k-z">·</span>}</td><td>{c.high || <span class="k-z">·</span>}</td></tr>)}
+    </tbody>
+  </table>
+  <p>从记录看，更贵的人形机器人更高、更重。更大的机器人需要更强的关节，而<a href="/learn/torque-density/">扭矩密度</a>高的关节更贵。不过，尺寸相近的两台机器人价格仍可能相差很大，原因在于一台包含了手、开发用计算机或支持合同，而另一台没有。这正是接下来两节的内容。</p>
+
+  <h2 id="editions-change-the-price">版本决定价格</h2>
+  <p>有价格的人形机器人中，有 {multi} 款在厂商或其官方商店列出了不止一个价格，通常是因为同时销售几个版本。同一款机器人最便宜和最贵的版本之间，差距可能很大：</p>
+  <table>
+    <thead><tr><th>机器人</th><th>最低</th><th>最高</th></tr></thead>
+    <tbody>
+      {
+        top.map((x) => (
+          <tr>
+            <td>{x.href ? <a href={x.href}>{nameOf(x.r)}</a> : nameOf(x.r)}</td>
+            <td>{priceText(x.lo)} <span class="k-lbl">{noteHead(x.lo)}</span></td>
+            <td>{priceText(x.hi)} <span class="k-lbl">{noteHead(x.hi)}</span></td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>更高的版本通常会增加第二台用来运行你自己代码的计算机、额外的相机或激光雷达、<T t="Dexterous hand">灵巧手</T>以及 SDK 权限。<T t="EDU edition">EDU 版</T>往往只标“联系销售”，根本不列价格。<a href={guideHref("robot-editions")}>基础版与 EDU 版</a>梳理了每一档版本能让你编程控制什么。</p>
+
+  <h2 id="what-a-listed-price-leaves-out">标价没有包含什么</h2>
+  <p>厂商页面上的价格很少就是你最终支付的金额。本站记录保留了每条报价自带的备注，在收录的 {listings.length} 条人形机器人报价中，这些备注显示：</p>
+  <table>
+    <thead><tr><th>报价情况</th><th>报价数</th><th>机器人数</th><th>示例</th></tr></thead>
+    <tbody>
+      {
+        NOTES.map((k) => (
+          <tr>
+            <td>{k.label}</td>
+            <td>{k.count}</td>
+            <td>{k.robots}</td>
+            <td>{k.example ? (k.example.href ? <a href={k.example.href}>{k.example.name}</a> : k.example.name) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>税费和运费。</strong>有些报价两者都不含，而许多欧洲价格包含增值税；每条报价的备注会说明是哪种情况。这么大一箱货物的进口关税，可能占总价相当大的一部分。</li>
+    <li><strong><T t="Reseller listing">经销商报价</T>。</strong>厂商没有公布价格时，价格来自销售该机器人的店铺。这些价格可能与厂商的报价相差很大，有时彼此之间也互相矛盾。</li>
+    <li><strong>估价和订金。</strong>处于<T t="Preorder">预售</T>状态的机器人，往往只显示估价和预订费，而不是最终价格。</li>
+    {NOTES.some((k) => k.key === "subscription") && <li><strong>订阅。</strong>有些机器人在购买价之外，还需要按月订阅才能使用其 AI 功能，报价中会说明这一点。</li>}
+    <li><strong>其余配套。</strong>备用电池、充电座、测试用的安全龙门架、手以及开发用计算机，往往都要单独购买。</li>
+  </ul>
+  <h2 id="how-the-prices-here-are-kept">本站如何保存价格</h2>
+  <p>本站的每个价格都是一条报价：金额、币种、卖方和读取日期，并附有来源页面的原文。有多条报价的机器人显示最低的美元价格，机器人列表的筛选和排序也使用这个数字。本站按原样保存以欧元、人民币或其他币种标示的价格，从不换算，因为汇率会变动，换算后的数字会显得比实际更精确。报价会过时，对这么新的机器人来说往往几个月内就会变，所以请把每条报价旁的日期视为价格的一部分。如果你发现了更新的价格，机器人页面的编辑链接说明了如何补充。</p>
+  <p>在按价格比较两台机器人之前，请先在各自的机器人页面确认报价包含什么，并向厂商索取包含运费和所需选配的报价。<a href={guideHref("how-to-choose-a-humanoid-robot")}>如何选择人形机器人</a>介绍了哪些参数值得花钱。</p>
+</Guide>

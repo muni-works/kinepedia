@@ -3,6 +3,12 @@
 // they overlap. Fill says rated or peak, a square marks a both-arms figure (lib/systems
 // payloadBases). Dots link to the robot pages.
 import { claimRows, logBounds, logScale, logTicks, num, payloadBases, robotName, robotPath, stack, type SpecRow } from "../../lib/systems";
+import { isZh } from "../../lib/i18n";
+const zh = isZh();
+// the words, in the page's edition
+const L = zh
+  ? { arms: "机械臂", other: "人形及其他", axis: "负载，kg（对数坐标）→", rated: "额定", peak: "峰值或最大", bare: "无限定词", dual: "双臂合计" }
+  : { arms: "Arms", other: "Humanoids, other", axis: "payload, kg (log scale) →", rated: "rated", peak: "peak or maximum", bare: "no qualifier", dual: "both arms" };
 
 const all = claimRows("payload_kg");
 const { lo, hi } = logBounds(Math.min(...all.map((r) => r.claim.value)), Math.max(...all.map((r) => r.claim.value)));
@@ -14,8 +20,8 @@ const style = (r: SpecRow) => {
   return { cls: keys.includes("rated") && !keys.includes("peak") ? "rated" : keys.includes("peak") ? "peak" : "bare", dual: keys.includes("dual") };
 };
 const groups = [
-  { title: "Arms", rows: all.filter((r) => r.robot.record!.type === "arm") },
-  { title: "Humanoids, other", rows: all.filter((r) => r.robot.record!.type !== "arm") },
+  { title: L.arms, rows: all.filter((r) => r.robot.record!.type === "arm") },
+  { title: L.other, rows: all.filter((r) => r.robot.record!.type !== "arm") },
 ].map((g) => {
   const dots = stack([...g.rows].sort((a, b) => a.claim.value - b.claim.value), (r) => sx(r.claim.value), 12);
   return { ...g, dots, levels: Math.max(0, ...dots.map((d) => d.level)) + 1 };
@@ -33,14 +39,14 @@ const ticks = logTicks(lo, hi);
 ---
 
 <figure class="fig payfig">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${all.length} payload claims, ${num(Math.min(...all.map((r) => r.claim.value)))} to ${num(Math.max(...all.map((r) => r.claim.value)))} kg`}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={zh ? `${all.length} 条负载声明，${num(Math.min(...all.map((r) => r.claim.value)))} 至 ${num(Math.max(...all.map((r) => r.claim.value)))} kg` : `${all.length} payload claims, ${num(Math.min(...all.map((r) => r.claim.value)))} to ${num(Math.max(...all.map((r) => r.claim.value)))} kg`}>
     {ticks.map((v) => (
       <g>
         <line class="grid" x1={sx(v)} x2={sx(v)} y1="8" y2={axisY} />
         <text x={sx(v)} y={axisY + 18} text-anchor="middle">{num(v)}</text>
       </g>
     ))}
-    <text x={W - 20} y={axisY + 36} text-anchor="end">payload, kg (log scale) →</text>
+    <text x={W - 20} y={axisY + 36} text-anchor="end">{L.axis}</text>
     {placed.map((g) => (
       <g>
         <text x={X0 - 14} y={g.base - 4} text-anchor="end" class="strong">{g.title}</text>
@@ -48,7 +54,7 @@ const ticks = logTicks(lo, hi);
         {g.dots.map((d) => {
           const s = style(d.item);
           const cy = g.base - 8 - d.level * 12;
-          const label = `${robotName(d.item.robot)}: ${num(d.item.claim.value)} kg, "${d.item.wording}"`;
+          const label = zh ? `${robotName(d.item.robot)}：${num(d.item.claim.value)} kg，“${d.item.wording}”` : `${robotName(d.item.robot)}: ${num(d.item.claim.value)} kg, "${d.item.wording}"`;
           return (
             <a href={robotPath(d.item.robot)} aria-label={label}>
               <title>{label}</title>
@@ -59,13 +65,19 @@ const ticks = logTicks(lo, hi);
       </g>
     ))}
     <g transform={`translate(${X0} ${axisY + 58})`}>
-      <circle class="pt rated" cx="5" cy="-4" r="5" /><text x="16" y="0">rated</text>
-      <circle class="pt peak" cx="85" cy="-4" r="5" /><text x="96" y="0">peak or maximum</text>
-      <circle class="pt bare" cx="235" cy="-4" r="5" /><text x="246" y="0">no qualifier</text>
-      <rect class="pt bare" x="350" y="-9" width="10" height="10" /><text x="366" y="0">both arms</text>
+      <circle class="pt rated" cx="5" cy="-4" r="5" /><text x="16" y="0">{L.rated}</text>
+      <circle class="pt peak" cx="85" cy="-4" r="5" /><text x="96" y="0">{L.peak}</text>
+      <circle class="pt bare" cx="235" cy="-4" r="5" /><text x="246" y="0">{L.bare}</text>
+      <rect class="pt bare" x="350" y="-9" width="10" height="10" /><text x="366" y="0">{L.dual}</text>
     </g>
   </svg>
-  <figcaption>Every payload claim on record, one mark each; a robot with several claims has several marks. Hover a mark for the maker's wording.</figcaption>
+  {
+    zh ? (
+      <figcaption>本站收录的每条负载声明，各占一个标记；有多条声明的机器人会有多个标记。悬停在标记上可查看厂商的原文措辞。</figcaption>
+    ) : (
+      <figcaption>Every payload claim on record, one mark each; a robot with several claims has several marks. Hover a mark for the maker's wording.</figcaption>
+    )
+  }
 </figure>
 
 <style>

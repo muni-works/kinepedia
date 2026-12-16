@@ -8,6 +8,7 @@ import { partById, robotsOf } from "../../lib/parts";
 import { robotName } from "../../lib/guides/software-parts";
 import type { Robot } from "../../lib/robots";
 import { TYPE_LABEL } from "../../lib/robots";
+import { isZh, tr } from "../../lib/i18n";
 
 interface Props {
   columns: { label: string; ids: string[] }[];
@@ -34,6 +35,8 @@ const rows = [...seen.values()]
   .map((r) => ({ r, n: cells.filter((m) => m.has(r.slug)).length }))
   .sort((a, b) => b.n - a.n || robotName(a.r).localeCompare(robotName(b.r)));
 const totals = cells.map((m) => m.size);
+// the words, in the page's edition
+const L = isZh() ? { robot: "机器人", robots: "机器人数", sep: "、", type: tr(TYPE_LABEL) } : { robot: "Robot", robots: "Robots", sep: ", ", type: TYPE_LABEL };
 ---
 
 <figure class="fig matrix">
@@ -41,7 +44,7 @@ const totals = cells.map((m) => m.size);
     <table>
       <thead>
         <tr>
-          <th class="rob">Robot</th>
+          <th class="rob">{L.robot}</th>
           {columns.map((c) => <th class="col"><span>{c.label}</span></th>)}
         </tr>
       </thead>
@@ -51,17 +54,17 @@ const totals = cells.map((m) => m.size);
             <tr>
               <td class="rob">
                 {robotName(r)}
-                <span class="ty">{TYPE_LABEL[r.record?.type ?? "other"]}</span>
+                <span class="ty">{L.type[r.record?.type ?? "other"]}</span>
               </td>
               {cells.map((m, i) => {
                 const names = m.get(r.slug);
-                return <td class="c">{names ? <span class="on" title={`${columns[i].label}: ${names.join(", ")}`} aria-label={names.join(", ")} /> : <span class="off" aria-hidden="true" />}</td>;
+                return <td class="c">{names ? <span class="on" title={`${columns[i].label}${isZh() ? "：" : ": "}${names.join(L.sep)}`} aria-label={names.join(L.sep)} /> : <span class="off" aria-hidden="true" />}</td>;
               })}
             </tr>
           ))
         }
         <tr class="tot">
-          <td class="rob">Robots</td>
+          <td class="rob">{L.robots}</td>
           {totals.map((t) => <td class="c">{t}</td>)}
         </tr>
       </tbody>

@@ -5,6 +5,8 @@
 import { actuatorHref, robotHref } from "../../lib/routes";
 import { vendorSlug } from "../../lib/data";
 import { actuatorName, pairings } from "../../lib/systems";
+import { isZh } from "../../lib/i18n";
+const zh = isZh();
 
 const pairs = pairings().filter((p) => p.actuator);
 const acts = [...new Map(pairs.map((p) => [p.actuator!.id, p.actuator!])).values()].sort(
@@ -36,9 +38,9 @@ const links = [...new Set(pairs.map((p) => `${p.actuator!.id}|${p.robotLabel}`))
 ---
 
 <figure class="fig pairmap">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${links.length} pairings between ${acts.length} actuators and ${robots.length} robots`}>
-    <text x={XA} y="12" text-anchor="end" class="strong">Actuator</text>
-    <text x={XR} y="12" class="strong">Robot</text>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={zh ? `${acts.length} 款执行器与 ${robots.length} 款机器人之间的 ${links.length} 组配对` : `${links.length} pairings between ${acts.length} actuators and ${robots.length} robots`}>
+    <text x={XA} y="12" text-anchor="end" class="strong">{zh ? "执行器" : "Actuator"}</text>
+    <text x={XR} y="12" class="strong">{zh ? "机器人" : "Robot"}</text>
     {links.map((l) => (
       <path class="thin" d={`M${XA + 6} ${l.y1} C${(XA + XR) / 2} ${l.y1} ${(XA + XR) / 2} ${l.y2} ${XR - 6} ${l.y2}`} style="stroke-opacity: 0.45" />
     ))}
@@ -62,7 +64,13 @@ const links = [...new Set(pairs.map((p) => `${p.actuator!.id}|${p.robotLabel}`))
       )
     ))}
   </svg>
-  <figcaption>Every pairing between an actuator with a record here and a robot, from either side's sources. Hover an actuator for its card; names link to their pages.</figcaption>
+  {
+    zh ? (
+      <figcaption>本站有记录的执行器与机器人之间的每一组配对，来自任意一方的来源。悬停在执行器上可查看其卡片；名称链接到各自的页面。</figcaption>
+    ) : (
+      <figcaption>Every pairing between an actuator with a record here and a robot, from either side's sources. Hover an actuator for its card; names link to their pages.</figcaption>
+    )
+  }
 </figure>
 
 <style>

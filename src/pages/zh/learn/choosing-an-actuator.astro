@@ -1,0 +1,151 @@
+---
+// zh edition of src/pages/learn/choosing-an-actuator.astro: the same frame, figures, links and calculator,
+// the prose and the calculator's words in Chinese, written by hand. Each <h2> carries the English page's id.
+// scripts/check-zh.ts fails the build if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import LeverFigure from "../../../components/learn/LeverFigure.astro";
+import TorqueSpeedFigure from "../../../components/learn/TorqueSpeedFigure.astro";
+import { actuators, shortVendor } from "../../../lib/data";
+import { headline, topTorque } from "../../../lib/headline";
+
+// the calculator searches these: rated (continuous) and top torque, mass and lowest dollar price
+const pool = actuators
+  .map((a) => ({
+    id: a.id,
+    name: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`,
+    rated: headline(a, "rated_torque_nm")?.value ?? null,
+    peak: topTorque(a)?.value ?? null,
+    mass: headline(a, "mass_g")?.value ?? null,
+    price: (a.prices ?? []).filter((p) => p.currency === "USD").sort((x, y) => x.amount - y.amount)[0]?.amount ?? null,
+  }))
+  .filter((d) => d.rated !== null || d.peak !== null);
+---
+
+<Guide slug="choosing-an-actuator">
+  <p>选择执行器要从关节出发，而不是从产品目录出发。先弄清关节要做什么：要承受多大的扭矩、要转多快、能承担多少重量。这样，在考虑价格或品牌之前，大部分候选就已经被排除了。</p>
+
+  <h2 id="1-find-the-torque-the-joint-has-to-hold">1. 算出关节需要承受的扭矩</h2>
+  <p>对于把负载向外伸出、对抗重力的关节，最不利的情况通常是手臂处于水平位置。扭矩等于重量乘以它到关节轴线的距离：</p>
+  <LeverFigure />
+  <p>把关节外侧的所有质量都加进来：负载、连杆，以及更外侧的执行器，各自按自己的距离计算。一个 2 kg 的负载伸出 0.4 m，在还没算上手臂自身之前，就需要大约 7.8 N·m。</p>
+  <p>快速移动负载还需要额外的扭矩来加速它；腿式机器人在落脚时，会承受数倍于体重的冲击载荷。静态扭矩只是下限，不是答案。</p>
+
+  <h2 id="2-size-against-rated-torque-with-margin">2. 按额定扭矩选型，并留出余量</h2>
+  <p>执行器只能短时间输出<a href="/learn/torque-ratings/">峰值扭矩</a>，否则就会过热。持续承受的负载应当落在它的<strong><T t="Rated torque">额定</T></strong>（连续）扭矩之内。峰值扭矩留给短时的爆发：跳跃、举起、踉跄。</p>
+  <p>常见做法是在计算出的负载之上取 1.5 到 2 的安全系数，因为实际运动、摩擦和线缆拖拽都会增加负载，而且厂商很少说明额定值是在什么散热条件下成立的。</p>
+
+  <h2 id="3-check-speed">3. 核对转速</h2>
+  <TorqueSpeedFigure />
+  <p>关节的最高转速（rpm）就是它在你的供电电压下的<T t="No-load speed">空载转速</T>，并且随扭矩升高而下降。把运动需求换算一下：一个在 0.2 s 内摆动 90° 的关节，平均转速为 75 rpm，峰值还要更高。更高的<T t="Gear ratio">减速比</T>能换来扭矩，但要牺牲转速。</p>
+
+  <h2 id="4-weigh-the-actuator-itself">4. 把执行器自身的重量算进去</h2>
+  <p>肢体外侧的每个执行器，都是它后面那些关节的负载，所以质量会层层累加。这就是为什么腿式机器人在髋关节和膝关节偏爱高<a href="/learn/torque-density/">扭矩密度</a>（每千克的扭矩）的执行器。</p>
+
+  <h2 id="5-match-voltage-bus-and-gearing-to-the-rest-of-the-robot">5. 让电压、总线和减速方式与整机匹配</h2>
+  <ul>
+    <li><strong><T t="Nominal voltage">电压</T>：</strong>选用能共用同一电源的执行器。较大的执行器常用 24 V 和 48 V 供电；业余舵机则用 12 V 及以下。在相同电流下，电压越高，转速越高。</li>
+    <li><strong>总线：</strong>同一条链路上的所有执行器应使用相同的<a href="/learn/communication-buses/">接口</a>，你的控制器也要支持它。</li>
+    <li><strong>减速方式：</strong><a href="/learn/quasi-direct-drive/">准直驱</a>适合腿部以及任何要与外界接触的部位；高减速比的<a href="/learn/gear-types/">谐波或摆线</a>减速器适合精密、刚性高的机械臂。</li>
+  </ul>
+
+  <h2 id="try-it-what-holds-this-load">试一试：哪些执行器能承受这个负载？</h2>
+  <p>输入负载及其到关节的距离。额定扭矩在计入安全系数后仍能覆盖负载的执行器排在前面；只有在峰值扭矩下才能做到的排在后面。</p>
+  <form class="calc" onsubmit="return false">
+    <label>关节外侧的质量 <span><input name="mass" type="number" min="0" step="0.1" value="2" /> kg</span></label>
+    <label>到关节轴线的距离 <span><input name="dist" type="number" min="0" step="0.01" value="0.4" /> m</span></label>
+    <label>安全系数 <span><input name="sf" type="number" min="1" step="0.1" value="1.5" /> ×</span></label>
+  </form>
+  <p class="data"><span class="label">所需扭矩</span><span class="need"></span></p>
+  <div class="results"></div>
+  <script type="application/json" id="calc-data" set:html={JSON.stringify(pool)} />
+</Guide>
+
+<style>
+  .calc {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 18px;
+    font: 500 14px/20px var(--sans);
+  }
+  .calc label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    max-width: 420px;
+  }
+  .calc span {
+    font: 400 14px/20px var(--mono);
+    color: var(--label);
+  }
+  .calc input {
+    width: 90px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    background: var(--surface);
+    font: 500 14px/28px var(--mono);
+    color: var(--text);
+    text-align: right;
+  }
+  .results :global(h3) {
+    margin: 20px 0 6px !important;
+  }
+  .results :global(ul) {
+    list-style: none;
+    padding: 0;
+    font: 400 14px/22px var(--mono);
+  }
+  .results :global(li) {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding: 3px 0;
+    margin: 0 !important;
+  }
+  .results :global(li a) {
+    font-family: var(--sans);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .results :global(li a:hover) {
+    text-decoration: underline;
+  }
+  .results :global(li span) {
+    color: var(--label);
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  import { actuatorHref } from "../../../lib/routes";
+  import { hasZh, zhPath } from "../../../lib/editions";
+  type D = { id: string; name: string; rated: number | null; peak: number | null; mass: number | null; price: number | null };
+  const pool: D[] = JSON.parse(document.getElementById("calc-data")!.textContent!);
+  const form = document.querySelector<HTMLFormElement>(".calc")!;
+  const need = document.querySelector<HTMLElement>(".need")!;
+  const out = document.querySelector<HTMLElement>(".results")!;
+  const num = (n: string) => Number((form.elements.namedItem(n) as HTMLInputElement).value) || 0;
+  // a zh page: link an actuator's zh copy where it has one, as the middleware does for server-built links
+  const href = (id: string) => (hasZh(actuatorHref(id)) ? zhPath(actuatorHref(id)) : actuatorHref(id));
+  const line = (d: D, v: number, what: string) =>
+    `<li><a href="${href(d.id)}" data-card="${d.id}">${d.name}</a><span>${what} ${Math.round(v * 10) / 10} N·m${d.mass ? ` · ${Math.round(d.mass)} g` : ""}${d.price ? ` · $${Math.round(d.price)}` : ""}</span></li>`;
+  const run = () => {
+    const t = num("mass") * 9.81 * num("dist") * num("sf");
+    need.textContent = `${Math.round(t * 10) / 10} N·m（${num("mass")} kg × 9.81 × ${num("dist")} m × ${num("sf")}）`;
+    // lightest first: mass is what the rest of the robot has to carry
+    const byMass = (x: D, y: D) => (x.mass ?? Infinity) - (y.mass ?? Infinity);
+    const rated = pool.filter((d) => d.rated !== null && d.rated >= t).sort(byMass);
+    const peakOnly = pool.filter((d) => !(d.rated !== null && d.rated >= t) && d.peak !== null && d.peak >= t).sort(byMass);
+    out.innerHTML =
+      `<h3>额定扭矩即可满足（${rated.length}）</h3>` +
+      (rated.length ? `<ul>${rated.slice(0, 12).map((d) => line(d, d.rated!, "额定")).join("")}</ul>` : "<p>本站数据库中没有。</p>") +
+      `<h3>仅在峰值扭矩下满足（${peakOnly.length}）</h3>` +
+      (peakOnly.length ? `<ul>${peakOnly.slice(0, 8).map((d) => line(d, d.peak!, "峰值")).join("")}</ul>` : "<p>没有。</p>");
+  };
+  form.addEventListener("input", run);
+  run();
+</script>

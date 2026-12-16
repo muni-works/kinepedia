@@ -1,0 +1,115 @@
+---
+// zh edition of src/pages/learn/robot-battery-life.astro: the same frame, figures and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import RuntimeStripFigure from "../../../components/learn/RuntimeStripFigure.astro";
+import BatteryFigure from "../../../components/learn/BatteryFigure.astro";
+import { guideHref } from "../../../lib/routes";
+import { batteryRows, claimRows, linker, num, robotName, robotPath, runtimeConditionsStated, spread } from "../../../lib/systems";
+
+const L = linker();
+const robotsTable = L("/robots/");
+const rows = batteryRows();
+const runtimes = claimRows("runtime_h");
+const capacities = claimRows("battery_wh");
+const stated = runtimeConditionsStated();
+const both = rows.filter((r) => r.watts !== undefined);
+const draw = spread(both.map((r) => r.watts!));
+const rt = spread(rows.flatMap((r) => (r.h ? [r.h.value] : [])))!;
+const swap = capacities.filter((r) => /swap|replaceable/i.test(r.quote ?? ""));
+const swapRobots = [...new Map(swap.map((r) => [r.robot.slug, r.robot])).values()].map((r) => ({ name: robotName(r), href: L(robotPath(r)) }));
+const quotes = stated.map((r) => ({ name: robotName(r.robot), href: L(robotPath(r.robot)), quote: r.quote }));
+const table = rows.map((r) => ({
+  name: robotName(r.robot),
+  href: L(robotPath(r.robot)),
+  wh: r.wh ? num(r.wh.value) : undefined,
+  h: r.h ? num(r.h.value) : undefined,
+  watts: r.watts !== undefined ? num(Math.round(r.watts)) : undefined,
+  wording: r.h?.wording || r.wh?.wording,
+  note: r.h?.note ?? r.wh?.note,
+}));
+---
+
+<Guide slug="robot-battery-life">
+  <p>机器人充一次电能运行多久，是买家最先问的问题之一，也是规格表上最难比较的数字之一。两台都号称“大约两小时”的机器人，可能一台是在原地站立时测的，另一台是在快步行走时测的。本指南说明厂商对电池给出了哪些说法、为什么续航声明很少能对得上，以及如何解读本站收录的这些声明。</p>
+
+  <h2 id="what-makers-state">厂商给出哪些数字</h2>
+  <p>常见的有四项，大致按厂商给出的频率排列：</p>
+  <ul>
+    <li><strong><T t="Run time">续航时间</T>。</strong>也叫电池寿命、续航或自主运行时间：充一次电能运行的小时数。几乎每家人形机器人厂商都会标明，它也是四项中最不可靠的一项。</li>
+    <li><strong><T t="Battery">电池</T>容量。</strong>电池包储存的能量，单位为瓦时（Wh）。有些厂商只给出安时（Ah），而安时要配上电池包电压才有意义：瓦时等于电压乘以安时，所以同样是 15 Ah 的电池包，约 65 V 的和约 25 V 的储存的能量差别很大。</li>
+    <li><strong>充电时间。</strong>电池包从耗尽到充满需要多久。标明这一项的厂商较少，本站记录目前也还没有把它作为单独的数值保存。</li>
+    <li><strong>更换。</strong>电池包能否取下。<T t="Hot-swappable battery">可热插拔电池</T>无需关机就能更换，这样一个班次能干多久，取决于备用电池的数量，而不是一次充电。</li>
+  </ul>
+  <p>本站收录的机器人中，保存了 {runtimes.length} 条续航时间声明和 {capacities.length} 条容量声明，每条都附有厂商的原文措辞和引文。{swapRobots.length > 0 && <>提到可拆卸或可热插拔电池包的电池引文：{swapRobots.map((r, i) => (<>{i > 0 && "、"}{r.href ? <a href={r.href}>{r.name}</a> : r.name}</>))}。</>}</p>
+
+  <h2 id="why-runtime-figures-rarely-compare">为什么续航数字很难直接比较</h2>
+  <p>续航数字取决于测量时机器人在做什么，而这些条件是厂商自己选的。<a href={guideHref("torque-ratings")}>峰值、额定与堵转扭矩</a>指南对电机扭矩也提出了同样的问题。对电池来说，主要的变量有：</p>
+  <ul>
+    <li><strong>机器人当时在做什么。</strong>原地站立的功耗只有行走的一小部分，手臂端着负载也比空闲时耗电多。有几家厂商给出站立和行走两个数字，两者可能相差两倍甚至更多。</li>
+    <li><strong>多快、带多少负载。</strong>慢速行走的数字对快速行走几乎没有参考价值。很少有厂商说明他们假设的速度或负载。</li>
+    <li><strong>措辞。</strong>“最长可达”（up to）、“约”（about）、“超过”（more than），以及“2 到 3 小时”这样的范围都很常见。范围通常涵盖不同的活动或版本，而“最长可达”是最好的情况。</li>
+    <li><strong>哪块电池、哪个版本。</strong>同一款机器人的教育版、开发者版和专业版常配不同的电池，主打数字可能属于电池最大的那个版本。</li>
+  </ul>
+  <p>本站收录的 {runtimes.length} 条续航时间声明中，有 {stated.length} 条说明了机器人当时在做什么或带着什么负载。其余的只给出一个数字。</p>
+  <RuntimeStripFigure />
+  <p>以下是说明了条件的声明，用厂商自己的话：</p>
+  <ul>
+    {quotes.map((q) => (
+      <li>{q.href ? <a href={q.href}>{q.name}</a> : q.name}：“{q.quote}”</li>
+    ))}
+  </ul>
+
+  <h2 id="capacity-compares-better">容量更便于比较</h2>
+  <p>瓦时描述的是电池包本身，所以容量可以在不同厂商之间比较，而续航时间不行。用容量除以标称的续航时间，就得到厂商数字所隐含的平均功率。这只是粗略的核对，不是测量：它忽略了电池保留的余量，并假设续航是用满电电池包测得的。但它能看出一条续航声明是行走时的数字还是站立时的数字。</p>
+  {draw && <p>本站收录的两项数值都有的 {draw.n} 款机器人中，隐含的平均功耗从 {num(Math.round(draw.min))} W 到 {num(Math.round(draw.max))} W，中位数 {num(Math.round(draw.median))} W。一条声明隐含的功耗如果远低于同类，很可能是在原地站立时测的。</p>}
+  <BatteryFigure />
+
+  <h2 id="every-battery-and-runtime-claim-on-record">本站收录的每条电池与续航声明</h2>
+  <p>按本站的通常规则，每款机器人的每项数值只取一个，续航时间最长的排在最前。每款机器人下面的一行是厂商对该数字的原文标注，然后是记录中关于测量条件的备注。功耗是容量除以续航时间，由本站计算得出。<a href={robotsTable}>机器人表</a>把这些数字与价格和质量并列。</p>
+  <table>
+    <thead><tr><th>机器人</th><th>电池</th><th>续航时间</th><th>功耗</th></tr></thead>
+    <tbody>
+      {table.map((r) => (
+        <tr>
+          <td>
+            {r.href ? <a href={r.href}>{r.name}</a> : r.name}
+            {(r.wording || r.note) && <span class="said">{r.wording && `“${r.wording}”`}{r.wording && r.note && " · "}{r.note}</span>}
+          </td>
+          <td>{r.wh ? `${r.wh} Wh` : <span class="k-z">·</span>}</td>
+          <td>{r.h ? `${r.h} h` : <span class="k-z">·</span>}</td>
+          <td>{r.watts ? `${r.watts} W` : <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>在有续航时间的 {rt.n} 款机器人中，标称数字从 {num(rt.min)} 到 {num(rt.max)} 小时，中位数 {num(rt.median)} 小时。轮式底盘、大部分时间站着不动的机器人，以及“最长可达”类的声明，都会让这个数字变长，所以读到很长的数字时，请带着下面这些问题去看。</p>
+
+  <h2 id="how-to-read-a-runtime-claim">如何解读续航声明</h2>
+  <ul>
+    <li>找出对应的活动。如果声明没有说是行走、站立还是工作，就按最有利于厂商的情况来理解。</li>
+    <li>查看容量，然后做除法。隐含功耗很低的数字，是站立或待机时的数字。</li>
+    <li>留意“最长可达”和范围，做计划时取下限。</li>
+    <li>确认这个数字属于哪个版本，以及电池包能否更换。</li>
+    <li>实际使用时预期会更短：电池会随使用年限和低温而损失容量，而带着负载干实际工作的机器人，比演示行走的机器人耗电更多。</li>
+  </ul>
+  <p>搬运负载要消耗电能，所以负载会缩短续航时间。<a href={guideHref("robot-payload")}>机器人负载与工作半径</a>指南介绍了负载额定值是如何标注的，对测量条件也有同样的提醒。</p>
+</Guide>
+
+<style>
+  td {
+    overflow-wrap: anywhere;
+  }
+  td + td {
+    white-space: nowrap;
+  }
+  .said {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 17px;
+    color: var(--label);
+  }
+</style>

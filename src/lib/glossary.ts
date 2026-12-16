@@ -14,6 +14,8 @@ import { ROBOT_TERMS } from "./terms/robots";
 import { ON_BOARD_TERMS } from "./terms/on-board";
 import { SOFTWARE_TERMS } from "./terms/software";
 import { SYSTEMS_TERMS } from "./terms/systems";
+import { TERMS_ZH } from "./terms/zh";
+import { isZh } from "./i18n";
 
 export type TopicKey = "basics" | "robots" | "onboard" | "software" | "drives" | "torque" | "control" | "specs";
 export const TERM_TOPICS: { key: TopicKey; title: string }[] = [
@@ -176,6 +178,8 @@ export const TERMS: Term[] = ALL.sort((a, b) => order.indexOf(a.topic) - order.i
 }
 
 export const termBySlug = (slug: string) => TERMS.find((t) => t.slug === slug);
+/** a term's words in the page's edition: its name, definition and formula from terms/zh.ts on a zh page */
+export const localTerm = (t: Term): Term => (isZh() && TERMS_ZH[t.slug] ? { ...t, ...TERMS_ZH[t.slug] } : t);
 /** a term by its name or any spelling that slugifies the same; throws so a guide can't link a missing term */
 export const term = (name: string): Term => {
   const t = termBySlug(slugify(name));

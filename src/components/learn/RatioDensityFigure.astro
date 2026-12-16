@@ -4,6 +4,7 @@ import { actuatorHref } from "../../lib/routes";
 // with the QDD zone (planetary or direct at 10:1 or less) shaded and QDD actuators solid.
 import { actuators, shortVendor } from "../../lib/data";
 import { headline, torqueDensity, isQdd, QDD_MAX_RATIO } from "../../lib/headline";
+import { isZh } from "../../lib/i18n";
 
 const pts = actuators
   .map((a) => ({ a, r: headline(a, "gear_ratio")?.value, d: torqueDensity(a)?.value }))
@@ -16,18 +17,22 @@ const D = [10, 200];
 const sx = (r: number) => M.l + ((Math.log10(r) - Math.log10(R[0])) / (Math.log10(R[1]) - Math.log10(R[0]))) * (W - M.l - M.r);
 const sy = (d: number) => H - M.b - ((Math.log10(d) - Math.log10(D[0])) / (Math.log10(D[1]) - Math.log10(D[0]))) * (H - M.t - M.b);
 const qdd = pts.filter((p) => isQdd(p.a)).length;
+// the words, in the page's edition
+const L = isZh()
+  ? { aria: `${pts.length} 款执行器的减速比与扭矩密度；其中 ${qdd} 款属于准直驱`, zone: "准直驱区", ratio: "减速比 →" }
+  : { aria: `Gear ratio against torque density for ${pts.length} actuators; ${qdd} qualify as QDD`, zone: "QDD zone", ratio: "gear ratio →" };
 ---
 
 <figure class="fig">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Gear ratio against torque density for ${pts.length} actuators; ${qdd} qualify as QDD`}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={L.aria}>
     <rect class="shade" x={M.l} y={M.t} width={sx(QDD_MAX_RATIO) - M.l} height={H - M.t - M.b} />
-    <text x={M.l + 8} y={M.t + 16} class="strong">QDD zone</text>
+    <text x={M.l + 8} y={M.t + 16} class="strong">{L.zone}</text>
     <text x={M.l + 8} y={M.t + 30}>≤ {QDD_MAX_RATIO}:1</text>
     {[1, 10, 100, 1000].map((r) => <line class="grid" x1={sx(r)} x2={sx(r)} y1={M.t} y2={H - M.b} />)}
     {[10, 20, 50, 100, 200].map((d) => <line class="grid" y1={sy(d)} y2={sy(d)} x1={M.l} x2={W - M.r} />)}
     {[1, 10, 100, 1000].map((r) => <text x={sx(r)} y={H - M.b + 18} text-anchor="middle">{r}:1</text>)}
     {[10, 20, 50, 100, 200].map((d) => <text x={M.l - 8} y={sy(d) + 4} text-anchor="end">{d}</text>)}
-    <text x={W - M.r} y={H - 4} text-anchor="end">gear ratio →</text>
+    <text x={W - M.r} y={H - 4} text-anchor="end">{L.ratio}</text>
     <text x={M.l - 44} y={M.t} text-anchor="end" transform={`rotate(-90 ${M.l - 44} ${M.t})`}>N·m/kg →</text>
     {
       pts.map((p) => (
@@ -37,5 +42,11 @@ const qdd = pts.filter((p) => isQdd(p.a)).length;
       ))
     }
   </svg>
-  <figcaption>{pts.length} actuators with both a gear ratio and a torque density. Solid dots are the {qdd} that qualify as QDD; hover one for its card.</figcaption>
+  {
+    isZh() ? (
+      <figcaption>同时有减速比和扭矩密度数据的执行器共 {pts.length} 款。实心点是其中属于准直驱的 {qdd} 款；鼠标悬停可查看卡片。</figcaption>
+    ) : (
+      <figcaption>{pts.length} actuators with both a gear ratio and a torque density. Solid dots are the {qdd} that qualify as QDD; hover one for its card.</figcaption>
+    )
+  }
 </figure>

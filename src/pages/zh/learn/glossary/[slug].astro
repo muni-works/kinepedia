@@ -1,0 +1,8 @@
+---
+// The zh edition of a glossary term's page: the English page, rendered in zh (lib/terms/zh.ts, lib/i18n).
+import Page, { getStaticPaths as paths } from "../../../learn/glossary/[slug].astro";
+
+export const getStaticPaths = paths;
+---
+
+<Page {...Astro.props} />

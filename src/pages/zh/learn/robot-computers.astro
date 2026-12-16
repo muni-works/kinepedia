@@ -1,0 +1,149 @@
+---
+// zh edition of src/pages/learn/robot-computers.astro: the same frame, tables and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import MaybeLink from "../../../components/learn/MaybeLink.astro";
+import { robots } from "../../../lib/robots";
+import { parts } from "../../../lib/data";
+import { TYPE_LABEL } from "../../../lib/robots";
+import { tr } from "../../../lib/i18n";
+import { vendorLocal } from "../../../lib/names";
+import { part, uses, robotsWith, robotName, entriesOf, makerHref, once, partHref, robotHref } from "../../../lib/onboard";
+import { guideHref, partsHref } from "../../../lib/routes";
+
+const a = once();
+// every robot that names at least one computer, and what it names
+const carrying = robots
+  .map((r) => ({ r, entries: entriesOf(r, "chips") }))
+  .filter((x) => x.entries.length)
+  .sort((x, y) => robotName(x.r).localeCompare(robotName(y.r)));
+const several = carrying.filter((x) => x.entries.length >= 2);
+
+// chip families, as the part records name them
+const chips = parts.filter((p) => p.kind === "chips" && uses(p.id).length);
+const ids = (re: RegExp) => chips.filter((p) => re.test(p.id)).map((p) => p.id);
+const JETSON = ids(/^chips\/jetson/);
+const INTEL = chips.filter((p) => p.maker === "Intel").map((p) => p.id);
+const ROCKCHIP = chips.filter((p) => p.maker === "Rockchip").map((p) => p.id);
+// boards whose part records describe them as microcontrollers or controller boards for servos and sensors
+const MCU = ["chips/stm32f103re", "chips/stm32f427", "chips/teensy-4-1", "chips/arduino-nano-33-ble", "chips/opencr", "chips/openrb-150", "chips/cm-730", "chips/cm740"].filter((id) => chips.some((p) => p.id === id));
+const n = (list: string[]) => robotsWith(list).length;
+const jetsonAndX86 = robotsWith(JETSON).filter((r) => robotsWith(INTEL).includes(r)).length;
+
+// by maker: the chips each maker has on record and how many robots carry any of them
+const makers = [...new Set(chips.filter((p) => !p.generic).map((p) => p.maker ?? ""))]
+  .filter(Boolean)
+  .map((m) => ({ maker: m, ids: chips.filter((p) => !p.generic && p.maker === m).map((p) => p.id) }))
+  .map((x) => ({ ...x, robots: n(x.ids) }))
+  .sort((x, y) => y.robots - x.robots || x.maker.localeCompare(y.maker));
+const generic = chips.filter((p) => p.generic).map((p) => p.id);
+const top = [...chips].filter((p) => !p.generic).sort((x, y) => n([y.id]) - n([x.id]))[0];
+
+// zh: a maker that is also a vendor with a Chinese name on record goes by both ("宇树科技 Unitree")
+const local = (m?: string) => {
+  const slug = makerHref(m)?.match(/^\/vendors\/([^/]+)\/$/)?.[1];
+  return m && slug ? vendorLocal(slug, m) : (m ?? "");
+};
+const TYPE = tr(TYPE_LABEL);
+---
+
+<Guide slug="robot-computers">
+  <p>机器人很少只有一台计算机。大多数机器人搭载的是一个小团队：一颗运行操作系统和机器人软件的主处理器，一个运行神经网络的 GPU 模组，以及一个或多个微控制器，在靠近电机和传感器的地方完成快速、定时的工作。它们各自擅长不同的任务，而这种分工是阅读机器人规格表时首先要弄懂的事情之一。</p>
+  <p>本站收录的 {robots.length} 款机器人中，有 {carrying.length} 款在来源中至少列出了一台计算机，{several.length} 款列出了两台或更多。<a href={partsHref("chips")}>芯片表</a>列出了本站收录的所有处理器和模组；本指南解释每一类的用途。</p>
+
+  <h2 id="the-main-computer-an-application-processor">主计算机：应用处理器</h2>
+  <p><T t="Application processor">应用处理器</T>是能运行完整操作系统（通常是 Linux）的芯片，上面再运行 <T t="ROS 2">ROS 2</T> 或厂商自己的软件；<a href={guideHref("robot-operating-systems")}>机器人运行什么操作系统</a>介绍了各种选择。凡是需要操作系统的工作都由它承担：联网、日志、开发者自己的程序，以及决定往哪里走、拿起什么的规划。厂商常常只把它写成 <MaybeLink href={a(partHref("chips/cpu"))}>CPU</MaybeLink>，附上核心数，不写芯片型号。</p>
+  <p>主流有两大家族。一是来自 PC 的 x86 处理器：小型 PC 主板上的 <MaybeLink href={a(partHref("chips/intel-core-i7"))}>Intel Core i7</MaybeLink> 或 <MaybeLink href={a(partHref("chips/intel-core-i5"))}>Core i5</MaybeLink>，有时干脆是一整台迷你主机，比如固定在躯干里的 <MaybeLink href={a(partHref("chips/intel-nuc"))}>Intel NUC</MaybeLink>。另一类是为嵌入式设备设计的 ARM 芯片，比如 Rockchip 的 <MaybeLink href={a(partHref("chips/rk3588"))}>RK3588</MaybeLink>。这类芯片的功耗通常低于 PC 处理器，很多还内置了小型神经网络处理器，可以承担轻量的 AI 任务。本站收录中，{n(INTEL)} 款机器人搭载 Intel 处理器，{n(ROCKCHIP)} 款搭载 Rockchip 处理器。</p>
+
+  <h2 id="gpu-modules-where-the-neural-networks-run">GPU 模组：神经网络在哪里运行</h2>
+  <p>视觉模型、语音模型以及学习得到的行走或抓取策略都是神经网络，而神经网络在 <T t="GPU">GPU</T> 上运行最快：大量小核心并行做同样的运算。在机器人里，这通常指 NVIDIA <MaybeLink href={a(partHref("chips/jetson"))}>Jetson</MaybeLink>，一种<T t="System on module">核心模组（SoM）</T>，把 ARM 处理器、GPU 和内存集成在一块板卡上。本站收录中有 {n(JETSON)} 款机器人搭载某种 Jetson，标配或选配。有些厂商只给出以 <T t="TOPS">TOPS</T> 计的算力，称之为<MaybeLink href={a(partHref("chips/ai-compute-module"))}>AI 计算模组</MaybeLink>，不写芯片型号。</p>
+  <p>Jetson 系列分为几个档位，机器人厂商常常按版本给同一款机器人配不同的档位。<a href={guideHref("nvidia-jetson-robots")}>Jetson 指南</a>逐一介绍各档位以及搭载它们的机器人。</p>
+
+  <h2 id="microcontrollers-the-small-fast-jobs">微控制器：小而快的任务</h2>
+  <p><T t="Microcontroller">微控制器（MCU）</T>只运行一个程序，中间没有操作系统，因此可以在每一毫秒的同一时刻做同一件事。平衡和电机控制需要的正是这一点。机器人用它读取 <T t="IMU">IMU</T> 和足底传感器，通过 CAN 或 EtherCAT 向每个关节发送指令，并在主计算机失去响应时让电机停下。大多数腿足机器人在每个执行器内部也有一个微控制器，负责驱动电机本身；它们属于执行器，不算机器人的计算机，<a href={guideHref("communication-buses")}>执行器总线指南</a>介绍了如何与它们通信。</p>
+  <p>大型商用机器人很少写出这些芯片的型号，开源和科研机器人则会写：本站收录中，{n(MCU)} 款机器人列出了微控制器或控制板，比如 STMicroelectronics 的 <MaybeLink href={a(partHref("chips/stm32f427"))}>STM32F427</MaybeLink>、<MaybeLink href={a(partHref("chips/teensy-4-1"))}>Teensy 4.1</MaybeLink>，或 <MaybeLink href={makerHref("Robotis") && a(makerHref("Robotis")!)}>{local("Robotis")}</MaybeLink> 的 <MaybeLink href={a(partHref("chips/opencr"))}>OpenCR</MaybeLink>。</p>
+
+  <h2 id="why-many-robots-carry-two-or-three-computers">为什么很多机器人搭载两三台计算机</h2>
+  <p>这些任务的要求彼此冲突。运动控制器必须每次都在一两毫秒内响应，绝不能被开发者的程序或大模型的加载拖慢。感知和 AI 计算机需要 GPU 和大量内存，功耗也高得多。开发者则希望有一台可以随意改动、又不会危及机器人平衡的计算机。把它们放在不同的计算机上，一台崩溃或卡顿就不会波及其他几台。</p>
+  <p>因此常见的做法是：一台由厂商锁定的运动控制计算机，一台买家可以编程的开发计算机，有时还有第三台专门运行 AI。厂商把它们编号为 PC1、PC2 等，同一款机器人的低价版本往往只配运动控制计算机；开发或 AI 计算机是教育版、科研版或专业版增加的部分。文末的表格列出了每款机器人的计算机，以及来源给出的用途或版本。</p>
+
+  <h2 id="x86-or-jetson">x86 还是 Jetson？</h2>
+  <p>x86 PC 运行普通的桌面 Linux 和为它构建的任何软件，单核性能强，适合规划和控制代码，也可以换成更新的主板。但在小体积里它没有像样的 GPU，所以 AI 任务需要另加硬件。Jetson 带来了 GPU 和 NVIDIA 用于运行模型的软件栈，功耗更低，但它是 ARM 计算机，有些软件需要为它重新编译。有些机器人两者都有：本站收录中有 {jetsonAndX86} 款同时搭载 Intel 处理器和 Jetson。本站收录中最常见的具名芯片是 {local(top.maker)} {top.name}，用于 {n([top.id])} 款机器人。</p>
+  <table>
+    <thead><tr><th>厂商</th><th>本站收录的芯片</th><th>机器人</th></tr></thead>
+    <tbody>
+      {
+        makers.map((m) => (
+          <tr>
+            <td><MaybeLink href={makerHref(m.maker) && a(makerHref(m.maker)!)}>{local(m.maker)}</MaybeLink></td>
+            <td>
+              {m.ids.map((id, i) => (
+                <>
+                  {i > 0 && "、"}
+                  <MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>
+                </>
+              ))}
+            </td>
+            <td>{m.robots}</td>
+          </tr>
+        ))
+      }
+      <tr>
+        <td>未具名</td>
+        <td>
+          {generic.map((id, i) => (
+            <>
+              {i > 0 && "、"}
+              <MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>
+            </>
+          ))}
+        </td>
+        <td>{n(generic)}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>按机器人自身的来源统计；把某款芯片作为选配提供的机器人也计入其中。“未具名”指厂商只说明了芯片类别的机器人。</p>
+
+  <h2 id="which-computers-the-robots-on-record-carry">本站收录的机器人搭载哪些计算机</h2>
+  <p>本站收录中每一款列出了计算机的机器人，附上类型，来源给出的用途或版本以灰色显示。<a href="/robots/?type=humanoid">人形机器人表</a>和其他类型的机器人只有一部分出现在这里，因为很多厂商根本没有写出计算机。</p>
+  <table>
+    <thead><tr><th>机器人</th><th>计算机</th></tr></thead>
+    <tbody>
+      {
+        carrying.map(({ r, entries }) => (
+          <tr>
+            <td>
+              <MaybeLink href={a(robotHref(r.slug))}>{robotName(r)}</MaybeLink>
+              <br />
+              <span class="meta">{TYPE[r.record!.type] ?? r.record!.type}</span>
+            </td>
+            <td>
+              {entries.map(({ entry, part: p }, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {p ? (
+                    <MaybeLink href={a(partHref(p.id))}>{p.name}</MaybeLink>
+                  ) : entry.options ? (
+                    <>
+                      {entry.options.map((o, j) => (
+                        <>
+                          {j > 0 && " 或 "}
+                          <MaybeLink href={a(partHref(o.part))}>{part(o.part).name}</MaybeLink>
+                        </>
+                      ))}
+                    </>
+                  ) : (
+                    entry.label
+                  )}
+                  {entry.where && <span class="meta"> · {entry.where}</span>}
+                </>
+              ))}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</Guide>

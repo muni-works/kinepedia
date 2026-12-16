@@ -3,6 +3,7 @@
 // no-load speed; under it, a short-time region capped at peak torque and a continuous region
 // capped at rated torque. The corners are computed where each cap meets the line, so no region
 // strays past what the supply allows. Illustration of the shape, not any one actuator.
+import { isZh } from "../../lib/i18n";
 const X0 = 70;
 const Y0 = 250;
 const stall = { x: X0, y: 40 };
@@ -12,11 +13,15 @@ const onLine = (y: number) => stall.x + ((y - stall.y) / (noLoad.y - stall.y)) *
 const PEAK = 110;
 const RATED = 180;
 const short = `M${X0} ${PEAK} L${onLine(PEAK)} ${PEAK} L${noLoad.x} ${Y0} L${X0} ${Y0} Z`;
+// the words, in the page's edition
+const L = isZh()
+  ? { aria: "扭矩与转速的关系：堵转扭矩、峰值短时区、额定连续区和空载转速", speed: "转速 →", torque: "扭矩 →", stall: "堵转扭矩", stallNote: "零转速、满电压；很快过热", peak: "峰值", peakNote: "只能维持数秒", rated: "额定（连续）", ratedNote: "全天运行：发热 = 散热", noLoad: "空载转速", line: "电源电压允许的范围" }
+  : { aria: "Torque against speed: stall torque, peak short-time region, rated continuous region and no-load speed", speed: "speed →", torque: "torque →", stall: "stall torque", stallNote: "zero speed, full voltage; overheats fast", peak: "peak", peakNote: "seconds at a time", rated: "rated (continuous)", ratedNote: "all day: heat in = heat out", noLoad: "no-load speed", line: "what the supply voltage allows" };
 const cont = `M${X0} ${RATED} L${onLine(RATED)} ${RATED} L${noLoad.x} ${Y0} L${X0} ${Y0} Z`;
 ---
 
 <figure class="fig">
-  <svg viewBox="0 0 640 290" role="img" aria-label="Torque against speed: stall torque, peak short-time region, rated continuous region and no-load speed">
+  <svg viewBox="0 0 640 290" role="img" aria-label={L.aria}>
     <path class="shade" d={short} />
     <path d={cont} style="fill: var(--line)" />
     <line class="ink" x1={stall.x} y1={stall.y} x2={noLoad.x} y2={noLoad.y} />
@@ -24,20 +29,26 @@ const cont = `M${X0} ${RATED} L${onLine(RATED)} ${RATED} L${noLoad.x} ${Y0} L${X
     <line class="thin dash" x1={X0} y1={RATED} x2={onLine(RATED)} y2={RATED} />
     <line class="ink" x1={X0} y1={Y0} x2="610" y2={Y0} />
     <line class="ink" x1={X0} y1={Y0} x2={X0} y2="20" />
-    <text x="610" y={Y0 + 24} text-anchor="end">speed →</text>
-    <text x="40" y={Y0} transform={`rotate(-90 40 ${Y0})`}>torque →</text>
+    <text x="610" y={Y0 + 24} text-anchor="end">{L.speed}</text>
+    <text x="40" y={Y0} transform={`rotate(-90 40 ${Y0})`}>{L.torque}</text>
 
     <circle class="fill" cx={stall.x} cy={stall.y} r="4.5" />
-    <text x={X0 + 14} y="30" class="strong">stall torque</text>
-    <text x={X0 + 112} y="30">zero speed, full voltage; overheats fast</text>
-    <text x={X0 + 12} y={PEAK + 20} class="strong">peak</text>
-    <text x={X0 + 12} y={PEAK + 35}>seconds at a time</text>
-    <text x={X0 + 12} y={RATED + 24} class="strong">rated (continuous)</text>
-    <text x={X0 + 12} y={RATED + 39}>all day: heat in = heat out</text>
+    <text x={X0 + 14} y="30" class="strong">{L.stall}</text>
+    <text x={X0 + 112} y="30">{L.stallNote}</text>
+    <text x={X0 + 12} y={PEAK + 20} class="strong">{L.peak}</text>
+    <text x={X0 + 12} y={PEAK + 35}>{L.peakNote}</text>
+    <text x={X0 + 12} y={RATED + 24} class="strong">{L.rated}</text>
+    <text x={X0 + 12} y={RATED + 39}>{L.ratedNote}</text>
     <circle class="fill" cx={noLoad.x} cy={noLoad.y} r="4.5" />
-    <text x={noLoad.x - 50} y={Y0 + 24} text-anchor="end" class="strong">no-load speed</text>
+    <text x={noLoad.x - 50} y={Y0 + 24} text-anchor="end" class="strong">{L.noLoad}</text>
     <line class="thin" x1={noLoad.x - 46} y1={Y0 + 20} x2={noLoad.x - 6} y2={Y0 + 6} />
-    <text x={onLine((stall.y + PEAK) / 2) + 34} y={(stall.y + PEAK) / 2 + 4}>what the supply voltage allows</text>
+    <text x={onLine((stall.y + PEAK) / 2) + 34} y={(stall.y + PEAK) / 2 + 4}>{L.line}</text>
   </svg>
-  <figcaption><b>Rated</b> torque is where the actuator can stay; <b>peak</b> is where it can visit; neither goes past the line the supply voltage allows. Shape illustrated, not any one actuator.</figcaption>
+  {
+    isZh() ? (
+      <figcaption><b>额定</b>扭矩是执行器可以一直停留的区域；<b>峰值</b>扭矩是它只能短暂到达的区域；两者都不会越过电源电压允许的那条线。图中仅示意曲线形状，并非某一款执行器。</figcaption>
+    ) : (
+      <figcaption><b>Rated</b> torque is where the actuator can stay; <b>peak</b> is where it can visit; neither goes past the line the supply voltage allows. Shape illustrated, not any one actuator.</figcaption>
+    )
+  }
 </figure>

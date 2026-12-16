@@ -1,0 +1,99 @@
+---
+// zh edition of src/pages/learn/degrees-of-freedom.astro: the same frame, figures and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import ArmChainFigure from "../../../components/learn/ArmChainFigure.astro";
+import DofStripFigure from "../../../components/learn/DofStripFigure.astro";
+import { guideHref } from "../../../lib/routes";
+import { dofRows, dofSplits, dofHandRows, handBasis, HAND_BASES, linker, num, robotName, robotPath, spread } from "../../../lib/systems";
+
+const L = linker();
+const humanoidTable = L("/robots/?type=humanoid&sort=dof&dir=desc");
+const arms = dofRows("arm");
+const armSpread = spread(arms.map((r) => r.value))!;
+const armCount = (n: number) => arms.filter((r) => r.value === n).length;
+const armRows = arms.map((r) => ({ name: robotName(r.robot), href: L(robotPath(r.robot)), value: num(r.value), note: r.note }));
+const armTable = L("/robots/?type=arm&sort=dof&dir=desc");
+const splits = dofSplits().map((r) => ({ name: robotName(r.robot), href: L(robotPath(r.robot)), quote: r.quote }));
+const hum = dofRows("humanoid");
+const hs = spread(hum.map((r) => r.value))!;
+const lowest = hum.filter((r) => r.value === hs.min);
+const highest = hum.filter((r) => r.value === hs.max);
+const hands = dofHandRows();
+const basis = Object.fromEntries(HAND_BASES.map((b) => [b, hands.filter((r) => handBasis(r) === b).length])) as Record<(typeof HAND_BASES)[number], number>;
+const humRows = hum.map((r) => ({ name: robotName(r.robot), href: L(robotPath(r.robot)), value: num(r.value), note: r.note }));
+const names = (rs: typeof hum) => rs.map((r) => robotName(r.robot)).join("、");
+---
+
+<Guide slug="degrees-of-freedom">
+  <p>几乎每份机器人规格表都会给出自由度的数量，通常简写为 DOF。在说明一台机器人的身体能做什么这件事上，它比任何其他单个数字都更有分量。但它也很容易被误读，因为各家厂商计入的东西并不相同。本指南说明计的是什么、人形机器人的自由度如何分布在身体各处，以及为什么手部对这个数字影响这么大。<a href={humanoidTable}>按自由度排序的人形机器人表</a>把各款的数字并列在一起。</p>
+
+  <h2 id="what-a-degree-of-freedom-is">什么是自由度</h2>
+  <p>一个自由度就是物体一种独立的运动方式。空间中一个不受约束的物体有六个：可以前后、左右、上下平移，也可以横滚、俯仰和偏航。机器人的运动来自<T t="Joint">关节</T>，而几乎每个机器人关节都只绕一根轴转动，由各自的<T t="Actuator">执行器</T>驱动。所以对机器人来说，<T t="Degrees of freedom">自由度</T>在实际中就是能够独立运动的关节数。</p>
+  <p>这意味着计数按的是轴，而不是肉眼看到的关节。一个能抬起、摆动和扭转的肩部算三个自由度，尽管看上去只是一个关节；膝部算一个。有些关节由两个电机通过连杆共同驱动，比如并联踝关节，所以电机数和自由度可能不同。厂商有时会说“主动”自由度，以区分有独立电机的关节和只跟随弹簧或连杆运动的被动关节。</p>
+
+  <h2 id="six-or-seven-for-an-arm">机械臂：六个还是七个</h2>
+  <p>机械臂是一条<T t="Kinematic chain">运动链</T>：一个基座、一串关节，末端是工具。要让工具在<T t="Reach">工作半径</T>内以任意角度到达任意位置，这条链需要六个自由度，正好是自由物体的那六个。粗略地说，三个关节确定腕部的位置，三个关节确定工具的姿态。少于六个，就会有某些位置或角度够不到。</p>
+  <ArmChainFigure />
+  <p>第七个关节使机械臂成为冗余机械臂。这时手部保持不动，肘部仍可摆动，有助于机械臂绕开障碍、避开别扭的姿态。人的手臂从肩到腕有七个自由度，这也是人形机器人的手臂常常也有七个的原因。本站收录的有自由度数的 {armSpread.n} 款机械臂中，{armCount(6)} 款标为六个，{armCount(7)} 款标为七个。有些厂商把夹爪也算进去，所以一款“7 DOF”的机械臂可能是六个关节加一个夹爪；备注里会说明是哪种情况。<a href={armTable}>机械臂表</a>列有它们的其他参数。</p>
+  <table>
+    <thead><tr><th>机械臂</th><th>自由度</th><th>记录原文</th></tr></thead>
+    <tbody>
+      {armRows.map((r) => (
+        <tr>
+          <td>{r.href ? <a href={r.href}>{r.name}</a> : r.name}</td>
+          <td>{r.value}</td>
+          <td>{r.note ?? <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="how-a-humanoid-s-count-splits">人形机器人的自由度如何分布</h2>
+  <p>人形机器人是长在同一个躯干上的几条链：两条腿、两条手臂、腰部、颈部，有时还有手。一条腿通常有六个自由度：髋部三个、膝部一个、踝部两个，这同样是让脚以任意角度踩到任意位置所需的六个。小型机器人的手臂自由度较少，大型的可达七个。腰部增加一到三个，让机器人不挪脚就能转身和弯腰；颈部增加一到三个，用来调整相机朝向。</p>
+  <p>厂商按身体部位拆分总数时，本站记录的引文用厂商自己的话给出了分布：</p>
+  <ul>
+    {splits.map((s) => (
+      <li>{s.href ? <a href={s.href}>{s.name}</a> : s.name}：“{s.quote}”</li>
+    ))}
+  </ul>
+  <p>本站收录的有自由度数的 {hs.n} 款人形机器人中，中位数是 {num(hs.median)} 个自由度，最少 {hs.min} 个（{names(lowest)}），最多 {hs.max} 个（{names(highest)}）。这类极端值通常取决于计入了什么，比如只有腿部的版本或计入了手部，所以请查看下表中每个数字旁的备注。</p>
+  <DofStripFigure />
+
+  <h2 id="why-hands-change-the-number-so-much">为什么手部对这个数字影响这么大</h2>
+  <p>人手有二十多个自由度。机器人<T t="Dexterous hand">灵巧手</T>用几根多关节手指加一根拇指模仿其中一部分，每只手可以增加十几个甚至更多关节。两只灵巧手几乎能让一台人形机器人的自由度翻倍。相比之下，<T t="Gripper">夹爪</T>通常只增加一个。所以厂商可以用同一个身体卖出总数相差很大的版本，而且各家报告手部的方式也不一样。</p>
+  <p>本站收录的说明了手部或夹爪如何计算的 {hands.length} 条自由度声明中，{basis["hands counted"]} 条把手部计入总数，{basis["gripper counted"]} 条计入了夹爪，{basis["hands left out"]} 条不计手部或<T t="End effector">末端执行器</T>，{basis["hands in other versions"]} 条只给出该机器人其他版本的手部关节数。<a href={guideHref("robot-hands")}>灵巧手与夹爪</a>指南列出了这些声明。</p>
+
+  <h2 id="every-humanoid-count-on-record">本站收录的每款人形机器人的自由度</h2>
+  <p>每款机器人一个数字，即厂商自己给出的数值，并附上记录中关于它涵盖范围的备注。圆点表示来源只给出了总数，没有任何限定。</p>
+  <table>
+    <thead><tr><th>人形机器人</th><th>自由度</th><th>记录原文</th></tr></thead>
+    <tbody>
+      {humRows.map((r) => (
+        <tr>
+          <td>{r.href ? <a href={r.href}>{r.name}</a> : r.name}</td>
+          <td>{r.value}</td>
+          <td>{r.note ?? <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="comparing-two-counts">比较两个自由度数</h2>
+  <p>把两个数字放在一起比较之前，先检查四件事：</p>
+  <ul>
+    <li><strong>总数里包含什么。</strong>手部、夹爪、移动底盘、升降柱或头部，都可能计入或不计入。</li>
+    <li><strong>哪个版本。</strong>教育版和开发者版常在同一个身体上增加腕部、腰部或手部关节，规格表可能给出一个范围。</li>
+    <li><strong>主动还是被动。</strong>靠连杆弯曲的手指确实会动，但它不是控制器能单独设定的关节。</li>
+    <li><strong>关节在哪里。</strong>对于操作物体，腕部的三个关节比颈部多一个关节重要得多。</li>
+  </ul>
+  <p>数字更高本身并不意味着更好。每个关节都会增加一个执行器的质量、成本和布线，多一个可能出故障的部件，也给控制软件多一根需要协调的轴。关键在于关节是否位于任务需要的地方。想了解每个关节由什么驱动，请阅读<a href={guideHref("actuators-in-robots")}>哪些执行器用在哪些机器人上</a>；机械臂到位之后能举起多少，参见<a href={guideHref("robot-payload")}>机器人负载与工作半径</a>。</p>
+</Guide>
+
+<style>
+  td {
+    overflow-wrap: anywhere;
+  }
+</style>
