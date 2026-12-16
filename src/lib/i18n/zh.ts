@@ -54,6 +54,16 @@ export const ZH: Record<string, string> = {
   Companies: "企业",
   Research: "研究",
   "Supply map": "供应链地图",
+  Site: "网站",
+  Lists: "列表",
+  "Companies and research": "企业与研究",
+  "Edit this page": "编辑本页",
+  "Report a problem": "报告问题",
+  "How to contribute": "如何参与贡献",
+  "Kept by {steward}": "由 {steward} 维护",
+  "Updated {date}": "更新于 {date}",
+  "Back to top": "返回顶部",
+  papers: "论文",
 
   // ---------- home ----------
   "{n} robots": "{n} 款机器人",

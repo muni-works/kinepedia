@@ -100,9 +100,34 @@ const TOOLS: Item[] = [
   { key: "learn", label: "Learn", href: LEARN },
   { key: "build", label: "Build", href: BUILD },
 ];
+const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
+// The footer: four headline counts, the lists and pages in four columns, and a base line
+const STATS = [
+  { n: allRobots.length, label: "robots", href: ROBOTS },
+  { n: allActuators.length, label: "actuators", href: ACTUATORS },
+  { n: allHands.length, label: "hands", href: HANDS },
+  { n: allPapers.length, label: "papers", href: PAPERS },
+];
+type FootItem = { label: string; href: string; ext?: true };
+const FOOT: { title: string; items: FootItem[] }[] = [
+  { title: "Lists", items: [...GROUPS[0].items, ...GROUPS[1].items] },
+  { title: "Companies and research", items: [...GROUPS[2].items, ...GROUPS[3].items.filter((i) => i.key !== "glossary")] },
+  { title: "Learn", items: [{ label: "Guides", href: LEARN }, { label: "Glossary", href: GLOSSARY }, { label: "Price a robot's parts", href: BUILD }] },
+  {
+    title: "Contribute",
+    items: [
+      { label: "About, and how values are sourced", href: ABOUT },
+      { label: "Edit this page", href: editHref(edit), ext: true },
+      { label: "Report a problem", href: ISSUES, ext: true },
+      { label: "How to contribute", href: fileUrl("CONTRIBUTING.md"), ext: true },
+      { label: "Affiliate links", href: DISCLOSURE },
+      { label: "For AI assistants (MCP, JSON)", href: AI_PAGE },
+    ],
+  },
+];
+const BUILT = new Date().toLocaleDateString(lang === "zh" ? "zh-CN" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
 const cur = (i: Item) => (i.key === section ? (trail.length ? "true" : "page") : undefined);
 const inPanel = GROUPS.some((g) => g.items.some((i) => i.key === section && !PRIMARY.includes(i)));
-const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
 import HoverCard from "../components/HoverCard.astro";
 ---
 
@@ -133,7 +158,7 @@ import HoverCard from "../components/HoverCard.astro";
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <slot name="head" />
   </head>
-  <body>
+  <body id="top">
     <header class="k-mast">
       <a class="k-logo" href={HOME}>{SITE.name}</a>
       <nav class="k-nav" aria-label={t("Sections")}>
@@ -193,47 +218,36 @@ import HoverCard from "../components/HoverCard.astro";
     </main>
     <HoverCard />
     <footer class="k-foot">
-      <div>
-        <div class="k-foot-k">{SITE.name}</div>
-        <p>{t("{tagline}, with a source for every value.", { tagline: ((x) => x[0].toUpperCase() + x.slice(1))(t(SITE.tagline)) })}</p>
-        <p>
-          <a href="https://muni.works" style="display: inline-block" aria-label={SITE.steward} title={SITE.steward}>
-            <img src="/muni-squiggle-on-light.svg" alt={SITE.steward} width="57" height="24" style="display: block" />
-          </a>
-        </p>
+      <div class="k-foot-head">
+        <div>
+          <p class="k-foot-line">{t("What robots are made of.")}</p>
+          <p class="k-foot-sub">{t("{tagline}, with a source for every value.", { tagline: ((x) => x[0].toUpperCase() + x.slice(1))(t(SITE.tagline)) })}</p>
+        </div>
+        <ul class="k-foot-stats">
+          {STATS.map((x) => (
+            <li><a href={x.href}><b>{x.n}</b><span>{t(x.label)}</span></a></li>
+          ))}
+        </ul>
       </div>
-      <div>
-        <div class="k-foot-k">{t("Data")}</div>
-        <a href={ACTUATORS}>{t("Actuators")}</a>
-        <a href={ROBOTS}>{t("Robots")}</a>
-        <a href={HANDS}>{t("Hands")}</a>
-        <a href={DRIVERS}>{t("Drivers")}</a>
-        <a href={TELEOP}>{t("Teleop")}</a>
-        <a href={partsHref("chips")}>{t("Chips")}</a>
-        <a href={partsHref("sensors")}>{t("Sensors")}</a>
-        <a href={partsHref("models")}>{t("Models")}</a>
-        <a href={partsHref("software")}>{t("Software")}</a>
-        <a href={VENDORS}>{t("Vendors")}</a>
-        <a href={SUPPLIERS}>{t("Suppliers")}</a>
-        <a href={PAPERS}>{t("Papers")}</a>
-        <a href={CHANGES}>{t("Changes")}</a>
-      </div>
-      <div>
-        <div class="k-foot-k">{t("Learn")}</div>
-        <a href={LEARN}>{t("Guides")}</a>
-        <a href={GLOSSARY}>{t("Glossary")}</a>
-        <a href={COMPARE}>{t("Compare")}</a>
-        <a href={BUILD}>{t("Price a robot's parts")}</a>
-      </div>
-      <div>
-        <div class="k-foot-k">{t("Contribute")}</div>
-        <a href={ABOUT}>{t("About, and how values are sourced")}</a>
-        <a href={editHref(edit)} rel="noopener">{t("Edit this page ↗")}</a>
-        <a href={ISSUES} rel="noopener">{t("Report a problem ↗")}</a>
-        <a href={fileUrl("CONTRIBUTING.md")} rel="noopener">{t("How to contribute ↗")}</a>
+      <nav class="k-foot-cols" aria-label={t("Site")}>
+        {FOOT.map((c) => (
+          <div>
+            <h2>{t(c.title)}</h2>
+            <ul>{c.items.map((i) => <li><a href={i.href} rel={i.ext ? "noopener" : undefined}>{t(i.label)}{i.ext && <span aria-hidden="true"> ↗</span>}</a></li>)}</ul>
+          </div>
+        ))}
+      </nav>
+      <div class="k-foot-base">
+        <a class="k-foot-mark" href="https://muni.works" title={SITE.steward}>
+          <img src="/muni-squiggle-on-light.svg" alt="" width="38" height="16" />
+          <span>{t("Kept by {steward}", { steward: SITE.steward })}</span>
+        </a>
         <a href={LICENSE_URL} rel="license noopener">{t("Data CC BY-SA 4.0 · code MIT")}</a>
-        <a href={DISCLOSURE}>{t("Affiliate links")}</a>
-        <a href={AI_PAGE}>{t("For AI assistants (MCP, JSON)")}</a>
+        <a href={CHANGES}>{t("Updated {date}", { date: BUILT })}</a>
+        <span class="k-foot-end">
+          <a href={other.href} hreflang={other.tag} lang={other.tag}>{other.name}</a>
+          <a href="#top">{t("Back to top")} <span aria-hidden="true">↑</span></a>
+        </span>
       </div>
     </footer>
     <div class="tip" role="tooltip" hidden></div>
@@ -574,7 +588,7 @@ import HoverCard from "../components/HoverCard.astro";
     margin-right: var(--gutter);
   }
   .k-foot {
-    padding-bottom: 64px;
+    padding-bottom: 24px;
   }
   main {
     padding: 0 var(--gutter);

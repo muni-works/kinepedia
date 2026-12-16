@@ -475,31 +475,126 @@ main {
   font: 400 12px/20px var(--mono);
   color: var(--label);
 }
-/* ---------- footer (Base.astro) ---------- */
+/* ---------- footer (Base.astro) ----------
+   A colophon in the masthead's voice: a serif line and four headline counts, the lists and pages in
+   four columns, and a base line (steward, licence, last build, language, back to top). */
 .k-foot {
-  display: grid;
-  grid-template-columns: 1.4fr repeat(3, 1fr);
-  gap: 32px;
-  margin-top: 112px;
-  font: 400 13px/22px var(--sans);
+  margin-top: 128px;
+  border-top: 1px solid var(--line);
+  font: 400 13px/20px var(--sans);
 }
 .k-foot a {
-  display: block;
   color: var(--label);
   text-decoration: none;
 }
-.k-foot .k-foot-k {
-  font: 500 11px/22px var(--mono);
+.k-foot ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.k-foot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+  padding: 48px 0 44px;
+}
+.k-foot-line {
+  margin: 0;
+  font: 400 34px/40px var(--serif);
+  letter-spacing: -0.015em;
   color: var(--text);
 }
-.k-foot p {
-  margin: 0;
-  max-width: 300px;
+.k-foot-sub {
+  margin: 10px 0 0;
+  max-width: 460px;
   font: 400 12px/18px var(--mono);
   color: var(--label);
 }
-.k-foot p + p {
-  margin-top: 10px;
+.k-foot-stats {
+  display: flex;
+  gap: 0;
+}
+.k-foot-stats li + li {
+  border-left: 1px solid var(--line);
+}
+.k-foot-stats a {
+  display: block;
+  padding: 0 26px;
+}
+.k-foot-stats li:last-child a {
+  padding-right: 0;
+}
+.k-foot-stats b {
+  display: block;
+  font: 400 30px/36px var(--serif);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.k-foot-stats span {
+  font: 400 11px/16px var(--mono);
+  color: var(--faint);
+}
+.k-foot-stats a:hover b,
+.k-foot-stats a:hover span {
+  color: var(--sel);
+}
+.k-foot-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 40px;
+  padding: 36px 0 44px;
+  border-top: 1px solid var(--line);
+}
+.k-foot-cols h2 {
+  margin: 0 0 12px;
+  font: 500 11px/16px var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+.k-foot-cols div:first-child ul {
+  columns: 2;
+  column-gap: 24px;
+}
+.k-foot-cols li {
+  break-inside: avoid;
+}
+.k-foot-cols a {
+  display: inline-block;
+  padding: 4px 0;
+}
+.k-foot-cols a span {
+  color: var(--faint);
+}
+.k-foot-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  font: 400 11px/16px var(--mono);
+}
+.k-foot-base a {
+  color: var(--faint);
+}
+.k-foot-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.k-foot-mark img {
+  display: block;
+}
+.k-foot-end {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+}
+.k-foot a:hover,
+.k-foot a:hover span {
+  color: var(--sel);
 }
 
 /* ---------- PageTitle ---------- */
@@ -1363,8 +1458,33 @@ a.k-pv:focus-visible .k-pv-bar {
   .k-find label {
     width: 100%;
   }
-  .k-foot {
+  .k-foot-line {
+    font-size: 28px;
+    line-height: 34px;
+  }
+  .k-foot-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .k-foot-stats a,
+  .k-foot-stats li:last-child a {
+    padding: 0 12px;
+  }
+  .k-foot-stats li:first-child a {
+    padding-left: 0;
+  }
+  .k-foot-stats b {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .k-foot-cols {
     grid-template-columns: 1fr 1fr;
+  }
+  .k-foot-cols div:first-child {
+    grid-column: 1 / -1;
+  }
+  .k-foot-end {
+    margin-left: 0;
   }
 }
 
