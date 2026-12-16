@@ -1,0 +1,82 @@
+schema_version: 0
+id: fairino/fr3
+vendor: FAIRINO
+model: FR3
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: top3dshop_com
+  quote: Price $6,099.00
+sources:
+  fairino_com:
+    url: https://www.fairino.com/FR/5.html
+    type: vendor
+    retrieved: 2026-12-16
+  top3dshop_com:
+    url: https://top3dshop.com/product/fairino-fr3-robotic-arm
+    type: reseller
+    retrieved: 2026-12-16
+  welectron_com:
+    url: https://www.welectron.com/Fairino-FR3-Robot-Arm
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 622
+      kind: claimed
+      source: fairino_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: 622mm
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: fairino_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: 3kg (Max:5kg)
+      conditions:
+        note: 'Basis: rated 3 kg; maximum 5 kg ("Max:5kg"), no condition given.'
+  mass_kg:
+    - value: 15
+      kind: claimed
+      source: fairino_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: ≈15kg (Weight without wire)
+  dof:
+    - value: 6
+      kind: claimed
+      source: fairino_com
+      vendor_term: Degrees of freedom
+      quote: 6 rotating joints
+  repeatability_mm:
+    - value: 0.02
+      kind: claimed
+      source: fairino_com
+      vendor_term: Pose repeatability per ISO 9283
+      stated_unit: mm
+      quote: ±0.02mm
+prices:
+  - amount: 6099
+    currency: USD
+    source: top3dshop_com
+    quote: Price $6,099.00
+    seller: Top 3D Shop
+    availability: in_stock
+    note: FR3 arm, button box with emergency-stop, control box, power cable
+  - amount: 5473
+    currency: EUR
+    source: welectron_com
+    quote: from 5.473,00 € incl. 19% VAT (4.599,16 € excl. VAT)
+    seller: Welectron (DE)
+    availability: in_stock
+    note: FR3 cobot, Control Box, Safety Box, EU Power Cable; IP54 version (Artno. FA1-000030-P)
+documents:
+  - kind: datasheet
+    title: FAIRINO Product Catalogue
+    url: https://fairino-doc-de.readthedocs.io/3.9.3/_downloads/bd8a0e09a044448752c2d1bc3273832e/FAIRINO%20Product%20Catalogue.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16

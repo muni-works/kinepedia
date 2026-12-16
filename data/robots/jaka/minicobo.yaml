@@ -1,0 +1,68 @@
+schema_version: 0
+id: jaka/minicobo
+vendor: JAKA
+model: MiniCobo
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: website_robot_domestici_it
+  quote: 7.911,42
+sources:
+  jaka_com:
+    url: https://www.jaka.com/en_eu/productDetails/JAKA%20MiniCobo
+    type: vendor
+    retrieved: 2026-12-16
+  website_robot_domestici_it:
+    url: https://website.robot-domestici.it/product/270779-jaka-minicobo
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 580
+      kind: claimed
+      source: jaka_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: 580 mm(22.83 in)
+  payload_kg:
+    - value: 1
+      kind: claimed
+      source: jaka_com
+      vendor_term: Maximum payload
+      stated_unit: kg
+      quote: 1 kg (2.21 lb)
+      conditions:
+        note: 'Basis: maximum ("Maximum payload").'
+  mass_kg:
+    - value: 9.4
+      kind: claimed
+      source: jaka_com
+      vendor_term: Weight (incl. cables)
+      stated_unit: kg
+      quote: 9.4 kg (20.73 lb)
+      conditions:
+        note: Including cables.
+  dof:
+    - value: 6
+      kind: claimed
+      source: jaka_com
+      vendor_term: Number of axis
+      quote: "6"
+  repeatability_mm:
+    - value: 0.1
+      kind: claimed
+      source: jaka_com
+      vendor_term: Accuracy
+      stated_unit: mm
+      quote: ±0.1 mm(+0.003937 in)
+      conditions:
+        note: JAKA's term is "Accuracy"; the reseller calls it repeatability.
+prices:
+  - amount: 7911.42
+    currency: EUR
+    source: website_robot_domestici_it
+    quote: 7.911,42
+    seller: Robot Domestici (Italy)
+    availability: unknown
+    note: Excluding VAT.

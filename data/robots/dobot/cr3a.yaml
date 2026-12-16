@@ -1,0 +1,73 @@
+schema_version: 0
+id: dobot/cr3a
+vendor: DOBOT
+model: CR3A
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: robotshop_com
+  quote: "Price: 22120.00 USD"
+sources:
+  dobot_robots_com:
+    url: https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html
+    type: vendor
+    retrieved: 2026-12-16
+  robotshop_com:
+    url: https://www.robotshop.com/products/dobot-cr3a-6-axis-collaborative-robot-arm-3kg-620mm
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 620
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Working Radius(mm)
+      stated_unit: mm
+      quote: Working Radius(mm) 620mm 900mm 800mm ...
+      conditions:
+        note: DOBOT's CRA series table; CR3A, the first column.
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Maximum Payload
+      stated_unit: kg
+      quote: Maximum Payload 3 kg 5 kg 7 kg ...
+      conditions:
+        note: 'Basis: maximum ("Maximum Payload"). DOBOT''s CRA series table; CR3A, the first column.'
+  mass_kg:
+    - value: 16.5
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 16.5 kg 25 kg 24.5 kg ...
+      conditions:
+        note: DOBOT's CRA series table; CR3A, the first column.
+  dof:
+    - value: 6
+      kind: claimed
+      source: robotshop_com
+      vendor_term: Axis
+      stated_unit: count
+      quote: DOBOT CR3A 6-Axis Collaborative Robot Arm (3kg / 620mm)
+      conditions:
+        note: From RobotShop's product title.
+  repeatability_mm:
+    - value: 0.02
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: Repeatability（mm） ±0.02mm ±0.02mm ±0.05mm ...
+      conditions:
+        note: DOBOT's CRA series table; CR3A, the first column.
+prices:
+  - amount: 22120
+    currency: USD
+    source: robotshop_com
+    quote: "Price: 22120.00 USD"
+    seller: RobotShop (US)
+    availability: unknown
+notes: Sold today as the CR3A/CR5A (the CRA series), the successors of the CR3 and CR5.

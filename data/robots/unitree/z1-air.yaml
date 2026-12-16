@@ -1,0 +1,84 @@
+schema_version: 0
+id: unitree/z1-air
+vendor: Unitree Robotics
+model: Z1 Air
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: robotshop_com
+  quote: "Price: 12031.25 USD"
+sources:
+  unitree_com:
+    url: https://www.unitree.com/z1
+    type: vendor
+    retrieved: 2026-12-16
+  stemfinity_com:
+    url: https://stemfinity.com/products/unitree-z1-robotic-arms
+    type: reseller
+    retrieved: 2026-12-16
+  robotshop_com:
+    url: https://www.robotshop.com/products/unitree-z1-air-robot-arm
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 740
+      kind: claimed
+      source: unitree_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: Reach 740mm 740mm
+  payload_kg:
+    - value: 2
+      kind: claimed
+      source: unitree_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Payload 2kg ≥3kg
+      conditions:
+        note: Basis not stated (plain "Payload").
+  mass_kg:
+    - value: 4.3
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 4.3kg 4.5kg
+  dof:
+    - value: 6
+      kind: claimed
+      source: unitree_com
+      vendor_term: DOF
+      stated_unit: axis
+      quote: DOF 6 Axis 6 Axis
+  repeatability_mm:
+    - value: 0.1
+      kind: claimed
+      source: unitree_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: Repeatability ～0.1mm ～0.1mm
+      conditions:
+        note: Given as approximate (～), not ±; a footnote says it depends on the test conditions.
+prices:
+  - amount: 12031.25
+    currency: USD
+    source: robotshop_com
+    quote: "Price: 12031.25 USD"
+    seller: RobotShop (US)
+    availability: unknown
+  - amount: 13387.5
+    currency: USD
+    source: stemfinity_com
+    quote: Regular price $13,387.50
+    seller: Stemfinity
+    availability: in_stock
+documents:
+  - kind: model
+    title: z1_description
+    url: https://github.com/unitreerobotics/unitree_ros/tree/master/robots/z1_description
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-16
+notes: Unitree's page gives the Z1 Air and Z1 Pro in one table, so each quote holds both columns (Air first). Unitree lists no price.

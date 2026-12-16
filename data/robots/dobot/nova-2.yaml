@@ -1,0 +1,67 @@
+schema_version: 0
+id: dobot/nova-2
+vendor: DOBOT
+model: Nova 2
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: top3dshop_com
+  quote: Price $12,790.00
+sources:
+  dobot_robots_com:
+    url: https://www.dobot-robots.com/products/nova-series/nova2.html
+    type: vendor
+    retrieved: 2026-12-16
+  top3dshop_com:
+    url: https://top3dshop.com/product/dobot-nova-2-collaborative-robot
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 625
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Working Radius
+      stated_unit: mm
+      quote: Working Radius 625 mm (24.6 in)
+  payload_kg:
+    - value: 2
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Maximum Payload
+      stated_unit: kg
+      quote: Maximum Payload 2 kg (4.4 lbs)
+      conditions:
+        note: 'Basis: maximum ("Maximum Payload").'
+  mass_kg:
+    - value: 11
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 11 kg (24.3 lbs)
+  dof:
+    - value: 6
+      kind: claimed
+      source: top3dshop_com
+      vendor_term: axes
+      stated_unit: count
+      quote: It features 6 axes and is able to repeat the same movement within ±0.05 mm at a maximum speed of 1.6 m/s.
+      conditions:
+        note: The reseller's wording; DOBOT's page lists joints J1–J6.
+  repeatability_mm:
+    - value: 0.05
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: Repeatability ±0.05 mm
+prices:
+  - amount: 12790
+    currency: USD
+    source: top3dshop_com
+    quote: Price $12,790.00
+    seller: Top3DShop
+    availability: in_stock
+    note: Arm, controller box, emergency stop button, tool I/O cable and power adapter.

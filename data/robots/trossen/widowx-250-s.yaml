@@ -36,6 +36,24 @@ specs:
       vendor_term: Payload
       stated_unit: g
       quote: WidowX 250 S Features 650mm Reach 1300mm Span 6 Degrees of Freedom 250g Payload
+      conditions:
+        note: "Basis: working payload; Trossen recommends no more than 50% arm extension at 250 g."
+  reach_mm:
+    - value: 650
+      kind: claimed
+      source: trossenrobotics_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: WidowX 250 S Features 650mm Reach 1300mm Span 6 Degrees of Freedom 250g Payload
+  repeatability_mm:
+    - value: 1
+      kind: claimed
+      source: docs_trossenrobotics_com_spec
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: WidowX-250 6DOF Degrees of Freedom 6 Reach 650mm Total Span 1300mm Repeatability 1mm Accuracy 5 - 8mm Working Payload 250g*
+      conditions:
+        note: No ± sign; Trossen gives accuracy as 5–8 mm.
 software:
   - part: software/ros
     label: ROS

@@ -36,6 +36,24 @@ specs:
       vendor_term: Payload
       stated_unit: g
       quote: ViperX 300 S Features 750mm Reach 1500mm Span 6 Degrees of Freedom 750g Payload
+      conditions:
+        note: "Basis: working payload; Trossen recommends no more than 50% arm extension at 750 g."
+  reach_mm:
+    - value: 750
+      kind: claimed
+      source: trossenrobotics_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: ViperX 300 S Features 750mm Reach 1500mm Span 6 Degrees of Freedom 750g Payload
+  repeatability_mm:
+    - value: 1
+      kind: claimed
+      source: docs_trossenrobotics_com_spec
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: ViperX-300 6DOF Degrees of Freedom 6 Reach 750mm Total Span 1500mm Repeatability 1mm Accuracy 5 - 8mm Working Payload 750g*
+      conditions:
+        note: No ± sign; Trossen gives accuracy as 5–8 mm.
 software:
   - part: software/ros
     label: ROS

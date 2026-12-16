@@ -1,0 +1,96 @@
+schema_version: 0
+id: universal-robots/ur5e
+vendor: Universal Robots
+model: UR5e
+variant: null
+type: arm
+availability:
+  status: discontinued
+  source: roboticscenter_ai
+  quote: Universal Robots UR7e-920 (formerly UR5e)
+sources:
+  universal_robots_com:
+    url: https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/
+    type: vendor
+    retrieved: 2026-12-16
+  vention_com:
+    url: https://vention.com/parts/universal-robots-ur5e-collaborative-robot-arm-2445
+    type: reseller
+    retrieved: 2026-12-16
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/universal-robots-ur5e
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 850
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: Reach 850 mm / 33.5 in
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Payload 5 kg / 11 lbs
+      conditions:
+        note: 'Basis: rated (plain "Payload"); no reach condition given.'
+  mass_kg:
+    - value: 20.7
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Weight including cable
+      stated_unit: kg
+      quote: Weight including cable 20,7 kg / 45.7 lbs
+      conditions:
+        note: Arm with its cable; the controller is separate.
+  dof:
+    - value: 6
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Degrees of freedom
+      quote: Degrees of freedom 6 rotating joints
+  repeatability_mm:
+    - value: 0.03
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Pose repeatability per ISO 9283
+      stated_unit: mm
+      quote: Pose repeatability per ISO 9283 ± 0.03 mm
+prices:
+  - amount: 34527
+    currency: USD
+    source: vention_com
+    quote: $34,527.00 USD
+    seller: Vention
+    availability: discontinued
+    note: Arm with control box and teach pendant; listing marked obsolete.
+documents:
+  - kind: datasheet
+    title: UR5e datasheet
+    url: https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: Robot 3D STEP File - UR5e
+    url: https://www.universal-robots.com/download/mechanical-e-series/ur5eur7e/robot-step-file-ur5eur7e-e-series/
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: Universal_Robots_ROS2_Description
+    url: https://github.com/UniversalRobots/Universal_Robots_ROS2_Description
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: datasheet
+    title: ur5e techsheet en
+    url: https://a.storyblok.com/f/169662/x/b160692353/ur5e_techsheet_en.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16
+notes: Superseded by the UR7e (7.5 kg, 850 or 920 mm). The price is Vention's last listing, marked obsolete.

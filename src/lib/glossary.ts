@@ -110,6 +110,7 @@ const ROBOT_TEXT: Record<string, string> = {
   battery_wh: "Energy the battery stores",
   runtime_h: "How long the robot runs on one charge",
   peak_joint_torque_nm: "Most torque any one of the robot's joints gives, as the vendor states it",
+  repeatability_mm: "How closely an arm returns to the same pose, given as a ± figure. Vendors test it different ways, and some call it accuracy",
 };
 
 // lowest first: for these, the small end is the one people look for
@@ -154,7 +155,9 @@ const busTerms: Omit<Term, "slug">[] = Object.entries(INTERFACES).map(([key, lab
   stat: { kind: "interface", key },
 }));
 const robotTerms: Omit<Term, "slug">[] = Object.entries(ROBOT_SPECS)
+  // a label with an actuator spec or a written term of the same name (Reach) links to that page
   .filter(([, s]) => !Object.values(SPECS).some((a) => slugify(a.label) === slugify(s.label)))
+  .filter(([, s]) => ![...CONCEPTS, ...ROBOT_TERMS, ...ON_BOARD_TERMS, ...SOFTWARE_TERMS, ...SYSTEMS_TERMS].some((t) => slugify(t.term) === slugify(s.label)))
   .map(([key, s]) => ({
     term: s.label,
     topic: "specs",

@@ -36,6 +36,22 @@ specs:
       vendor_term: Payload
       stated_unit: kg
       quote: Core Performance Metrics 4.2 kg Weight 1.5 kg Payload 626 mm Reach
+      conditions:
+        note: Basis not stated ("end-effector payload").
+  reach_mm:
+    - value: 626
+      kind: claimed
+      source: global_agilex_ai
+      vendor_term: Reach
+      stated_unit: mm
+      quote: Core Performance Metrics 4.2 kg Weight 1.5 kg Payload 626 mm Reach
+  repeatability_mm:
+    - value: 0.1
+      kind: claimed
+      source: global_agilex_ai
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: 626 mm Reach ±0.1 mm Repeatability
   dof:
     - value: 6
       kind: claimed

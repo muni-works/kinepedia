@@ -43,7 +43,7 @@ specs:
       stated_unit: kg
       quote: (full-range continuous)** 2.0 kg 2.0 kg (mid-range continuous) 4.0 kg 4.0 kg
       conditions:
-        note: mid-range continuous
+        note: "Basis: continuous, in motion, without gripper; 2.0 kg over the full range, 4.0 kg mid-range."
     - value: 2
       kind: claimed
       source: kinovarobotics_com
@@ -52,6 +52,15 @@ specs:
       quote: (full-range continuous)** 2.0 kg 2.0 kg (mid-range continuous) 4.0 kg 4.0 kg
       conditions:
         note: full-range continuous
+  reach_mm:
+    - value: 902
+      kind: claimed
+      source: kinovarobotics_com
+      vendor_term: Maximum reach
+      stated_unit: mm
+      quote: Total weight 7.2 kg 8.2 kg Maximum reach 891 mm 902 mm
+      conditions:
+        note: 7-DoF column; the 6-DoF version reaches 891 mm.
   mass_kg:
     - value: 8.2
       kind: claimed

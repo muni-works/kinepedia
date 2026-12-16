@@ -1,0 +1,86 @@
+schema_version: 0
+id: universal-robots/ur10e
+vendor: Universal Robots
+model: UR10e
+variant: null
+type: arm
+availability:
+  status: discontinued
+  source: vention_com
+  quote: Obsolete
+sources:
+  universal_robots_com:
+    url: https://www.universal-robots.com/manuals/EN/DataSheets/UR10e_techsheet_pdf_online/UR10e_techsheet_en.pdf
+    type: vendor
+    retrieved: 2026-12-16
+  vention_com:
+    url: https://vention.com/parts/universal-robots-ur10e-collaborative-robot-arm-2444
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 1300
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: Reach 1300 mm / 51.2 in
+  payload_kg:
+    - value: 12.5
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Payload 12.5 kg / 27.6 lbs
+      conditions:
+        note: 'Basis: rated (plain "Payload"); no reach condition given.'
+  mass_kg:
+    - value: 33.3
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Weight including cable
+      stated_unit: kg
+      quote: Weight including cable 33.3 kg / 73.5 lbs
+      conditions:
+        note: Arm with its cable; the controller is separate.
+  dof:
+    - value: 6
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Degrees of freedom
+      quote: Degrees of freedom 6 rotating joints
+  repeatability_mm:
+    - value: 0.05
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Pose repeatability per ISO 9283
+      stated_unit: mm
+      quote: Pose repeatability per ISO 9283 ± 0.05 mm
+prices:
+  - amount: 44636
+    currency: USD
+    source: vention_com
+    quote: $44,636 USD
+    seller: Vention
+    availability: discontinued
+    note: Arm with control box and teach pendant; listing marked obsolete.
+documents:
+  - kind: datasheet
+    title: UR10e datasheet
+    url: https://www.universal-robots.com/manuals/EN/DataSheets/UR10e_techsheet_pdf_online/UR10e_techsheet_en.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: Robot 3D STEP File - UR10e
+    url: https://www.universal-robots.com/download/mechanical-e-series/ur10eur12e/robot-step-file-ur10eur12e-e-series/
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: Universal_Robots_ROS2_Description
+    url: https://github.com/UniversalRobots/Universal_Robots_ROS2_Description
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-16
+notes: Superseded by the UR12e (12.5 kg, 1300 mm). The price is Vention's last listing, marked obsolete; earlier datasheets gave 10 kg payload.

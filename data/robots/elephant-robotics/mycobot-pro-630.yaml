@@ -1,0 +1,58 @@
+schema_version: 0
+id: elephant-robotics/mycobot-pro-630
+vendor: Elephant Robotics
+model: myCobot Pro 630
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: shop_elephantrobotics_com
+  quote: $6,999.00
+sources:
+  elephantrobotics_com:
+    url: https://www.elephantrobotics.com/en/mycobot-pro-630-specifications-en/
+    type: vendor
+    retrieved: 2026-12-16
+  shop_elephantrobotics_com:
+    url: https://shop.elephantrobotics.com/products/mycobot-pro-630-robotic-arm-commercial-collaborative-robot
+    type: vendor
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 630
+      kind: claimed
+      source: elephantrobotics_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: 630 mm
+  payload_kg:
+    - value: 2
+      kind: claimed
+      source: elephantrobotics_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: ≤ 2 Kg
+      conditions:
+        note: 'Basis: upper bound ("≤ 2 Kg"); no other condition given.'
+  dof:
+    - value: 6
+      kind: claimed
+      source: elephantrobotics_com
+      vendor_term: DOF
+      quote: "6"
+  repeatability_mm:
+    - value: 0.1
+      kind: claimed
+      source: elephantrobotics_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: ±0.1 mm (Standard)ISO 9283
+prices:
+  - amount: 6999
+    currency: USD
+    source: shop_elephantrobotics_com
+    quote: $6,999.00
+    seller: Elephant Robotics official shop (international store, excl. Americas)
+    availability: unknown
+    note: Arm with flat base; gripper bundles are separate. Shipping, taxes and tariffs extra.
+notes: Elephant gives only an upper bound for its weight, under 10 kg.

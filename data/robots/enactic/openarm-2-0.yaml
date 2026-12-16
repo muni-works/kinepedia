@@ -54,7 +54,16 @@ specs:
       stated_unit: kg
       quote: "Nominal payload : 4.1kg"
       conditions:
-        note: "held for one minute in the worst posture (arm fully extended), end effector included. The page also gives 'Peak payload : 6.0kg' (moved down to the worst posture over 3 s and held 1 s)."
+        note: "Basis: nominal, held for one minute with the arm fully extended, end effector included; peak 6.0 kg is defined separately."
+  reach_mm:
+    - value: 606
+      kind: claimed
+      source: shop_wowrobo_com
+      vendor_term: Arm Reach
+      stated_unit: mm
+      quote: Core Specifications Model OpenArm 2 Degrees of Freedom 7 DOF per arm / 14 DOF total Arm Reach 606 mm Weight per Arm 5.5 kg Peak Payload per Arm 6.0 kg
+      conditions:
+        note: Reseller's figure; it doesn't say with or without gripper.
   mass_kg:
     - value: 5.5
       kind: claimed
@@ -92,7 +101,7 @@ sensors:
     label: Arducam
     where: wrist camera, in the tutorial camera setup
     source: docs_openarm_dev_setup
-    quote: 'Arducam''s default serial number is the same for all cameras, so we need to set the serial number for each camera using arducam config tool.'
+    quote: Arducam's default serial number is the same for all cameras, so we need to set the serial number for each camera using arducam config tool.
 software:
   - part: software/openarm-can
     label: openarm_can

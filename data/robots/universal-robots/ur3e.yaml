@@ -1,0 +1,96 @@
+schema_version: 0
+id: universal-robots/ur3e
+vendor: Universal Robots
+model: UR3e
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: universal_robots_com_2
+  quote: UR3e-540 3 kg payload with 540 mm reach, powered by CB7 controllers.
+sources:
+  universal_robots_com:
+    url: https://www.universal-robots.com/manuals/EN/DataSheets/UR3e_techsheet_pdf_online/UR3e_techsheet_en.pdf
+    type: vendor
+    retrieved: 2026-12-16
+  universal_robots_com_2:
+    url: https://www.universal-robots.com/products/ur3e/
+    type: vendor
+    retrieved: 2026-12-16
+  vention_com:
+    url: https://vention.com/parts/universal-robots-ur3e-collaborative-robot-arm-2446
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 540
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: Reach 540 mm / 21.3 in
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Payload 3 kg / 6.6 lbs
+      conditions:
+        note: 'Basis: rated (plain "Payload"); no reach condition given.'
+  mass_kg:
+    - value: 11.2
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Weight including cable
+      stated_unit: kg
+      quote: Weight including cable 11.2 kg / 24.7 lbs
+      conditions:
+        note: Arm with its cable; the controller is separate.
+  dof:
+    - value: 6
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Degrees of freedom
+      quote: Degrees of freedom 6 rotating joints
+  repeatability_mm:
+    - value: 0.03
+      kind: claimed
+      source: universal_robots_com
+      vendor_term: Pose repeatability per ISO 9283
+      stated_unit: mm
+      quote: Pose repeatability per ISO 9283 ± 0.03 mm
+prices:
+  - amount: 33011
+    currency: USD
+    source: vention_com
+    quote: $33,011 USD
+    seller: Vention
+    availability: discontinued
+    note: Arm with control box and teach pendant; listing marked obsolete.
+documents:
+  - kind: datasheet
+    title: UR3e datasheet
+    url: https://www.universal-robots.com/manuals/EN/DataSheets/UR3e_techsheet_pdf_online/UR3e_techsheet_en.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: Robot 3D STEP File - UR3e
+    url: https://www.universal-robots.com/download/mechanical-e-series/ur3e/robot-step-file-ur3e-e-series/
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: Universal_Robots_ROS2_Description
+    url: https://github.com/UniversalRobots/Universal_Robots_ROS2_Description
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: datasheet
+    title: UR3e-540 data sheet
+    url: https://www.universal-robots.com/manuals/EN/DataSheets/UR3e-540_techsheet_pdf_online/UR3e-540_techsheet_en.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16
+notes: UR markets it today as the UR3e-540, with the same figures.

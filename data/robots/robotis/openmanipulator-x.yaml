@@ -38,6 +38,24 @@ specs:
       vendor_term: Payload
       stated_unit: g
       quote: Payload g 500
+      conditions:
+        note: Basis not stated; Generation Robots says the 500 g is inferred from the servos.
+  reach_mm:
+    - value: 380
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: Weight kg (lb) 0.70 (1.54) Reach mm (in) 380 (14.9)
+  repeatability_mm:
+    - value: 0.2
+      kind: claimed
+      source: emanual_robotis_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: Payload g 500 Repeatability mm < 0.2
+      conditions:
+        note: Given as "< 0.2", no ± sign.
   mass_kg:
     - value: 0.7
       kind: claimed
@@ -77,9 +95,9 @@ software:
     source: emanual_robotis_com
     quote: Software - ROS, DYNAMIXEL SDK, Arduino, Processing
   - part: software/moveit
-    label: 'MoveIt!'
+    label: MoveIt!
     source: emanual_robotis_com_overview
-    quote: 'Users can easily control it through the MoveIt! ROS package.'
+    quote: Users can easily control it through the MoveIt! ROS package.
   - part: software/gazebo
     label: Gazebo
     where: simulation

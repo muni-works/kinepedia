@@ -329,6 +329,7 @@ const HOW: Record<string, "more" | "higher" | string> = {
   axes: "more",
   tactile_sensors: "more",
   payload_kg: "higher",
+  reach_mm: "has the longer reach",
   runtime_h: "has the longer run time",
   battery_wh: "has the bigger battery",
   walking_speed_m_s: "higher",

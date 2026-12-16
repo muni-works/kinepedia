@@ -64,7 +64,16 @@ specs:
       stated_unit: g
       quote: "Payload Full reach : 100g , Normal reach : 250g"
       conditions:
-        note: follower (OMX-F), at full reach; the page gives 250 g at normal reach
+        note: "Basis: at full reach (100 g); 250 g at normal reach."
+  reach_mm:
+    - value: 400
+      kind: claimed
+      source: ai_robotis_com_hardware
+      vendor_term: Full Reach
+      stated_unit: mm
+      quote: Item OMX (Follower) DOF 5 + 1Gripper Full Reach 400 [mm] Weight 560 [g]
+      conditions:
+        note: Follower arm; the leader arm reaches 335 mm.
 prices:
   - amount: 444
     currency: EUR
@@ -84,7 +93,7 @@ sensors:
     label: wrist USB camera
     where: wrist; not in the kit's included items, a USB camera connected to the user PC
     source: ai_robotis_com_prerequisites
-    quote: 'Then, launch the wrist USB camera node:'
+    quote: "Then, launch the wrist USB camera node:"
 software:
   - part: software/ros-2
     label: ROS 2 Jazzy
