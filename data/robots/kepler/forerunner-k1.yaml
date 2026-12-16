@@ -1,0 +1,79 @@
+schema_version: 0
+id: kepler/forerunner-k1
+vendor: Kepler Robotics
+model: Forerunner K1
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: prnewswire_com
+  quote: Kepler anticipates commencing mass production of its humanoid robots in the second half of 2024
+sources:
+  prnewswire_com:
+    url: https://www.prnewswire.com/news-releases/ces-2024-spotlight-keplers-humanoid-robot-launch-gains-international-recognition-302040175.html
+    type: independent
+    retrieved: 2026-12-16
+  interestingengineering_com:
+    url: https://interestingengineering.com/innovation/chinese-humanoid-robot-fight-tesla-optimus
+    type: independent
+    retrieved: 2026-12-16
+  prnewswire_com_2:
+    url: https://www.prnewswire.com/news-releases/kepler-debuts-forerunner-k2-humanoid-robot-accelerating-commercial-deployment-302281546.html
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1780
+      kind: claimed
+      source: prnewswire_com
+      vendor_term: height
+      stated_unit: cm
+      quote: "The series consists of three distinct models: K1, S1 and D1, each standing at a height of 178cm"
+      conditions:
+        note: Forerunner series (K1, S1, D1), standing height
+  mass_kg:
+    - value: 85
+      kind: claimed
+      source: prnewswire_com
+      vendor_term: weighing
+      stated_unit: kg
+      quote: each standing at a height of 178cm (5'10") and weighing 85kg (187 lbs
+      conditions:
+        note: Forerunner series (K1, S1, D1)
+  dof:
+    - value: 40
+      kind: claimed
+      source: interestingengineering_com
+      vendor_term: degrees of freedom
+      stated_unit: count
+      quote: this advanced humanoid features a smart and nimble hand with 12 degrees of freedom. With a total of 40 degrees of freedom throughout its body
+      conditions:
+        note: whole body including the 12-DoF hands, Forerunner series
+  payload_kg:
+    - value: 25
+      kind: claimed
+      source: prnewswire_com_2
+      vendor_term: payload capacity
+      stated_unit: kg
+      quote: the release of the Forerunner K1 in November 2023 , which featured a 25 kg payload capacity
+      conditions:
+        note: total payload
+  runtime_h:
+    - value: 8
+      kind: claimed
+      source: prnewswire_com_2
+      vendor_term: battery life
+      stated_unit: h
+      quote: which featured a 25 kg payload capacity, 8-hour battery life
+      conditions:
+        note: per charge
+sensors:
+  - part: sensors/stereo-camera
+    label: Wide-angle binocular camera
+    source: interestingengineering_com
+    quote: These include a wide-angle binocular camera, a far-field array of four microphones, an accelerometer
+  - part: sensors/microphone-array
+    label: Far-field array of four microphones
+    source: interestingengineering_com
+    quote: These include a wide-angle binocular camera, a far-field array of four microphones, an accelerometer
+notes: Kepler's first humanoid, released November 2023 and shown at CES 2024 as the Forerunner series (K1, S1 and D1 share the 178 cm, 85 kg body). Height and mass are series figures from Kepler's own CES release; DoF comes from Interesting Engineering's CES coverage. The CES release gave an 'estimated retail price range of US$20,000 to US$30,000' with mass production expected in the second half of 2024; that is an estimate, not a listing, so no price is recorded. Kepler's site is JavaScript-only. Succeeded by the Forerunner K2 (October 2024) and the K2 Bumblebee.

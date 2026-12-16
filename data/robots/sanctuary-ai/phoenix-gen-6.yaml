@@ -1,0 +1,53 @@
+schema_version: 0
+id: sanctuary-ai/phoenix-gen-6
+vendor: Sanctuary AI
+model: Phoenix
+variant: Gen 6
+type: humanoid
+availability:
+  status: announced
+  source: sanctuary_ai
+  quote: announced a major step forward with the unveiling of its sixth generation general-purpose robot named Phoenix
+sources:
+  sanctuary_ai:
+    url: https://sanctuary.ai/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/
+    type: vendor
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1702
+      kind: claimed
+      source: sanctuary_ai
+      vendor_term: standing at
+      stated_unit: ft/in
+      quote: "Human-like form and function: standing at 5' 7\" and weighing 155 lbs"
+      conditions:
+        note: whole robot, 5 ft 7 in converted to mm
+  mass_kg:
+    - value: 70.31
+      kind: claimed
+      source: sanctuary_ai
+      vendor_term: weighing
+      stated_unit: lbs
+      quote: "Human-like form and function: standing at 5' 7\" and weighing 155 lbs"
+      conditions:
+        note: whole robot, 155 lb converted to kg
+  payload_kg:
+    - value: 24.95
+      kind: claimed
+      source: sanctuary_ai
+      vendor_term: Maximum payload
+      stated_unit: lbs
+      quote: weighing 155 lbs. Maximum payload of 55 lbs. Maximum speed of 3 miles per hour
+      conditions:
+        note: maximum payload, 55 lb converted to kg
+  walking_speed_m_s:
+    - value: 1.341
+      kind: claimed
+      source: sanctuary_ai
+      vendor_term: Maximum speed
+      stated_unit: mph
+      quote: weighing 155 lbs. Maximum payload of 55 lbs. Maximum speed of 3 miles per hour
+      conditions:
+        note: maximum speed, 3 mph converted to m/s
+notes: Sanctuary AI's sixth-generation Phoenix, unveiled in May 2023. These are the newest whole-robot specs Sanctuary has published. The seventh generation followed in April 2024 (https://www.sanctuary.ai/blog/sanctuary-ai-unveils-the-next-generation-of-ai-robotics), but that announcement has no height, mass, payload or DoF figures (checked in the full page text). Sanctuary now presents itself as a physical-AI company deploying on existing hardware, and no price or order page for Phoenix has been found. The only DoF figure is 20 for the hands, so it is left out. Battery, runtime and torque were not published. IEEE Spectrum repeats the same press-release numbers with its own metric conversions (70.3 kg, 24.9 kg, 4.8 km/h).

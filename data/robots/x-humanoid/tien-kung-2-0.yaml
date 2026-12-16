@@ -1,0 +1,48 @@
+schema_version: 0
+id: x-humanoid/tien-kung-2-0
+vendor: X-Humanoid
+model: Tien Kung
+variant: "2.0"
+type: humanoid
+availability:
+  status: announced
+  source: x_humanoid_com
+  quote: 北京人形机器人创新中心即将发布的“天工2.0”机器人在本届论坛首次对外亮相
+sources:
+  x_humanoid_com:
+    url: https://www.x-humanoid.com/news-view-160.html
+    type: vendor
+    retrieved: 2026-12-16
+  x_humanoid_com_2:
+    url: https://www.x-humanoid.com/news-view-235.html
+    type: vendor
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1730
+      kind: claimed
+      source: x_humanoid_com_2
+      vendor_term: 身高
+      stated_unit: cm
+      quote: 天工2.0身高约173cm，体重约73KG
+      conditions:
+        note: standing height, stated as about 173 cm
+  mass_kg:
+    - value: 73
+      kind: claimed
+      source: x_humanoid_com_2
+      vendor_term: 体重
+      stated_unit: kg
+      quote: 天工2.0身高约173cm，体重约73KG
+      conditions:
+        note: whole robot, stated as about 73 kg
+  dof:
+    - value: 42
+      kind: claimed
+      source: x_humanoid_com_2
+      vendor_term: 自由度
+      stated_unit: count
+      quote: 它全身多达42个自由度的关节协调统一
+      conditions:
+        note: whole body, up to 42
+notes: Tien Kung 2.0, first shown at the Zhongguancun Forum in 2025 ahead of its launch, and shown dancing at WAIC 2025. X-Humanoid's own news says it walks with straight knees, adapts to complex terrain, and has a dual hot-swap battery system and industrial-grade arm payload, but gives no numbers for those. No price or order route found.

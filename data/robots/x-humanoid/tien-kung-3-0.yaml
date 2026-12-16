@@ -1,0 +1,76 @@
+schema_version: 0
+id: x-humanoid/tien-kung-3-0
+vendor: X-Humanoid
+model: Tien Kung
+variant: "3.0"
+type: humanoid
+availability:
+  status: announced
+  source: en_prnasia_com
+  quote: officially launched its latest general-purpose robot platform, the Embodied Tien Kung 3.0
+sources:
+  en_prnasia_com:
+    url: https://en.prnasia.com/releases/global/x-humanoid-introduces-embodied-tien-kung-3-0-a-more-open-and-practical-humanoid-robotics-platform-522618.shtml
+    type: independent
+    retrieved: 2026-12-16
+  bjnews_com_cn:
+    url: https://www.bjnews.com.cn/detail/1770704492129849.html
+    type: independent
+    retrieved: 2026-12-16
+  ncsti_gov_cn:
+    url: https://www.ncsti.gov.cn/kjdt/scyq/bjjjjskfq/jkdt/202602/t20260212_238199.html
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1690
+      kind: claimed
+      source: bjnews_com_cn
+      vendor_term: 身高
+      stated_unit: cm
+      quote: 具身天工3.0身高169cm，体重62kg，全身共有43个自由度
+      conditions:
+        note: standing height
+    - value: 1690
+      kind: claimed
+      source: ncsti_gov_cn
+      vendor_term: 身高
+      stated_unit: cm
+      quote: 该款机器人身高169厘米、体重62千克，全身有43个自由度
+      conditions:
+        note: standing height
+  mass_kg:
+    - value: 62
+      kind: claimed
+      source: bjnews_com_cn
+      vendor_term: 体重
+      stated_unit: kg
+      quote: 具身天工3.0身高169cm，体重62kg
+      conditions:
+        note: whole robot
+    - value: 62
+      kind: claimed
+      source: ncsti_gov_cn
+      vendor_term: 体重
+      stated_unit: kg
+      quote: 该款机器人身高169厘米、体重62千克
+      conditions:
+        note: whole robot
+  dof:
+    - value: 43
+      kind: claimed
+      source: bjnews_com_cn
+      vendor_term: 全身自由度
+      stated_unit: count
+      quote: 体重62kg，全身共有43个自由度
+      conditions:
+        note: whole body
+    - value: 43
+      kind: claimed
+      source: ncsti_gov_cn
+      vendor_term: 自由度
+      stated_unit: count
+      quote: 体重62千克，全身有43个自由度
+      conditions:
+        note: whole body
+notes: X-Humanoid's 'Embodied Tien Kung 3.0', launched 10 February 2026 as an open general-purpose platform (the center says the Tien Kung body, motion-control framework, models and datasets are open-sourced). Height, mass and DoF come from Beijing press and the Beijing Yizhuang release carried by NCSTI; X-Humanoid's own product page lists Lite, Plus and Pro configurations, but their spec tables are images. The product page's payload figures (4.0 kg per arm, 16 kg two-arm) sit in commented-out HTML, so they were not used. No price found.

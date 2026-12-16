@@ -1,0 +1,95 @@
+schema_version: 0
+id: mentee/menteebot
+vendor: Mentee Robotics
+model: MenteeBot
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: ynetnews_com
+  quote: The MenteeBot V3, unveiled earlier this year, is a powerful robot capable of carrying a weight of 25 kilograms. It stands 1.75 meters tall and weighs 70 kilograms
+sources:
+  ynetnews_com:
+    url: https://www.ynetnews.com/tech-and-digital/article/hkwyqhezbg
+    type: independent
+    retrieved: 2026-12-16
+  menteebot_com:
+    url: https://www.menteebot.com/bot/
+    type: vendor
+    retrieved: 2026-12-16
+  ynetnews_com_2:
+    url: https://www.ynetnews.com/business/article/hywhtgsyyg
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1750
+      kind: claimed
+      source: menteebot_com
+      vendor_term: Height
+      stated_unit: cm
+      quote: Dimensions 175cm Height 70kg Weight
+      conditions:
+        note: whole robot
+    - value: 1750
+      kind: claimed
+      source: ynetnews_com
+      vendor_term: stands
+      stated_unit: m
+      quote: The MenteeBot V3, unveiled earlier this year, is a powerful robot capable of carrying a weight of 25 kilograms. It stands 1.75 meters tall and weighs 70 kilograms
+      conditions:
+        note: whole robot, 1.75 m converted to mm; ynet calls this robot MenteeBot V3
+  mass_kg:
+    - value: 70
+      kind: claimed
+      source: menteebot_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Dimensions 175cm Height 70kg Weight
+      conditions:
+        note: whole robot
+    - value: 70
+      kind: claimed
+      source: ynetnews_com
+      vendor_term: weighs
+      stated_unit: kg
+      quote: The MenteeBot V3, unveiled earlier this year, is a powerful robot capable of carrying a weight of 25 kilograms. It stands 1.75 meters tall and weighs 70 kilograms
+      conditions:
+        note: whole robot; ynet calls this robot MenteeBot V3
+  walking_speed_m_s:
+    - value: 1.5
+      kind: claimed
+      source: menteebot_com
+      vendor_term: Speed
+      stated_unit: m/s
+      quote: Speed 1.5m/s Can carry up to 25kg DoF 40
+      conditions:
+        note: top speed as listed; gait and conditions not stated
+  payload_kg:
+    - value: 25
+      kind: claimed
+      source: menteebot_com
+      vendor_term: Can carry up to
+      stated_unit: kg
+      quote: Speed 1.5m/s Can carry up to 25kg DoF 40
+      conditions:
+        note: carried load
+  dof:
+    - value: 40
+      kind: claimed
+      source: menteebot_com
+      vendor_term: DoF
+      stated_unit: count
+      quote: Speed 1.5m/s Can carry up to 25kg DoF 40
+      conditions:
+        note: whole robot as listed; the page does not say whether hand joints are counted
+  runtime_h:
+    - value: 3
+      kind: claimed
+      source: ynetnews_com_2
+      vendor_term: operating time
+      stated_unit: h
+      quote: a replaceable battery system with an operating time of over three hours
+      conditions:
+        note: stated as 'over three hours' per battery, so 3 is a lower bound; the battery is hot-swappable for continuous operation; ynet calls this robot MenteeBot V3
+notes: "Mentee Robotics' general-purpose humanoid. V3.0 was unveiled in February 2025, and Mobileye agreed in January 2026 to acquire the company; the site now reads 'Mentee Robotics is now Mentee by Mobileye'. Not offered for sale: no price, order page or delivery date has been published (ynet reports the company expects to lease robots at under $10 an hour; that is press, not a price). The vendor's /bot page carries the spec list; the page does not name the version, but its image file is MenteeBot_v3.png and the figures match ynet's V3 coverage. Battery Wh and joint torque were not published."

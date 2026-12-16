@@ -1,0 +1,62 @@
+schema_version: 0
+id: persona-ai/humanoid
+vendor: Persona AI
+model: Humanoid
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: persona_ai
+  quote: Persona AI's industrial humanoid robot is being built for harsh environments
+sources:
+  persona_ai:
+    url: https://persona.ai/humanoid/
+    type: vendor
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1730
+      kind: claimed
+      source: persona_ai
+      vendor_term: Target Height
+      stated_unit: cm
+      quote: Target Height 5'8" 173 cm Target Weight 95 kg 209 lbs Target Payload 30 kg 66 lbs
+      conditions:
+        note: design target, not a measured value
+  mass_kg:
+    - value: 95
+      kind: claimed
+      source: persona_ai
+      vendor_term: Target Weight
+      stated_unit: kg
+      quote: Target Height 5'8" 173 cm Target Weight 95 kg 209 lbs Target Payload 30 kg 66 lbs
+      conditions:
+        note: design target, not a measured value
+  payload_kg:
+    - value: 30
+      kind: claimed
+      source: persona_ai
+      vendor_term: Target Payload
+      stated_unit: kg
+      quote: Target Height 5'8" 173 cm Target Weight 95 kg 209 lbs Target Payload 30 kg 66 lbs
+      conditions:
+        note: design target, not a measured value
+  runtime_h:
+    - value: 4
+      kind: claimed
+      source: persona_ai
+      vendor_term: Target Runtime
+      stated_unit: h
+      quote: Target Runtime 4 hrs Swappable 3 kWh pack
+      conditions:
+        note: design target per swappable pack
+  battery_wh:
+    - value: 3000
+      kind: claimed
+      source: persona_ai
+      vendor_term: Swappable 3 kWh pack
+      stated_unit: kWh
+      quote: Target Runtime 4 hrs Swappable 3 kWh pack
+      conditions:
+        note: swappable pack, 3 kWh converted to Wh; a target figure
+notes: "Industrial humanoid from Persona AI (Houston and Pensacola), built for shipyard welding, grinding, painting and inspection. The company calls it 'the Persona AI Humanoid', and its fact sheet carries a 'Model: Humanoid Series 01' label, so the model is recorded as 'Humanoid' (a judgment call; 'Humanoid Series 01' is the alternative). All figures are labelled targets on the vendor's fact sheet, and image file names on the page say Gen 3. It is in development and not for sale. No whole-robot DoF was published; the only DoF figure is 20 per hand (16 motor-driven, 4 passive) on its PDH01 hand. Third-party databases list different numbers (175 cm, 70 or 85 kg, 32 DoF, 20 kg) for an earlier 'Gen 1'; those were not used."

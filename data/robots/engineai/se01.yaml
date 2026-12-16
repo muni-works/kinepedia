@@ -1,0 +1,113 @@
+schema_version: 0
+id: engineai/se01
+vendor: EngineAI
+model: SE01
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: europasatellite_com
+  quote: "In stock Brand: Engine AI Model: SE01"
+sources:
+  europasatellite_com:
+    url: https://www.europasatellite.com/Engineai-SE01-Zhong-Qing-General-Humanoid-Robot.htm
+    type: reseller
+    retrieved: 2026-12-16
+  apps_digitimes_com:
+    url: https://apps.digitimes.com/news/a20250121PD213.html?chid=12
+    type: independent
+    retrieved: 2026-12-16
+  maginative_com:
+    url: https://www.maginative.com/article/engineai-unveils-se01-an-impressive-robot-the-walks-like-a-human/
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1700
+      kind: claimed
+      source: apps_digitimes_com
+      vendor_term: Height
+      stated_unit: cm
+      quote: "Key specifications include: Height: 170 cm Weight: 55 kg Degrees of Freedom (DoF): 32 Hands: 12 (6 per hand) Arms: 8 (4 per arm)"
+      conditions:
+        note: press spec list (DIGITIMES, Jan 2025); the vendor page states no height
+  mass_kg:
+    - value: 55
+      kind: claimed
+      source: apps_digitimes_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: "Key specifications include: Height: 170 cm Weight: 55 kg Degrees of Freedom (DoF): 32 Hands: 12 (6 per hand) Arms: 8 (4 per arm)"
+      conditions:
+        note: press spec list; vendor page states no weight
+  dof:
+    - value: 32
+      kind: claimed
+      source: apps_digitimes_com
+      vendor_term: Degrees of Freedom (DoF)
+      stated_unit: count
+      quote: "Key specifications include: Height: 170 cm Weight: 55 kg Degrees of Freedom (DoF): 32 Hands: 12 (6 per hand) Arms: 8 (4 per arm)"
+      conditions:
+        note: "whole body including hands: 12 in the two hands (6 each) and 8 in the arms (4 each)"
+    - value: 32
+      kind: claimed
+      source: maginative_com
+      vendor_term: degrees of freedom
+      stated_unit: count
+      quote: Its 32 degrees of freedom and powerful joint dynamics, with a torque capacity of up to 330 N·m
+      conditions:
+        note: whole body as reported; breakdown not given
+  peak_joint_torque_nm:
+    - value: 330
+      kind: claimed
+      source: apps_digitimes_com
+      vendor_term: Maximum joint torque
+      stated_unit: Nm
+      quote: "Maximum joint torque: 330 Nm"
+      conditions:
+        note: maximum joint torque, joint not named
+    - value: 330
+      kind: claimed
+      source: maginative_com
+      vendor_term: torque capacity
+      stated_unit: N·m
+      quote: Its 32 degrees of freedom and powerful joint dynamics, with a torque capacity of up to 330 N·m
+      conditions:
+        note: joint torque capacity, joint not named
+  walking_speed_m_s:
+    - value: 2
+      kind: claimed
+      source: apps_digitimes_com
+      vendor_term: Normal walking speed
+      stated_unit: m/s
+      quote: "Normal walking speed: 2 meters per second (7.2 km/h)"
+      conditions:
+        note: normal walking speed
+  runtime_h:
+    - value: 2
+      kind: claimed
+      source: apps_digitimes_com
+      vendor_term: Battery life
+      stated_unit: hours
+      quote: "Battery life: 2 hours"
+      conditions:
+        note: battery life, conditions not stated
+prices:
+  - amount: 51585.33
+    currency: EUR
+    source: europasatellite_com
+    quote: "Availability: Subject to availability SKU: EngineAI-SE01 €51,585.33 excl. VAT"
+    seller: Europa Satellite
+    availability: unknown
+    note: "reseller listing with add to cart; page shows 'In stock' and also 'Availability: Subject to availability'; excl. VAT The listing says both \"In stock\" and \"Subject to availability\"."
+sensors:
+  - part: sensors/realsense-d435
+    label: Intel RealSense D435 depth camera
+    maker: Intel
+    source: apps_digitimes_com
+    quote: multi-sensor fusion with an Intel RealSense D435 depth camera, 360-degree LiDAR, and six HD cameras
+  - part: sensors/lidar
+    label: 360-degree LiDAR
+    source: apps_digitimes_com
+    quote: multi-sensor fusion with an Intel RealSense D435 depth camera, 360-degree LiDAR, and six HD cameras
+notes: EngineAI's first full-size humanoid (launched October 2024), known for its natural straight-leg gait; five-finger dexterous hands. EngineAI's own page gives no buy link, price or core specs (its parameter block only shows '1000 mAh / 80% charge / 2hours endurance', too ambiguous to use), so height, mass, DoF, torque, speed and runtime come from DIGITIMES with Maginative confirming DoF and torque. Orderable from reseller Europa Satellite (marked in stock, 'subject to availability') at EUR 51,585.33 excl. VAT; DIGITIMES reports a factory price of CNY 150,000-200,000 (press figure, not recorded as a price). Humanoid.guide's 12 DoF / 180 cm appears to be confused with the SA01 legs-only platform and was not used.

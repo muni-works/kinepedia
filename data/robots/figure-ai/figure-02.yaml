@@ -1,0 +1,119 @@
+schema_version: 0
+id: figure-ai/figure-02
+vendor: Figure AI
+model: Figure 02
+variant: null
+type: humanoid
+availability:
+  status: discontinued
+  source: figure_ai
+  quote: Following the release of Figure 03, we're officially starting the retirement of Figure 02, our second-generation humanoid robot
+sources:
+  figure_ai:
+    url: https://www.figure.ai/news/production-at-bmw
+    type: vendor
+    retrieved: 2026-12-16
+  robotics247_com:
+    url: https://www.robotics247.com/article/figure_ai_unveils_second_generation_humanoid_robot_figure_02/
+    type: independent
+    retrieved: 2026-12-16
+  maginative_com:
+    url: https://www.maginative.com/article/figure-unveils-second-generation-humanoid-robot-with-openai-powered-speech/
+    type: independent
+    retrieved: 2026-12-16
+  spectrum_ieee_org:
+    url: https://spectrum.ieee.org/figure-new-humanoid-robot
+    type: independent
+    retrieved: 2026-12-16
+  nextbigfuture_com:
+    url: https://www.nextbigfuture.com/2024/08/figure-2-humanoid-bot.html
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1676
+      kind: claimed
+      source: robotics247_com
+      vendor_term: stands
+      stated_unit: ft/in
+      quote: Figure 02 stands 5'6" tall, weighs 70 kg (154 lbs.), has a payload of 20 kg (44 lbs.), moves at 1.2 meters/second (approximately 2.7 MPH), comes with a runtime of 5 hours
+      conditions:
+        note: whole robot, 5 ft 6 in converted to mm; launch-day trade-press summary of Figure's Aug 2024 specs
+    - value: 1676
+      kind: claimed
+      source: maginative_com
+      vendor_term: Standing at
+      stated_unit: ft/in
+      quote: Standing at 5'6" and weighing 60kg, Figure 02 is designed to operate in human environments. It can carry payloads up to 20kg and operate for 5 hours on a single charge
+      conditions:
+        note: whole robot, 5 ft 6 in converted to mm
+  mass_kg:
+    - value: 70
+      kind: claimed
+      source: robotics247_com
+      vendor_term: weighs
+      stated_unit: kg
+      quote: Figure 02 stands 5'6" tall, weighs 70 kg (154 lbs.), has a payload of 20 kg (44 lbs.), moves at 1.2 meters/second (approximately 2.7 MPH), comes with a runtime of 5 hours
+      conditions:
+        note: whole robot; conflicts with the 60 kg given by Maginative and NextBigFuture
+    - value: 60
+      kind: claimed
+      source: maginative_com
+      vendor_term: weighing
+      stated_unit: kg
+      quote: Standing at 5'6" and weighing 60kg, Figure 02 is designed to operate in human environments. It can carry payloads up to 20kg and operate for 5 hours on a single charge
+      conditions:
+        note: whole robot; conflicts with the 70 kg given by Robotics 24/7 and Gigazine
+  payload_kg:
+    - value: 20
+      kind: claimed
+      source: robotics247_com
+      vendor_term: payload
+      stated_unit: kg
+      quote: Figure 02 stands 5'6" tall, weighs 70 kg (154 lbs.), has a payload of 20 kg (44 lbs.), moves at 1.2 meters/second (approximately 2.7 MPH), comes with a runtime of 5 hours
+      conditions:
+        note: carried payload, conditions not stated
+    - value: 20
+      kind: claimed
+      source: maginative_com
+      vendor_term: carry payloads up to
+      stated_unit: kg
+      quote: Standing at 5'6" and weighing 60kg, Figure 02 is designed to operate in human environments. It can carry payloads up to 20kg and operate for 5 hours on a single charge
+      conditions:
+        note: carried payload, conditions not stated
+  walking_speed_m_s:
+    - value: 1.2
+      kind: claimed
+      source: robotics247_com
+      vendor_term: moves at
+      stated_unit: m/s
+      quote: Figure 02 stands 5'6" tall, weighs 70 kg (154 lbs.), has a payload of 20 kg (44 lbs.), moves at 1.2 meters/second (approximately 2.7 MPH), comes with a runtime of 5 hours
+      conditions:
+        note: top movement speed as stated; conditions not stated
+  runtime_h:
+    - value: 5
+      kind: claimed
+      source: robotics247_com
+      vendor_term: runtime
+      stated_unit: h
+      quote: Figure 02 stands 5'6" tall, weighs 70 kg (154 lbs.), has a payload of 20 kg (44 lbs.), moves at 1.2 meters/second (approximately 2.7 MPH), comes with a runtime of 5 hours
+      conditions:
+        note: per charge, task not stated
+    - value: 5
+      kind: claimed
+      source: spectrum_ieee_org
+      vendor_term: run time
+      stated_unit: h
+      quote: We are targeting a 5-hour run time for our product
+      conditions:
+        note: Figure's answer in an IEEE Spectrum Q&A; a target for the product, not a measurement
+  battery_wh:
+    - value: 2250
+      kind: claimed
+      source: nextbigfuture_com
+      vendor_term: battery pack
+      stated_unit: kWh
+      quote: Custom in-house designed 2.25 kWh battery pack in the robot torso
+      conditions:
+        note: torso battery pack, 2.25 kWh converted to Wh; the article reproduces Figure's launch post
+notes: Figure AI's second-generation humanoid, unveiled in August 2024 and deployed at BMW's Spartanburg plant. Figure never published a price or order page for it. Figure said in November 2025 it was starting the fleet-wide retirement of Figure 02 after Figure 03's release, and a September 2026 post says most of the F.02 fleet was melted down in Finland, with a few units kept in storage. Figure's own Figure 02 spec page is gone (figure.ai/figure now shows Figure 03), so the specs come from launch coverage. Press sources disagree on mass (70 kg vs 60 kg), so both are kept. No whole-body DoF was published; the only DoF figure is 16 per hand, so it is left out. No joint torque was published.

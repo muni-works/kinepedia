@@ -1,0 +1,103 @@
+schema_version: 0
+id: agibot/a1
+vendor: AGIBOT
+model: A1
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: tmtpost_com
+  quote: 公司预计远征 A1 将在明年快速切入商业化落地
+sources:
+  tmtpost_com:
+    url: https://www.tmtpost.com/6664664.html
+    type: independent
+    retrieved: 2026-12-16
+  pingwest_com:
+    url: https://www.pingwest.com/w/287063
+    type: independent
+    retrieved: 2026-12-16
+  jiemian_com:
+    url: https://www.jiemian.com/article/9952189.html
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1750
+      kind: claimed
+      source: tmtpost_com
+      vendor_term: 身高
+      stated_unit: cm
+      quote: 身高175cm，体重53kg
+      conditions:
+        note: standing height
+    - value: 1750
+      kind: claimed
+      source: pingwest_com
+      vendor_term: 身高
+      stated_unit: cm
+      quote: 远征 A1智元具身智能机器人身高 175cm整体采用类人型造型
+      conditions:
+        note: standing height
+  mass_kg:
+    - value: 53
+      kind: claimed
+      source: tmtpost_com
+      vendor_term: 体重
+      stated_unit: kg
+      quote: 身高175cm，体重53kg
+      conditions:
+        note: whole robot; other press reports give 55 kg but none fetchable
+    - value: 53
+      kind: claimed
+      source: jiemian_com
+      vendor_term: 重
+      stated_unit: kg
+      quote: 身高175cm，重53kg
+      conditions:
+        note: whole robot
+  dof:
+    - value: 49
+      kind: claimed
+      source: tmtpost_com
+      vendor_term: 全身自由度
+      stated_unit: count
+      quote: 全身49个自由度
+      conditions:
+        note: whole body; launch coverage elsewhere says over 49 and that each hand has 12 active and 5 passive DoF, so hands appear to be included
+    - value: 49
+      kind: claimed
+      source: pingwest_com
+      vendor_term: 自由度
+      stated_unit: count
+      quote: 这台机器人拥有超过 49 个自由度，其中机器人手部拥有 12 个主动自由度，5 个被动自由度
+      conditions:
+        note: stated as more than 49, hand DoF included in the count
+  walking_speed_m_s:
+    - value: 1.94
+      kind: claimed
+      source: tmtpost_com
+      vendor_term: 最高步速
+      stated_unit: km/h
+      quote: 最高步速可达7km/h
+      conditions:
+        note: maximum walking speed, 7 km/h converted
+  payload_kg:
+    - value: 5
+      kind: claimed
+      source: tmtpost_com
+      vendor_term: 单臂最大负载
+      stated_unit: kg
+      quote: 单臂最大负载5kg
+      conditions:
+        note: maximum load per arm
+  peak_joint_torque_nm:
+    - value: 350
+      kind: claimed
+      source: tmtpost_com
+      vendor_term: 峰值扭矩
+      stated_unit: N·m
+      quote: 自研峰值扭矩超过350NM、重量1.6kg的核心淮直驱关节电机 PowerFlow
+      conditions:
+        note: in-house PowerFlow quasi-direct-drive joint motor, stated as more than 350 N·m peak
+notes: AGIBOT's first full-size humanoid (远征 A1, sold in English as RAISE A1), unveiled 18 August 2023 in Shanghai. AGIBOT's old A1 product page (agibot.com/products/A1) now returns 404, so every value comes from launch-day Chinese press (TMTPost, Jiemian, PingWest). Mass is 53 kg in the fetchable press; some secondary listings say 55 kg but none could be quoted. The 80 kg 整机承重 (whole-robot load bearing) figure was left out because it is not clearly a payload. Launch coverage gave a hardware cost under 200,000 yuan as a target, not a price, so no price is recorded. No listing or price was found, and AGIBOT's current home page lists the A2 and A3 lines but not the A1.

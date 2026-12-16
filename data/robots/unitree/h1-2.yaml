@@ -1,0 +1,111 @@
+schema_version: 0
+id: unitree/h1-2
+vendor: Unitree Robotics
+model: H1-2
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: top3dshop_com
+  quote: Unitree Robotics H1-2 Humanoid Robot In stock
+sources:
+  top3dshop_com:
+    url: https://top3dshop.com/product/unitree-robotics-h1-2-humanoid-robot
+    type: reseller
+    retrieved: 2026-12-16
+  unitree_com:
+    url: https://www.unitree.com/h1
+    type: vendor
+    retrieved: 2026-12-16
+  stemfinity_com:
+    url: https://stemfinity.com/products/unitree-h1-2-robotic-humanoid.js
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1780
+      kind: claimed
+      source: unitree_com
+      vendor_term: Height
+      stated_unit: cm
+      quote: Unitree H1-2 Full-size universal humanoid robot Body size Value Height about 178cm Weight about 70kg
+      conditions:
+        note: standing height, approximate ('about')
+  mass_kg:
+    - value: 70
+      kind: claimed
+      source: unitree_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Unitree H1-2 Full-size universal humanoid robot Body size Value Height about 178cm Weight about 70kg
+      conditions:
+        note: approximate ('about'); dexterous hands are optional and not stated as included
+    - value: 73
+      kind: claimed
+      source: top3dshop_com
+      vendor_term: weighs approximately
+      stated_unit: kg
+      quote: The robot weighs approximately 160.9 lbs (73 kg)
+      conditions:
+        note: reseller description; differs from Unitree's 'about 70kg', configuration not stated
+  dof:
+    - value: 27
+      kind: claimed
+      source: unitree_com
+      vendor_term: Degree of freedom
+      stated_unit: count
+      quote: Degree of freedom 27 Maximum torque of arm joint 120N.m Maximum torque of leg joint 360N.m
+      conditions:
+        note: "body joints without hands: the parameter table lists 6 per leg and 7 per arm (plus waist); dexterous hands are optional extras"
+  peak_joint_torque_nm:
+    - value: 360
+      kind: claimed
+      source: unitree_com
+      vendor_term: Maximum torque of leg joint
+      stated_unit: N.m
+      quote: Degree of freedom 27 Maximum torque of arm joint 120N.m Maximum torque of leg joint 360N.m
+      conditions:
+        note: leg joint (knee, 'about 360N.m' in the parameter table); arm joints 120 N.m
+  battery_wh:
+    - value: 864
+      kind: claimed
+      source: unitree_com
+      vendor_term: Battery capacity
+      stated_unit: kWh
+      quote: Battery capacity 15Ah (0.864kWh) max voltage 67.2V Battery capacity 15Ah (0.864kWh) max voltage 67.2V Control and perception
+      conditions:
+        note: parameter table lists 15Ah (0.864KWh), max voltage 67.2V, identically for H1 and H1-2 (two identical columns); 0.864 kWh converted to Wh
+prices:
+  - amount: 122455
+    currency: USD
+    source: top3dshop_com
+    quote: Price $122,455.00 $128,900.00 Add to Cart Talk to an expert Lead time is 2-3 months
+    seller: Top3DShop
+    availability: in_stock
+    note: reseller sale price (was $128,900); lead time 2-3 months; page also invites a quote request for the current price
+  - amount: 145012.5
+    currency: USD
+    source: stemfinity_com
+    quote: '"available":true,"name":"Unitree H1-2 Robotic Humanoid","public_title":null,"options":["Default Title"],"price":14501250'
+    seller: Stemfinity
+    availability: in_stock
+    note: reseller; Shopify price in cents (14501250 = $145,012.50)
+sensors:
+  - part: sensors/realsense-d435i
+    label: Intel RealSense depth camera D435i
+    maker: Intel
+    source: top3dshop_com
+    quote: equipped with an effective combination of the Intel RealSense depth camera D435i and Livox MID-360 3D LiDAR
+  - part: sensors/livox-mid-360
+    label: Livox Mid-360 3D LiDAR
+    maker: Livox
+    source: top3dshop_com
+    quote: equipped with an effective combination of the Intel RealSense depth camera D435i and Livox MID-360 3D LiDAR
+chips:
+  - part: chips/intel-core-i5
+    label: Intel Core i5
+    maker: Intel
+    where: standard configuration
+    source: unitree_com
+    quote: "Standard configuration: Intel Core i5"
+notes: "Full-size bipedal humanoid, the upgraded version of Unitree H1 with 7-DoF arms and 6-DoF legs (two-DoF ankles), shown on the same unitree.com/h1 page. Unitree itself gives no price; sold through resellers (Top3DShop in stock with 2-3 month lead time, Stemfinity available). Specs from Unitree's H1/H1-2 parameter table, whose two columns are flattened in the page text, so quotes cover both columns where a row is shared. Top3DShop's 73 kg differs from Unitree's 'about 70kg' and is kept as a separate reseller claim. No runtime is stated for H1-2; its speed is given only as '<2m/s' (an upper bound), so no walking-speed claim. No photo recorded: reseller images found show the original H1, and Unitree's page has no clean H1-2 shot. Other resellers (RobotShop ~$174,936, Robostore $128,900) not checked. The H1/H1-2 table's 'arm normal load' row (7 kg rated) sits in a single column, so which robot it belongs to is unclear; left out."

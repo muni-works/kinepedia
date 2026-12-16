@@ -1,0 +1,134 @@
+schema_version: 0
+id: fourier/gr-2
+vendor: Fourier
+model: GR-2
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: prnewswire_com
+  quote: Fourier, the Shanghai-based robotics company, announces the launch of GR-2
+sources:
+  prnewswire_com:
+    url: https://www.prnewswire.com/news-releases/fourier-unveils-the-next-generation-humanoid-robot-gr-2-302262068.html
+    type: independent
+    retrieved: 2026-12-16
+  support_old_fftai_com:
+    url: https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/
+    type: vendor
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1750
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: stands
+      stated_unit: m
+      quote: Fourier's GR-2 general-purpose humanoid robot stands 1.75 meters tall, weighs 63 kilograms and has up to 53 degrees of freedom covering its entire body
+  mass_kg:
+    - value: 63
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: weighs
+      stated_unit: kg
+      quote: Fourier's GR-2 general-purpose humanoid robot stands 1.75 meters tall, weighs 63 kilograms and has up to 53 degrees of freedom covering its entire body
+  dof:
+    - value: 53
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: degrees of freedom
+      stated_unit: DOF
+      quote: Fourier's GR-2 general-purpose humanoid robot stands 1.75 meters tall, weighs 63 kilograms and has up to 53 degrees of freedom covering its entire body
+      conditions:
+        note: up to 53, with the optional 12-DOF dexterous hands; the standard 6-DOF hands give 41 (head 2, waist 1, legs 6x2, arms 7x2, hands 6x2)
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Single Hand Load Capacity
+      stated_unit: kg
+      quote: Single Hand Load Capacity 3 kg
+      conditions:
+        note: per hand
+  walking_speed_m_s:
+    - value: 1.39
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Walking Speed
+      stated_unit: km/h
+      quote: Walking Speed 5 km/h
+  battery_wh:
+    - value: 950
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Battery Capacity
+      stated_unit: Wh
+      quote: Battery Capacity 950 Wh
+  runtime_h:
+    - value: 2
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Endurance Time
+      stated_unit: h
+      quote: Endurance Time 2 h
+  peak_joint_torque_nm:
+    - value: 436
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Max Joint Peak Torque
+      stated_unit: N·m
+      quote: Max Joint Peak Torque 436 N·m
+actuators:
+  - label: FSA 2.0 actuators (Fourier)
+    source: support_old_fftai_com
+    quote: equipped with the new FSA 2.0 actuator
+documents:
+  - kind: manual
+    title: About GR-2
+    url: https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-16
+    note: "Fourier documentation: product composition, joint limits and torques, electrical interfaces, core parameters table."
+  - kind: model
+    title: gr2v3_8_7.urdf
+    url: https://github.com/FFTAI/Wiki-GRx-Models/blob/7d96c758f048fe1bf92b3258864d94771ae0c093/GRX/GR2/gr2v3_8_7/basic_urdf/gr2v3_8_7.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-16
+    note: GR-2 URDF in Fourier's model repository (a dummy-hand variant sits beside it).
+  - kind: model
+    title: gr2v3_8_7.xml (MJCF)
+    url: https://github.com/FFTAI/Wiki-GRx-Models/blob/7d96c758f048fe1bf92b3258864d94771ae0c093/GRX/GR2/gr2v3_8_7/mjcf/gr2v3_8_7.xml
+    format: mjcf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: repository
+    title: Wiki-GRx-Models
+    url: https://github.com/FFTAI/Wiki-GRx-Models
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-16
+    note: URDF/MJCF models for the GR-1, GR-2 and GR-3.
+sensors:
+  - part: sensors/stereo-camera
+    label: Binocular camera
+    source: support_old_fftai_com
+    quote: Sensors Camera Binocular camera
+  - part: sensors/imu
+    label: IMU 6-axis
+    source: support_old_fftai_com
+    quote: IMU 6-axis, supports acceleration and angular velocity detection
+  - part: sensors/tactile-sensor
+    label: 6 array-type tactile sensors
+    where: 12-DoF dexterous hand
+    source: prnewswire_com
+    quote: The 12-Degree-of-Freedom Dexterous Hand is equipped with 6 array-type tactile sensors
+chips:
+  - part: chips/intel-core-i7
+    label: Intel Core i7
+    maker: Intel
+    where: motion control module
+    source: support_old_fftai_com
+    quote: Processor Intel® Core™ i7
+notes: "Fourier's second full-size humanoid, launched 30 September 2024 as the successor to the GR-1 and followed by the GR-3 in 2025. No order page or price was found: fftai.com is rendered with scripts and the launch release gives no price. Specs from Fourier's documentation site (support-old.fftai.com), which agrees with the launch release (175 cm, 63 kg, 53 DoF, 3 kg per arm). The release says the detachable battery doubled in capacity over the GR-1's and the legs moved from parallel to serial joints."

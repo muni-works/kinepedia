@@ -1,0 +1,101 @@
+schema_version: 0
+id: dobot/atom-max
+vendor: DOBOT
+model: Atom
+variant: Max
+type: humanoid
+availability:
+  status: on_sale
+  source: openelab_io
+  quote: '"available":true,"name":"DOBOT Atom Max Research Humanoid Robot Without Dexterous Hands"'
+sources:
+  openelab_io:
+    url: https://openelab.io/products/dobot-atom-max-research-humanoid.js
+    type: independent
+    retrieved: 2026-12-16
+  openelab_io_2:
+    url: https://openelab.io/products/dobot-atom-max-research-humanoid
+    type: reseller
+    retrieved: 2026-12-16
+  dobot_robots_com:
+    url: https://www.dobot-robots.com/products/humanoid-robots/atom.html
+    type: vendor
+    retrieved: 2026-12-16
+  a_storyblok_com:
+    url: https://a.storyblok.com/f/298593/x/ad7c499105/dobot-atom-series-humanoid-robot-sdk-application-development-guide_v2-1_20260826_en.pdf
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1650
+      kind: claimed
+      source: openelab_io_2
+      vendor_term: Standing height
+      stated_unit: mm
+      quote: Standing height Approx. 1650 mm Weight Approx. 58 kg without dexterous hands
+      conditions:
+        note: Atom Max research version without dexterous hands, approximate
+  mass_kg:
+    - value: 58
+      kind: claimed
+      source: openelab_io_2
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Standing height Approx. 1650 mm Weight Approx. 58 kg without dexterous hands
+      conditions:
+        note: Atom Max research version, without dexterous hands, approximate
+  dof:
+    - value: 29
+      kind: claimed
+      source: openelab_io_2
+      vendor_term: Full-body DoF
+      stated_unit: count
+      quote: Full-body DoF 29 without dexterous hands
+      conditions:
+        note: "Atom Max research version, without dexterous hands (matches the 29 joints, indices 0-28, in DOBOT's SDK guide: legs, waist, arms, head)"
+    - value: 41
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: DoF
+      stated_unit: count
+      quote: The DOBOT Atom Max is a cutting-edge 41-DoF humanoid robot designed for advanced robotics research and industrial applications, featuring dexterous 6-DoF hands
+      conditions:
+        note: Atom Max with dexterous hands; vendor counts the hands in (29 body + 2 x 6 hand)
+  peak_joint_torque_nm:
+    - value: 241.42
+      kind: claimed
+      source: a_storyblok_com
+      vendor_term: Maximum Torque
+      stated_unit: N·m
+      quote: Rated Torque (N·m) Maximum Torque (N·m) 0 Left Leg Hip Pitch 11.9 13.8 56.1 207.76 1 Left Leg Hip Roll 8.47 11.9 69.19 241.42
+      conditions:
+        note: hip roll joint maximum torque, highest in the SDK guide's joint table (knee 213.8, hip pitch 207.76, waist 182.28 N·m); table is headed 'Speed/Torque Limits (Same for All Models)'
+  payload_kg:
+    - value: 3.5
+      kind: claimed
+      source: openelab_io_2
+      vendor_term: Rated payload per arm
+      stated_unit: kg
+      quote: Rated payload per arm 3.5 kg
+      conditions:
+        note: per arm, rated; Atom Max research version
+  walking_speed_m_s:
+    - value: 1.5
+      kind: claimed
+      source: openelab_io_2
+      vendor_term: Maximum walking speed
+      stated_unit: m/s
+      quote: Maximum walking speed 1.5 m/s
+      conditions:
+        note: maximum walking speed, Atom Max research version
+sensors:
+  - part: sensors/depth-camera
+    label: Intel RealSense D455 depth camera
+    maker: Intel
+    source: dobot_robots_com
+    quote: It integrates an Intel RealSense D455 depth camera (6m range) and a 60fps Full HD binocular camera
+  - part: sensors/stereo-camera
+    label: 60fps Full HD binocular camera
+    source: dobot_robots_com
+    quote: It integrates an Intel RealSense D455 depth camera (6m range) and a 60fps Full HD binocular camera
+notes: "DOBOT's full-size bipedal humanoid with straight-knee walking and 7-DoF arms, launched in March 2025 and in mass production since June 2025 (first batch delivered in Nagoya); sold as the Atom Max research configuration (with or without dexterous hands), distinct from the wheeled ATOM-W and the legless Atom-D. DOBOT's own pages give no height, weight or price, so sizes come from reseller OpenELAB's Atom Max listing (about 1650 mm and 58 kg, 29 DoF without hands). Launch press in March 2025 gave 1.52-1.53 m and 62 kg (heise, ZME Science) without naming a configuration, so those figures are not recorded on this Atom Max record. heise's '28 degrees of freedom without hands' was left out: DOBOT's page says 28 upper-body DoF, so heise likely garbled it. Mass production and first deliveries announced by DOBOT in June 2025; OpenELAB lists the Atom Max research version as available. Launch pre-sale price CNY 199,000 (~US$27,500) per People's Daily and heise is press only, not recorded as a price; OpenELAB's EUR price varies by client and 4gltemall shows $110,000 out of stock for an unclear configuration, so neither is recorded. 4gltemall's '2 hours' battery life was left out as unconfirmed."
