@@ -28,6 +28,7 @@ import { affiliateLink } from "../../lib/affiliate";
 import Sources from "../../components/product/Sources.astro";
 import { listings, priceBlock, priceOptions, sourceList, storeLink, STOCK } from "../../lib/product";
 import { money } from "../../lib/price";
+import { isZh, t } from "../../lib/i18n";
 
 export function getStaticPaths() {
   return parts.map((p) => ({ params: { parts: p.kind, slug: p.id.split("/")[1] }, props: { p } }));
@@ -58,22 +59,24 @@ const sellers = priced
   ? listings(priced).map((l) => ({
       title: l.seller,
       href: l.url,
-      meta: [l.kind, l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+      meta: [t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
       value: money(l.amount, l.currency),
       source: l.n,
       sponsored: l.sponsored,
     }))
   : [];
-const linkStore = first ? { label: buy ? `Buy at ${buy.label}${buy.reseller ? " (reseller)" : ""} ↗` : `${first.label} ${LINK[first.kind]} ↗`, ...out(first) } : null;
+const linkStore = first ? { label: buy ? t(buy.reseller ? "Buy at {seller} (reseller) ↗" : "Buy at {seller} ↗", { seller: buy.label }) : `${first.label} ${t(LINK[first.kind])} ↗`, ...out(first) } : null;
 const store = (priced && storeLink(priced, p.maker ?? "")) || linkStore;
 // a listing's store is not listed twice: once with its price, not again as a plain link
 const listed = new Set(sellers.map((r) => r.href));
-const rows = links.filter((l) => !listed.has(out(l).href)).map((l) => ({ title: l.label, value: `${kindOf(l)} ↗`, ...out(l) }));
+const rows = links.filter((l) => !listed.has(out(l).href)).map((l) => ({ title: l.label, value: `${t(kindOf(l))} ↗`, ...out(l) }));
 const specs = [
   { label: "Robots", value: String(robots.length) },
   { label: "Robot makers", value: String(makers.size) },
   { label: "Named as", value: String(new Set(uses.map((u) => u.entry.label.toLowerCase())).size), unit: uses.length === 1 ? "label" : "labels" },
 ];
+// the kind's plural in running text, and the strings built around it, each a whole catalog entry
+const few = k.title.toLowerCase();
 const photo = p.photo;
 // a generic kind: its guide, [[Term]] / [[Term|words]] linked to the glossary (an unknown term fails the build)
 const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -104,26 +107,27 @@ const partLd = p.generic ? {
   ...(links.length && { sameAs: links.map((l) => l.url) }),
   ...(usd.length && { offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...usd.map((x) => x.amount)), highPrice: Math.max(...usd.map((x) => x.amount)), offerCount: usd.length } }),
 };
-const title = p.generic ? `${p.name} in robots: what it is and what to look for` : `${p.maker && !p.name.includes(p.maker) ? `${p.maker} ` : ""}${p.name}: robots that ${p.kind === "models" || p.kind === "software" ? "run" : "carry"} it`;
+const fullName = `${p.maker && !p.name.includes(p.maker) ? `${p.maker} ` : ""}${p.name}`;
+const title = p.generic ? t("{name} in robots: what it is and what to look for", { name: p.name }) : t(p.kind === "models" || p.kind === "software" ? "{name}: robots that run it" : "{name}: robots that carry it", { name: fullName });
 ---
 
-<Base section={p.kind} edit={path} crumbs={[{ label: k.title, href: partsHref(p.kind) }, p.name]} title={title} description={summary}>
+<Base section={p.kind} edit={path} crumbs={[{ label: t(k.title), href: partsHref(p.kind) }, p.name]} title={title} description={summary}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(partLd)} />
 
   <ProductTop
-    vendor={{ name: p.maker ?? (p.generic ? "No one maker" : k.title) }}
+    vendor={{ name: p.maker ?? t(p.generic ? "No one maker" : k.title) }}
     title={p.name}
-    chips={[{ label: k.one }, ...(p.generic ? [{ label: "generic", title: "A kind of part: the robots' makers don't name the make or model." }] : [])]}
+    chips={[{ label: k.one }, ...(p.generic ? [{ label: "generic", title: t("A kind of part: the robots' makers don't name the make or model.") }] : [])]}
     price={price}
     options={options}
     versions={[]}
     store={store}
-    compare={{ label: `All ${k.title.toLowerCase()}`, href: partsHref(p.kind) }}
+    compare={{ label: `All ${few}`, href: partsHref(p.kind) }}
     specs={specs}
     summary={summary}
     kinds={kinds.map((g) => ({ label: g.name, href: partHref(g.id) }))}
   >
-    <Gallery alt={`${p.maker ? `${p.maker} ` : ""}${p.name}`} photo={photo} none={p.generic ? "a kind, not one thing to picture" : undefined} />
+    <Gallery alt={`${p.maker ? `${p.maker} ` : ""}${p.name}`} photo={photo} none={p.generic ? t("a kind, not one thing to picture") : undefined} />
     <Watch slot="watch" target={`part:${p.id}`} label={p.name} align="left" />
   </ProductTop>
 
@@ -131,7 +135,7 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
     guide && (
       <>
         <Section title="What to look for" id="look-for" />
-        <div class="k-read look-for"><p set:html={guide} /></div>
+        <div class="k-read look-for"><p set:html={guide} lang={isZh() ? "en" : undefined} /></div>
       </>
     )
   }
@@ -139,8 +143,8 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
   {
     named.length > 0 && (
       <>
-        <Section title={`Named ${k.title.toLowerCase()}`} id="named-parts" note={`${k.title.toLowerCase()} on record that are this kind`} />
-        <DataTable id="named-parts" label={`Named ${k.title.toLowerCase()}`} columns={NAMED_COLUMNS(k.title)} rows={named} sort={{ key: "robots", dir: "desc" }} />
+        <Section title={`Named ${few}`} id="named-parts" note={`${few} on record that are this kind`} />
+        <DataTable id="named-parts" label={`Named ${few}`} columns={NAMED_COLUMNS(k.title)} rows={named} sort={{ key: "robots", dir: "desc" }} />
       </>
     )
   }
@@ -157,7 +161,7 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
   <Section title="As the makers name it" id="named" note="the words each robot's own source uses" />
   <div class="k-sheet">
     <div class="k-panel">
-      <div class="k-bar">On the robot</div>
+      <div class="k-bar">{t("On the robot")}</div>
       {
         uses.map((u) => (
           <div class="k-dr">
@@ -171,7 +175,7 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
               {u.entry.where && <small> {u.entry.where}</small>}
               {u.source && (
                 <sup>
-                  <a href={u.source.url} rel="noopener nofollow" title={`“${u.entry.quote}”`} aria-label="source">
+                  <a href={u.source.url} rel="noopener nofollow" title={`“${u.entry.quote}”`} aria-label={isZh() ? t("the source") : "source"}>
                     ↗
                   </a>
                 </sup>
@@ -184,7 +188,7 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
     {
       inHands.length > 0 && (
         <div class="k-panel">
-          <div class="k-bar">In hands</div>
+          <div class="k-bar">{t("In hands")}</div>
           {inHands.map((h) => {
             const x = h.sensors!.find((y) => y.part === p.id)!;
             return (

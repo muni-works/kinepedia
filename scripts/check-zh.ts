@@ -7,10 +7,12 @@
 // its English page, as a multiset: every record, guide, term and cited source, and the same section
 // anchors. And the guides with a zh copy must be the same in ZH_GUIDES (lib/editions.ts), the zh
 // titles (lib/guides/zh.ts), the zh sources and the built pages.
+// It also fails when a page lib/editions.ts gives a zh copy has none built, or when a zh page links to
+// the English copy of a page that has a zh one; and it prints how many zh pages each type has.
 // Run after `astro build` (npm run build runs it); `tsx scripts/check-zh.ts dist` to run it alone.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { ZH_GUIDES, ZH_PREFIX } from "../src/lib/editions.js";
+import { ZH_GUIDES, ZH_PREFIX, hasZh, langOf } from "../src/lib/editions.js";
 import { GUIDES_ZH } from "../src/lib/guides/zh.js";
 
 const dist = process.argv[2] ?? "dist";
@@ -97,4 +99,50 @@ guideErrors.forEach((e) => console.error(e));
 
 console.log(`${all.length - bad}/${all.length} zh pages show the English page's figures`);
 console.log(`${learn - badLinks}/${learn} zh Learn pages link to the English page's links; ${listed.size} zh guides`);
-if (bad || badLinks || guideErrors.length) process.exit(1);
+
+// the other way: every English page lib/editions says has a zh copy has one, so no zh link, hreflang
+// alternate or sitemap entry points at a page that wasn't built
+const zhPaths = new Set(all.map((f) => `/${relative(zhRoot, f).replace(/index\.html$/, "")}`));
+let gone = 0;
+for (const enFile of pages(dist)) {
+  const path = `/${relative(dist, enFile).replace(/index\.html$/, "")}`;
+  if (langOf(path) === "zh" || !hasZh(path) || zhPaths.has(path)) continue;
+  gone++;
+  console.error(`${path}: lib/editions.ts gives it a zh copy, but ${join("zh", relative(dist, enFile))} wasn't built`);
+}
+if (!gone) console.log("every page with a zh copy has one built");
+
+// and no zh page sends a reader to the English copy of a page that has a zh one (marked "EN"); the
+// language switch, which links to the page's own English copy, is the one that should
+let enLinks = 0;
+for (const zhFile of all) {
+  const own = `/${relative(zhRoot, zhFile).replace(/index\.html$/, "")}`;
+  for (const [, href] of readFileSync(zhFile, "utf8").matchAll(/<a\b[^>]*\shref="(\/[^"?#]*)[^"]*"[^>]*\shreflang="en"/g)) {
+    if (!hasZh(href) || href === own) continue;
+    enLinks++;
+    console.error(`/zh${own}: links to the English ${href}, which has a zh copy`);
+  }
+}
+if (!enLinks) console.log("no zh page links to the English copy of a translated page");
+
+// zh pages by type, for the record of how far the edition reaches
+const TYPES: [string, RegExp][] = [
+  ["home", /^\/$/],
+  ["robots", /^\/robots\//],
+  ["hands", /^\/hands\//],
+  ["actuators", /^\/actuators\//],
+  ["parts", /^\/(chips|sensors|models|software)\//],
+  ["vendors", /^\/vendors\//],
+  ["suppliers", /^\/suppliers\//],
+  ["supply map", /^\/supply-map\//],
+  ["drivers", /^\/drivers\//],
+  ["teleop", /^\/teleop\//],
+  ["learn", /^\/learn\//],
+];
+const by = new Map<string, number>();
+for (const p of zhPaths) {
+  const type = TYPES.find(([, r]) => r.test(p))?.[0] ?? "other";
+  by.set(type, (by.get(type) ?? 0) + 1);
+}
+console.log(`zh pages by type: ${[...by].map(([k, n]) => `${k} ${n}`).join(", ")}`);
+if (bad || badLinks || guideErrors.length || gone || enLinks) process.exit(1);

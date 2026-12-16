@@ -51,7 +51,7 @@ const shots: Shot[] = [
       </div>
     ))}
     {photo && <img class:list={["view photo studio", { on: first === "photo" }]} data-v="photo" src={photo.src} alt={alt} decoding="async" width="1200" height="1200" />}
-    {!shot && !glb && <p class="none">{none}</p>}
+    {!shot && !glb && <p class="none">{t(none)}</p>}
     {glb && <div class:list={["view stage k-on-stage", { on: start3d }]} data-v="3d" role="img" aria-label={`3D model: ${alt}`} />}
     {shots.length > 0 && (
       <button type="button" class="enlarge" aria-label={t("View photos larger")}>

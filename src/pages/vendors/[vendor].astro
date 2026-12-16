@@ -5,7 +5,9 @@
 // yet, so every part of the page is optional and a fact not on record is the muted dot.
 import GuidesAbout from "../../components/learn/GuidesAbout.astro";
 import Base from "../../layouts/Base.astro";
-import { vendorSummary } from "../../lib/summary";
+import { vendorMakes, vendorSummary } from "../../lib/summary";
+import { isZh, t } from "../../lib/i18n";
+import { vendorLocal } from "../../lib/names";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import Watch from "../../components/kit/Watch.astro";
 import Section from "../../components/kit/Section.astro";
@@ -45,13 +47,14 @@ interface Props {
 }
 const { slug, name, items } = Astro.props;
 const record = vendorRecords[slug];
-const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
 const ownHands = handsOf(slug);
 // the motor drivers it makes (lib/drivers)
 const ownDrivers = driversOf(slug);
 // the gloves, leader arms and headsets it makes (lib/teleop)
 const gear = teleopOf(slug);
-const makes = [items.length && plural(items.length, "actuator"), robotsOf(slug).length && plural(robotsOf(slug).length, "robot"), ownHands.length && plural(ownHands.length, "hand"), ownDrivers.length && plural(ownDrivers.length, "motor driver"), gear.length && plural(gear.length, "teleop device")].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1");
+const makes = vendorMakes(items.length, robotsOf(slug).length, gear.length, ownHands.length, ownDrivers.length);
+// the name a zh page shows: "宇树科技 Unitree Robotics" where the record has a Chinese name
+const local = vendorLocal(slug, name);
 
 // robots, cheapest first; those with no dollar price after, by name
 const robots = [...robotsOf(slug)].sort((x, y) => {
@@ -96,14 +99,16 @@ const qualifier = (url: string, kind: string, first: string) => {
   const words = seg.replace(/[-_]/g, " ");
   return words ? words[0].toUpperCase() + words.slice(1) : h;
 };
+// the qualifiers that are words, not names (a host, a marketplace)
+const tq = (q: string) => (["US", "Japan", "China", "Downloads", "Open source", "X series", "RH series"].includes(q) ? t(q) : q);
 const links = KIND_ORDER.flatMap((kind) => {
   const ofKind = (record?.links ?? []).filter((l) => l.kind === kind);
   return ofKind.map((l, i) => {
-    if (i > 0) return { url: l.url, text: `${LINK_LABEL[kind]} · ${qualifier(l.url, kind, ofKind[0].url)}` };
-    if (kind !== "store" || ofKind.length > 1) return { url: l.url, text: LINK_LABEL[kind] };
+    if (i > 0) return { url: l.url, text: `${t(LINK_LABEL[kind])} · ${tq(qualifier(l.url, kind, ofKind[0].url))}` };
+    if (kind !== "store" || ofKind.length > 1) return { url: l.url, text: t(LINK_LABEL[kind]) };
     // a lone store is named only by its marketplace or region
     const q = qualifier(l.url, kind, l.url);
-    return { url: l.url, text: ["AliExpress", "Taobao", "Amazon", "US", "Japan", "China"].includes(q) ? `Store · ${q}` : "Store" };
+    return { url: l.url, text: ["AliExpress", "Taobao", "Amazon", "US", "Japan", "China"].includes(q) ? `${t("Store")} · ${tq(q)}` : t("Store") };
   });
 });
 
@@ -114,9 +119,9 @@ const legal = record?.facts?.legal_name;
 const legalName = (legal?.find((c) => c.source_type === "vendor") ?? legal?.[0])?.value ?? null;
 // company lines under the facts block: registered name, parent organization, product lines
 const lines = [
-  { label: "Legal name", value: legalName },
-  { label: "Part of", value: record?.facts?.parent?.[0]?.value ?? null },
-  { label: "Product lines", value: [...new Set((record?.facts?.product_lines ?? []).map((c) => c.value))].join(" · ") || null },
+  { label: t("Legal name"), value: legalName },
+  { label: t("Part of"), value: record?.facts?.parent?.[0]?.value ?? null },
+  { label: t("Product lines"), value: [...new Set((record?.facts?.product_lines ?? []).map((c) => c.value))].join(" · ") || null },
 ].filter((l): l is { label: string; value: string } => !!l.value);
 const range = (xs: number[], f: (n: number) => string) => {
   if (!xs.length) return null;
@@ -132,8 +137,8 @@ const gearUsd = teleopOf(slug).map((t) => lowestUsd(t.prices)).filter((v): v is 
 const facts: KeySpec[] = [
   { label: "Headquarters", value: fact("headquarters") },
   { label: "Founded", value: fact("founded") },
-  { label: "Robots", value: robots.length ? String(robots.length) : null, note: range(robotUsd, dollars)?.replace("–", " to ") ?? undefined, href: robots.length ? "#robots" : undefined },
-  { label: "Actuators", value: items.length ? String(items.length) : null, note: items.length ? `${usd.length} with a price` : undefined, href: items.length ? "#actuators" : undefined },
+  { label: "Robots", value: robots.length ? String(robots.length) : null, note: range(robotUsd, dollars)?.replace("–", t(" to ")) ?? undefined, href: robots.length ? "#robots" : undefined },
+  { label: "Actuators", value: items.length ? String(items.length) : null, note: items.length ? t("{n} with a price", { n: usd.length }) : undefined, href: items.length ? "#actuators" : undefined },
   // a vendor's actuator cells when it makes actuators or nothing else on record; its hand and teleop cells when it makes those
   ...(items.length || (!ownHands.length && !gear.length && !ownDrivers.length)
     ? [
@@ -174,8 +179,8 @@ const columns = ACTUATOR_COLUMNS.filter((c) => c.key !== "vendor").map(({ sort, 
 const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (torqueDensity(x)?.value ?? -1)).slice(0, 4);
 ---
 
-<Base section="vendors" edit={`data/vendors/${slug}.yaml`} crumbs={[{ label: "Vendors", href: VENDORS }, name]} title={`${name}: ${makes}`} description={`${name}: ${makes} with sourced specs, prices and photos.`}>
-  <PageTitle title={name} lede={record?.summary ?? vendorSummary(name, items.length, robotsOf(slug).length, gear.length, ownHands.length, ownDrivers.length)}>
+<Base section="vendors" edit={`data/vendors/${slug}.yaml`} crumbs={[{ label: t("Vendors"), href: VENDORS }, local]} title={isZh() ? `${local}：${makes}` : `${name}: ${makes}`} description={isZh() ? `${local}：${makes}，附有来源的参数、价格和照片。` : `${name}: ${makes} with sourced specs, prices and photos.`}>
+  <PageTitle name record={!!record?.summary} title={local} lede={record?.summary ?? vendorSummary(local, items.length, robotsOf(slug).length, gear.length, ownHands.length, ownDrivers.length)}>
     {
       links.map((l) => (
         <a slot="actions" class="k-btn" href={l.url} rel="noopener" title={l.url}>
@@ -218,7 +223,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
       <>
         <Section title="Supplies" id="supplies" note="to other makers' robots, as their supply chains say" />
         <p class="supplies">
-          {supplyRobots.join(", ")}: <a class="k-a" href={supplierHref(supplier.slug)}>{supplier.supplies.length} sourced line{supplier.supplies.length === 1 ? "" : "s"} →</a>
+          {supplyRobots.join(isZh() ? "、" : ", ")}{isZh() ? "：" : ": "}<a class="k-a" href={supplierHref(supplier.slug)}>{t(supplier.supplies.length === 1 ? "{n} sourced line →" : "{n} sourced lines →", { n: supplier.supplies.length })}</a>
         </p>
       </>
     )
@@ -231,12 +236,12 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
           title="Suppliers"
           id="suppliers"
           note="companies its robots' sources name"
-          link={{ label: `${chainRobots[0].name} supply chain →`, href: `${robotHref(chainRobots[0].slug)}#supply-chain` }}
+          link={{ label: t("{robot} supply chain →", { robot: chainRobots[0].name }), href: `${robotHref(chainRobots[0].slug)}#supply-chain` }}
         />
         <section class="k-panel suppliers">
           <div class="k-bar">
-            Named in the sources
-            <span class="k-bar-note">each opens the robot page at its line and source</span>
+            {t("Named in the sources")}
+            <span class="k-bar-note">{t("each opens the robot page at its line and source")}</span>
           </div>
           {suppliers.map((x) => (
             <a class="k-dr" href={x.href}>
@@ -257,7 +262,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
       <>
         <Section title="Actuators" id="actuators" note="most torque per kilogram first" link={densest.length > 1 ? { label: "Compare →", href: compareHref(densest.map((a) => a.id)) } : undefined} />
         <div class="table">
-          <DataTable id="vendor-actuators" label={`${name} actuators`} sort={ACTUATOR_SORT} columns={columns} rows={rows} />
+          <DataTable id="vendor-actuators" label={t("{name} actuators", { name })} sort={ACTUATOR_SORT} columns={columns} rows={rows} />
         </div>
       </>
     )
@@ -268,7 +273,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
       <>
         <Section title="Hands and grippers" id="hands" link={{ label: "All hands →", href: HANDS }} />
         <div class="table">
-          <DataTable id="vendor-hands" label={`${name} hands and grippers`} sort={HAND_SORT} columns={HAND_COLUMNS.filter((c) => c.key !== "vendor")} rows={handRows(ownHands)} />
+          <DataTable id="vendor-hands" label={t("{name} hands and grippers", { name })} sort={HAND_SORT} columns={HAND_COLUMNS.filter((c) => c.key !== "vendor")} rows={handRows(ownHands)} />
         </div>
       </>
     )
@@ -278,7 +283,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
       <>
         <Section title="Motor drivers" id="drivers" link={{ label: "All drivers →", href: DRIVERS }} />
         <div class="table">
-          <DataTable id="vendor-drivers" label={`${name} motor drivers`} sort={DRIVER_SORT} columns={DRIVER_COLUMNS.filter((c) => c.key !== "vendor")} rows={driverRows(ownDrivers)} />
+          <DataTable id="vendor-drivers" label={t("{name} motor drivers", { name })} sort={DRIVER_SORT} columns={DRIVER_COLUMNS.filter((c) => c.key !== "vendor")} rows={driverRows(ownDrivers)} />
         </div>
       </>
     )
@@ -288,7 +293,7 @@ const densest = [...items].sort((x, y) => (torqueDensity(y)?.value ?? -1) - (tor
       <>
         <Section title="Teleop" id="teleop" note="gloves, leader arms and headsets for driving robots" link={{ label: "All teleop →", href: TELEOP }} />
         <div class="table">
-          <DataTable id="vendor-teleop" label={`${name} teleop gear`} sort={TELEOP_SORT} columns={gearColumns} rows={gearRows} />
+          <DataTable id="vendor-teleop" label={t("{name} teleop gear", { name })} sort={TELEOP_SORT} columns={gearColumns} rows={gearRows} />
         </div>
       </>
     )

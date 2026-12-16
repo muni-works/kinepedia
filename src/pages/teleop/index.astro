@@ -9,15 +9,16 @@ import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
 import { teleop, TELEOP_COLUMNS, TELEOP_FACETS, TELEOP_SORT, TELEOP_SORTS, teleopRows } from "../../lib/teleop";
+import { t } from "../../lib/i18n";
 
 const rows = teleopRows();
 ---
 
 <Base
   section="teleop"
-  crumbs={["Teleop"]}
-  title="Teleop: data gloves, leader arms and headsets for driving robots"
-  description={`${teleop.length} devices people use to drive robots and record their training data: data and haptic gloves, leader arms, headsets and handheld grippers, with how they track, their feedback, price and the hands and robots they drive, each with a source.`}
+  crumbs={[t("Teleop")]}
+  title={t("Teleop: data gloves, leader arms and headsets for driving robots")}
+  description={t("{n} devices people use to drive robots and record their training data: data and haptic gloves, leader arms, headsets and handheld grippers, with how they track, their feedback, price and the hands and robots they drive, each with a source.", { n: teleop.length })}
 >
   <PageTitle title="Teleop" lede="Gloves, leader arms, headsets and handheld grippers: how a person's motion becomes a robot's, for driving hands from a distance and for recording the demonstrations robots learn from." />
 

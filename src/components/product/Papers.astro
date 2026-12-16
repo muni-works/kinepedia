@@ -9,6 +9,7 @@ import DataTable from "../kit/DataTable.astro";
 import { papersFor, paperHref, paperPic, authorLine, plainTitle, GRADE_WORD, GRADE_NOTE, latestPaper, type PaperGrade } from "../../lib/papers";
 import { papersHref } from "../../lib/routes";
 import type { Row } from "../../lib/kit";
+import { isZh, t } from "../../lib/i18n";
 
 interface Props {
   /** the paper key: "robot:unitree/g1", "hand:inspire/rh56dfx", "part:chips/jetson-orin-nx" */
@@ -20,26 +21,28 @@ const list = papersFor(record);
 const SHOW = 6;
 const hardware = list.filter((x) => x.match.grade === "hardware").length;
 const since = list.at(-1)?.paper.date;
+// a grade's word: "hardware" is a filter value elsewhere (a driver's open hardware), so the zh word has its own key
+const word = (g: PaperGrade) => (isZh() ? t(`paper grade: ${GRADE_WORD[g]}`) : GRADE_WORD[g]);
 const rows: Row[] = list.slice(0, SHOW).map(({ paper, match }) => ({
   id: paper.id,
   cells: {
     date: paper.date,
     paper: { text: plainTitle(paper.title), href: paperHref(paper.id), title: `${authorLine(paper)}\n\n“${match.quote}”`, thumb: paperPic(paper.id) },
-    grade: { chips: [GRADE_WORD[match.grade]], live: match.grade === "hardware" ? [GRADE_WORD[match.grade]] : [] },
+    grade: { chips: [word(match.grade)], live: match.grade === "hardware" ? [word(match.grade)] : [] },
   },
 }));
-const note = `${hardware} of ${list.length} on hardware, since ${since}`;
-const legend = (["hardware", "simulation", "mention"] as PaperGrade[]).map((g) => `${GRADE_WORD[g]}: ${GRADE_NOTE[g]}`).join(" · ");
+const note = t("{n} of {all} on hardware, since {date}", { n: hardware, all: list.length, date: since });
+const legend = t((["hardware", "simulation", "mention"] as PaperGrade[]).map((g) => `${GRADE_WORD[g]}: ${GRADE_NOTE[g]}`).join(" · "));
 ---
 
 {
   list.length > 0 && (
     <>
-      <Section title="In research" id="papers" note={note} link={{ label: list.length > SHOW ? `All ${list.length} papers →` : "Papers →", href: papersHref(record) }} />
+      <Section title="In research" id="papers" note={note} link={{ label: list.length > SHOW ? t("All {n} papers →", { n: list.length }) : "Papers →", href: papersHref(record) }} />
       <div class="table">
         <DataTable
           id="record-papers"
-          label={`Papers naming the ${name}`}
+          label={t("Papers naming the {name}", { name })}
           columns={[
             { key: "date", label: "Posted", align: "text" },
             { key: "grade", label: "Used", align: "text", title: legend },
@@ -49,7 +52,7 @@ const legend = (["hardware", "simulation", "mention"] as PaperGrade[]).map((g) =
         />
       </div>
       <p class="papers-note k-lbl">
-        arXiv papers in cs.RO whose abstract names the {name}, read by a script and not yet checked by a person; hover a title for the sentence that names it. Up to {latestPaper}.
+        {t("arXiv papers in cs.RO whose abstract names the {name}, read by a script and not yet checked by a person; hover a title for the sentence that names it. Up to {date}.", { name, date: latestPaper })}
       </p>
     </>
   )

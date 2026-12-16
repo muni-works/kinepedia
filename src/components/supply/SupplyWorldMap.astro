@@ -6,7 +6,8 @@
 // part at a map's scale share a mark. Hovering or focusing a mark shows its cities' plants and
 // suppliers and the robots they serve; the list says the same, and lights the mark.
 //   <SupplyWorldMap map={supplyWorld()} />
-import { GRADE_LABEL } from "../../lib/graph";
+import { GRADE_LABEL as GRADE_EN } from "../../lib/graph";
+import { t, tr } from "../../lib/i18n";
 import type { City, CityEntry, MapView, SupplyWorld } from "../../lib/supplyworld";
 
 interface Props {
@@ -14,33 +15,34 @@ interface Props {
 }
 const { map } = Astro.props;
 const byId = new Map(map.cities.map((c) => [c.id, c] as const));
+const GRADE_LABEL = tr(GRADE_EN);
 const cityText = (c: City) =>
   `${c.name}, ${c.country}: ` +
-  c.entries.map((e) => (e.built ? `${e.name} builds ${e.robots.map((r) => r.name).join(", ")}` : `${e.gloss ?? e.name}: ${e.robots.map((r) => `${r.says}, for ${r.name} (${GRADE_LABEL[r.grade]})`).join("; ")}`)).join(". ");
-const title = (e: CityEntry) => (e.built ? `Built here: ${e.name}` : e.gloss ?? e.name);
+  c.entries.map((e) => (e.built ? t("{name} builds {robots}", { name: e.name, robots: e.robots.map((r) => r.name).join(", ") }) : `${e.gloss ?? e.name}: ${e.robots.map((r) => t("{says}, for {robot} ({grade})", { says: r.says, robot: r.name, grade: GRADE_LABEL[r.grade] })).join("; ")}`)).join(". ");
+const title = (e: CityEntry) => (e.built ? t("Built here: {name}", { name: e.name }) : e.gloss ?? e.name);
 /** what's done at a plant, once for all the robots built there */
 const plantSays = (e: CityEntry) => [...new Set(e.robots.flatMap((r) => r.says.split("; ")))].join("; ");
 const cs = (ids: string[]) => ids.map((id) => byId.get(id)!);
-const robotsN = (c: City) => `${c.robots.length} ${c.robots.length === 1 ? "robot" : "robots"}`;
+const robotsN = (c: City) => t(c.robots.length === 1 ? "{n} robot" : "{n} robots", { n: c.robots.length });
 /** a supplier named only in Chinese characters */
 const zh = (e: CityEntry) => (!e.built && !e.gloss && /[\u4e00-\u9fff]/.test(e.name) ? "zh" : undefined);
 const views: { key: string; v: MapView; label: string }[] = [
-  { key: "world", v: map.world, label: "the world" },
-  ...(map.detail ? [{ key: "detail", v: map.detail, label: "East China" }] : []),
+  { key: "world", v: map.world, label: t("the world") },
+  ...(map.detail ? [{ key: "detail", v: map.detail, label: t("East China") }] : []),
 ];
 ---
 
 <section class="k-panel swm">
   <div class="k-bar">
-    <span>Where humanoids are built and sourced</span>
-    <span class="k-bar-note">{map.cities.length} cities · {map.robots.length} of {map.graphs} robots with a supply chain on record</span>
+    <span>{t("Where humanoids are built and sourced")}</span>
+    <span class="k-bar-note">{t("{cities} cities · {n} of {all} robots with a supply chain on record", { cities: map.cities.length, n: map.robots.length, all: map.graphs })}</span>
   </div>
   {
     views.map(({ key, v, label }) => (
       <div class:list={["swm-view", `swm-${key}`]}>
-        {key === "detail" && <div class="k-lbl swm-cap">East China</div>}
+        {key === "detail" && <div class="k-lbl swm-cap">{t("East China")}</div>}
         <div class="swm-frame">
-          <svg viewBox={`0 0 ${v.w} ${v.h}`} role="img" aria-label={`Map of ${label}: where humanoids are built and where their named suppliers are. The list of cities says the same.`}>
+          <svg viewBox={`0 0 ${v.w} ${v.h}`} role="img" aria-label={t("Map of {region}: where humanoids are built and where their named suppliers are. The list of cities says the same.", { region: label })}>
             <path class="land" d={v.land} />
             {v.inset && <rect class="win" x={v.inset.x.toFixed(1)} y={v.inset.y.toFixed(1)} width={v.inset.w.toFixed(1)} height={v.inset.h.toFixed(1)} />}
             {v.marks.map((m) => (
@@ -58,25 +60,25 @@ const views: { key: string; v: MapView; label: string }[] = [
             <div class="swm-tip" id={`${key}-${m.cities[0]}`} aria-hidden="true" hidden>
               {m.cities.length > 3 && (
                 <div class="tip-city">
-                  <div class="k-lbl">{m.label} · {m.n} robots</div>
+                  <div class="k-lbl">{m.label} · {t("{n} robots", { n: m.n })}</div>
                   {cs(m.cities).map((c) => (
                     <p class="tip-row">
                       <span>{c.name}</span>
                       <small>{robotsN(c)}</small>
                     </p>
                   ))}
-                  <small>In detail below.</small>
+                  <small>{t("In detail below.")}</small>
                 </div>
               )}
               {m.cities.length <= 3 && cs(m.cities).map((c) => (
                   <div class="tip-city">
                     <div class="k-lbl">
-                      {c.name}, {c.country} · {c.robots.length} {c.robots.length === 1 ? "robot" : "robots"}
+                      {c.name}, {c.country} · {robotsN(c)}
                     </div>
                     {c.entries.map((e) => (
                       <div class="ent">
                         <b lang={zh(e)}>{title(e)}</b>
-                        {e.aka.length > 0 && <small>also named {e.aka.join(", ")}</small>}
+                        {e.aka.length > 0 && <small>{t("also named {names}", { names: e.aka.join(", ") })}</small>}
                         {e.built && <small>{plantSays(e)}</small>}
                         {e.robots.map((r) => (
                           <p>
@@ -94,12 +96,12 @@ const views: { key: string; v: MapView; label: string }[] = [
             </div>
           ))}
         </div>
-        {key === "world" && map.detail && <p class="k-lbl swm-note">The box is East China, drawn larger below.</p>}
+        {key === "world" && map.detail && <p class="k-lbl swm-note">{t("The box is East China, drawn larger below.")}</p>}
       </div>
     ))
   }
   <div class="swm-list">
-    <div class="k-lbl swm-cap">By city</div>
+    <div class="k-lbl swm-cap">{t("By city")}</div>
     <ul>
       {
         map.cities.map((c) => (
@@ -109,13 +111,13 @@ const views: { key: string; v: MapView; label: string }[] = [
                 {c.name}, {c.country}
               </span>
               <span class="n">
-                {c.robots.length} {c.robots.length === 1 ? "robot" : "robots"}
+                {robotsN(c)}
               </span>
             </div>
             {c.entries.map((e) => (
               <div class="ent">
                 <b lang={zh(e)}>{title(e)}</b>
-                {e.aka.length > 0 && <small>also named {e.aka.join(", ")}</small>}
+                {e.aka.length > 0 && <small>{t("also named {names}", { names: e.aka.join(", ") })}</small>}
                 {e.built && <small>{plantSays(e)}</small>}
                 {e.robots.map((r) => (
                   <p title={GRADE_LABEL[r.grade]}>
@@ -134,10 +136,10 @@ const views: { key: string; v: MapView; label: string }[] = [
     </ul>
   </div>
   <p class="key k-lbl">
-    <span><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" /></svg> a robot is built here</span>
-    <span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" /></svg> a supplier's city</span>
-    <span>bigger: more robots draw on it</span>
-    <span>filled: stated by the maker · hollow: documented in a filing</span>
+    <span><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" /></svg> {t("a robot is built here")}</span>
+    <span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" /></svg> {t("a supplier's city")}</span>
+    <span>{t("bigger: more robots draw on it")}</span>
+    <span>{t("filled: stated by the maker · hollow: documented in a filing")}</span>
   </p>
 </section>
 

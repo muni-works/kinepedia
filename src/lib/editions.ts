@@ -47,7 +47,24 @@ export const ZH_GUIDES: string[] = [
 ];
 
 // the English pages that have a zh copy; the rest fall back to English, marked "EN" on zh pages
-const ZH_PAGES = [/^\/$/, /^\/robots\/$/, /^\/robots\/[^/]+\/$/, /^\/hands\/[^/]+\/[^/]+\/$/, /^\/actuators\/[^/]+\/[^/]+\/$/, /^\/learn\/$/, /^\/learn\/glossary\/$/, /^\/learn\/glossary\/[^/]+\/$/];
+const ZH_PAGES = [
+  /^\/$/,
+  /^\/robots\/$/,
+  /^\/robots\/[^/]+\/$/,
+  /^\/hands\/[^/]+\/[^/]+\/$/,
+  /^\/actuators\/[^/]+\/[^/]+\/$/,
+  // parts: the four tables and their pages (the kinds spelled out, so /learn/x/ and the rest aren't claimed)
+  /^\/(chips|sensors|models|software)\/([^/]+\/)?$/,
+  // companies and the supply chain
+  /^\/(vendors|suppliers)\/([^/]+\/)?$/,
+  /^\/supply-map\/$/,
+  // drivers and teleop: the tables and each device
+  /^\/(drivers|teleop)\/([^/]+\/[^/]+\/)?$/,
+  // the Learn page and the glossary (the guides: ZH_GUIDES)
+  /^\/learn\/$/,
+  /^\/learn\/glossary\/$/,
+  /^\/learn\/glossary\/[^/]+\/$/,
+];
 const ZH_GUIDE_PATHS = new Set(ZH_GUIDES.map((s) => `/learn/${s}/`));
 
 /** the edition a site path belongs to */

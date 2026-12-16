@@ -64,6 +64,7 @@ const WHAT: Record<PartKind, { one: string; verb: string }> = {
 
 /** "Jetson Orin NX is a chip or compute module from NVIDIA. 10 robots in the database carry it, …" */
 export const partSummary = (p: Part, robots: string[]): string => {
+  if (isZh()) return partSummaryZh(p, robots);
   const w = WHAT[p.kind];
   const n = robots.length;
   const verb = n === 1 ? (w.verb === "carry" ? "carries" : "runs") : w.verb;
@@ -75,10 +76,17 @@ export const partSummary = (p: Part, robots: string[]): string => {
   return [what, used].filter(Boolean).join(" ");
 };
 
+/** what a vendor makes that is on record, as a list: "3 actuators and 1 robot" / "3 款执行器和 1 款机器人" */
+export const vendorMakes = (actuators: number, robots: number, teleop = 0, hands = 0, drivers = 0): string => {
+  if (isZh()) return listIn([actuators && `${actuators} 款执行器`, robots && `${robots} 款机器人`, hands && `${hands} 款机械手`, drivers && `${drivers} 款电机驱动器`, teleop && `${teleop} 款遥操作设备`].filter(Boolean) as string[]);
+  return list([actuators && count(actuators, "actuator"), robots && count(robots, "robot"), hands && count(hands, "hand"), drivers && count(drivers, "motor driver"), teleop && count(teleop, "teleop device")].filter(Boolean) as string[]);
+};
+
 /** a vendor with no written summary: what it makes that is on record */
 export const vendorSummary = (name: string, actuators: number, robots: number, teleop = 0, hands = 0, drivers = 0): string => {
-  const makes = [actuators && count(actuators, "actuator"), robots && count(robots, "robot"), hands && count(hands, "hand"), drivers && count(drivers, "motor driver"), teleop && count(teleop, "teleop device")].filter(Boolean) as string[];
-  return `${name} makes ${list(makes)} in the database, listed here with prices, specs and sources.`;
+  const makes = vendorMakes(actuators, robots, teleop, hands, drivers);
+  if (isZh()) return `${name} 在数据库中有 ${makes}，本页列出其价格、参数和来源。`;
+  return `${name} makes ${makes} in the database, listed here with prices, specs and sources.`;
 };
 
 // ---------- zh ----------
@@ -125,4 +133,17 @@ const actuatorSummaryZh = (a: Actuator, usedIn: string[], top: ReturnType<typeof
   const more = usedIn.length > 3 ? `等，另有 ${usedIn.length - 3} 款` : "";
   const used = usedIn.length ? `它用于 ${usedIn.slice(0, 3).join("、")}${more}。` : "";
   return [first, have, used, "本页每个数值都链接到其出处。"].filter(Boolean).join("");
+};
+
+const WHAT_ZH: Record<PartKind, string> = { chips: "芯片或计算模块", sensors: "传感器", models: "AI 模型", software: "软件" };
+
+// A part's own sentence (`about`) is record text, kept as written; the zh sentences are what's
+// templated around it. A part with no `about` gets the plain kind of thing it is.
+const partSummaryZh = (p: Part, robots: string[]): string => {
+  const n = robots.length;
+  const verb = p.kind === "models" || p.kind === "software" ? "运行" : "搭载";
+  const what = p.about ?? (p.generic ? `这里的 ${p.name} 指一类${WHAT_ZH[p.kind]}，而非某一款产品。` : `${p.name} 是一款${p.maker ? `由 ${p.maker} 推出的` : ""}${WHAT_ZH[p.kind]}。`);
+  const names = `${n > 3 ? "包括" : "即"} ${listIn(robots.slice(0, 3))}${n > 3 ? " 等" : ""}`;
+  const used = n ? `数据库中有 ${n} 款机器人${p.generic ? `${verb}此类${WHAT_ZH[p.kind]}，但厂商未说明其品牌和型号` : `${verb}它（据厂商自述）`}，${names}。` : "";
+  return [what, used].filter(Boolean).join(p.about ? " " : "");
 };

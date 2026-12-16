@@ -8,6 +8,7 @@ import { robots } from "./robots";
 import { headline, type Headline } from "./headline";
 import { actuatorHref, driverHref, handHref, robotHref } from "./routes";
 import type { SpecLabel } from "./kit";
+import { isZh, t } from "./i18n";
 
 export type Driver = DriverRecord;
 export const drivers: Driver[] = driverRecords;
@@ -156,6 +157,7 @@ export const driversOf = (vendorSlug: string) => drivers.filter((d) => d.id.spli
 
 /** a sentence or two saying what the driver is, from its record */
 export const driverSummary = (d: Driver) => {
+  if (isZh()) return driverSummaryZh(d);
   const kind = DRIVER_KIND_LABEL[d.kind] ?? d.kind;
   const axes = spec(d, "axes")?.value;
   const volt = voltText(d);
@@ -174,6 +176,33 @@ export const driverSummary = (d: Driver) => {
   ]
     .filter(Boolean)
     .join(" ");
+};
+
+// the same sentences in Chinese, written whole (lib/summary.ts says why); every figure the English
+// carries is here too, untouched (scripts/check-zh.ts)
+const OPEN_ZH: Record<string, string> = { hardware: "硬件", firmware: "固件", "hardware and firmware": "硬件和固件" };
+const driverSummaryZh = (d: Driver) => {
+  const axes = spec(d, "axes")?.value;
+  const volt = voltText(d);
+  const cont = spec(d, "continuous_current_a");
+  const peak = spec(d, "peak_current_a");
+  const open = openSource(d);
+  const facts = [volt && `${volt} V`, cont && `持续电流 ${cont.value} A`, peak && `峰值电流 ${peak.value} A`].filter(Boolean);
+  const buses = busLabels(d);
+  const control = controlLabels(d).map((w) => t(w));
+  const runs = (d.drives ?? []).map((x) => x.label);
+  const ctl = control.length ? `${control.join("、")} 控制` : "";
+  const kind = t(DRIVER_KIND_LABEL[d.kind] ?? d.kind);
+  // a half-width space between Chinese and a Latin word or a figure, as the rest of the zh text has
+  const sp = (s: string) => (/^[\w$]/.test(s) ? " " : "");
+  return [
+    `${driverName(d)} 是一款${axes && axes > 1 ? ` ${axes} 轴` : sp(kind)}${kind}${facts.length ? `：${facts.join("，")}` : ""}。`,
+    buses.length ? `它通过 ${buses.join("、")} ${ctl ? `实现 ${ctl}` : "通信"}。` : ctl ? `它支持 ${ctl}。` : "",
+    open ? `其${OPEN_ZH[open] ?? open}已开源。` : "",
+    runs.length ? `其来源显示它可驱动 ${runs.slice(0, 3).join("、")}${runs.length > 3 ? ` 等，另有 ${runs.length - 3} 款` : ""}。` : "",
+  ]
+    .filter(Boolean)
+    .join("");
 };
 
 export { driverHref };
