@@ -7,9 +7,9 @@ export const KINDS: Kind[] = ["robot", "actuator", "hand", "driver", "teleop", "
 export type Ref = { kind: Kind; id: string; name: string; url: string; json: string; via?: string; count?: number };
 export type IndexEntry = { kind: Kind; sub?: string; id: string; name: string; vendor?: string; aliases?: string[]; summary: string; url: string; json: string };
 export type Index = { name: string; url: string; license: { data: string; url: string; credit: string }; cite: string; count: number; records: IndexEntry[] };
-type Claim = { value: number | string; kind?: string; source?: string; source_url?: string; stated_unit?: string; quote?: string; conditions?: { note?: string } };
+type Headline = { value: number; kind: string; voltage_v?: number; disputed?: true; claims: number; source_url?: string; note?: string };
 type Price = { amount: number; currency: string; source?: string; source_url?: string; seller?: string; availability?: string };
-export type RecordDoc = IndexEntry & { license: Index["license"]; cite: string; record: Record<string, unknown> & { specs?: Record<string, Claim[]>; prices?: Price[] }; related: Record<string, Ref[]>; supply_chain?: unknown };
+export type RecordDoc = IndexEntry & { license: Index["license"]; cite: string; record: Record<string, unknown> & { prices?: Price[] }; headline?: Record<string, Headline>; related: Record<string, Ref[]>; supply_chain?: unknown };
 
 /** fetches a site path ("/records.json") and parses it */
 export type Load = <T>(path: string) => Promise<T>;
@@ -17,7 +17,8 @@ export type Load = <T>(path: string) => Promise<T>;
 export class NotFound extends Error {}
 
 const norm = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/\+/g, " plus ");
-const words = (s: string) => norm(s).split(/[^a-z0-9.]+/).filter(Boolean);
+// a dot stays inside a word ("14.3", "2.0") but not at its end ("joints.")
+const words = (s: string) => norm(s).split(/[^a-z0-9.]+/).map((w) => w.replace(/^\.+|\.+$/g, "")).filter(Boolean);
 const flat = (s: string) => norm(s).replace(/[^a-z0-9]/g, "");
 
 // ---------- search ----------
@@ -66,10 +67,16 @@ export const resolve = (index: Index, ref: string, kind?: Kind): IndexEntry => {
   const f = flat(s);
   const byName = pool.find((r) => flat(r.name) === f || (r.aliases ?? []).some((a) => flat(a) === f) || flat(`${r.vendor ?? ""} ${r.name}`) === f);
   if (byName) return byName;
+  // a name two records share ("G1": Unitree's and Galbot's) is a question, not an answer
+  const same = pool.filter((r) => flat(r.name).endsWith(f) || r.id.toLowerCase().endsWith(`/${lower}`));
   const hits = search(index, s, kind, 5);
-  if (hits.length === 1 || (hits.length && flat(hits[0].name).includes(f))) return hits[0];
+  if (same.length === 1) return same[0];
+  if (!same.length && hits.length === 1) return hits[0];
+  const options = same.length ? same.slice(0, 8) : hits;
   throw new NotFound(
-    hits.length ? `No record is exactly "${s}". Closest: ${hits.map((h) => `${h.name} (${h.kind} ${h.id})`).join("; ")}. Pass one of those ids.` : `No record matches "${s}". Try the search tool.`,
+    options.length
+      ? `"${s}" could be more than one record: ${options.map((h) => `${h.name} (${h.kind}, id ${h.id})`).join("; ")}. Pass one of those ids.`
+      : `No record matches "${s}". Try the search tool.`,
   );
 };
 
@@ -124,11 +131,8 @@ export const whereUsedAnswer = (doc: RecordDoc) => {
   };
 };
 
-/** a spec's first-listed claim, the one the page headlines */
-const headline = (claims: Claim[] | undefined) => {
-  const c = claims?.[0];
-  return c ? { value: c.value, unit: c.stated_unit, kind: c.kind, note: c.conditions?.note, source_url: c.source_url } : null;
-};
+/** a spec's headline value, as the site's tables show it (chosen at build time) */
+const headline = (h: Headline | undefined) => (h ? { value: h.value, kind: h.kind, voltage_v: h.voltage_v, disputed: h.disputed, note: h.note, source_url: h.source_url } : null);
 /** the lowest price in each currency */
 const lowest = (prices: Price[] = []) =>
   Object.values(
@@ -137,8 +141,8 @@ const lowest = (prices: Price[] = []) =>
 
 /** two records side by side: every spec either has (unit-keyed: mass_kg, peak_torque_nm), its prices, and what each links to */
 export const compareAnswer = (a: RecordDoc, b: RecordDoc) => {
-  const keys = [...new Set([...Object.keys(a.record.specs ?? {}), ...Object.keys(b.record.specs ?? {})])];
-  const specs = Object.fromEntries(keys.map((k) => [k, { [a.id]: headline(a.record.specs?.[k]), [b.id]: headline(b.record.specs?.[k]) }]));
+  const keys = [...new Set([...Object.keys(a.headline ?? {}), ...Object.keys(b.headline ?? {})])];
+  const specs = Object.fromEntries(keys.map((k) => [k, { [a.id]: headline(a.headline?.[k]), [b.id]: headline(b.headline?.[k]) }]));
   const counts = (d: RecordDoc) => Object.fromEntries(Object.entries(d.related).filter(([k]) => k !== "vendor").map(([k, v]) => [k, v.length]));
   return {
     records: [a, b].map((d) => ({ id: d.id, kind: d.kind, sub: d.sub, name: d.name, vendor: d.vendor, url: d.url, summary: d.summary })),
@@ -146,7 +150,7 @@ export const compareAnswer = (a: RecordDoc, b: RecordDoc) => {
     specs,
     lowest_price: { [a.id]: lowest(a.record.prices), [b.id]: lowest(b.record.prices) },
     linked_records: { [a.id]: counts(a), [b.id]: counts(b) },
-    how_to_read: "Spec keys carry their unit (mass_kg, peak_torque_nm). Each value is the record's first claim, as stated by its source (source_url); `kind: derived` was calculated. get_record has every claim with its quote.",
+    how_to_read: "Spec keys carry their unit (mass_g, peak_torque_nm). Each value is the one the site's tables show: the vendor's claim before a reseller's, at the nominal voltage when claims differ by voltage; `disputed` means other sources disagree, `kind: derived` was calculated. get_record has every claim with its quote.",
     cite: a.cite,
   };
 };

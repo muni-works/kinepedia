@@ -13,6 +13,7 @@ import { graphOf } from "./graph";
 import { actuatorSummary, partSummary, robotSummary, vendorSummary } from "./summary";
 import { actuatorHref, driverHref, handHref, partHref, robotHref, teleopHref, vendorHref } from "./routes";
 import { SITE } from "./site";
+import { headline, type Sourced } from "./headline";
 
 export const LICENSE = {
   data: "CC-BY-SA-4.0",
@@ -37,8 +38,26 @@ export type RecordDoc = IndexEntry & {
   record: unknown;
   /** records this one links to, and records that link to it, by relation */
   related: Record<string, Ref[]>;
-  /** a robot's supply-chain graph (data/graph), when there is one */
+  /** one value per spec, by the same rule as the tables (lib/headline, docs/fields.md): the key
+   * carries the unit (mass_g, peak_torque_nm); every claim is in record.specs */
+  headline?: Record<string, HeadlineValue>;
+  /** a robot's supply-chain graph (data/graph), when there is one, its sources resolved */
   supply_chain?: unknown;
+};
+export type HeadlineValue = { value: number; kind: string; voltage_v?: number; disputed?: true; claims: number; source: string; source_url?: string; quote?: string; note?: string };
+
+/** each spec's headline value, as the site's tables and pages show it */
+const headlines = (rec: Sourced): Record<string, HeadlineValue> | undefined => {
+  if (!rec.specs || !Object.keys(rec.specs).length) return undefined;
+  return Object.fromEntries(
+    Object.keys(rec.specs).flatMap((k) => {
+      const h = headline(rec, k);
+      if (!h) return [];
+      const src = rec.sources[h.claim.source] as { url: string; page?: string } | undefined;
+      const v: HeadlineValue = { value: h.value, kind: h.claim.kind, voltage_v: h.voltage, disputed: h.disputed || undefined, claims: h.total, source: h.claim.source, source_url: src?.page ?? src?.url, quote: h.claim.quote, note: h.claim.conditions?.note ?? h.claim.note };
+      return [[k, v]];
+    }),
+  );
 };
 
 const abs = (path: string) => `${SITE.url}${path}`;
@@ -113,6 +132,7 @@ const robotDoc = (r: Robot): RecordDoc => {
     license: LICENSE,
     cite: CITE,
     record: withSources(rec),
+    headline: headlines(rec),
     related: rel({
       vendor: [ref.vendor(rec.id.split("/")[0])],
       actuators: [...listed, ...named],
@@ -121,7 +141,7 @@ const robotDoc = (r: Robot): RecordDoc => {
       drivers: driversForRobot(r.slug).map((d) => ref.driver(d)),
       teleop: teleopDriving(r.slug).map((t) => ref.teleop(t)),
     }),
-    ...(graph ? { supply_chain: graph } : {}),
+    ...(graph ? { supply_chain: resolve(graph, graph.sources) } : {}),
   };
 };
 
@@ -138,6 +158,7 @@ const actuatorDoc = (a: (typeof actuators)[number]): RecordDoc => {
     license: LICENSE,
     cite: CITE,
     record: withSources(a),
+    headline: headlines(a),
     related: rel({
       vendor: [ref.vendor(vendorSlug(a))],
       used_in_robots: users.map((r) => {
@@ -163,6 +184,7 @@ const handDoc = (h: (typeof hands)[number]): RecordDoc => ({
   license: LICENSE,
   cite: CITE,
   record: withSources(h),
+  headline: headlines(h),
   related: rel({
     vendor: [ref.vendor(h.id.split("/")[0])],
     fits_robots: some(robotsWithHand(h.id).map((x) => robotBySlug.get(x.slug) && ref.robot(robotBySlug.get(x.slug)!, via(x.fit, x.label)))),
@@ -185,6 +207,7 @@ const driverDoc = (d: (typeof drivers)[number]): RecordDoc => ({
   license: LICENSE,
   cite: CITE,
   record: withSources(d),
+  headline: headlines(d),
   related: rel({
     vendor: [ref.vendor(d.id.split("/")[0])],
     drives_actuators: [
@@ -209,6 +232,7 @@ const teleopDoc = (t: (typeof teleop)[number]): RecordDoc => ({
   license: LICENSE,
   cite: CITE,
   record: withSources(t),
+  headline: headlines(t),
   related: rel({
     vendor: [ref.vendor(t.id.split("/")[0])],
     drives_robots: some((t.drives ?? []).map((x) => x.robot && robotBySlug.get(x.robot) && ref.robot(robotBySlug.get(x.robot)!, x.label))),

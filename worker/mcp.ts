@@ -37,7 +37,7 @@ const server = (loadJson: Load) => {
     {
       title: "Search Kinepedia",
       description: "Find robots, actuators, hands, grippers, motor drivers, teleop gear, chips, sensors, AI models, software and vendors by name, maker or kind. Returns each match's id, a one-line summary and its kinepedia.com URL.",
-      inputSchema: { query: z.string().min(1).describe('words to find, e.g. "unitree humanoid", "jetson orin", "qdd actuator"'), kind, limit: z.number().int().min(1).max(50).optional().describe("at most this many results (default 10)") },
+      inputSchema: { query: z.string().min(1).describe('words to find, e.g. "unitree humanoid", "jetson orin", "robstride actuator", "dexterous hand"'), kind, limit: z.number().int().min(1).max(50).optional().describe("at most this many results (default 10)") },
       annotations: { title: "Search Kinepedia", ...read },
     },
     ({ query, kind, limit }) => answer(async () => searchAnswer(await index(), query, kind as never, limit ?? 10)),

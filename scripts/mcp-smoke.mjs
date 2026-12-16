@@ -21,13 +21,15 @@ const calls = [
   ["compare", { a: "robstride/rs03", b: "robstride/rs04" }],
   ["where_used", { record: "robstride/rs03" }],
   ["where_used", { record: "nvidia jetson orin nx" }],
+  ["search", { query: "dexterous hand", kind: "hand", limit: 3 }],
+  ["get_record", { record: "G1" }],
   ["get_record", { record: "no such robot zzz" }],
 ];
 let failed = 0;
 for (const [name, args] of calls) {
   const res = await client.callTool({ name, arguments: args });
   const text = res.content.map((c) => c.text).join("");
-  if (res.isError && !String(args.record ?? "").includes("zzz")) failed++;
+  if (res.isError && !["G1", "no such robot zzz"].includes(args.record)) failed++;
   console.log(`## ${name} ${JSON.stringify(args)}${res.isError ? " [error]" : ""}\n${show(text)}\n`);
 }
 await client.close();
