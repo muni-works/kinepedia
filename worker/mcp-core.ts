@@ -5,7 +5,7 @@
 export type Kind = "robot" | "actuator" | "hand" | "driver" | "teleop" | "part" | "vendor";
 export const KINDS: Kind[] = ["robot", "actuator", "hand", "driver", "teleop", "part", "vendor"];
 export type Ref = { kind: Kind; id: string; name: string; url: string; json: string; via?: string; count?: number };
-export type IndexEntry = { kind: Kind; sub?: string; id: string; name: string; vendor?: string; aliases?: string[]; summary: string; url: string; json: string };
+export type IndexEntry = { kind: Kind; sub?: string; id: string; name: string; vendor?: string; aliases?: string[]; summary: string; url: string; json: string; terms?: string };
 export type Index = { name: string; url: string; license: { data: string; url: string; credit: string }; cite: string; count: number; records: IndexEntry[] };
 type Headline = { value: number; kind: string; voltage_v?: number; disputed?: true; claims: number; source_url?: string; note?: string };
 type Price = { amount: number; currency: string; source?: string; source_url?: string; seller?: string; availability?: string };
@@ -23,30 +23,46 @@ const flat = (s: string) => norm(s).replace(/[^a-z0-9]/g, "");
 
 // ---------- search ----------
 
-/** the index entries that match a query, best first: every word must appear in the name, id,
- * maker, aliases, kind or summary; name and alias hits weigh most */
-export const search = (index: Index, query: string, kind?: Kind, limit = 10): IndexEntry[] => {
-  const q = words(query);
+// words a question carries that say nothing about which record ("what", "with", "the")
+const STOP = new Set("a an and any are at best by can do does for from has have how i in is it its me of on or show tell than that the to use uses what which who with".split(" "));
+// "hands" finds "hand", "actuators" finds "actuator"; short words and "ss" stay as they are
+const stem = (w: string) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
+
+/** the index entries that match a query, best first. A record needs at least one of the query's words
+ * (in its name, id, maker, aliases, kind, summary or search terms); more of them rank higher, and a
+ * hit in the name, alias or maker weighs most. So a long question still finds the closest records. */
+export const search = (index: Index, query: string, kind?: Kind, limit = 10, strict = false): IndexEntry[] => {
+  const all0 = words(query);
+  const q = [...new Set((all0.filter((w) => !STOP.has(w)).length ? all0.filter((w) => !STOP.has(w)) : all0).map(stem))];
   const qf = flat(query);
   if (!q.length) return [];
+  // strict (naming one record): every word; three words or more: at least two, or the list is noise
+  const need = strict ? q.length : q.length >= 3 ? 2 : 1;
   const scored = index.records
     .filter((r) => !kind || r.kind === kind)
     .map((r) => {
       const names = [r.name, r.id, ...(r.aliases ?? [])];
-      const head = words([...names, r.vendor ?? ""].join(" "));
-      const all = new Set([...head, ...words(`${r.kind} ${r.sub ?? ""} ${r.summary}`)]);
+      const head = words([...names, r.vendor ?? ""].join(" ")).map(stem);
+      const body = new Set(words(`${r.kind} ${(r.sub ?? "").replace(/_/g, " ")} ${r.summary}`).map(stem));
+      const terms = new Set(words(r.terms ?? "").map(stem));
       const flats = names.map(flat);
-      if (!q.every((w) => all.has(w) || head.some((h) => h.startsWith(w)) || flats.some((f) => f.includes(w)))) return null;
       let score = 0;
+      let hit = 0;
+      for (const w of q) {
+        const s = head.includes(w) ? 10 : head.some((h) => h.startsWith(w)) ? 6 : flats.some((f) => f.includes(w)) ? 4 : body.has(w) ? 3 : terms.has(w) ? 2 : 0;
+        if (s) hit++;
+        score += s;
+      }
+      if (hit < Math.min(need, q.length)) return null;
       if (flats.includes(qf)) score += 100;
-      else if (flats.some((f) => f.includes(qf))) score += 40;
-      for (const w of q) score += head.includes(w) ? 10 : head.some((h) => h.startsWith(w)) ? 6 : flats.some((f) => f.includes(w)) ? 4 : 1;
+      else if (qf.length > 2 && flats.some((f) => f.includes(qf))) score += 40;
       // whole records before vendors and parts, when the words fit both equally
       score += r.kind === "vendor" || r.kind === "part" ? 0 : 1;
-      return { r, score };
+      return { r, score, hit };
     })
-    .filter((x): x is { r: IndexEntry; score: number } => !!x)
-    .sort((a, b) => b.score - a.score || a.r.name.localeCompare(b.r.name));
+    .filter((x): x is { r: IndexEntry; score: number; hit: number } => !!x)
+    // covering more of the question comes first, then where the words hit (name before summary)
+    .sort((a, b) => b.hit - a.hit || b.score - a.score || a.r.name.localeCompare(b.r.name));
   return scored.slice(0, limit).map((x) => x.r);
 };
 
@@ -69,7 +85,7 @@ export const resolve = (index: Index, ref: string, kind?: Kind): IndexEntry => {
   if (byName) return byName;
   // a name two records share ("G1": Unitree's and Galbot's) is a question, not an answer
   const same = pool.filter((r) => flat(r.name).endsWith(f) || r.id.toLowerCase().endsWith(`/${lower}`));
-  const hits = search(index, s, kind, 5);
+  const hits = search(index, s, kind, 5, true);
   if (same.length === 1) return same[0];
   if (!same.length && hits.length === 1) return hits[0];
   const options = same.length ? same.slice(0, 8) : hits;

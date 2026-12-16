@@ -30,7 +30,7 @@ export type Kind = "robot" | "actuator" | "hand" | "driver" | "teleop" | "part" 
 /** one record another points to */
 export type Ref = { kind: Kind; id: string; name: string; url: string; json: string; via?: string; count?: number };
 /** one line of the index: enough to find a record and decide whether to fetch it */
-export type IndexEntry = { kind: Kind; sub?: string; id: string; name: string; vendor?: string; aliases?: string[]; summary: string; url: string; json: string };
+export type IndexEntry = { kind: Kind; sub?: string; id: string; name: string; vendor?: string; aliases?: string[]; summary: string; url: string; json: string; terms?: string };
 export type RecordDoc = IndexEntry & {
   license: typeof LICENSE;
   cite: string;
@@ -301,7 +301,21 @@ export const records = (): RecordDoc[] =>
     ...vendors.map(vendorDoc),
   ]);
 
-export const indexEntry = ({ kind, sub, id, name, vendor, aliases, summary, url, json }: RecordDoc): IndexEntry => ({ kind, sub, id, name, vendor, aliases: aliases?.length ? aliases : undefined, summary, url, json });
+// search-only words from a record's own fields (MCP search): the kinds and labels of its sensors and parts, and its
+// spec names without the unit ("tactile_sensors" -> tactile sensors), so "tactile hand" finds hands with tactile sensing
+const UNIT = /^(mm|cm|m|g|kg|n|nm|w|v|a|deg|s|rpm|hz|mah|wh|usd|pct|ms|kgcm|mps|gbps|tops|nm_per_a|deg_s|rad_s)$/;
+const termsOf = (record: Record<string, unknown>): string | undefined => {
+  const out = new Set<string>();
+  const add = (s: unknown) => typeof s === "string" && s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !UNIT.test(w)).forEach((w) => out.add(w));
+  for (const k of ["sensors", "chips", "parts", "models", "software"]) {
+    const v = record[k];
+    if (Array.isArray(v)) for (const x of v) if (x && typeof x === "object") { add((x as Record<string, unknown>).kind); add((x as Record<string, unknown>).label); }
+  }
+  const specs = record.specs;
+  if (specs && typeof specs === "object") for (const k of Object.keys(specs)) add(k.replace(/_/g, " "));
+  return out.size ? [...out].sort().join(" ") : undefined;
+};
+export const indexEntry = ({ kind, sub, id, name, vendor, aliases, summary, url, json, record }: RecordDoc): IndexEntry => ({ kind, sub, id, name, vendor, aliases: aliases?.length ? aliases : undefined, summary, url, json, terms: termsOf(record as Record<string, unknown>) });
 
 /** the index's own address and the guides' */
 export const RECORDS_JSON = "/records.json";
