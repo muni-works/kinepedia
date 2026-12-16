@@ -39,7 +39,23 @@ specs:
       stated_unit: kg
       quote: Payload 1.5kg (without gripper, 70% reach recommended)
       conditions:
-        note: without gripper, 70% reach recommended
+        note: "Basis: rated, without gripper, 70% reach recommended."
+  reach_mm:
+    - value: 767
+      kind: claimed
+      source: seeedstudio_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: Reach 767mm 607mm(without gripper)
+      conditions:
+        note: With gripper; 607 mm without.
+  repeatability_mm:
+    - value: 0.2
+      kind: claimed
+      source: seeedstudio_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: With ±0.2 mm repeatability and stable actuation, the B601 is suited for precise tasks in challenging or unsafe environments.
   mass_kg:
     - value: 4.7
       kind: claimed
@@ -47,6 +63,14 @@ specs:
       vendor_term: Weight
       stated_unit: kg
       quote: Weight about 4.7kg
+    - value: 4.5
+      kind: claimed
+      source: github_com_readme
+      vendor_term: Weight
+      stated_unit: kg
+      quote: "| Weight | **≈ 4.5 kg** | ≈ 6.7 kg |"
+      conditions:
+        note: The project README; the product page says about 4.7 kg.
 prices:
   - amount: 1599
     currency: USD

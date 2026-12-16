@@ -1,0 +1,88 @@
+schema_version: 0
+id: arx/r5
+vendor: ARX
+model: R5
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: roboticscenter_ai
+  quote: ARX R5 $8,300.00 Backorder
+sources:
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/arx-r5
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  dof:
+    - value: 6
+      kind: claimed
+      source: roboticscenter_ai
+      vendor_term: DoF
+      stated_unit: count
+      quote: "ARX R5: 6-DoF force-controlled robotic arm for research and imitation learning"
+      conditions:
+        note: The reseller's wording; ARX publishes no spec table for the R5.
+prices:
+  - amount: 8300
+    currency: USD
+    source: roboticscenter_ai
+    quote: ARX R5 $8,300.00 Backorder
+    seller: Robotics Center (roboticscenter.ai)
+    availability: backorder
+    note: U.S. shipping estimated at $1,012.25 extra.
+documents:
+  - kind: model
+    title: ARX_Model/R5/R5a (URDF package)
+    url: https://github.com/ARXroboticsX/ARX_Model/tree/master/R5/R5a/urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: R5 gripper-1.STEP
+    url: https://raw.githubusercontent.com/ARXroboticsX/ARX_Model/master/R5/gripper-1.STEP
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: R5 gripper-2.STEP
+    url: https://raw.githubusercontent.com/ARXroboticsX/ARX_Model/master/R5/gripper-2.STEP
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: r5底座 (base).STEP
+    url: https://raw.githubusercontent.com/ARXroboticsX/ARX_Model/master/R5/r5%E5%BA%95%E5%BA%A7.STEP
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: r5末端 (end flange).STEP
+    url: https://raw.githubusercontent.com/ARXroboticsX/ARX_Model/master/R5/r5%E6%9C%AB%E7%AB%AF.STEP
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: manual
+    title: 01-python-单臂R5-SDK.pdf
+    url: https://github.com/ARXroboticsX/R5/blob/master/00-readme/01-python-%E5%8D%95%E8%87%82R5-SDK.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: manual
+    title: 00-配置CAN手册.pdf (CAN setup manual)
+    url: https://github.com/ARXroboticsX/R5/blob/master/00-readme/00-%E9%85%8D%E7%BD%AECAN%E6%89%8B%E5%86%8C.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: manual
+    title: 02-ROS1-单臂R5-SDK.pdf
+    url: https://github.com/ARXroboticsX/R5/blob/master/00-readme/02-ROS1-%E5%8D%95%E8%87%82R5-SDK.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: manual
+    title: 03-ROS2-单臂R5-SDK.pdf
+    url: https://github.com/ARXroboticsX/R5/blob/master/00-readme/03-ROS2-%E5%8D%95%E8%87%82R5-SDK.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16

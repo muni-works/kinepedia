@@ -40,6 +40,24 @@ specs:
       vendor_term: Rated payload
       stated_unit: kg
       quote: Degrees of freedom 7 Rated payload 3 kg Maximum reach 855 mm
+      conditions:
+        note: 'Basis: rated ("Rated payload").'
+  reach_mm:
+    - value: 855
+      kind: claimed
+      source: franka_de
+      vendor_term: Maximum reach
+      stated_unit: mm
+      quote: Degrees of freedom 7 Rated payload 3 kg Maximum reach 855 mm
+  repeatability_mm:
+    - value: 0.1
+      kind: claimed
+      source: franka_de
+      vendor_term: Position repeatability
+      stated_unit: mm
+      quote: Position repeatability ³ <+/- 0.1 mm (ISO 9283)
+      conditions:
+        note: Given as under ±0.1 mm, per ISO 9283.
   mass_kg:
     - value: 18.3
       kind: claimed

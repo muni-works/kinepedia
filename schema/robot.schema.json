@@ -102,7 +102,15 @@
         },
         "payload_kg": {
           "$ref": "#/definitions/claims",
-          "description": "Rated payload"
+          "description": "Rated payload. For arms, put the basis the vendor gives (rated, max, at full reach, at 70% reach, without gripper…) in conditions.note"
+        },
+        "reach_mm": {
+          "$ref": "#/definitions/claims",
+          "description": "Arms: maximum reach, centre of the base to the flange (or tool point, as the vendor says; put which in conditions.note)"
+        },
+        "repeatability_mm": {
+          "$ref": "#/definitions/claims",
+          "description": "Arms: pose repeatability, the ± figure as a positive number"
         },
         "walking_speed_m_s": {
           "$ref": "#/definitions/claims",

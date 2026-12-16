@@ -229,6 +229,7 @@ export const ZH: Record<string, string> = {
   Mass: "质量",
   Joints: "关节",
   Payload: "负载",
+  Reach: "臂展",
   "Run time": "续航时间",
   "Peak joint torque": "关节峰值扭矩",
   "Degrees of freedom": "自由度",

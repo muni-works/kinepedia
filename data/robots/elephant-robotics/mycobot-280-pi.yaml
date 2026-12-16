@@ -1,0 +1,104 @@
+schema_version: 0
+id: elephant-robotics/mycobot-280-pi
+vendor: Elephant Robotics
+model: myCobot 280 Pi
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: shop_elephantrobotics_com
+  quote: $799.00
+sources:
+  elephantrobotics_com:
+    url: https://www.elephantrobotics.com/mycobot-280-pi-2023-specifications/
+    type: vendor
+    retrieved: 2026-12-16
+  shop_elephantrobotics_com:
+    url: https://shop.elephantrobotics.com/products/mycobot-pi-worlds-smallest-and-lightest-six-axis-collaborative-robot
+    type: vendor
+    retrieved: 2026-12-16
+  americas_shop_elephantrobotics_com:
+    url: https://americas.shop.elephantrobotics.com/products/mycobot-280-pi-worlds-smallest-and-lightest-six-axis-collaborative-robot
+    type: vendor
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 280
+      kind: claimed
+      source: elephantrobotics_com
+      vendor_term: Working Radius（mm）
+      stated_unit: mm
+      quote: "280"
+      conditions:
+        note: 'Shop page also: "Compact six-axis robotic arm with 280mm working radius, 250g payload."'
+  payload_kg:
+    - value: 0.25
+      kind: claimed
+      source: elephantrobotics_com
+      vendor_term: Payload（g）
+      stated_unit: g
+      quote: "250"
+      conditions:
+        note: Basis not stated (plain "Payload").
+  mass_kg:
+    - value: 0.86
+      kind: claimed
+      source: elephantrobotics_com
+      vendor_term: Weight（g）
+      stated_unit: g
+      quote: "860"
+  dof:
+    - value: 6
+      kind: claimed
+      source: shop_elephantrobotics_com
+      vendor_term: DOF
+      quote: Elephant Robotics myCobot 280 Raspberry Pi 2023 - 6 DOF Collaborative Robotic Arm
+  repeatability_mm:
+    - value: 0.5
+      kind: claimed
+      source: elephantrobotics_com
+      vendor_term: Positioning Accuracy（mm）
+      stated_unit: mm
+      quote: ± 0.5
+      conditions:
+        note: Elephant's term is "Positioning Accuracy".
+prices:
+  - amount: 799
+    currency: USD
+    source: shop_elephantrobotics_com
+    quote: $799.00
+    seller: Elephant Robotics official shop (international store, excl. Americas)
+    availability: unknown
+    note: Package "myCobot 280 PI 2023" (arm only; base/gripper bundles are separate variants). "+ Shipping and any applicable taxes and tarrifs."
+  - amount: 759
+    currency: USD
+    source: americas_shop_elephantrobotics_com
+    quote: $759.00 USD
+    seller: Elephant Robotics official Americas store
+    availability: unknown
+    note: Sale price; regular $799.
+documents:
+  - kind: model
+    title: myCobot 280 PI 3D model (STEP)
+    url: https://download.elephantrobotics.com/Product_3d_files/myCobot_280_PI_230708.STEP
+    format: other
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: myCobot 280 Atom 2D drawing (PDF)
+    url: https://download.elephantrobotics.com/Product_3d_files/230918/myCobot_280_Atom_230918.PDF
+    format: other
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: myCobot 280PI Base 2D drawing (PDF)
+    url: https://download-elephantrobotics.oss-cn-shenzhen.aliyuncs.com/Product_3d_files/myArm300/280pi%E5%BA%95%E5%BA%A7-2d%E5%9B%BE%E7%BA%B8.pdf
+    format: other
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: myCobot 280 Pi brochure (PDF)
+    url: https://download-elephantrobotics.oss-cn-shenzhen.aliyuncs.com/Product_software/myCobot/brochure/myCobot280Pi-brochure-2023031.pdf
+    format: other
+    publisher: vendor
+    retrieved: 2026-12-16

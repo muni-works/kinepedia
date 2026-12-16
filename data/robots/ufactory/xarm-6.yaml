@@ -32,6 +32,24 @@ specs:
       vendor_term: payload
       stated_unit: kg
       quote: With 6 degrees of freedom, a 5 kg payload, and 700 mm reach
+      conditions:
+        note: Basis not stated (plain "Payload").
+  reach_mm:
+    - value: 700
+      kind: claimed
+      source: ufactory_cc
+      vendor_term: Reach
+      stated_unit: mm
+      quote: Payload 5 kg Reach 700 mm Weight 12.5 kg
+  repeatability_mm:
+    - value: 0.1
+      kind: claimed
+      source: ufactory_cc
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: Payload / Reach 5 kg / 700 mm Repeatability / Degrees of freedom ±0.1 mm / 6 Maximum TCP speed / Weight 1 m / s / 12.5 kg
+      conditions:
+        note: From the page's comparison table, the 5 kg / 700 mm row.
   mass_kg:
     - value: 12.5
       kind: claimed

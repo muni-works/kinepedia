@@ -39,7 +39,7 @@ specs:
       stated_unit: kg
       quote: Payload 2.5kg （Rated load） 5kg（Maximum load）
       conditions:
-        note: rated
+        note: "Basis: rated 2.5 kg; maximum 5 kg."
     - value: 5
       kind: claimed
       source: seeedstudio_com
@@ -48,6 +48,22 @@ specs:
       quote: Payload 2.5kg （Rated load） 5kg（Maximum load）
       conditions:
         note: maximum
+  reach_mm:
+    - value: 754.7
+      kind: claimed
+      source: seeedstudio_com
+      vendor_term: Reach
+      stated_unit: mm
+      quote: Reach 754.7mm 587.5mm(without gripper)
+      conditions:
+        note: With gripper; 587.5 mm without.
+  repeatability_mm:
+    - value: 0.1
+      kind: claimed
+      source: seeedstudio_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: Featuring a 2.5 kg rated payload and ±0.1 mm repeatability
   mass_kg:
     - value: 6.7
       kind: claimed

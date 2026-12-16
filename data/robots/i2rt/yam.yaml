@@ -25,6 +25,10 @@ sources:
     url: https://doc.i2rt.com/products/yam
     type: vendor
     retrieved: 2026-12-07
+  i2rt_com:
+    url: https://i2rt.com/products/yam-6-dof-arm
+    type: vendor
+    retrieved: 2026-12-16
 specs:
   payload_kg:
     - value: 2
@@ -33,6 +37,17 @@ specs:
       vendor_term: Nominal Payload
       stated_unit: kg
       quote: "Nominal Payload: 2 kg"
+      conditions:
+        note: 'Basis: nominal ("Nominal Payload"); no further condition given.'
+  reach_mm:
+    - value: 750
+      kind: claimed
+      source: i2rt_com
+      vendor_term: Max. workspace range
+      stated_unit: mm
+      quote: "Specification Gripper Throw: 95 mm Nominal Payload: 2 kg Max. workspace range: 750 mm Arm weight (including gripper): 5.02 kg"
+      conditions:
+        note: i2rt's store page; Robotics Center's spec card says 780 mm.
   mass_kg:
     - value: 5.02
       kind: claimed

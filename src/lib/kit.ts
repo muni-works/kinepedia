@@ -56,13 +56,15 @@ export const ROBOT_SPECS: Record<string, SpecLabel> = {
   mass_kg: { label: "Mass", unit: "kg" },
   dof: { label: "Degrees of freedom", unit: "" },
   payload_kg: { label: "Payload", unit: "kg" },
+  reach_mm: { label: "Reach", unit: "mm" },
+  repeatability_mm: { label: "Repeatability", unit: "mm" },
   walking_speed_m_s: { label: "Walking speed", unit: "m/s" },
   battery_wh: { label: "Battery", unit: "Wh" },
   runtime_h: { label: "Run time", unit: "h" },
   peak_joint_torque_nm: { label: "Peak joint torque", unit: "N·m" },
 };
 export const ROBOT_SPEC_GROUPS: { title: string; keys: string[] }[] = [
-  { title: "Size and mass", keys: ["height_mm", "mass_kg", "dof", "payload_kg"] },
+  { title: "Size and mass", keys: ["height_mm", "mass_kg", "dof", "payload_kg", "reach_mm", "repeatability_mm"] },
   { title: "Performance", keys: ["walking_speed_m_s", "peak_joint_torque_nm", "battery_wh", "runtime_h"] },
 ];
 

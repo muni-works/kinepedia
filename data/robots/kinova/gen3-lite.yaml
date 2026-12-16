@@ -1,0 +1,121 @@
+schema_version: 0
+id: kinova/gen3-lite
+vendor: Kinova
+model: Gen3 lite
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: robotshop_com
+  quote: "Price: 14424.01 USD"
+sources:
+  kinovarobotics_com:
+    url: https://www.kinovarobotics.com/product/gen3-lite-robots
+    type: vendor
+    retrieved: 2026-12-16
+  robotshop_com:
+    url: https://www.robotshop.com/products/gen3-lite-6-dof-educational-professional-robot-arm-05kg-payload
+    type: reseller
+    retrieved: 2026-12-16
+  generationrobots_com:
+    url: https://www.generationrobots.com/en/404171-bras-robotique-gen-3-lite-kinova.html
+    type: reseller
+    retrieved: 2026-12-16
+  eu_robotshop_com:
+    url: https://eu.robotshop.com/products/mybotshop-kinova-gen3-lite
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 760
+      kind: claimed
+      source: kinovarobotics_com
+      vendor_term: Maximum reach
+      stated_unit: mm
+      quote: Maximum reach | 760 mm
+  payload_kg:
+    - value: 0.5
+      kind: claimed
+      source: kinovarobotics_com
+      vendor_term: Payload (mid-range continuous)
+      stated_unit: kg
+      quote: Payload (mid-range continuous) | 0.5 kg / 1.1 lbs
+      conditions:
+        note: "Basis: continuous, mid-range. Kinova's user guide gives 600 g mid-range and 500 g full-range continuous."
+  mass_kg:
+    - value: 5.4
+      kind: claimed
+      source: kinovarobotics_com
+      vendor_term: Total weight
+      stated_unit: kg
+      quote: Total weight | 5.4 kg / 12 lbs
+  dof:
+    - value: 6
+      kind: claimed
+      source: kinovarobotics_com
+      vendor_term: Degrees of freedom
+      quote: Degrees of freedom | 6 DOF
+prices:
+  - amount: 14424.01
+    currency: USD
+    source: robotshop_com
+    quote: "Price: 14424.01 USD"
+    seller: RobotShop (US)
+    availability: unknown
+  - amount: 18720
+    currency: EUR
+    source: generationrobots_com
+    quote: From €18,720.00 VAT incl. €15,600.00 VAT excl.
+    seller: Generation Robots
+    availability: unknown
+    note: Starting price, VAT included; gripper package sold separately.
+  - amount: 17590.98
+    currency: EUR
+    source: eu_robotshop_com
+    quote: 17590.98 EUR
+    seller: RobotShop EU (MyBotShop listing)
+    availability: unknown
+documents:
+  - kind: datasheet
+    title: Gen3 Lite Technical Sheet
+    url: https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3-Lite_2024_EN_2024-07-11-171759_yykn.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: manual
+    title: Gen3 Lite User Guide r4.0
+    url: https://www.kinovarobotics.com/resource/gen3-lite-user-guide
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: manual
+    title: Kinova Gen3 lite robot User guide
+    url: https://docs.clearpathrobotics.com/assets/files/clearpath_robotics_022586-TDS2-e371286ff4ca19bcebd345a43380ef0f.pdf
+    format: pdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: Gen3 lite CAD model
+    url: https://www.kinovarobotics.com/resource/gen3-lite-cad-model
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: Gen3_lite_R01.STEP.zip
+    url: https://artifactory.kinovaapps.com/ui/api/v1/download?repoKey=generic-documentation-public&path=Documentation%2FGen3%20lite%2FCAD%20%26%20Drawings%2FGen3_lite_R01.STEP.zip
+    format: step
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: Gen3 lite URDF
+    url: https://www.kinovarobotics.com/resource/gen3-lite-urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-16
+  - kind: model
+    title: ros_kortex kortex_description/arms/gen3_lite
+    url: https://github.com/Kinovarobotics/ros_kortex/tree/kinetic-devel/kortex_description/arms/gen3_lite
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-16
+notes: Six-axis arm with a two-finger gripper, made for teaching and research. Kinova publishes no repeatability figure.

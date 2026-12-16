@@ -1,0 +1,67 @@
+schema_version: 0
+id: dobot/mg400
+vendor: DOBOT
+model: MG400
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: robotshop_com
+  quote: "Price: 3780.00 USD"
+sources:
+  dobot_robots_com:
+    url: https://www.dobot-robots.com/products/desktop-four-axis/mg400.html
+    type: vendor
+    retrieved: 2026-12-16
+  robotshop_com:
+    url: https://www.robotshop.com/products/dobot-mg400-robotic-arm
+    type: reseller
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 440
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Working Radius
+      stated_unit: mm
+      quote: Working Radius 440 mm
+  payload_kg:
+    - value: 0.5
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Payload
+      stated_unit: g
+      quote: Payload 500 g (Max. 750 g)
+      conditions:
+        note: 'Basis: rated 500 g; maximum 750 g ("Max. 750 g").'
+  mass_kg:
+    - value: 8
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Installation Desktop Weight 8 kg Base Size 190 mm × 190 mm
+      conditions:
+        note: The controller is built into the base.
+  dof:
+    - value: 4
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Number of Axes
+      stated_unit: count
+      quote: Number of Axes 4
+  repeatability_mm:
+    - value: 0.05
+      kind: claimed
+      source: dobot_robots_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: Repeatability ±0.05 mm
+prices:
+  - amount: 3780
+    currency: USD
+    source: robotshop_com
+    quote: "Price: 3780.00 USD"
+    seller: RobotShop (US)
+    availability: in_stock
+notes: Four-axis desktop arm.

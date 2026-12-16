@@ -1,0 +1,62 @@
+schema_version: 0
+id: igus/rebel-6-axis
+vendor: igus
+model: ReBeL 6-axis
+variant: null
+type: arm
+availability:
+  status: on_sale
+  source: igus_com
+  quote: '"price":"7499.00","priceCurrency":"USD"'
+sources:
+  igus_com:
+    url: https://www.igus.com/product/21465?C=US&L=en
+    type: vendor
+    retrieved: 2026-12-16
+specs:
+  reach_mm:
+    - value: 664
+      kind: claimed
+      source: igus_com
+      vendor_term: Maximum reach
+      stated_unit: mm
+      quote: "Maximum reach: 664 mm"
+      conditions:
+        note: Maximum; igus gives 400 mm as the nominal reach.
+  payload_kg:
+    - value: 2
+      kind: claimed
+      source: igus_com
+      vendor_term: Maximum payload
+      stated_unit: kg
+      quote: "Maximum payload: 2 kg"
+      conditions:
+        note: 'Basis: maximum ("Maximum payload").'
+  mass_kg:
+    - value: 8.2
+      kind: claimed
+      source: igus_com
+      vendor_term: weight
+      stated_unit: kg
+      quote: Lightest cobot on the market at just 8.2kg
+  dof:
+    - value: 6
+      kind: claimed
+      source: igus_com
+      vendor_term: axes
+      quote: ReBeL® robot with six axes
+  repeatability_mm:
+    - value: 1
+      kind: claimed
+      source: igus_com
+      vendor_term: Repeatability
+      stated_unit: mm
+      quote: "Repeatability: ±1 mm"
+prices:
+  - amount: 7499
+    currency: USD
+    source: igus_com
+    quote: '"price":"7499.00","priceCurrency":"USD"'
+    seller: igus (igus SE & Co. KG, US web shop)
+    availability: unknown
+    note: Arm with integrated controller, power supply, emergency stop and software; from the page's structured data. Delivery on request.
