@@ -43,6 +43,8 @@ export const ZH: Record<string, string> = {
   "How to contribute ↗": "如何参与贡献 ↗",
   "Data CC BY-SA 4.0 · code MIT": "数据 CC BY-SA 4.0 · 代码 MIT",
   "Affiliate links": "联盟链接",
+  "For AI assistants (MCP, JSON)": "供 AI 助手使用（MCP、JSON）",
+  "Papers": "论文",
 
   // ---------- home ----------
   "{n} robots": "{n} 款机器人",
