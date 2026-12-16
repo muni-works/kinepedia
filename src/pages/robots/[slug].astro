@@ -35,6 +35,8 @@ import { robotPhoto } from "../../lib/robot-photos";
 import { handById, handName } from "../../lib/hands";
 import { teleopDriving, fullName as teleopName, TELEOP_TYPE } from "../../lib/teleop";
 import { teleopHref } from "../../lib/routes";
+import { t } from "../../lib/i18n";
+import { vendorLocal } from "../../lib/names";
 
 export function getStaticPaths() {
   return robots.map((r) => ({ params: { slug: r.slug }, props: { robot: r } }));
@@ -46,6 +48,8 @@ const rec = robot.record!;
 const photo = robotPhoto(robot.slug);
 const plate = plateOf(robot.slug);
 const vendorName = shortVendor(rec.vendor);
+// on a zh page, a maker with a Chinese name on record goes by both (lib/names)
+const vendorShown = vendorLocal(robot.vendor!, rec.vendor);
 
 // key specs: the board's set, the muted dot where a value is not on record
 const spec = (key: string) => {
@@ -71,7 +75,7 @@ const sheet = rec.specs ? datasheet(rec, { specs: ROBOT_SPECS, groups: ROBOT_SPE
 const sellers = listings(rec).map((l) => ({
   title: l.seller,
   href: l.url,
-  meta: [l.kind, l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  meta: [t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
   source: l.n,
   sponsored: l.sponsored,
@@ -112,6 +116,7 @@ const nearRows: Row[] = near.map((r) => {
   };
 });
 const typeWord = rec.type === "other" ? null : `${TYPE_LABEL[rec.type]}s`;
+const allLink = typeWord ? t(`All ${typeWord} →`) : t("All robots →");
 
 // a robot published to be built gets the list of what to buy
 const toBuild = rec.availability.status === "open_source" && (robot.uses.length > 0 || !!rec.actuators?.length);
@@ -148,15 +153,15 @@ const robotLd = {
 <Base
   section="robots"
   edit={path}
-  crumbs={[{ label: "Robots", href: ROBOTS }, { label: vendorName, href: vendorHref(robot.vendor!) }, robot.name]}
-  title={`${rec.vendor} ${robot.name}: price, specs and actuators`}
+  crumbs={[{ label: t("Robots"), href: ROBOTS }, { label: vendorLocal(robot.vendor!, vendorName), href: vendorHref(robot.vendor!) }, robot.name]}
+  title={t("{vendor} {name}: price, specs and actuators", { vendor: rec.vendor, name: robot.name })}
   description={description}
  
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(robotLd)} />
 
   <ProductTop
-    vendor={{ name: rec.vendor, href: vendorHref(robot.vendor!) }}
+    vendor={{ name: vendorShown, href: vendorHref(robot.vendor!) }}
     title={rec.model}
     variant={rec.variant}
     chips={chips}
@@ -172,9 +177,9 @@ const robotLd = {
     <Watch slot="watch" target={`robot:${robot.slug}`} label={`${vendorName} ${robot.name}`} align="left" />
   </ProductTop>
 
-  <nav class="contents" aria-label="On this page">
-    <span class="k-lbl">On this page</span>
-    {contents.map((c) => <a href={`#${c.id}`}>{c.label}</a>)}
+  <nav class="contents" aria-label={t("On this page")}>
+    <span class="k-lbl">{t("On this page")}</span>
+    {contents.map((c) => <a href={`#${c.id}`}>{t(c.label)}</a>)}
   </nav>
 
   <Section title="Datasheet" id="datasheet" link={manual ? { label: `${manual.kind === "manual" ? "User manual" : "Datasheet"} ↗`, href: manual.url } : undefined} />
@@ -182,10 +187,10 @@ const robotLd = {
     {
       rec.actuators?.length ? (
         <div class="k-panel">
-          <div class="k-bar">Joints and actuators</div>
+          <div class="k-bar">{t("Joints and actuators")}</div>
           {rec.actuators.map((x) => {
             const j = joints.find((y) => (y.id ?? y.label) === (x.actuator ?? x.label));
-            const t = j?.actuator ? topTorque(j.actuator) : null;
+            const tq = j?.actuator ? topTorque(j.actuator) : null;
             const n = Object.keys(rec.sources).indexOf(x.source) + 1;
             return (
               <div class="k-dr">
@@ -198,10 +203,10 @@ const robotLd = {
                   ) : (
                     x.label
                   )}
-                  {t && <small> {roundText(t.value)} N·m</small>}
+                  {tq && <small> {roundText(tq.value)} N·m</small>}
                   {n > 0 && (
                     <sup>
-                      <a href={`#source-${n}`} aria-label={`source ${n}`}>
+                      <a href={`#source-${n}`} aria-label={t("source {n}", { n })}>
                         {n}
                       </a>
                     </sup>
@@ -216,7 +221,7 @@ const robotLd = {
     {
       rec.hands?.length ? (
         <div class="k-panel" id="hands">
-          <div class="k-bar">Hands</div>
+          <div class="k-bar">{t("Hands")}</div>
           {rec.hands.map((x) => {
             const hand = x.hand ? handById(x.hand) : undefined;
             return (
@@ -233,7 +238,7 @@ const robotLd = {
                 </span>
                 <span class="k-dv">
                   <a class="k-a fit" href={x.url} rel="noopener" title={`“${x.quote}”`}>
-                    {x.fit === "standard" ? "standard" : "option"}
+                    {t(x.fit === "standard" ? "standard" : "option")}
                   </a>
                   {x.price && (
                     <small>
@@ -241,7 +246,7 @@ const robotLd = {
                       <a href={x.price.url} rel="noopener" title={x.price.note ?? `“${x.price.quote}”`}>
                         {money(x.price.amount, x.price.currency)}
                       </a>
-                      {x.price.basis === "add_on" ? " extra" : x.price.basis === "robot_with_hand" ? " with robot" : ""}
+                      {x.price.basis === "add_on" ? t(" extra") : x.price.basis === "robot_with_hand" ? t(" with robot") : ""}
                     </small>
                   )}
                 </span>
@@ -257,10 +262,10 @@ const robotLd = {
     {
       drivenBy.length > 0 && (
         <div class="k-panel">
-          <div class="k-bar">Driven by</div>
+          <div class="k-bar">{t("Driven by")}</div>
           {drivenBy.map((d) => (
             <div class="k-dr">
-              <span>{d.meta}</span>
+              <span>{t(d.meta)}</span>
               <span class="k-dv">
                 <a class="k-a" href={d.href} data-card={d.href} style="text-decoration: none">
                   {d.title}
@@ -272,7 +277,7 @@ const robotLd = {
       )
     }
   </Datasheet>
-  {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && !rec.actuators?.length && !onBoard && <p class="k-lbl">No specs on record yet.</p>}
+  {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && !rec.actuators?.length && !onBoard && <p class="k-lbl">{t("No specs on record yet.")}</p>}
 
   {toBuild && <BuildList robot={robot} />}
 
@@ -288,12 +293,12 @@ const robotLd = {
   {
     (plate || joints.length > 0) && (
       <>
-        <Section title={`Inside the ${robot.name}`} id="inside" note={plate ? `drawn from ${plate.source.holder}'s published model` : undefined} />
+        <Section title={t("Inside the {name}", { name: robot.name })} id="inside" note={plate ? t("drawn from {holder}'s published model", { holder: plate.source.holder }) : undefined} />
         {plate && (
           <section class="k-panel inside">
             <div class="k-bar">
               {plate.source.path.split("/").at(-1)}
-              <span class="k-bar-note">drag to turn · hover a joint</span>
+              <span class="k-bar-note">{t("drag to turn · hover a joint")}</span>
             </div>
             <Plate robot={robot} bare />
           </section>
@@ -334,7 +339,7 @@ const robotLd = {
           />
         </div>
         <p class="all">
-          <a href={ROBOTS}>{typeWord ? `All ${typeWord} →` : "All robots →"}</a>
+          <a href={ROBOTS}>{allLink}</a>
         </p>
       </>
     )

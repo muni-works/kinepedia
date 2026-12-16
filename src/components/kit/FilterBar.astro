@@ -24,6 +24,7 @@
 //   page      with `page`, only the first N matching rows are shown and a "show more" line under the table
 //             adds N at a time; any filter or sort change starts again at N. ids and shown still mean every match
 import type { Facet, SortOption } from "../../lib/kit";
+import { t, valueWords } from "../../lib/i18n";
 
 interface Props {
   /** the id of the table to filter */
@@ -40,12 +41,18 @@ interface Props {
   /** show this many matching rows at a time, with "show more" under the table; leave out to show them all */
   page?: number;
 }
-const { for: target, noun, placeholder, facets = [], sorts = [], sort, page } = Astro.props;
-const config = { target, noun, facets, sorts, sort: sort ?? null, page: page ?? null };
+const { for: target, placeholder, sort, page } = Astro.props;
+// labels in the page's edition; the script fills the count and the choices from these templates
+const noun = t(Astro.props.noun);
+const facets = (Astro.props.facets ?? []).map((f) => ({ ...f, label: t(f.label), ...(f.kind === "set" && f.options && { options: f.options.map((o) => ({ ...o, label: t(o.label) })) }) }));
+const sorts = (Astro.props.sorts ?? []).map((s) => ({ ...s, label: t(s.label) }));
+// the count is a whole phrase per noun ("{total} robots"): a measure word goes with the noun in Chinese
+const words = { count: t(`{shown} of {total} ${Astro.props.noun}`), total: t(`{total} ${Astro.props.noun}`), page: t("{limit} of {shown} shown"), more: t("Show {n} more"), values: valueWords() };
+const config = { target, noun, facets, sorts, sort: sort ?? null, page: page ?? null, words };
 ---
 
 <div class="k-fb" data-kit-filter={JSON.stringify(config)}>
-  {placeholder !== undefined && <input class="k-in" type="search" aria-label="Filter by name" placeholder={placeholder} data-q />}
+  {placeholder !== undefined && <input class="k-in" type="search" aria-label={t("Filter by name")} placeholder={placeholder && t(placeholder)} data-q />}
   {
     facets.map((f) => (
       <span class="k-fb-facet" data-facet={f.key}>
@@ -55,23 +62,23 @@ const config = { target, noun, facets, sorts, sort: sort ?? null, page: page ?? 
         <div class="k-fb-menu" role="group" aria-label={f.label} hidden>
           {f.kind === "range" && (
             <div class="k-fb-range">
-              <input class="k-in" type="number" inputmode="decimal" step={f.step ?? "any"} placeholder="min" aria-label={`${f.label}, at least`} data-min />
-              <span>to</span>
-              <input class="k-in" type="number" inputmode="decimal" step={f.step ?? "any"} placeholder="max" aria-label={`${f.label}, at most`} data-max />
-              {f.unit && <span>{f.unit}</span>}
+              <input class="k-in" type="number" inputmode="decimal" step={f.step ?? "any"} placeholder={t("min")} aria-label={t("{label}, at least", { label: f.label })} data-min />
+              <span>{t("to")}</span>
+              <input class="k-in" type="number" inputmode="decimal" step={f.step ?? "any"} placeholder={t("max")} aria-label={t("{label}, at most", { label: f.label })} data-max />
+              {f.unit && <span>{t(f.unit)}</span>}
             </div>
           )}
         </div>
       </span>
     ))
   }
-  <button type="button" class="k-fb-clear" data-clear hidden>clear</button>
+  <button type="button" class="k-fb-clear" data-clear hidden>{t("clear")}</button>
   <span class="k-fb-count" data-count aria-live="polite"></span>
   {
     sorts.length > 0 && (
       <label>
-        sort{" "}
-        <select class="k-sel" data-sort aria-label="Sort by">
+        {t("sort")}{" "}
+        <select class="k-sel" data-sort aria-label={t("Sort by")}>
           {sorts.flatMap((s) => {
             const dirs = s.first === "asc" ? ["asc", "desc"] : ["desc", "asc"];
             return dirs.map((d) => (
@@ -88,7 +95,9 @@ const config = { target, noun, facets, sorts, sort: sort ?? null, page: page ?? 
 
 <script>
   type Facet = { key: string; label: string; kind: "set" | "range"; unit?: string; options?: { value: string; label: string }[] };
-  type Config = { target: string; noun: string; facets: Facet[]; sorts: { key: string; first?: string }[]; sort: { key: string; dir: "asc" | "desc" } | null; page: number | null };
+  type Config = { target: string; noun: string; facets: Facet[]; sorts: { key: string; first?: string }[]; sort: { key: string; dir: "asc" | "desc" } | null; page: number | null; words: { count: string; total: string; page: string; more: string; values: Record<string, string> } };
+  // a template from the page's edition: "{shown} of {total} {noun}"
+  const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
   type Range = { min?: number; max?: number };
 
   document.querySelectorAll<HTMLElement>("[data-kit-filter]").forEach((bar) => {
@@ -136,7 +145,7 @@ const config = { target, noun, facets, sorts, sort: sort ?? null, page: page ?? 
       if (f.kind === "set") {
         const counts = new Map<string, number>();
         rows.forEach((r) => vals(r, f.key).forEach((v) => counts.set(v, (counts.get(v) ?? 0) + 1)));
-        const options = f.options ?? [...counts.keys()].sort((a, b) => (counts.get(b)! - counts.get(a)!) || a.localeCompare(b)).map((v) => ({ value: v, label: v }));
+        const options = f.options ?? [...counts.keys()].sort((a, b) => (counts.get(b)! - counts.get(a)!) || a.localeCompare(b)).map((v) => ({ value: v, label: cfg.words.values[v] ?? v }));
         options.forEach((o) => {
           const label = document.createElement("label");
           const box = document.createElement("input");
@@ -269,10 +278,10 @@ const config = { target, noun, facets, sorts, sort: sort ?? null, page: page ?? 
       clear.hidden = !active;
       if (more) {
         more.hidden = shown <= limit;
-        moreText.textContent = `${limit} of ${shown} shown`;
-        moreBtn.textContent = `Show ${Math.min(cfg.page!, shown - limit)} more`;
+        moreText.textContent = fill(cfg.words.page, { limit, shown });
+        moreBtn.textContent = fill(cfg.words.more, { n: Math.min(cfg.page!, shown - limit) });
       }
-      count.textContent = active ? `${shown} of ${rows.length} ${cfg.noun}` : `${rows.length} ${cfg.noun}`;
+      count.textContent = fill(active ? cfg.words.count : cfg.words.total, { shown, total: rows.length, noun: cfg.noun });
       const filters: Record<string, string[] | Range> = {};
       sets.forEach((v, k) => (filters[k] = [...v]));
       ranges.forEach((v, k) => (filters[k] = { ...v }));

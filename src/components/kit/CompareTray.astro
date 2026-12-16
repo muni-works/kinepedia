@@ -7,6 +7,7 @@
 // For actuators, drivers and one hand it also offers "Add to a build": the parts bill with the picks in it.
 //   <DataTable id="actuators" compare … />
 //   <CompareTray for="actuators" />
+import { t } from "../../lib/i18n";
 import { BUILD, compareDriversHref, compareHandsHref, compareHref, compareRobotsHref } from "../../lib/routes";
 
 interface Props {
@@ -24,9 +25,9 @@ const max = 4;
 <div class="k-tray" data-kit-tray={target} data-max={max} data-href={base} data-kind={kind} hidden>
   <span data-tray-count></span>
   <span class="k-tray-names" data-tray-names></span>
-  <button type="button" class="k-tray-clear" data-tray-clear>clear</button>
-  {kind !== "robot" && <a class="k-tray-build" href={BUILD} data-tray-build>Add to a build</a>}
-  <a class="k-tray-go" href={base} data-tray-go>Compare →</a>
+  <button type="button" class="k-tray-clear" data-tray-clear>{t("clear")}</button>
+  {kind !== "robot" && <a class="k-tray-build" href={BUILD} data-tray-build>{t("Add to a build")}</a>}
+  <a class="k-tray-go" href={base} data-tray-go>{t("Compare →")}</a>
 </div>
 
 <script>

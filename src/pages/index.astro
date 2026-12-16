@@ -8,9 +8,10 @@ import Shelves from "../components/home/Shelves.astro";
 import { actuators } from "../lib/data";
 import { robots } from "../lib/robots";
 import { SITE } from "../lib/site";
+import { t } from "../lib/i18n";
 ---
 
-<Base home title={SITE.name} description={`${SITE.name}: ${robots.length} robots and ${actuators.length} actuators, compared, with a source for every value.`}>
+<Base home title={SITE.name} description={t("{site}: {robots} robots and {actuators} actuators, compared, with a source for every value.", { site: SITE.name, robots: robots.length, actuators: actuators.length })}>
   <Hero />
   <Shelves />
 </Base>

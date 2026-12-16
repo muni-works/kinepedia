@@ -28,6 +28,8 @@ import Datasheet from "../../../components/kit/Datasheet.astro";
 import DataTable from "../../../components/kit/DataTable.astro";
 import models from "../../../data/models.json";
 import images from "../../../data/images.json";
+import { t } from "../../../lib/i18n";
+import { vendorLocal } from "../../../lib/names";
 
 export function getStaticPaths() {
   return actuators.map((a) => {
@@ -67,7 +69,7 @@ const summary = actuatorSummary(a, uses.map((u) => u.robot));
 const sellers = listings(a).map((l) => ({
   title: l.seller,
   href: l.url,
-  meta: [l.kind, l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  meta: [t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
   source: l.n,
   sponsored: l.sponsored,
@@ -122,14 +124,14 @@ const path = `data/actuators/${a.id}.yaml`;
   section="actuators"
  
   edit={path}
-  crumbs={[{ label: "Actuators", href: ACTUATORS }, { label: shortVendor(a.vendor), href: vendorHref(slug) }, a.model]}
+  crumbs={[{ label: t("Actuators"), href: ACTUATORS }, { label: vendorLocal(slug, shortVendor(a.vendor)), href: vendorHref(slug) }, a.model]}
   title={name}
   description={summary}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
 
   <ProductTop
-    vendor={{ name: a.vendor, href: vendorHref(slug) }}
+    vendor={{ name: vendorLocal(slug, a.vendor), href: vendorHref(slug) }}
     title={a.model}
     variant={a.variant}
     chips={tagsOf(a).map((t) => ({ label: t.label, title: t.title }))}
@@ -154,7 +156,7 @@ const path = `data/actuators/${a.id}.yaml`;
     {
       uses.length > 0 && (
         <div class="k-panel">
-          <div class="k-bar">Used in</div>
+          <div class="k-bar">{t("Used in")}</div>
           {uses.map((u) => (
             <div class="k-dr">
               <span>{u.href ? <a class="k-a" href={u.href} style="text-decoration: none">{u.robot}</a> : u.robot}</span>
@@ -167,7 +169,7 @@ const path = `data/actuators/${a.id}.yaml`;
     {
       inHands.length > 0 && (
         <div class="k-panel">
-          <div class="k-bar">Used in hands</div>
+          <div class="k-bar">{t("Used in hands")}</div>
           {inHands.map((h) => (
             <div class="k-dr">
               <span>
@@ -180,7 +182,7 @@ const path = `data/actuators/${a.id}.yaml`;
       )
     }
   </Datasheet>
-  {sheet.length === 0 && sellers.length === 0 && !a.cad?.length && <p class="k-lbl">No specs on record yet.</p>}
+  {sheet.length === 0 && sellers.length === 0 && !a.cad?.length && <p class="k-lbl">{t("No specs on record yet.")}</p>}
 
   {
     nearRows.length > 1 && (

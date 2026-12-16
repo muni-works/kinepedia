@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "npm run thumbs && astro dev",
     "thumbs": "node scripts/thumbs.mjs",
-    "build": "npm run validate && npm run thumbs && astro build",
+    "build": "npm run validate && npm run thumbs && astro build && npm run check-zh",
+    "check-zh": "tsx scripts/check-zh.ts",
     "preview": "astro preview",
     "validate": "tsx scripts/validate.ts",
     "typecheck": "tsc && tsc -p worker",

@@ -66,7 +66,7 @@ const host = (u: string) => {
   }
 };
 const LIST_LABEL: Record<string, string> = { actuators: "Actuator", chips: "Chip", sensors: "Sensor", models: "Model", software: "Software", used_in: "Used in", hands: "Hand", drives: "Drives", tracking: "Tracking", haptics: "Haptics", connectivity: "Connectivity", "facts.product_lines": "Product line", prices: "Price", stock: "Stock" };
-const FACT_LABEL: Record<string, string> = { availability: "Availability", transmission: "Drive", driver: "Driver", drive: "Drive", interfaces: "Bus", control: "Control", feedback: "Feedback", motors: "Motors", open_source: "Open source", "facts.legal_name": "Legal name", "facts.parent": "Parent", "facts.headquarters": "Headquarters", "facts.founded": "Founded" };
+const FACT_LABEL: Record<string, string> = { availability: "Availability", transmission: "Drive", driver: "Driver", drive: "Drive", interfaces: "Bus", control: "Control", feedback: "Feedback", motors: "Motors", open_source: "Open source", "facts.name_zh": "Chinese name", "facts.legal_name": "Legal name", "facts.parent": "Parent", "facts.headquarters": "Headquarters", "facts.founded": "Founded" };
 
 /** the group a path belongs to, for the table's filter: spec, price, stock, … */
 export const fieldGroup = (path?: string) => {

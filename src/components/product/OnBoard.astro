@@ -6,6 +6,7 @@
 // "quotes" switch prints them all (<Section quotes="on-board-rows">). An entry with options is a
 // choice the buyer makes: each option links to its part. Panels with nothing on record are left out.
 //   <OnBoard record={rec} />
+import { t } from "../../lib/i18n";
 import type { RobotRecord, RobotPart } from "../../lib/data";
 import { partHref } from "../../lib/routes";
 
@@ -37,7 +38,7 @@ const groups = (
       <div class="k-sheet" id="on-board-rows">
         {groups.map(([title, rows]) => (
           <div class="k-panel">
-            <div class="k-bar">{title}</div>
+            <div class="k-bar">{t(title)}</div>
             {rows!.map((x) => {
               const n = keys.indexOf(x.source) + 1;
               return (
@@ -46,7 +47,7 @@ const groups = (
                     {x.options ? (
                       x.options.map((o, i) => (
                         <>
-                          {i > 0 && <small> or </small>}
+                          {i > 0 && <small> {t("or")} </small>}
                           <a class="k-a" href={partHref(o.part)} style="text-decoration: none">
                             {o.label}
                           </a>
@@ -59,21 +60,21 @@ const groups = (
                     ) : (
                       x.label
                     )}
-                    {x.options && <small class="mk">choose one</small>}
+                    {x.options && <small class="mk">{t("choose one")}</small>}
                     {x.maker && <small class="mk"> {x.maker}</small>}
                     {x.where && <small class="wh">{x.where}</small>}
                     <blockquote class="k-quote">
                       “{x.quote}”
                       {n > 0 && (
                         <small>
-                          <a class="k-a" href={`#source-${n}`}>source {n}</a>
+                          <a class="k-a" href={`#source-${n}`}>{t("source {n}", { n })}</a>
                           {hostOf(x.source) && ` · ${hostOf(x.source)}`}
                         </small>
                       )}
                     </blockquote>
                   </span>
                   <span class="k-dv">
-                    <button type="button" class="k-ref" aria-expanded="false" aria-label={n > 0 ? `source ${n}: show its words` : "show the source's words"}>
+                    <button type="button" class="k-ref" aria-expanded="false" aria-label={n > 0 ? t("source {n}: show its words", { n }) : t("show the source's words")}>
                       {n > 0 ? n : "“"}
                     </button>
                   </span>

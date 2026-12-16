@@ -5,6 +5,7 @@ import addFormats from "ajv-formats";
 import { parse } from "yaml";
 import { checkGraphText } from "./graph-text.js";
 import { isMakerFile, withMaker } from "../src/lib/graph-merge.js";
+import { ZH } from "../src/lib/i18n/zh.js";
 
 const root = resolve(import.meta.dirname, "..");
 const dataDir = resolve(process.argv[2] ?? join(root, "data", "actuators"));
@@ -540,4 +541,19 @@ events.forEach(({ at, e }, i) => {
 });
 if (historyFiles.length) console.log(`${events.length - historyErrors}/${events.length} change log events valid`);
 
-if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || handFailures > 0 || teleopFailures > 0 || driverFailures > 0 || graphFailures > 0 || historyErrors > 0) process.exit(1);
+// the zh catalog (src/lib/i18n/zh.ts): a translation carries the same {placeholders} as its English key
+// and no figure of its own, so a zh page can only show the figures the English page shows. The built
+// pages are compared too, after the build (scripts/check-zh.ts).
+let catalogErrors = 0;
+const holes = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join(" ");
+const figures = (s: string) => (s.replace(/\{\w+\}/g, "").match(/\d+(?:[.,]\d+)*/g) ?? []).sort().join(" ");
+for (const [en, zh] of Object.entries(ZH)) {
+  const why = holes(en) !== holes(zh) ? `placeholders differ (${holes(en) || "none"} → ${holes(zh) || "none"})` : figures(en) !== figures(zh) ? `figures differ (${figures(en) || "none"} → ${figures(zh) || "none"})` : null;
+  if (why) {
+    catalogErrors++;
+    console.error(`src/lib/i18n/zh.ts: "${en}": ${why}`);
+  }
+}
+console.log(`${Object.keys(ZH).length - catalogErrors}/${Object.keys(ZH).length} zh catalog entries valid`);
+
+if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || handFailures > 0 || teleopFailures > 0 || driverFailures > 0 || graphFailures > 0 || historyErrors > 0 || catalogErrors > 0) process.exit(1);

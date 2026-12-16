@@ -14,6 +14,7 @@ import { TERMS } from "./glossary";
 import { driverOfActuator } from "./drivers";
 import plates from "../data/plates.json";
 import type { PlateLink } from "./plate";
+import { isZh, t } from "./i18n";
 
 export const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
@@ -34,7 +35,7 @@ export const priceBlock = (rec: Priced) => {
   const p = lowestPrice(rec.prices);
   if (!p) return null;
   const s = rec.sources[p.source];
-  return { amount: money(p.amount, p.currency), note: [p.seller ?? host(s.url), `listed ${s.retrieved}`].join(" · ") };
+  return { amount: money(p.amount, p.currency), note: [p.seller ?? host(s.url), t("listed {date}", { date: s.retrieved })].join(" · ") };
 };
 
 /** configurations of one product sold side by side (storage, colour, kit), shown under the big price:
@@ -78,10 +79,10 @@ export const storeLink = (rec: Priced & { id?: string }, vendor: string): Store 
   const own = lowestPrice((rec.prices ?? []).filter((p) => rec.sources[p.source]?.type === "vendor" && onVendorSite(rec, rec.sources[p.source].url)));
   if (own) {
     const { href, sponsored } = affiliateLink(shopHref(rec.sources[own.source].url));
-    return { label: `Buy at the ${shortVendor(vendor)} store ↗`, href, sponsored, others: all.length - 1 };
+    return { label: t("Buy at the {vendor} store ↗", { vendor: shortVendor(vendor) }), href, sponsored, others: all.length - 1 };
   }
   const best = all.find((l) => l.kind === "reseller" && BUYABLE.has(l.availability));
-  return best ? { label: `Buy at ${best.seller} ↗`, href: best.url, sponsored: best.sponsored, via: "reseller", others: all.length - 1 } : null;
+  return best ? { label: t("Buy at {seller} ↗", { seller: best.seller }), href: best.url, sponsored: best.sponsored, via: t("reseller"), others: all.length - 1 } : null;
 };
 
 /** quick links beside the buy button: the maker's page for it, then its papers */
@@ -162,7 +163,7 @@ const versionsOf = <R extends Versioned>(me: R, all: R[], href: (r: R) => string
   if (unpriced) sib.sort(byVariant);
   return sib.map((r) => {
     const p = lowestPrice(r.prices);
-    return { label: `${r.model}${r.variant ? ` ${r.variant}` : ""}`, href: href(r), price: p ? money(p.amount, p.currency) : null, stock: p?.availability ? STOCK[p.availability] : "", current: r === me };
+    return { label: `${r.model}${r.variant ? ` ${r.variant}` : ""}`, href: href(r), price: p ? money(p.amount, p.currency) : null, stock: p?.availability ? t(STOCK[p.availability]) : "", current: r === me };
   });
 };
 export const actuatorVersions = (a: Actuator) => versionsOf(a, actuators, (r) => actuatorHref(r.id));
@@ -184,7 +185,7 @@ export const sourceList = (sources: Record<string, Source>): SourceItem[] =>
     const page = (s as Source & { page?: string }).page;
     const href = page ?? s.url;
     const label = href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-    return { n: i + 1, href, label, meta: [s.type, s.extraction === "image" && "read from an image", `read ${s.retrieved}`].filter(Boolean).join(" · "), image: page ? s.url : undefined };
+    return { n: i + 1, href, label, meta: [t(s.type), s.extraction === "image" && t("read from an image"), t("read {date}", { date: s.retrieved })].filter(Boolean).join(" · "), image: page ? s.url : undefined };
   });
 
 // ---------- datasheet extras ----------
@@ -227,14 +228,14 @@ export const robotDownloads = (rec: RobotRecord): Download[] =>
   (rec.documents ?? []).map((d) => ({
     title: d.title,
     href: d.url,
-    meta: [d.kind, FORMAT[d.format], d.publisher === "third_party" && "third party", d.login_required && "sign-in", host(d.url)].filter(Boolean).join(" · "),
+    meta: [t(d.kind), FORMAT[d.format], d.publisher === "third_party" && t("third party"), d.login_required && t("sign-in"), host(d.url)].filter(Boolean).join(" · "),
   }));
 
 export const actuatorDownloads = (a: Actuator): Download[] =>
   (a.cad ?? []).map((m) => ({
-    title: `${m.format === "other" ? "3D" : m.format.toUpperCase()} model`,
+    title: t("{format} model", { format: m.format === "other" ? "3D" : m.format.toUpperCase() }),
     href: m.url,
-    meta: [m.container && m.container !== "page" && `in ${m.container}`, m.size, m.publisher !== "vendor" && "third party", m.login_required && "sign-in", host(m.url)].filter(Boolean).join(" · "),
+    meta: [m.container && m.container !== "page" && t("in {container}", { container: m.container }), m.size, m.publisher !== "vendor" && t("third party"), m.login_required && t("sign-in"), host(m.url)].filter(Boolean).join(" · "),
   }));
 
 // ---------- a robot's joint actuators ----------
@@ -389,8 +390,9 @@ export const densityRank = (a: Actuator) => {
   const me = torqueDensity(a)?.value;
   if (me === undefined) return undefined;
   const rank = actuators.filter((x) => (torqueDensity(x)?.value ?? -1) > me).length + 1;
-  if (rank === 1) return "highest on record";
+  if (rank === 1) return isZh() ? "记录中最高" : "highest on record";
   if (rank > 10) return undefined;
+  if (isZh()) return `记录中第 ${rank} 高`;
   const suffix = rank % 100 >= 11 && rank % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[rank % 10] ?? "th";
   return `${rank}${suffix} highest on record`;
 };

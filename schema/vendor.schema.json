@@ -15,6 +15,10 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "name_zh": {
+          "description": "The name the maker goes by in Chinese (宇树科技 for Unitree): the short trade name, not the legal name, as the maker's own Chinese pages print it. The zh edition shows it beside the Latin name.",
+          "$ref": "#/definitions/claims"
+        },
         "legal_name": { "$ref": "#/definitions/claims" },
         "parent": { "$ref": "#/definitions/claims" },
         "headquarters": { "$ref": "#/definitions/claims" },

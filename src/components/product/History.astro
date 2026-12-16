@@ -3,6 +3,7 @@
 // Nothing is drawn while the log has nothing to say beyond the record being added. Only the
 // latest few are listed; the link opens the change log filtered to this record, where all of them are.
 //   <History kind="robot" id={rec.id} />
+import { t } from "../../lib/i18n";
 import Section from "../kit/Section.astro";
 import DataTable from "../kit/DataTable.astro";
 import { hasHistory, historyOf, fieldLabel, valueText, sourceOf, TYPE_LABEL, type Kind } from "../../lib/changes";
@@ -29,8 +30,9 @@ const rows: Row[] = show
         id: String(i),
         cells: {
           date: e.date,
-          type: TYPE_LABEL[e.type],
-          field: fieldLabel(kind, e.path),
+          type: t(TYPE_LABEL[e.type]),
+          // "Price · store.com": the word translates, the store is a name
+          field: fieldLabel(kind, e.path).split(" · ").map((w, i) => (i ? w : t(w))).join(" · "),
           was: valueText(kind, e.path, e.old),
           now: valueText(kind, e.path, e.new),
           source: src ? { text: `${host} ↗`, href: src, title: src } : null,

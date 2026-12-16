@@ -4,6 +4,7 @@
 // so the two always match. Without an id (an actuator a source names that isn't in the database
 // yet) it shows the source's name for it and says there is no record yet.
 //   <ActuatorPreview id="robotis/mx-106t-2-0" label="MX-106T" where="legs, 6 per leg" />
+import { t } from "../lib/i18n";
 import { actuators } from "../lib/data";
 import { cardData } from "../lib/card";
 import { TAG_ICON } from "../lib/tags";
@@ -27,14 +28,14 @@ const d = a && cardData(a);
   a && d ? (
     <a class="k-pv" href={actuatorHref(a.id)}>
       <div class="k-pv-bar">{`${d.vendor} ${d.model}${d.variant ? ` ${d.variant}` : ""}`}</div>
-      <div class="k-pv-stage">{d.photo ? <img class="k-pv-photo" src={d.photo} alt="" loading="lazy" /> : <p class="k-pv-status">no photo published</p>}</div>
+      <div class="k-pv-stage">{d.photo ? <img class="k-pv-photo" src={d.photo} alt="" loading="lazy" /> : <p class="k-pv-status">{t("no photo published")}</p>}</div>
       <dl class="k-pv-specs">
         {d.specs.map((s) => (
           <div>
-            <dt>{s.k}</dt>
+            <dt>{t(s.k)}</dt>
             <dd>
               {s.v ? s.v : <span class="k-z" style="display: inline">·</span>}
-              {s.v && s.u && <small>{s.u}</small>}
+              {s.v && s.u && <small>{t(s.u)}</small>}
             </dd>
           </div>
         ))}
@@ -42,21 +43,21 @@ const d = a && cardData(a);
       {where && <div class="k-pv-note">{where}</div>}
       <div class="k-pv-foot">
         <ul class="k-pv-tags">
-          {d.tags.map((t) => (
+          {d.tags.map((tag) => (
             <li class="chip">
-              <svg viewBox="0 0 12 12" aria-hidden="true" set:html={TAG_ICON[t.kind as keyof typeof TAG_ICON] ?? ""} />
-              {t.label}
+              <svg viewBox="0 0 12 12" aria-hidden="true" set:html={TAG_ICON[tag.kind as keyof typeof TAG_ICON] ?? ""} />
+              {t(tag.label)}
             </li>
           ))}
         </ul>
-        <span class="k-pv-go">open →</span>
+        <span class="k-pv-go">{t("open →")}</span>
       </div>
     </a>
   ) : (
     <div class="k-pv">
       <div class="k-pv-bar">{label}</div>
       <div class="k-pv-note">
-        {where ? `${where} · ` : ""}no record yet · <a class="k-a" href={editHref("data/actuators")} rel="noopener">add one ↗</a>
+        {where ? `${where} · ` : ""}{t("no record yet")} · <a class="k-a" href={editHref("data/actuators")} rel="noopener">{t("add one ↗")}</a>
       </div>
     </div>
   )

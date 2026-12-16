@@ -3,6 +3,7 @@
 // peak torque and speed, and where the source puts it. Used for the callouts on a robot's plate.
 // Without an id (an actuator a source names that isn't in the database yet) it shows
 // the source's name for it and says there is no record yet.
+import { t as tt } from "../lib/i18n";
 import { actuators } from "../lib/data";
 import { actuatorTile } from "../lib/kit";
 import { editHref } from "../lib/wiki";
@@ -38,7 +39,7 @@ const t = a && actuatorTile(a, { note: where });
     <div class="k-card actuator-card" {...rest}>
       <div class="k-card-bar">{label}</div>
       <div class="k-card-note alone">
-        {where ? `${where} · ` : ""}no record yet · <a class="k-a" href={editHref("data/actuators")} rel="noopener">add one ↗</a>
+        {where ? `${where} · ` : ""}{tt("no record yet")} · <a class="k-a" href={editHref("data/actuators")} rel="noopener">{tt("add one ↗")}</a>
       </div>
     </div>
   )

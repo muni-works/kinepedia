@@ -2,6 +2,7 @@
 // A hand-built datasheet panel for what is not a spec: downloads (documents, CAD) and where to
 // buy (each listing with its price and source number). Sits in the Datasheet's slot so it flows
 // in the same columns.
+import { t } from "../../lib/i18n";
 import { DISCLOSURE, storeRel } from "../../lib/affiliate";
 interface Props {
   title: string;
@@ -16,7 +17,7 @@ const { title, id, rows } = Astro.props;
 {
   rows.length > 0 && (
     <div class="k-panel" id={id}>
-      <div class="k-bar">{title}</div>
+      <div class="k-bar">{t(title)}</div>
       {rows.map((r) => (
         <div class="k-dr link-row">
           <span>
@@ -24,8 +25,8 @@ const { title, id, rows } = Astro.props;
               {r.title}
             </a>
             {r.sponsored && (
-              <a class="paid" href={DISCLOSURE} title="We earn a commission if you buy through this link">
-                paid link
+              <a class="paid" href={DISCLOSURE} title={t("We earn a commission if you buy through this link")}>
+                {t("paid link")}
               </a>
             )}
             {r.meta && r.value && <span class="sub">{r.meta}</span>}
@@ -34,7 +35,7 @@ const { title, id, rows } = Astro.props;
             {r.value ?? <span class="meta">{r.meta} ↓</span>}
             {r.source !== undefined && (
               <sup>
-                <a href={`#source-${r.source}`} aria-label={`source ${r.source}`}>
+                <a href={`#source-${r.source}`} aria-label={t("source {n}", { n: r.source })}>
                   {r.source}
                 </a>
               </sup>

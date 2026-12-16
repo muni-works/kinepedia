@@ -14,6 +14,7 @@ import { published } from "../lib/topics";
 import { TERMS } from "../lib/glossary";
 import { suppliers } from "../lib/suppliers";
 import { SUPPLIERS, supplierHref } from "../lib/routes";
+import { hasZh, zhPath } from "../lib/editions";
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
@@ -47,8 +48,13 @@ export const GET: APIRoute = ({ site }) => {
     ...parts.map((x) => partHref(x.id)),
     ...teleop.map((t) => teleopHref(t.id)),
   ];
-  const urls = paths.map((p) => `  <url><loc>${new URL(p, site).href}</loc></url>`).join("\n");
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, {
+  // a page with a zh copy lists both, each naming the other (hreflang), and the zh copy is listed too
+  const url = (p: string) => new URL(p, site).href;
+  const alternates = (p: string) => (hasZh(p) ? `<xhtml:link rel="alternate" hreflang="en" href="${url(p)}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${url(zhPath(p))}"/>` : "");
+  const urls = [...paths, ...paths.filter(hasZh).map(zhPath)]
+    .map((p) => `  <url><loc>${url(p)}</loc>${alternates(p.replace(/^\/zh\//, "/"))}</url>`)
+    .join("\n");
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`, {
     headers: { "content-type": "application/xml" },
   });
 };
