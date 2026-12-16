@@ -1,0 +1,81 @@
+schema_version: 0
+id: ubtech/walker-s1
+vendor: UBTECH
+model: Walker S1
+variant: null
+type: humanoid
+availability:
+  status: on_sale
+  source: robotsasia_com
+  quote: "SKU: UBTECH-Walker-S1 US$37,500.00"
+sources:
+  robotsasia_com:
+    url: https://www.robotsasia.com/UBTECH-Walker-S1-Industrial-Humanoid-Robot.htm
+    type: reseller
+    retrieved: 2026-12-16
+  analyticsindiamag_com:
+    url: https://analyticsindiamag.com/ai-features/ubtechs-walker-s1-leaves-teslas-optimus-feeling-a-little-shy-and-insecure/
+    type: independent
+    retrieved: 2026-12-16
+  m_huanqiu_com:
+    url: https://m.huanqiu.com/article/4MU2ivtQ2GT
+    type: independent
+    retrieved: 2026-12-16
+  heise_de:
+    url: https://heise.de/-10257836
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1720
+      kind: claimed
+      source: analyticsindiamag_com
+      vendor_term: stands tall
+      stated_unit: cm
+      quote: It stands tall at 172 cm and weighs 76 kg, with a payload capacity of 15 kg
+      conditions:
+        note: standing height
+    - value: 1720
+      kind: claimed
+      source: m_huanqiu_com
+      vendor_term: standing
+      stated_unit: m
+      quote: Standing 1.72 meters tall in sleek silver shells, humanoid robots now execute precision tasks
+      conditions:
+        note: standing height (People's Daily on the Zeekr Walker S1 fleet)
+  mass_kg:
+    - value: 76
+      kind: claimed
+      source: analyticsindiamag_com
+      vendor_term: weighs
+      stated_unit: kg
+      quote: It stands tall at 172 cm and weighs 76 kg
+      conditions:
+        note: whole robot
+  payload_kg:
+    - value: 15
+      kind: claimed
+      source: analyticsindiamag_com
+      vendor_term: payload capacity
+      stated_unit: kg
+      quote: weighs 76 kg, with a payload capacity of 15 kg
+      conditions:
+        note: payload, how measured not stated
+  dof:
+    - value: 41
+      kind: claimed
+      source: heise_de
+      vendor_term: degrees of freedom
+      stated_unit: count
+      quote: The Walker S1 humanoid robot has 41 degrees of freedom
+      conditions:
+        note: whole body; hand inclusion not stated
+prices:
+  - amount: 37500
+    currency: USD
+    source: robotsasia_com
+    quote: "SKU: UBTECH-Walker-S1 US$37,500.00"
+    seller: Robots Asia (Canada Satellite)
+    availability: in_stock
+    note: reseller listing with free shipping ('in stock'); the page also says 'availability subject to availability'. Single satellite-store source; the Walker S2 record skipped such stores as not credible, the Booster T1 record uses Canada Satellite
+notes: UBTECH's 2024 industrial humanoid, trained in BYD, Zeekr, Foxconn and other car plants; Jiemian reported over 500 pre-orders and large-scale delivery from Q2 2025. UBTECH's own S1 page shows its specifications only as images, so height, mass and payload come from press (Analytics India Magazine, People's Daily) and DoF from heise. A Canada Satellite-family reseller (robotsasia.com) lists it at US$37,500 in stock; that is the only price found and the record's only reseller source. Runtime (2 h) and walking speed (3 km/h) appear only on aggregator catalogues, so they were left out. Superseded by the Walker S2.

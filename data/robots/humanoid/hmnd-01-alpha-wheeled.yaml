@@ -1,0 +1,74 @@
+schema_version: 0
+id: humanoid/hmnd-01-alpha-wheeled
+vendor: Humanoid
+model: HMND 01
+variant: Alpha Wheeled
+type: humanoid
+availability:
+  status: announced
+  source: thehumanoid_ai
+  quote: Introducing Alpha Wheeled, a next-gen humanoid robot
+sources:
+  thehumanoid_ai:
+    url: https://thehumanoid.ai/hmnd-01-alpha-wheeled/
+    type: vendor
+    retrieved: 2026-12-16
+  thehumanoid_ai_2:
+    url: https://thehumanoid.ai/
+    type: vendor
+    retrieved: 2026-12-16
+specs:
+  mass_kg:
+    - value: 300
+      kind: claimed
+      source: thehumanoid_ai
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 300 kg Height 220 cm Degrees of Freedom 29
+      conditions:
+        note: whole robot including the wheeled base
+  height_mm:
+    - value: 2200
+      kind: claimed
+      source: thehumanoid_ai
+      vendor_term: Height
+      stated_unit: cm
+      quote: Weight 300 kg Height 220 cm Degrees of Freedom 29
+      conditions:
+        note: whole robot including the wheeled base
+  dof:
+    - value: 29
+      kind: claimed
+      source: thehumanoid_ai
+      vendor_term: Degrees of Freedom
+      stated_unit: count
+      quote: Weight 300 kg Height 220 cm Degrees of Freedom 29
+      conditions:
+        note: "excludes end effectors: the home page's Alpha Wheeled block says '29 excl. end factors'; the optional 5-finger hand adds 12 DoF and the parallel gripper adds 1"
+    - value: 29
+      kind: claimed
+      source: thehumanoid_ai_2
+      vendor_term: Degrees of Freedom
+      stated_unit: count
+      quote: Degrees of Freedom 29 excl. end factors
+      conditions:
+        note: excludes end effectors ('end factors' is the vendor's wording)
+  runtime_h:
+    - value: 4
+      kind: claimed
+      source: thehumanoid_ai
+      vendor_term: Avg Run Time
+      stated_unit: h
+      quote: Avg Run Time 4 hr Payload 15 kg
+      conditions:
+        note: average runtime
+  payload_kg:
+    - value: 15
+      kind: claimed
+      source: thehumanoid_ai
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Avg Run Time 4 hr Payload 15 kg
+      conditions:
+        note: conditions not stated
+notes: "Wheeled-base version of HMND 01 from UK startup Humanoid (SKL Robotics Ltd). Offered through an early-access request form, with no public price or order page; Forbes reports 34,000 pre-orders, but that is press, not a vendor listing. Its 2 m/s 'Max Speed' (7.2 km/h for the omnidirectional base) is a driving speed, so it is not recorded as walking speed. Battery Wh and joint torque were not published. Not to be confused with the original HMND 01 shown in February 2025 (heise: 1.75 m, 70 kg, 41 DoF), an earlier design that is not recorded here."

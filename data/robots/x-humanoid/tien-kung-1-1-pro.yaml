@@ -1,0 +1,48 @@
+schema_version: 0
+id: x-humanoid/tien-kung-1-1-pro
+vendor: X-Humanoid
+model: Tien Kung
+variant: 1.1 Pro
+type: humanoid
+availability:
+  status: announced
+  source: m_bjnews_com_cn
+  quote: 展示了“天工”系列的最新版本“天工1.1PRO”和“天工1.2 MAX”
+sources:
+  m_bjnews_com_cn:
+    url: https://m.bjnews.com.cn/detail/1724333287129195.html
+    type: independent
+    retrieved: 2026-12-16
+  news_bjd_com_cn:
+    url: https://news.bjd.com.cn/2026/02/11/11577796.shtml
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1630
+      kind: claimed
+      source: m_bjnews_com_cn
+      vendor_term: 身高
+      stated_unit: cm
+      quote: “天工1.1 PRO”拥有完整的手臂功能，身高163厘米，体重56公斤
+      conditions:
+        note: standing height
+  mass_kg:
+    - value: 56
+      kind: claimed
+      source: m_bjnews_com_cn
+      vendor_term: 体重
+      stated_unit: kg
+      quote: “天工1.1 PRO”拥有完整的手臂功能，身高163厘米，体重56公斤
+      conditions:
+        note: whole robot
+  dof:
+    - value: 42
+      kind: claimed
+      source: news_bjd_com_cn
+      vendor_term: 自由度
+      stated_unit: count
+      quote: “天工1.1 PRO”与“天工1.2 MAX”亮相，自由度提升至42个
+      conditions:
+        note: whole body; the source gives 42 for 1.1 Pro and 1.2 Max together
+notes: "Second Tien Kung version, shown at the World Robot Conference in August 2024: the 1.0 body with full arms. The 42 DoF figure is stated for 1.1 Pro and 1.2 Max together. In October 2024 the center said it was supplying over a hundred Tien Kung robots to partners, but no price or public order route was found."

@@ -1,0 +1,159 @@
+schema_version: 0
+id: fourier/gr-1
+vendor: Fourier
+model: GR-1
+variant: null
+type: humanoid
+availability:
+  status: preorder
+  source: techeblog_com
+  quote: The Fourier GR-1 humanoid robot has officially went into mass production and can be pre-ordered now
+sources:
+  techeblog_com:
+    url: https://www.techeblog.com/fourier-gr-1-humanoid-robot-production-pre-sale/
+    type: independent
+    retrieved: 2026-12-16
+  support_old_fftai_com:
+    url: https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR1/GR-1_Introduction/
+    type: vendor
+    retrieved: 2026-12-16
+  yicaiglobal_com:
+    url: https://yicaiglobal.com/news/20230706-04-chinas-fourier-intelligence-debuts-general-purpose-humanoid-robot-at-world-ai-conference
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1650
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Dimensions
+      stated_unit: mm
+      quote: Dimensions 1650x524x325mm
+    - value: 1650
+      kind: claimed
+      source: yicaiglobal_com
+      vendor_term: tall
+      stated_unit: m
+      quote: The GR-1 is 1.65 meters tall, weighs 55 kilograms and has 40 degrees of freedom all over its body
+      conditions:
+        note: as unveiled at WAIC, July 2023
+  mass_kg:
+    - value: 52
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Net Weight
+      stated_unit: kg
+      quote: Net Weight 52kg
+    - value: 55
+      kind: claimed
+      source: yicaiglobal_com
+      vendor_term: weighs
+      stated_unit: kg
+      quote: The GR-1 is 1.65 meters tall, weighs 55 kilograms and has 40 degrees of freedom all over its body
+      conditions:
+        note: as unveiled at WAIC, July 2023
+  dof:
+    - value: 44
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: degrees of freedom
+      stated_unit: degrees of freedom
+      quote: with up to 44 degrees of freedom throughout the body and a maximum joint peak torque of 230N·m
+      conditions:
+        note: up to 44, with 6-DOF dexterous hands (head 3, waist 3, arms 7x2, legs 6x2, hands 6x2)
+    - value: 40
+      kind: claimed
+      source: yicaiglobal_com
+      vendor_term: degrees of freedom
+      stated_unit: degrees of freedom
+      quote: The GR-1 is 1.65 meters tall, weighs 55 kilograms and has 40 degrees of freedom all over its body
+      conditions:
+        note: as unveiled at WAIC, July 2023
+  payload_kg:
+    - value: 3
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Single Hand Payload
+      stated_unit: kg
+      quote: Single Hand Payload 3kg
+      conditions:
+        note: per hand
+  walking_speed_m_s:
+    - value: 1.39
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Walking Speed
+      stated_unit: km/h
+      quote: Walking Speed 5km/h
+  battery_wh:
+    - value: 483
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Battery Capacity
+      stated_unit: Wh
+      quote: Battery Capacity 483Wh
+  runtime_h:
+    - value: 1
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Endurance Time
+      stated_unit: min
+      quote: Endurance Time 60min
+      conditions:
+        note: endurance time; the same table gives 45 min for walking
+    - value: 0.75
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: Walking Endurance Time
+      stated_unit: min
+      quote: Walking Endurance Time 45min
+      conditions:
+        note: walking
+  peak_joint_torque_nm:
+    - value: 230
+      kind: claimed
+      source: support_old_fftai_com
+      vendor_term: maximum joint peak torque
+      stated_unit: N·m
+      quote: with up to 44 degrees of freedom throughout the body and a maximum joint peak torque of 230N·m
+documents:
+  - kind: manual
+    title: About GR-1
+    url: https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR1/GR-1_Introduction/
+    format: html
+    publisher: vendor
+    retrieved: 2026-12-16
+    note: "Fourier documentation: product composition, electrical system, computer and robot specifications."
+  - kind: model
+    title: gr1t2_fourier_hand_6dof.urdf
+    url: https://github.com/FFTAI/Wiki-GRx-Models/blob/7d96c758f048fe1bf92b3258864d94771ae0c093/GRX/GR1/gr1t2/urdf/gr1t2_fourier_hand_6dof.urdf
+    format: urdf
+    publisher: vendor
+    retrieved: 2026-12-16
+    note: GR-1 (T2 version) with 6-DoF Fourier hands; a T1 version and dummy-hand variants sit beside it.
+  - kind: repository
+    title: Wiki-GRx-Models
+    url: https://github.com/FFTAI/Wiki-GRx-Models
+    format: repository
+    publisher: vendor
+    retrieved: 2026-12-16
+    note: URDF/MJCF models for the GR-1, GR-2 and GR-3.
+sensors:
+  - part: sensors/depth-camera
+    label: "Depth camera: RealSense"
+    maker: Intel
+    where: head
+    source: support_old_fftai_com
+    quote: Depth Camera Realsense
+  - part: sensors/imu
+    label: IMU
+    source: support_old_fftai_com
+    quote: IMU Available
+chips:
+  - part: chips/intel-core-i7
+    label: i7-13700H
+    maker: Intel
+    where: host PC
+    source: support_old_fftai_com
+    quote: CPU I7 13700H
+notes: Fourier's first full-size humanoid, unveiled at the World Artificial Intelligence Conference in Shanghai in July 2023; Fourier called it mass-producible and took pre-orders from November 2023 (price on request). Superseded by the GR-2 (2024) and GR-3 (2025); no source found says whether it is still sold. Figures differ between the July 2023 unveiling (55 kg, 40 DoF, Yicai) and Fourier's current documentation (52 kg, 44 DoF); both are kept. The unveiling's 'carry objects of 50 kg' and '300 nanometers' peak torque are left out as unclear.

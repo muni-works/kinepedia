@@ -1,0 +1,83 @@
+schema_version: 0
+id: kepler/forerunner-k2
+vendor: Kepler Robotics
+model: Forerunner K2
+variant: null
+type: humanoid
+availability:
+  status: announced
+  source: prnewswire_com
+  quote: The company has initiated the testing phase of the K2 humanoid robot in actual customer environments
+sources:
+  prnewswire_com:
+    url: https://www.prnewswire.com/news-releases/kepler-debuts-forerunner-k2-humanoid-robot-accelerating-commercial-deployment-302281546.html
+    type: independent
+    retrieved: 2026-12-16
+  cls_cn:
+    url: https://www.cls.cn/detail/1829571
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1750
+      kind: claimed
+      source: cls_cn
+      vendor_term: 身高
+      stated_unit: cm
+      quote: 先行者K2身高175CM，重83KG
+      conditions:
+        note: standing height
+  mass_kg:
+    - value: 83
+      kind: claimed
+      source: cls_cn
+      vendor_term: 重
+      stated_unit: kg
+      quote: 先行者K2身高175CM，重83KG
+      conditions:
+        note: whole robot
+  dof:
+    - value: 52
+      kind: claimed
+      source: prnewswire_com
+      vendor_term: degrees of freedom
+      stated_unit: count
+      quote: With 52 degrees of freedom throughout the body
+      conditions:
+        note: whole body, including two head DoF and hands of up to 11 active and passive DoF each
+    - value: 52
+      kind: claimed
+      source: cls_cn
+      vendor_term: 自由度
+      stated_unit: count
+      quote: 全身52个自由度，单手11个自由度
+      conditions:
+        note: whole body
+  payload_kg:
+    - value: 15
+      kind: claimed
+      source: prnewswire_com
+      vendor_term: single-hand load capacity
+      stated_unit: kg
+      quote: with a single-hand load capacity of up to 15 kg
+      conditions:
+        note: per hand
+  battery_wh:
+    - value: 2330
+      kind: claimed
+      source: prnewswire_com
+      vendor_term: battery
+      stated_unit: kWh
+      quote: It continues to use a 2.33 kWh high-capacity battery, ensuring eight hours of uninterrupted use
+      conditions:
+        note: 2.33 kWh pack
+  runtime_h:
+    - value: 8
+      kind: claimed
+      source: prnewswire_com
+      vendor_term: uninterrupted use
+      stated_unit: h
+      quote: 2.33 kWh high-capacity battery, ensuring eight hours of uninterrupted use
+      conditions:
+        note: per charge
+notes: "Kepler's fifth-generation humanoid, launched at GITEX Global in October 2024; Kepler called it ready for customer testing and small-batch production. This is the earlier Forerunner K2, separate from the 2025 K2 Bumblebee hybrid-architecture model already in the database. Height and mass are from Chinese launch press (Cailian/STAR Market Daily), the rest from Kepler's PR Newswire release. Kepler's site (JavaScript-only, not quotable) reportedly gives 75 kg rather than the 83 kg in launch press. A July 2025 Kepler brochure from the World Robot Conference titled 先行者K2 gives 200 and 220 N·m joint torque and 25-30 kg two-arm carrying, but it came out about two months before Kepler's September 2025 K2 Bumblebee release and it is unclear which build it describes, so those figures were left out. No price announced. Not the K2 'Bumblebee' of September 2025 (record kepler/k2-bumblebee): no Kepler source read names the two as one product."

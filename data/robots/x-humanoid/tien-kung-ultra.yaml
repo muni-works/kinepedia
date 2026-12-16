@@ -1,0 +1,47 @@
+schema_version: 0
+id: x-humanoid/tien-kung-ultra
+vendor: X-Humanoid
+model: Tien Kung
+variant: Ultra
+type: humanoid
+availability:
+  status: announced
+  source: x_humanoid_com
+  quote: 北京人形机器人创新中心自研的全尺寸人形机器人“天工Ultra”参赛
+sources:
+  x_humanoid_com:
+    url: https://www.x-humanoid.com/news-view-164.html
+    type: vendor
+    retrieved: 2026-12-16
+  m_jiemian_com:
+    url: https://m.jiemian.com/article/12639023.html
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1800
+      kind: claimed
+      source: x_humanoid_com
+      vendor_term: 身高
+      stated_unit: cm
+      quote: “天工Ultra”身高约180cm，体重约55kg
+      conditions:
+        note: stated as about 180 cm
+  mass_kg:
+    - value: 55
+      kind: claimed
+      source: x_humanoid_com
+      vendor_term: 体重
+      stated_unit: kg
+      quote: “天工Ultra”身高约180cm，体重约55kg
+      conditions:
+        note: stated as about 55 kg
+    - value: 52
+      kind: claimed
+      source: m_jiemian_com
+      vendor_term: 体重
+      stated_unit: 千克
+      quote: 天工Ultra机器人身高180厘米，体重52千克
+      conditions:
+        note: press report at the April 2025 half marathon; differs from X-Humanoid's 'about 55 kg'
+notes: X-Humanoid's full-size running humanoid, which won the Beijing E-Town humanoid robot half marathon on 19 April 2025 in 2 h 40 min 42 s. A competition and research platform, not offered for sale. No source found gives its degrees of freedom; Jiemian reports a top pace of 12 km/h, a running pace, so no walking speed is recorded.

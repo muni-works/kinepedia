@@ -1,0 +1,88 @@
+schema_version: 0
+id: x-humanoid/tien-kung-1-0-lite
+vendor: X-Humanoid
+model: Tien Kung
+variant: 1.0 Lite
+type: humanoid
+availability:
+  status: open_source
+  source: x_humanoid_com
+  quote: “天工”具备开源开放性和兼容扩展性
+sources:
+  x_humanoid_com:
+    url: https://www.x-humanoid.com/news-view-100.html
+    type: vendor
+    retrieved: 2026-12-16
+  ncsti_gov_cn:
+    url: https://www.ncsti.gov.cn/kjdt/scyq/bjjjjskfq/jkdt/202410/t20241014_181999.html
+    type: independent
+    retrieved: 2026-12-16
+  heise_de:
+    url: https://heise.de/en/news/China-shows-humanoid-open-source-robot-Tiangong-9702913.html
+    type: independent
+    retrieved: 2026-12-16
+  news_bjd_com_cn:
+    url: https://news.bjd.com.cn/2026/02/11/11577796.shtml
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1630
+      kind: claimed
+      source: x_humanoid_com
+      vendor_term: 身高
+      stated_unit: cm
+      quote: “天工”身高163cm，轻量化体重达43kg
+      conditions:
+        note: standing height
+    - value: 1630
+      kind: claimed
+      source: ncsti_gov_cn
+      vendor_term: 身高
+      stated_unit: m
+      quote: 今年4月发布的“天工1.0 LITE”，身高1.63米、体重43公斤
+      conditions:
+        note: standing height; names the April 2024 robot as 1.0 Lite
+    - value: 1630
+      kind: claimed
+      source: heise_de
+      vendor_term: tall
+      stated_unit: m
+      quote: Tiangong is 1.63 m tall and weighs 43 kg
+      conditions:
+        note: standing height
+  mass_kg:
+    - value: 43
+      kind: claimed
+      source: x_humanoid_com
+      vendor_term: 轻量化体重
+      stated_unit: kg
+      quote: “天工”身高163cm，轻量化体重达43kg
+      conditions:
+        note: whole robot
+    - value: 43
+      kind: claimed
+      source: ncsti_gov_cn
+      vendor_term: 体重
+      stated_unit: kg
+      quote: 今年4月发布的“天工1.0 LITE”，身高1.63米、体重43公斤
+      conditions:
+        note: whole robot
+    - value: 43
+      kind: claimed
+      source: heise_de
+      vendor_term: weighs
+      stated_unit: kg
+      quote: Tiangong is 1.63 m tall and weighs 43 kg
+      conditions:
+        note: whole robot
+  dof:
+    - value: 20
+      kind: claimed
+      source: news_bjd_com_cn
+      vendor_term: 自由度
+      stated_unit: count
+      quote: 2024年4月，“天工1.0 LITE”发布，具备20个自由度
+      conditions:
+        note: whole body
+notes: The first Tien Kung (天工), shown 27 April 2024 in Beijing by the Beijing Humanoid Robot Innovation Center (X-Humanoid), later named Tien Kung 1.0 Lite. Billed as the first all-electric full-size humanoid to run human-like; the center describes the platform as open source. Its 6 km/h figure is a running speed, so it was not recorded as walking speed. Height, mass and the open-source statement are from X-Humanoid's own launch news, repeated by NCSTI, heise and ifeng; the 20 DoF is from Beijing Daily's 2026 version history.

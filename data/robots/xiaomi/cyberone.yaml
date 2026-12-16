@@ -1,0 +1,102 @@
+schema_version: 0
+id: xiaomi/cyberone
+vendor: Xiaomi
+model: CyberOne
+variant: null
+type: humanoid
+availability:
+  status: research
+  source: engadget_com
+  quote: Xiaomi just beat Tesla to unveiling a working humanoid robot prototype at a live event earlier today
+sources:
+  engadget_com:
+    url: https://www.engadget.com/xiaomi-cyberone-robot-143545207.html
+    type: independent
+    retrieved: 2026-12-16
+  mi_com:
+    url: https://www.mi.com/tr/product/xiaomi-cyberone/
+    type: vendor
+    retrieved: 2026-12-16
+  spectrum_ieee_org:
+    url: https://spectrum.ieee.org/humanoid-robot-xiaomi-cyberone
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  height_mm:
+    - value: 1770
+      kind: claimed
+      source: mi_com
+      vendor_term: Height
+      stated_unit: cm
+      quote: 300Nm 21 177cm Height Peak torque Degrees of freedom 52kg 96Nm/kg 3.6km/h Weight Peak torque density Maximum speed
+      conditions:
+        note: "spec block values and labels are flattened in page text: 177cm Height, 300Nm Peak torque, 21 Degrees of freedom, 52kg Weight, 96Nm/kg torque density, 3.6km/h Maximum speed"
+    - value: 1770
+      kind: claimed
+      source: spectrum_ieee_org
+      vendor_term: height
+      stated_unit: centimeters
+      quote: It's 177 centimeters in height and weighs 52 kilograms, and it comes with 21 degrees of freedom
+      conditions:
+        note: press report of the August 2022 launch
+  mass_kg:
+    - value: 52
+      kind: claimed
+      source: mi_com
+      vendor_term: Weight
+      stated_unit: kg
+      quote: 300Nm 21 177cm Height Peak torque Degrees of freedom 52kg 96Nm/kg 3.6km/h Weight Peak torque density Maximum speed
+      conditions:
+        note: flattened spec block (see height claim)
+    - value: 52
+      kind: claimed
+      source: spectrum_ieee_org
+      vendor_term: weighs
+      stated_unit: kilograms
+      quote: It's 177 centimeters in height and weighs 52 kilograms, and it comes with 21 degrees of freedom
+      conditions:
+        note: press report of the August 2022 launch
+  dof:
+    - value: 21
+      kind: claimed
+      source: mi_com
+      vendor_term: Degrees of freedom
+      stated_unit: count
+      quote: 300Nm 21 177cm Height Peak torque Degrees of freedom 52kg 96Nm/kg 3.6km/h Weight Peak torque density Maximum speed
+      conditions:
+        note: whole body; Engadget says the 21 DoF come from 13 joints; hands not described as articulated
+    - value: 21
+      kind: claimed
+      source: engadget_com
+      vendor_term: degrees of freedom
+      stated_unit: count
+      quote: Its body has a total of 21 degrees of freedom comprised of 13 joints
+      conditions:
+        note: whole body, 13 joints
+  peak_joint_torque_nm:
+    - value: 300
+      kind: claimed
+      source: mi_com
+      vendor_term: peak torque
+      stated_unit: Nm
+      quote: Core movement module 300Nm peak torque
+      conditions:
+        note: leg (core movement) actuator peak torque; upper-limb actuators are 30 Nm per Engadget
+    - value: 300
+      kind: claimed
+      source: engadget_com
+      vendor_term: instantaneous peak torque
+      stated_unit: Nm
+      quote: the legs are powered by actuators with an instantaneous peak torque of up to 300Nm
+      conditions:
+        note: leg actuators
+  walking_speed_m_s:
+    - value: 1
+      kind: claimed
+      source: mi_com
+      vendor_term: walking speed
+      stated_unit: km/h
+      quote: Bipedal movement walking speed of 3.6km/h
+      conditions:
+        note: bipedal walking; 3.6 km/h converted to m/s
+notes: Xiaomi's full-size bipedal humanoid prototype, unveiled at a Beijing launch event on 11 August 2022 as a technology showcase; never offered for sale. Engadget reports Lei Jun said each unit cost roughly 600,000-700,000 yuan to build and that mass production may never happen; that is a build cost, not a price, so no price is recorded. Specs from Xiaomi's Turkish product page (the global page is gone) whose spec labels and values are flattened in the text, cross-checked with IEEE Spectrum and Engadget. No battery, runtime or payload figures found.

@@ -1,0 +1,98 @@
+schema_version: 0
+id: humanoid/hmnd-01-alpha-bipedal
+vendor: Humanoid
+model: HMND 01
+variant: Alpha Bipedal
+type: humanoid
+availability:
+  status: announced
+  source: thehumanoid_ai
+  quote: HMND 01 Alpha Bipedal is autonomous, adaptive and built for real-world impact
+sources:
+  thehumanoid_ai:
+    url: https://thehumanoid.ai/hmnd-01-alpha-bipedal/
+    type: vendor
+    retrieved: 2026-12-16
+  robotics247_com:
+    url: https://www.robotics247.com/article/video_humanoid_unveils_bipedal_robot_that_walks_48_hours_after_assembly
+    type: independent
+    retrieved: 2026-12-16
+specs:
+  mass_kg:
+    - value: 90
+      kind: claimed
+      source: thehumanoid_ai
+      vendor_term: Weight
+      stated_unit: kg
+      quote: Weight 90 kg Height 179 cm Degrees of Freedom 29
+      conditions:
+        note: whole robot
+  height_mm:
+    - value: 1790
+      kind: claimed
+      source: thehumanoid_ai
+      vendor_term: Height
+      stated_unit: cm
+      quote: Weight 90 kg Height 179 cm Degrees of Freedom 29
+      conditions:
+        note: whole robot
+    - value: 1790
+      kind: claimed
+      source: robotics247_com
+      vendor_term: Standing
+      stated_unit: cm
+      quote: Standing 179 centimeters (5'10") tall with 29 degrees of freedom excluding end effectors
+      conditions:
+        note: whole robot; launch coverage (Dec 2025)
+  dof:
+    - value: 29
+      kind: claimed
+      source: thehumanoid_ai
+      vendor_term: Degrees of Freedom
+      stated_unit: count
+      quote: Weight 90 kg Height 179 cm Degrees of Freedom 29
+      conditions:
+        note: vendor page does not say what is counted; launch coverage says 29 excludes end effectors; the optional 5-finger hand has 12 DoF, the gripper 1
+    - value: 29
+      kind: claimed
+      source: robotics247_com
+      vendor_term: degrees of freedom
+      stated_unit: count
+      quote: Standing 179 centimeters (5'10") tall with 29 degrees of freedom excluding end effectors
+      conditions:
+        note: excludes end effectors
+  payload_kg:
+    - value: 15
+      kind: claimed
+      source: robotics247_com
+      vendor_term: bimanual payload capacity
+      stated_unit: kg
+      quote: Alpha combines upper-body strength with a bimanual payload capacity of 15 kilograms
+      conditions:
+        note: bimanual (both arms together)
+    - value: 15
+      kind: claimed
+      source: thehumanoid_ai
+      vendor_term: Payload
+      stated_unit: kg
+      quote: Max Speed 2 m/s Avg Run Time 4 hr Payload 15 kg
+      conditions:
+        note: conditions not stated
+  runtime_h:
+    - value: 3
+      kind: claimed
+      source: robotics247_com
+      vendor_term: swappable power
+      stated_unit: h
+      quote: Its battery provides three hours of swappable power
+      conditions:
+        note: per swappable battery, as stated at launch; conflicts with the vendor page's 4 hr average run time
+    - value: 4
+      kind: claimed
+      source: thehumanoid_ai
+      vendor_term: Avg Run Time
+      stated_unit: h
+      quote: Max Speed 2 m/s Avg Run Time 4 hr Payload 15 kg
+      conditions:
+        note: average runtime
+notes: "Bipedal version of HMND 01 from UK startup Humanoid (SKL Robotics Ltd). Humanoid aims it at R&D for home and service applications; it is offered through an early-access form, with no price or order page. The vendor page lists the same 'Max Speed 2 m/s' as the Alpha Wheeled page, where it is the wheeled base's speed. Nothing else backs it as a walking speed, so it is left out. Launch coverage gives 3 h of swappable battery against the page's 4 hr average run time; both are kept. Battery Wh and joint torque were not published. The original HMND 01 shown in February 2025 (heise: 1.75 m, 70 kg, 41 DoF, 1.5 m/s) was an earlier design and is not recorded here."
