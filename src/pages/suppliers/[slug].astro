@@ -76,7 +76,7 @@ const robotNames = byRobot.map((r) => r[0].robotName);
                 <i class:list={["g", x.grade]} aria-label={GL[x.grade]} />
                 <span>
                   <span class="k-lbl role">{ROLE_WORD[x.role]}</span> {x.says}
-                  <button type="button" class="k-ref" aria-expanded="false" aria-label={t("show the source's words")}>q</button>
+                  <button type="button" class="k-ref" aria-expanded="false" aria-label={t("source: show its words")}>q</button>
                   {(x.scope || x.period) && <small class="k-lbl scope">{[x.scope, x.period].filter(Boolean).join(" · ")}</small>}
                   <span class="k-quote">
                     “{x.quote}”

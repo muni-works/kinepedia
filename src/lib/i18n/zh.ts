@@ -468,6 +468,7 @@ export const ZH: Record<string, string> = {
   hand: "机械手",
   source: "", // the "Open source" column's unit line: "开源" says it all
   "the source": "来源",
+  "source: show its words": "来源：显示原文",
   "Every joint that moves, driven or coupled": "所有可活动关节，含主动和联动关节",
   "Joints with a motor of their own, where the maker says so": "自带电机的关节，以厂商说明为准",
   "Top torque per kilogram": "每千克最大扭矩",
@@ -888,4 +889,5 @@ VALUE_WORDS.push(
   "glove", "leader arm", "headset", "handheld gripper",
   "electromagnetic field", "optical markers", "stretch sensors", "joint encoders", "flex sensors", "cameras", "inside-out cameras",
   "vibration", "force feedback", "none stated",
+  "Analog", "Ethernet", "Digital I/O", "Step/dir",
 );

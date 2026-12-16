@@ -175,7 +175,7 @@ const title = p.generic ? t("{name} in robots: what it is and what to look for",
               {u.entry.where && <small> {u.entry.where}</small>}
               {u.source && (
                 <sup>
-                  <a href={u.source.url} rel="noopener nofollow" title={`“${u.entry.quote}”`} aria-label={t("the source")}>
+                  <a href={u.source.url} rel="noopener nofollow" title={`“${u.entry.quote}”`} aria-label={isZh() ? t("the source") : "source"}>
                     ↗
                   </a>
                 </sup>
