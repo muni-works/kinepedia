@@ -1,0 +1,8 @@
+---
+// The zh edition of a hand's page: the English page, rendered in zh (lib/i18n; src/middleware.ts).
+import Page, { getStaticPaths as paths } from "../../../hands/[vendor]/[model].astro";
+
+export const getStaticPaths = paths;
+---
+
+<Page {...Astro.props} />

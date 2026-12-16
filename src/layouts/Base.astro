@@ -15,6 +15,8 @@ import "../styles/kit.css";
 import { editHref, fileUrl, LICENSE_URL } from "../lib/wiki";
 import { ogImageFor } from "../lib/og/cards";
 import { AI_PAGE, jsonTwin } from "../lib/ai";
+import { enPath, hasZh, langOf, zhPath, LANG_NAME, LANG_TAG } from "../lib/editions";
+import { t } from "../lib/i18n";
 
 interface Props {
   title: string;
@@ -32,11 +34,19 @@ interface Props {
 const { title, description, crumbs = [], edit = "data/actuators", section, home = false } = Astro.props;
 const trail = crumbs.length >= 2 ? crumbs : [];
 // every title ends with the site's name; the home page leads with it
-const pageTitle = home ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const pageTitle = home ? `${SITE.name}: ${t(SITE.tagline)}` : `${title} | ${SITE.name}`;
+// the edition: a zh page names its English original, and an English page with a zh copy names that
+const lang = langOf(Astro.url.pathname);
+const en = enPath(Astro.url.pathname);
+const zh = hasZh(en) ? zhPath(en) : null;
+const alternates = zh ? [{ tag: LANG_TAG.en, href: en }, { tag: LANG_TAG.zh, href: zh }, { tag: "x-default", href: en }] : [];
+// the switch goes to this page in the other edition; from a page with no zh copy, to the zh home page
+const other = lang === "zh" ? { tag: LANG_TAG.en, name: LANG_NAME.en, href: en } : { tag: LANG_TAG.zh, name: LANG_NAME.zh, href: zh ?? zhPath("/"), title: zh ? undefined : "本页暂无中文版，前往中文首页" };
 // search and link previews: one canonical address per page
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // every page's link-preview card is drawn at build time (src/pages/og, lib/og)
-const og = ogImageFor(Astro.url.pathname);
+// a zh page shares its English original's card
+const og = ogImageFor(en);
 const ogImage = new URL(og.href, Astro.site).href;
 // a record's page names its JSON twin (lib/ai), for assistants and scripts
 const json = jsonTwin(Astro.url.pathname);
@@ -55,13 +65,13 @@ const SECTIONS = [
   { key: "vendors", label: "Vendors", href: VENDORS },
   { key: "learn", label: "Learn", href: LEARN },
   { key: "build", label: "Build", href: BUILD },
-].map((s) => ({ ...s, on: s.key === section }));
+].map((s) => ({ ...s, label: t(s.label), on: s.key === section }));
 const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
 import HoverCard from "../components/HoverCard.astro";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={LANG_TAG[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -70,6 +80,7 @@ import HoverCard from "../components/HoverCard.astro";
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {json && <link rel="alternate" type="application/json" href={json} />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.tag} href={new URL(a.href, Astro.site).href} />)}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
@@ -92,13 +103,14 @@ import HoverCard from "../components/HoverCard.astro";
       <nav class="k-nav" aria-label="Sections">
         {SECTIONS.map((s) => <a href={s.href} aria-current={s.on ? (trail.length ? "true" : "page") : undefined}>{s.label}</a>)}
       </nav>
+      <a class="k-lang" href={other.href} hreflang={other.tag} lang={other.tag} title={other.title}>{other.name}</a>
       <div class="k-find" role="search" data-index={FIND_INDEX}>
         <label>
-          <span>Find</span>
+          <span>{t("Find")}</span>
           <input
             type="search"
-            placeholder="a part, robot or vendor"
-            aria-label="Find a part, robot or vendor"
+            placeholder={t("a part, robot or vendor")}
+            aria-label={t("Find a part, robot or vendor")}
             autocomplete="off"
             spellcheck="false"
             role="combobox"
@@ -125,7 +137,7 @@ import HoverCard from "../components/HoverCard.astro";
     <footer class="k-foot">
       <div>
         <div class="k-foot-k">{SITE.name}</div>
-        <p>{SITE.tagline[0].toUpperCase() + SITE.tagline.slice(1)}, with a source for every value.</p>
+        <p>{t("{tagline}, with a source for every value.", { tagline: ((x) => x[0].toUpperCase() + x.slice(1))(t(SITE.tagline)) })}</p>
         <p>
           <a href="https://muni.works" style="display: inline-block" aria-label={SITE.steward} title={SITE.steward}>
             <img src="/muni-squiggle-on-light.svg" alt={SITE.steward} width="57" height="24" style="display: block" />
@@ -133,37 +145,37 @@ import HoverCard from "../components/HoverCard.astro";
         </p>
       </div>
       <div>
-        <div class="k-foot-k">Data</div>
-        <a href={ACTUATORS}>Actuators</a>
-        <a href={ROBOTS}>Robots</a>
-        <a href={HANDS}>Hands</a>
-        <a href={DRIVERS}>Drivers</a>
-        <a href={TELEOP}>Teleop</a>
-        <a href={partsHref("chips")}>Chips</a>
-        <a href={partsHref("sensors")}>Sensors</a>
-        <a href={partsHref("models")}>Models</a>
-        <a href={partsHref("software")}>Software</a>
-        <a href={VENDORS}>Vendors</a>
-        <a href={SUPPLIERS}>Suppliers</a>
-        <a href={PAPERS}>Papers</a>
-        <a href={CHANGES}>Changes</a>
+        <div class="k-foot-k">{t("Data")}</div>
+        <a href={ACTUATORS}>{t("Actuators")}</a>
+        <a href={ROBOTS}>{t("Robots")}</a>
+        <a href={HANDS}>{t("Hands")}</a>
+        <a href={DRIVERS}>{t("Drivers")}</a>
+        <a href={TELEOP}>{t("Teleop")}</a>
+        <a href={partsHref("chips")}>{t("Chips")}</a>
+        <a href={partsHref("sensors")}>{t("Sensors")}</a>
+        <a href={partsHref("models")}>{t("Models")}</a>
+        <a href={partsHref("software")}>{t("Software")}</a>
+        <a href={VENDORS}>{t("Vendors")}</a>
+        <a href={SUPPLIERS}>{t("Suppliers")}</a>
+        <a href={PAPERS}>{t("Papers")}</a>
+        <a href={CHANGES}>{t("Changes")}</a>
       </div>
       <div>
-        <div class="k-foot-k">Learn</div>
-        <a href={LEARN}>Guides</a>
-        <a href={GLOSSARY}>Glossary</a>
-        <a href={COMPARE}>Compare</a>
-        <a href={BUILD}>Price a robot's parts</a>
+        <div class="k-foot-k">{t("Learn")}</div>
+        <a href={LEARN}>{t("Guides")}</a>
+        <a href={GLOSSARY}>{t("Glossary")}</a>
+        <a href={COMPARE}>{t("Compare")}</a>
+        <a href={BUILD}>{t("Price a robot's parts")}</a>
       </div>
       <div>
-        <div class="k-foot-k">Contribute</div>
-        <a href={ABOUT}>About, and how values are sourced</a>
-        <a href={editHref(edit)} rel="noopener">Edit this page ↗</a>
-        <a href={ISSUES} rel="noopener">Report a problem ↗</a>
-        <a href={fileUrl("CONTRIBUTING.md")} rel="noopener">How to contribute ↗</a>
-        <a href={LICENSE_URL} rel="license noopener">Data CC BY-SA 4.0 · code MIT</a>
-        <a href={DISCLOSURE}>Affiliate links</a>
-        <a href={AI_PAGE}>For AI assistants (MCP, JSON)</a>
+        <div class="k-foot-k">{t("Contribute")}</div>
+        <a href={ABOUT}>{t("About, and how values are sourced")}</a>
+        <a href={editHref(edit)} rel="noopener">{t("Edit this page ↗")}</a>
+        <a href={ISSUES} rel="noopener">{t("Report a problem ↗")}</a>
+        <a href={fileUrl("CONTRIBUTING.md")} rel="noopener">{t("How to contribute ↗")}</a>
+        <a href={LICENSE_URL} rel="license noopener">{t("Data CC BY-SA 4.0 · code MIT")}</a>
+        <a href={DISCLOSURE}>{t("Affiliate links")}</a>
+        <a href={AI_PAGE}>{t("For AI assistants (MCP, JSON)")}</a>
       </div>
     </footer>
     <div class="tip" role="tooltip" hidden></div>
@@ -417,6 +429,33 @@ import HoverCard from "../components/HoverCard.astro";
   }
   html {
     -webkit-text-size-adjust: 100%;
+  }
+  /* the zh edition: Plex has no Chinese, so the system's CJK face follows it (no webfont: a full
+     CJK face is megabytes). Latin names and numbers still set in Plex. */
+  :root:lang(zh) {
+    --sans: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", ui-monospace, monospace;
+    --serif: "IBM Plex Serif", "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  }
+  /* on a zh page, a link to a page with no zh copy yet says it is in English: a small "EN" after
+     links in running content; spec and datasheet labels (glossary terms), the trail and the maker's
+     name above a title, and table cells carry only the hreflang, or every row would end in an "EN" */
+  :root:lang(zh) main a[hreflang="en"]:not(.k-specs a, .k-sheet a, .k-trail a, .k-table a, .vendor)::after {
+    content: "EN";
+    margin-left: 3px;
+    font: 500 9px/1 var(--mono);
+    letter-spacing: 0.04em;
+    color: var(--faint);
+    vertical-align: super;
+  }
+  .k-lang {
+    font: 500 12px/20px var(--mono);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .k-lang:hover,
+  .k-lang:focus-visible {
+    color: var(--sel);
   }
   body {
     margin: 0 auto;

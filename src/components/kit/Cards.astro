@@ -5,6 +5,7 @@
 // to adding one.
 //   <Cards kind="actuator" items={uses.map((a) => actuatorTile(a, { note: "hip roll and knee" }))} />
 //   <Cards kind="robot" layout="grid" items={robots.map(robotTile)} />
+import { t as tt } from "../../lib/i18n";
 import type { ActuatorTile, RobotTile } from "../../lib/kit";
 
 type Props =
@@ -36,11 +37,11 @@ const w = layout === "row" ? `width: ${width}px` : undefined;
           <div class="k-card" style={w}>
             <div class="k-card-bar">{t.name}</div>
             <div class="k-card-note alone">
-              {t.note ? `${t.note} · ` : ""}no record yet
+              {t.note ? `${t.note} · ` : ""}{tt("no record yet")}
               {t.addHref && (
                 <>
                   {" · "}
-                  <a class="k-a" href={t.addHref} rel="noopener">add one ↗</a>
+                  <a class="k-a" href={t.addHref} rel="noopener">{tt("add one ↗")}</a>
                 </>
               )}
             </div>

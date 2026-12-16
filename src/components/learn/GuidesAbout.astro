@@ -9,6 +9,7 @@ import Section from "../kit/Section.astro";
 import { GUIDES } from "../../lib/guides";
 import { guidesAbout } from "../../lib/links";
 import { LEARN } from "../../lib/routes";
+import { enPath } from "../../lib/editions";
 
 interface Props {
   /** the page's site path, "/robots/unitree-g1/" */
@@ -20,7 +21,9 @@ interface Props {
   /** most tiles to show; the Learn page has the rest */
   max?: number;
 }
-const path = Astro.props.path.endsWith("/") ? Astro.props.path : `${Astro.props.path}/`;
+// a zh page is about what its English original is about
+const given = enPath(Astro.props.path);
+const path = given.endsWith("/") ? given : `${given}/`;
 // most specific first: a guide that names few pages says more about each than one that names every robot
 const ranked = (paths: string[]) =>
   [...new Map(paths.flatMap(guidesAbout).map((g) => [g.href, g])).values()]

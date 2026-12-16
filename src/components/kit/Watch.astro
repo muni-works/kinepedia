@@ -7,6 +7,7 @@
 //   <Watch table="robots" row />                                    a table: watches its current filter
 // The Turnstile check loads only when the form is first opened, so no third-party script runs on
 // a page nobody watches.
+import { t } from "../../lib/i18n";
 interface Props {
   /** what is watched: robot:<slug>, actuator:<vendor/model>, hand:<vendor/model>, teleop:<vendor/model>, vendor:<slug>, part:<kind/id> */
   target?: string;
@@ -30,27 +31,27 @@ const id = `watch-${(target ?? table ?? "x").replace(/[^a-z0-9]+/gi, "-")}`;
   on && (
     <span class:list={["k-watch", { "k-watch-row": row }]} data-watch={JSON.stringify({ target: target ?? null, table: table ?? null, sitekey })}>
       <button type="button" class="k-btn" aria-expanded="false" aria-controls={id} data-watch-open>
-        {table ? "Watch this filter" : "Watch"}
+        {t(table ? "Watch this filter" : "Watch")}
       </button>
       <form id={id} class:list={["k-watch-panel", align]} method="post" action="/api/watch" hidden>
         <p class="k-watch-what">
-          Email me when <b data-watch-label>{label ?? "this"}</b> changes.
+          {t("Email me when")} <b data-watch-label>{label ?? t("this")}</b> {t("changes.")}
         </p>
         {table && (
           <p class="k-watch-empty" data-watch-empty hidden>
-            Choose a filter above first, then watch it: we email you when a record comes to match it, or one that matches changes.
+            {t("Choose a filter above first, then watch it: we email you when a record comes to match it, or one that matches changes.")}
           </p>
         )}
         <div data-watch-fields>
-          <label class="k-lbl" for={`${id}-email`}>Email</label>
+          <label class="k-lbl" for={`${id}-email`}>{t("Email")}</label>
           <input class="k-in" id={`${id}-email`} type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@example.com" />
           <fieldset class="k-watch-freq">
-            <legend class="k-lbl">At most</legend>
+            <legend class="k-lbl">{t("At most")}</legend>
             <label>
-              <input type="radio" name="frequency" value="daily" checked /> once a day
+              <input type="radio" name="frequency" value="daily" checked /> {t("once a day")}
             </label>
             <label>
-              <input type="radio" name="frequency" value="weekly" /> once a week
+              <input type="radio" name="frequency" value="weekly" /> {t("once a week")}
             </label>
           </fieldset>
           <input type="hidden" name="target" value={target ?? ""} />
@@ -62,9 +63,9 @@ const id = `watch-${(target ?? table ?? "x").replace(/[^a-z0-9]+/gi, "-")}`;
             </label>
           </div>
           <div class="k-watch-ts" data-watch-turnstile />
-          <button type="submit" class="k-btn k-ink">Watch</button>
+          <button type="submit" class="k-btn k-ink">{t("Watch")}</button>
           <p class="k-watch-note">
-            Only emails about what you watch, and only when it changes. One click to stop. Your address stays with Municipal Robotics and is never shared. <a class="k-a" href="/about/#watching">How watching works</a>
+            {t("Only emails about what you watch, and only when it changes. One click to stop. Your address stays with Municipal Robotics and is never shared.")} <a class="k-a" href="/about/#watching">{t("How watching works")}</a>
           </p>
         </div>
         <p class="k-watch-msg" role="status" aria-live="polite" data-watch-msg />

@@ -3,6 +3,7 @@
 // start with (and the parts bill), each a grid of cards that leads to its full table. Robots and actuators are the
 // site's own preview cards (kit/Preview, the hover card placed); the kinds of part and the guides
 // are drawn in the same card look. Picked by rule in lib/landing.ts.
+import { t } from "../../lib/i18n";
 import Preview from "../kit/Preview.astro";
 import Shot from "./Shot.astro";
 import { robotPicks, actuatorPicks, kindItems, guideItems, counts } from "../../lib/landing";
@@ -17,8 +18,8 @@ const guides = guideItems(2);
 
 <section class="shelf">
   <header class="shelf-head">
-    <h2>Robots</h2>
-    <a href={ROBOTS}>All {counts.robots} robots →</a>
+    <h2>{t("Robots")}</h2>
+    <a href={ROBOTS}>{t("All {n} robots →", { n: counts.robots })}</a>
   </header>
   <div class="grid cards">
     {robotList.map((href) => <Preview href={href} fill />)}
@@ -27,8 +28,8 @@ const guides = guideItems(2);
 
 <section class="shelf">
   <header class="shelf-head">
-    <h2>Actuators</h2>
-    <a href={ACTUATORS}>All {counts.actuators} actuators →</a>
+    <h2>{t("Actuators")}</h2>
+    <a href={ACTUATORS}>{t("All {n} actuators →", { n: counts.actuators })}</a>
   </header>
   <div class="grid cards">
     {actuatorList.map((href) => <Preview href={href} fill />)}
@@ -37,21 +38,21 @@ const guides = guideItems(2);
 
 <section class="shelf">
   <header class="shelf-head">
-    <h2>What else is on board</h2>
+    <h2>{t("What else is on board")}</h2>
   </header>
   <div class="grid kinds">
     {
       kinds.map((k) => (
         <a class="k-pv fill" href={k.href}>
-          <div class="k-pv-bar">{k.title}</div>
+          <div class="k-pv-bar">{t(k.title)}</div>
           <div class="k-pv-stage collage">
             {k.pics.map((p) => (
               <Shot pic={p} ratio={1} inset={0.12} />
             ))}
           </div>
           <div class="k-pv-foot">
-            <span>{k.count} on record</span>
-            <span class="k-pv-go">open →</span>
+            <span>{t("{n} on record", { n: k.count })}</span>
+            <span class="k-pv-go">{t("open →")}</span>
           </div>
         </a>
       ))
@@ -61,34 +62,34 @@ const guides = guideItems(2);
 
 <section class="shelf">
   <header class="shelf-head">
-    <h2>Start here</h2>
-    <a href={LEARN}>All guides →</a>
+    <h2>{t("Start here")}</h2>
+    <a href={LEARN}>{t("All guides →")}</a>
   </header>
   <div class="grid guides">
     {
       guides.map((g) => (
         <a class="k-pv fill guide" href={g.href}>
-          <div class="k-pv-bar">{g.category}</div>
+          <div class="k-pv-bar">{t(g.category)}</div>
           <div class="g-body">
             <span class="g-title">{g.title}</span>
             <span class="g-desc">{g.description}</span>
           </div>
           <div class="k-pv-foot">
-            <span>guide</span>
-            <span class="k-pv-go">read →</span>
+            <span>{t("guide")}</span>
+            <span class="k-pv-go">{t("read →")}</span>
           </div>
         </a>
       ))
     }
     <a class="k-pv fill guide" href={BUILD}>
-      <div class="k-pv-bar">Tool</div>
+      <div class="k-pv-bar">{t("Tool")}</div>
       <div class="g-body">
-        <span class="g-title">Price a robot's parts</span>
-        <span class="g-desc">Pick joints, actuators, drivers, hands, a computer and sensors, and add up their sourced prices into a bill you can share.</span>
+        <span class="g-title">{t("Price a robot's parts")}</span>
+        <span class="g-desc">{t("Pick joints, actuators, drivers, hands, a computer and sensors, and add up their sourced prices into a bill you can share.")}</span>
       </div>
       <div class="k-pv-foot">
-        <span>parts bill</span>
-        <span class="k-pv-go">build →</span>
+        <span>{t("parts bill")}</span>
+        <span class="k-pv-go">{t("build →")}</span>
       </div>
     </a>
   </div>

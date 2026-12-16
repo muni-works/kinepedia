@@ -8,6 +8,8 @@ import { headline, type Headline } from "./headline";
 import { lowestUsd } from "./price";
 import { INTERFACES } from "./specs";
 import type { SpecLabel } from "./kit";
+import { isZh } from "./i18n";
+import { vendorLocal } from "./names";
 
 export type Hand = HandRecord;
 export const hands: Hand[] = handRecords;
@@ -134,6 +136,7 @@ export const handSummary = (h: Hand) => {
   const joints = act && dof && act !== dof ? `${dof} joints, ${act} of them actuated` : act ? `${act} actuated joints` : dof ? `${dof} joints` : null;
   const force = n("fingertip_force_n") ? `${n("fingertip_force_n")} N at a fingertip` : n("grip_force_n") ? `${n("grip_force_n")} N of grip force` : null;
   const mass = n("mass_g");
+  if (isZh()) return handSummaryZh(h, { kind: h.kind, fingers, act, dof, tip: n("fingertip_force_n"), grip: n("grip_force_n"), mass });
   const first = [`The ${shortVendor(h.vendor)} ${handModel(h)} is a ${h.availability.status === "open_source" ? "open-source " : ""}${kind}`, fingers && `with ${fingers} ${isGripper(h) ? (fingers === 1 ? "jaw" : "jaws") : "fingers"}`].filter(Boolean).join(" ");
   const facts = [joints, force, mass && `${mass} g`].filter(Boolean);
   const fits = robotsWithHand(h.id);
@@ -147,3 +150,17 @@ export const handSummary = (h: Hand) => {
 
 /** a ratio as text: whole above ten, one decimal below ("1.2", "19") */
 export const ratioText = (v: number) => (v >= 10 ? String(Math.round(v)) : v.toFixed(1).replace(/\.0$/, ""));
+
+// ---------- zh ----------
+// handSummary in Chinese, written whole; the same figures as the English sentence (scripts/check-zh.ts)
+const KIND_ZH: Record<string, string> = { dexterous_hand: "灵巧手", parallel_gripper: "平行夹爪", adaptive_gripper: "自适应夹爪", suction: "吸盘", tool_changer: "快换装置" };
+const handSummaryZh = (h: Hand, x: { kind: string; fingers?: number; act?: number; dof?: number; tip?: number; grip?: number; mass?: number }) => {
+  const name = `${vendorLocal(h.id.split("/")[0], shortVendor(h.vendor))} ${handModel(h)}`;
+  const kind = `${h.availability.status === "open_source" ? "开源" : ""}${KIND_ZH[x.kind] ?? x.kind}`;
+  const fingers = x.fingers ? `，有 ${x.fingers} ${isGripper(h) ? "个夹爪" : "根手指"}` : "";
+  const joints = x.act && x.dof && x.act !== x.dof ? `${x.dof} 个关节，其中 ${x.act} 个为主动关节` : x.act ? `${x.act} 个主动关节` : x.dof ? `${x.dof} 个关节` : null;
+  const force = x.tip ? `指尖力 ${x.tip} N` : x.grip ? `夹持力 ${x.grip} N` : null;
+  const facts = [joints, force, x.mass && `${x.mass} g`].filter(Boolean);
+  const fits = robotsWithHand(h.id);
+  return [`${name} 是一款${kind}${fingers}${facts.length ? `：${facts.join("，")}` : ""}。`, fits.length ? `它适配 ${fits.map((r) => `${r.vendor} ${r.name}`).join("、")}。` : ""].join("");
+};

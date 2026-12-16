@@ -11,6 +11,7 @@
 //     rows={rows} />
 // Client contract (docs/design/KIT.md): each <tr data-row data-id> carries data-<key> for every
 // key in row.data; a header with column.sort is a button that sends "kit:sort" {key} to the table.
+import { t } from "../../lib/i18n";
 import type { Column, Row, Cell } from "../../lib/kit";
 import Thumb from "./Thumb.astro";
 
@@ -50,14 +51,14 @@ const cls = (c: Column) => [c.align === "text" && "l", c.role === "vendor" && "v
   {
     density && (
       <div class="k-table-tools" data-density-for={id}>
-        <span>rows</span>
-        <button type="button" data-density="compact" aria-pressed="true">compact</button>
-        <button type="button" data-density="roomy" aria-pressed="false">roomy</button>
+        <span>{t("rows")}</span>
+        <button type="button" data-density="compact" aria-pressed="true">{t("compact")}</button>
+        <button type="button" data-density="roomy" aria-pressed="false">{t("roomy")}</button>
       </div>
     )
   }
   <div class="k-table-wrap">
-    <table class="k-table" id={id} data-kit-table aria-label={label}>
+    <table class="k-table" id={id} data-kit-table aria-label={label && t(label)}>
       <thead>
         <tr>
           {compare && <th><span class="k-lbl">vs</span></th>}
@@ -65,20 +66,20 @@ const cls = (c: Column) => [c.align === "text" && "l", c.role === "vendor" && "v
             columns.map((c) => (
               <th
                 class={c.align === "text" ? "l" : undefined}
-                title={c.title}
+                title={c.title && t(c.title)}
                 data-sort-key={c.sort ? c.key : undefined}
                 data-sort-first={c.sort}
                 aria-sort={sort?.key === c.key ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}
               >
                 {c.sort ? (
                   <button type="button">
-                    <span class="k-th-label">{c.label}</span>
-                    {c.unit && <small>{c.unit}</small>}
+                    <span class="k-th-label">{t(c.label)}</span>
+                    {c.unit && <small>{t(c.unit)}</small>}
                   </button>
                 ) : (
                   <>
-                    <span class="k-th-label">{c.label}</span>
-                    {c.unit && <small>{c.unit}</small>}
+                    <span class="k-th-label">{t(c.label)}</span>
+                    {c.unit && <small>{t(c.unit)}</small>}
                   </>
                 )}
               </th>
@@ -92,7 +93,7 @@ const cls = (c: Column) => [c.align === "text" && "l", c.role === "vendor" && "v
             <tr data-row data-id={r.id} class={r.picked ? "pick" : undefined} {...dataAttrs(r)}>
               {compare && (
                 <td>
-                  <input type="checkbox" data-compare value={r.id} data-name={r.name ?? r.id} aria-label={`Compare ${r.name ?? r.id}`} checked={r.picked} />
+                  <input type="checkbox" data-compare value={r.id} data-name={r.name ?? r.id} aria-label={t("Compare {name}", { name: r.name ?? r.id })} checked={r.picked} />
                 </td>
               )}
               {columns.map((c) => {
@@ -103,17 +104,17 @@ const cls = (c: Column) => [c.align === "text" && "l", c.role === "vendor" && "v
                 return (
                   <td class={cls(c)}>
                     {empty(v) ? (
-                      <span class="k-z" title="not on record">·</span>
+                      <span class="k-z" title={t("not on record")}>·</span>
                     ) : typeof v === "object" && v && "chips" in v ? (
-                      v.chips.map((t) => (
-                        <Tag class:list={["k-chip", { live: v.live?.includes(t), good: v.good?.includes(t) }]} title={c.filter ? `Show only ${t}` : undefined} {...press}>
-                          {t}
+                      v.chips.map((chip) => (
+                        <Tag class:list={["k-chip", { live: v.live?.includes(chip), good: v.good?.includes(chip) }]} title={c.filter ? t("Show only {x}", { x: t(chip) }) : undefined} {...press}>
+                          {t(chip)}
                         </Tag>
                       ))
                     ) : typeof v === "object" && v && "icon" in v ? (
-                      <Tag class="k-ico" title={c.filter ? `Show only ${v.text}` : v.text} {...press}>
+                      <Tag class="k-ico" title={c.filter ? t("Show only {x}", { x: t(v.text) }) : t(v.text)} {...press}>
                         <svg viewBox="0 0 16 16" aria-hidden="true" set:html={v.icon} />
-                        <span class="k-sr">{v.text}</span>
+                        <span class="k-sr">{t(v.text)}</span>
                       </Tag>
                     ) : typeof v === "object" && v && "links" in v ? (
                       <span class="k-links">

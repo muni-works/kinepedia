@@ -6,6 +6,7 @@
 // "Inside" section further down, so its thumbnail links there.
 //
 // Clicking a photo (or the enlarge button in the frame's corner) opens the photos in Lightbox.
+import { t } from "../../lib/i18n";
 import RobotPhoto from "../RobotPhoto.astro";
 import Lightbox, { type Shot } from "./Lightbox.astro";
 import { host } from "../../lib/product";
@@ -30,7 +31,7 @@ const { alt, photo, robot, glb, drawing, none = "no photo published" } = Astro.p
 const robotShots = robot?.photo ? robotPhotos(robot.slug) : [];
 const shot = photo ?? robot?.photo;
 const credit = shot ? [photo?.credit ?? host(shot.page), photo?.licence].filter(Boolean).join(", ") : null;
-const what = photo?.kind === "logo" ? "logo" : photo?.kind === "example" ? "a typical example" : "photo";
+const what = t(photo?.kind === "logo" ? "logo" : photo?.kind === "example" ? "a typical example" : "photo");
 const start3d = !shot && !!glb;
 const first = start3d ? "3d" : robotShots.length ? "p0" : "photo";
 const views = robotShots.length + (photo ? 1 : 0) + (glb ? 1 : 0);
@@ -53,21 +54,21 @@ const shots: Shot[] = [
     {!shot && !glb && <p class="none">{none}</p>}
     {glb && <div class:list={["view stage k-on-stage", { on: start3d }]} data-v="3d" role="img" aria-label={`3D model: ${alt}`} />}
     {shots.length > 0 && (
-      <button type="button" class="enlarge" aria-label="View photos larger">
+      <button type="button" class="enlarge" aria-label={t("View photos larger")}>
         <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7 1h4v4M11 1 7 5M5 11H1V7m0 4 4-4" /></svg>
       </button>
     )}
   </div>
   {
     thumbs && (
-      <div class="thumbs" role="group" aria-label="Views">
+      <div class="thumbs" role="group" aria-label={t("Views")}>
         {robotShots.map((s, i) => (
-          <button type="button" class="thumb" data-show={`p${i}`} aria-pressed={String(first === `p${i}`)} aria-label={`Photo ${i + 1}`}>
+          <button type="button" class="thumb" data-show={`p${i}`} aria-pressed={String(first === `p${i}`)} aria-label={t("Photo {n}", { n: i + 1 })}>
             <img src={s.src} alt="" loading="lazy" />
           </button>
         ))}
         {photo && (
-          <button type="button" class="thumb" data-show="photo" aria-pressed={String(!start3d)} aria-label="Photo">
+          <button type="button" class="thumb" data-show="photo" aria-pressed={String(!start3d)} aria-label={t("Photo")}>
             <img src={photo.src} alt="" loading="lazy" class="studio" />
           </button>
         )}
@@ -78,7 +79,7 @@ const shots: Shot[] = [
         )}
         {drawing && (
           <a class="thumb word" href={drawing}>
-            Drawing ↓
+            {t("Drawing ↓")}
           </a>
         )}
       </div>
@@ -94,11 +95,11 @@ const shots: Shot[] = [
         )}
         {robotShots.map((s, i) => (
           <a class="k-a" href={s.page} rel="noopener" data-for={`p${i}`} hidden={first !== `p${i}`}>
-            photo{robotShots.length > 1 ? ` ${i + 1} of ${robotShots.length}` : ""} · {host(s.page)}
+            {robotShots.length > 1 ? t("photo {n} of {all}", { n: i + 1, all: robotShots.length }) : t("photo")} · {host(s.page)}
           </a>
         ))}
-        {photo?.shows && <span>shows {photo.shows}</span>}
-        {glb && <span>3D from vendor CAD</span>}
+        {photo?.shows && <span>{t("shows {what}", { what: photo.shows })}</span>}
+        {glb && <span>{t("3D from vendor CAD")}</span>}
       </figcaption>
     )
   }

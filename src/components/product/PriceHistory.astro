@@ -7,6 +7,7 @@
 // different listing became the lowest (one added or delisted) is marked as such, never as a price move.
 // The script only fills the readout; every point and label is rendered here.
 //   <PriceHistory kind="actuator" id={a.id} rec={a} />
+import { t } from "../../lib/i18n";
 import { priceHistory, type Series } from "../../lib/price-history";
 import { lowestPrice, money } from "../../lib/price";
 import { host } from "../../lib/product";
@@ -51,7 +52,7 @@ const chart = (s: Series) => {
     now: money(last.amount, s.currency),
     hi: money(hi, s.currency),
     // back where it started: say how far it went in between
-    swing: lo < last.amount ? `low ${money(lo, s.currency)}` : `high ${money(hi, s.currency)}`,
+    swing: lo < last.amount ? t("low {price}", { price: money(lo, s.currency) }) : t("high {price}", { price: money(hi, s.currency) }),
     lo: money(lo, s.currency),
     yHi: y(hi),
     yLo: y(lo),
@@ -76,21 +77,21 @@ const charts = series.map(chart);
 {
   (charts.length > 0 || since) && (
     <div class="k-panel ph">
-      <div class="k-bar">Price history</div>
+      <div class="k-bar">{t("Price history")}</div>
       {since && (
         <p class="k-dr one">
           <span>
-            Listed at <b>{since.price}</b> since <span class="date">{since.date}</span>
+            {t("Listed at")} <b>{since.price}</b> {t("since")} <span class="date">{since.date}</span>
           </span>
         </p>
       )}
       {charts.map((c) => (
         <figure class="k-dr fig" data-ph>
           <div class="head">
-            <span>Lowest in {c.currency}</span>
+            <span>{t("Lowest in {currency}", { currency: c.currency })}</span>
             {c.swaps ? (
               <span class="k-dv">
-                {c.now} <small>now</small>
+                {c.now} <small>{t("now")}</small>
               </span>
             ) : c.was === c.now ? (
               <span class="k-dv">
@@ -114,30 +115,30 @@ const charts = series.map(chart);
               {c.points.map((p) => (
                 <button
                   type="button"
-                  aria-label={`${p.price} from ${p.date}, ${p.swap ? `lowest listing now ${p.store}` : p.store}`}
+                  aria-label={t("{price} from {date}, {store}", { price: p.price, date: p.date, store: p.swap ? t("lowest listing now {store}", { store: p.store }) : p.store })}
                   class:list={["pt", { latest: p.latest }]}
                   style={`left:${p.left}%;top:${p.top}%`}
                   data-price={p.price}
                   data-date={p.date}
-                  data-store={p.swap ? `lowest listing now ${p.store}` : p.store}
+                  data-store={p.swap ? t("lowest listing now {store}", { store: p.store }) : p.store}
                 />
               ))}
             </div>
           </div>
           <div class="x" aria-hidden="true">
             <span>{c.from}</span>
-            <span>read {c.end}</span>
+            <span>{t("read {date}", { date: c.end })}</span>
           </div>
-          <div class="out" aria-hidden="true" data-idle="Tap or hover a point for its date and store.">
-            Tap or hover a point for its date and store.
+          <div class="out" aria-hidden="true" data-idle={t("Tap or hover a point for its date and store.")}>
+            {t("Tap or hover a point for its date and store.")}
           </div>
           <table class="sr">
-            <caption>Lowest price in {c.currency}, by the day it changed</caption>
+            <caption>{t("Lowest price in {currency}, by the day it changed", { currency: c.currency })}</caption>
             <thead>
               <tr>
-                <th scope="col">From</th>
-                <th scope="col">Price</th>
-                <th scope="col">Store</th>
+                <th scope="col">{t("From")}</th>
+                <th scope="col">{t("Price")}</th>
+                <th scope="col">{t("Store")}</th>
               </tr>
             </thead>
             <tbody>
@@ -145,13 +146,13 @@ const charts = series.map(chart);
                 <tr>
                   <td>{p.date}</td>
                   <td>{p.price}</td>
-                  <td>{p.swap ? `${p.store} (lowest listing changed)` : p.store}</td>
+                  <td>{p.swap ? t("{store} (lowest listing changed)", { store: p.store }) : p.store}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
               <tr>
-                <td colspan="3">Last read {c.end}</td>
+                <td colspan="3">{t("Last read {date}", { date: c.end })}</td>
               </tr>
             </tfoot>
           </table>

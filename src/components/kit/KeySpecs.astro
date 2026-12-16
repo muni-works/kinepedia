@@ -5,6 +5,7 @@
 //     { label: "Peak torque", value: top ? fmt(top.value) : null, unit: "N·m" },
 //     { label: "Torque density", value: d ? roundText(d.value) : null, unit: "N·m/kg", span: 2, note: rankNote },
 //   ]} />
+import { t } from "../../lib/i18n";
 import type { KeySpec } from "../../lib/kit";
 
 interface Props {
@@ -19,17 +20,17 @@ const { items } = Astro.props;
       const Tag = s.href ? "a" : "div";
       return (
         <Tag href={s.href} style={s.span && s.span > 1 ? `grid-column: span ${s.span}` : undefined}>
-          <div class="k-specs-k">{s.label}</div>
+          <div class="k-specs-k">{t(s.label)}</div>
           <div class="k-specs-x">
             {s.value ? (
               <>
-                {s.value}{s.unit && <>{" "}<small>{s.unit}</small></>}
+                {s.value}{s.unit && <>{" "}<small>{t(s.unit)}</small></>}
               </>
             ) : (
-              <span class="k-z" title="not on record">·</span>
+              <span class="k-z" title={t("not on record")}>·</span>
             )}
           </div>
-          {s.note && <div class="k-specs-s">{s.note}</div>}
+          {s.note && <div class="k-specs-s">{t(s.note)}</div>}
         </Tag>
       );
     })

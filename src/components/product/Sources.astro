@@ -1,6 +1,7 @@
 ---
 // The source list the datasheet's small numbers point to (#source-<n>), numbered in file order
 // as lib/kit sourceNumbers() numbers them.
+import { t } from "../../lib/i18n";
 import Section from "../kit/Section.astro";
 import type { SourceItem } from "../../lib/product";
 
@@ -25,7 +26,7 @@ const { items } = Astro.props;
             <>
               {" · "}
               <a class="k-a" href={s.image} rel="noopener nofollow">
-                image
+                {t("image")}
               </a>
             </>
           )}

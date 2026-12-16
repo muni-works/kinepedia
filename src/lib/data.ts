@@ -236,7 +236,7 @@ export type Vendor = {
   slug: string;
   name: string;
   summary?: string;
-  facts?: Partial<Record<"legal_name" | "parent" | "headquarters" | "founded" | "product_lines", VendorClaim[]>>;
+  facts?: Partial<Record<"name_zh" | "legal_name" | "parent" | "headquarters" | "founded" | "product_lines", VendorClaim[]>>;
   links?: { kind: "website" | "docs" | "github" | "gitee" | "store"; label?: string; url: string }[];
 };
 

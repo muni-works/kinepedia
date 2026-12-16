@@ -29,6 +29,8 @@ import Watch from "../../../components/kit/Watch.astro";
 import { teleopDrivingHand, fullName as teleopName, TELEOP_TYPE } from "../../../lib/teleop";
 import PriceHistory from "../../../components/product/PriceHistory.astro";
 import History from "../../../components/product/History.astro";
+import { t } from "../../../lib/i18n";
+import { vendorLocal } from "../../../lib/names";
 
 export function getStaticPaths() {
   return hands.map((h) => {
@@ -84,14 +86,14 @@ const sheet = [...datasheet(h, { specs: HAND_SPECS, groups: HAND_SPEC_GROUPS, te
 const sellers = listings(h).map((l) => ({
   title: l.seller,
   href: l.url,
-  meta: [l.kind, l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  meta: [t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
   source: l.n,
   sponsored: l.sponsored,
 }));
 const downloads = robotDownloads(asRecord);
 // the gloves, headsets and leader arms documented to drive it (lib/teleop)
-const drivenBy = teleopDrivingHand(h.id).map((t) => ({ title: teleopName(t), href: teleopHref(t.id), meta: TELEOP_TYPE[t.type] }));
+const drivenBy = teleopDrivingHand(h.id).map((x) => ({ title: teleopName(x), href: teleopHref(x.id), meta: TELEOP_TYPE[x.type] }));
 const fits = robotsWithHand(h.id);
 
 // hands of the same kind nearest in dollar price, this one picked
@@ -145,11 +147,11 @@ const productLd = {
 };
 ---
 
-<Base section="hands" edit={path} crumbs={[{ label: "Hands", href: HANDS }, { label: vendorName, href: vendorHref(slug) }, handModel(h)]} title={`${name}: specs, price and robots`} description={summary}>
+<Base section="hands" edit={path} crumbs={[{ label: t("Hands"), href: HANDS }, { label: vendorLocal(slug, vendorName), href: vendorHref(slug) }, handModel(h)]} title={t("{name}: specs, price and robots", { name })} description={summary}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
 
   <ProductTop
-    vendor={{ name: h.vendor, href: vendorHref(slug) }}
+    vendor={{ name: vendorLocal(slug, h.vendor), href: vendorHref(slug) }}
     title={h.model}
     variant={h.variant}
     chips={chips}
@@ -171,10 +173,10 @@ const productLd = {
     {
       h.actuators?.length ? (
         <div class="k-panel">
-          <div class="k-bar">Actuators inside</div>
+          <div class="k-bar">{t("Actuators inside")}</div>
           {h.actuators.map((x) => {
             const a = x.actuator ? actuators.find((y) => y.id === x.actuator) : undefined;
-            const t = a ? topTorque(a) : null;
+            const tq = a ? topTorque(a) : null;
             const s = numbers.get(x.source);
             return (
               <div class="k-dr">
@@ -188,10 +190,10 @@ const productLd = {
                   ) : (
                     x.label
                   )}
-                  {t && <small> {roundText(t.value)} N·m</small>}
+                  {tq && <small> {roundText(tq.value)} N·m</small>}
                   {s && (
                     <sup>
-                      <a href={`#source-${s}`} aria-label={`source ${s}`}>{s}</a>
+                      <a href={`#source-${s}`} aria-label={t("source {n}", { n: s })}>{s}</a>
                     </sup>
                   )}
                 </span>
@@ -204,12 +206,12 @@ const productLd = {
     {
       h.sensors?.length ? (
         <div class="k-panel">
-          <div class="k-bar">Sensing</div>
+          <div class="k-bar">{t("Sensing")}</div>
           {h.sensors.map((x) => {
             const s = numbers.get(x.source);
             return (
               <div class="k-dr">
-                <span>{x.where ?? x.kind ?? <span class="k-z">·</span>}</span>
+                <span>{x.where ?? (x.kind ? t(x.kind) : <span class="k-z">·</span>)}</span>
                 <span class="k-dv">
                   {x.part ? (
                     <a class="k-a" href={partHref(x.part)} style="text-decoration: none">
@@ -220,7 +222,7 @@ const productLd = {
                   )}
                   {s && (
                     <sup>
-                      <a href={`#source-${s}`} aria-label={`source ${s}`}>{s}</a>
+                      <a href={`#source-${s}`} aria-label={t("source {n}", { n: s })}>{s}</a>
                     </sup>
                   )}
                 </span>
@@ -233,10 +235,10 @@ const productLd = {
     {
       drivenBy.length > 0 && (
         <div class="k-panel">
-          <div class="k-bar">Driven by</div>
+          <div class="k-bar">{t("Driven by")}</div>
           {drivenBy.map((d) => (
             <div class="k-dr">
-              <span>{d.meta}</span>
+              <span>{t(d.meta)}</span>
               <span class="k-dv">
                 <a class="k-a" href={d.href} data-card={d.href} style="text-decoration: none">
                   {d.title}
@@ -250,7 +252,7 @@ const productLd = {
     {
       fits.length > 0 && (
         <div class="k-panel" id="robots">
-          <div class="k-bar">On robots</div>
+          <div class="k-bar">{t("On robots")}</div>
           {fits.map((r) => (
             <div class="k-dr">
               <span>
@@ -259,8 +261,8 @@ const productLd = {
                 </a>
               </span>
               <span class="k-dv">
-                {r.fit === "standard" ? "standard" : "option"}
-                {r.price && <small> {money(r.price.amount, r.price.currency)}{r.price.basis === "add_on" ? " extra" : r.price.basis === "robot_with_hand" ? " with robot" : ""}</small>}
+                {t(r.fit === "standard" ? "standard" : "option")}
+                {r.price && <small> {money(r.price.amount, r.price.currency)}{r.price.basis === "add_on" ? t(" extra") : r.price.basis === "robot_with_hand" ? t(" with robot") : ""}</small>}
               </span>
             </div>
           ))}
@@ -271,12 +273,12 @@ const productLd = {
     <PriceHistory kind="hand" id={h.id} rec={h} />
     <LinkPanel title="Downloads" rows={downloads} />
   </Datasheet>
-  {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && <p class="k-lbl">No specs on record yet.</p>}
+  {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && <p class="k-lbl">{t("No specs on record yet.")}</p>}
 
   {
     nearRows.length > 1 && (
       <>
-        <Section title="Nearest in price" id="nearest-in-price" note={`${HAND_KIND_LABEL[h.kind]}s`} link={{ label: "Compare these →", href: compareHandsHref(near.slice(0, 4).map((x) => x.id)) }} />
+        <Section title="Nearest in price" id="nearest-in-price" note={t(`${HAND_KIND_LABEL[h.kind]}s`)} link={{ label: "Compare these →", href: compareHandsHref(near.slice(0, 4).map((x) => x.id)) }} />
         <div class="table">
           <DataTable
             id="nearest"

@@ -12,6 +12,7 @@ import { SPECS, SPEC_GROUPS } from "./specs";
 import { actuatorHref, robotHref, slugify, termHref } from "./routes";
 import { robotPhoto } from "./robot-photos";
 import type { Pic } from "./pics";
+import { t } from "./i18n";
 
 // ---------- shared ----------
 
@@ -152,7 +153,7 @@ export const robotTile = (r: Robot): RobotTile => {
   const mass = spec("mass_kg");
   const dof = spec("dof");
   const price = lowestPrice(rec?.prices);
-  const meta = [height && `${roundText(height.value / 10)} cm`, mass && `${roundText(mass.value)} kg`, dof && `${roundText(dof.value)} DOF`].filter(Boolean).join(" · ");
+  const meta = [height && `${roundText(height.value / 10)} cm`, mass && `${roundText(mass.value)} kg`, dof && t("{n} DOF", { n: roundText(dof.value) })].filter(Boolean).join(" · ");
   return { name: r.name, href: robotHref(r.slug), photo: robotPhoto(r.slug)?.src ?? null, price: price ? money(price.amount, price.currency) : null, meta };
 };
 

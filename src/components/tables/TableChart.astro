@@ -10,6 +10,7 @@
 import ChartBand from "../kit/ChartBand.astro";
 import type { ChartMetric, ChartPoint } from "../../lib/tables";
 import type { ActuatorTile, RobotTile } from "../../lib/kit";
+import { list, t } from "../../lib/i18n";
 
 interface Props {
   /** id of the table (and its FilterBar) the chart follows */
@@ -26,21 +27,26 @@ interface Props {
   /** the range facet keys the filter bar has; dragging sets these */
   ranges?: string[];
 }
-const { table, kind, points, metrics, x, y, tiles, noun, ranges = [] } = Astro.props;
-const title = (yk: string, xk: string) => `${metrics[yk].label} vs ${metrics[xk].label.toLowerCase()}`;
+const { table, kind, points, x, y, tiles, ranges = [] } = Astro.props;
+// labels in the page's edition; the script draws the title and the note from these templates
+const noun = t(Astro.props.noun);
+const metrics = Object.fromEntries(Object.entries(Astro.props.metrics).map(([k, m]) => [k, { ...m, label: t(m.label) }]));
+const words = { vs: t("{y} vs {x}"), lack: t("{lost} of {all} lack {x} or {y} and aren't drawn."), log: t("log") };
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+const title = (yk: string, xk: string) => fill(words.vs, { y: metrics[yk].label, x: metrics[xk].label.toLowerCase() });
 const options = Object.entries(metrics);
 const dragKeys = ranges.filter((k) => k in metrics).map((k) => metrics[k].label.toLowerCase());
-const listed = dragKeys.length > 1 ? `${dragKeys.slice(0, -1).join(", ")} and ${dragKeys.at(-1)}` : dragKeys[0];
-const dragText = dragKeys.length ? ` Drag across it to set the ${listed} filters.` : "";
+const listed = dragKeys.length > 1 ? list(dragKeys) : dragKeys[0];
+const dragText = dragKeys.length ? t(" Drag across it to set the {listed} filters.", { listed }) : "";
 ---
 
-<div class="tc" data-table-chart={JSON.stringify({ table, kind, x, y, ranges })}>
+<div class="tc" data-table-chart={JSON.stringify({ table, kind, x, y, ranges, words })}>
   <ChartBand title={title(y, x)}>
     <Fragment slot="tools">
-      <label>x <select class="k-sel" data-axis="x" aria-label="x axis">{options.map(([k, m]) => <option value={k} selected={k === x}>{m.label}</option>)}</select></label>
-      <label>y <select class="k-sel" data-axis="y" aria-label="y axis">{options.map(([k, m]) => <option value={k} selected={k === y}>{m.label}</option>)}</select></label>
+      <label>x <select class="k-sel" data-axis="x" aria-label={t("x axis")}>{options.map(([k, m]) => <option value={k} selected={k === x}>{m.label}</option>)}</select></label>
+      <label>y <select class="k-sel" data-axis="y" aria-label={t("y axis")}>{options.map(([k, m]) => <option value={k} selected={k === y}>{m.label}</option>)}</select></label>
     </Fragment>
-    <div class="tc-plot" data-plot role="img" aria-label={`Scatter plot of ${noun}, log scales`}>
+    <div class="tc-plot" data-plot role="img" aria-label={t("Scatter plot of {noun}, log scales", { noun })}>
       <div class="tc-dots" data-dots></div>
       <div class="tc-brush" data-brush hidden></div>
       <span class="tc-ax" data-ax="ymax" style="left: -48px; top: 0"></span>
@@ -52,11 +58,11 @@ const dragText = dragKeys.length ? ` Drag across it to set the ${listed} filters
     </div>
     <Fragment slot="side">
       <div data-side-help>
-        <div class="k-lbl">in this chart</div>
-        <p>Filtered {noun} stay solid; the rest fade.{dragText} <span data-missing></span></p>
+        <div class="k-lbl">{t("in this chart")}</div>
+        <p>{t("Filtered {noun} stay solid; the rest fade.", { noun })}{dragText} <span data-missing></span></p>
       </div>
       <div data-side-card hidden>
-        <div class="k-lbl">under the pointer</div>
+        <div class="k-lbl">{t("under the pointer")}</div>
         <div class="k-cards grid" style="margin-top: 8px" data-card-slot></div>
       </div>
     </Fragment>
@@ -129,9 +135,11 @@ const dragText = dragKeys.length ? ` Drag across it to set the ${listed} filters
 <script>
   import type { ChartMetric, ChartPoint } from "../../lib/tables";
   import type { ActuatorTile, RobotTile } from "../../lib/kit";
+import { list, t } from "../../lib/i18n";
 
   type Detail = { ids: string[] };
-  type Cfg = { table: string; kind: "actuator" | "robot" | "hand" | "driver"; x: string; y: string; ranges: string[] };
+  type Cfg = { table: string; kind: "actuator" | "robot" | "hand" | "driver"; x: string; y: string; ranges: string[]; words: { vs: string; lack: string; log: string } };
+  const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
   // log axes snapped to 1, 2, 5 steps so the end labels are round
   const STEPS = [1, 2, 5, 10];
@@ -232,9 +240,9 @@ const dragText = dragKeys.length ? ` Drag across it to set the ${listed} filters
       const x = sel("x").value;
       const y = sel("y").value;
       const have = points.filter((p) => p.v[x] > 0 && p.v[y] > 0);
-      barTitle.textContent = `${metrics[y].label} vs ${metrics[x].label.toLowerCase()}`;
+      barTitle.textContent = fill(cfg.words.vs, { y: metrics[y].label, x: metrics[x].label.toLowerCase() });
       const lost = points.length - have.length;
-      missing.textContent = lost ? `${lost} of ${points.length} lack ${metrics[x].label.toLowerCase()} or ${metrics[y].label.toLowerCase()} and aren't drawn.` : "";
+      missing.textContent = lost ? fill(cfg.words.lack, { lost, all: points.length, x: metrics[x].label.toLowerCase(), y: metrics[y].label.toLowerCase() }) : "";
       if (!have.length) {
         dots.replaceChildren();
         drawn = [];
@@ -251,7 +259,7 @@ const dragText = dragKeys.length ? ` Drag across it to set the ${listed} filters
       ax("ymin").textContent = tick(Y[0], metrics[y].unit);
       ax("ymax").textContent = tick(Y[1], metrics[y].unit);
       const unit = (k: string) => (metrics[k].unit && metrics[k].unit !== "USD" && metrics[k].unit !== "g" ? `, ${metrics[k].unit}` : "");
-      ax("xname").textContent = `${metrics[x].label.toLowerCase()}${unit(x)}, log`;
+      ax("xname").textContent = `${metrics[x].label.toLowerCase()}${unit(x)}, ${cfg.words.log}`;
       ax("yname").textContent = `${metrics[y].label.toLowerCase()}${unit(y)}`;
       drawn = have.map((p) => {
         const el = document.createElement("i");
