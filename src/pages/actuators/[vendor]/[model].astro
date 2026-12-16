@@ -6,6 +6,7 @@
 import { actuatorHref, buildHref, compareHref, handHref, vendorHref, ACTUATORS } from "../../../lib/routes";
 import { handsWithActuator, handName } from "../../../lib/hands";
 import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
+import Papers from "../../../components/product/Papers.astro";
 import Base from "../../../layouts/Base.astro";
 import { actuators, shortVendor, vendorSlug, type Actuator } from "../../../lib/data";
 import { headline, topTorque, torqueDensity, fmt } from "../../../lib/headline";
@@ -207,6 +208,7 @@ const path = `data/actuators/${a.id}.yaml`;
     )
   }
 
+  <Papers record={`actuator:${a.id}`} name={a.model} />
   <GuidesAbout path={Astro.url.pathname} />
   <History kind="actuator" id={a.id} />
   <Sources items={sourceList(a.sources)} />

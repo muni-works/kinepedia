@@ -1,0 +1,73 @@
+---
+// A record's papers (lib/papers): arXiv papers whose abstract names it, newest first, each with
+// what its sentence supports (on hardware, in simulation, or only named) and the sentence itself
+// as the row's tooltip. "Papers using" counts only the hardware ones. Nothing shows when no paper
+// names the record.
+//   <Papers record={`robot:${rec.id}`} name={robot.name} />
+import Section from "../kit/Section.astro";
+import DataTable from "../kit/DataTable.astro";
+import { papersFor, paperHref, paperPic, authorLine, plainTitle, GRADE_WORD, GRADE_NOTE, latestPaper, type PaperGrade } from "../../lib/papers";
+import { papersHref } from "../../lib/routes";
+import type { Row } from "../../lib/kit";
+
+interface Props {
+  /** the paper key: "robot:unitree/g1", "hand:inspire/rh56dfx", "part:chips/jetson-orin-nx" */
+  record: string;
+  name: string;
+}
+const { record, name } = Astro.props;
+const list = papersFor(record);
+const SHOW = 6;
+const hardware = list.filter((x) => x.match.grade === "hardware").length;
+const since = list.at(-1)?.paper.date;
+const rows: Row[] = list.slice(0, SHOW).map(({ paper, match }) => ({
+  id: paper.id,
+  cells: {
+    date: paper.date,
+    paper: { text: plainTitle(paper.title), href: paperHref(paper.id), title: `${authorLine(paper)}\n\n“${match.quote}”`, thumb: paperPic(paper.id) },
+    grade: { chips: [GRADE_WORD[match.grade]], live: match.grade === "hardware" ? [GRADE_WORD[match.grade]] : [] },
+  },
+}));
+const note = `${hardware} of ${list.length} on hardware, since ${since}`;
+const legend = (["hardware", "simulation", "mention"] as PaperGrade[]).map((g) => `${GRADE_WORD[g]}: ${GRADE_NOTE[g]}`).join(" · ");
+---
+
+{
+  list.length > 0 && (
+    <>
+      <Section title="In research" id="papers" note={note} link={{ label: list.length > SHOW ? `All ${list.length} papers →` : "Papers →", href: papersHref(record) }} />
+      <div class="table">
+        <DataTable
+          id="record-papers"
+          label={`Papers naming the ${name}`}
+          columns={[
+            { key: "date", label: "Posted", align: "text" },
+            { key: "grade", label: "Used", align: "text", title: legend },
+            { key: "paper", label: "Paper", align: "text", role: "name" },
+          ]}
+          rows={rows}
+        />
+      </div>
+      <p class="papers-note k-lbl">
+        arXiv papers in cs.RO whose abstract names the {name}, read by a script and not yet checked by a person; hover a title for the sentence that names it. Up to {latestPaper}.
+      </p>
+    </>
+  )
+}
+
+<style>
+  /* paper titles are long: they wrap, where the kit's table cells don't */
+  .table :global(#papers td.n),
+  .table :global(#record-papers td.n) {
+    white-space: normal;
+    min-width: 320px;
+  }
+  .table {
+    margin-top: 20px;
+  }
+  .papers-note {
+    display: block;
+    margin-top: 10px;
+    max-width: 720px;
+  }
+</style>

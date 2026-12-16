@@ -6,6 +6,7 @@
 // go to the repository, docs or download instead of a store. A generic part (a kind, not a
 // product) adds what to look for and the named parts of its kind; a named part links up to its kind.
 import GuidesAbout from "../../components/learn/GuidesAbout.astro";
+import Papers from "../../components/product/Papers.astro";
 import Base from "../../layouts/Base.astro";
 import ProductTop from "../../components/product/ProductTop.astro";
 import Watch from "../../components/kit/Watch.astro";
@@ -205,6 +206,7 @@ const title = p.generic ? `${p.name} in robots: what it is and what to look for`
   </div>
 
   {priced && <Sources items={sourceList(priced.sources)} />}
+  <Papers record={`part:${p.id}`} name={p.name} />
   <GuidesAbout path={Astro.url.pathname} />
   <EditLine path={path} record={p.id} />
 </Base>

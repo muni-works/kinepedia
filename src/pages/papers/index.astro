@@ -1,0 +1,148 @@
+---
+// Papers on arXiv that name hardware on the site (lib/papers, docs/papers.md), on the table-page
+// template: title, totals, what research uses most lately, then every paper with a filter bar.
+// ?hw=<record key> filters to one record's papers; record pages link here that way.
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import KeySpecs from "../../components/kit/KeySpecs.astro";
+import Section from "../../components/kit/Section.astro";
+import FilterBar from "../../components/kit/FilterBar.astro";
+import DataTable from "../../components/kit/DataTable.astro";
+import UrlFilters from "../../components/tables/UrlFilters.astro";
+import { papers, recordOf, papersFor, recordsWithPapers, trending, paperHref, paperPic, quoteLines, authorLine, latestPaper, plainTitle, GRADE_WORD, GRADE_NOTE, KIND_WORD, type PaperGrade } from "../../lib/papers";
+import { papersHref } from "../../lib/routes";
+import type { Column, Facet, Row, SortOption } from "../../lib/kit";
+
+const GRADES: PaperGrade[] = ["hardware", "simulation", "mention"];
+const legend = GRADES.map((g) => `${GRADE_WORD[g]}: ${GRADE_NOTE[g]}`).join(" · ");
+const shown = (p: (typeof papers)[number]) => p.matches.filter((m) => recordOf(m.record));
+const list = papers.filter((p) => shown(p).length);
+const keys = recordsWithPapers().sort((a, b) => papersFor(b).length - papersFor(a).length || recordOf(a)!.name.localeCompare(recordOf(b)!.name));
+const earliest = list.at(-1)?.date ?? "";
+
+const columns: Column[] = [
+  { key: "date", label: "Posted", align: "text", sort: "desc" },
+  { key: "grade", label: "Used", align: "text", title: legend, filter: true },
+  { key: "name", label: "Paper", align: "text", role: "name" },
+  { key: "hw", label: "Names", align: "text" },
+];
+const rows: Row[] = list.map((p) => {
+  const ms = shown(p);
+  const grades = GRADES.filter((g) => ms.some((m) => m.grade === g));
+  return {
+    id: p.id,
+    name: p.title,
+    cells: {
+      date: p.date,
+      name: { text: plainTitle(p.title), href: paperHref(p.id), title: [authorLine(p), ...quoteLines(ms)].join("\n\n"), thumb: paperPic(p.id) },
+      hw: { links: ms.map((m) => ({ text: recordOf(m.record)!.name, href: recordOf(m.record)!.href, title: `${GRADE_WORD[m.grade]}: “${m.quote}”` })) },
+      grade: { chips: grades.map((g) => GRADE_WORD[g]), live: grades.includes("hardware") ? [GRADE_WORD.hardware] : [] },
+    },
+    data: {
+      name: [p.title, p.id, ...p.authors, ...ms.map((m) => recordOf(m.record)!.name)].join(" "),
+      date: p.date,
+      hw: ms.map((m) => m.record).join("|"),
+      grade: grades.map((g) => GRADE_WORD[g]).join("|"),
+      kind: [...new Set(ms.map((m) => KIND_WORD[recordOf(m.record)!.kind]))].join("|"),
+    },
+  };
+});
+const facets: Facet[] = [
+  { key: "hw", label: "Hardware", kind: "set", options: keys.map((k) => ({ value: k, label: `${recordOf(k)!.name} (${papersFor(k).length})` })) },
+  { key: "kind", label: "Kind", kind: "set", options: Object.values(KIND_WORD).filter((w) => rows.some((r) => String(r.data!.kind).split("|").includes(w))).map((w) => ({ value: w, label: w })) },
+  { key: "grade", label: "Used", kind: "set", options: GRADES.map((g) => ({ value: GRADE_WORD[g], label: GRADE_WORD[g] })) },
+];
+const sorts: SortOption[] = [{ key: "date", label: "Posted", first: "desc" }];
+const SORT = { key: "date", dir: "desc" } as const;
+
+// what research used most in the last 30 days: on hardware first, then any paper
+const DAYS = 30;
+const trend = trending(DAYS).slice(0, 12);
+const trendRows: Row[] = trend.map((t) => ({
+  id: t.key,
+  name: t.name,
+  cells: {
+    name: { text: t.name, href: t.href },
+    kind: KIND_WORD[t.kind],
+    hardware: t.hardware,
+    recent: t.recent,
+    before: t.before,
+    all: { text: `${t.total} →`, href: papersHref(t.key) },
+  },
+}));
+const onHardware = list.filter((p) => shown(p).some((m) => m.grade === "hardware")).length;
+const lede = "Research papers that name the robots, hands and parts on Kinepedia, newest first, with what each paper says it did with them.";
+---
+
+<Base edit="data/papers" crumbs={["Papers"]} title="Robot hardware in research papers" description={`${list.length} arXiv papers since ${earliest} that name the robots, hands, actuators and parts on Kinepedia, ${onHardware} of them run on the hardware.`}>
+  <PageTitle title="Papers" lede={lede} />
+
+  <div class="totals">
+    <KeySpecs
+      items={[
+        { label: "Papers", value: String(list.length), note: `arXiv cs.RO, ${earliest} to ${latestPaper}` },
+        { label: "On hardware", value: String(onHardware), note: "the abstract says they ran it" },
+        { label: "Records named", value: String(keys.length), note: "robots, hands, actuators and parts" },
+      ]}
+    />
+  </div>
+
+  {
+    trendRows.length > 0 && (
+      <>
+        <Section title="Most used lately" id="trending" note={`last ${DAYS} days to ${latestPaper}, papers on hardware first`} />
+        <div class="tp-table">
+          <DataTable
+            id="papers-trending"
+            label="Most used in research lately"
+            columns={[
+              { key: "name", label: "Hardware", align: "text", role: "name" },
+              { key: "kind", label: "Kind", align: "text", role: "vendor" },
+              { key: "hardware", label: "On hardware", unit: `${DAYS} days` },
+              { key: "recent", label: "Papers", unit: `${DAYS} days` },
+              { key: "before", label: "Before", unit: `${DAYS} days prior` },
+              { key: "all", label: "All", unit: "papers", align: "text" },
+            ]}
+            rows={trendRows}
+          />
+        </div>
+      </>
+    )
+  }
+
+  <Section title="Every paper" id="all" />
+  <div class="tp-filters">
+    <FilterBar for="papers" noun="papers" placeholder="title, author or hardware" facets={facets} sorts={sorts} sort={SORT} page={50} />
+    <UrlFilters for="papers" facets={facets} sort={SORT} />
+  </div>
+
+  <div class="tp-table">
+    <DataTable id="papers" label="Papers" columns={columns} rows={rows} sort={SORT} />
+  </div>
+  <p class="note k-lbl">
+    Read each day from arXiv's cs.RO listing, cross-lists included, by a script that looks for the records' names in titles and abstracts; nobody has checked these yet. "Used" grades only the sentence that names the record: hardware when it says the authors ran it (real-world experiments, deployment, the platform they built on), simulation when it puts the record in simulation only, mention otherwise. Hover a title or a name for that sentence; each paper's page has every quote and links to arXiv, where the abstract and the paper are.
+  </p>
+</Base>
+
+<style>
+  /* paper titles are long: they wrap, where the kit's table cells don't */
+  .tp-table :global(#papers td.n),
+  .tp-table :global(#record-papers td.n) {
+    white-space: normal;
+    min-width: 320px;
+  }
+  .totals {
+    margin-top: 28px;
+  }
+  .tp-filters {
+    margin-top: 20px;
+  }
+  .tp-table {
+    margin-top: 20px;
+  }
+  .note {
+    display: block;
+    margin-top: 16px;
+    max-width: 720px;
+  }
+</style>

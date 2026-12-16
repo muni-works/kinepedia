@@ -20,6 +20,7 @@ import { hands, handName, handModel, HAND_KIND_LABEL } from "../hands";
 import { drivers, driverName, driverModel, DRIVER_KIND_LABEL } from "../drivers";
 import { robotHref, actuatorHref, handHref, driverHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref, teleopHref, TELEOP, SUPPLIERS, supplierHref } from "../routes";
 import { suppliers, graphCounts } from "../suppliers";
+import { papers, recordOf, plainTitle, paperHref } from "../papers";
 
 export type Card = {
   /** the page's address */
@@ -149,6 +150,34 @@ const build = (): Map<string, Card> => {
         { k: "Robots", v: String(x.robots.length), u: "" },
         { k: "Sourced lines", v: String(x.supplies.length), u: "" },
       ],
+      alt: "",
+    });
+  }
+  cards.push({
+    path: "/papers/",
+    kicker: "papers",
+    title: "Robot hardware in research papers",
+    lede: "New arXiv robotics papers each day, matched to the robots, hands and parts they use, with what each paper says it did with them.",
+    mosaic: robotPics(4),
+    alt: "Robots named in research papers",
+  });
+  // the card fonts have no Greek: "Kin-Π" → "Kin-Pi" on the card (the page keeps the letter)
+  const GREEK: Record<string, string> = { Π: "Pi", π: "pi", Ψ: "Psi", ψ: "psi", ζ: "zeta", λ: "lambda", α: "alpha", β: "beta", μ: "mu", Δ: "Delta", δ: "delta", σ: "sigma", Σ: "Sigma", θ: "theta", φ: "phi", Φ: "Phi", ω: "omega", Ω: "Omega", ε: "epsilon", ρ: "rho", τ: "tau" };
+  const latinGreek = (t: string) => t.replace(/[\u0370-\u03ff]/g, (c) => GREEK[c] ?? c);
+  for (const p of papers) {
+    const named = p.matches.filter((m) => recordOf(m.record));
+    if (!named.length) continue;
+    const used = named.filter((m) => m.grade === "hardware");
+    const list = (used.length ? used : named).map((m) => recordOf(m.record)!.name);
+    const robot = named.map((m) => m.record).find((k) => k.startsWith("robot:"));
+    const slug = robot ? robot.slice(6).replace("/", "-") : null;
+    cards.push({
+      path: paperHref(p.id),
+      kicker: "papers",
+      eyebrow: `arXiv ${p.id} · ${p.date.slice(0, 4)}`,
+      title: latinGreek(plainTitle(p.title)),
+      lede: `${used.length ? "Runs on" : "Names"} the ${list.join(", ")}.`,
+      pic: slug ? robotPic(slug) : null,
       alt: "",
     });
   }

@@ -1,0 +1,216 @@
+---
+// One paper (lib/papers, docs/papers.md): who wrote it and when, the hardware on Kinepedia it
+// names with what its abstract says about each (the sentence, verbatim, and the grade it
+// supports), and the papers that name the same hardware. The abstract and the paper stay on
+// arXiv: the page links there and doesn't republish them.
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import KeySpecs from "../../components/kit/KeySpecs.astro";
+import Section from "../../components/kit/Section.astro";
+import DataTable from "../../components/kit/DataTable.astro";
+import { papers, recordOf, papersFor, arxivHref, paperHref, paperPic, quoteGroups, PAGE_W, plainTitle, allAuthors, authorLine, GRADE_WORD, GRADE_NOTE, KIND_WORD, type Paper, type PaperGrade } from "../../lib/papers";
+import { PAPERS, papersHref } from "../../lib/routes";
+import type { Row } from "../../lib/kit";
+
+export function getStaticPaths() {
+  return papers.filter((p) => p.matches.some((m) => recordOf(m.record))).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props as { p: Paper };
+
+const title = plainTitle(p.title);
+const ms = p.matches.filter((m) => recordOf(m.record));
+const RANK: Record<PaperGrade, number> = { hardware: 0, simulation: 1, mention: 2 };
+const named = [...ms].sort((a, b) => RANK[a.grade] - RANK[b.grade] || recordOf(a.record)!.name.localeCompare(recordOf(b.record)!.name));
+const onHardware = named.filter((m) => m.grade === "hardware");
+const legend = (["hardware", "simulation", "mention"] as PaperGrade[]).map((g) => `${GRADE_WORD[g]}: ${GRADE_NOTE[g]}`).join(" · ");
+
+// one row per sentence: a sentence naming four records is quoted once, with the four beside it
+const namedRows: Row[] = quoteGroups(named).map((g) => {
+  const rs = g.matches.map((m) => ({ m, r: recordOf(m.record)! }));
+  const unstated = rs.filter(({ m }) => m.variant_stated === false);
+  const which = unstated.length === 0 ? "" : unstated.length === rs.length ? " (which version isn't stated)" : ` (which version isn't stated: ${unstated.map(({ r }) => r.name).join(", ")})`;
+  const one = rs.length === 1;
+  return {
+    id: g.matches.map((m) => m.record).join("+"),
+    cells: {
+      name: one ? { text: rs[0].r.name, href: rs[0].r.href } : { links: rs.map(({ r }) => ({ text: r.name, href: r.href })) },
+      kind: [...new Set(rs.map(({ r }) => KIND_WORD[r.kind]))].join(", "),
+      grade: { chips: [GRADE_WORD[g.grade]], live: g.grade === "hardware" ? [GRADE_WORD.hardware] : [] },
+      quote: `“${g.quote}”${which}`,
+      all: one
+        ? { text: `${papersFor(rs[0].m.record).length} →`, href: papersHref(rs[0].m.record) }
+        : { links: rs.map(({ m, r }) => ({ text: `${papersFor(m.record).length} →`, href: papersHref(m.record), title: `Papers naming the ${r.name}` })) },
+    },
+  };
+});
+
+// papers naming the same hardware: most shared records first, then on hardware, then newest
+const mine = new Set(ms.map((m) => m.record));
+const related = papers
+  .filter((q) => q.id !== p.id)
+  .map((q) => ({ q, shared: q.matches.filter((m) => mine.has(m.record)) }))
+  .filter((x) => x.shared.length)
+  .sort((a, b) => b.shared.length - a.shared.length || Number(b.shared.some((m) => m.grade === "hardware")) - Number(a.shared.some((m) => m.grade === "hardware")) || b.q.date.localeCompare(a.q.date))
+  .slice(0, 8);
+const relatedRows: Row[] = related.map(({ q, shared }) => {
+  const grades = (["hardware", "simulation", "mention"] as PaperGrade[]).filter((g) => shared.some((m) => m.grade === g));
+  return {
+    id: q.id,
+    cells: {
+      date: q.date,
+      grade: { chips: grades.map((g) => GRADE_WORD[g]), live: grades.includes("hardware") ? [GRADE_WORD.hardware] : [] },
+      paper: { text: plainTitle(q.title), href: paperHref(q.id), title: authorLine(q) },
+      shares: { links: shared.map((m) => ({ text: recordOf(m.record)!.name, href: recordOf(m.record)!.href })) },
+    },
+  };
+});
+
+const names = (list: typeof named) => {
+  const n = list.map((m) => recordOf(m.record)!.name);
+  return n.length > 1 ? `${n.slice(0, -1).join(", ")} and ${n.at(-1)}` : n[0];
+};
+const firstAuthor = p.authors.length > 1 ? `${p.authors[0]} et al.` : p.authors[0];
+const said = onHardware.length ? `Runs on the ${names(onHardware)}` : `Names the ${names(named)}`;
+const description = `${firstAuthor}, ${p.date.slice(0, 4)}. ${said}: what the paper says about each, and other research on the same hardware.`;
+const pdf = `https://arxiv.org/pdf/${p.id}`;
+const pic = paperPic(p.id);
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  headline: title.length > 110 ? `${title.slice(0, 107)}...` : title,
+  name: title,
+  author: p.authors.map((a) => ({ "@type": "Person", name: a })),
+  datePublished: p.date,
+  url: new URL(paperHref(p.id), Astro.site).href,
+  sameAs: [arxivHref(p.id), ...(p.doi ? [`https://doi.org/${p.doi}`] : [])],
+  identifier: { "@type": "PropertyValue", propertyID: "arXiv", value: p.id },
+  isAccessibleForFree: true,
+  ...(pic ? { image: new URL(pic.src, Astro.site).href } : {}),
+  about: named.map((m) => ({ "@type": recordOf(m.record)!.kind === "robot" ? "Product" : "Thing", name: recordOf(m.record)!.name, url: new URL(recordOf(m.record)!.href, Astro.site).href })),
+  ...(p.venue ? { isPartOf: { "@type": "PublicationIssue", name: p.venue } } : {}),
+};
+---
+
+<Base edit={`data/papers/${p.date.slice(0, 7)}.yaml`} crumbs={[{ label: "Papers", href: PAPERS }, title.length > 48 ? `${title.slice(0, 46)}…` : title]} title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageTitle title={title} lede={allAuthors(p)}>
+    <a slot="actions" class="k-btn" href={arxivHref(p.id)} rel="noopener">arXiv ↗</a>
+    <a slot="actions" class="k-btn" href={pdf} rel="noopener">PDF ↗</a>
+  </PageTitle>
+
+  <div class:list={["top", { pic }]}>
+  <div class="totals">
+    <KeySpecs
+      items={[
+        { label: "Posted", value: p.date, note: "first version on arXiv" },
+        { label: "arXiv", value: p.id, note: p.categories.join(" · "), href: arxivHref(p.id) },
+        { label: "Hardware named", value: String(named.length), note: `${onHardware.length} used on hardware` },
+      ]}
+    />
+    {p.venue && <p class="venue k-lbl">Published: {p.venue}{p.doi && <> · <a href={`https://doi.org/${p.doi}`} rel="noopener">doi:{p.doi}</a></>}</p>}
+    {!p.venue && p.doi && <p class="venue k-lbl"><a href={`https://doi.org/${p.doi}`} rel="noopener">doi:{p.doi}</a></p>}
+  </div>
+  {
+    pic && (
+      <a class="page1" href={pdf} rel="noopener" title="The paper on arXiv (PDF)">
+        <img src={pic.src} alt={`First page of “${title}”`} width={PAGE_W} height={Math.round(PAGE_W * 1.294)} loading="lazy" decoding="async" />
+        <span class="k-lbl">page 1 · PDF ↗</span>
+      </a>
+    )
+  }
+  </div>
+
+  <Section title="Hardware it names" id="hardware" note="and what the abstract says about each" />
+  <div class="tp-table">
+    <DataTable
+      id="paper-hardware"
+      label="Hardware the paper names"
+      columns={[
+        { key: "name", label: "Hardware", align: "text", role: "name" },
+        { key: "kind", label: "Kind", align: "text", role: "vendor" },
+        { key: "grade", label: "Used", align: "text", title: legend },
+        { key: "quote", label: "The abstract says", align: "text" },
+        { key: "all", label: "Papers", unit: "naming it", align: "text" },
+      ]}
+      rows={namedRows}
+    />
+  </div>
+  <p class="note k-lbl">
+    Each grade is read from the one sentence quoted, by a script, and not yet checked by a person. {legend}. The abstract and the full paper are on arXiv.
+  </p>
+
+  {
+    relatedRows.length > 0 && (
+      <>
+        <Section title="Related papers" id="related" note="naming the same hardware" link={{ label: "All papers →", href: PAPERS }} />
+        <div class="tp-table">
+          <DataTable
+            id="paper-related"
+            label="Papers naming the same hardware"
+            columns={[
+              { key: "date", label: "Posted", align: "text" },
+              { key: "grade", label: "Used", align: "text", title: legend },
+              { key: "paper", label: "Paper", align: "text", role: "name" },
+              { key: "shares", label: "Names", align: "text" },
+            ]}
+            rows={relatedRows}
+          />
+        </div>
+      </>
+    )
+  }
+</Base>
+
+<style>
+  .top {
+    margin-top: 28px;
+  }
+  .top.pic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 160px;
+    gap: 24px;
+    align-items: start;
+  }
+  .page1 {
+    display: grid;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .page1 img {
+    display: block;
+    width: 160px;
+    height: auto;
+    background: #fff;
+    border: 1px solid var(--rule);
+  }
+  .page1:hover img {
+    border-color: currentColor;
+  }
+  @media (max-width: 640px) {
+    .top.pic {
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: 14px;
+    }
+    .page1 img {
+      width: 96px;
+    }
+  }
+  .venue {
+    display: block;
+    margin-top: 10px;
+  }
+  .tp-table {
+    margin-top: 20px;
+  }
+  .tp-table :global(#paper-hardware td:nth-child(4)),
+  .tp-table :global(#paper-related td.n) {
+    white-space: normal;
+    min-width: 320px;
+  }
+  .note {
+    display: block;
+    margin-top: 10px;
+    max-width: 720px;
+  }
+</style>

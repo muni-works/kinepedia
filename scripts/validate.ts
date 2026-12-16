@@ -540,4 +540,40 @@ events.forEach(({ at, e }, i) => {
 });
 if (historyFiles.length) console.log(`${events.length - historyErrors}/${events.length} change log events valid`);
 
-if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || handFailures > 0 || teleopFailures > 0 || driverFailures > 0 || graphFailures > 0 || historyErrors > 0) process.exit(1);
+// papers (scripts/papers.ts, docs/papers.md): each an arXiv id, each match a record on file with a
+// grade and the sentence that names it. A paper whose record was removed fails here: drop the match.
+const papersDir = join(root, "data", "papers");
+const paperFiles = process.argv[2] ? [] : (() => {
+  try {
+    return readdirSync(papersDir).filter((f) => /^\d{4}-\d{2}\.yaml$/.test(f)).sort();
+  } catch {
+    return [];
+  }
+})();
+const paperIds = { ...ids, part: partIds } as Record<string, Set<string>>;
+let paperErrors = 0;
+let paperCount = 0;
+const seenPapers = new Set<string>();
+for (const f of paperFiles) {
+  const list = (parse(readFileSync(join(papersDir, f), "utf8")) ?? []) as { id: string; date: string; title: string; matches: { record: string; grade: string; quote: string }[] }[];
+  for (const p of list) {
+    paperCount++;
+    const at = `data/papers/${f} ${p.id}`;
+    const bad = (msg: string) => (paperErrors++, console.error(`✗ ${at}: ${msg}`));
+    if (!/^\d{4}\.\d{4,5}$/.test(String(p.id))) bad("id is not a new-style arXiv id");
+    if (seenPapers.has(p.id)) bad("listed twice");
+    seenPapers.add(p.id);
+    if (!String(p.date).startsWith(f.slice(0, 7))) bad(`date ${p.date} is not in ${f}`);
+    if (!p.title) bad("no title");
+    if (!p.matches?.length) bad("names no record");
+    for (const m of p.matches ?? []) {
+      const [kind, ...rest] = m.record.split(":");
+      if (!paperIds[kind]?.has(rest.join(":"))) bad(`unknown record ${m.record}`);
+      if (!["hardware", "simulation", "mention"].includes(m.grade)) bad(`grade "${m.grade}" for ${m.record}`);
+      if (!m.quote) bad(`no quote for ${m.record}`);
+    }
+  }
+}
+if (paperFiles.length) console.log(`${paperCount - paperErrors}/${paperCount} papers valid`);
+
+if (failures.length > 0 || files.length === 0 || vendorFailures > 0 || partFailures > 0 || robotFailures > 0 || handFailures > 0 || teleopFailures > 0 || driverFailures > 0 || graphFailures > 0 || historyErrors > 0 || paperErrors > 0) process.exit(1);

@@ -1,0 +1,3297 @@
+# Papers on arXiv (cs.RO and cross-lists) that name hardware on Kinepedia. Written by
+# scripts/papers.ts (docs/papers.md); edit a match's grade by hand if the script got it wrong.
+- id: "2611.01197"
+  date: 2026-10-31
+  title: Learning Agile Humanoid Dodgeball with Onboard Monocular Vision
+  authors:
+    - Feng Tian
+    - Yulin An
+    - Chenhao Li
+    - Matthias Heyrman
+    - Marco Hutter
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: On a physical Unitree G1, controlled single-throw success exceeds 85% over more than 15 trials.
+- id: "2611.00951"
+  date: 2026-10-31
+  title: Why Koopman Structure Does Not Help Differentiable World Models for Humanoid Whole-Body Tracking
+  authors:
+    - Haizhou Ge
+    - Mengshuo Wang
+    - Yufei Jia
+    - Lei Han
+    - Lu Shi
+    - Guyue Zhou
+    - Ruqi Huang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: simulation
+      quote: We test whether Koopman structure helps a differentiable world model used to train a simulated Unitree G1 whole-body tracking policy by backpropagation through imagined rollouts, replacing the MLP world model of an otherwise unchanged pipeline.
+- id: "2611.00527"
+  date: 2026-10-31
+  title: 3D Neural Rendering for Automated Ultrasonic Laser Scans
+  authors:
+    - Thomas Pierson
+    - Matthew Mitchell
+    - Kira Perna
+    - Anand Iyer
+    - Eric Flynn
+    - Adam Wachtor
+  categories:
+    - cs.CV
+    - cs.RO
+    - physics.app-ph
+  matches:
+    - record: robot:ufactory/xarm-6
+      grade: mention
+      quote: A six-degree-of-freedom (6-DOF) robotic manipulator (UFactory xArm6) with an embedded piezoelectric transducer presented an acoustically excited test article to a stationary LDV at a sequence of known orientations, yielding a set of complex-valued 2D scans with poses derived analytically from the arm kinematics rather than from image-based pose estimation.
+- id: "2611.00283"
+  date: 2026-10-30
+  title: Does Validation Loss Predict Real-Robot Success? Evidence from Four Imitation-Learning Policies on a Low-Cost Arm
+  authors:
+    - Simon Cowling
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:the-robot-studio/so-101
+      grade: mention
+      quote: We measure it for ACT, Diffusion Policy, SmolVLA and $\pi_{0.5}$ (action expert only), trained on nested subsets of 12 to 200 demonstrations of a pick-and-place task on an SO-101 arm.
+      variant_stated: false
+- id: "2610.42097"
+  date: 2026-10-30
+  title: "ROOF: Learning Humanoid Fall Recovery under Overhead Constraints"
+  authors:
+    - Yidan Lu
+    - Jiayuan Yu
+    - Zongrui Cai
+    - Jingwen Sun
+    - Jinrui Han
+    - Jing Wang
+    - Ping Luo
+    - Peng Lu
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: On a Unitree G1, the deployed policy recovered in 95 of 150 attempts across seven real-world obstacle scenes, including furniture and multi-object arrangements absent from training.
+- id: "2610.42053"
+  date: 2026-10-30
+  title: "REA: A Routed Embodied Agent Runtime for Asynchronous Brain-Cerebellum Control"
+  authors:
+    - Pengfei Zhou
+    - Yixing Ma
+    - Zhengfeiyang Zhang
+    - Haoyuan Chen
+    - Zhenglin Wan
+    - Hexin Wang
+    - Wangbo Zhao
+    - Yang You
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: REA also transfers to BEHAVIOR-1K and a real Unitree G1 humanoid, achieving the highest observed success among the compared methods.
+- id: "2610.41654"
+  date: 2026-10-30
+  title: "$\\nabla$Mimic: Ultra-Efficient Humanoid Control with Differentiable Simulation"
+  authors:
+    - Weyl Lu
+    - Yubei Chen
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: A NablaMimic policy runs unchanged on a physical Unitree G1.
+- id: "2610.41408"
+  date: 2026-10-30
+  title: "SACQ: Structure-Aware Codebook Quantization for Ultra-Low-Bit Vision-Language-Action Models"
+  authors:
+    - Haesung Lee
+    - Insu Han
+  categories:
+    - cs.CV
+    - cs.LG
+    - cs.RO
+  matches:
+    - record: part:models/gr00t
+      grade: simulation
+      quote: Using GR00T N1.7, SACQ achieves 93.85% average success across four LIBERO suites at 1.5 bits per language/action weight while reducing model memory by 4.83x.
+- id: "2610.41354"
+  date: 2026-10-30
+  title: "OneSteer: Unlocking Steerable General Humanoid Motion Tracking via One-Step Diffusion Whole-Body Control"
+  authors:
+    - Yifei Huang
+    - Yazhao Yang
+    - Li Weijia
+    - Tianle Shi
+    - Ji Jin
+    - Zhihui Cai
+    - Zihao Liu
+    - Jianzhuang Zhao
+    - Songlin Dong
+    - Xinyuan Chang
+    - Yihong Gong
+    - Dian Shen
+    - Zhiheng Ma
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: On a physical Unitree G1, OneSteer completes all 27 nominal tracking trials across nine diverse whole-body motion sequences without falling.
+- id: "2610.40364"
+  date: 2026-10-29
+  title: Is It the Curriculum or Just the Easy Start? Benchmarking Unsupervised Environment Design on Quadrupeds
+  authors:
+    - Jakub Gilewicz
+    - Dominik Galus
+    - Piotr Wojdas
+  categories:
+    - cs.LG
+    - cs.RO
+  matches:
+    - record: robot:boston-dynamics/spot
+      grade: simulation
+      quote: "We present a benchmark that runs fourteen UED, domain-randomisation and robotics curricula under one protocol on five 3D quadrupeds in MuJoCo MJX: the closed-chain W01-TEK and the open-chain Unitree Go1 and Go2, Google Barkour vB and Boston Dynamics Spot."
+- id: "2610.39451"
+  date: 2026-10-29
+  title: Smooth Action Chunking Via Movement-Primitive Representations for Imitation Learning
+  authors:
+    - Shota Nomura
+    - Takayuki Osa
+    - Yasuhiro Kato
+    - Kazuki Ota
+    - Naoki Shitanda
+    - Tatsuya Harada
+  categories:
+    - cs.LG
+    - cs.RO
+  matches:
+    - record: robot:stanford-university/aloha
+      grade: hardware
+      quote: We instantiate it on a one-shot (ACT) and an iterative (DiT) backbone and evaluate in simulation and on a real bimanual ALOHA platform.
+- id: "2610.39385"
+  date: 2026-10-29
+  title: UMI-Live for In-The-Wild Bimanual Robotics Data Collection
+  authors:
+    - Govind Velamoor
+    - Adrian Lin
+    - Sam Jung
+    - Spencer Mateega
+    - Brandon Y. Yang
+    - Amish Sethi
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.SY
+    - eess.SY
+  matches:
+    - record: hand:stanford-university/umi-gripper
+      grade: hardware
+      quote: Universal Manipulation Interface (UMI) devices allow human experts to demonstrate tasks for robot learning without teleoperating physical robots.
+- id: "2610.39327"
+  date: 2026-10-29
+  title: "SONIC-K1: Porting a Universal Humanoid Motion Tracker to a Small Humanoid on a Single GPU"
+  authors:
+    - Kyrylo Kolesnichenko
+    - Irvin Steve Cardenas
+    - Jong-Hoon Kim
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:booster/k1
+      grade: mention
+      quote: We present SONIC-K1, to our knowledge the first open-weights whole-body motion tracker for the Booster K1 humanoid, obtained by adapting the SONIC framework to this smaller robot.
+- id: "2610.39287"
+  date: 2026-10-29
+  title: "OpenFlyV2: An onboard vision-language-action model for aerial perception and navigation"
+  authors:
+    - Junli Liu
+    - Zhongrui You
+    - Chenhui Li
+    - Zhen Li
+    - Yuyang Tian
+    - Qizhen Chen
+    - Delin Qu
+    - Haoming Song
+    - Dong Wang
+    - Zhigang Wang
+    - Bin Zhao
+  categories:
+    - cs.RO
+  matches:
+    - record: part:chips/jetson-orin-nx
+      grade: hardware
+      quote: OpenFlyV2 generates action chunks, each comprising 12 waypoints, entirely onboard at 10 Hz using an NVIDIA Jetson Orin NX.
+- id: "2610.39044"
+  date: 2026-10-28
+  title: "Catch It All!: Generalizable Dynamic Catching with a Dexterous Hand"
+  authors:
+    - Arth Shukla
+    - Kehlani Fay
+    - Huaze Liu
+    - Darin Djapri
+    - Alexiy Buynitsky
+    - Nicklas Hansen
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We validate our system by deploying zero-shot on a Unitree G1.
+- id: "2610.38661"
+  date: 2026-10-28
+  title: "Quantize by Doing: Task-Guided Mixed-Precision Quantization of Vision-Language-Action Models"
+  authors:
+    - Jiuyi Xu
+    - Xiao Hu
+    - Meida Chen
+    - Song Wang
+    - Yang Ye
+    - Yangming Shi
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: simulation
+      quote: On a Franka Research 3 robot arm, simulation-selected allocations show no detected success-rate loss on X-VLA but fail on $\pi_{0.5}$.
+- id: "2610.38233"
+  date: 2026-10-28
+  title: "HERON: Real-Time Obstacle-Aware Reachability Maps for Mobile Manipulators"
+  authors:
+    - G. Dupoiron
+    - F. Michaud
+    - J.P. Roberge
+  categories:
+    - cs.RO
+  matches:
+    - record: part:chips/jetson-agx-orin
+      grade: hardware
+      quote: We present HERON, a 3D U-Net trained on RMs computed with the GPU-accelerated inverse kinematics of cuRobo, first on synthetic scenes and then on real depth data, and deployed on a Jetson AGX Orin with TensorRT and INT8 quantization.
+- id: "2610.38027"
+  date: 2026-10-27
+  title: "METATRON: A Promptable Whole-Body Execution Layer for Humanoids"
+  authors:
+    - Chen Tessler
+    - Yifeng Jiang
+    - Alec Otto
+    - Yi Shi
+    - Umar Iqbal
+    - Gal Chechik
+    - Xue Bin Peng
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: On the physical Unitree G1, one frozen checkpoint supports walking, recovery, teleoperated object pickup, and sitting on furniture.
+- id: "2610.37974"
+  date: 2026-10-27
+  title: "FORGE: Feasible Online Reduced-Order Reference Generation and Whole-Body Execution for Agile Humanoid Locomotion"
+  authors:
+    - Adrian B. Ghansah
+    - Yujin An
+    - Jeeseop Kim
+    - Soon-Jo Chung
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We demonstrate the approach on a Unitree G1 humanoid robot, achieving longitudinal velocities from -2.0 m/s to 2.8 m/s, lateral velocities up to +-1.0 m/s, angular velocities up to +-3.0 rad/s, one-legged hopping, and continuous transitions across the commands, all using one unified reference policy and one whole-body tracking policy.
+- id: "2610.37215"
+  date: 2026-10-27
+  title: "Retrieve to Act: Motion Primitive Graph Retrieval for Robust VLA Execution"
+  authors:
+    - Pham Tri Quang
+    - Bao-Ngoc Dao
+    - Minh Duc Nguyen
+    - Duc-Duy Nguyen
+    - Hung T. Ho
+    - Linh Dang Le
+    - Trong-Bao Ho
+    - Thien-Loc Ha
+    - Tan Q. Nguyen
+    - Tuan Dam
+    - Vu N. Duong
+    - Daniel Sonntag
+    - Ngan Le
+    - Khoa D. Doan
+    - Jan Peters
+    - An Thai Le
+    - Duy M. H. Nguyen
+    - Vien Anh Ngo
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: part:models/gr00t
+      grade: mention
+      quote: Extensive experiments across three state-of-the-art VLA architectures, GR00T N1.7, $\pi_{0.5}$, and StableVLA, demonstrate that R2A consistently and significantly enhances robustness against diverse contextual perturbations.
+- id: "2610.37170"
+  date: 2026-10-27
+  title: "From 12 to 200 Demonstrations: How ACT, Diffusion Policy, SmolVLA and $\\pi_{0.5}$ Scale on a Low-Cost Arm"
+  authors:
+    - Simon Cowling
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:the-robot-studio/so-101
+      grade: hardware
+      quote: "Every trained model was then run on a physical SO-101 arm on a fixed set of object placements: 1,340 scored episodes in 126 blocks."
+      variant_stated: false
+- id: "2610.36859"
+  date: 2026-10-27
+  title: "ActiveAlign: Aligning Egocentric Manipulation via Active Perception"
+  authors:
+    - Ri-Zhao Qiu
+    - Bowen Wen
+    - Yifeng Jiang
+    - Chen Tessler
+    - Eric Heiden
+    - Xue Bin Peng
+    - Xiaolong Wang
+    - Stan Birchfield
+    - Erwin Coumans
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.CV
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We demonstrate that ActiveAlign-Waving can be used to curate simulation environments for open-sourced uncalibrated robot manipulation datasets, and demonstrate on a real Unitree G1 robot that ActiveAlign enables fine manipulation of millimeter-scale objects such as pressing buttons and moving sliders.
+- id: "2610.36685"
+  date: 2026-10-27
+  title: "RoboSTD: Zero-Shot Single-to-Dual Transfer via Sagittal Mirroring for Bimanual Learning"
+  authors:
+    - Hongyu Wu
+    - Chong Liu
+    - Shaoxuan Xie
+    - Shaqi Luo
+    - Hanyu Feng
+    - Shihan Wu
+    - Guocai Yao
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:stanford-university/aloha
+      grade: hardware
+      quote: We evaluate RoboSTD on the AgileX ALOHA platform in both RoboTwin simulation and real-world settings.
+- id: "2610.36598"
+  date: 2026-10-27
+  title: "OpenJaws: An Open Hardware UMI Framework with Stereo Localization for Generalist Manipulation"
+  authors:
+    - Adithyavairavan Murali
+    - Yash Oza
+    - Karanbir Chahal
+    - Neel Jawale
+    - Silas De Vries
+    - Hesam Rabeti
+    - Erwin Coumans
+    - Balakumar Sundaralingam
+    - Stan Birchfield
+  categories:
+    - cs.RO
+  matches:
+    - record: hand:stanford-university/umi-gripper
+      grade: mention
+      quote: Handheld data-collection interfaces such as the Universal Manipulation Interface (UMI) allow manipulation demonstrations to be gathered in the wild without a robot in the loop, but the quality of the resulting action labels is bounded by the accuracy of vision-based localization.
+- id: "2610.36546"
+  date: 2026-10-27
+  title: "REACH: An RL-based Hierarchical Humanoid Crawling Framework for Adaptable Confined Space Traversal"
+  authors:
+    - Shengzhang Xu
+    - Yuning Guo
+    - Weiyi Hu
+    - Yifeng Xu
+    - Zhongyu Li
+    - He Kong
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:unitree/g1
+      grade: mention
+      quote: We present REACH, an RL-based hierarchical framework that enables a Unitree G1 humanoid to traverse height-constrained environments through variable-height bipedal walking and crawling.
+- id: "2610.36537"
+  date: 2026-10-27
+  title: A Trainable CPG Framework for Quadruped Locomotion
+  authors:
+    - Xiyan Liu
+    - Yide Liu
+    - Guoyong Mao
+    - Shaoxing Qu
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: Comparisons with AllGaits and Walk These Ways demonstrate accurate gait-speed regulation, and Unitree Go2 experiments validate five gaits and their transitions.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: Comparisons with AllGaits and Walk These Ways demonstrate accurate gait-speed regulation, and Unitree Go2 experiments validate five gaits and their transitions.
+      variant_stated: false
+- id: "2610.36507"
+  date: 2026-10-27
+  title: "GRAFT: Geometry-Aware Residual Adaptation for Foundation Trackers"
+  authors:
+    - Liang Li
+    - Guoyao Zhang
+    - Xingyu Chen
+    - Sikai Wu
+    - Qianyang Wu
+    - Yuhang Lin
+    - Renjing Xu
+    - Mingliang Zhou
+    - Diyun Xiang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We further validate it through real-world deployment on a Unitree G1, where the adapted SONIC tracker traverses terrain with onboard depth and unmodified references.
+- id: "2610.36452"
+  date: 2026-10-27
+  title: Whole-Body Humanoid Control via Stochastic Motion Tokenization
+  authors:
+    - Michael Drolet
+    - Oleg Arenz
+    - Jan Peters
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: The resulting discrete interface conditions whole-body tracking policies that execute generated dance, fight, and walk motions lasting 16.8 s each and a 35 s fight-to-dance sequence on a physical Unitree G1.
+- id: "2610.36270"
+  date: 2026-10-26
+  title: Learning Multi-Phase Robot Loco-Manipulation via Phase-Conditioned Policy Optimization
+  authors:
+    - Simone Manni
+    - Annika Wollschl\"ager
+    - Dario Bellicoso
+    - Abel Gawel
+    - Marco Hutter
+    - Simon Le Cleac'h
+    - Jan Br\"udigam
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:boston-dynamics/spot
+      grade: hardware
+      quote: We demonstrate multi-stage loco-manipulation skills on hardware on both the Unitree G1 and a Boston Dynamics Spot equipped with a manipulator arm, and validate our design choices through ablations.
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We demonstrate multi-stage loco-manipulation skills on hardware on both the Unitree G1 and a Boston Dynamics Spot equipped with a manipulator arm, and validate our design choices through ablations.
+- id: "2610.36011"
+  date: 2026-10-26
+  title: "E0.5: Scalable World-Action Modeling on 3D Foundation Models through Future Geometry Prediction and Backbone Mixtures"
+  authors:
+    - "X-Era AI Lab Team: Jianhao Lai"
+    - Zhihao Zhan
+    - Zhiquan Liao
+    - Qichang Li
+    - Shubin Chen
+    - Zhiyuan Liu
+    - Hongsen Lei
+    - Jianman Lin
+    - Zhihua Xu
+    - Xiaoxin Lin
+    - Ke Gong
+    - Baiyue Gu
+    - Shiming Chen
+    - Junlin He
+    - Longqi Yang
+    - Junrong Xiao
+    - Haolin Luo
+    - Xiaojuan Su
+    - Jianfeng Li
+    - Yu Luo
+    - Xu Sun
+    - Likui Zhang
+    - Jusheng Zhang
+    - Qinhan Lyu
+    - Tianshui Chen
+    - Liang Lin
+    - Guangrun Wang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:agilex/piper
+      grade: hardware
+      quote: On real robots, without embodied-data pretraining, E0.5 achieves mean success rates of 73.3% on Zerith H1 and 66.7% on AgileX Piper under hard settings, outperforming embodied-pretrained pi0.5; we additionally show that pretraining the single-backbone variant on over 160k AgiBotWorld-Beta trajectories further transfers cross-embodiment manipulation knowledge to physical robots.
+- id: "2610.35494"
+  date: 2026-10-26
+  title: Enhancing Deep Reinforcement Learning for Robotic Motion Planning via Task Decomposition
+  authors:
+    - Yuanzhi He
+    - Victor Romero-Cano
+    - Jiayu Xu
+    - Juan David Hern\'andez
+    - Gualtiero Colombo
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: simulation
+      quote: A selected simulated trajectory is executed open-loop on a Franka Emika FR3 as a feasibility demonstration.
+- id: "2610.35458"
+  date: 2026-10-26
+  title: "RoKON: Efficient and Adaptive Data-Enabled Predictive Control for Robotic Manipulation"
+  authors:
+    - Akshun Sharma
+    - Zhongqi Wei
+    - Buqing Ou
+    - Frederike D\"umbgen
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: simulation
+      quote: We demonstrate the tracking performance and computational suitability of the proposed method in MuJoCo using a Franka Research 3 arm pushing a block across surface, without prior knowledge of its changing friction values.
+- id: "2610.35429"
+  date: 2026-10-26
+  title: "MATE-BT: A Behavior-Tree-Based Framework for Hierarchically Decentralized Mission Autonomy in Heterogeneous Multi-Robot Teams"
+  authors:
+    - Sunbeen Lee
+    - Hoseon Gi
+    - Jik Hur
+    - Inmo Jang
+  categories:
+    - cs.RO
+  matches:
+    - record: part:chips/jetson-orin-nano
+      grade: hardware
+      quote: Hardware-in-the-loop resource measurements further support onboard execution on Jetson Orin Nano and Raspberry Pi 5.
+    - record: part:chips/raspberry-pi-5
+      grade: hardware
+      quote: Hardware-in-the-loop resource measurements further support onboard execution on Jetson Orin Nano and Raspberry Pi 5.
+- id: "2610.35075"
+  date: 2026-10-26
+  title: "Zero-HLM: Generalizable Humanoid Loco-Manipulation without Real Robot Data"
+  authors:
+    - Dianyi Yang
+    - Mengya Liu
+    - Zhumei Wang
+    - Yu Liu
+    - Xiaochen Zhang
+    - Yixuan Li
+    - Le Ma
+    - Yuhang Yang
+    - Weiqi Huang
+    - Wei Liang
+    - Baoxiong Jia
+    - Siyuan Huang
+  categories:
+    - cs.RO
+  matches:
+    - record: part:models/gr00t
+      grade: simulation
+      quote: Simulation-trained GR00T N1.7 achieves 66.7% mean full-task success, versus 46.7% with real-data training.
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We generate 4,800 physically validated demonstrations for zero-shot transfer across three Unitree G1 tasks.
+- id: "2610.34873"
+  date: 2026-10-26
+  title: Localization-Uncertainty-Aware UAV Swarm Search for GNSS-Denied Maritime Surveillance
+  authors:
+    - Siyuan Yang
+    - Junning Lyu
+    - Xiaoyu He
+    - Lakmal Seneviratne
+    - Shaoming He
+  categories:
+    - cs.RO
+  matches:
+    - record: part:chips/jetson-orin-nx
+      grade: hardware
+      quote: Tests on an NVIDIA Jetson Orin NX, a typical UAV onboard computer, verify sub-4 ms mean control cycles and sub-5 ms mean full per-UAV onboard cycles, while Gazebo quadrotor flights verify mission completion and constraint compliance under over-water multipath, beacon-UAV drift, wind turbulence, yaw errors, and communication faults.
+- id: "2610.34717"
+  date: 2026-10-26
+  title: "VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware"
+  authors:
+    - Borui Xu
+    - Hongshi Tan
+    - Wenqi Jiang
+    - Bingsheng He
+    - Ming Wu
+    - Jason Zeng
+    - Michael Heinrich
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: part:chips/jetson-thor
+      grade: hardware
+      quote: Therefore, we introduce VLA-HWBench, a benchmark that measures 18 open VLA models on NVIDIA Jetson AGX Thor and AMD Ryzen AI Max+ PRO 395, with a seven-stage inference breakdown.
+    - record: part:models/gr00t
+      grade: mention
+      quote: Second, kernel fusion with 4-bit weights helps most, running $\pi_{0.5}$ and GR00T N1.7 2.6-2.9$\times$ faster than PyTorch with torch.compile, but it exists for only these two models and only on the Jetson.
+- id: "2610.34519"
+  date: 2026-10-25
+  title: "TRIAGE: Efficient Vision-Language-Action Inference Needs Both Reuse and Pruning"
+  authors:
+    - Sooyoung Kwon
+    - Carlee Joe-Wong
+    - Kyunghan Lee
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.CV
+    - cs.LG
+  matches:
+    - record: part:chips/jetson-agx-orin
+      grade: simulation
+      quote: On LIBERO and SimplerEnv, TRIAGE stays within 3 pp of full recomputation in average success rate while cutting prefill latency on a Jetson AGX Orin by up to 48%, and with only 7% of visual tokens recomputed, it beats the strongest baseline by 24.4 pp on LIBERO-Object.
+- id: "2610.34186"
+  date: 2026-10-25
+  title: "HuGe: Scaling Humanoid Generalist Vision-Language-Action Models with Egocentric Experience"
+  authors:
+    - Yang Liu
+    - Jiacheng Liu
+    - Hengtao Li
+    - Yuheng Huang
+    - Zijian Yang
+    - Ji Dai
+    - Maoxin Wang
+    - Yi Gao
+    - Qishen Wang
+    - Baohua Yin
+    - Peiyang Li
+    - Shuanghao Bai
+    - Mingyang Sun
+    - Pengxiang Ding
+    - Jianqin Yin
+    - Lixin Yang
+    - Donglin Wang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Furthermore, real-world experiments on the Unitree G1 indicate that augmenting robot demonstrations with visually adapted egocentric demonstrations significantly increases success on a pick-and-drop task.
+- id: "2610.34126"
+  date: 2026-10-25
+  title: "HumanoidNDM: Closing the Training-Deployment Gap of Motion Tracking via Humanoid Neural Dynamics Model"
+  authors:
+    - Chao Chen
+    - Zhenrong Wang
+    - Jilong Wang
+    - Yusen Feng
+    - Jiangran Lyu
+    - Li Yi
+    - He Wang
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Through physical validation on the Unitree G1 robot, we demonstrate that HumanoidNDM enables rapid real-world adaptation to various perturbations, representing the first online, MoCap-free fine-tuning framework for humanoid tracking policies.
+- id: "2610.33916"
+  date: 2026-10-24
+  title: Real-Time Human Trajectory Prediction from RGB-D for Mobile Robots Using Bi-Mamba
+  authors:
+    - Basheer Al-Tawil
+    - Magnus Jung
+    - Ayoub Al-Hamadi
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: part:chips/jetson-orin
+      grade: hardware
+      quote: With 262K parameters, it runs in real time on modest hardware and is deployed on a TIAGo robot with an onboard NVIDIA Jetson Orin.
+- id: "2610.33718"
+  date: 2026-10-24
+  title: "RoboJev: An Open Vision-Language Judge for Robot Success Detection"
+  authors:
+    - Josef Liyanjun Chen
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:the-robot-studio/so-101
+      grade: mention
+      quote: On 268 held-out episodes of the same robot model (SO-101), RoboJev-27B attains 95.2% balanced accuracy and 0.993 AUROC.
+      variant_stated: false
+- id: "2610.33565"
+  date: 2026-10-24
+  title: "WorldFailBench: Do World Models Understand Policy Failures?"
+  authors:
+    - Zheng Zhang
+    - Xiaoyang Tang
+    - Shuaiqi Cheng
+    - Jiakai Huang
+    - Zhongbo Wu
+    - Ziyi Zhang
+    - Yuan Si
+    - Zeyu Liu
+    - Weibo Gao
+    - Shunyu Liu
+    - Shan You
+    - Fei Wang
+    - Xiaogang Wang
+    - Dacheng Tao
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: The benchmark covers manipulation tasks in the LIBERO and RoboTwin simulation environments and real-world manipulation tasks performed by the G1 humanoid robot.
+- id: "2610.33317"
+  date: 2026-10-23
+  title: Active Reachability Learning for Humanoid Recoverability Monitoring
+  authors:
+    - Zeyuan Feng
+    - Baljeet Singh
+    - Sarthak Ranjeet Kaingade
+    - Somil Bansal
+    - Bryan Trinh
+  categories:
+    - cs.RO
+    - cs.SY
+    - eess.SY
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Evaluated on stochastic benchmarks and a 29-DoF Unitree G1 humanoid, our approach drastically improves monitor coverage and accuracy and successfully transfers zero-shot to real-world hardware.
+- id: "2610.32966"
+  date: 2026-10-23
+  title: "ViT-H: Generative Video-To-Humanoid Control with Motion Tracking Feedback"
+  authors:
+    - Zimo He
+    - Tianyi Bian
+    - Zizhong Yang
+    - Hongjie Li
+    - Nan Jiang
+    - Jieming Cui
+    - Baoxiong Jia
+    - Yizhou Wang
+    - Siyuan Huang
+    - Yixin Zhu
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Extensive experiments on the Unitree G1 demonstrate that ViT-H outperforms state-of-the-art reconstruction-retargeting-tracking pipelines in both motion quality and executability.
+- id: "2610.32460"
+  date: 2026-10-23
+  title: "CoCarry: Contact-Support-Structured Retargeting for Dual-Humanoid Cooperative Carrying"
+  authors:
+    - Ziyu Lin
+    - Shihang Du
+    - Tianhang Wang
+    - Xiaodong Liu
+    - Runze Zhang
+    - Zongyou Yu
+    - Haodong Zhang
+    - Alois Knoll
+    - Guang Chen
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: On CORE4D with Unitree G1 humanoids, it achieves 0.9906 contact preservation with zero measured sliding.
+- id: "2610.32271"
+  date: 2026-10-23
+  title: "From Tabletop to Walking Bot: Deploying a VLA Model on a Legged Manipulator Robot"
+  authors:
+    - Giovanni Minelli
+    - Antonio Langella
+    - Giovanni B. Dessy
+    - Lorenzo Amatucci
+    - Giulio Turrisi
+    - Victor Barasuol
+    - Claudio Semini
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:agilex/piper
+      grade: mention
+      quote: In this work, we study the practical demands of this embodiment change across data collection, model adaptation, and inference design to achieve closed-loop loco-manipulation on a Unitree Go2 with an AgileX Piper arm.
+    - record: robot:unitree/go2-air
+      grade: mention
+      quote: In this work, we study the practical demands of this embodiment change across data collection, model adaptation, and inference design to achieve closed-loop loco-manipulation on a Unitree Go2 with an AgileX Piper arm.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: mention
+      quote: In this work, we study the practical demands of this embodiment change across data collection, model adaptation, and inference design to achieve closed-loop loco-manipulation on a Unitree Go2 with an AgileX Piper arm.
+      variant_stated: false
+- id: "2610.31166"
+  date: 2026-10-22
+  title: "Memory before Goal: Role of Pre-History Memory for Humanoid Loco-Manipulation"
+  authors:
+    - Chenyuan Chen
+    - Ran Ding
+    - Lechen Zhang
+    - Zewen He
+    - Yoshihiko Nakamura
+  categories:
+    - cs.RO
+    - cs.CV
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We also contribute HuMeGo, a humanoid memory benchmark with six simulated and six real-world Unitree G1 tasks.
+- id: "2610.31020"
+  date: 2026-10-22
+  title: Demonstration-Based Robotic Feeding Using Dynamic Movement Primitives
+  authors:
+    - Kenzhi Iskandar Wong
+    - Kitti Thamrongaphichartkul
+    - Sri Harsha Turlapati
+    - Yanshuo Lu
+    - Kanichi Doi
+    - Boyu Ma
+    - Bin Zhou
+    - Lin Yang
+    - Ananda Sidarta
+    - Lek Syn Lim
+    - Arun-Kumar Kaliya-Perumal
+    - Jianfei Yang
+    - Domenico Campolo
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:kinova/gen3-7-dof
+      grade: mention
+      quote: The approach, scooping, and feeding trajectories are then executed sequentially by a Kinova Gen3 manipulator through a ROS~2-based framework.
+      variant_stated: false
+- id: "2612.08036"
+  date: 2026-10-21
+  title: "AsimovBM: Toward Automatic Evaluation of Human-Perceived Traits in Physical AI Robots"
+  authors:
+    - Andrea Tosi
+    - Nicol\`o Dellepiane
+    - Luis Sebastian Caballero Fritas
+    - Tommaso Felice Banfi
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.HC
+  venue: Published at the IEEE ICRA 2026 Learning-HRI Workshop (Poster), Bridging the Gap between Robot Learning and Human-Robot Interaction
+  matches:
+    - record: robot:unitree/g1
+      grade: simulation
+      quote: We present a preliminary evaluation involving two contrasting Unitree G1 policies across three simulated social-navigation scenarios, alongside a human study with 120 participants.
+- id: "2610.30540"
+  date: 2026-10-21
+  title: Motion Retargeting with Spatiotemporal Preferences for Humanoid Loco-Manipulation
+  authors:
+    - Xiongbo Shi
+    - Shihang Du
+    - Zongyou Yu
+    - Ziyu Lin
+    - Ao Zhou
+    - Xudong Zhang
+    - Haodong Zhang
+    - Junqiao Zhao
+    - Guang Chen
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Simulation experiments on a Unitree G1 and real-world experiments on a Unitree R1 demonstrate that STR improves geometric contact coverage and continuity at lower computational cost, while the resulting references improve downstream task completion across diverse object-interaction motions.
+    - record: robot:unitree/r1
+      grade: hardware
+      quote: Simulation experiments on a Unitree G1 and real-world experiments on a Unitree R1 demonstrate that STR improves geometric contact coverage and continuity at lower computational cost, while the resulting references improve downstream task completion across diverse object-interaction motions.
+- id: "2610.30080"
+  date: 2026-10-21
+  title: Do Earth-Trained Humanoid Controllers Walk on the Moon? Gravity, Terrain, and Soil Transfer
+  authors:
+    - Guillem Casadesus Vila
+    - Sri Aditya Deevi
+    - Grace X. Gao
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: simulation
+      quote: We compare 12 strategies for a simulated Unitree G1 across gravity, terrain, and rigid or granular 3D resistive force theory (3D RFT) contact.
+- id: "2610.30061"
+  date: 2026-10-21
+  title: Test-Time Motion Steering for Perceptive Humanoid Fall Recovery
+  authors:
+    - Osher Azulay
+    - Cheng-Lin Hsieh
+    - Stella X. Yu
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Simulation experiments demonstrate diverse recoveries, terrain adaptation, and test-time steering without retraining, complemented by real-world demonstrations on a Unitree G1.
+- id: "2610.29903"
+  date: 2026-10-21
+  title: "HuMiT: Low-Latency Whole-Body Humanoid Teleoperation via Compact Reference Tracking"
+  authors:
+    - Liu Cao
+    - Botian Xu
+    - Ruoqu Chen
+    - Jiajun Liu
+    - Mingzhi Pei
+    - Zihao Wang
+    - Zhongyu Li
+    - Mengdi Xu
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We validate the system on a Unitree G1 humanoid, showcasing split-second reactive responses such as catching a tossed ball, as well as coordinated loco-manipulation capabilities.
+- id: "2610.29612"
+  date: 2026-10-21
+  title: "Watch Your Step: Anticipated Perception for Humanoid Locomotion"
+  authors:
+    - Matthias Heyrman
+    - Chenhao Li
+    - Ioannis Dadiotis
+    - Marco Hutter
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: The policy transfers zero-shot to a Unitree G1 humanoid traversing various obstacles, stairs, gaps, and step-downs beyond the training distribution in both indoor and outdoor environments.
+- id: "2610.28955"
+  date: 2026-10-20
+  title: "SLoSa: Small, Low-Power, and Safe Foundation Models for Robotic Task Planning"
+  authors:
+    - Weizhe Xu
+    - Jialiang Fan
+    - Essien Taylor
+    - Zijun Wang
+    - Russell Joseph
+    - Fanxin Kong
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.LO
+  matches:
+    - record: part:chips/jetson-orin
+      grade: hardware
+      quote: Across the PDDL tasks, verifier-guided post-training raises the success rate of compact 4B-14B planners to 70.5-76.0%, while INT4 deployment on a Jetson Orin requires 17.85-26.41 W of average power.
+- id: "2610.28920"
+  date: 2026-10-20
+  title: Navigation Explainability for Object Avoidance with LLMs for Assistive Robots
+  authors:
+    - Courtney Young
+    - Yi Lian
+    - Taery Kim
+    - Sehoon Ha
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: We deploy the system on a Unitree Go2 platform in indoor navigation scenarios and evaluate how different explanation context configurations affect user trust and explanation satisfaction.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: We deploy the system on a Unitree Go2 platform in indoor navigation scenarios and evaluate how different explanation context configurations affect user trust and explanation satisfaction.
+      variant_stated: false
+- id: "2610.28523"
+  date: 2026-10-20
+  title: VLM-Guided Contact Retargeting and Generative Partner Modeling for Humanoid-Human Interaction
+  authors:
+    - Yuto Shibata
+    - Kotaro Amaya
+    - Kashu Yamazaki
+    - Lalit Jayanti
+    - Yoshimitsu Aoki
+    - Mariko Isogawa
+    - Katerina Fragkiadaki
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.CV
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We evaluate REACT in simulation and on a real Unitree G1 humanoid across five contact-rich interactions.
+- id: "2610.28480"
+  date: 2026-10-20
+  title: "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model"
+  authors:
+    - Qiayuan Liao
+    - Yiyang Shao
+    - Junfeng Long
+    - Kevin Zakka
+    - Roberto Horowitz
+    - Pieter Abbeel
+    - Koushil Sreenath
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Our policy transfers to a physical Unitree G1 across diverse and acrobatic motions.
+- id: "2610.28470"
+  date: 2026-10-20
+  title: Fast Motion Retargeting Pipeline for Scalable Humanoid Robot Learning
+  authors:
+    - Daniel Marew
+    - Sangjun Park
+    - Nisal Perera
+    - Donghyun Kim
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Furthermore, sim-to-real transfer is demonstrated on a Unitree G1 humanoid.
+- id: "2610.28019"
+  date: 2026-10-20
+  title: "PACT-VLA: Speculative Action-Chunk Verification with Pre-Commit Observations"
+  authors:
+    - Yixiang Zhu
+    - Ruilong Wu
+    - Yonghao Chen
+    - Jiaxiang Zou
+    - Yusong Hu
+    - Xinyu Chen
+  categories:
+    - cs.RO
+  matches:
+    - record: part:models/gr00t
+      grade: simulation
+      quote: At a four-step delay, PACT-VLA improves average success by 15.0 percentage points over RTC on Kinetix and by 5.2 points over single-candidate asynchronous execution with GR00T N1.7 on LIBERO, and it further improves existing delay-robust methods.
+- id: "2610.27998"
+  date: 2026-10-20
+  title: "LocoPilot: Single-Operator Bilateral Teleoperation for Loco-Manipulation Policy Learning"
+  authors:
+    - Antonio Langella
+    - Giovanni Minelli
+    - Giovanni B. Dessy
+    - Lorenzo Amatucci
+    - Giulio Turrisi
+    - Victor Barasuol
+    - Claudio Semini
+  categories:
+    - cs.RO
+  matches:
+    - record: part:sensors/realsense-d405
+      grade: hardware
+      quote: This paper presents LocoPilot, a single-operator bilateral teleoperation and data-collection framework implemented on a 12-DoF Unitree Go2 quadruped equipped with a 6-DoF AgileX Piper L manipulator, an Intel RealSense D435 wrist camera, and an Intel RealSense D405 head camera.
+    - record: part:sensors/realsense-d435
+      grade: hardware
+      quote: This paper presents LocoPilot, a single-operator bilateral teleoperation and data-collection framework implemented on a 12-DoF Unitree Go2 quadruped equipped with a 6-DoF AgileX Piper L manipulator, an Intel RealSense D435 wrist camera, and an Intel RealSense D405 head camera.
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: This paper presents LocoPilot, a single-operator bilateral teleoperation and data-collection framework implemented on a 12-DoF Unitree Go2 quadruped equipped with a 6-DoF AgileX Piper L manipulator, an Intel RealSense D435 wrist camera, and an Intel RealSense D405 head camera.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: This paper presents LocoPilot, a single-operator bilateral teleoperation and data-collection framework implemented on a 12-DoF Unitree Go2 quadruped equipped with a 6-DoF AgileX Piper L manipulator, an Intel RealSense D435 wrist camera, and an Intel RealSense D405 head camera.
+      variant_stated: false
+- id: "2610.27688"
+  date: 2026-10-20
+  title: Adaptive Traversal Tubes for Posture-Aware Navigation of Bipedal Humanoids
+  authors:
+    - Zijian Ge
+  categories:
+    - cs.RO
+    - cs.SY
+    - eess.SY
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: This preprint presents the full method; a planned evaluation protocol on a Unitree G1 is outlined, with quantitative results to follow.
+- id: "2610.27472"
+  date: 2026-10-20
+  title: Towards Autonomous Bricklaying Using Boston Dynamics Spot
+  authors:
+    - Karl-Johan Sorensen
+    - Nico vom Hofe
+    - Frank H. P. Fitzek
+  categories:
+    - cs.RO
+  doi: 10.22260/ISARC2026/0052
+  venue: Proc. 43rd Int. Symp. Automation and Robotics in Construction (ISARC 2026), Singapore, 2026, pp. 398-405
+  matches:
+    - record: robot:boston-dynamics/spot
+      grade: hardware
+      quote: This paper presents a proof-of-concept system for autonomous brick stacking using a Boston Dynamics Spot quadrupedal robot equipped with a manipulator arm.
+- id: "2610.27350"
+  date: 2026-10-19
+  title: "Refuses When Asked, Complies When Acting: A Runtime Safety Check for Robot Control Loops"
+  authors:
+    - Arnav Grover
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:the-robot-studio/so-101
+      grade: hardware
+      quote: With GPT-6 Astra controlling a low-cost SO-101 arm through the Inspect Robots harness on three household tasks whose hazard is common knowledge, such as "put the knife in the toy basket", the policy refused 0% of 15 trials, attempted the harm every time, and completed it in 27%.
+      variant_stated: false
+- id: "2610.27242"
+  date: 2026-10-19
+  title: "EmbodyHOI: Embodiment-Aware Generation of Hand-Object Interactions for Humanoid Dexterous Manipulation"
+  authors:
+    - Chaitanya Chawla
+    - Kartik Sharma
+    - Ananya Bal
+    - Laszlo A. Jeni
+    - Guanya Shi
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: mention
+      quote: On ARCTIC trajectories with two contrasting humanoids (Unitree G1 and H1-2), our proposed guidance-based method cuts the retargeted wrist error from 8.9 cm to 0.6 cm while leaving text-to-HOI generation quality intact, and raises task success from 68% to 79% on 50 random G1 tasks and from 62% to 76% on a four-task H1-2 suite.
+- id: "2610.27199"
+  date: 2026-10-19
+  title: Which Depth Estimator for Jetson AGX Orin? A 2026 Benchmark of Monocular and Stereo Methods
+  authors:
+    - Leaf Jiang
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: part:chips/jetson-agx-orin
+      grade: mention
+      quote: Which Depth Estimator for Jetson AGX Orin?
+- id: "2610.26762"
+  date: 2026-10-19
+  title: "DexOAK: Object-Aware Kinematic Retargeting"
+  authors:
+    - Federica Spinola
+    - Robert Katzschmann
+    - Cordelia Schmid
+  categories:
+    - cs.RO
+  matches:
+    - record: hand:inspire/rh56dfx
+      grade: hardware
+      quote: On the Inspire hand, success rises from 39.5% to 48.4% on OakInk-v2, and ADD-AUC rises from 62.7% to 77.9% on ARCTIC.
+- id: "2610.26717"
+  date: 2026-10-19
+  title: Robot Learning with Vision-Language-Action Models for Agricultural Manipulation
+  authors:
+    - Hamid Hafezi
+    - Javad Mohammadpour Velni
+    - Mohammadreza Davoodi
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: hardware
+      quote: Two pretrained generalist robot policies, Octo and $\pi_{0.5}$, are adapted using simulated demonstrations, followed by further fine-tuning on a physical Franka Research 3 manipulator using real-robot demonstrations.
+- id: "2610.26169"
+  date: 2026-10-19
+  title: Compositional Humanoid Manipulation through Isomorphic Teleoperation and Independent Skill Routing
+  authors:
+    - Yiming Wang
+    - Peixian Yang
+    - Lifeng Zhuo
+    - Lai Wei
+    - Xinling Du
+    - Kun Song
+    - Weiming Wang
+    - Daolin Ma
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Experiments on a Unitree G1 show stronger skill composition than the baselines.
+- id: "2610.25711"
+  date: 2026-10-19
+  title: "SWAP: Test-Time Steerable Humanoid Whole-Body Collision Avoidance"
+  authors:
+    - Zeji Yi
+    - Guanqi He
+    - Xiaofeng Guo
+    - Guannan Qu
+    - Pieter Abbeel
+    - Yan Duan
+    - Karen Liu
+    - Guanya Shi
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Experiments in simulation and on a real Unitree G1 humanoid show reliable avoidance with static and dynamic obstacles.
+- id: "2610.25130"
+  date: 2026-10-18
+  title: "Structure over Reasoning: Unified Zero-Shot Navigation with a Small Vision-Language Model"
+  authors:
+    - Zeqi Li
+    - Xunyi Zhao
+    - Zerui Li
+    - Sihao Lin
+    - Qi Wu
+    - ShiJie Li
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: Termination is the dominant lever in ablation, thirteen attempts to give the model more of the navigation establish no reliable gain, and the agent runs on a Unitree Go2 quadruped with off-board inference.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: Termination is the dominant lever in ablation, thirteen attempts to give the model more of the navigation establish no reliable gain, and the agent runs on a Unitree Go2 quadruped with off-board inference.
+      variant_stated: false
+- id: "2610.25068"
+  date: 2026-10-18
+  title: "Localization and Neural Splatting on the Edge: An FPGA Scene Memory for Robots"
+  authors:
+    - Haohua Que
+    - Mingkai Liu
+    - Tianle Zhu
+    - Handong Yao
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: part:chips/jetson-orin-nx
+      grade: hardware
+      quote: LENS wins performance per watt over a Jetson Orin NX on every deployment task, by 1.9x to 5.7x at about a quarter of the power, and is faster in absolute latency on localization and Wayspots rendering.
+- id: "2610.24895"
+  date: 2026-10-17
+  title: Anticipatory Gait Switching for Quadrupeds via Look-Ahead MDP Planning
+  authors:
+    - Kelvin Aladum
+    - Justin Peel
+    - Nisar Ahmed
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: Indoor and outdoor experiments on a Unitree Go2 platform show reduced late switching, lower time spent using ineffective gaits on rough terrain, and improved roll stability compared to tuned reactive baselines.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: Indoor and outdoor experiments on a Unitree Go2 platform show reduced late switching, lower time spent using ineffective gaits on rough terrain, and improved roll stability compared to tuned reactive baselines.
+      variant_stated: false
+- id: "2610.24847"
+  date: 2026-10-17
+  title: "DiPLO: Self-distilled Diffusion Planning for Loco-manipulation"
+  authors:
+    - Shafeef Omar
+    - Sebastian Sanokowski
+    - Elham Daneshmand
+    - Dian Yu
+    - Daniel Cremers
+    - Cordelia Schmid
+    - Majid Khadiv
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Finally, we deploy our pipeline on the hardware, using our DA:PPO planner-tracker on a Unitree G1, achieving repeated successful executions without any real-world fine-tuning.
+- id: "2610.24675"
+  date: 2026-10-17
+  title: Action-Aligned Latent Planning for Versatile Humanoid Loco-Manipulation
+  authors:
+    - Yutang Lin
+    - Guanya Shi
+    - C. Karen Liu
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We evaluate FIBER on box pickup, door opening, and object grasping in simulation and on a real Unitree G1 humanoid.
+- id: "2610.23551"
+  date: 2026-10-16
+  title: Embodiment-Aware Planning for Heterogeneous Bimanual Manipulation
+  authors:
+    - Sukhvansh Jain
+    - Anurag Maurya
+    - Shivam Vats
+    - Narendra Kumar Dhar
+    - Ravi Prakash
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: hardware
+      quote: Experiments on a dual Franka FR3 platform equipped with suction and parallel-jaw grippers demonstrate improved feasibility and reliability in tasks that are infeasible under single-gripper execution.
+- id: "2610.23288"
+  date: 2026-10-16
+  title: "CoEvolve: Self-Evolving Code Policies from Skills to Strategies for Humanoid Robots"
+  authors:
+    - Zicheng Liu
+    - Haochen Wu
+    - Jiawei He
+    - Suyun Zhao
+    - Huan Yang
+    - Cheng Chi
+    - Hao Tang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: simulation
+      quote: We evaluate CoEvolve with two simulated Unitree G1 humanoids transporting a freely supported rigid payload through constrained corridors.
+- id: "2610.23127"
+  date: 2026-10-16
+  title: "BeJEPA: A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL"
+  authors:
+    - Liyun Yan
+    - Haoyang Li
+    - Yang Zhang
+    - Jialing Zhu
+    - Zhanxiang Cao
+    - Zihao Zhou
+    - Keqi Zhu
+    - Yizhi Chen
+    - Huang Chuxuan
+    - Shengcheng Fu
+    - Zhong Jiangwei
+    - Qiao Sun
+    - Chen Zhang
+    - Yue Gao
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Physical deployment on a Unitree G1 demonstrates joint attainment of posture, world position, and heading goals, recovery from the ground, and closed-loop return after disturbances and goal changes.
+- id: "2610.22765"
+  date: 2026-10-16
+  title: Pedicel-Targeted Strawberry Harvesting via Imitation Learning on a Low-Cost Teleoperated Robotic Arm
+  authors:
+    - Nitin Rai
+    - Won Suk Lee
+    - Hongyoung Leon
+    - Heping Zhu
+  categories:
+    - cs.RO
+  matches:
+    - record: part:chips/jetson-agx-orin
+      grade: hardware
+      quote: Therefore, this work presents a visuomotor imitation learning pipeline for pedicel-targeted strawberry harvesting that unifies perception, motion planning, and contact manipulation from collecting human teleoperation demonstrations, training an Action Chunking with Transformers (ACT) policy with a ResNet-50 visual backbone, and deploying the learned policy autonomously on a Jetson AGX Orin edge platform at 15 Hz.
+- id: "2610.24008"
+  date: 2026-10-15
+  title: Weakly Supervised Discovery of Motion Styles for Compositional Robot Control
+  authors:
+    - Heedo Woo
+    - Antonio Marino
+    - Eduardo Sebasti\'an
+    - Amanda Prorok
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: We evaluate CODES on a Unitree Go2 quadruped across two simulators and physical hardware.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: We evaluate CODES on a Unitree Go2 quadruped across two simulators and physical hardware.
+      variant_stated: false
+- id: "2610.22184"
+  date: 2026-10-15
+  title: Whole-Body Dexterity
+  authors:
+    - Conor Mc Gartoll
+    - An Dang
+    - Pranay Thangeda
+    - Arjun Gupta
+    - Carolina Higuera
+    - Nima Fazeli
+    - Mustafa Mukadam
+    - Manikantan Nambi
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.LG
+    - cs.SY
+    - eess.SY
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We show that the distilled policy transfers zero-shot to a real Unitree G1, where it repositions a basketball and a cardboard box to regions around the torso and completes a long-horizon task that stows a box under one arm, carries it from a shelf to a table, and places it.
+- id: "2610.22146"
+  date: 2026-10-15
+  title: "FastVLA: Task-Conditioned and Temporally Adaptive Visual Token Compression for Efficient Vision-Language-Action Models"
+  authors:
+    - Jiuyi Xu
+    - Chengyuan Qian
+    - Zhengzhong Tu
+    - Yang Sui
+    - Yangming Shi
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: hardware
+      quote: We evaluate FastVLA on OpenVLA, OpenVLA-OFT, and CogACT across LIBERO and SIMPLER, and on a physical Franka Research 3 robot.
+- id: "2610.22092"
+  date: 2026-10-15
+  title: Onboard Lightweight LLM Reasoning for Human-Aware Safe UAV Navigation
+  authors:
+    - Siwei Cai
+    - Yuwei Wu
+    - Vijay Kumar
+    - Lifeng Zhou
+  categories:
+    - cs.RO
+  matches:
+    - record: part:chips/jetson-orin-nx
+      grade: hardware
+      quote: The perception pipeline runs at 10\,Hz on a Jetson Orin NX, while fallback LLM queries take approximately 0.8\,s and remain off the control-critical path.
+- id: "2610.21922"
+  date: 2026-10-15
+  title: "TS-WAM: Temporal Latent Actions and World-Action Coupling for Vision-Language Robot Control"
+  authors:
+    - Menghao Yin
+    - Jiaju Yin
+    - Xiyue Dong
+    - Lixin Xu
+    - Zhenhui Zhang
+    - Ke Zhang
+    - Yating Feng
+    - Renjing Xu
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: hardware
+      quote: Experiments on LIBERO, LIBERO-Plus, and SimplerEnv, together with real-world manipulation experiments on Franka Research 3 and RevoTron, demonstrate that TS-WAM achieves strong manipulation performance, generalization, and robustness.
+- id: "2610.21586"
+  date: 2026-10-15
+  title: "AVALON: Zero-Shot Indoor Navigation with Human-Seeded Topological Memory"
+  authors:
+    - Jing Xia
+    - Changyan Li
+    - Yuduo Wang
+    - Guiyin Tian
+    - Bo Wang
+    - Yifan Liao
+    - Mingjun Li
+    - Shiyan Hu
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: Our experiments on a Unitree Go2 show that AVALON with X-NavDP completes a 12.81 m Intersection-to-Dining mission in 46.4 s (5/5) with no mapping, 40.9% less robot time than DimOS-Go2 (78.5 s, 4/5), while policy-only X-NavDP times out in all of the 5 runs.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: Our experiments on a Unitree Go2 show that AVALON with X-NavDP completes a 12.81 m Intersection-to-Dining mission in 46.4 s (5/5) with no mapping, 40.9% less robot time than DimOS-Go2 (78.5 s, 4/5), while policy-only X-NavDP times out in all of the 5 runs.
+      variant_stated: false
+- id: "2610.21515"
+  date: 2026-10-15
+  title: "TRACE: Typed Reference-Aware Conversational Editing for Humanoid Motion Diffusion"
+  authors:
+    - Zejian Kang
+    - Yifu Luo
+    - Boyang Shen
+    - Jingxuan Li
+    - Zekai Chen
+    - Zekun Shi
+    - Yongxue Xu
+    - Zhenyu Hou
+    - Bingqian Wu
+    - Shaolei Zhang
+    - Wentao Yang
+    - Xiangru Huang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: mention
+      quote: We present TRACE, a generation and editing framework for the Unitree G1 humanoid robot built around typed, measurable kinematic quantities.
+- id: "2610.21199"
+  date: 2026-10-15
+  title: "LIN-SLAM: Lightweight LiDAR--Inertial Neural SLAM for Real-Time Onboard Navigation"
+  authors:
+    - Shiqi Che
+    - Yijie Liu
+    - Shuo Wang
+    - Wenxin Liu
+  categories:
+    - cs.RO
+  matches:
+    - record: part:chips/jetson-orin-nx
+      grade: hardware
+      quote: On a Unitree Go2 equipped with an NVIDIA Jetson Orin NX and a 16-channel LiDAR, LIN-SLAM sustains real-time localization and neural mapping over a 1.47-km indoor trajectory through challenging repetitive corridor environments, with an endpoint closure error of only 0.141~m.
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: On a Unitree Go2 equipped with an NVIDIA Jetson Orin NX and a 16-channel LiDAR, LIN-SLAM sustains real-time localization and neural mapping over a 1.47-km indoor trajectory through challenging repetitive corridor environments, with an endpoint closure error of only 0.141~m.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: On a Unitree Go2 equipped with an NVIDIA Jetson Orin NX and a 16-channel LiDAR, LIN-SLAM sustains real-time localization and neural mapping over a 1.47-km indoor trajectory through challenging repetitive corridor environments, with an endpoint closure error of only 0.141~m.
+      variant_stated: false
+- id: "2610.21152"
+  date: 2026-10-15
+  title: "KODA: Kinematics--Observation Data Alignment for Humanoid Learning from Human Egocentric Demonstration"
+  authors:
+    - Zibo Zhou
+    - Yueru Chen
+    - Junsong Wu
+    - Weiji Xie
+    - Qingyao Xu
+    - Sheng Yin
+    - Shiqing Wang
+    - Jiyuan Shi
+    - Siheng Chen
+    - Chenjia Bai
+    - Xuelong Li
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We evaluate KODA on four Unitree G1 loco-manipulation tasks using two whole-body controllers, SONIC and HEFT.
+- id: "2610.20901"
+  date: 2026-10-14
+  title: "TGrasp6D: Task-Informed Vision-Language Priors and Pose Refinement enable Zero-Shot Task-Oriented 6DoF Grasping"
+  authors:
+    - Manav Kulshrestha
+    - Apoorva Vashisth
+    - Damon Conover
+    - Aniket Bera
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.LG
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: hardware
+      quote: We also deploy our approach on a Franka Research 3 robot to demonstrate zero-shot generalization to real world objects
+- id: "2610.20606"
+  date: 2026-10-14
+  title: Modeling and Understanding Neural Weights of Humanoid Policies with Diffusion
+  authors:
+    - Huixuan Cheng
+    - Bike Zhang
+    - Shankar Sastry
+    - Koushil Sreenath
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Trained on networks collected from reinforcement learning for the Unitree G1 robot, our approach generates deployable networks that perform various motions in the real world, including walking, dancing, and spin kick.
+- id: "2610.20552"
+  date: 2026-10-14
+  title: "KinoGen: Customizable Humanoid Loco-Manipulation References via Kinematically Grounded Video Generation"
+  authors:
+    - Qi Wu
+    - Lulu Zhao
+    - Sanghyun Hahn
+    - Rishi Yennu
+    - Emmy Yang
+    - Dingqi Zhang
+    - Tao Pang
+    - Jiuguang Wang
+    - Kuan Fang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Tracking policies trained on the synthesized references are deployed on a Unitree G1 humanoid with dexterous hands.
+- id: "2610.20318"
+  date: 2026-10-14
+  title: Efficient Test-Time Adaptation For Robot Policies
+  authors:
+    - Motasem Alfarra
+    - Pietro Mazzaglia
+    - Markus Peschl
+    - Daniel Dijkman
+    - Christos Louizos
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: We further validate on a physical Unitree Go2 with an added calf payload, where fully on-device adaptation improves performance over the non-adapted baseline across real-world episodes.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: We further validate on a physical Unitree Go2 with an added calf payload, where fully on-device adaptation improves performance over the non-adapted baseline across real-world episodes.
+      variant_stated: false
+- id: "2610.19677"
+  date: 2026-10-14
+  title: "ACRO: Actor-Critic Rollout Orchestration"
+  authors:
+    - Junhoo Lee
+    - Seungyeon Kim
+    - Baekseung Kim
+    - Minkyu Kim
+    - Suhyun Jeon
+    - Jimyeong Kim
+    - Nojun Kwak
+  categories:
+    - cs.RO
+  matches:
+    - record: part:models/gr00t
+      grade: hardware
+      quote: We evaluate ACRO with GR00T N1.7 and $\pi_{0.5}$ across SimplerEnv, RoboCasa, and real-robot manipulation.
+- id: "2610.19656"
+  date: 2026-10-14
+  title: Accelerating VLA Inference with Perturbation Informed Execution
+  authors:
+    - Jehun Lee
+    - Hajun Lee
+    - Jimin Ryu
+    - Youhan Lee
+    - Beomseok Kang
+    - Jonghyun Choi
+    - Jae-Joon Kim
+  categories:
+    - cs.RO
+  matches:
+    - record: part:chips/jetson-orin
+      grade: hardware
+      quote: Experiments on simulation benchmarks and real-world manipulation tasks demonstrate that PICES achieves speedup by up to 2.3x in wall-clock policy inference time on Jetson Orin and Thor relative to fixed horizon baselines while improving the success rate.
+- id: "2610.19627"
+  date: 2026-10-14
+  title: "E2DRL: End-to-End Differentiable Reinforcement Learning for 3D Obstacle Avoidance in Quadruped Robots"
+  authors:
+    - Cheng Fan
+    - Bingyang Zhou
+    - Gang Yang
+    - Zixuan Zhuang
+    - Aoqian Zhang
+    - Pengzhi Yang
+    - Xin Liu
+    - Chunzheng Wang
+    - Yan Rui Tan
+    - Fan Shi
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: We present the first sim-to-real validation of end-to-end differentiable RL for 3D obstacle avoidance on a Unitree Go2 in static and dynamic environments.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: We present the first sim-to-real validation of end-to-end differentiable RL for 3D obstacle avoidance on a Unitree Go2 in static and dynamic environments.
+      variant_stated: false
+- id: "2610.19465"
+  date: 2026-10-14
+  title: Spacecraft Pose Tracking via Kinematic Prediction and Selective Event Correction
+  authors:
+    - Yonglong Zhang
+    - Guanning Yao
+    - Shuo Zhang
+    - Yifan Yang
+    - Yang Liu{\dag}
+    - Zongwu Xie
+  categories:
+    - cs.RO
+  matches:
+    - record: part:chips/jetson-orin-nano
+      grade: hardware
+      quote: On Jetson Orin Nano, the measured in-memory update takes 44.56 milliseconds at the median and 58.77 milliseconds at P95.
+- id: "2610.19393"
+  date: 2026-10-14
+  title: "Beyond Kinematic Tracking: Preserving Expressive Characteristics in Humanoid Whole-Body Control"
+  authors:
+    - Lingfan Bao
+    - Hanshang Zhu
+    - Yan Pan
+    - Jincheng Wang
+    - Jingyang Yu
+    - Tianhu Peng
+    - Yiyang Jia
+    - Dimitrios Kanoulas
+    - Chengxu Zhou
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Simulation and physical experiments on the Unitree G1 across eight motion categories demonstrate superior preservation of dynamic and postural motion characteristics compared with the corresponding baselines.
+- id: "2610.19262"
+  date: 2026-10-13
+  title: "MIND: Instruction-Conditioned Incremental Grounding for Robots"
+  authors:
+    - Mohamed Abouagour
+    - Junhyun Nam
+    - Wonse Jo
+    - Byung-Cheol Min
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:unitree/g1
+      grade: mention
+      quote: Unitree G1 experiments demonstrate target reuse and reselection across room transitions without additional semantic evaluations under MIND, and abstention after a barrier and an object removal at 4 evaluations against 15 to 18.
+- id: "2610.18950"
+  date: 2026-10-13
+  title: "$\\lambda_0$: Scaling Open-World Egocentric Human Data for Humanoid Loco-Manipulation"
+  authors:
+    - "Lambda-humanoid Team: Chongyang Xu"
+    - Jin Chen
+    - Jinhui Ye
+    - Yilun Chen
+    - Yiming Jiang
+    - Zhao Wu
+    - Hu Wei
+    - Lin Qu
+    - Shifeng Zhang
+    - Yisheng He
+    - Yuming Jiang
+    - Zenan Meng
+    - Zheng Wu
+    - Mu Xu
+    - Steven Hoi
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We validate the pipeline through zero-shot transfer to Unitree G1 on representative whole-body manipulation and long-range loco-manipulation tasks, without target-task robot demonstrations.
+- id: "2610.18123"
+  date: 2026-10-13
+  title: "MARTS: A Modular Agricultural Robot for Targeted Spraying of Diseased Tomato Plants in Greenhouses"
+  authors:
+    - Rajmeet Singh
+    - Manveen Kaur
+    - Yusuf Adamu
+    - Lochan Kshetrimayum
+    - Irfan Hussain
+  categories:
+    - cs.RO
+  matches:
+    - record: part:sensors/realsense-d435
+      grade: hardware
+      quote: MARTS integrates a Clearpath Husky A200 mobile base, a UR5 manipulator, a novel modular spraying end-effector built around a single 12 V micro-diaphragm pump, and a wrist-mounted Intel RealSense D435 RGB-D camera.
+- id: "2610.17999"
+  date: 2026-10-13
+  title: "TRACE: Efficient Transfer Learning for Neural Whole-Body Control Across Humanoid Embodiments"
+  authors:
+    - Qingyu Lan
+    - Zhihao Tian
+    - Zifan Wang
+    - Junwei Liang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: mention
+      quote: We apply TRACE to transfer SONIC from Unitree G1 to Unitree H2 using 10 million motion frames and approximately eight hours of training on a single RTX PRO 6000 GPU, at less than 0.1% of the GPU-hour cost of training SONIC from scratch.
+    - record: robot:unitree/h2
+      grade: mention
+      quote: We apply TRACE to transfer SONIC from Unitree G1 to Unitree H2 using 10 million motion frames and approximately eight hours of training on a single RTX PRO 6000 GPU, at less than 0.1% of the GPU-hour cost of training SONIC from scratch.
+- id: "2610.17927"
+  date: 2026-10-13
+  title: "GLST: Global-Local Spatio-Temporal Memory Decomposition Framework for Online Chained-Goal Navigation"
+  authors:
+    - Yousef Liang
+    - Ryan Ardalan
+    - Yarden Goraly
+    - Chenhao Zhu
+    - Yue Yin
+    - Jonas Frey
+    - Claire Tomlin
+    - Marco Pavone
+    - Shankar Sastry
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:boston-dynamics/spot
+      grade: hardware
+      quote: Real-robot experiments using the Spot quadruped further validate our memory decomposition framework.
+- id: "2610.17422"
+  date: 2026-10-12
+  title: "MIRROR: Reflecting Hidden Symmetries from Offline Robot Interaction Data"
+  authors:
+    - Shiqi Liu
+    - Yihang Yao
+    - Peide Huang
+    - Mengdi Xu
+    - Ding Zhao
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:kinova/gen3-7-dof
+      grade: hardware
+      quote: We also repeat symmetry discovery and policy training in simulation with heightmap and segmentation-mask observations, then deploy the resulting policy zero-shot on a real Kinova GEN3 arm.
+      variant_stated: false
+- id: "2610.16457"
+  date: 2026-10-12
+  title: "SHOES: Sim-to-real Hardware-adaptation via On-policy Expansion of Skills for Legged Robots"
+  authors:
+    - Kota Tsuruhara
+    - Tsung-Yuan Chen
+    - Kento Kawaharazuka
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: Real-world experiments on a Unitree Go2 fitted with human shoes further evaluate the effectiveness of SHOES for hardware deployment.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: Real-world experiments on a Unitree Go2 fitted with human shoes further evaluate the effectiveness of SHOES for hardware deployment.
+      variant_stated: false
+- id: "2610.16313"
+  date: 2026-10-12
+  title: "Listen Before Act: Audio-Conditioned Robot Manipulation with ListenVLA"
+  authors:
+    - Jiaqi Fan
+    - Rui Xu
+    - Jiakun Xia
+    - Xuyu Fan
+    - Shuailei Ma
+    - Yuefeng Wang
+    - Qing Wang
+    - Jiarui Zhang
+    - Yili Fu
+    - Xu Li
+  categories:
+    - cs.RO
+  matches:
+    - record: part:models/gr00t
+      grade: mention
+      quote: To address this gap, we present ListenVLA, an audio-conditioned VLA policy built on GR00T N1.7 for sound-guided manipulation.
+- id: "2610.15833"
+  date: 2026-10-11
+  title: "P-BFM: Perceptive Behavioral Foundation Models for Humanoid Control via Unsupervised Reinforcement Learning"
+  authors:
+    - Xue Wang
+    - Yitang Li
+    - Yiming Zhang
+    - Siqin Wang
+    - Junhan Sun
+    - Zhihao Liu
+    - Yaojie Shen
+    - Jingbo Yuan
+    - Hao Zhao
+    - Qingdu Li
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: A single frozen policy further supports motion tracking, goal reaching, reward inference, teleoperation, and terrain-aware recovery, and transfers zero-shot to a Unitree G1 using onboard depth sensing.
+- id: "2610.15814"
+  date: 2026-10-11
+  title: "ReTrace: Cross-Stage Failure Attribution for Self-Improving Robotic Manipulation"
+  authors:
+    - Yue Yu
+    - Bin Zhu
+    - Junhui Li
+    - Jiayu Wang
+    - Shijie Zhou
+    - Jingjing Chen
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: hardware
+      quote: We evaluate ReTrace on four real-world manipulation tasks using a Franka Research 3 robot.
+- id: "2610.15763"
+  date: 2026-10-11
+  title: Competitive Task Allocation with Temporal Proposal Windows and Improved Artificial Potential Fields for Dual-Arm Industrial Manipulation
+  authors:
+    - Surya Prakash S.K
+    - Bhuvan Narula
+    - Jagannath Prasad Sahoo
+    - Jayakumar VK
+    - Praful Hambarde
+    - Amit Shukla
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:kinova/gen3-7-dof
+      grade: hardware
+      quote: Hardware experiments using two 6-DOF Kinova Gen3 Lite manipulators demonstrate approximately 47% average velocity improvement over fixed allocation in homogeneous scenarios with zero collisions, while mixed object scenarios confirm universal handling with approximately 11% time overhead offset by superior safety margins.
+      variant_stated: false
+- id: "2610.15675"
+  date: 2026-10-11
+  title: Recovering Low-Bit Failures in Vision-Language-Action Policies via Quantization-Conditioned Reinforcement Learning
+  authors:
+    - Seongmin Park
+    - Jaewon Lee
+    - Yujun Heo
+    - Yoonsik Kim
+    - Seheon Choi
+    - Hyoung-rock Kim
+    - Jungwook Choi
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: part:chips/jetson-thor
+      grade: hardware
+      quote: Hardware gains are relative to FP16 on Jetson Thor.
+- id: "2610.15548"
+  date: 2026-10-11
+  title: "PointWalker: Mapless Quadruped Locomotion Directly From Raw LiDAR Point Clouds"
+  authors:
+    - Sicen Li
+    - Zhen Chu
+    - Chao Li
+    - Jun Zheng
+    - Qiuguo Zhu
+    - Jun Wu
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:deep-robotics/x30-pro
+      grade: hardware
+      quote: Deployed zero-shot on a Deep Robotics X30 at 50 Hz onboard, it crosses 0.8-m gaps, climbs 0.8-m platforms and 45{\deg} steel-grating stairs, carries a 50-kg payload, and completes a 2.5-km mountain route.
+      variant_stated: false
+- id: "2610.15375"
+  date: 2026-10-11
+  title: Have You Seen It Clearly? Uncertainty-Guided Belief Refinement for Zero-Shot Object Navigation
+  authors:
+    - Jingzhi Huang
+    - Junkai Huang
+    - Yuhang Peng
+    - Keyu Mu
+    - Jiaru Zhong
+    - Yi Wang
+    - Lujia Wang
+    - Lap-Pui Chau
+    - Siyang Gao
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: Real-world experiments on a Unitree Go2 quadruped robot further demonstrate the sim-to-real transferability of our method.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: Real-world experiments on a Unitree Go2 quadruped robot further demonstrate the sim-to-real transferability of our method.
+      variant_stated: false
+- id: "2610.14753"
+  date: 2026-10-10
+  title: "Beyond Fixed Visual History: Learning Motion-Adaptive Temporal Receptive Fields for Complex-Terrain Quadruped Locomotion"
+  authors:
+    - Hao Zhang
+    - Yuping Yan
+    - Yitian Hong
+    - Luying Feng
+    - Tianhong Wang
+    - Fengqi Dai
+    - Wei Chen
+    - Yaochu Jin
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/b2
+      grade: hardware
+      quote: In separate capability evaluations, it completes 41/45 simulated trials across nine terrain types and 23/25 real-world trials on a Unitree B2 with a fixed arm, demonstrating robust and deployable locomotion through body-aware dynamic visual perception.
+- id: "2610.14541"
+  date: 2026-10-10
+  title: "GG-Nav: Goal-oriented Grounding Chain-of-Thought Elicits Reasoning in Navigation Foundation Models"
+  authors:
+    - Shaohao Zhu
+    - Wensi Huang
+    - Siqi Zhang
+    - Yuqiang Yang
+    - Meng Wei
+    - Chenyang Wan
+    - Tianle Liu
+    - Tai Wang
+    - Jinming Xu
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: We also deploy GG-Nav on a Unitree Go2 robot, demonstrating its zero-shot generalization capability in unseen real-world environments.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: We also deploy GG-Nav on a Unitree Go2 robot, demonstrating its zero-shot generalization capability in unseen real-world environments.
+      variant_stated: false
+- id: "2610.14117"
+  date: 2026-10-09
+  title: "PICA: Make $\\pi_{0.5}$ Learn to Call Astra for Reliable and Efficient Robot Manipulation"
+  authors:
+    - Jianli Sun
+    - Chengxiang Li
+    - Yonglin Tian
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:the-robot-studio/so-101
+      grade: hardware
+      quote: On a physical SO-101 robot, PICA boosts success from 70.0\% to 93.3\% with only 13.6\% of actions controlled by Astra.
+      variant_stated: false
+- id: "2610.13945"
+  date: 2026-10-09
+  title: "Splat2Act: From Captured Scenes to Personalized VLA Manipulation"
+  authors:
+    - Xiaomeng Ye
+    - Krishna Jaganathan
+    - Gyubeum Lim
+    - Gunjan Chhablani
+    - Muhammad Zubair Irshad
+    - Zsolt Kira
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: robot:hello-robot/stretch-3
+      grade: hardware
+      quote: Deployed on a real Stretch 3, the same policy achieves 63.9% success on a 12-task subset, closely tracking its 66.7% simulated success on those tasks.
+- id: "2610.13373"
+  date: 2026-10-09
+  title: "PartiGen: Part-Aware Representations for Language-Conditioned Humanoid Motion Generation"
+  authors:
+    - Chuxuan Huang
+    - Zhanxiang Cao
+    - Tianyue Zhan
+    - Haoyang Li
+    - Yang Zhang
+    - Liyun Yan
+    - Chenlin Ming
+    - Keqi Zhu
+    - Yizhi Chen
+    - Shengcheng Fu
+    - Zihao Zhou
+    - Xinyi Peng
+    - Kaixuan Zhang
+    - Boyang Xing
+    - Jiawei Bao
+    - Yang Yang
+    - Yue Gao
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: mention
+      quote: On HumanML3D retargeted to the Unitree G1, PartiGen achieves a segment-level FID of 3.165, a 16.8% reduction over TextOp, and improves R@1 by 1.4 percentage points.
+- id: "2610.14106"
+  date: 2026-10-08
+  title: Embodied Zero-Shot Task Planning via Hardware-Aware LLM-VLM Integration for Grounded Robotic Manipulation
+  authors:
+    - Lonnie Tankersley
+    - Noorbakhsh Amiri Golilarz
+    - Soroush Korivand
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: hardware
+      quote: This paper presents a hardware-aware large language model-vision-language model (LLM-VLM) manipulation framework for a simulated Franka Research 3 robot in NVIDIA Isaac Sim.
+- id: "2610.12772"
+  date: 2026-10-08
+  title: "Reflex: Visually Grounded Reactive Humanoid Control"
+  authors:
+    - Taoyang Jia
+    - Weikai Huang
+    - Linxin Song
+    - Jared Darlington
+    - Jieyu Zhao
+    - Yue Wang
+    - Jiafei Duan
+    - Zhongzheng Ren
+    - Ranjay Krishna
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: On a real Unitree G1, Reflex catches human-thrown boxes with 65% and 40% success at 2.5 and 5 m, reaching 76% and 59% of human catchers' success at the same distances.
+- id: "2610.12696"
+  date: 2026-10-08
+  title: "Spa-Bench: A Real-Robot Benchmark for Spatial Grounding in Vision-Language-Action Models"
+  authors:
+    - Justin Tien-Smith
+    - Matthew Pidden
+    - Rolandos Alexandros Potamias
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:the-robot-studio/so-101
+      grade: hardware
+      quote: "We release 4,092 episodes collected on the SO-101 robot arm: 1,200 human-teleoperated demonstrations and 2,892 real-robot evaluation rollouts from five state-of-the-art VLA policies."
+      variant_stated: false
+- id: "2610.12558"
+  date: 2026-10-08
+  title: "PanTact: Teaching Whole-Body Dexterity with a Wearable Contact Interface"
+  authors:
+    - Xiaomeng Xu
+    - Han Zhang
+    - Zhian Ruan
+    - Xiaofeng Guo
+    - Jinkun Cao
+    - Ruihan Yang
+    - Carmelo Sferrazza
+    - Shuran Song
+    - Guanya Shi
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We deploy PanTact on a Unitree G1 humanoid without additional body contact sensors, demonstrating whole-body dexterity involving body support, pushing, sweeping, and load-sharing.
+- id: "2610.12467"
+  date: 2026-10-08
+  title: "CSF: Contextual Safety Filtering for Motion Generators"
+  authors:
+    - Lizhi Yang
+    - Yiling Hou
+    - Yao Tang
+    - Junheng Li
+    - Daniel Weng
+    - Blake Werner
+    - Aaron D. Ames
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We demonstrate the complete system on a real-world Unitree G1, where it successfully prevents unsafe motions in a variety of scenarios, including interactions with humans and objects.
+- id: "2610.12435"
+  date: 2026-10-08
+  title: "VioLA: Learning Generalist Humanoid Control Policies from Human Data"
+  authors:
+    - Mert Albaba
+    - Jens Bei{\ss}wenger
+    - Anna Manasyan
+    - Daniel Marta
+    - Michael J. Black
+    - Wieland Brendel
+    - Andreas Krause
+    - Georg Martius
+    - Martin Riedmiller
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: part:models/gr00t
+      grade: hardware
+      quote: As a result, VioLA follows locomotion instructions on the real robot zero-shot, without task-specific fine-tuning, reaching 100% success where GR00T N1.7 and $\Psi_0$ reach 16.7% and 0%, respectively.
+- id: "2610.12432"
+  date: 2026-10-08
+  title: "FAITH: Feasibility-Aware Safety-Filtered RL for High-Dimensional Systems"
+  authors:
+    - Songyuan Zhang
+    - Baljeet Singh
+    - Sarthak Ranjeet Kaingade
+    - Chuchu Fan
+    - Bryan Trinh
+  categories:
+    - cs.RO
+    - cs.LG
+    - cs.SY
+    - eess.SY
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: The same policies are also demonstrated on a real-world Unitree G1 humanoid.
+- id: "2610.12411"
+  date: 2026-10-08
+  title: "GLIO2: A GPU-Parallelized Tightly-Coupled LiDAR-Inertial-GNSS System for Robust and Real-Time Global Localization and Mapping"
+  authors:
+    - Qi Zhang
+    - Xikun Liu
+    - Qijun Qin
+    - Xiangru Wang
+    - Junzhe Wang
+    - Naigui Xiao
+    - Jianhao Jiao
+    - Weisong Wen
+  categories:
+    - cs.RO
+  matches:
+    - record: part:chips/jetson-orin-nx
+      grade: hardware
+      quote: On an NVIDIA Jetson Orin NX, the full pipeline runs at about 25 Hz (39.60 ms per scan).
+- id: "2610.12276"
+  date: 2026-10-08
+  title: "Toward Lunar Legged Robots: Field Deployment Lessons at LUNA"
+  authors:
+    - Adrian Fuhrer
+    - Joseph Church
+    - Oliver Fischer
+    - William Talbot
+    - Nicolas Faesch
+    - Yannic Hofmann
+    - Hendrik Kolvenbach
+    - Yusuke Tanaka
+    - Marco Hutter
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:anybotics/anymal-d
+      grade: mention
+      quote: This paper reports lessons from the 2025 LUNA analogue campaign, where ANYmal-D and Magnecko traversed loose regolith simulant and crater-like terrain and collected long-horizon navigation and visual-inertial data under challenging lighting.
+- id: "2610.12272"
+  date: 2026-10-08
+  title: "Walking on Roofs: Exploring the Potential of Walking Robots for Construction Work on Roofs"
+  authors:
+    - Bjoern-Felix Dettmar
+    - Arne Roennau
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: mention
+      quote: A dedicated test rig of a roof's surface was designed to evaluate the baseline performance of a commercial quadruped, the \emph{Unitree Go2}, in this new environment.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: mention
+      quote: A dedicated test rig of a roof's surface was designed to evaluate the baseline performance of a commercial quadruped, the \emph{Unitree Go2}, in this new environment.
+      variant_stated: false
+- id: "2610.12033"
+  date: 2026-10-08
+  title: "Traceable World State: A Provenance-Aware State Representation and Deterministic Replay Framework for Robotic Systems"
+  authors:
+    - Zoe Li
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.SE
+  matches:
+    - record: robot:unitree/g1
+      grade: simulation
+      quote: On 103 NVIDIA Unitree G1 simulated trajectories containing 78,369 frames, TWS achieved exact terminal-state replay in all episodes and detected 412/412 injected corruptions with a 1.72% storage overhead over Plain JSONL.
+- id: "2610.12026"
+  date: 2026-10-08
+  title: "HWAM: Humanoid World Action Model With Joint State--Action Generation"
+  authors:
+    - Yan Yang
+    - Jikun Rong
+    - Minzhao Zhu
+    - Zheyi Zhao
+    - Qirui Hu
+    - Zihan Lan
+    - Weixin Mao
+    - Yinhao Li
+    - Zhen Fu
+    - Hua Chen
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:limx-dynamics/oli-edu
+      grade: hardware
+      quote: HWAM achieves the highest success rate among evaluated baselines on three real-robot tasks on the LimX OLI humanoid.
+      variant_stated: false
+- id: "2610.11283"
+  date: 2026-10-08
+  title: "Being-M0.7: A Latent World-Action Model for Humanoid Robots"
+  authors:
+    - Junpeng Yue
+    - Boyuan Li
+    - Yuxuan Wang
+    - Zepeng Wang
+    - Yuhui Fu
+    - Feiyang Xie
+    - Yu Zhang
+    - Jing Zhang
+    - Xianqi Zhang
+    - Weibo Li
+    - Xiaofei Zheng
+    - Yuming Fang
+    - Jiangxing Wang
+    - Zongqing Lu
+  categories:
+    - cs.RO
+    - cs.CV
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Being-M0.7 achieves the highest aggregate success rate among the compared baselines on SIMPLE and matches the strongest baseline on real-world Unitree G1 loco-manipulation tasks.
+- id: "2610.10905"
+  date: 2026-10-07
+  title: Informationally Decoupled Trajectory Design for Sim-to-Real System Identification
+  authors:
+    - Sangwoo Shin
+    - Ashvin Anilkumar
+    - Ryan Gao
+    - Josiah P. Hanna
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: simulation
+      quote: Across diverse simulation environments, ranging from a linear-dynamics system to the Go2 quadruped, G1 humanoid, and Crazyflie quadrotor, IDTD reduces the parameter identification error by 39.6% on average relative to the strongest prior active-exploration baseline and attains improved downstream policy transfer.
+- id: "2610.10748"
+  date: 2026-10-07
+  title: "TAPNAV: Humanoid Navigation through Tactile Active Perception"
+  authors:
+    - Huaze Liu
+    - Zhenyu Wu
+    - Jaehwi Jang
+    - Junjie Sheng
+    - Andrew Collins
+    - Aaron Xie
+    - Zhaoyuan Gu
+    - Kaijie Zhu
+    - Ding Jiang
+    - Kevin Cai
+    - Ye Zhao
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We evaluate TAPNAV in simulation and on a Unitree G1 across different floor plans and obstacle geometries.
+- id: "2610.10528"
+  date: 2026-10-07
+  title: "Long-WAM: Scaling the Context of World-Action Models"
+  authors:
+    - Wei Huang
+    - Bohan Zhang
+    - Chenzhi Liu
+    - Isabella Liu
+    - Shuai Yang
+    - Weian Mao
+    - Luozhou Wang
+    - Yicheng Xiao
+    - Weifeng Lin
+    - Qixin Hu
+    - Bryan Chu
+    - Sifei Liu
+    - Linxi Fan
+    - Xiaojuan Qi
+    - Song Han
+    - Yukang Chen
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.CV
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Real-time deployment on Unitree G1 and YAM supports dynamic and long-horizon manipulation, including 95% success on dynamic cup stacking, where Pi0.5 and Fast-WAM succeed in none of 20 trials.
+- id: "2610.10489"
+  date: 2026-10-07
+  title: "HuMBLE: Human Motion-Driven Behavior Learning for Embodied Locomotion"
+  authors:
+    - Mike Zhang
+    - Dongho Kang
+    - Kevin Bergamin
+    - Nicola Burger
+    - Robin Deits
+    - Jonathan Foster
+    - Bilal Hammoud
+    - Katie Hughes
+    - Francesco Iacobelli
+    - Twan Koolen
+    - M. Eva Mungai
+    - Zach Nobles
+    - Shane Rozen-Levy
+    - Jean Pierre Sleiman
+    - Fangzhou Yu
+    - Yunbo Zhang
+    - Alfred Rizzi
+    - Jessica Hodgins
+    - Scott Kuindersma
+    - Yeuhi Abe
+    - Sylvain Bertrand
+    - Farbod Farshidian
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:boston-dynamics/atlas
+      grade: hardware
+      quote: "We validate our framework on three humanoid robots: the Boston Dynamics Atlas R1, Atlas D1, and Unitree G1."
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: "We validate our framework on three humanoid robots: the Boston Dynamics Atlas R1, Atlas D1, and Unitree G1."
+- id: "2610.10470"
+  date: 2026-10-07
+  title: "CMP-IRRT*: A Perception-Assisted Height-Adaptive Planner for Quadruped Robots"
+  authors:
+    - Mingfan Zhao
+    - Wendong Mao
+    - Zhongfeng Wang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: mention
+      quote: In constructed traversability-aware scenarios, the proposed planner reduces path length by up to 16.3% when low obstacles are traversable, and a Unitree Go2 demonstration further shows executable bypassing and traversal behaviors.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: mention
+      quote: In constructed traversability-aware scenarios, the proposed planner reduces path length by up to 16.3% when low obstacles are traversable, and a Unitree Go2 demonstration further shows executable bypassing and traversal behaviors.
+      variant_stated: false
+- id: "2610.10465"
+  date: 2026-10-07
+  title: "LLA-MPPI: Rapidly Adaptive Whole-body Control of Legged Robots with GPU-Accelerated Parallel Simulations"
+  authors:
+    - Sebin Jung
+    - Maitham F. AL-Sunni
+    - Juan Alvarez-Padilla
+    - Zachary Manchester
+    - Changliu Liu
+    - John M. Dolan
+  categories:
+    - cs.RO
+    - cs.SY
+    - eess.SY
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: Hardware validation on a Unitree Go2 shows the robot walking under a payload added mid-run, walking after one leg is disabled, and pushing a box to its goal while increasing its mass on the fly.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: Hardware validation on a Unitree Go2 shows the robot walking under a payload added mid-run, walking after one leg is disabled, and pushing a box to its goal while increasing its mass on the fly.
+      variant_stated: false
+- id: "2610.10453"
+  date: 2026-10-07
+  title: "RFPO: Rectified Flow Policy Optimization for Embodied Control"
+  authors:
+    - Ting Huang
+    - Lisiyu Pan
+    - Haoyu Wang
+    - Zeyu Zhang
+    - Siyuan Qian
+    - Yanjun Li
+    - Yandong Guo
+    - Boxin Shi
+    - Hao Tang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:boston-dynamics/spot
+      grade: mention
+      quote: Across Unitree Go2, Boston Dynamics Spot, Unitree H1, and Unitree G1, RFPO consistently preserves full-step control performance under one-step execution, with one-step returns remaining within 2.4% of their corresponding 64-step values across both zero and random initialization.
+    - record: robot:unitree/g1
+      grade: mention
+      quote: Across Unitree Go2, Boston Dynamics Spot, Unitree H1, and Unitree G1, RFPO consistently preserves full-step control performance under one-step execution, with one-step returns remaining within 2.4% of their corresponding 64-step values across both zero and random initialization.
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: On Unitree Go2, one-step execution retains 98.5% of the 64-step reward while reducing onboard mean inference latency from 4.39 ms to 0.08 ms, yielding a 54.9x speedup.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: On Unitree Go2, one-step execution retains 98.5% of the 64-step reward while reducing onboard mean inference latency from 4.39 ms to 0.08 ms, yielding a 54.9x speedup.
+      variant_stated: false
+    - record: robot:unitree/h1
+      grade: mention
+      quote: Across Unitree Go2, Boston Dynamics Spot, Unitree H1, and Unitree G1, RFPO consistently preserves full-step control performance under one-step execution, with one-step returns remaining within 2.4% of their corresponding 64-step values across both zero and random initialization.
+- id: "2610.10178"
+  date: 2026-10-07
+  title: Do Vision-Language-Action Models Understand Instructions? A Mechanistic Interpretability Study on Language Grounding
+  authors:
+    - Theodor Wulff
+    - Angelo Cangelosi
+  categories:
+    - cs.RO
+  matches:
+    - record: part:models/gr00t
+      grade: mention
+      quote: For this reason, we conduct a controlled mechanistic interpretability study on the language grounding capabilities of two state-of-the-art Vision-Language-Action models, $\pi_{0.5}$ and GR00T N1.7, by applying activation and attribution patching to the residual stream of the action generation modules.
+- id: "2610.09696"
+  date: 2026-10-07
+  title: "RoboPace: Contact-Aware Time-Optimal Retiming for Action-Chunk Policies"
+  authors:
+    - Mimo Shirasaka
+    - Takehiko Ohkawa
+    - Takuya Okubo
+    - Nicola Scianca
+    - Tatsuya Matsushima
+    - Kei Ota
+  categories:
+    - cs.RO
+  matches:
+    - record: hand:stanford-university/umi-gripper
+      grade: hardware
+      quote: Robot manipulation data collection has been shifting from teleoperation toward robot-free demonstrations, through interfaces such as the Universal Manipulation Interface (UMI) or directly from human hands.
+- id: "2610.09479"
+  date: 2026-10-07
+  title: Precise SE(3) End-Effector Tracking in Whole-Body Humanoid Control
+  authors:
+    - Joohwan Seo
+    - Xiaofeng Guo
+    - Jinkun Cao
+    - Roberto Horowitz
+    - Rocky Duan
+    - Guanya Shi
+    - Koushil Sreenath
+  categories:
+    - cs.RO
+    - cs.SY
+    - eess.SY
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: ResGAC is validated on a real Unitree G1 humanoid.
+- id: "2610.09117"
+  date: 2026-10-06
+  title: "Workhorse: Learning Robust Whole-Body Humanoid Loco-Manipulation from Human Data"
+  authors:
+    - Songbo Hu
+    - Qiayuan Liao
+    - Yufeng Chi
+    - Kevin Zakka
+    - Yakun Sophia Shao
+    - Pieter Abbeel
+    - Koushil Sreenath
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: On a real Unitree G1, Workhorse transport boxes with its hands and a kick, catches a thrown box, and topples and climbs a suitcase.
+- id: "2610.08995"
+  date: 2026-10-06
+  title: "PhysEvo: Astra Can Act, Let It"
+  authors:
+    - Wenqing Tian
+    - Zeyu Zhang
+    - Zhaocheng Liu
+    - Fengwei Liu
+    - Qiang Liu
+    - Liang Wang
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:agilex/piper
+      grade: hardware
+      quote: Deploying the simulation-evolved harness on AgileX PiPER and continuing skill revision yields 90.60/100 average score and 84.00% success across 25 trials on five real-world tasks.
+- id: "2610.08970"
+  date: 2026-10-06
+  title: "HULK: Learning Whole-Body Forceful Loco-Manipulation for Humanoids"
+  authors:
+    - An Dang
+    - Arturo Flores Alvarez
+    - Yu-Ming Chen
+    - Conor Mc Gartoll
+    - Helen Sun
+    - Aaron Ames
+    - Nima Fazeli
+    - Manikantan Nambi
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: simulation
+      quote: Evaluation spans simulation and the Unitree G1.
+- id: "2610.08526"
+  date: 2026-10-06
+  title: "WareFly-VLA: A Vision-Language-Action Framework for UAV Navigation and Human Tracking in Smart Warehouses"
+  authors:
+    - Thinh D. Le
+    - Son T. Nguyen
+    - Duong Q. Nguyen
+    - Dung D. Le
+    - Ngo Anh Vien
+    - H. Nguyen-Xuan
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: part:models/gr00t
+      grade: mention
+      quote: A unified benchmark of four open-source VLA architectures (SmolVLA, GR00T N1.7, pi_0 and OpenVLA) is established under a leakage-free episode-level protocol at two control rates.
+- id: "2610.08441"
+  date: 2026-10-06
+  title: Safe Multi-Robot Collaborative Transport Using Density Functions
+  authors:
+    - Jagannath Prasad Sahoo
+    - Sriram S. K. S. Narayanan
+    - Umesh Vaidya
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: simulation
+      quote: The approach is evaluated in MuJoCo using whole-body contact dynamics for two and three Unitree Go2 quadrupeds collaboratively pushing rigid objects through narrow passages.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: simulation
+      quote: The approach is evaluated in MuJoCo using whole-body contact dynamics for two and three Unitree Go2 quadrupeds collaboratively pushing rigid objects through narrow passages.
+      variant_stated: false
+- id: "2610.08119"
+  date: 2026-10-06
+  title: "AutodidactWAM: Cross-Modal Self-Distillation from Generated Video to Robot Actions"
+  authors:
+    - Sergei Kurchev
+    - Iaroslav Kolomiets
+    - Miguel Altamirano Cabrera
+    - Artem Lykov
+    - Dzmitry Tsetserukou
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: mention
+      quote: "Adapting one such model with a lightweight LoRA fine-tune to a previously unseen robot, a Unitree G1 humanoid with five-fingered BrainCo hands, exposes a video-action asymmetry: the video renders plausible task executions, while the co-generated action is systematically mis-targeted."
+- id: "2610.07946"
+  date: 2026-10-06
+  title: Adapting Vision-Language-Action Models to Unknown Visual Disruptions During Execution
+  authors:
+    - Ahin Lee
+    - Jinwoo Seo
+    - Youngsoo Jang
+    - Taesik Gong
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: part:models/gr00t
+      grade: simulation
+      quote: On LIBERO-10, SALT increases average success across five persistent visual corruptions from 43.9% to 53.2% with SmolVLA and from 58.7% to 66.0% with GR00T N1.7, while largely preserving nominal performance.
+- id: "2610.07594"
+  date: 2026-10-06
+  title: "BiGym 2.0: Benchmarking Learned and Agent-Developed Policies for Humanoid Household Manipulation"
+  authors:
+    - Zexi Zhang
+    - Zecheng Zhu
+    - Zidong Chen
+    - Zulkhuu Tuya
+    - Stephen James
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: simulation
+      quote: We present BiGym 2.0, an adaptation of BiGym for the Unitree G1 across 20 household tasks using a unified whole-body controller for demonstration and evaluation.
+- id: "2610.08862"
+  date: 2026-10-05
+  title: "CIRRA: Dual-Level Continual Instruction Reconciliation with Ongoing Execution for Embodied Robot Agents in Interactive Household Tasks"
+  authors:
+    - Ci Zhang
+    - Enfu Nan
+    - Arman Akbari
+    - Lin Zhao
+    - Li Wang
+    - Chen Wang
+    - Weiwei Chen
+    - Yanzhi Wang
+    - Geng Yuan
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: On a Unitree G1 humanoid, CIRRA interrupts ongoing skills at the correct moment in every trial and significantly outperforms all baselines on every metric.
+- id: "2610.07396"
+  date: 2026-10-05
+  title: "What the Elevation Map Cannot See: Semantic-Aware Locomotion and Execution-Aware Navigation for Humanoid Robot"
+  authors:
+    - Shunyu Yao
+    - Songyang Liu
+    - Dinghao Chen
+    - Yuanyuan Lei
+    - Shuai Li
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We evaluate navigation in simulation and further validate the locomotion policy on a physical Unitree G1 humanoid robot.
+- id: "2610.07081"
+  date: 2026-10-05
+  title: "Demo: Vision-Language Model-Guided Online Calibration of an Electromagnetic Digital Twin"
+  authors:
+    - Zerui Kang
+    - Yishen Lim
+    - Zhouyou Gu
+    - Seungnyun Kim
+    - Seung-Woo Ko
+    - Tony Q.S. Quek
+    - Jihong Park
+  categories:
+    - cs.RO
+    - cs.AI
+  doi: 10.1145/3842721.3850098
+  matches:
+    - record: robot:unitree/g1
+      grade: mention
+      quote: "We demonstrate a vision-language model (VLM)-guided framework using a Unitree G1 robot and NVIDIA Sionna, with two VLM calls: material classification maps visible materials through ITU-R P.2040 to conductivity priors for Sionna's gradient descent on accumulated received signal strength (RSS) measurements; waypoint planning selects the next measurement location online using residual RSS calibration error and image coverage."
+- id: "2610.07052"
+  date: 2026-10-05
+  title: "BRACE: Adapting Whole-Body References for Force and Terrain Aware Humanoid Motion Tracking"
+  authors:
+    - Sudarshan Harithas
+    - Chen Yu
+    - Juan Borbon
+    - Shubhankar Mondal
+    - Winston Zha
+    - Srinath Sridhar
+    - Dingqi Zhang
+    - Jiuguang Wang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We extensive experiments on the Unitree-G1 to demonstrate the ability of BRACE to exert, compensate force and handle diverse terrain in simulation and real robot experiments.
+- id: "2610.06327"
+  date: 2026-10-05
+  title: Dual Variational Autoencoders for Efficient Sim-to-Real Transfer in Low-Cost Robotic Navigation
+  authors:
+    - \'Alvaro D\'iez
+    - Fidel Aznar
+  categories:
+    - cs.RO
+    - cs.CV
+    - cs.LG
+  doi: 10.1016/j.imavis.2026.106121
+  venue: Image and Vision Computing, Vol. 174, 2026, 106121
+  matches:
+    - record: part:chips/jetson-nano
+      grade: hardware
+      quote: Furthermore, we validate the model's efficiency through a rigorous computational estimation, confirming its suitability for resource-constrained embedded platforms such as the Raspberry Pi 4 and NVIDIA Jetson Nano.
+- id: "2610.06184"
+  date: 2026-10-05
+  title: Arm-wise Compositional Generalization in Dual-Arm Vision-Language-Action Models
+  authors:
+    - Zaibin Zhang
+    - Binghao Ran
+    - Yuhan Wu
+    - Zhongbo Zhang
+    - Yifan Wang
+    - Junwei Jiang
+    - Junlan Xiao
+    - Wangcheng Shi
+    - Li Kang
+    - Yiran Qin
+    - Zhenfei Yin
+    - Lijun Wang
+    - Huchuan Lu
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:the-robot-studio/so-101
+      grade: hardware
+      quote: On physical SO101 robots, AE-VLA reaches 39.00\% mean success across five unseen conditions, compared with 10.00\% for the strongest baseline.
+      variant_stated: false
+- id: "2610.06153"
+  date: 2026-10-05
+  title: "Talk, Render, Act: Integrating Social Gesture and Digital Face with Synchronized Speech for Conversational Humanoid Robot"
+  authors:
+    - Jin Jiang
+    - Kun Li
+    - Jiancong Ma
+    - Shengcai Liao
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Finally, we deploy a Streaming Face-Speech-Body Integration system on a physical G1 humanoid, combining streaming dialogue audio, audio-driven facial animation, and semantically planned body motion in a unified real-time interaction loop.
+- id: "2610.06129"
+  date: 2026-10-05
+  title: "I-BFM: Reward-Conditioned Robust Humanoid Interaction via Unsupervised Reinforcement Learning"
+  authors:
+    - Ziqi Han
+    - Yitang Li
+    - Junhan Sun
+    - Fanrong Dong
+    - Yaojie Shen
+    - Lei Ye
+    - Zetong Jing
+    - Yongqi Zhang
+    - Yiming Zhang
+    - Xue Wang
+    - Hao Zhao
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: Real-world experiments on a Unitree G1 further demonstrate diverse loco-manipulation behaviors, rapid recovery from interaction failures and external disturbances, and task chaining without task-specific retraining.
+- id: "2610.05819"
+  date: 2026-10-05
+  title: Transporting Unsecured Stacked Payloads with a Quadrupedal Robot via Multi-Objective Reinforcement Learning
+  authors:
+    - Nobuo Namura
+    - Masayuki Hiromoto
+    - Kento Uemura
+    - Hironobu Sasaki
+    - Kanata Suzuki
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: Real-world experiments on a Unitree Go2 demonstrate zero-shot transfer to slopes and steps at or beyond the training difficulty, with mean success rates of 0.850 for PAMORT and 0.675 for the baseline across eight tasks.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: Real-world experiments on a Unitree Go2 demonstrate zero-shot transfer to slopes and steps at or beyond the training difficulty, with mean success rates of 0.850 for PAMORT and 0.675 for the baseline across eight tasks.
+      variant_stated: false
+- id: "2610.05678"
+  date: 2026-10-05
+  title: Dataset-Free Compliant Humanoid Loco-Manipulation with Dynamic Online Posture
+  authors:
+    - Seungho Yeom
+    - Zhenyu Wu
+    - Jaeyoung Huh
+    - Diego Williams
+    - Yuheng Zhi
+    - Soofiyan Atar
+    - Michael Yip
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: On a Unitree G1, OCLO maintains balance under end-effector disturbances that cause its ablations to fail and performs nine loco-manipulation tasks, including crouched walking and picking up a box from a low surface.
+- id: "2610.07027"
+  date: 2026-10-04
+  title: "Educating future engineers about LLMs: A scalable workshop"
+  authors:
+    - R. Zhang
+    - J. C. F. de Winter
+    - T. Dicke
+    - D. Dodou
+    - Y. B. Eisma
+  categories:
+    - cs.HC
+    - cs.CY
+    - cs.RO
+  matches:
+    - record: robot:boston-dynamics/spot
+      grade: hardware
+      quote: The system returned robot-executable plans, trajectory visualizations, and automated scoring, culminating in a live demonstration on a Boston Dynamics Spot robot.
+- id: "2610.05505"
+  date: 2026-10-04
+  title: Robust 2D Traversability Mapping for Construction AMRs via Failure-Mode-Aware Fusion of LiDAR Geometry and Monocular Semantics
+  authors:
+    - Manoj Karnekar
+    - Om Mandhane
+    - Gautham Ramkumar
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: part:chips/jetson-agx-orin
+      grade: mention
+      quote: We propose a real-time, failure-mode-aware multimodal traversability pipeline on an NVIDIA Jetson AGX Orin, where LiDAR is the primary geometric safety estimate and monocular semantics act as a selective, class- and confidence-gated corrective signal.
+- id: "2610.05331"
+  date: 2026-10-04
+  title: "VAMPS: Visual and Motor Policies from Sampling-Based Planning"
+  authors:
+    - Mohamed Yassine Kabouri
+    - Pietro Noah Crestaz
+    - Quang-Nam Nguyen
+    - Qilong Cheng
+    - Ludovic Righetti
+    - Nicolas Mansard
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.LG
+  matches:
+    - record: robot:unitree/go2-air
+      grade: mention
+      quote: Iterative refinement outperforms training once on frozen MPPI data, and we transfer the learned locomotion policy to a Unitree Go2.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: mention
+      quote: Iterative refinement outperforms training once on frozen MPPI data, and we transfer the learned locomotion policy to a Unitree Go2.
+      variant_stated: false
+- id: "2610.05024"
+  date: 2026-10-04
+  title: "LightVLN: Efficient Aerial Vision-and-Language Navigation with Compact Memory and History-Guided Local Aggregation"
+  authors:
+    - Yiming Zhao
+    - Tianshun Li
+    - Jingle He
+    - Ruonan Chai
+    - Xinhu Zheng
+  categories:
+    - cs.CV
+    - cs.RO
+  matches:
+    - record: part:chips/jetson-orin-nx
+      grade: hardware
+      quote: In a reconstructed unseen campus, we deploy LightVLN on a DJI M350 RTK with an external Jetson Orin NX 16 GB for closed-loop onboard-compute real-to-sim hardware-in-the-loop (HIL) evaluation, achieving 14.61 Hz model inference and 11.13 Hz end-to-end decision updates.
+- id: "2610.04933"
+  date: 2026-10-04
+  title: "DiVeR: Decision-Critical Verifier Learning for VLA Test-Time Scaling"
+  authors:
+    - Seongheon Park
+    - Heecheol Kim
+    - Shulin Tian
+    - Lilika Makabe
+    - Namiko Saito
+    - Katsushi Ikeuchi
+    - Sharon Li
+    - Yasuyuki Matsushita
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.LG
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: hardware
+      quote: Across LIBERO, RoboCasa, and real-world experiments on a Franka Research 3 robot, DiVeR consistently improves task success through more effective verifier-guided action selection, while adding negligible verifier inference overhead.
+- id: "2610.04391"
+  date: 2026-10-03
+  title: "AgenticTactileVLA: Contact-Guided Execution-Time Supervision for Generalizable Dexterous Manipulation without VLA Retraining"
+  authors:
+    - Elizaveta Semenyakina
+    - Ivan Snegirev
+    - Mikhail Kiselev
+    - Miguel Altamirano Cabrera
+    - Artem Lykov
+    - Hajira Amjad
+    - Dzmitry Tsetserukou
+  categories:
+    - cs.RO
+  matches:
+    - record: hand:brainco/revo-2-basic
+      grade: hardware
+      quote: On a Unitree G1 with a BrainCo Revo2 hand, a randomized matched-block evaluation on five objects held out from VLA training yields 61.3% completion for the base VLA, 72.0% for unconditional close-to-stall control, and 84.0% for the supervisor under a shared budget; the gain is positive on every object and persists under moderate pose perturbations.
+      variant_stated: false
+    - record: hand:brainco/revo-2-touch
+      grade: hardware
+      quote: On a Unitree G1 with a BrainCo Revo2 hand, a randomized matched-block evaluation on five objects held out from VLA training yields 61.3% completion for the base VLA, 72.0% for unconditional close-to-stall control, and 84.0% for the supervisor under a shared budget; the gain is positive on every object and persists under moderate pose perturbations.
+      variant_stated: false
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: On a Unitree G1 with a BrainCo Revo2 hand, a randomized matched-block evaluation on five objects held out from VLA training yields 61.3% completion for the base VLA, 72.0% for unconditional close-to-stall control, and 84.0% for the supervisor under a shared budget; the gain is positive on every object and persists under moderate pose perturbations.
+- id: "2610.04255"
+  date: 2026-10-03
+  title: "Grounded in Time: A Multi-Source Dataset and Benchmark for Temporal Grounding in Robotic Manipulation"
+  authors:
+    - Yi Wang
+    - Yang Yang
+    - Guangqi Xu
+    - Sumin Lin
+    - Ning Kang
+    - Pengxiang Lu
+    - Xiaotong Chen
+    - Zeyu Xue
+    - Ping Deng
+    - Xing Liu
+    - Chenguang Yang
+    - Zhenyu Lu
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: hand:stanford-university/umi-gripper
+      grade: hardware
+      quote: It includes real-robot and Universal Manipulation Interface (UMI) style demonstrations covering 18 bimanual tasks, together with simulation data and a ManiSkill-based evaluation suite covering nine tasks.
+- id: "2610.04250"
+  date: 2026-10-03
+  title: "ROOT: Discovering Rewards for User-Specified Embodied Behaviors"
+  authors:
+    - Eren Sadikoglu
+    - Aditya Taparia
+    - Xinyuan Liu
+    - Ransalu Senanayake
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: "We evaluate ROOT on seven tasks across four embodiments: simulated Hopper, HalfCheetah, Ant, Unitree Go2, and as well as the real-world Unitree Go2."
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: "We evaluate ROOT on seven tasks across four embodiments: simulated Hopper, HalfCheetah, Ant, Unitree Go2, and as well as the real-world Unitree Go2."
+      variant_stated: false
+- id: "2610.04238"
+  date: 2026-10-03
+  title: "Humanoid Rickshaw Pulling: Whole-Body Locomotion under Coupled Wheeled Loads"
+  authors:
+    - Yangzhi Yang
+    - Xiansheng Lin
+    - Zhaoming Xie
+    - Xiaobin Xiong
+  categories:
+    - cs.RO
+    - cs.LG
+  matches:
+    - record: robot:unitree/g1
+      grade: mention
+      quote: Behavioral analysis shows that Unitree G1 propels the rickshaw and generates gait-synchronized whole-body reactions that stabilize its lateral and roll motions.
+- id: "2610.04231"
+  date: 2026-10-03
+  title: Continual Humanoid Motion Learning
+  authors:
+    - Zhewen He
+    - Hao Huang
+    - Geeta Chandra Raju Bethala
+    - Anthony Tzes
+    - Yi Fang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: The resulting controller reaches 96.13% sim-to-sim transfer and is deployed on a physical Unitree G1.
+- id: "2610.03997"
+  date: 2026-10-02
+  title: "REDIRECT: A 1% Fix for Bad Robot Habits"
+  authors:
+    - Yu Zhang
+    - Jiazhuo Li
+    - Yancong Wei
+    - Kangkang Dong
+    - Xiaojun Zhu
+    - Houde Liu
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:agilex/piper
+      grade: hardware
+      quote: On a PiPER arm, it recovers 86.7-92.9% of the clean-only gap across cup insertion and towel folding.
+- id: "2610.03476"
+  date: 2026-10-02
+  title: "MobiAgent: Dual-Loop Recursive Policy Self-Improvement for Long-Horizon Mobile Manipulation"
+  authors:
+    - Chenzhi Liu
+    - Yue Zhang
+    - Jiehong Lin
+    - Jianan Wang
+    - Bo Wang
+    - Zhongrui Wang
+    - Xiaojuan Qi
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: robot:astribot/s1
+      grade: hardware
+      quote: Through autonomous data recycling, success improves from 7.50% to 27.50% on RoboCasa and from 32.5% to 57.5% on Astribot S1.
+- id: "2610.14035"
+  date: 2026-10-01
+  title: "Residual Compliant Policy: Learning Compliant Policies from Few Demonstrations"
+  authors:
+    - Chunyu Jiang
+    - Yichen Cai
+    - Shuai Li
+    - Wenbin Sun
+    - Jo\~ao Carvalho
+    - Kostas Daniilidis
+    - Oleg Arenz
+    - Cristiana de Farias
+    - Jan Peters
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:franka/franka-research-3
+      grade: hardware
+      quote: We evaluate on three flipping and pushing tasks on a Franka FR3 based on a total of 7 demonstrations across tasks.
+- id: "2610.02360"
+  date: 2026-10-01
+  title: "SocialVLA: A Social Perception Gateway for Human-Reaction-Based Failure Detection and Recovery in VLA Manipulation"
+  authors:
+    - Sofya Konstantinova
+    - Miguel Altamirano Cabrera
+    - Artem Lykov
+    - Dzmitry Tsetserukou
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We evaluate SocialVLA on physical Unitree G1 manipulation using 15 participants, with 238 annotated intervention-worthy episodes and 1.038 h of non-intervention behavior.
+- id: "2610.02341"
+  date: 2026-10-01
+  title: Filter-Aware Fine-Tuning for Safe Humanoid Whole-Body Tracking
+  authors:
+    - Pranit Mohnot
+    - Christian Helten
+    - Daniele Gammelli
+    - Marco Pavone
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: On Unitree G1 hardware, CoFiT reduces violation time by 83% for TWIST2 and completes every trial without operator intervention, whereas 50% of baseline trials require an operator stop.
+- id: "2610.02196"
+  date: 2026-10-01
+  title: "InterEvolve: Test-Time Evolution of Reward Programs for Humanoid Loco-Manipulation"
+  authors:
+    - Zhuo Lin
+    - Sirui Xu
+    - Liuyu Bian
+    - Yu-Xiong Wang
+    - Liang-Yan Gui
+  categories:
+    - cs.RO
+    - cs.CV
+    - cs.GR
+  matches:
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: It further produces behaviors for diverse tasks, complex scenes, and long-horizon compositions in simulation, and evolved skills run autonomously on a physical Unitree G1 from egocentric onboard perception.
+- id: "2610.02089"
+  date: 2026-10-01
+  title: "HumanoidToolBench: Benchmarking Humanoid Tool Use from Selection to Mobile Execution"
+  authors:
+    - Kyochul Jang
+    - Seohyeon Park
+    - Ohchul Kwon
+    - Sangjun Park
+    - Junhyeok Choi
+    - Seungyeop Yi
+    - Chaeyun Kim
+    - Sangkyu Lee
+    - Idan Szpektor
+    - Avi Caciularu
+    - Jongmin Park
+    - Youngjae Yu
+  categories:
+    - cs.RO
+    - cs.AI
+  matches:
+    - record: part:models/gr00t
+      grade: mention
+      quote: Focused GR00T N1.7 probes show reduced selection accuracy on unseen tools and continued task execution under unrelated instructions.
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: We introduce HumanoidToolBench, an 18-task benchmark spanning three scenarios, three execution levels, and two tool-set modes, together with ToolBook, a dataset of 3.1k demonstrations collected in simulation and on a real Unitree G1.
+- id: "2610.01849"
+  date: 2026-10-01
+  title: "FlashDexRetarget: Accelerating Dexterous Manipulation Data Generation through Multi-Motion Retargeting"
+  authors:
+    - Kyungmin Lee
+    - Sibeen Kim
+    - Dongyoon Hwang
+    - Yoonsang Oh
+    - Donghu Kim
+    - Youngdo Lee
+    - I Made Aswin Nahrendra
+    - Jaegul Choo
+    - Hojoon Lee
+  categories:
+    - cs.RO
+  matches:
+    - record: hand:sharpa/wave
+      grade: hardware
+      quote: On a 50-motion benchmark from TACO, OakInk2, and HOT3D using XHand and Sharpa Wave Hand as target embodiments, FlashDexRetarget retargets 90% of demonstrations using about 30 GPU-hours, compared with about 46% at about 3,000 GPU-hours for CHORD.
+- id: "2610.01682"
+  date: 2026-10-01
+  title: "Beyond Leaderboard Scores: A Deployment-Focused Protocol for Interpretable Tracking Evaluation in Pedestrian-Centric Environments"
+  authors:
+    - Dominik Wojcikiewicz
+    - Diego Paez-Granados
+  categories:
+    - cs.RO
+    - cs.CV
+  matches:
+    - record: part:chips/jetson-orin
+      grade: mention
+      quote: Tracker-step runtime on an NVIDIA Jetson Orin is heavy-tailed and load-sensitive, causing several trackers to fall below the 10 Hz real-time target in crowded frames.
+- id: "2610.01397"
+  date: 2026-10-01
+  title: "Continue, Abort, or Fall: Viability-Aware Policy Selection (VAPS) for Safe Humanoid Acrobatics"
+  authors:
+    - Siwei Ju
+    - Lu Liu
+    - Jan Peters
+    - Oleg Arenz
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:limx-dynamics/oli-edu
+      grade: hardware
+      quote: In simulation with randomized disturbances, VAPS sharply reduces head contact and hand contact, which are the dominant sources of hardware damage, with both a Unitree G1 and a LimX Oli; on the LimX Oli, we validate the viability predictors and the full VAPS controller for side-flip motions.
+      variant_stated: false
+    - record: robot:unitree/g1
+      grade: hardware
+      quote: In simulation with randomized disturbances, VAPS sharply reduces head contact and hand contact, which are the dominant sources of hardware damage, with both a Unitree G1 and a LimX Oli; on the LimX Oli, we validate the viability predictors and the full VAPS controller for side-flip motions.
+- id: "2610.01260"
+  date: 2026-10-01
+  title: "PROMO: Preference-conditioned Multi-Objective Reinforcement Learning for Quadrupedal Robots"
+  authors:
+    - Amr Mousa
+    - Rifny Rachman
+    - Neil Karavis
+    - Michele Caprio
+    - Richard Allmendinger
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.HC
+    - cs.LG
+    - cs.SY
+    - eess.SY
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: The same policy transfers zero-shot to a Unitree Go2, where preference changes alone reduce specific energy by up to 30.4%, position error by 38.7%, and peak body-attitude deviation by 59.0% relative to the balanced preference.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: The same policy transfers zero-shot to a Unitree Go2, where preference changes alone reduce specific energy by up to 30.4%, position error by 38.7%, and peak body-attitude deviation by 59.0% relative to the balanced preference.
+      variant_stated: false
+- id: "2610.01219"
+  date: 2026-10-01
+  title: "EIDA: Execution-Interface Dynamics Adaptation for Real-to-Sim-to-Real Robot Navigation"
+  authors:
+    - Yiwei Qian
+    - Shanze Wang
+    - Qingyuan Hu
+    - Xinming Zhang
+    - Wei Zhang
+  categories:
+    - cs.RO
+  matches:
+    - record: robot:unitree/go2-air
+      grade: hardware
+      quote: On a physical Unitree Go2, EIDA reached the goal without collision in all 20 static-scene trials, compared with 4 of 20 for the baseline.
+      variant_stated: false
+    - record: robot:unitree/go2-pro
+      grade: hardware
+      quote: On a physical Unitree Go2, EIDA reached the goal without collision in all 20 static-scene trials, compared with 4 of 20 for the baseline.
+      variant_stated: false
+- id: "2610.00864"
+  date: 2026-10-01
+  title: "Kinematic MeanFlow: One-Step Action Generation Policy for Robotic Foundation Models"
+  authors:
+    - Jiawei Fan
+    - Sifeng Wang
+    - Yuqing Hou
+    - Anbang Yao
+  categories:
+    - cs.RO
+    - cs.AI
+    - cs.CL
+    - cs.CV
+  matches:
+    - record: part:chips/jetson-orin
+      grade: mention
+      quote: In terms of inference efficiency, K-MF reduces action-head latency of GR00T-N1.6 by 67.5%~74.4% across L40 and Jetson Orin in eager and compiled modes, yielding end-to-end latency reductions of 30.3%~54.9%.
