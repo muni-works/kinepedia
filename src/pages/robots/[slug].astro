@@ -28,6 +28,7 @@ import BuildList from "../../components/product/BuildList.astro";
 import SupplyChain from "../../components/product/SupplyChain.astro";
 import Section from "../../components/kit/Section.astro";
 import Datasheet from "../../components/kit/Datasheet.astro";
+import VsLinks from "../../components/product/VsLinks.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import ActuatorPreview from "../../components/ActuatorPreview.astro";
 import Plate from "../../components/Plate.astro";
@@ -278,6 +279,7 @@ const robotLd = {
       )
     }
   </Datasheet>
+  <VsLinks kind="robot" id={rec.id} />
   {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && !rec.actuators?.length && !onBoard && <p class="k-lbl">{t("No specs on record yet.")}</p>}
 
   {toBuild && <BuildList robot={robot} />}

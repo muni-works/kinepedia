@@ -17,6 +17,7 @@ import { suppliers } from "../lib/suppliers";
 import { SUPPLIERS, supplierHref, PAPERS } from "../lib/routes";
 import { papers, paperHref, recordOf } from "../lib/papers";
 import { hasZh, zhPath } from "../lib/editions";
+import { vsPairs, vsHref } from "../lib/vs";
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
@@ -52,6 +53,7 @@ export const GET: APIRoute = ({ site }) => {
     ...drivers.map((d) => driverHref(d.id)),
     ...parts.map((x) => partHref(x.id)),
     ...teleop.map((t) => teleopHref(t.id)),
+    ...vsPairs().map((p) => vsHref(p.slug)),
   ];
   // a page with a zh copy lists both, each naming the other (hreflang), and the zh copy is listed too
   const url = (p: string) => new URL(p, site).href;

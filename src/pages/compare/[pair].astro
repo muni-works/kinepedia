@@ -1,0 +1,395 @@
+---
+// One comparison page, "Unitree G1 vs Unitree H1", for a pair people search (lib/vs says which pairs
+// get one, and why). Static and indexable; the interactive sheets at /compare/… take any picks. The
+// values are each record's headline values (lib/headline, the rule every table and the MCP compare
+// tool use), each linked straight to the source it was quoted from: two records on one page can't
+// share one numbered source list. "What's different" is written from those values and nothing else.
+import Base from "../../layouts/Base.astro";
+import PageTitle from "../../components/kit/PageTitle.astro";
+import Section from "../../components/kit/Section.astro";
+import Thumb from "../../components/kit/Thumb.astro";
+import { vsPairs, vsGroups, vsSummary, vsRelated, vsDescription, vsOf, vsSheetHref, vsHref, priceOf, subLabel, shortPair, type VsPair } from "../../lib/vs";
+import { ROBOTS, ACTUATORS, HANDS, DRIVERS, ABOUT, compareHref, compareRobotsHref, compareHandsHref, compareDriversHref } from "../../lib/routes";
+import { SITE } from "../../lib/site";
+
+export function getStaticPaths() {
+  return vsPairs().map((p) => ({ params: { pair: p.slug }, props: { pair: p } }));
+}
+
+const { pair } = Astro.props as { pair: VsPair };
+const { a, b } = pair;
+const groups = vsGroups(a, b);
+const summary = vsSummary(pair);
+const related = vsRelated(pair);
+const [pa, pb] = [priceOf(a), priceOf(b)];
+const heads = [
+  { x: a, price: pa?.text },
+  { x: b, price: pb?.text },
+];
+const word = subLabel(a);
+const sheet = vsSheetHref(pair);
+const title = `${a.name} vs ${b.name}`;
+const description = vsDescription(pair);
+
+const SECTION = { robot: "robots", actuator: "actuators", hand: "hands", driver: "drivers" } as const;
+const LIST = {
+  robot: { label: "Robots", href: ROBOTS, sheet: compareRobotsHref() },
+  actuator: { label: "Actuators", href: ACTUATORS, sheet: compareHref() },
+  hand: { label: "Hands", href: HANDS, sheet: compareHandsHref() },
+  driver: { label: "Drivers", href: DRIVERS, sheet: compareDriversHref() },
+}[a.kind];
+
+// the other comparisons either record has, for the reader who came for a different one
+const more = [...vsOf(a.kind, a.id), ...vsOf(b.kind, b.id)].filter((x, i, all) => x.href !== vsHref(pair.slug) && all.findIndex((y) => y.href === x.href) === i).slice(0, 10);
+
+const marks = groups.some((g) => g.rows.some((r) => r.a?.disputed || r.b?.disputed));
+const derived = groups.some((g) => g.rows.some((r) => r.a?.derived || r.b?.derived));
+
+// structured data: the two products, each with its own offers, on one page
+const product = (x: typeof a) => {
+  const usd = x.prices.filter((p) => p.currency === "USD");
+  return {
+    "@type": "Product",
+    name: x.name,
+    brand: { "@type": "Brand", name: x.maker },
+    url: new URL(x.href, Astro.site).href,
+    ...(x.pic && { image: new URL(x.pic.src, Astro.site).href }),
+    ...(usd.length && { offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...usd.map((p) => p.amount)), highPrice: Math.max(...usd.map((p) => p.amount)), offerCount: usd.length } }),
+  };
+};
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: title,
+  description,
+  url: new URL(vsHref(pair.slug), Astro.site).href,
+  isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
+  mainEntity: { "@type": "ItemList", numberOfItems: 2, itemListElement: [a, b].map((x, i) => ({ "@type": "ListItem", position: i + 1, item: product(x) })) },
+};
+---
+
+<Base section={SECTION[a.kind]} crumbs={[{ label: LIST.label, href: LIST.href }, { label: "Compare", href: LIST.sheet }, shortPair(pair)]} title={`${title}: specs, price and parts compared`} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <PageTitle title={title} lede={`Two ${word}s side by side: every spec on record, each value linked to the source it was quoted from.`}>
+    <a slot="actions" class="k-btn" href={sheet}>Open in the compare tool →</a>
+  </PageTitle>
+
+  <div class="heads">
+    {
+      heads.map((h) => (
+        <a class="head" href={h.x.href} data-card={h.x.href}>
+          <Thumb pic={h.x.pic} size="l" />
+          <span>
+            <span class="k-lbl">{h.x.maker}</span>
+            <strong>{h.x.name}</strong>
+            <span class="price">{h.price ? `from ${h.price}` : <span class="k-z">no price on record</span>}</span>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  <Section title="What's different" id="different" note="worked out from the values below" />
+  <ul class="said">
+    {summary.map((s) => <li>{s}</li>)}
+  </ul>
+
+  <Section title="Specs" id="specs" link={{ label: "Open in the compare tool →", href: sheet }} />
+  <div class="wrap">
+    <table class="vs">
+      <colgroup><col class="c-k" /><col /><col /></colgroup>
+      <thead>
+        <tr>
+          <th scope="col"><span class="sr">Spec</span></th>
+          <th scope="col"><a class="k-a" href={a.href}>{a.name}</a></th>
+          <th scope="col"><a class="k-a" href={b.href}>{b.name}</a></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp"><th colspan="3" scope="colgroup">Price</th></tr>
+        <tr>
+          <th scope="row">Price, from</th>
+          {
+            [pa, pb].map((p) => (
+              <td>
+                {p ? (
+                  <>
+                    {p.href ? <a class="k-a" href={p.href} rel="noopener nofollow" title={p.quote ? `“${p.quote}”` : undefined}>{p.text}</a> : p.text}
+                    {p.seller && <small> {p.seller}</small>}
+                  </>
+                ) : (
+                  <span class="k-z" title="not on record">·</span>
+                )}
+              </td>
+            ))
+          }
+        </tr>
+      </tbody>
+      {
+        groups.map((g) => (
+          <tbody>
+            <tr class="grp"><th colspan="3" scope="colgroup">{g.title}</th></tr>
+            {g.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                {[r.a, r.b].map((c) => (
+                  <td>
+                    {c ? (
+                      <>
+                        {c.href ? <a class="k-a" href={c.href} rel="noopener nofollow" title={c.quote ? `“${c.quote}”` : undefined}>{c.text}</a> : c.text}
+                        {c.voltage !== undefined && <small> at {c.voltage} V</small>}
+                        {c.disputed && <small class="mk" title="Sources disagree on this figure; the one shown is picked by the site's rule">disputed</small>}
+                        {c.derived && <small class="mk" title={c.note ?? "Worked out from other values"}>derived</small>}
+                      </>
+                    ) : (
+                      <span class="k-z" title="not on record">·</span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        ))
+      }
+    </table>
+  </div>
+  {
+    (marks || derived) && (
+      <p class="foot">
+        {marks && <><b>disputed</b>: sources disagree on the figure; the one shown is the maker's, at the nominal voltage where claims differ by voltage, as on every table here. </>}
+        {derived && <><b>derived</b>: worked out from other values, not quoted. </>}
+        <a href={ABOUT}>How values are sourced →</a>
+      </p>
+    )
+  }
+
+  {
+    related.length > 0 && (
+      <>
+        <Section title={a.kind === "robot" || a.kind === "hand" ? "Parts and fit" : "Where they're used"} id="parts" note="as each record lists them" />
+        <div class="wrap">
+          <table class="vs rel">
+            <colgroup><col class="c-k" /><col /><col /></colgroup>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr">Relation</span></th>
+                <th scope="col">{a.name}</th>
+                <th scope="col">{b.name}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {related.map((r) => (
+                <tr>
+                  <th scope="row">{r.label}</th>
+                  {[r.a, r.b].map((refs) => (
+                    <td>
+                      {refs.length ? (
+                        <ul>
+                          {refs
+                            .filter((x, i, all) => all.findIndex((y) => y.kind === x.kind && y.id === x.id) === i)
+                            .map((x) => (
+                              <li>
+                                <a class="k-a" href={x.url.slice(SITE.url.length)} data-card={x.url.slice(SITE.url.length)}>{x.name}</a>
+                                {x.count && <small> ×{x.count}</small>}
+                                {r.both.has(`${x.kind}:${x.id}`) && <small class="mk">both</small>}
+                              </li>
+                            ))}
+                        </ul>
+                      ) : (
+                        <span class="k-z" title="none on record">·</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )
+  }
+
+  <Section title="More" id="more" />
+  <ul class="links">
+    <li><a href={a.href}>{a.name}: every claim and source →</a></li>
+    <li><a href={b.href}>{b.name}: every claim and source →</a></li>
+    <li><a href={sheet}>Both in the compare tool, with room for two more →</a></li>
+  </ul>
+  {
+    more.length > 0 && (
+      <>
+        <p class="k-lbl other">Other comparisons</p>
+        <ul class="links">
+          {more.map((m) => (
+            <li><a href={m.href}>{shortPair(m.pair)}</a></li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+</Base>
+
+<style>
+  .heads {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 28px;
+    margin-top: 28px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    text-decoration: none;
+    min-width: 0;
+  }
+  .head:hover {
+    border-color: var(--sel);
+  }
+  .head > span:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .head strong {
+    font: 500 16px/22px var(--sans);
+    overflow-wrap: anywhere;
+  }
+  .price {
+    font: 400 13px/20px var(--mono);
+    color: var(--label);
+  }
+  .said {
+    max-width: 68ch;
+    margin: 12px 0 0;
+    padding-left: 18px;
+    font: 400 15px/24px var(--serif);
+  }
+  .said li + li {
+    margin-top: 4px;
+  }
+  .wrap {
+    margin-top: 12px;
+    overflow-x: auto;
+  }
+  .vs {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    font: 400 14px/20px var(--sans);
+  }
+  .vs .c-k {
+    width: 34%;
+  }
+  .vs thead th {
+    padding: 0 12px;
+    background: var(--bar);
+    color: var(--bar-ink);
+    font: 500 12px/28px var(--mono);
+    text-align: left;
+  }
+  .vs thead th a {
+    color: var(--bar-ink);
+    text-decoration: none;
+  }
+  .vs thead th a:hover {
+    color: var(--sel);
+  }
+  .vs .grp th {
+    padding: 14px 12px 4px;
+    font: 500 12px/16px var(--mono);
+    color: var(--label);
+    text-align: left;
+  }
+  .vs tbody tr:not(.grp) > * {
+    padding: 6px 12px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+    text-align: left;
+  }
+  .vs tbody th[scope="row"] {
+    font-weight: 400;
+    color: var(--label);
+  }
+  .vs td {
+    font: 500 14px/20px var(--mono);
+  }
+  .vs td small {
+    font: 400 12px/16px var(--mono);
+    color: var(--label);
+  }
+  .vs td .k-a {
+    text-decoration: none;
+  }
+  .mk {
+    margin-left: 6px;
+    padding: 0 4px;
+    border: 1px solid var(--line);
+    font: 400 11px/16px var(--mono);
+    color: var(--label);
+    white-space: nowrap;
+  }
+  .rel td {
+    font: 400 14px/20px var(--sans);
+  }
+  .rel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rel li + li {
+    margin-top: 2px;
+  }
+  .foot {
+    margin: 10px 0 0;
+    font: 400 12px/18px var(--mono);
+    color: var(--label);
+  }
+  .foot b {
+    font-weight: 500;
+    color: var(--text);
+  }
+  .links {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font: 400 14px/26px var(--mono);
+  }
+  .links a {
+    text-decoration: none;
+  }
+  .links a:hover {
+    color: var(--sel);
+  }
+  .other {
+    margin: 20px 0 0;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  @media (max-width: 640px) {
+    .heads {
+      grid-template-columns: 1fr;
+    }
+    .vs .c-k {
+      width: 30%;
+    }
+    .vs tbody tr:not(.grp) > *,
+    .vs thead th {
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+    .vs td {
+      font-size: 13px;
+    }
+  }
+</style>

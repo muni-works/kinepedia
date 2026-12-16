@@ -23,6 +23,7 @@ import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
 import Papers from "../../../components/product/Papers.astro";
 import Section from "../../../components/kit/Section.astro";
 import Datasheet from "../../../components/kit/Datasheet.astro";
+import VsLinks from "../../../components/product/VsLinks.astro";
 import DataTable from "../../../components/kit/DataTable.astro";
 import PriceHistory from "../../../components/product/PriceHistory.astro";
 import History from "../../../components/product/History.astro";
@@ -219,6 +220,7 @@ const productLd = {
     <PriceHistory kind="driver" id={d.id} rec={d} />
     <LinkPanel title="Downloads" rows={downloads} />
   </Datasheet>
+  <VsLinks kind="driver" id={d.id} />
   {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && <p class="k-lbl">No specs on record yet.</p>}
 
   {
