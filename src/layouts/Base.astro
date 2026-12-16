@@ -1,7 +1,14 @@
 ---
 import { SITE } from "../lib/site";
 import { DISCLOSURE } from "../lib/affiliate";
-import { ABOUT, ACTUATORS, VENDORS, SUPPLIERS, PAPERS, CHANGES, ROBOTS, HANDS, DRIVERS, TELEOP, COMPARE, BUILD, LEARN, GLOSSARY, HOME, FIND_INDEX, partsHref } from "../lib/routes";
+import { ABOUT, ACTUATORS, VENDORS, SUPPLIERS, SUPPLY_MAP, PAPERS, CHANGES, ROBOTS, HANDS, DRIVERS, TELEOP, COMPARE, BUILD, LEARN, GLOSSARY, HOME, FIND_INDEX, partsHref } from "../lib/routes";
+import { actuators as allActuators, parts as allParts, vendors as allVendors } from "../lib/data";
+import { robots as allRobots } from "../lib/robots";
+import { hands as allHands } from "../lib/hands";
+import { drivers as allDrivers } from "../lib/drivers";
+import { teleop as allTeleop } from "../lib/teleop";
+import { papers as allPapers } from "../lib/papers";
+import { suppliers as allSuppliers } from "../lib/suppliers";
 // Styled with Pilot Light (web register): paper ground, IBM Plex, no rounded corners,
 // one orange (--sel) used only for focus rings, sentence case, no needless rules.
 import "@fontsource/ibm-plex-sans/latin-400.css";
@@ -52,20 +59,49 @@ const ogImage = new URL(og.href, Astro.site).href;
 const json = jsonTwin(Astro.url.pathname);
 
 // the site's sections; each page says which one it belongs to
-const SECTIONS = [
-  { key: "actuators", label: "Actuators", href: ACTUATORS },
-  { key: "robots", label: "Robots", href: ROBOTS },
-  { key: "hands", label: "Hands", href: HANDS },
-  { key: "drivers", label: "Drivers", href: DRIVERS },
-  { key: "teleop", label: "Teleop", href: TELEOP },
-  { key: "chips", label: "Chips", href: partsHref("chips") },
-  { key: "sensors", label: "Sensors", href: partsHref("sensors") },
-  { key: "models", label: "Models", href: partsHref("models") },
-  { key: "software", label: "Software", href: partsHref("software") },
-  { key: "vendors", label: "Vendors", href: VENDORS },
+// The masthead: the three lists most visits start from, inline with their counts; every list, grouped,
+// in the "All lists" panel (which is the whole menu on a phone); Learn and Build beside the search.
+const partCount = (k: string) => allParts.filter((p) => p.kind === k).length;
+type Item = { key: string; label: string; href: string; n?: number };
+const PRIMARY: Item[] = [
+  { key: "robots", label: "Robots", href: ROBOTS, n: allRobots.length },
+  { key: "hands", label: "Hands", href: HANDS, n: allHands.length },
+  { key: "actuators", label: "Actuators", href: ACTUATORS, n: allActuators.length },
+];
+const GROUPS: { title: string; items: Item[] }[] = [
+  { title: "Machines", items: [PRIMARY[0], PRIMARY[1], { key: "teleop", label: "Teleop", href: TELEOP, n: allTeleop.length }] },
+  {
+    title: "Components",
+    items: [
+      PRIMARY[2],
+      { key: "drivers", label: "Drivers", href: DRIVERS, n: allDrivers.length },
+      ...["chips", "sensors", "models", "software"].map((k) => ({ key: k, label: k[0].toUpperCase() + k.slice(1), href: partsHref(k), n: partCount(k) })),
+    ],
+  },
+  {
+    title: "Companies",
+    items: [
+      { key: "vendors", label: "Vendors", href: VENDORS, n: allVendors.length },
+      { key: "suppliers", label: "Suppliers", href: SUPPLIERS, n: allSuppliers().length },
+      { key: "supply-map", label: "Supply map", href: SUPPLY_MAP },
+    ],
+  },
+  {
+    title: "Research",
+    items: [
+      { key: "papers", label: "Papers", href: PAPERS, n: allPapers.length },
+      { key: "changes", label: "Changes", href: CHANGES },
+      { key: "compare", label: "Compare", href: COMPARE },
+      { key: "glossary", label: "Glossary", href: GLOSSARY },
+    ],
+  },
+];
+const TOOLS: Item[] = [
   { key: "learn", label: "Learn", href: LEARN },
   { key: "build", label: "Build", href: BUILD },
-].map((s) => ({ ...s, label: t(s.label), on: s.key === section }));
+];
+const cur = (i: Item) => (i.key === section ? (trail.length ? "true" : "page") : undefined);
+const inPanel = GROUPS.some((g) => g.items.some((i) => i.key === section && !PRIMARY.includes(i)));
 const ISSUES = `https://github.com/${SITE.repo}/issues/new`;
 import HoverCard from "../components/HoverCard.astro";
 ---
@@ -100,10 +136,31 @@ import HoverCard from "../components/HoverCard.astro";
   <body>
     <header class="k-mast">
       <a class="k-logo" href={HOME}>{SITE.name}</a>
-      <nav class="k-nav" aria-label="Sections">
-        {SECTIONS.map((s) => <a href={s.href} aria-current={s.on ? (trail.length ? "true" : "page") : undefined}>{s.label}</a>)}
+      <nav class="k-nav" aria-label={t("Sections")}>
+        {PRIMARY.map((i) => <a class="k-nav-top" href={i.href} aria-current={cur(i)}>{t(i.label)}<small>{i.n}</small></a>)}
+        <details class="k-lists" data-on={inPanel ? "" : undefined}>
+          <summary><span class="k-lists-wide">{t("All lists")}</span><span class="k-lists-narrow">{t("Menu")}</span><i aria-hidden="true"></i></summary>
+          <div class="k-lists-panel">
+            {GROUPS.map((g) => (
+              <section>
+                <h2>{t(g.title)}</h2>
+                <ul>
+                  {g.items.map((i) => (
+                    <li><a href={i.href} aria-current={cur(i)}><span>{t(i.label)}</span>{i.n != null && <small>{i.n}</small>}</a></li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+            <section class="k-lists-tools">
+              <h2>{t("Tools")}</h2>
+              <ul>{TOOLS.map((i) => <li><a href={i.href} aria-current={cur(i)}><span>{t(i.label)}</span></a></li>)}</ul>
+            </section>
+          </div>
+        </details>
       </nav>
-      <a class="k-lang" href={other.href} hreflang={other.tag} lang={other.tag} title={other.title}>{other.name}</a>
+      <nav class="k-tools" aria-label={t("Tools")}>
+        {TOOLS.map((i) => <a href={i.href} aria-current={cur(i)}>{t(i.label)}</a>)}
+      </nav>
       <div class="k-find" role="search" data-index={FIND_INDEX}>
         <label>
           <span>{t("Find")}</span>
@@ -122,6 +179,7 @@ import HoverCard from "../components/HoverCard.astro";
         </label>
         <ul id="k-find-list" role="listbox" aria-label="Matches" hidden></ul>
       </div>
+      <a class="k-lang" href={other.href} hreflang={other.tag} lang={other.tag} title={other.title}>{other.name}</a>
     </header>
     <main>
       {trail.length > 0 && (
@@ -347,7 +405,27 @@ import HoverCard from "../components/HoverCard.astro";
         input.select();
       });
     </script>
-  </body>
+      <script>
+      // "All lists" closes on Escape (focus back on its summary), on a click outside it, and when a
+      // link in it is followed (a back-forward visit would otherwise find it open)
+      const lists = document.querySelector<HTMLDetailsElement>(".k-lists");
+      if (lists) {
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && lists.open) {
+            lists.open = false;
+            lists.querySelector("summary")?.focus();
+          }
+        });
+        document.addEventListener("click", (e) => {
+          if (lists.open && !lists.contains(e.target as Node)) lists.open = false;
+        });
+        lists.addEventListener("click", (e) => {
+          if ((e.target as HTMLElement).closest(".k-lists-panel a")) lists.open = false;
+        });
+        addEventListener("pageshow", () => (lists.open = false));
+      }
+    </script>
+</body>
 </html>
 
 <style is:global>

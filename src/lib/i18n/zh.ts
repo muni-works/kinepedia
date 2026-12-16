@@ -45,6 +45,15 @@ export const ZH: Record<string, string> = {
   "Affiliate links": "联盟链接",
   "For AI assistants (MCP, JSON)": "供 AI 助手使用（MCP、JSON）",
   "Papers": "论文",
+  "All lists": "全部列表",
+  Menu: "菜单",
+  Sections: "栏目",
+  Tools: "工具",
+  Machines: "整机",
+  Components: "零部件",
+  Companies: "企业",
+  Research: "研究",
+  "Supply map": "供应链地图",
 
   // ---------- home ----------
   "{n} robots": "{n} 款机器人",
