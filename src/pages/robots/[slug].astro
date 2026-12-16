@@ -19,6 +19,7 @@ import Gallery from "../../components/product/Gallery.astro";
 import LinkPanel from "../../components/product/LinkPanel.astro";
 import PriceHistory from "../../components/product/PriceHistory.astro";
 import GuidesAbout from "../../components/learn/GuidesAbout.astro";
+import Papers from "../../components/product/Papers.astro";
 import Sources from "../../components/product/Sources.astro";
 import History from "../../components/product/History.astro";
 import EditLine from "../../components/product/EditLine.astro";
@@ -340,6 +341,7 @@ const robotLd = {
     )
   }
 
+  <Papers record={`robot:${rec.id}`} name={robot.name} />
   <GuidesAbout path={Astro.url.pathname} />
   <History kind="robot" id={rec.id} />
   <Sources items={sourceList(rec.sources)} />

@@ -16,6 +16,7 @@ import Section from "../../../components/kit/Section.astro";
 import Datasheet from "../../../components/kit/Datasheet.astro";
 import Preview from "../../../components/kit/Preview.astro";
 import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
+import Papers from "../../../components/product/Papers.astro";
 import { datasheet, sourceNumbers } from "../../../lib/kit";
 import { listings, priceBlock, priceOptions, robotDownloads, robotLinks, sourceList, storeLink, STOCK, termFor } from "../../../lib/product";
 import { money } from "../../../lib/price";
@@ -225,6 +226,7 @@ const ld = {
     )
   }
 
+  <Papers record={`teleop:${t.id}`} name={t.model} />
   <GuidesAbout path={Astro.url.pathname} />
   <History kind="teleop" id={t.id} />
   <Sources items={sourceList(t.sources)} />

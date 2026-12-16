@@ -85,3 +85,7 @@ export const GLOSSARY = "/learn/glossary/";
 export const FIND_INDEX = "/find.json";
 /** a part's page: its id is <kind>/<slug> */
 export const partHref = (id: string) => `/${id}/`;
+/** papers on arXiv that name the hardware on the site (lib/papers), newest first */
+export const PAPERS = "/papers/";
+/** the papers page, filtered to the papers naming one record ("robot:unitree/g1") */
+export const papersHref = (key: string) => `${PAPERS}?hw=${encodeURIComponent(key)}`;

@@ -21,6 +21,7 @@ import LinkPanel from "../../../components/product/LinkPanel.astro";
 import Sources from "../../../components/product/Sources.astro";
 import EditLine from "../../../components/product/EditLine.astro";
 import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
+import Papers from "../../../components/product/Papers.astro";
 import Section from "../../../components/kit/Section.astro";
 import Datasheet from "../../../components/kit/Datasheet.astro";
 import DataTable from "../../../components/kit/DataTable.astro";
@@ -295,6 +296,7 @@ const productLd = {
     )
   }
 
+  <Papers record={`hand:${h.id}`} name={handModel(h)} />
   <GuidesAbout path={Astro.url.pathname} />
   <History kind="hand" id={h.id} />
   <Sources items={sourceList(h.sources)} />

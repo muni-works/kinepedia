@@ -1,0 +1,121 @@
+# How scripts/papers.ts names records when it reads paper abstracts (docs/papers.md).
+# Kept here, not in the records, so a paper's spelling never becomes a record's alias.
+
+# More names for a record, matched like "vendor model": anywhere, any case. Record ids with a
+# kind prefix (robot:, actuator:, hand:, driver:, teleop:, part:).
+aliases:
+  robot:unitree/g1: ["Unitree G1 EDU", "G1 EDU", "Unitree G1-EDU", "Unitree-G1", "UnitreeG1", "G1 humanoid"]
+  robot:unitree/h1: ["Unitree-H1", "UnitreeH1"]
+  robot:unitree/go2-air: ["Unitree-Go2", "UnitreeGo2", "Unitree GO2"]
+  robot:unitree/b2: ["Unitree-B2"]
+  robot:boston-dynamics/spot: ["Spot robot", "Spot quadruped", "Boston Dynamics' Spot", "Spot from Boston Dynamics"]
+  robot:anybotics/anymal-d: ["ANYmal D", "ANYmal-D"]
+  robot:franka/franka-research-3: ["Franka FR3", "Franka Research 3", "Franka Emika FR3", "Franka Emika Research 3"]
+  robot:agilex/piper: ["PiPER arm", "Piper arm", "AgileX Piper", "AgileX PiPER"]
+  robot:the-robot-studio/so-101: ["SO-ARM101", "SO101", "SO-101 arm", "LeRobot SO-101", "SO-101"]
+  robot:stanford-university/aloha: ["ALOHA platform", "ALOHA robot", "ALOHA system", "ALOHA bimanual", "bimanual ALOHA"]
+  robot:hello-robot/stretch-3: ["Stretch 3", "Hello Robot Stretch"]
+  robot:booster/t1: ["Booster T1"]
+  robot:kinova/gen3-7-dof: ["Kinova Gen3", "Kinova Gen 3", "Kinova Gen3 7-DoF"]
+  robot:ufactory/xarm-6: ["xArm6", "xArm 6", "UFactory xArm6"]
+  robot:trossen/widowx-250-s: ["WidowX 250", "WidowX-250", "WidowX250", "WidowX 250s"]
+  robot:trossen/viperx-300-s: ["ViperX 300", "ViperX-300", "ViperX300"]
+  part:chips/jetson-agx-orin: ["Jetson Orin AGX", "Orin AGX"]
+  hand:inspire/rh56dfx: ["Inspire hand", "Inspire RH56", "Inspire dexterous hand"]
+  hand:psyonic/ability-hand: ["Ability Hand"]
+  hand:wonik/allegro-hand-v4: ["Allegro Hand", "Allegro hand"]
+
+# Records whose bare model name may be matched without the vendor anywhere in the abstract.
+# Only names no other record or common word uses. Everything else needs its vendor in the text.
+bare:
+  - robot:the-robot-studio/so-101
+  - robot:trossen/widowx-250-s
+  - robot:trossen/viperx-300-s
+  - robot:hello-robot/stretch-3
+  - robot:pal/talos
+  - robot:pal/tiago-pro
+  - robot:robotis/openmanipulator-x
+  - robot:pollen/reachy-2
+  - robot:maxtronics/nao6
+
+# Records never matched by their bare model, even with the vendor present (a common word, or
+# another thing by the same name in robotics papers).
+never_bare:
+  - robot:tesla/optimus
+  - robot:tesla/optimus-2022
+  - robot:tesla/optimus-gen-2
+
+# Kinds of record left out: generic parts and software (ROS, MuJoCo ... are in every paper and say
+# nothing about hardware).
+skip_parts: [software]
+
+# Makers that aren't on Kinepedia yet, for discovery: "<maker> <model>" in an abstract with no
+# record behind it becomes a lead in data/papers/leads.yaml for a person to look at.
+makers:
+  - Fourier
+  - Universal Robots
+  - Franka Emika
+  - KUKA
+  - ABB
+  - FANUC
+  - Yaskawa
+  - Kinova
+  - Rethink Robotics
+  - Clearpath
+  - Agility Robotics
+  - Xiaomi
+  - Toyota
+  - Honda
+  - Kawasaki
+  - Shadow
+  - Allegro
+  - LEAP
+  - Inspire
+  - Galaxea
+  - Realman
+  - RealMan
+  - JAKA
+  - Elephant Robotics
+  - Doosan
+  - Denso
+  - Stäubli
+  - Kepler
+  - Leju
+  - Dexmate
+  - PNDbotics
+  - Agibot
+  - AgiBot
+  - AGIBOT
+  - Fourier Intelligence
+  - Hiwonder
+  - Robotis
+  - ROBOTIS
+  - Interbotix
+  - Trossen
+  - Mobile ALOHA
+  - Berkeley Humanoid
+  - Tiangong
+  - X-Humanoid
+  - Engine AI
+  - EngineAI
+  - Deep Robotics
+  - DEEP Robotics
+  - Unitree
+  - Booster
+  - AgileX
+  - Galbot
+  - LimX
+  - UBTECH
+  - Apptronik
+  - Figure
+
+# Phrases that name something else: a record's name inside one of these isn't the record.
+exclude:
+  - AgileX ALOHA
+  - Mobile ALOHA
+  - ALOHA[- ]style
+  - ALOHA 2
+  - ALOHA2
+  - TUM RGB-D fr3
+  - Go2[- ]?W(?:heeled)?\b
+  - Unitree Go2 Wheeled

@@ -13,7 +13,7 @@ import { GUIDES } from "../lib/guides";
 import { published } from "../lib/topics";
 import { TERMS } from "../lib/glossary";
 import { suppliers } from "../lib/suppliers";
-import { SUPPLIERS, supplierHref } from "../lib/routes";
+import { SUPPLIERS, supplierHref, PAPERS } from "../lib/routes";
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
@@ -21,6 +21,7 @@ export const GET: APIRoute = ({ site }) => {
     "/actuators/",
     "/vendors/",
     SUPPLIERS,
+    PAPERS,
     "/robots/",
     SUPPLY_MAP,
     "/hands/",
