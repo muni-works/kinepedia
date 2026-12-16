@@ -115,7 +115,7 @@ const charts = series.map(chart);
               {c.points.map((p) => (
                 <button
                   type="button"
-                  aria-label={`${p.price} · ${p.date} · ${p.swap ? t("lowest listing now {store}", { store: p.store }) : p.store}`}
+                  aria-label={t("{price} from {date}, {store}", { price: p.price, date: p.date, store: p.swap ? t("lowest listing now {store}", { store: p.store }) : p.store })}
                   class:list={["pt", { latest: p.latest }]}
                   style={`left:${p.left}%;top:${p.top}%`}
                   data-price={p.price}

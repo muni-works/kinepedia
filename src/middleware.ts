@@ -14,7 +14,10 @@ const als = (g.__kinepediaLang ??= new AsyncLocalStorage<Lang>());
 const PAGE = /^(\/(?:[^"?#]*\/)?)([?#][^"]*)?$/;
 
 export const localizeLinks = (html: string) =>
-  html.replace(/<a\b[^>]*>/g, (tag) => {
+  html
+    // a clickable element that isn't a link (the home page's drawing) names its page in data-href
+    .replace(/\sdata-href="([^"]*)"/g, (attr, href: string) => (hasZh(href) && langOf(href) === "en" ? ` data-href="${zhPath(href)}"` : attr))
+    .replace(/<a\b[^>]*>/g, (tag) => {
     if (/\shreflang=/.test(tag)) return tag;
     return tag.replace(/\shref="([^"]*)"/, (attr, href: string) => {
       const m = PAGE.exec(href);
