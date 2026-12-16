@@ -5,6 +5,7 @@ import { teleop } from "../lib/teleop";
 import { robotHref, actuatorHref, handHref, driverHref, guideHref, topicHref, vendorHref, termHref, partHref, partsHref, teleopHref, TELEOP, BUILD, SUPPLY_MAP } from "../lib/routes";
 import { PART_KINDS } from "../lib/parts";
 import { DISCLOSURE } from "../lib/affiliate";
+import { AI_PAGE } from "../lib/ai";
 // The sitemap, built from the same data the pages are: every section, vendor, actuator,
 // robot, part, guide and generated list.
 import type { APIRoute } from "astro";
@@ -37,6 +38,7 @@ export const GET: APIRoute = ({ site }) => {
     "/learn/",
     "/learn/glossary/",
     DISCLOSURE,
+    AI_PAGE,
     ...GUIDES.map((g) => guideHref(g.slug)),
     ...TERMS.map((t) => termHref(t.slug)),
     ...published.map((t) => topicHref(t.slug)),

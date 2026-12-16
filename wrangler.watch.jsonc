@@ -1,5 +1,6 @@
 // Kinepedia with watch alerts: the same static assets as wrangler.jsonc, plus the alerts Worker
-// (worker/index.ts) on /api/*, its D1 database, the email binding and a daily cron. This is what
+// (worker/index.ts) on /api/*, its D1 database, the email binding and a daily cron, and the
+// read-only MCP server (worker/mcp.ts, docs/mcp.md) on /mcp. This is what
 // the deploy workflow deploys (since 2026-12-10), with DRY_RUN on: emails are logged, not sent.
 // See docs/alerts.md. Locally:
 //   npm run build && npx wrangler@4.86.0 dev --local -c wrangler.watch.jsonc --test-scheduled
@@ -13,7 +14,7 @@
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page",
     // every other address is a static file, served without running the Worker
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/mcp", "/mcp/"]
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "kinepedia-alerts", "database_id": "1fa2ae13-e626-48cf-8da3-239ce2f5fe93" }

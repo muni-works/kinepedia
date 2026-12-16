@@ -31,6 +31,7 @@ import {
   type Mail,
   type Site,
 } from "./core";
+import { handleMcp } from "./mcp";
 
 export interface Env {
   ASSETS: Fetcher;
@@ -372,6 +373,15 @@ export const run = async (env: Env, at = new Date()) => {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // the MCP server (worker/mcp.ts): read-only, over the static JSON
+    if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
+      try {
+        return await handleMcp(req, env.ASSETS);
+      } catch (e) {
+        console.error("mcp:", e instanceof Error ? (e.stack ?? e.message) : e);
+        return json({ jsonrpc: "2.0", error: { code: -32603, message: "Internal error" }, id: null }, 500);
+      }
+    }
     try {
       if (url.pathname === "/api/watch" && req.method === "POST") return await signup(req, env);
       if (url.pathname === "/api/confirm" && (req.method === "GET" || req.method === "POST")) return await confirm(req, env, url);
