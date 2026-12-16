@@ -14,6 +14,7 @@ import { graphOf, type Grade } from "./graph";
 import { places, type Place } from "./places";
 import { robots } from "./robots";
 import { robotHref } from "./routes";
+import { t } from "./i18n";
 
 export type RobotRef = { id: string; name: string; href: string };
 /** one robot's tie to one place: built there, or supplied from an org there */
@@ -257,7 +258,7 @@ export const supplyWorld = (): SupplyWorld => {
   const lats = cities.map((c) => c.lat);
   const north = Math.min(80, Math.ceil((Math.max(...lats, 50) + 14) / 5) * 5);
   const south = Math.max(-58, Math.floor((Math.min(...lats, 10) - 14) / 5) * 5);
-  const world = view(cities, { west: -180, east: 180, north, south }, 720, land.world as Ring[], 1, 14, b && { box: b, label: "East China" });
+  const world = view(cities, { west: -180, east: 180, north, south }, 720, land.world as Ring[], 1, 14, b && { box: b, label: t("East China") });
   if (b) world.inset = { x: (b.west + 180) * 2, y: (north - b.north) * 2, w: (b.east - b.west) * 2, h: (b.north - b.south) * 2 };
 
   const robotsOn = new Map(cities.flatMap((c) => c.robots).map((r) => [r.id, r] as const));

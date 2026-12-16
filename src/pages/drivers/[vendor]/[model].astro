@@ -26,6 +26,8 @@ import Datasheet from "../../../components/kit/Datasheet.astro";
 import DataTable from "../../../components/kit/DataTable.astro";
 import PriceHistory from "../../../components/product/PriceHistory.astro";
 import History from "../../../components/product/History.astro";
+import { t } from "../../../lib/i18n";
+import { vendorLocal } from "../../../lib/names";
 
 export function getStaticPaths() {
   return drivers.map((d) => {
@@ -72,7 +74,8 @@ const n = (key?: string) => {
   const x = key ? numbers.get(key) : undefined;
   return x ? { source: x, sourceHref: `#source-${x}` } : {};
 };
-const list = (label: string, x: { source: string } | undefined, words: string[]) => (x && words.length ? [{ label, value: words.join(", "), ...n(x.source) }] : []);
+// the words are ours (lib/drivers), so they're shown in the page's edition; bus names are names
+const list = (label: string, x: { source: string } | undefined, words: string[]) => (x && words.length ? [{ label, value: words.map((w) => t(w)).join(", "), ...n(x.source) }] : []);
 const build: SheetGroup = {
   title: "Interfaces and control",
   rows: [
@@ -87,7 +90,7 @@ const sheet = [...datasheet(d, { specs: DRIVER_SPECS, groups: DRIVER_SPEC_GROUPS
 const sellers = listings(d).map((l) => ({
   title: l.seller,
   href: l.url,
-  meta: [l.kind, l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  meta: [t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
   source: l.n,
   sponsored: l.sponsored,
@@ -95,7 +98,7 @@ const sellers = listings(d).map((l) => ({
 const downloads = robotDownloads(asRecord);
 const runs = drivesOf(d);
 // the actuators whose own records name this driver, built in or as the drive their maker names
-const inActuators = actuatorsWithDriver(d.id).map((a) => ({ name: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`, href: actuatorHref(a.id), how: a.driver!.integrated ? "built in" : "named by maker", quote: a.driver!.quote }));
+const inActuators = actuatorsWithDriver(d.id).map((a) => ({ name: `${shortVendor(a.vendor)} ${a.model}${a.variant ? ` ${a.variant}` : ""}`, href: actuatorHref(a.id), how: t(a.driver!.integrated ? "built in" : "named by maker"), quote: a.driver!.quote }));
 const WHAT: Record<string, string> = { actuator: "actuator", robot: "robot", hand: "hand" };
 
 // drivers of the same kind nearest in dollar price, this one picked
@@ -149,11 +152,11 @@ const productLd = {
 };
 ---
 
-<Base section="drivers" edit={path} crumbs={[{ label: "Drivers", href: DRIVERS }, { label: vendorName, href: vendorHref(slug) }, driverModel(d)]} title={`${name}: specs, price and what it drives`} description={summary}>
+<Base section="drivers" edit={path} crumbs={[{ label: t("Drivers"), href: DRIVERS }, { label: vendorLocal(slug, vendorName), href: vendorHref(slug) }, driverModel(d)]} title={t("{name}: specs, price and what it drives", { name })} description={summary}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(productLd)} />
 
   <ProductTop
-    vendor={{ name: d.vendor, href: vendorHref(slug) }}
+    vendor={{ name: vendorLocal(slug, d.vendor), href: vendorHref(slug) }}
     title={d.model}
     variant={d.variant}
     chips={chips}
@@ -174,12 +177,12 @@ const productLd = {
     {
       runs.length > 0 && (
         <div class="k-panel" id="drives">
-          <div class="k-bar">Drives</div>
+          <div class="k-bar">{t("Drives")}</div>
           {runs.map((r) => {
             const s = numbers.get(r.source);
             return (
               <div class="k-dr">
-                <span>{r.what ? WHAT[r.what] : <span class="k-z">·</span>}</span>
+                <span>{r.what ? t(WHAT[r.what]) : <span class="k-z">·</span>}</span>
                 <span class="k-dv">
                   {r.href ? (
                     <a class="k-a" href={r.href} data-card={r.href} style="text-decoration: none">
@@ -190,7 +193,7 @@ const productLd = {
                   )}
                   {s && (
                     <sup>
-                      <a href={`#source-${s}`} aria-label={`source ${s}`} title={`“${r.quote}”`}>{s}</a>
+                      <a href={`#source-${s}`} aria-label={t("source {n}", { n: s })} title={`“${r.quote}”`}>{s}</a>
                     </sup>
                   )}
                 </span>
@@ -203,7 +206,7 @@ const productLd = {
     {
       inActuators.length > 0 && (
         <div class="k-panel" id="actuators">
-          <div class="k-bar">In actuators</div>
+          <div class="k-bar">{t("In actuators")}</div>
           {inActuators.map((x) => (
             <div class="k-dr">
               <span>
@@ -219,12 +222,12 @@ const productLd = {
     <PriceHistory kind="driver" id={d.id} rec={d} />
     <LinkPanel title="Downloads" rows={downloads} />
   </Datasheet>
-  {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && <p class="k-lbl">No specs on record yet.</p>}
+  {sheet.length === 0 && sellers.length === 0 && downloads.length === 0 && <p class="k-lbl">{t("No specs on record yet.")}</p>}
 
   {
     nearRows.length > 1 && (
       <>
-        <Section title="Nearest in price" id="nearest-in-price" note={`${DRIVER_KIND_LABEL[d.kind]}s`} link={{ label: "Compare these →", href: compareDriversHref(near.slice(0, 4).map((x) => x.id)) }} />
+        <Section title="Nearest in price" id="nearest-in-price" note={t(`${DRIVER_KIND_LABEL[d.kind]}s`)} link={{ label: "Compare these →", href: compareDriversHref(near.slice(0, 4).map((x) => x.id)) }} />
         <div class="table">
           <DataTable
             id="nearest"

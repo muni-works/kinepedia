@@ -8,6 +8,7 @@ import { actuators as actuatorRecords, robotRecords, vendorSlug, type RobotRecor
 import { partById } from "./parts";
 import { places } from "./places";
 import { actuatorHref, partHref, vendorHref } from "./routes";
+import { isZh, list, t } from "./i18n";
 
 export type GraphSource = { title: string; url: string; page?: string; type: "maker" | "filing"; extraction?: "text" | "image"; published?: string; retrieved: string };
 export type GraphNode = {
@@ -93,10 +94,10 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
   // "the G1 and H1 series": the models a series edge names, as their records call them
   const seriesText = (ids: string[]) => {
     const names = ids.map((id) => robotRecords.find((r) => r.id === id)?.model ?? id).sort();
-    return `the ${names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0]} series`;
+    return t("the {names} series", { names: list(names) });
   };
   const scopeText = (e: GraphEdge) =>
-    e.scope === "model" ? undefined : e.scope === "series" ? seriesText(e.series ?? [rec.id]) : e.scope === "line" ? `all ${vendorName} ${rec.type.replace("_", " ")}s` : `${vendorName}, all products`;
+    e.scope === "model" ? undefined : e.scope === "series" ? seriesText(e.series ?? [rec.id]) : e.scope === "line" ? (isZh() ? t("{vendor}, all {type}", { vendor: vendorName, type: t(`${rec.type.replace("_", " ")}s`) }) : `all ${vendorName} ${rec.type.replace("_", " ")}s`) : t("{vendor}, all products", { vendor: vendorName });
   // every row quoted, each with where it is: "… (p. 8-1-1-138) / 2024: … (p. 8-1-1-138)"
   const quoteText = (e: GraphEdge) =>
     [{ period: undefined, at: [e.at, e.column && `column “${e.column}”`].filter(Boolean).join(", "), quote: e.quote }, ...(e.more ?? [])]
@@ -161,7 +162,7 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
     ? {
         ...(own ? row(own) : { design: [], supply: [] }),
         id: "actuators",
-        name: "Joint actuators",
+        name: t("Joint actuators"),
         is: rec.actuators.map((x) => {
           const n = recordSources.indexOf(x.source) + 1;
           return { name: x.label, href: x.actuator ? actuatorHref(x.actuator) : undefined, says: x.where ?? "", grade: (rec.sources[x.source]?.type === "vendor" ? "stated" : "reported") as Grade, ref: String(n), refHref: `#source-${n}`, quote: x.quote };
@@ -173,7 +174,7 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
     const top = rows.filter((r) => !r.within || !rows.some((x) => x.id === r.within));
     return top.flatMap((r) => [r, ...rows.filter((x) => x.within === r.id)]);
   };
-  const groups = GROUPS.map(({ key, label }) => ({ label, rows: nest([...(key === "joints" && actuators ? [actuators] : []), ...components.filter((n) => n.group === key && !(actuators && n.id === "actuators")).map(row)]) })).filter((x) => x.rows.length);
+  const groups = GROUPS.map(({ key, label }) => ({ label: t(label), rows: nest([...(key === "joints" && actuators ? [actuators] : []), ...components.filter((n) => n.group === key && !(actuators && n.id === "actuators")).map(row)]) })).filter((x) => x.rows.length);
 
   const built = g.edges
     .filter((e) => e.relation === "made_at")
@@ -194,7 +195,7 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
     letter: letters.get(k)!,
     title: s.title,
     href: s.page ?? s.url,
-    meta: [s.type === "filing" ? "filing" : "maker", s.published && `published ${s.published}`, `read ${s.retrieved}`].filter(Boolean).join(" · "),
+    meta: [t(s.type === "filing" ? "filing" : "maker"), s.published && t("published {date}", { date: s.published }), t("read {date}", { date: s.retrieved })].filter(Boolean).join(" · "),
   }));
 
   // ---- the figure: who (left) → specific part → part (middle) → the robot (right). A part within
@@ -289,7 +290,7 @@ export const graphView = (rec: RobotRecord, vendorName: string): GraphView | nul
       // a part with a named seller needs no stub
       if (g.edges.some((x) => x.from === e.from && x.relation === "supplied_by") || named(node.get(e.from)?.parts ?? []).length) continue;
       const id = `unnamed-${e.from}`;
-      if (!left.has(id)) left.set(id, { id, label: "bought, seller not named", to: [] });
+      if (!left.has(id)) left.set(id, { id, label: t("bought, seller not named"), to: [] });
       join(left.get(id)!, e.from, grade);
       continue;
     }

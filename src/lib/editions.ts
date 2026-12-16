@@ -13,7 +13,20 @@ export const LANG_NAME: Record<Lang, string> = { en: "English", zh: "中文" };
 export const ZH_PREFIX = "/zh";
 
 // the English pages that have a zh copy; the rest fall back to English, marked "EN" on zh pages
-const ZH_PAGES = [/^\/$/, /^\/robots\/$/, /^\/robots\/[^/]+\/$/, /^\/hands\/[^/]+\/[^/]+\/$/, /^\/actuators\/[^/]+\/[^/]+\/$/];
+const ZH_PAGES = [
+  /^\/$/,
+  /^\/robots\/$/,
+  /^\/robots\/[^/]+\/$/,
+  /^\/hands\/[^/]+\/[^/]+\/$/,
+  /^\/actuators\/[^/]+\/[^/]+\/$/,
+  // parts: the four tables and their pages (the kinds spelled out, so /learn/x/ and the rest aren't claimed)
+  /^\/(chips|sensors|models|software)\/([^/]+\/)?$/,
+  // companies and the supply chain
+  /^\/(vendors|suppliers)\/([^/]+\/)?$/,
+  /^\/supply-map\/$/,
+  // drivers and teleop: the tables and each device
+  /^\/(drivers|teleop)\/([^/]+\/[^/]+\/)?$/,
+];
 
 /** the edition a site path belongs to */
 export const langOf = (path: string): Lang => (path === ZH_PREFIX || path.startsWith(`${ZH_PREFIX}/`) ? "zh" : "en");

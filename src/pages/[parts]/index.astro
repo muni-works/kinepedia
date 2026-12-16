@@ -9,6 +9,7 @@ import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
 import { PART_KINDS, PART_COLUMNS, PART_FACETS, PART_SORT, PART_SORTS, partRows } from "../../lib/parts";
+import { t } from "../../lib/i18n";
 
 export function getStaticPaths() {
   return PART_KINDS.map((k) => ({ params: { parts: k.kind }, props: { k } }));
@@ -17,7 +18,7 @@ const { k } = Astro.props as { k: (typeof PART_KINDS)[number] };
 const rows = partRows(k.kind);
 ---
 
-<Base section={k.kind} edit={`data/parts/${k.kind}`} title={`${k.title} in robots, with sources`} description={k.lede}>
+<Base section={k.kind} edit={`data/parts/${k.kind}`} title={t(`${k.title} in robots, with sources`)} description={t(k.lede)}>
   <PageTitle title={k.title} lede={k.lede} />
 
   <div class="tp-filters">

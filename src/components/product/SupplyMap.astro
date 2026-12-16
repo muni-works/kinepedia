@@ -7,6 +7,7 @@
 import { supplyMap } from "../../lib/supplymap";
 import { GRADE_LABEL } from "../../lib/graph";
 import { SUPPLY_MAP } from "../../lib/routes";
+import { t, tr } from "../../lib/i18n";
 
 interface Props {
   robot: string;
@@ -15,18 +16,19 @@ interface Props {
 const { robot, name } = Astro.props;
 const map = supplyMap(robot);
 const R = 5;
+const GL = tr(GRADE_LABEL);
 ---
 
 {
   map && (
     <section class="k-panel smap">
       <div class="k-bar">
-        Where it's built and sourced
-        <span class="k-bar-note">suppliers with a place on record</span>
+        {t("Where it's built and sourced")}
+        <span class="k-bar-note">{t("suppliers with a place on record")}</span>
       </div>
       <div class="smap-body">
         <div class="smap-map">
-          <svg viewBox={`0 0 ${map.w} ${map.h}`} role="img" aria-label={`Map of ${map.region}: where the ${name} is built and where its named suppliers are. The list beside says the same.`}>
+          <svg viewBox={`0 0 ${map.w} ${map.h}`} role="img" aria-label={t("Map of {region}: where the {name} is built and where its named suppliers are. The list beside says the same.", { region: map.region, name })}>
             <path class="land" d={map.land} />
             <g class="links">
               {map.links.map((l) => (
@@ -49,10 +51,10 @@ const R = 5;
         <ul class="smap-list">
           {map.sites.map((s) => (
             <li data-site={s.id}>
-              <span class="k-lbl place">{s.place}{s.built && " · built here"}</span>
+              <span class="k-lbl place">{s.place}{s.built && ` · ${t("built here")}`}</span>
               {s.items.map((i) => (
-                <p title={GRADE_LABEL[i.grade]}>
-                  <i class:list={["g", i.grade]} aria-label={GRADE_LABEL[i.grade]} />
+                <p title={GL[i.grade]}>
+                  <i class:list={["g", i.grade]} aria-label={GL[i.grade]} />
                   <span>
                     <b lang={i.gloss ? "zh" : undefined}>{i.gloss ?? i.name}</b>
                     <small>{i.says}</small>
@@ -64,10 +66,10 @@ const R = 5;
         </ul>
       </div>
       <p class="key k-lbl">
-        <span><svg class="mk" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" /></svg> built here</span>
-        <span><svg class="mk" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" /></svg> a supplier's city</span>
-        <span>filled: stated by the maker · hollow: documented in a filing</span>
-        <a href={SUPPLY_MAP}>Every robot on one map</a>
+        <span><svg class="mk" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" /></svg> {t("built here")}</span>
+        <span><svg class="mk" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" /></svg> {t("a supplier's city")}</span>
+        <span>{t("filled: stated by the maker · hollow: documented in a filing")}</span>
+        <a href={SUPPLY_MAP}>{t("Every robot on one map")}</a>
       </p>
     </section>
   )

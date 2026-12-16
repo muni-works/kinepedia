@@ -12,12 +12,13 @@ import UrlFilters from "../../components/tables/UrlFilters.astro";
 import TableChart from "../../components/tables/TableChart.astro";
 import { drivers } from "../../lib/drivers";
 import { DRIVER_COLUMNS, DRIVER_FACETS, DRIVER_METRICS, DRIVER_SORT, DRIVER_SORTS, driverPoints, driverRows, driverTiles } from "../../lib/tables";
+import { t } from "../../lib/i18n";
 
 const rows = driverRows();
 const ranges = DRIVER_FACETS.filter((f) => f.kind === "range").map((f) => f.key);
 ---
 
-<Base section="drivers" crumbs={["Drivers"]} title="Motor drivers" description={`${drivers.length} motor drivers, from open-source FOC boards to industrial servo drives: voltage, continuous and peak current, buses, control loops, price and the actuators and robots they run, each with a source.`}>
+<Base section="drivers" crumbs={[t("Drivers")]} title={t("Motor drivers")} description={t("{n} motor drivers, from open-source FOC boards to industrial servo drives: voltage, continuous and peak current, buses, control loops, price and the actuators and robots they run, each with a source.", { n: drivers.length })}>
   <PageTitle title="Motor drivers" lede="The boards and drives between a robot's computer and its motors: open-source FOC boards and industrial servo drives, with their voltage, current, buses, loop rates, price and what they run." />
 
   <div class="tp-filters">
@@ -33,7 +34,7 @@ const ranges = DRIVER_FACETS.filter((f) => f.kind === "range").map((f) => f.key)
     <DataTable id="drivers" label="Motor drivers" compare columns={DRIVER_COLUMNS} rows={rows} sort={DRIVER_SORT} />
     <CompareTray for="drivers" kind="driver" />
   </div>
-  <p class="k-lbl tp-note">Currents are per axis and as each source states them: some makers give A rms, others A peak, so hover a value for its unit before comparing two. Drivers built into an actuator are on the actuator's page, not here.</p>
+  <p class="k-lbl tp-note">{t("Currents are per axis and as each source states them: some makers give A rms, others A peak, so hover a value for its unit before comparing two. Drivers built into an actuator are on the actuator's page, not here.")}</p>
   <GuidesAbout path={Astro.url.pathname} />
 </Base>
 

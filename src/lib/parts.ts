@@ -6,6 +6,7 @@ import { robots } from "./robots";
 import { partHref, robotHref } from "./routes";
 import type { Column, Facet, Row, SortOption } from "./kit";
 import { partPic, type Pic } from "./pics";
+import { t } from "./i18n";
 
 export const PART_KINDS: { kind: PartKind; title: string; one: string; lede: string }[] = [
   { kind: "chips", title: "Chips", one: "chip", lede: "A robot's chips are its computers: the processors, GPU modules and microcontrollers that run its software and control its joints. Here's each one makers name, and the robots that carry it." },
@@ -54,7 +55,7 @@ const rowOf = (id: string, name: string, maker: string | undefined, uses: Use[],
   const links = [...byRobot.values()].sort((a, b) => a.text.localeCompare(b.text));
   // a part in many robots lists the first few; the rest are on its own page
   const MAX = 6;
-  const shown = href && links.length > MAX ? [...links.slice(0, MAX), { text: `${links.length - MAX} more`, href: `${href}#used-in`, title: links.slice(MAX).map((l) => l.text).join(", ") }] : links;
+  const shown = href && links.length > MAX ? [...links.slice(0, MAX), { text: t("{n} more", { n: links.length - MAX }), href: `${href}#used-in`, title: links.slice(MAX).map((l) => l.text).join(", ") }] : links;
   return {
     id,
     name,

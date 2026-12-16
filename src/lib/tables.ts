@@ -16,6 +16,8 @@ import { roundText } from "./round";
 import { INTERFACES } from "./specs";
 import { actuatorHref, driverHref, handHref, robotHref, vendorHref } from "./routes";
 import { teleopOf } from "./teleop";
+import { isZh, t } from "./i18n";
+import { nameZh } from "./names";
 import { actuatorTile, robotTile, type Column, type Row, type Facet, type SortOption, type ActuatorTile, type RobotTile } from "./kit";
 
 const num = (v: number | undefined | null) => (v === undefined || v === null ? null : roundText(v));
@@ -442,7 +444,7 @@ export const driverRows = (items = drivers): Row[] =>
         loop: num(v("current_loop_khz")),
         mass: num(v("mass_g")),
         bus: buses.length ? { chips: buses } : null,
-        open: open,
+        open: open ? t(open) : open,
       },
       data: {
         name: `${d.vendor} ${vendor} ${model} ${(d.aliases ?? []).join(" ")}`.toLowerCase(),
@@ -487,7 +489,7 @@ export const driverTiles = (items: Driver[] = drivers): Record<string, RobotTile
       const peak = v("peak_current_a");
       const cont = v("continuous_current_a");
       const mass = v("mass_g");
-      const meta = [volt && `${volt} V`, cont ? `${roundText(cont)} A cont.` : peak && `${roundText(peak)} A peak`, mass && `${roundText(mass)} g`].filter(Boolean).join(" · ");
+      const meta = [volt && `${volt} V`, cont ? t("{n} A cont.", { n: roundText(cont) }) : peak && t("{n} A peak", { n: roundText(peak) }), mass && `${roundText(mass)} g`].filter(Boolean).join(" · ");
       return [d.id, { name: driverName(d), href: driverHref(d.id), photo: driverPhoto(d.id)?.src ?? null, price: price ? money(price.amount, price.currency) : null, meta }];
     }),
   );
@@ -540,11 +542,13 @@ export const vendorRows = (): Row[] =>
     const from = usd.length ? Math.min(...usd) : undefined;
     const makes = [items.length && "actuators", made && "robots", handsMade && "hands", driversMade && "drivers", teleopOf(v.slug).length && "teleop"].filter((x): x is string => !!x);
     const name = englishName(v.name);
+    // a zh page shows the Chinese name on record first, and finds the vendor by it
+    const zh = isZh() ? nameZh(v.slug) : undefined;
     return {
       id: v.slug,
       name,
       cells: {
-        name: { text: name, href: vendorHref(v.slug) },
+        name: { text: zh ? `${zh} ${name}` : name, href: vendorHref(v.slug) },
         makes: makes.length ? { chips: makes } : null,
         based: based ?? null,
         since: year ?? null,
@@ -553,7 +557,7 @@ export const vendorRows = (): Row[] =>
         price: from !== undefined ? money(from, "USD") : null,
       },
       data: {
-        name: `${v.name} ${v.slug}`.toLowerCase(),
+        name: `${zh ? `${zh} ` : ""}${v.name} ${v.slug}`.toLowerCase(),
         makes: makes.join("|"),
         country,
         since: year ? Number(year) : undefined,

@@ -10,27 +10,39 @@ import { suppliers, CATEGORIES, type Supplier, type Supply } from "../../lib/sup
 import { GRADE_LABEL } from "../../lib/graph";
 import { vendors } from "../../lib/data";
 import { SUPPLIERS, vendorHref } from "../../lib/routes";
+import { isZh, list, t, tr } from "../../lib/i18n";
 
 export function getStaticPaths() {
   return suppliers().map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: Supplier };
-const label = new Map(CATEGORIES.map((c) => [c.key, c.label]));
+const label = new Map(CATEGORIES.map((c) => [c.key, t(c.label)]));
+const GL = tr(GRADE_LABEL);
 const vendorName = s.vendor ? vendors.find((v) => v.slug === s.vendor)?.name : undefined;
 const title = s.native ?? s.name;
 // the line under the title: our gloss of the native name, and other names its sources print
 const also = [s.native && s.gloss, ...s.aka.filter((n) => n !== s.gloss), s.native && s.name !== s.gloss ? s.name : undefined].filter(Boolean) as string[];
 const byRobot = [...new Map(s.supplies.map((x) => [x.robot, s.supplies.filter((y) => y.robot === x.robot)])).values()];
-const ROLE_WORD: Record<Supply["role"], string> = { designs: "designs", supplies: "supplies", processes: "processes", makes: "makes" };
+const ROLE_WORD: Record<Supply["role"], string> = tr({ designs: "designs", supplies: "supplies", processes: "processes", makes: "makes" });
 const robotWord = (n: number) => `${n} robot${n === 1 ? "" : "s"}`;
 const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0]);
 const parts = s.categories.filter((c) => c !== "other").map((c) => label.get(c)!.toLowerCase());
-const lede = `Supplies ${robotWord(s.robots.length)} on file${parts.length ? `: ${and(parts)} parts` : ""}${s.categories.includes("other") ? `${parts.length ? ", and" : ":"} parts its source doesn't name` : ""}.`;
+const unnamed = s.categories.includes("other");
+const lede = isZh()
+  ? `为已收录的 ${s.robots.length} 款机器人供货${parts.length ? `：${list(parts)}零部件` : ""}${unnamed ? `${parts.length ? "，以及" : "："}来源未指明的零部件` : ""}。`
+  : `Supplies ${robotWord(s.robots.length)} on file${parts.length ? `: ${and(parts)} parts` : ""}${unnamed ? `${parts.length ? ", and" : ":"} parts its source doesn't name` : ""}.`;
+const robotNames = byRobot.map((r) => r[0].robotName);
 ---
 
-<Base section="vendors" edit="data/graph" crumbs={[{ label: "Suppliers", href: SUPPLIERS }, s.name]} title={`${s.name}: supplier to ${byRobot.length > 3 ? `${byRobot.length} robots` : byRobot.map((r) => r[0].robotName).join(", ")}`} description={`What ${s.name} supplies to ${byRobot.map((r) => r[0].robotName).join(", ")}, each line quoted from its source and graded.`}>
-  <PageTitle title={title} lede={lede}>
-    {s.vendor && <a slot="actions" class="k-btn" href={vendorHref(s.vendor)}>{vendorName ?? s.name} vendor page →</a>}
+<Base
+  section="vendors"
+  edit="data/graph"
+  crumbs={[{ label: t("Suppliers"), href: SUPPLIERS }, isZh() ? title : s.name]}
+  title={isZh() ? `${title}：${byRobot.length > 3 ? `${byRobot.length} 款机器人的供应商` : `${robotNames.join("、")} 的供应商`}` : `${s.name}: supplier to ${byRobot.length > 3 ? `${byRobot.length} robots` : robotNames.join(", ")}`}
+  description={isZh() ? `${title}为 ${robotNames.join("、")} 供应的零部件，每一条都引自来源并分级。` : `What ${s.name} supplies to ${robotNames.join(", ")}, each line quoted from its source and graded.`}
+>
+  <PageTitle name title={title} lede={lede}>
+    {s.vendor && <a slot="actions" class="k-btn" href={vendorHref(s.vendor)}>{t("{name} vendor page →", { name: vendorName ?? s.name })}</a>}
   </PageTitle>
   {also.length > 0 && <p class="also k-lbl" lang="en">{also.join(" · ")}</p>}
 
@@ -42,7 +54,7 @@ const lede = `Supplies ${robotWord(s.robots.length)} on file${parts.length ? `: 
         { label: "Where", value: s.place?.text ?? null, href: s.place?.url },
       ]}
     />
-    {s.place && <p class="k-lbl place">Where: “<span lang="zh">{s.place.quote}</span>” <a class="k-a" href={s.place.url} rel="noopener nofollow">{new URL(s.place.url).hostname.replace(/^www\./, "")}</a></p>}
+    {s.place && <p class="k-lbl place">{t("Where:")} “<span lang="zh">{s.place.quote}</span>” <a class="k-a" href={s.place.url} rel="noopener nofollow">{new URL(s.place.url).hostname.replace(/^www\./, "")}</a></p>}
   </div>
 
   <Section title="Supplies" id="supplies" note="by robot, as each source says it" quotes="supply-rows" />
@@ -52,24 +64,24 @@ const lede = `Supplies ${robotWord(s.robots.length)} on file${parts.length ? `: 
         <section class="k-panel">
           <div class="k-bar">
             <a href={xs[0].robotHref}>{xs[0].robotName}</a>
-            <a class="k-bar-note" href={`${xs[0].robotHref}#supply-chain`}>supply chain →</a>
+            <a class="k-bar-note" href={`${xs[0].robotHref}#supply-chain`}>{t("supply chain →")}</a>
           </div>
           {xs.map((x) => (
             <div class="r">
               <div class="what">
                 <span class="k-lbl">{label.get(x.category)}</span>
-                <b>{x.part ? x.partHref ? <a class="k-a" href={x.partHref}>{x.part}</a> : x.part : <span class="k-z" title="the source names no part">·</span>}</b>
+                <b>{x.part ? x.partHref ? <a class="k-a" href={x.partHref}>{x.part}</a> : x.part : <span class="k-z" title={t("the source names no part")}>·</span>}</b>
               </div>
               <p class="e" data-quote-row>
-                <i class:list={["g", x.grade]} aria-label={GRADE_LABEL[x.grade]} />
+                <i class:list={["g", x.grade]} aria-label={GL[x.grade]} />
                 <span>
                   <span class="k-lbl role">{ROLE_WORD[x.role]}</span> {x.says}
-                  <button type="button" class="k-ref" aria-expanded="false" aria-label="source: show its words">q</button>
+                  <button type="button" class="k-ref" aria-expanded="false" aria-label={t("show the source's words")}>q</button>
                   {(x.scope || x.period) && <small class="k-lbl scope">{[x.scope, x.period].filter(Boolean).join(" · ")}</small>}
                   <span class="k-quote">
                     “{x.quote}”
                     <small>
-                      <a class="k-a" href={x.source.href} rel="noopener nofollow">{x.source.title}</a> · {GRADE_LABEL[x.grade]} · <a class="k-a" href={x.at}>on the robot's page</a>
+                      <a class="k-a" href={x.source.href} rel="noopener nofollow">{x.source.title}</a> · {GL[x.grade]} · <a class="k-a" href={x.at}>{t("on the robot's page")}</a>
                     </small>
                   </span>
                 </span>
@@ -81,7 +93,7 @@ const lede = `Supplies ${robotWord(s.robots.length)} on file${parts.length ? `: 
     }
   </div>
   <p class="note k-lbl">
-    A filled mark is the robot maker's own statement; a hollow one is a filing or a third party. A filing often speaks for every product of a maker, and says so under the line. Names are printed as their sources print them; the Latin-letter gloss of a name in Chinese is ours.
+    {t("A filled mark is the robot maker's own statement; a hollow one is a filing or a third party. A filing often speaks for every product of a maker, and says so under the line. Names are printed as their sources print them; the Latin-letter gloss of a name in Chinese is ours.")}
   </p>
 </Base>
 

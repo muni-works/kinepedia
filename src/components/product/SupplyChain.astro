@@ -11,6 +11,7 @@ import type { RobotRecord } from "../../lib/data";
 import { editHref } from "../../lib/wiki";
 import { supplierNamed } from "../../lib/suppliers";
 import { supplierHref } from "../../lib/routes";
+import { isZh, t, tr } from "../../lib/i18n";
 
 interface Props {
   record: RobotRecord;
@@ -25,10 +26,11 @@ const supHref = (name?: string) => {
   return s && supplierHref(s.slug);
 };
 const f = view?.figure;
+const GL = tr(GRADE_LABEL);
 const cols: { key: "is" | "design" | "supply"; label: string }[] = [
-  { key: "is", label: `On the ${name}` },
-  { key: "design", label: "Design" },
-  { key: "supply", label: "Supplied or processed by" },
+  { key: "is", label: t("On the {name}", { name }) },
+  { key: "design", label: t("Design") },
+  { key: "supply", label: t("Supplied or processed by") },
 ];
 // the left column, named and unnamed together, top to bottom, so Tab walks it as it is drawn
 const lefts = f ? [...f.orgs.map((o) => ({ ...o, href: o.href ?? supHref(o.label), unnamed: false })), ...f.unnamed.map((o) => ({ ...o, unnamed: true }))].sort((a, b) => a.y - b.y) : [];
@@ -48,12 +50,12 @@ const fit = (s: string) => {
       {f.parts.length > 0 && (
       <section class="k-panel chain">
         <div class="k-bar">
-          Who makes what
-          <span class="k-bar-note">hover or tab to a name to trace it</span>
+          {t("Who makes what")}
+          <span class="k-bar-note">{t("hover or tab to a name to trace it")}</span>
         </div>
-        <p class="hint k-lbl"><span class="tap">Tap a name to trace it. </span>Scroll sideways for the parts, or <a class="k-a" href="#chain-rows">read it as a list</a>.</p>
+        <p class="hint k-lbl"><span class="tap">{t("Tap a name to trace it. ")}</span>{t("Scroll sideways for the parts, or ")}<a class="k-a" href="#chain-rows">{t("read it as a list")}</a>{isZh() ? "。" : "."}</p>
         <div class="scroll">
-          <svg viewBox={`0 0 ${f.w} ${f.h}`} style={`max-width: ${Math.round(f.w * 1.15)}px; --w: ${f.w}`} role="group" aria-label={`Suppliers of the ${name}, by part. The table below says the same.`}>
+          <svg viewBox={`0 0 ${f.w} ${f.h}`} style={`max-width: ${Math.round(f.w * 1.15)}px; --w: ${f.w}`} role="group" aria-label={t("Suppliers of the {name}, by part. The table below says the same.", { name })}>
             <g class="links">
               {f.links.map((l) => (
                 <path d={l.d} class={l.grade} data-from={l.from} data-to={l.to} />
@@ -87,14 +89,14 @@ const fit = (s: string) => {
             <g class="node robot" data-id="robot" tabindex="0">
               <rect x={f.robotX} y={f.robotY - 22} width="180" height="44" />
               <text x={f.robotX + 90} y={f.robotY - 7} text-anchor="middle" dominant-baseline="central" class="big">{name}</text>
-              <text x={f.robotX + 90} y={f.robotY + 10} text-anchor="middle" dominant-baseline="central" class="sub">{view.built[0]?.place ? `built in ${view.built[0].place.split(",")[0]}` : vendor}</text>
+              <text x={f.robotX + 90} y={f.robotY + 10} text-anchor="middle" dominant-baseline="central" class="sub">{view.built[0]?.place ? t("built in {place}", { place: view.built[0].place.split(",")[0] }) : vendor}</text>
             </g>
           </svg>
         </div>
         <p class="key k-lbl">
-          <span><i class="ln stated" /> stated by the maker</span>
-          <span><i class="ln documented" /> documented in a filing</span>
-          <span><i class="ln in" /> part of the robot</span>
+          <span><i class="ln stated" /> {GL.stated}</span>
+          <span><i class="ln documented" /> {GL.documented}</span>
+          <span><i class="ln in" /> {t("part of the robot")}</span>
         </p>
       </section>
       )}
@@ -105,7 +107,7 @@ const fit = (s: string) => {
         <section class="k-panel card">
           <div class="k-bar">{g.label}</div>
           <div class="r head k-lbl" aria-hidden="true">
-            <span>Part</span>
+            <span>{t("Part")}</span>
             {cols.map((c) => <span>{c.label}</span>)}
           </div>
           {g.rows.map((r) => (
@@ -120,19 +122,19 @@ const fit = (s: string) => {
                   {r[c.key].length === 0 && <span class="k-z">·</span>}
                   {r[c.key].map((e) => (
                     <p class="e" data-quote-row>
-                      <i class:list={["g", e.grade]} aria-label={GRADE_LABEL[e.grade]} />
+                      <i class:list={["g", e.grade]} aria-label={GL[e.grade]} />
                       <span>
                         {e.name && (e.href ? <a class="k-a" href={e.href}>{e.name}</a> : supHref(e.name) ? <a class="k-a" href={supHref(e.name)} lang={e.gloss ? "zh" : undefined}><b>{e.name}</b></a> : <b lang={e.gloss ? "zh" : undefined}>{e.name}</b>)}
                         {e.gloss && <span class="gloss">{e.gloss}</span>}
                         {e.name && e.says && <br />}
                         {e.says}
-                        <button type="button" class="k-ref" aria-expanded="false" aria-label={`source ${e.ref}: show its words`}>{e.ref}</button>
+                        <button type="button" class="k-ref" aria-expanded="false" aria-label={t("source {n}: show its words", { n: e.ref })}>{e.ref}</button>
                         {(e.scope || e.period) && <small class="k-lbl scope">{[e.scope, e.period].filter(Boolean).join(" · ")}</small>}
                         {e.note && <small class="k-lbl scope">{e.note}</small>}
                         <span class="k-quote">
                           “{e.quote}”
                           <small>
-                            <a class="k-a" href={e.refHref}>source {e.ref}</a> · {GRADE_LABEL[e.grade].toLowerCase()}
+                            <a class="k-a" href={e.refHref}>{t("source {n}", { n: e.ref })}</a> · {GL[e.grade].toLowerCase()}
                           </small>
                         </span>
                       </span>
@@ -146,21 +148,21 @@ const fit = (s: string) => {
       ))}
       {view.built.length > 0 && (
         <section class="k-panel card">
-          <div class="k-bar">Where it's built</div>
+          <div class="k-bar">{t("Where it's built")}</div>
           {view.built.map((e) => (
             <div class="r built">
               <h3>{e.name}</h3>
               <div class="c">
                 <p class="e" data-quote-row>
-                  <i class:list={["g", e.grade]} aria-label={GRADE_LABEL[e.grade]} />
+                  <i class:list={["g", e.grade]} aria-label={GL[e.grade]} />
                   <span>
                     {[e.place, e.says].filter(Boolean).join(": ")}
-                    <button type="button" class="k-ref" aria-expanded="false" aria-label={`source ${e.ref}: show its words`}>{e.ref}</button>
+                    <button type="button" class="k-ref" aria-expanded="false" aria-label={t("source {n}: show its words", { n: e.ref })}>{e.ref}</button>
                     {e.scope && <small class="k-lbl scope">{e.scope}</small>}
                     <span class="k-quote">
                           “{e.quote}”
                           <small>
-                            <a class="k-a" href={e.refHref}>source {e.ref}</a> · {GRADE_LABEL[e.grade].toLowerCase()}
+                            <a class="k-a" href={e.refHref}>{t("source {n}", { n: e.ref })}</a> · {GL[e.grade].toLowerCase()}
                           </small>
                         </span>
                   </span>
@@ -173,7 +175,7 @@ const fit = (s: string) => {
 
       {view.others.length > 0 && (
         <section class="k-panel card" id="also-supplying">
-          <div class="k-bar">Also supplying {vendor}</div>
+          <div class="k-bar">{t("Also supplying {vendor}", { vendor })}</div>
           {view.others.map((e) => (
             <div class="r built">
               <h3>
@@ -182,16 +184,16 @@ const fit = (s: string) => {
               </h3>
               <div class="c">
                 <p class="e" data-quote-row>
-                  <i class:list={["g", e.grade]} aria-label={GRADE_LABEL[e.grade]} />
+                  <i class:list={["g", e.grade]} aria-label={GL[e.grade]} />
                   <span>
                     {e.says}
-                    <button type="button" class="k-ref" aria-expanded="false" aria-label={`source ${e.ref}: show its words`}>{e.ref}</button>
+                    <button type="button" class="k-ref" aria-expanded="false" aria-label={t("source {n}: show its words", { n: e.ref })}>{e.ref}</button>
                     <small class="k-lbl scope">{[e.scope, e.period].filter(Boolean).join(" · ")}</small>
                     {e.note && <small class="k-lbl scope">{e.note}</small>}
                     <span class="k-quote">
                           “{e.quote}”
                           <small>
-                            <a class="k-a" href={e.refHref}>source {e.ref}</a> · {GRADE_LABEL[e.grade].toLowerCase()}
+                            <a class="k-a" href={e.refHref}>{t("source {n}", { n: e.ref })}</a> · {GL[e.grade].toLowerCase()}
                           </small>
                         </span>
                   </span>
@@ -205,7 +207,7 @@ const fit = (s: string) => {
       </div>
 
       <p class="note k-lbl">
-        A filled mark is the maker's own statement about the {name}. A hollow mark is a filing or a third party; a filing often speaks for every {vendor} product and says so under the line. A dot means nothing is on record. Company names are printed as their source prints them.
+        {t("A filled mark is the maker's own statement about the {name}. A hollow mark is a filing or a third party; a filing often speaks for every {vendor} product and says so under the line. A dot means nothing is on record. Company names are printed as their source prints them.", { name, vendor })}
       </p>
       <ol class="chain-sources">
         {view.sources.map((s) => (

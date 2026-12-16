@@ -58,7 +58,7 @@ const w = layout === "row" ? `width: ${width}px` : undefined;
               <img src={t.photo} alt="" loading="lazy" />
             </div>
           ) : (
-            <div class="k-card-photo none">no photo</div>
+            <div class="k-card-photo none">{tt("no photo")}</div>
           )}
           <div class="k-card-body">
             <div class="k-card-name">{t.name}</div>

@@ -44,6 +44,8 @@ import {
   TRACKING_LABEL,
   type TeleopRecord,
 } from "../../../lib/teleop";
+import { t as tt } from "../../../lib/i18n";
+import { vendorLocal } from "../../../lib/names";
 
 export function getStaticPaths() {
   return teleop.map((t) => {
@@ -63,8 +65,8 @@ const n = (key: string) => numbers.get(key);
 const how = trackingWords(t);
 const feel = hapticWords(t);
 const specs = [
-  { label: "Tracking", value: how.length ? how.join(", ") : null, span: 2 as const },
-  { label: "Haptics", value: feel.length ? feel.join(", ") : null },
+  { label: "Tracking", value: how.length ? how.map((w) => tt(w)).join(", ") : null, span: 2 as const },
+  { label: "Haptics", value: feel.length ? feel.map((w) => tt(w)).join(", ") : null },
   { label: "Tracked DOF", value: specText(t, "tracked_dof"), href: termFor("Degrees of freedom") },
   { label: "Update rate", value: specText(t, "update_rate_hz"), unit: "Hz" },
   { label: "Mass", value: specText(t, "mass_g"), unit: "g" },
@@ -83,7 +85,7 @@ const sheet = datasheet(t, { specs: TELEOP_SPECS, groups: TELEOP_SPEC_GROUPS, te
 const sellers = listings(t).map((l) => ({
   title: l.seller,
   href: l.url,
-  meta: [l.kind, l.includes, l.availability && STOCK[l.availability]].filter(Boolean).join(" · ") || undefined,
+  meta: [tt(l.kind), l.includes, l.availability && tt(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
   source: l.n,
   sponsored: l.sponsored,
@@ -101,12 +103,12 @@ const store = (() => {
 // the quoted lists, each a datasheet panel: what it is on the left, the source's wording on hover
 type Line = { left: string | null; right: string; source: string; quote: string };
 const panels: { title: string; lines: Line[] }[] = [
-  { title: "How it tracks", lines: (t.tracking ?? []).map((x) => ({ left: TRACKING_LABEL[x.method] ?? x.method, right: x.label, source: x.source, quote: x.quote })) },
-  { title: "Feedback", lines: (t.haptics ?? []).map((x) => ({ left: HAPTIC_LABEL[x.kind] ?? x.kind, right: x.label, source: x.source, quote: x.quote })) },
+  { title: "How it tracks", lines: (t.tracking ?? []).map((x) => ({ left: tt(TRACKING_LABEL[x.method] ?? x.method), right: x.label, source: x.source, quote: x.quote })) },
+  { title: "Feedback", lines: (t.haptics ?? []).map((x) => ({ left: tt(HAPTIC_LABEL[x.kind] ?? x.kind), right: x.label, source: x.source, quote: x.quote })) },
   { title: "Sensors", lines: (t.sensors ?? []).map((x) => ({ left: x.where ?? x.measures ?? null, right: `${x.count ? `${x.count} × ` : ""}${x.label}${x.where && x.measures ? `, ${x.measures}` : ""}`, source: x.source, quote: x.quote })) },
-  { title: "Software", lines: (t.software ?? []).map((x) => ({ left: SOFTWARE_KIND[x.kind] || null, right: x.label, source: x.source, quote: x.quote })) },
+  { title: "Software", lines: (t.software ?? []).map((x) => ({ left: SOFTWARE_KIND[x.kind] ? tt(SOFTWARE_KIND[x.kind]) : null, right: x.label, source: x.source, quote: x.quote })) },
   { title: "Connection", lines: (t.connectivity ?? []).map((x) => ({ left: null, right: x.label, source: x.source, quote: x.quote })) },
-  ...(t.open_source ? [{ title: "Open source", lines: [{ left: "published", right: t.open_source.what ?? "yes", source: t.open_source.source, quote: t.open_source.quote }] }] : []),
+  ...(t.open_source ? [{ title: "Open source", lines: [{ left: tt("published"), right: t.open_source.what ?? tt("yes"), source: t.open_source.source, quote: t.open_source.quote }] }] : []),
 ].filter((p) => p.lines.length);
 
 // what it drives: a card for each hand or robot with a page, a quoted line for each without
@@ -136,14 +138,14 @@ const ld = {
 <Base
   section="teleop"
   edit={path}
-  crumbs={[{ label: "Teleop", href: TELEOP }, vhref ? { label: shortVendor(t.vendor), href: vhref } : shortVendor(t.vendor), name]}
-  title={`${t.vendor} ${name}: specs, price and the robots it drives`}
+  crumbs={[{ label: tt("Teleop"), href: TELEOP }, vhref ? { label: vendorLocal(t.id.split("/")[0], shortVendor(t.vendor)), href: vhref } : shortVendor(t.vendor), name]}
+  title={tt("{name}: specs, price and the robots it drives", { name: `${t.vendor} ${name}` })}
   description={summary}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
 
   <ProductTop
-    vendor={{ name: t.vendor, href: vhref }}
+    vendor={{ name: vhref ? vendorLocal(t.id.split("/")[0], t.vendor) : t.vendor, href: vhref }}
     title={t.model}
     variant={t.variant}
     chips={chips}
@@ -160,9 +162,9 @@ const ld = {
     <Watch slot="watch" target={`teleop:${t.id}`} label={fullName(t)} align="left" />
   </ProductTop>
 
-  <nav class="contents" aria-label="On this page">
-    <span class="k-lbl">On this page</span>
-    {contents.map((c) => <a href={`#${c.id}`}>{c.label}</a>)}
+  <nav class="contents" aria-label={tt("On this page")}>
+    <span class="k-lbl">{tt("On this page")}</span>
+    {contents.map((c) => <a href={`#${c.id}`}>{tt(c.label)}</a>)}
   </nav>
 
   <Section title="Datasheet" id="datasheet" />
@@ -170,7 +172,7 @@ const ld = {
     {
       panels.map((p) => (
         <div class="k-panel">
-          <div class="k-bar">{p.title}</div>
+          <div class="k-bar">{tt(p.title)}</div>
           {p.lines.map((l) => (
             <div class="k-dr" title={`“${l.quote}”`}>
               <span>{l.left ?? <span class="k-z">·</span>}</span>
@@ -178,7 +180,7 @@ const ld = {
                 {l.right}
                 {n(l.source) && (
                   <sup>
-                    <a href={`#source-${n(l.source)}`} aria-label={`source ${n(l.source)}`}>
+                    <a href={`#source-${n(l.source)}`} aria-label={tt("source {n}", { n: n(l.source) })}>
                       {n(l.source)}
                     </a>
                   </sup>
@@ -193,7 +195,7 @@ const ld = {
     <PriceHistory kind="teleop" id={t.id} rec={t} />
     <LinkPanel title="Downloads" rows={downloads} />
   </Datasheet>
-  {sheet.length === 0 && panels.length === 0 && sellers.length === 0 && <p class="k-lbl">No specs on record yet.</p>}
+  {sheet.length === 0 && panels.length === 0 && sellers.length === 0 && <p class="k-lbl">{tt("No specs on record yet.")}</p>}
 
   {
     drives.length > 0 && (
@@ -213,7 +215,7 @@ const ld = {
               <q>{d.quote}</q>
               {n(d.source) && (
                 <sup>
-                  <a href={`#source-${n(d.source)}`} aria-label={`source ${n(d.source)}`}>
+                  <a href={`#source-${n(d.source)}`} aria-label={tt("source {n}", { n: n(d.source) })}>
                     {n(d.source)}
                   </a>
                 </sup>
@@ -221,7 +223,7 @@ const ld = {
             </li>
           ))}
         </ul>
-        {plain.length > 0 && <p class="k-lbl none">{plain.length === drives.length ? "None of these has a page here yet." : `${plain.length} of these ${plain.length === 1 ? "has" : "have"} no page here yet.`}</p>}
+        {plain.length > 0 && <p class="k-lbl none">{plain.length === drives.length ? tt("None of these has a page here yet.") : tt(plain.length === 1 ? "{n} of these has no page here yet." : "{n} of these have no page here yet.", { n: plain.length })}</p>}
       </>
     )
   }

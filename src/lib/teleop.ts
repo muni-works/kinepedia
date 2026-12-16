@@ -19,6 +19,7 @@ import { roundText } from "./round";
 import { robotHref, teleopHref, vendorHref } from "./routes";
 import { robotPic } from "./pics";
 import type { Column, Facet, Row, SortOption, SpecLabel } from "./kit";
+import { isZh, list as listIn, t as tt } from "./i18n";
 
 type Quoted = { label: string; source: string; quote: string; note?: string };
 export type TeleopRecord = {
@@ -132,6 +133,7 @@ export const teleopDrivingHand = (handId: string) => teleop.filter((t) => t.driv
 // ---------- a sentence ----------
 
 export const teleopSummary = (t: TeleopRecord) => {
+  if (isZh()) return teleopSummaryZh(t);
   const what = TELEOP_TYPE[t.type];
   // "other" is a bucket, not a way of tracking or feeling: it reads as nonsense in a sentence
   const how = trackingWords(t).filter((w) => w !== "other");
@@ -142,6 +144,18 @@ export const teleopSummary = (t: TeleopRecord) => {
     drives.length ? `Its sources show it driving ${drives.slice(0, 3).join(", ")}${drives.length > 3 ? ` and ${drives.length - 3} more` : ""}.` : "",
   ];
   return parts.filter(Boolean).join(" ").replace(/ a ([aeiou])/i, " an $1");
+};
+
+// the same sentences in Chinese, written whole (lib/summary.ts says why), with every figure the
+// English carries (scripts/check-zh.ts)
+const teleopSummaryZh = (t: TeleopRecord) => {
+  const how = trackingWords(t).filter((w) => w !== "other").map((w) => tt(w));
+  const feel = hapticWords(t).filter((w) => w !== "other").map((w) => tt(w));
+  const drives = (t.drives ?? []).map((d) => d.label);
+  return [
+    `${fullName(t)} 是一款用于机器人遥操作的${t.open_source ? "开源" : ""}${tt(TELEOP_TYPE[t.type])}${how.length ? `，通过${listIn(how)}追踪动作` : ""}${feel.length ? `，提供${listIn(feel)}` : ""}。`,
+    drives.length ? `其来源显示它可操控 ${drives.slice(0, 3).join("、")}${drives.length > 3 ? ` 等，另有 ${drives.length - 3} 款` : ""}。` : "",
+  ].join("");
 };
 
 // ---------- the table ----------
