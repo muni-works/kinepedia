@@ -2,28 +2,34 @@
 // How often each layer of a robot's software runs, on a log scale from 1 to 100,000 times a
 // second: the main computer's planning and perception, the real-time control loops, and the
 // microcontrollers' motor current loops. Typical ranges in general terms, not any one robot.
+import { isZh } from "../../lib/i18n";
 const W = 640;
 const X0 = 150;
 const X1 = 620;
 const lx = (hz: number) => X0 + (Math.log10(hz) / 5) * (X1 - X0);
+// the words, in the page's edition
+const zh = isZh();
+const L = zh
+  ? { aria: "各软件层的更新频率（对数坐标）", axis: "每秒更新次数（对数坐标）→" }
+  : { aria: "Update rates of each software layer on a log scale", axis: "updates per second (log scale) →" };
 const rows = [
-  { label: "main computer", note: "planning, perception, AI models · Linux", lo: 10, hi: 100 },
-  { label: "real-time control", note: "balance, joint control · RT kernel or controller", lo: 200, hi: 2000 },
-  { label: "microcontrollers", note: "motor current loop, sensors · firmware or RTOS", lo: 10000, hi: 40000 },
+  zh ? { label: "主计算机", note: "规划、感知、AI 模型 · Linux", lo: 10, hi: 100 } : { label: "main computer", note: "planning, perception, AI models · Linux", lo: 10, hi: 100 },
+  zh ? { label: "实时控制", note: "平衡、关节控制 · 实时内核或控制器", lo: 200, hi: 2000 } : { label: "real-time control", note: "balance, joint control · RT kernel or controller", lo: 200, hi: 2000 },
+  zh ? { label: "微控制器", note: "电机电流环、传感器 · 固件或 RTOS", lo: 10000, hi: 40000 } : { label: "microcontrollers", note: "motor current loop, sensors · firmware or RTOS", lo: 10000, hi: 40000 },
 ];
 const ticks = [1, 10, 100, 1000, 10000, 100000];
 const tickLabel = (t: number) => (t >= 1000 ? `${t / 1000}k` : String(t));
 ---
 
 <figure class="fig">
-  <svg viewBox={`0 0 ${W} 250`} role="img" aria-label="Update rates of each software layer on a log scale">
+  <svg viewBox={`0 0 ${W} 250`} role="img" aria-label={L.aria}>
     {ticks.map((t) => (
       <g>
         <line class="grid" x1={lx(t)} x2={lx(t)} y1="10" y2="200" />
         <text x={lx(t)} y="218" text-anchor="middle">{tickLabel(t)}</text>
       </g>
     ))}
-    <text x={X1} y="240" text-anchor="end">updates per second (log scale) →</text>
+    <text x={X1} y="240" text-anchor="end">{L.axis}</text>
     {rows.map((r, i) => {
       const y = 30 + i * 62;
       return (
@@ -35,5 +41,11 @@ const tickLabel = (t: number) => (t >= 1000 ? `${t / 1000}k` : String(t));
       );
     })}
   </svg>
-  <figcaption>Each layer runs ten or more times faster than the one above it, which is why each gets its own computer or kernel. Typical ranges, not any one robot.</figcaption>
+  {
+    zh ? (
+      <figcaption>每一层的运行频率都比上一层快十倍以上，所以每一层都有自己的计算机或内核。图中为典型范围，并非某一款机器人。</figcaption>
+    ) : (
+      <figcaption>Each layer runs ten or more times faster than the one above it, which is why each gets its own computer or kernel. Typical ranges, not any one robot.</figcaption>
+    )
+  }
 </figure>

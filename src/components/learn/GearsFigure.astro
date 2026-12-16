@@ -1,5 +1,10 @@
 ---
 // Four gearbox types as simple line schematics, one per panel. Illustrations, not to scale.
+import { isZh } from "../../lib/i18n";
+// the words, in the page's edition
+const L = isZh()
+  ? { aria: "行星、谐波、摆线和直齿轮减速器的示意图", planetary: "行星减速器", planetaryNote: "太阳轮带动齿圈内的行星轮", wave: "波发生器", harmonic: "谐波减速器", harmonicNote: "柔轮在刚性齿圈内缓慢错齿转动", cycloidal: "摆线减速器", cycloidalNote: "摆线盘沿一圈针齿滚动", spur: "直齿轮系", spurNote: "多级普通齿轮，每级几比一" }
+  : { aria: "Schematics of planetary, harmonic, cycloidal and spur gearboxes", planetary: "Planetary", planetaryNote: "sun drives planets inside a ring", wave: "wave generator", harmonic: "Harmonic", harmonicNote: "a flexing cup creeps round a rigid ring", cycloidal: "Cycloidal", cycloidalNote: "a lobed disc rolls round a ring of pins", spur: "Spur train", spurNote: "stages of plain gears, each a few to one" };
 // a toothed gear outline: n teeth between radii ri and ro, centred on (cx, cy)
 const gear = (cx: number, cy: number, n: number, ri: number, ro: number, phase = 0) => {
   const pts: string[] = [];
@@ -22,7 +27,7 @@ const planets = [-90, 30, 150].map((d) => (d * Math.PI) / 180);
 ---
 
 <figure class="fig">
-  <svg viewBox="0 0 640 520" role="img" aria-label="Schematics of planetary, harmonic, cycloidal and spur gearboxes">
+  <svg viewBox="0 0 640 520" role="img" aria-label={L.aria}>
     <!-- planetary -->
     <g transform="translate(160 130)">
       <circle class="ink" r="88" />
@@ -31,8 +36,8 @@ const planets = [-90, 30, 150].map((d) => (d * Math.PI) / 180);
       {planets.map((a) => <polygon class="ink paper" points={gear(Math.cos(a) * 52, Math.sin(a) * 52, 14, 22, 28, a)} />)}
       <polygon class="faint dash" points={planets.map((a) => `${(Math.cos(a) * 52).toFixed(1)},${(Math.sin(a) * 52).toFixed(1)}`).join(" ")} />
       <circle class="fill" r="3" />
-      <text y="118" text-anchor="middle" class="strong big">Planetary</text>
-      <text y="134" text-anchor="middle">sun drives planets inside a ring</text>
+      <text y="118" text-anchor="middle" class="strong big">{L.planetary}</text>
+      <text y="134" text-anchor="middle">{L.planetaryNote}</text>
     </g>
     <!-- harmonic -->
     <g transform="translate(480 130)">
@@ -42,9 +47,9 @@ const planets = [-90, 30, 150].map((d) => (d * Math.PI) / 180);
       <ellipse class="thin dash" rx="70" ry="56" />
       <ellipse class="ink" rx="56" ry="42" style="fill: var(--raised)" />
       <circle class="fill" r="3" />
-      <text x="0" y="4" text-anchor="middle" dy="-10">wave generator</text>
-      <text y="118" text-anchor="middle" class="strong big">Harmonic</text>
-      <text y="134" text-anchor="middle">a flexing cup creeps round a rigid ring</text>
+      <text x="0" y="4" text-anchor="middle" dy="-10">{L.wave}</text>
+      <text y="118" text-anchor="middle" class="strong big">{L.harmonic}</text>
+      <text y="134" text-anchor="middle">{L.harmonicNote}</text>
     </g>
     <!-- cycloidal -->
     <g transform="translate(160 380)">
@@ -53,8 +58,8 @@ const planets = [-90, 30, 150].map((d) => (d * Math.PI) / 180);
       <polygon class="ink" points={disc} style="fill: var(--raised)" />
       <circle class="thin" cx="4" cy="0" r="14" />
       <circle class="fill" r="3" />
-      <text y="108" text-anchor="middle" class="strong big">Cycloidal</text>
-      <text y="124" text-anchor="middle">a lobed disc rolls round a ring of pins</text>
+      <text y="108" text-anchor="middle" class="strong big">{L.cycloidal}</text>
+      <text y="124" text-anchor="middle">{L.cycloidalNote}</text>
     </g>
     <!-- spur -->
     <g transform="translate(480 380)">
@@ -65,9 +70,15 @@ const planets = [-90, 30, 150].map((d) => (d * Math.PI) / 180);
       <circle class="fill" cx="-62" cy="-10" r="3" />
       <circle class="fill" cx="0" cy="-10" r="3" />
       <circle class="fill" cx="62" cy="22" r="3" />
-      <text y="108" text-anchor="middle" class="strong big">Spur train</text>
-      <text y="124" text-anchor="middle">stages of plain gears, each a few to one</text>
+      <text y="108" text-anchor="middle" class="strong big">{L.spur}</text>
+      <text y="124" text-anchor="middle">{L.spurNote}</text>
     </g>
   </svg>
-  <figcaption>The four common reducers, drawn as schematics. Illustrations, not to scale.</figcaption>
+  {
+    isZh() ? (
+      <figcaption>四种常见减速器的示意图。仅为示意，未按比例绘制。</figcaption>
+    ) : (
+      <figcaption>The four common reducers, drawn as schematics. Illustrations, not to scale.</figcaption>
+    )
+  }
 </figure>

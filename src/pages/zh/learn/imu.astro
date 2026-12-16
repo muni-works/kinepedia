@@ -1,0 +1,114 @@
+---
+// zh edition of src/pages/learn/imu.astro: the same frame, tables and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import MaybeLink from "../../../components/learn/MaybeLink.astro";
+import { parts } from "../../../lib/data";
+import { robots } from "../../../lib/robots";
+import { part, uses, robotsWith, robotName, placeOf, PLACES, makerHref, once, partHref, robotHref, type Place } from "../../../lib/onboard";
+import { guideHref } from "../../../lib/routes";
+import { vendorLocal } from "../../../lib/names";
+
+const a = once();
+const has = (id: string) => parts.some((p) => p.id === id);
+const GENERIC = "sensors/imu";
+// IMUs and inertial sensor chips named by model, then the generic parts for one half of an IMU
+const NAMED = ["sensors/hiwonder-imu", "sensors/jy901s", "sensors/mpu9250", "sensors/l3g4200d", "sensors/lis331dlh", "sensors/accelerometer", "sensors/gyroscope"].filter(has);
+// other parts whose own records say they carry inertial sensors
+const INSIDE = parts.filter((p) => (p.kind === "chips" || p.kind === "sensors") && p.id !== GENERIC && !NAMED.includes(p.id) && /\bIMU\b|inertial measurement|gyroscope/i.test(p.about ?? "") && uses(p.id).length);
+const generic = uses(GENERIC);
+const by = PLACES.map((p) => ({ place: p, n: generic.filter((u) => placeOf(u.where) === p).length })).filter((x) => x.n);
+const n = (p: Place) => by.find((x) => x.place === p)?.n ?? 0;
+const any = robotsWith([GENERIC, ...NAMED, ...INSIDE.map((p) => p.id)]);
+const legged = robots.filter((r) => ["humanoid", "quadruped"].includes(r.record!.type));
+const leggedWith = legged.filter((r) => any.includes(r));
+const rows = NAMED.map((id) => ({ id, p: part(id), uses: uses(id) })).filter((r) => r.uses.length);
+
+// zh: a maker that is also a vendor with a Chinese name on record goes by both ("宇树科技 Unitree")
+const local = (m?: string) => {
+  const slug = makerHref(m)?.match(/^\/vendors\/([^/]+)\/$/)?.[1];
+  return m && slug ? vendorLocal(slug, m) : (m ?? "");
+};
+// zh: the places are shown in Chinese; the English words stay the keys
+const PLACE_ZH: Record<Place, string> = { head: "头部", torso: "躯干", "hands and wrists": "手部和腕部", "legs and joints": "腿部和关节", base: "底盘或底座", "inside another part": "内置于其他部件", "not stated": "未注明" };
+---
+
+<Guide slug="imu">
+  <p>每台行走机器人都搭载 <T t="IMU">IMU</T>，即惯性测量单元：一个能感知身体如何加速和转动的小芯片。机器人靠它知道哪个方向是下，没有它，人形机器人或四足机器人根本无法保持平衡。来源常常在规格表中略去它：本站收录的 {legged.length} 款人形和四足机器人中，有 {leggedWith.length} 款列出了 IMU，尽管任何靠腿保持平衡的机器人都需要一个。</p>
+
+  <h2 id="what-an-imu-measures">IMU 测量什么</h2>
+  <p>IMU 组合了两种传感器，每种都沿三个轴测量。<MaybeLink href={a(partHref("sensors/accelerometer"))}>加速度计</MaybeLink>测量加速度；由于重力的感觉和向上加速一样，静止的加速度计会直指地面。<MaybeLink href={a(partHref("sensors/gyroscope"))}>陀螺仪</MaybeLink>测量身体绕各轴旋转的速度。两者合起来就是六轴 IMU。九轴 IMU 再加一个磁力计，也就是指南针，有助于确定航向，但很容易受到机器人内部电机和钢材的干扰。</p>
+  <p>任何一半单独都不够。陀螺仪平滑、快速，但会漂移：把它的角速度累加一分钟，微小的误差就会变成几度的倾斜。加速度计平均来看从不漂移，因为重力不会动，但每一次落脚、每一次推搡都会让它抖动。软件把两者融合起来，短时间内信任陀螺仪，几秒的尺度上信任加速度计，得到对身体倾斜的一个稳定估计。</p>
+
+  <h2 id="why-balance-needs-it">为什么平衡离不开它</h2>
+  <p>平衡是一个闭环。控制器每秒数百次地询问身体如何倾斜、倾斜得多快，把它与应有的姿态比较，再调整关节扭矩去纠正。IMU 回答的是第一个问题。关节编码器说明腿相对身体如何弯曲，却说明不了身体相对世界处于什么姿态；只有 IMU 把机器人和重力联系起来。</p>
+  <p>同样的读数也用于状态估计：结合 IMU、腿部角度以及哪只脚着地，推算身体在哪里、移动得多快。学习得到的行走策略把 IMU 读数作为主要输入之一，仿真器必须对其噪声建模，策略才能迁移到真实机器人上（<a href={guideHref("sim-to-real")}>仿真到现实</a>解释了原因）。IMU 质量差或安装松动，表现为机器人走路时摇晃或漂移。读数通常由<T t="Microcontroller">微控制器</T>或运动计算机读取，从不由 AI 计算机读取；<a href={guideHref("robot-computers")}>机器人里装的是什么计算机</a>解释了原因。</p>
+
+  <h2 id="where-it-sits">它装在哪里</h2>
+  <p>主 IMU 装在躯干或骨盆里，靠近质心，位于机架最刚硬的部分，这样它感受到的是身体的运动，而不是某条肢体的晃动。机器人常常不止一个 IMU：相机和激光雷达会内置自己的 IMU，以便各自校正图像中的运动，轮式底盘可能每个轮子一个。本站收录中列出了 <MaybeLink href={a(partHref(GENERIC))}>IMU</MaybeLink> 但没写型号的机器人，给出的位置如下：</p>
+  <table>
+    <thead><tr><th>位置</th><th>条目数</th></tr></thead>
+    <tbody>
+      {by.map((x) => <tr><td>{PLACE_ZH[x.place]}</td><td>{x.n}</td></tr>)}
+    </tbody>
+  </table>
+  <p>大多数来源（{generic.length} 条中的 {n("not stated")} 条）只说机器人有 IMU。</p>
+
+  <h2 id="named-imus-on-record">本站收录的具名 IMU</h2>
+  <p>大型商用机器人很少写出芯片型号。开源和科研机器人会写，它们列出的零件显示了范围之广：从爱好者模块到焊在控制板上的芯片。</p>
+  <table>
+    <thead><tr><th>传感器</th><th>机器人</th></tr></thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <td>
+              <MaybeLink href={a(partHref(r.id))}>{r.p.name}</MaybeLink>
+              {r.p.maker && (
+                <>
+                  <br />
+                  <span class="meta">
+                    <MaybeLink href={makerHref(r.p.maker) && a(makerHref(r.p.maker)!)}>{local(r.p.maker)}</MaybeLink>
+                  </span>
+                </>
+              )}
+            </td>
+            <td>
+              {r.uses.map((u, i) => (
+                <>
+                  {i > 0 && <br />}
+                  <MaybeLink href={a(robotHref(u.robot.slug))}>{robotName(u.robot)}</MaybeLink>
+                  {u.where && <span class="meta"> · {u.where}</span>}
+                </>
+              ))}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="imus-inside-other-parts">其他零件内置的 IMU</h2>
+  <p>根据零件记录的描述，本站收录的以下零件自带惯性传感器。搭载其中之一的机器人就有第二个 IMU，无论其规格表是否写明：</p>
+  <ul>
+    {
+      INSIDE.map((p) => (
+        <li>
+          <MaybeLink href={a(partHref(p.id))}>{p.name}</MaybeLink>，用于{" "}
+          {robotsWith([p.id]).map((r, i, all) => (
+            <>
+              {i > 0 && (i === all.length - 1 ? "和 " : "、")}
+              <MaybeLink href={a(robotHref(r.slug))}>{robotName(r)}</MaybeLink>
+            </>
+          ))}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="what-makes-a-good-one">怎样算好的 IMU</h2>
+  <p>IMU 之间的差别在于噪声、陀螺仪漂移的快慢、温度对读数的影响程度，以及能以多快的速率读取。对每一步都会自我校正的小型机器人来说，便宜的芯片就够用；大型人形机器人或需要长时间静止的机器人，则会受益于更好的 IMU，以及能隔绝电机振动的仔细安装。机器人厂商很少公布这些数据，所以 IMU 是机器人中很难从外部比较的部件之一。</p>
+  <p>IMU 告诉机器人身体如何运动；脚告诉它何时触地。<a href={guideHref("force-torque-tactile-sensors")}>力、扭矩与触觉传感器</a>介绍了另一半。</p>
+</Guide>

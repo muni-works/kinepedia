@@ -1,0 +1,35 @@
+---
+// zh edition of src/pages/learn/torque-ratings.astro: the same frame, figures and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import TorqueSpeedFigure from "../../../components/learn/TorqueSpeedFigure.astro";
+import CoverageFigure from "../../../components/learn/CoverageFigure.astro";
+---
+
+<Guide slug="torque-ratings">
+  <p>大多数执行器的数据手册都会给出不止一个扭矩值，而且这些数字之间可能相差三倍甚至更多。它们并不矛盾：每个数字描述的是一种不同的极限，而且都可以画在同一张图上。</p>
+  <TorqueSpeedFigure />
+
+  <h2 id="rated-torque-what-it-can-do-all-day">额定扭矩：可以全天输出的扭矩</h2>
+  <p><T t="Rated torque">额定扭矩</T>，也叫标称扭矩或连续扭矩，是执行器在不过热的前提下能够持续输出的扭矩。扭矩来自电流，电流会在绕组中发热，额定值就是发热与散热达到平衡的那一点。长时间在高于额定值的负载下工作，电机就会变热，驱动器通常会切断电源来保护它。</p>
+  <p>问题在于，这个平衡取决于散热条件：环境温度、气流，以及执行器安装在什么结构上。厂商很少说明他们假设了什么条件，所以不同厂商给出的额定值，测量方式并不总是相同。</p>
+
+  <h2 id="peak-torque-what-it-can-do-briefly">峰值扭矩：短时间内能输出的扭矩</h2>
+  <p><T t="Peak torque">峰值扭矩</T>，也叫最大扭矩，是执行器在短时间内能给出的最大扭矩。限制它的不是发热，而是驱动器的电流上限、磁饱和或减速器的强度。有些厂商会说明能持续多久（常见的是几秒钟），大多数则不说。跳跃、举起重物或摔倒时，用到的就是峰值扭矩。</p>
+
+  <h2 id="stall-torque-torque-at-zero-speed">堵转扭矩：零转速时的扭矩</h2>
+  <p><T t="Stall torque">堵转扭矩</T>是电机在满电压下被固定不动时产生的扭矩。业余舵机厂商常常把它放在最显眼的位置，因为它是最大的那个数字。它可能超过厂商自己标的峰值，而且持续堵转会让电机很快发热，所以用它来判断一个舵机能全天保持多大的力并不可靠。</p>
+
+  <h2 id="why-vendors-figures-don-t-line-up">为什么各家厂商的数字对不上</h2>
+  <ul>
+    <li><strong>同一个东西，叫法不同。</strong>“最大”“瞬时”和“峰值”通常指同一个数值；“标称”和“连续”通常指额定值。参见<a href="/learn/reading-datasheets/">如何阅读数据手册</a>。</li>
+    <li><strong>条件不同。</strong>电压、持续时间和散热都会改变这些数字，而且往往没有注明。</li>
+    <li><strong>减速器的两侧不同。</strong>电机端的扭矩等于输出端扭矩除以<T t="Gear ratio">减速比</T>。除非另有标注，本站的数值都是输出端的。</li>
+  </ul>
+
+  <h2 id="how-this-site-handles-it">本站如何处理</h2>
+  <p>每个扭矩数值都作为一条独立的声明保存，附带厂商的原文措辞和引文，所以不会有数据被悄悄合并。表格显示<strong>峰值</strong>扭矩；没有公布峰值时，改为显示堵转扭矩，并用蓝色标出。同一数值的多条声明不一致时，该数值用琥珀色标出，执行器的页面会把它们全部列出。</p>
+  <CoverageFigure />
+</Guide>

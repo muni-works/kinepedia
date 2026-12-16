@@ -12,14 +12,49 @@ export const LANG_NAME: Record<Lang, string> = { en: "English", zh: "中文" };
 
 export const ZH_PREFIX = "/zh";
 
+/** the Learn guides that have a zh copy (src/pages/zh/learn/<slug>.astro, titles in lib/guides/zh.ts);
+ * scripts/check-zh.ts fails the build when this list, the titles and the built pages disagree */
+export const ZH_GUIDES: string[] = [
+  "how-to-choose-a-humanoid-robot",
+  "humanoid-robot-cost",
+  "robot-availability",
+  "robot-editions",
+  "open-source-robots",
+  "robot-computers",
+  "nvidia-jetson-robots",
+  "how-robots-see",
+  "depth-cameras",
+  "robot-lidar",
+  "imu",
+  "force-torque-tactile-sensors",
+  "ros-2-dds-and-sdks",
+  "vision-language-action-models",
+  "sim-to-real",
+  "teleoperation-and-data-collection",
+  "robot-operating-systems",
+  "degrees-of-freedom",
+  "actuators-in-robots",
+  "robot-hands",
+  "robot-battery-life",
+  "robot-payload",
+  "choosing-an-actuator",
+  "torque-ratings",
+  "quasi-direct-drive",
+  "gear-types",
+  "torque-density",
+  "communication-buses",
+  "reading-datasheets",
+];
+
 // the English pages that have a zh copy; the rest fall back to English, marked "EN" on zh pages
-const ZH_PAGES = [/^\/$/, /^\/robots\/$/, /^\/robots\/[^/]+\/$/, /^\/hands\/[^/]+\/[^/]+\/$/, /^\/actuators\/[^/]+\/[^/]+\/$/];
+const ZH_PAGES = [/^\/$/, /^\/robots\/$/, /^\/robots\/[^/]+\/$/, /^\/hands\/[^/]+\/[^/]+\/$/, /^\/actuators\/[^/]+\/[^/]+\/$/, /^\/learn\/$/, /^\/learn\/glossary\/$/, /^\/learn\/glossary\/[^/]+\/$/];
+const ZH_GUIDE_PATHS = new Set(ZH_GUIDES.map((s) => `/learn/${s}/`));
 
 /** the edition a site path belongs to */
 export const langOf = (path: string): Lang => (path === ZH_PREFIX || path.startsWith(`${ZH_PREFIX}/`) ? "zh" : "en");
 /** "/zh/robots/x/" → "/robots/x/"; an English path is returned as it is */
 export const enPath = (path: string) => (langOf(path) === "zh" ? path.slice(ZH_PREFIX.length) || "/" : path);
 /** whether this English path has a zh copy */
-export const hasZh = (path: string) => ZH_PAGES.some((r) => r.test(enPath(path)));
+export const hasZh = (path: string) => ZH_GUIDE_PATHS.has(enPath(path)) || ZH_PAGES.some((r) => r.test(enPath(path)));
 /** "/robots/x/" → "/zh/robots/x/" */
 export const zhPath = (path: string) => `${ZH_PREFIX}${enPath(path)}`;

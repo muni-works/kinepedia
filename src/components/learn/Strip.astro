@@ -5,6 +5,7 @@
 // and guide pages); leave it off inside a card that is itself a link.
 //   <Strip dist={distribution(term("Torque density"))!} unit="N·m/kg" links />
 import { short, type Distribution } from "../../lib/glossary";
+import { isZh } from "../../lib/i18n";
 
 interface Props {
   dist: Distribution;
@@ -21,7 +22,7 @@ const label = (p: Distribution["points"][number]) => `${p.vendor ? `${p.vendor} 
 ---
 
 <div class="strip">
-  <div class="plot" style={`height: ${height}px`} role="img" aria-label={`${dist.points.length} ${dist.noun}, ${short(dist.min)} to ${short(dist.max)}${unit ? ` ${unit}` : ""}, median ${short(dist.median)}`}>
+  <div class="plot" style={`height: ${height}px`} role="img" aria-label={isZh() ? `${dist.points.length} ${dist.noun === "robots" ? "台机器人" : "款执行器"}，${short(dist.min)} 到 ${short(dist.max)}${unit ? ` ${unit}` : ""}，中位数 ${short(dist.median)}` : `${dist.points.length} ${dist.noun}, ${short(dist.min)} to ${short(dist.max)}${unit ? ` ${unit}` : ""}, median ${short(dist.median)}`}>
     {
       dist.points.map((p) =>
         links ? (
@@ -34,7 +35,7 @@ const label = (p: Distribution["points"][number]) => `${p.vendor ? `${p.vendor} 
   </div>
   <div class="ax">
     <span>{short(dist.min)}</span>
-    <span>median {short(dist.median)}</span>
+    <span>{isZh() ? "中位数" : "median"} {short(dist.median)}</span>
     <span>{short(dist.max)}{unit && ` ${unit}`}</span>
   </div>
 </div>

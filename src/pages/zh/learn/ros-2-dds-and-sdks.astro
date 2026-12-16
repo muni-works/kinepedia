@@ -1,0 +1,146 @@
+---
+// zh edition of src/pages/learn/ros-2-dds-and-sdks.astro: the same frame, figures and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import StackFigure from "../../../components/learn/StackFigure.astro";
+import { robots } from "../../../lib/robots";
+import { partRowsOf, robotsNaming, linker, countOf } from "../../../lib/guides/software-parts";
+
+const L = linker();
+// which software belongs to which layer is this guide's call; names and robots come from the records
+const ROLES = [
+  { role: "机器人软件框架", ids: ["software/ros-2", "software/ros"] },
+  { role: "DDS：ROS 2 底层的传输层", ids: ["software/dds", "software/cyclone-dds", "software/fast-dds"] },
+  { role: "其他消息通信", ids: ["software/grpc", "software/network-protocols", "software/dora-rs"] },
+  {
+    role: "厂商 SDK 或电机库",
+    ids: ["software/sdk", "software/unitree-sdk2", "software/dynamixel-sdk", "software/rby1-sdk", "software/limx-luna-sdk", "software/reachy-sdk", "software/pal-sdk", "software/i2rt-python-api", "software/magicbot-z1-sdk", "software/openarm-can", "software/damiao-python-library", "software/motorbridge"],
+  },
+  { role: "ROS 软件包与控制框架", ids: ["software/ros2-control", "software/ros-control", "software/moveit", "software/moveit-2", "software/nav2", "software/openarm-ros2", "software/rby1-ros2", "software/engineai-ros", "software/interbotix-software", "software/rviz2", "software/orocos"] },
+];
+const groups = ROLES.map((g) => ({ ...g, rows: partRowsOf(g.ids) })).filter((g) => g.rows.length);
+
+const ros = robotsNaming(["software/ros-2", "software/ros"]);
+const ros2 = robotsNaming(["software/ros-2"]);
+const dds = robotsNaming(["software/dds", "software/cyclone-dds", "software/fast-dds"]);
+const sdk = robotsNaming(ROLES[3].ids);
+const listed = robots.filter((r) => (r.record?.software ?? []).length > 0);
+const both = sdk.filter((r) => ros.some((x) => x.slug === r.slug));
+
+const types = ["humanoid", "quadruped", "arm", "mobile_manipulator"].map((t) => {
+  const all = robots.filter((r) => r.record?.type === t);
+  const has = (set: typeof ros) => all.filter((r) => set.some((x) => x.slug === r.slug)).length;
+  return { t, all: all.length, ros: has(ros), dds: has(dds), sdk: has(sdk) };
+}).filter((x) => x.all);
+const share = (k: "ros" | "sdk") => [...types].sort((a, b) => b[k] / b.all - a[k] / a.all)[0];
+const topRos = share("ros");
+const topSdk = share("sdk");
+const pct = (n: number, d: number) => `${Math.round((100 * n) / d)}%`;
+// the type names as the English page's plurals read ("humanoids"), in Chinese
+const TYPE_ZH: Record<string, string> = { humanoid: "人形机器人", quadruped: "四足机器人", arm: "机械臂", mobile_manipulator: "移动操作机器人", exoskeleton: "外骨骼", other: "其他机器人" };
+---
+
+<Guide slug="ros-2-dds-and-sdks">
+  <p>机器人的关节、传感器和计算机都是各自独立的程序，常常运行在不同的电路板上，你自己写的代码也是其中之一。总得有个程序把关节指令发出去、把传感器读数传回来，而且每秒要来回很多次。这个角色就是<T t="Middleware">中间件</T>。在大多数科研和开发者机器人上，它要么是 <Fragment set:html={L.id("software/ros-2", "ROS 2")} />，要么是厂商自己的 <T t="SDK">SDK</T>，或者两者都有。</p>
+  <StackFigure
+    layers={[
+      { label: "ROS 软件包", note: "规划、导航、控制", ids: ROLES[4].ids },
+      { label: "ROS 2 或 ROS", note: "框架", ids: ROLES[0].ids },
+      { label: "厂商 SDK", note: "这款机器人自己的库", ids: ROLES[3].ids },
+      { label: "DDS 与消息通信", note: "传输层", ids: [...ROLES[1].ids, ...ROLES[2].ids] },
+    ]}
+    caption="从你的代码到机器人关节之间的各层软件。选择一款机器人，可以看到它自己的来源在每一层提到了什么；虚线框表示来源在这一层什么都没提，并不代表它没有。"
+  />
+
+  <h2 id="what-middleware-does">中间件做什么</h2>
+  <p>中间件位于机器人上的各个程序与连接它们的网络之间。每个程序把自己掌握的信息（IMU 的姿态、一帧相机图像、某个关节的位置）发布到一个有名字的话题上，关心这些信息的程序订阅这个话题即可。双方都不需要知道对方运行在哪里。正是这种<T t="Publish-subscribe">发布-订阅</T>模式，让你可以把仿真器换成真实机器人，或者把规划器从机载计算机挪到笔记本电脑上，而不必重写周围的代码。</p>
+  <p>中间件还负责在网络上发现其他程序、对消息做序列化、丢弃过时的数据而不是让它们排队，并且不让时间敏感的数据流排在视频流后面等待。</p>
+
+  <h2 id="ros-2-and-ros">ROS 2 与 ROS</h2>
+  <p><T t="ROS 2">ROS 2</T>，即机器人操作系统（Robot Operating System），其实并不是操作系统。它是一套运行在 Linux 之上的库、消息定义和工具（参见<a href="/learn/robot-operating-systems/">机器人运行什么操作系统</a>）。它的价值在于建立在它之上的软件：常见传感器的驱动、用于机械臂运动规划的 <Fragment set:html={L.id("software/moveit-2")} />、用于移动导航的 <Fragment set:html={L.id("software/nav2")} />、把硬件接入控制回路的 <Fragment set:html={L.id("software/ros2-control")} />，以及用来查看机器人所见内容的 <Fragment set:html={L.id("software/rviz2", "RViz")} />。</p>
+  <p>最初的 <Fragment set:html={L.id("software/ros", "ROS")} /> 现在称为 ROS 1，已经停止维护，但较老的机器人和科研代码仍在使用。厂商只写“ROS”而不带版本号时，要确认指的是哪一个；两者不经过桥接是不兼容的。本站收录的 {robots.length} 款机器人中，有 {ros2.length} 款提到 ROS 2，有 {ros.length} 款提到任一版本的 ROS。</p>
+
+  <h2 id="dds-the-transport-underneath">DDS：底层的传输</h2>
+  <p>ROS 1 有自己的消息传输机制。ROS 2 则把这项工作交给了 <T t="DDS">DDS</T>，即数据分发服务（Data Distribution Service）。这是一个用于发布-订阅的工业标准，本身已经处理好了节点发现、可靠性设置和实时传输。ROS 2 可以运行在多种 DDS 实现之上；本站记录中提到的是 <Fragment set:html={L.id("software/cyclone-dds")} />（{countOf("software/cyclone-dds")} 款机器人）和 <Fragment set:html={L.id("software/fast-dds")} />（{countOf("software/fast-dds")} 款）。</p>
+  <p>有些厂商绕开 ROS，直接用 DDS 通信。线上格式是一样的，所以 ROS 2 程序往往可以读取机器人的话题。厂商保留自己的消息类型，机器人上也不需要安装 ROS。如果机器人注明了 DDS 版本，你的电脑上要用相同的版本。DDS 版本不匹配，是机器人在网络上“找不到”的常见原因。</p>
+
+  <h2 id="what-a-maker-s-sdk-adds">厂商 SDK 带来什么</h2>
+  <p>厂商 SDK 是你为控制某一款特定机器人而链接的库。它知道这款机器人固件所接受的关节顺序、单位、安全限制和模式（阻尼、位置、扭矩）。有些 SDK 只是对 DDS 或 ROS 2 话题的一层薄封装；另一些则通过 CAN、WebSocket 或串口使用自己的协议。<Fragment set:html={L.id("software/unitree-sdk2")} />、<Fragment set:html={L.id("software/dynamixel-sdk", "DYNAMIXEL SDK")} /> 和 <Fragment set:html={L.id("software/rby1-sdk")} /> 是本站收录的几个例子。</p>
+  <p>SDK 通常是让机器人动起来最快的方式，也是使用其最底层模式的唯一途径。ROS 2 则是复用他人成果的途径：规划器、感知、数据集。本站收录的机器人中，有 {both.length} 款同时提到了厂商 SDK 和某个版本的 ROS。这是常见的做法：SDK 驱动关节，ROS 运行关节之上的一切。另有 {countOf("software/sdk")} 款机器人，厂商提到了 SDK 却没有说明名称。Kinepedia 把这些机器人列在<Fragment set:html={L.id("software/sdk", "厂商 SDK")} />页面上。</p>
+
+  <h2 id="which-robots-ship-with-which">哪些机器人配哪些软件</h2>
+  <p>每款机器人自己的来源提到的软件，按层分组。数量指本站收录的机器人数；一款机器人可以出现在多行中。每个零部件都链接到它的页面，附有厂商的原文措辞和来源。完整列表见<a href="/software/">机器人软件表</a>。</p>
+  <div class="sw">
+    <table class="parts">
+      <thead><tr><th>软件</th><th>机器人数</th><th>提及的机器人</th></tr></thead>
+      {
+        groups.map((g) => (
+          <tbody>
+            <tr class="grp"><th colspan="3">{g.role}</th></tr>
+            {g.rows.map(({ part, robots: rs }) => (
+              <tr>
+                <td><Fragment set:html={L.part(part)} /></td>
+                <td>{rs.length}</td>
+                <td><Fragment set:html={L.robots(rs)} /></td>
+              </tr>
+            ))}
+          </tbody>
+        ))
+      }
+    </table>
+  </div>
+
+  <h2 id="by-robot-type">按机器人类型</h2>
+  <p>本站收录的 {robots.length} 款机器人中，有 {listed.length} 款的来源提到了某种软件。按类型统计，提到某个版本的 ROS、某种 DDS 或厂商 SDK 的机器人数量如下：</p>
+  <div class="sw">
+    <table>
+      <thead><tr><th>类型</th><th>机器人数</th><th>ROS</th><th>DDS</th><th>SDK</th></tr></thead>
+      <tbody>
+        {
+          types.map((x) => (
+            <tr>
+              <td><a href={`/robots/?type=${x.t}`}>{TYPE_ZH[x.t]}</a></td>
+              <td>{x.all}</td>
+              <td>{x.ros}</td>
+              <td>{x.dds}</td>
+              <td>{x.sdk}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>{topRos.t === topSdk.t ? `从本站记录看，${TYPE_ZH[topRos.t]}在两项上都领先：其中 ${pct(topRos.ros, topRos.all)} 配有 ROS，${pct(topSdk.sdk, topSdk.all)} 配有厂商 SDK。` : `从本站记录看，${TYPE_ZH[topRos.t]}是最常配 ROS 的类型（${pct(topRos.ros, topRos.all)}），${TYPE_ZH[topSdk.t]}是最常配厂商 SDK 的类型（${pct(topSdk.sdk, topSdk.all)}）。`}数量少只说明厂商没有提及，不代表没有这些软件。</p>
+
+  <h2 id="how-to-choose">如何选择</h2>
+  <ul>
+    <li><strong>如果你要自己写控制程序</strong>，购买前先读 SDK 的文档：它开放哪些模式、以什么频率、用哪种编程语言。</li>
+    <li><strong>如果你想用现成的工具</strong>，查看有没有 ROS 2 软件包：供 RViz 使用的描述文件、ros2_control 驱动、MoveIt 配置。只提到 ROS 1 的机器人需要桥接或移植。</li>
+    <li><strong>如果你要训练策略</strong>，确认同一套接口在仿真中也能用；参见<a href="/learn/sim-to-real/">仿真到现实</a>和<a href="/learn/teleoperation-and-data-collection/">遥操作与数据采集</a>。</li>
+  </ul>
+</Guide>
+
+<style>
+  .sw {
+    overflow-wrap: break-word;
+  }
+  .sw :global(table.parts) {
+    table-layout: fixed;
+  }
+  .sw :global(table.parts thead th:first-child) {
+    width: 34%;
+  }
+  .sw :global(table.parts thead th:nth-child(2)) {
+    width: 4.5em;
+  }
+  .sw :global(table.parts td) {
+    overflow-wrap: anywhere;
+  }
+  .sw :global(tr.grp th) {
+    padding-top: 18px;
+    color: var(--text);
+    border-bottom-color: var(--line);
+  }
+</style>

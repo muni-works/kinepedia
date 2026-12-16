@@ -1,0 +1,134 @@
+---
+// zh edition of src/pages/learn/robot-editions.astro: the same frame, figures and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import EditionPicker from "../../../components/learn/robots/EditionPicker.astro";
+import { robots } from "../../../lib/robots";
+import { unitreeRobots, nameOf, rec, usd, lowest, priceText, entries, eduEntries, eduPrices, eduContactSales, editionEntries, optionEntries, linker, noteHead, type Entry } from "../../../lib/guides/robot-data";
+import { money } from "../../../lib/price";
+import { partById } from "../../../lib/parts";
+import { robotHref, partHref, vendorHref, guideHref } from "../../../lib/routes";
+import { shortVendor } from "../../../lib/data";
+import { vendorLocal } from "../../../lib/names";
+
+const link = linker();
+const unitreeHref = link(vendorHref("unitree"))!;
+const unitree = vendorLocal("unitree", "Unitree");
+const KIND: Record<string, string> = { chips: "计算机", sensors: "传感器", models: "模型", software: "软件" };
+
+// a part named in an entry, linked the first time it appears on the page
+const partLink = (id: string, label: string) => {
+  const p = partById.get(id);
+  return { text: label, href: p ? link(partHref(id)) : null };
+};
+const entryParts = (e: Entry) =>
+  e.entry.options?.length ? e.entry.options.map((o) => partLink(o.part, o.label)) : [e.entry.part ? partLink(e.entry.part, e.entry.label) : { text: e.entry.label, href: null }];
+
+// the Unitree line, cheapest first
+const line = [...unitreeRobots]
+  .sort((a, b) => (usd(a) ?? Infinity) - (usd(b) ?? Infinity))
+  .map((r) => {
+    const edu = eduPrices(r)[0];
+    const eduWords = eduContactSales(r);
+    return { r, href: link(robotHref(r.slug)), base: lowest(r), edu, eduWords, eduOnly: eduEntries(r), options: optionEntries(r) };
+  });
+const withEdu = line.filter((x) => x.eduOnly.length);
+const contactSales = line.filter((x) => !x.edu && x.eduWords).length;
+const pc2 = withEdu.filter((x) => x.eduOnly.some((e) => /PC ?2/.test(e.entry.where ?? ""))).length;
+
+// the robots whose EDU entries are listed in detail: those with the most EDU-only entries
+const detail = [...withEdu].sort((a, b) => b.eduOnly.length - a.eduOnly.length).slice(0, 3).map((x) => ({ ...x, items: x.eduOnly.map((e) => ({ kind: KIND[e.kind], where: e.entry.where!, parts: entryParts(e) })) }));
+const optionRobots = line.filter((x) => x.options.length).map((x) => ({ ...x, items: x.options.map((e) => ({ where: e.entry.where ?? "", parts: entryParts(e) })) }));
+
+// beyond Unitree: robots whose on-board entries name an edition
+const others = robots.filter((r) => r.vendor !== "unitree" && editionEntries(r).length);
+const otherList = others.slice(0, 6).map((r) => ({ name: nameOf(r), href: link(robotHref(r.slug)), where: editionEntries(r)[0].entry.where! }));
+const otherVendors = new Set(others.map((r) => shortVendor(rec(r).vendor))).size;
+const eduPriced = robots.filter((r) => eduPrices(r).length).length;
+const allOptions = robots.filter((r) => optionEntries(r).length).length;
+// what the Unitree records say about ROS 2: on how many robots it is tied to the EDU edition
+const rosOn = unitreeRobots.filter((r) => entries(r).some((e) => e.entry.part === "software/ros-2"));
+const rosEdu = rosOn.filter((r) => entries(r).some((e) => e.entry.part === "software/ros-2" && /\bEDU\b/.test(e.entry.where ?? ""))).length;
+const ros = partById.get("software/ros-2") ? link(partHref("software/ros-2")) : null;
+---
+
+<Guide slug="robot-editions">
+  <p>许多机器人会以两个或更多外观相同的版本出售。便宜的版本运行厂商自带的行走、对话和应用功能；贵的版本通常叫 <T t="EDU edition">EDU 版</T>、开发者版或 Pro 版，增加了编写自己代码所需的东西。如果你打算做研究、教授机器人课程或开发应用，版本几乎比任何参数都重要。本指南以本站收录的 <a href={unitreeHref}>{unitree}</a> 产品线为例，讲解两者的区别。</p>
+
+  <h2 id="what-a-base-edition-lets-you-do">基础版能做什么</h2>
+  <p>基础版是一件成品。它会走、能保持平衡、响应遥控器或手机应用，并运行厂商随机提供的各种动作。你通常可以通过厂商的应用或高层接口触发这些动作、读取部分状态，但关节是由厂商自己的控制器驱动的，运行在一台你无法登录的计算机上。这意味着不能使用自定义的行走策略，不能把新传感器接入机器人的计算机，也无法访问底层电机指令。</p>
+  <p>用于演示、前台接待，或者了解机器人能做什么，这就够了。但如果要做能写进论文的工作，通常就不够了。</p>
+
+  <h2 id="what-the-higher-editions-add">更高的版本增加了什么</h2>
+  <p>更高的版本通常会增加三样东西。第一是第二台计算机，往往是一块 NVIDIA Jetson 模组，专门留给你的代码使用。厂商把第一台计算机留给平衡和安全控制，所以你的程序崩溃时，机器人不会摔倒。第二是更多的传感器，比如深度相机、激光雷达或腕部相机，往往连支架和驱动都已经配好。第三是软件权限：底层 <T t="SDK">SDK</T>、ROS 支持、仿真模型和训练代码，让你可以用自己的动作替换厂商的动作。</p>
+  <p>有些部件属于<T t="Buyer option">选配</T>，而不是与某个版本绑定。买家可以在两台计算机中选一台，或者加装一个计算背包。本站记录同时保存这两类条目。机器人页面会标出所在位置写明某个版本的条目，并列出每项选配的可选内容。</p>
+
+  <h2 id="the-unitree-line">{unitree} 产品线</h2>
+  <p>本站收录的 {unitree} 机器人中有 {line.filter((x) => x.base).length} 款有价格，其中 {contactSales} 款的 EDU 版标为“联系销售”而不是具体价格。“仅 EDU 版条目”统计的是机器人自身来源与 EDU 版绑定的计算机、传感器和软件。</p>
+  <EditionPicker />
+  <table>
+    <thead><tr><th>机器人</th><th>最低价格</th><th>EDU 版价格</th><th>仅 EDU 版条目</th></tr></thead>
+    <tbody>
+      {
+        line.map((x) => (
+          <tr>
+            <td>{x.href ? <a href={x.href}>{nameOf(x.r)}</a> : nameOf(x.r)}</td>
+            <td>{x.base ? priceText(x.base) : <span class="k-z">·</span>}</td>
+            <td>{x.edu ? money(x.edu.amount, x.edu.currency) : x.eduWords ? "联系销售" : <span class="k-z">·</span>}</td>
+            <td>{x.eduOnly.length || <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>本站收录的 {line.length} 款 {unitree} 机器人中，有 {withEdu.length} 款列出了只随 EDU 版提供的部件。各来源所说的每款增加的内容：</p>
+  {
+    detail.map((x) => (
+      <>
+        <h3>{nameOf(x.r)}</h3>
+        <ul>
+          {x.items.map((i) => (
+            <li>
+              {i.kind}：{i.parts.map((p, k) => <>{k > 0 && " 或 "}{p.href ? <a href={p.href}>{p.text}</a> : p.text}</>)} <span class="k-lbl">{i.where}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+  <p>{pc2 > 0 && <>有 {pc2} 款机器人的来源提到了一台只随 EDU 版提供的开发计算机 PC2。</>}规律与上文所述一致：一台运行你自己代码的计算机，为繁重的 AI 工作再加一台计算机留出的空间，以及与之配套的额外传感器。{rosOn.length > 0 && <>在记录中提到 {ros ? <a href={ros}>ROS 2</a> : "ROS 2"} 的 {rosOn.length} 款 {unitree} 机器人中，有 {rosEdu} 款把它与 EDU 版绑定。</>}</p>
+
+  {
+    optionRobots.length > 0 && (
+      <>
+        <h2 id="buyer-options">选配</h2>
+        <p>有些条目是一种选择，而不是固定的部件。本站收录的 {unitree} 机器人中：</p>
+        <ul>
+          {optionRobots.flatMap((x) =>
+            x.items.map((i) => (
+              <li>
+                {nameOf(x.r)}：{i.parts.map((p, k) => <>{k > 0 && " 或 "}{p.href ? <a href={p.href}>{p.text}</a> : p.text}</>)} <span class="k-lbl">{i.where}</span>
+              </li>
+            )),
+          )}
+        </ul>
+        <p>在本站收录的全部机器人中，有 {allOptions} 款至少有一项选配。这种选择通常是在价格和算力之间权衡：较新的 GPU 模组能在机器人上运行更大的模型，较旧的或 x86 的模组更便宜，开发起来也更容易。</p>
+      </>
+    )
+  }
+
+  <h2 id="other-makers">其他厂商</h2>
+  <p>除 {unitree} 之外，还有来自 {otherVendors} 家厂商的 {others.length} 款机器人，其机载条目与某个具名版本绑定；另有 {eduPriced} 款机器人列出了 EDU 版的价格。例如：</p>
+  <ul>{otherList.map((o) => <li>{o.href ? <a href={o.href}>{o.name}</a> : o.name} <span class="k-lbl">{o.where}</span></li>)}</ul>
+  <p>版本的叫法各不相同：Education、Developer、Pro、Open Source 或 Max 版，都可能指带额外计算机的那一档，而同一个词在不同厂商那里也可能意思不同。要看机器人的机载清单，而不是版本名称。</p>
+
+  <h2 id="which-edition-to-buy">该买哪个版本</h2>
+  <ul>
+    <li><strong>你想在机器人上运行自己的控制或 AI 代码：</strong>买带开发计算机和底层 SDK 权限的版本。这些东西以后没有厂商配合是加不上的。<a href={guideHref("ros-2-dds-and-sdks")}>ROS 2、DDS 和机器人 SDK</a> 讲解了这种权限具体是什么样的。</li>
+    <li><strong>你只需要机器人完成厂商演示的那些功能：</strong>基础版就够了，价格往往只是零头。<a href={guideHref("humanoid-robot-cost")}>人形机器人要多少钱</a>展示了差距能有多大。</li>
+    <li><strong>你还不确定：</strong>以书面形式向厂商询问基础版的 SDK 允许做什么、能否升级，以及 EDU 版的价格包含什么。“联系销售”的报价背后，往往藏着手、备用电池或支持服务。</li>
+  </ul>
+  <p>关于购买决策的其他方面，请参见<a href={guideHref("how-to-choose-a-humanoid-robot")}>如何选择人形机器人</a>。</p>
+</Guide>

@@ -1,0 +1,74 @@
+---
+// zh edition of src/pages/learn/reading-datasheets.astro: the same frame, figure, tables and links, the
+// prose in Chinese, written by hand. Each <h2> carries the English page's id. Field and group names come
+// from the catalog (lib/i18n/zh.ts), as on the actuator pages; the meanings from the zh glossary. Vendors'
+// own labels stay as they wrote them. scripts/check-zh.ts fails the build if this page's figures or
+// links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import { actuators } from "../../../lib/data";
+import { SPECS, SPEC_GROUPS } from "../../../lib/specs";
+import { t as tr } from "../../../lib/i18n";
+import { slugify } from "../../../lib/routes";
+import { TERMS_ZH } from "../../../lib/terms/zh";
+import DatasheetFigure from "../../../components/learn/DatasheetFigure.astro";
+
+// for each spec, the different labels vendors use for it, from the records' vendor_term
+const terms = (key: string) => {
+  const seen = new Map<string, number>();
+  for (const a of actuators)
+    for (const c of a.specs[key] ?? []) {
+      const t = (c as { vendor_term?: string }).vendor_term?.trim();
+      if (t && t.length < 40 && /[a-z]/i.test(t)) seen.set(t, (seen.get(t) ?? 0) + 1);
+    }
+  return [...seen].sort((x, y) => y[1] - x[1]).slice(0, 6).map(([t]) => t);
+};
+const groups = SPEC_GROUPS.map((g) => ({ title: g.title, keys: g.keys.filter((k) => terms(k).length > 0) })).filter((g) => g.keys.length);
+
+// what each field means: the glossary's zh definitions (lib/terms/zh), so the guide and the term pages agree
+const desc = (k: string) => TERMS_ZH[slugify(SPECS[k].label)]?.text.replace(/。$/, "") ?? SPECS[k].desc;
+---
+
+<Guide slug="reading-datasheets">
+  <p>执行器的数据手册涵盖的都是那么几个物理量，但没有哪两家厂商的标法完全一样。本指南逐个字段讲解：每个数值是什么意思、要注意什么，以及厂商实际使用的叫法，这些叫法取自本站数据库中的声明。</p>
+  <DatasheetFigure />
+
+  <h2 id="things-to-check-on-any-figure">任何数值都要核对的几点</h2>
+  <ul>
+    <li><strong>减速器的哪一侧。</strong>输出端的扭矩和转速才是关节实际感受到的。电机端的数值与之相差一个<T t="Gear ratio">减速比</T>。</li>
+    <li><strong>在什么电压下。</strong>转速随电压变化；很多厂商会列出两个电压下的数值。</li>
+    <li><strong>能持续多久。</strong>没有注明持续时间的<T t="Peak torque">峰值扭矩</T>只是一个上限，而不是可以用来干活的数值。</li>
+    <li><strong>哪一种电流。</strong>相电流还是电源电流，峰值还是有效值（RMS）：厂商很少说明，而数字之间可能相差 40% 以上。</li>
+  </ul>
+
+  <h2 id="field-by-field">逐个字段</h2>
+  {
+    groups.map((g) => (
+      <>
+        <h3>{tr(g.title)}</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>字段</th>
+              <th>含义</th>
+              <th>厂商的叫法</th>
+            </tr>
+          </thead>
+          <tbody>
+            {g.keys.map((k) => (
+              <tr>
+                <td>
+                  {tr(SPECS[k].label)}
+                  {SPECS[k].unit && <span style="color: var(--label)"> {SPECS[k].unit}</span>}
+                </td>
+                <td style="font-family: var(--serif); font-size: 15px; line-height: 22px">{desc(k)}</td>
+                <td style="font-size: 13px">{terms(k).join(" · ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    ))
+  }
+  <p>本站每个字段遵循的具体规则，参见<a href="/learn/glossary/">术语表</a>。</p>
+</Guide>

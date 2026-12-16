@@ -1,0 +1,101 @@
+---
+// zh edition of src/pages/learn/depth-cameras.astro: the same frame, tables and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import MaybeLink from "../../../components/learn/MaybeLink.astro";
+import { parts } from "../../../lib/data";
+import { part, uses, robotsWith, robotName, placeOf, once, partHref, robotHref } from "../../../lib/onboard";
+import { guideHref } from "../../../lib/routes";
+
+const a = once();
+const has = (id: string) => parts.some((p) => p.id === id);
+// the depth cameras on record, by family
+const FAMILIES = [
+  { name: "RealSense", ids: ["sensors/realsense-d405", "sensors/realsense-d435", "sensors/realsense-d435i"] },
+  { name: "Orbbec", ids: ["sensors/gemini-2", "sensors/gemini-305", "sensors/gemini-336", "sensors/orbbec-astra-pro"] },
+  { name: "ZED", ids: ["sensors/zed-mini", "sensors/zed-x"] },
+  { name: "OAK", ids: ["sensors/oak-ffc-tof-33d"] },
+].map((f) => ({ ...f, ids: f.ids.filter(has) }));
+const fam = (name: string) => FAMILIES.find((f) => f.name === name)!;
+const NAMED = FAMILIES.flatMap((f) => f.ids);
+const GENERIC = ["sensors/depth-camera", "sensors/stereo-camera"];
+const named = robotsWith(NAMED);
+const genericOnly = robotsWith(GENERIC).filter((r) => !named.includes(r));
+const rows = NAMED.map((id) => ({ id, p: part(id), uses: uses(id) })).filter((r) => r.uses.length);
+const atWrist = rows.flatMap((r) => r.uses).filter((u) => placeOf(u.where) === "hands and wrists").length;
+const allUses = rows.flatMap((r) => r.uses).length;
+const top = [...FAMILIES].sort((x, y) => robotsWith(y.ids).length - robotsWith(x.ids).length)[0];
+---
+
+<Guide slug="depth-cameras">
+  <p><T t="Depth camera">深度相机</T>逐个像素地告诉机器人视野中每样东西的距离，通常同时提供彩色图像。大多数机器人靠它抓取物体、查看正前方的地面。本站收录中有 {named.length} 款机器人写明了深度相机的品牌和型号；另有 {genericOnly.length} 款只列出<MaybeLink href={a(partHref("sensors/depth-camera"))}>深度相机</MaybeLink>或<MaybeLink href={a(partHref("sensors/stereo-camera"))}>双目相机</MaybeLink>，没有说明是哪一款。具名的型号分属四个系列。</p>
+
+  <h2 id="three-ways-to-measure-depth">测量深度的三种方式</h2>
+  <p><strong>双目。</strong>相距不远的两个相机看到同一个点的位置略有不同，这个偏移给出距离。只靠观察的<T t="Stereo camera">双目相机</T>称为被动式，在户外表现很好（户外阳光会淹没相机投射的任何图案），但在没有可匹配内容的空白表面上会失效。机器人上的深度相机大多是主动双目：加一个红外投射器向场景撒上散斑，即使对着白墙，两个相机也有纹理可用。</p>
+  <p><strong>结构光。</strong>一个相机加一个投射器。投射器投出已知图案，图案在表面上弯曲的方式给出表面的形状。<T t="Structured light">结构光</T>在室内近距离精度高，在阳光下表现差。</p>
+  <p><strong>飞行时间（ToF）。</strong>相机发出红外光脉冲或调制光波，并对每个像素测量光返回所需的时间。<T t="Time of flight">飞行时间（ToF）</T>相机不需要纹理，结构简单，但分辨率较低，反光或很暗的表面以及附近的其他 ToF 相机都会干扰它。</p>
+  <p>双目相机两个镜头之间的间距决定了它的有效量程。间距大的看得远，但无法让两路视野对准非常近的物体，所以为手腕设计的相机采用间距窄的镜头对和很短的最小距离。</p>
+
+  <h2 id="realsense">RealSense</h2>
+  <p>本站收录中有 {robotsWith(fam("RealSense").ids).length} 款机器人搭载 RealSense 相机。各型号，摘自其零件记录原文：</p>
+  <ul class="records">
+    {fam("RealSense").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>：{part(id).about}</li>)}
+  </ul>
+
+  <h2 id="orbbec">Orbbec</h2>
+  <p>本站收录中有 {robotsWith(fam("Orbbec").ids).length} 款机器人搭载 Orbbec 相机。各型号，摘自其零件记录原文：</p>
+  <ul class="records">
+    {fam("Orbbec").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>：{part(id).about}</li>)}
+  </ul>
+
+  <h2 id="zed">ZED</h2>
+  <p>ZED 相机由 Stereolabs 制造；本站收录中有 {robotsWith(fam("ZED").ids).length} 款机器人搭载。各型号：</p>
+  <ul class="records">
+    {fam("ZED").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>：{part(id).about}</li>)}
+  </ul>
+
+  <h2 id="oak">OAK</h2>
+  <p>OAK 系列板卡和相机由 Luxonis 制造。<a href="/sensors/?maker=Luxonis">本站收录的 Luxonis 传感器</a>还包括一款广角彩色相机；能测量深度的是一块飞行时间板卡：</p>
+  <ul class="records">
+    {fam("OAK").ids.map((id) => <li><MaybeLink href={a(partHref(id))}>{part(id).name}</MaybeLink>：{part(id).about}</li>)}
+  </ul>
+
+  <h2 id="where-robots-carry-them">机器人把它装在哪里</h2>
+  <p>深度相机的位置决定了它的用途。装在头部，它看向机器人正在看的地方：一个人、一个货架、一个门把手。很多人形机器人把头部相机向下倾斜，让它同时看到前方一两步的地面，行走控制器在楼梯和不平地面上落脚需要这些信息。装在胸部或腰部的相机专职做这件事，对着脚前的地面，让头部可以自由环顾。</p>
+  <p>装在手腕上，相机随手移动。手靠近物体时，头部的视线会被手本身挡住，而手腕相机能一直看着物体，直到最后一厘米。所以手腕相机需要很短的最小量程，这也是为什么用于示教学习的机械臂几乎都会装一个：用手腕视角训练的策略能学到物体在接触前一刻的样子。既要行走又要抓取的机器人，最终会装好几个深度相机，各在不同位置，型号也常常不同。</p>
+
+  <h2 id="which-robots-carry-which">哪些机器人搭载哪一款</h2>
+  <p>每款具名深度相机，以及来源中列出它的机器人，位置或版本以灰色显示。本站收录中机器人最多的系列是 {top.name}，共 {robotsWith(top.ids).length} 款。在 {allUses} 条条目中，有 {atWrist} 条把相机装在手腕、手或夹爪上。</p>
+  <table>
+    <thead><tr><th>相机</th><th>机器人</th></tr></thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <td><MaybeLink href={a(partHref(r.id))}>{r.p.name}</MaybeLink></td>
+            <td>
+              {r.uses.map((u, i) => (
+                <>
+                  {i > 0 && <br />}
+                  <MaybeLink href={a(robotHref(u.robot.slug))}>{robotName(u.robot)}</MaybeLink>
+                  {u.where && <span class="meta"> · {u.where}</span>}
+                </>
+              ))}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="how-to-choose-a-depth-camera">如何选择深度相机</h2>
+  <ul>
+    <li><strong>量程。</strong>用于手腕，要选最小距离短的，否则手刚够到物体时相机就看不见了。用于头部或胸部，要选能看到几米远的。</li>
+    <li><strong>光照。</strong>在户外工作的机器人需要双目；投射图案和飞行时间在阳光下都会失效。</li>
+    <li><strong>运动。</strong>全局快门可以避免相机快速运动时的拖影，这对行走机器人的头部很重要。有些相机还自带 <T t="IMU">IMU</T>，有助于跟踪相机自身的运动。</li>
+    <li><strong>软件。</strong>先看驱动是否支持机器人的计算机和 ROS 版本，再看参数。驱动好的相机，胜过没有驱动的更好相机。</li>
+  </ul>
+  <p>深度相机的量程最多几米。要给整栋楼建图，机器人会加装激光雷达；<a href={guideHref("how-robots-see")}>机器人如何看见</a>把两者放在一起比较。</p>
+</Guide>

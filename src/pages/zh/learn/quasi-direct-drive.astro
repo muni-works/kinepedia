@@ -1,0 +1,43 @@
+---
+// zh edition of src/pages/learn/quasi-direct-drive.astro: the same frame, figures and links, the prose
+// in Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the
+// build if this page's figures or links differ from the English page's.
+import { actuatorHref, topicHref } from "../../../lib/routes";
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import ReflectedInertiaFigure from "../../../components/learn/ReflectedInertiaFigure.astro";
+import RatioDensityFigure from "../../../components/learn/RatioDensityFigure.astro";
+import { actuators, shortVendor } from "../../../lib/data";
+import { isQdd, QDD_MAX_RATIO, headline, torqueDensity } from "../../../lib/headline";
+import { median, r1 } from "../../../lib/stats";
+
+const qdd = actuators.filter(isQdd);
+const ratios = qdd.map((a) => headline(a, "gear_ratio")!.value);
+const dens = qdd.map((a) => torqueDensity(a)?.value).filter((v): v is number => v !== undefined);
+const top = [...qdd].sort((x, y) => (torqueDensity(y)?.value ?? 0) - (torqueDensity(x)?.value ?? 0)).slice(0, 5);
+---
+
+<Guide slug="quasi-direct-drive">
+  <p><T t="Quasi-direct drive (QDD)">准直驱（QDD）</T><T t="Actuator">执行器</T>把一台大尺寸、高扭矩的电机与一个低减速比的减速器配在一起，减速比通常在大约 6:1 到 10:1 之间。它介于完全没有减速器的直驱电机和传统舵机之间，后者的减速比可能达到 100:1 甚至更高。</p>
+
+  <h2 id="why-a-low-ratio-matters">为什么低减速比很重要</h2>
+  <p>减速器会把电机的扭矩按减速比放大，但从输出端看，它同样会放大电机的<T t="Inertia">转动惯量</T>和摩擦，其中惯量按减速比的平方放大。在 100:1 时，输出端感觉又僵又沉；在 8:1 时，它仍然轻到可以用手推动。这让准直驱执行器具备了腿式机器人看重的三个特性：</p>
+  <ReflectedInertiaFigure />
+  <ul>
+    <li><strong><T t="Back-drivability">反向驱动性</T>。</strong>输出端受到的力可以反过来带动电机。腿可以吸收落地的冲击，而不是把冲击直接传进齿轮。</li>
+    <li><strong>无需传感器的力控制。</strong>由于减速器中的损耗很小，电机电流就能很好地估计输出扭矩。这通常被称为<T t="Proprioceptive actuation">本体感知驱动</T>。</li>
+    <li><strong>速度。</strong>低减速比让输出端保留了更多的电机转速，这对快速摆腿很重要。</li>
+  </ul>
+
+  <h2 id="what-it-gives-up">它牺牲了什么</h2>
+  <p>不靠大减速比来获得扭矩，电机本身就必须做成大直径，这会增加重量、占用空间。保持负载不动时要一直消耗电流，所以把手臂伸出去保持不动的准直驱执行器会发热，而高减速比、能自锁的驱动则不会。此外，位置刚度靠的是控制回路，而不是减速器。</p>
+  <p>正因如此，准直驱在四足机器人和人形机器人的腿部占主导地位，而精密的工业机械臂则倾向于使用<T t="Harmonic drive">谐波</T>或<T t="Cycloidal drive">摆线</T>减速器。参见<a href="/learn/gear-types/">各类减速方式对比</a>。</p>
+
+  <h2 id="how-this-site-marks-qdd">本站如何标注 QDD</h2>
+  <p>厂商对“QDD”的用法很随意，有时只是一个营销用语。本站的这个标签是按规则判定的，而不是照单全收：一款执行器记录的传动方式为行星减速或直驱，且记录的<T t="Gear ratio">减速比</T>不超过 {QDD_MAX_RATIO}:1 时，才标为 QDD。厂商没有说明传动方式的执行器无法入选，即使它们很可能符合条件。</p>
+  <RatioDensityFigure />
+  <p class="data"><a href={topicHref("qdd")}>{qdd.length} 款执行器符合条件</a>，减速比从 {r1(Math.min(...ratios))}:1 到 {r1(Math.max(...ratios))}:1，扭矩密度中位数为 {Math.round(median(dens))} N·m/kg。扭矩密度最高的是：{top.map((a, i) => (
+    <>
+      {i > 0 && "、"}<a href={actuatorHref(a.id)} data-card={a.id}>{shortVendor(a.vendor)} {a.model}</a>（{Math.round(torqueDensity(a)!.value)}）</>
+  ))}。</p>
+</Guide>

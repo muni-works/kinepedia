@@ -1,0 +1,96 @@
+---
+// zh edition of src/pages/learn/nvidia-jetson-robots.astro: the same frame, tables and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import MaybeLink from "../../../components/learn/MaybeLink.astro";
+import { part, uses, robotsWith, robotName, once, partHref, robotHref } from "../../../lib/onboard";
+import { guideHref } from "../../../lib/routes";
+import { robots } from "../../../lib/robots";
+
+const a = once();
+// the Jetson part records, smallest tier to largest, then the entries that don't say which tier
+const TIERS = ["chips/jetson-nano", "chips/jetson-orin-nano", "chips/jetson-orin-nx", "chips/jetson-agx-orin", "chips/jetson-thor"];
+const UNSAID = ["chips/jetson-orin", "chips/jetson"];
+const ALL = [...TIERS, ...UNSAID];
+const rows = ALL.map((id) => ({ id, p: part(id), uses: uses(id) })).filter((r) => r.uses.length);
+const entries = rows.flatMap((r) => r.uses);
+// an entry tied to an edition, an upgrade or an option, in its source's own words
+const tied = (w?: string) => !!w && /option|edu|pro\b|pro |only|upgrade|edition|版|accessory|backpack|development|PC[2-4]/i.test(w);
+const tiedCount = entries.filter((u) => u.option || tied(u.where)).length;
+const carriers = robotsWith(ALL);
+const count = (id: string) => robotsWith([id]).length;
+const most = [...TIERS].sort((x, y) => count(y) - count(x))[0];
+const thorRobots = robotsWith(["chips/jetson-thor"]);
+---
+
+<Guide slug="nvidia-jetson-robots">
+  <p>本站收录的 {robots.length} 款机器人中，有 {carriers.length} 款以 NVIDIA 的 Jetson 模组作为 AI 计算机，标配或选配。这个系列从面向教育机器人的小模组，一直到 Thor，即 NVIDIA 面向运行大模型的人形机器人推出的模组。本指南解释各档位的用途，以及各自由哪些机器人搭载，按机器人自身的来源统计。</p>
+
+  <h2 id="what-a-jetson-is">Jetson 是什么</h2>
+  <p>Jetson 是一种<T t="System on module">核心模组（SoM）</T>：ARM 处理器、NVIDIA <T t="GPU">GPU</T>、内存和存储集成在一块小板卡上。它插在机器人厂商自行设计的载板上，载板提供机器人所需的相机、网络和电源接口。NVIDIA 自己的软件栈在整个系列中是一致的，在 GPU 上运行视觉和语言模型，所以为一个档位写的代码大多可以迁移到另一个档位。</p>
+  <p>在大多数机器人里，Jetson 并不是让机器人保持站立的那台计算机。那是一台独立的运动控制器，Jetson 在旁边负责感知和 AI 任务，往往就是买家用来编程的开发计算机。<a href={guideHref("robot-computers")}>机器人里装的是什么计算机</a>解释了这种分工。</p>
+
+  <h2 id="the-tiers-smallest-to-largest">各档位，从小到大</h2>
+  <p>每个档位都在尺寸、功耗和成本，与能运行多大的模型、能接入多少路相机之间做取舍。NVIDIA 以 <T t="TOPS">TOPS</T> 标注每个模组的算力；如果零件记录引用了这个数值，会在下面对应的档位中显示。这些数字只能作粗略参考：它们是神经网络运算的峰值，按厂商自己的方法测得。</p>
+
+  <h3>Jetson Nano</h3>
+  <p>最初的小型 Jetson，早于 Orin 一代。它仍出现在科研机器人中，也用于相机推流之类的任务。</p>
+  <div class="data"><span class="label"><MaybeLink href={a(partHref("chips/jetson-nano"))}>Jetson Nano</MaybeLink> 记录原文</span>{part("chips/jetson-nano").about}</div>
+
+  <h3>Jetson Orin Nano</h3>
+  <p>入门级 Orin 模组：足够做目标检测、接一两路相机、运行小模型。机器人厂商把它装在教育版上，买家想要一台用来学习的 AI 计算机，又不想承担更大模组的成本。</p>
+  <div class="data"><span class="label"><MaybeLink href={a(partHref("chips/jetson-orin-nano"))}>Jetson Orin Nano</MaybeLink> 记录原文</span>{part("chips/jetson-orin-nano").about}</div>
+
+  <h3>Jetson Orin NX</h3>
+  <p>尺寸同样小巧，GPU 更大。它是人形机器人开发计算机的常见选择：足以处理多路相机、建图和中等规模的模型，功耗也在小型机器人的电池承受范围之内。</p>
+  <div class="data"><span class="label"><MaybeLink href={a(partHref("chips/jetson-orin-nx"))}>Jetson Orin NX</MaybeLink> 记录原文</span>{part("chips/jetson-orin-nx").about}</div>
+
+  <h3>Jetson AGX Orin</h3>
+  <p>最大的 Orin，板卡更大、内存更多。厂商在机器人需要同时运行大量传感器或更大的模型时选用它，也把它装在专业版和科研版上。</p>
+  <div class="data"><span class="label"><MaybeLink href={a(partHref("chips/jetson-agx-orin"))}>Jetson AGX Orin</MaybeLink> 记录原文</span>{part("chips/jetson-agx-orin").about}</div>
+
+  <h3>Jetson Thor</h3>
+  <p>最新一代，专为在机器人本体上运行生成式模型而设计：<a href={guideHref("vision-language-action-models")}>视觉-语言-动作模型</a>，输入相机图像和一条指令，输出动作。它比 Orin 模组更大、功耗更高，在较小的人形机器人上常常作为外挂扩展提供，而不是内置。</p>
+  <div class="data"><span class="label"><MaybeLink href={a(partHref("chips/jetson-thor"))}>Jetson Thor</MaybeLink> 记录原文</span>{part("chips/jetson-thor").about}</div>
+
+  <h2 id="which-robots-carry-which">哪些机器人搭载哪一款</h2>
+  <p>每款机器人的 Jetson 条目，按其来源给出，版本或用途以灰色显示。有些厂商只写了系列名：它们归在 <MaybeLink href={a(partHref("chips/jetson-orin"))}>Jetson Orin</MaybeLink> 或单纯的 <MaybeLink href={a(partHref("chips/jetson"))}>Jetson</MaybeLink> 之下。提供多种模组可选的机器人会出现在每一款之下。</p>
+  <table>
+    <thead><tr><th>模组</th><th>机器人数</th><th>搭载机器人</th></tr></thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <td><MaybeLink href={a(partHref(r.id))}>{r.p.name}</MaybeLink></td>
+            <td>{count(r.id)}</td>
+            <td>
+              {r.uses.map((u, i) => (
+                <>
+                  {i > 0 && <br />}
+                  <MaybeLink href={a(robotHref(u.robot.slug))}>{robotName(u.robot)}</MaybeLink>
+                  {u.where && <span class="meta"> · {u.where}</span>}
+                </>
+              ))}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>本站收录中最常见的档位是 {part(most).name}，用于 {count(most)} 款机器人。已有 {thorRobots.length} 款机器人列出了 Thor。</p>
+
+  <h2 id="standard-or-an-option">标配还是选配</h2>
+  <p>机器人的 Jetson 条目要仔细看。本站收录的 {entries.length} 条 Jetson 条目中，有 {tiedCount} 条在来源原文中与某个版本、升级或选配挂钩：“EDU only”“Pro edition”“optional”，或者一个背包配件。同一款机器人的基础版往往根本没有 GPU 计算机，只有运动控制器，能行走、能运行厂商自带的演示，却运行不了你自己的模型。如果你打算在机器人上运行自己的感知或学习代码，要确认哪个版本带这个模组，以及它是你可以编程的，还是厂商留给自家软件用的；<a href={guideHref("robot-editions")}>基础版与 EDU 版</a>逐一介绍了各版本开放了什么。</p>
+  <p>有些厂商不用 NVIDIA。RK3588 等 ARM 处理器内置了小型神经网络处理器，足以运行轻量模型；另一些厂商只给出 TOPS 数值。<a href="/chips/?maker=NVIDIA">本站收录的 NVIDIA 芯片</a>和其他所有处理器在同一张表里。</p>
+
+  <h2 id="choosing-a-tier">如何选择档位</h2>
+  <ul>
+    <li><strong>学习和教学。</strong>Orin Nano 足以运行检测模型、学习这套工具。</li>
+    <li><strong>建图、多路相机、中等规模的模型。</strong>Orin NX 是小型人形机器人上常见的开发计算机。</li>
+    <li><strong>同时运行大量传感器或更大的模型。</strong>AGX Orin，前提是机器人有足够的空间和电池容纳它。</li>
+    <li><strong>在机器人上运行视觉-语言-动作模型。</strong>Thor，最新的人形机器人正在加装它。</li>
+  </ul>
+  <p>模型比模组更重要：训练成在 Orin NX 上运行的策略并不需要 Thor。各档位上运行什么，连同为它提供图像的相机，在<a href={guideHref("how-robots-see")}>机器人如何看见</a>中介绍。</p>
+</Guide>

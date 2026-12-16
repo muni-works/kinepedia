@@ -5,6 +5,7 @@ import { actuatorHref } from "../../lib/routes";
 import { actuators, shortVendor } from "../../lib/data";
 import { torqueDensity } from "../../lib/headline";
 import { median } from "../../lib/stats";
+import { isZh } from "../../lib/i18n";
 
 const pts = actuators
   .map((a) => ({ a, d: torqueDensity(a)?.value }))
@@ -31,10 +32,14 @@ const med = median(pts.map((p) => p.d));
 // label ends at its own dot and its leader line drops without crossing another label
 const leaders = [...dots].sort((x, y) => y.d - x.d).slice(0, 3).sort((x, y) => x.d - y.d);
 const stepY = (i: number) => base - 30 - top * 12 - i * 16;
+// the words, in the page's edition
+const L = isZh()
+  ? { aria: `${pts.length} 款执行器的扭矩密度；中位数 ${Math.round(med)} N·m/kg`, median: "中位数" }
+  : { aria: `Torque density of ${pts.length} actuators; median ${Math.round(med)} N·m/kg`, median: "median" };
 ---
 
 <figure class="fig">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Torque density of ${pts.length} actuators; median ${Math.round(med)} N·m/kg`}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={L.aria}>
     <line class="ink" x1={M.l} x2={W - M.r} y1={base} y2={base} />
     {Array.from({ length: max / 20 + 1 }, (_, i) => i * 20).map((v) => (
       <g>
@@ -44,7 +49,7 @@ const stepY = (i: number) => base - 30 - top * 12 - i * 16;
     ))}
     <text x={W - M.r} y={base + 38} text-anchor="end">N·m/kg →</text>
     <line class="thin dash" x1={sx(med)} x2={sx(med)} y1="20" y2={base} />
-    <text x={sx(med) + 6} y="28">median {Math.round(med)}</text>
+    <text x={sx(med) + 6} y="28">{L.median} {Math.round(med)}</text>
     {
       dots.map((d) => (
         <a href={actuatorHref(d.a.id)} data-card={d.a.id} aria-label={`${shortVendor(d.a.vendor)} ${d.a.model}: ${Math.round(d.d)} N·m/kg`}>
@@ -61,5 +66,11 @@ const stepY = (i: number) => base - 30 - top * 12 - i * 16;
       </g>
     ))}
   </svg>
-  <figcaption>Torque density for {pts.length} actuators, one dot each. Hover a dot for its card.</figcaption>
+  {
+    isZh() ? (
+      <figcaption>{pts.length} 款执行器的扭矩密度，每款一个点。鼠标悬停在点上可查看卡片。</figcaption>
+    ) : (
+      <figcaption>Torque density for {pts.length} actuators, one dot each. Hover a dot for its card.</figcaption>
+    )
+  }
 </figure>

@@ -1,0 +1,122 @@
+---
+// zh edition of src/pages/learn/open-source-robots.astro: the same frame, figures and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import PublishMatrix from "../../../components/learn/robots/PublishMatrix.astro";
+import { robots, TYPE_LABEL } from "../../../lib/robots";
+import { openRobots, nameOf, rec, actuatorsOf, jointParts, actuatorName, actuatorPrice, priceText, linker } from "../../../lib/guides/robot-data";
+import { robotHref, actuatorHref, guideHref } from "../../../lib/routes";
+import { tr } from "../../../lib/i18n";
+
+const TYPE = tr(TYPE_LABEL);
+const link = linker();
+const total = openRobots.length;
+const docs = (r: (typeof openRobots)[number]) => rec(r).documents ?? [];
+const FORMAT: Record<string, string> = { urdf: "URDF", mjcf: "MJCF", step: "STEP" };
+
+// what each project publishes, as the documents on its record say
+const has = {
+  repo: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.kind === "repository" || d.format === "repository"),
+  sim: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.format === "urdf" || d.format === "mjcf"),
+  cad: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.format === "step"),
+  paper: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.kind === "paper"),
+  manual: (r: (typeof openRobots)[number]) => docs(r).some((d) => d.kind === "manual"),
+};
+const published = (r: (typeof openRobots)[number]) => {
+  const out: string[] = [];
+  if (has.repo(r)) out.push("代码");
+  const models = [...new Set(docs(r).filter((d) => FORMAT[d.format] && d.format !== "step").map((d) => FORMAT[d.format]))];
+  if (models.length) out.push(models.join("、"));
+  if (has.cad(r)) out.push("STEP CAD");
+  if (has.paper(r)) out.push("论文");
+  if (has.manual(r)) out.push("手册");
+  return out.join("、");
+};
+
+// the table: every open-source robot, its type, what it publishes and its actuators on record
+const rows = [...openRobots]
+  .sort((a, b) => rec(a).type.localeCompare(rec(b).type) || a.name.localeCompare(b.name))
+  .map((r) => ({
+    name: nameOf(r),
+    href: link(robotHref(r.slug)),
+    type: TYPE[rec(r).type],
+    published: published(r),
+    acts: actuatorsOf(r).map((a) => ({ name: actuatorName(a), href: link(actuatorHref(a.id)) })),
+  }));
+
+// the actuators: unit prices only, since the records give no quantities per robot
+const parts = jointParts(openRobots)
+  .map((a) => ({ a, p: actuatorPrice(a), used: openRobots.filter((r) => actuatorsOf(r).some((x) => x.id === a.id)).length }))
+  .sort((x, y) => (x.p && y.p && x.p.currency === y.p.currency ? x.p.amount - y.p.amount : x.p ? -1 : 1));
+const priced = parts.filter((x) => x.p);
+const withActs = openRobots.filter((r) => actuatorsOf(r).length).length;
+
+// robots that publish a simulation model without being open source
+const modelOnly = robots.filter((r) => rec(r).availability.status !== "open_source" && (rec(r).documents ?? []).some((d) => d.format === "urdf" || d.format === "mjcf")).length;
+const types = [...new Set(openRobots.filter((r) => rec(r).type !== "other").map((r) => TYPE[rec(r).type]))];
+// "every project" carries no figure, "3 of the 5 projects" two: the same figures as the English
+const some = (k: number, all: number, noun: string, unit: string) => (k === all ? `所有${noun}都` : `${all} ${unit}${noun}中有 ${k} ${unit}`);
+---
+
+<Guide slug="open-source-robots">
+  <p>开源机器人是指设计已经公开、你可以自己造一台的机器人。这可能意味着一整套机械文件、电子设计、固件和零件清单，也可能只是代码加一篇介绍这台机器的论文。本指南列出本站收录的 {total} 款开源机器人（包括{types.join("、")}等），按记录所载说明每款公开了什么，并给出它们所用的每款执行器的价格，执行器通常是自己造一台时最大的一笔开销。</p>
+
+  <h2 id="what-open-covers">“开源”涵盖什么</h2>
+  <p>完整意义上的<T t="Open hardware">开源硬件</T>，是指设计文件以允许你制造、修改和分享该机器人的许可证发布。实际上，各项目公开的内容各不相同：运行它的软件、用于仿真的机器人描述文件、可以打印或加工的 CAD、<T t="Bill of materials (BOM)">物料清单（BOM）</T>、电路板固件，以及讲解设计的论文或组装指南。</p>
+  <p>本站记录保存了每个项目的来源所指向的文件。下面是 {total} 款开源机器人各自公开的内容，以及它们的执行器在本站是否有价格：</p>
+  <PublishMatrix />
+  <p>代码仓库里的内容可能远比它的名字所暗示的多，从 CAD 到固件再到零件清单都有可能，所以请打开机器人页面链接的代码仓库，看看里面到底有什么。还要查看它的许可证：没有许可证文件的项目只是公开可见，并非法律意义上的开源，要复用它仍需作者许可。</p>
+  <p>发布仿真模型不等于开源。本站收录的机器人中，有 {modelOnly} 款是出售而非开源的，却发布了 URDF 或 MJCF 模型，所以你可以仿真它们，但不能照着模型造一台。</p>
+
+  <h2 id="the-open-source-robots-on-record">本站收录的开源机器人</h2>
+  <p>每款机器人按类型分组，列出其记录中的文件所涵盖的内容，以及其来源提到的执行器。机器人页面有相关链接、称其为开源的来源，以及完整参数。</p>
+  <table>
+    <thead><tr><th>机器人</th><th>已公开</th><th>执行器</th></tr></thead>
+    <tbody>
+      {
+        rows.map((x) => (
+          <tr>
+            <td>{x.href ? <a href={x.href}>{x.name}</a> : x.name}</td>
+            <td>{x.published || <span class="k-z">·</span>}</td>
+            <td>{x.acts.length ? x.acts.map((a, i) => <>{i > 0 && "、"}{a.href ? <a href={a.href}>{a.name}</a> : a.name}</>) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>完整列表也可以在<a href="/robots/?status=open+source">按开源筛选的机器人列表</a>中查看，旁边就是可以直接购买的机器人。</p>
+
+  <h2 id="what-the-actuators-cost">执行器要多少钱</h2>
+  <p>{some(withActs, total, "项目", "个")}提到了在本站有记录的执行器。许多开源设计围绕按个出售的现成<a href="/actuators/">执行器</a>打造，这让它们比使用定制电机的设计更容易造出来，也让执行器数量成为预算中的主要一项。每款执行器在本站的最低价格：</p>
+  <table>
+    <thead><tr><th>执行器</th><th>使用它的开源机器人</th><th>最低价格</th></tr></thead>
+    <tbody>
+      {
+        parts.map((x) => (
+          <tr>
+            <td>{actuatorName(x.a)}</td>
+            <td>{x.used}</td>
+            <td>{x.p ? priceText(x.p) : <span class="k-z">·</span>}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>{some(priced.length, parts.length, "执行器", "款")}在本站有价格。这些都是单价：记录没有说明一台机器人每款用了多少个，所以请乘以项目自己的零件清单中的关节数。运费、调试时难免烧坏而需要的备件，以及能同时为所有关节供电的电源，都要另外算进去。执行器页面列出了每条报价及其卖家和日期。</p>
+
+  <h2 id="building-against-buying">自己造还是直接买</h2>
+  <p>自己造一台的花费不止执行器。你还需要机架（打印、机加工或焊接）、一台计算机、电池和充电器、线缆和接插件，而且通常要把开裂的零件重新打印几轮。然后是任何零件清单都不包括的工作：逐个标定关节、调试控制器，以及让公开的软件在你造的这台上跑起来，而它与作者的那台可能存在一些关键的细微差别。</p>
+  <p>作为回报，你得到一台无需求助任何人就能修理、改动和扩展的机器人。对于要修改硬件的实验室，或者讲授机器人如何制造的课程，这比花掉的时间更有价值。对于下个月就需要一台能跑软件的机器人的团队，买一台成品，或许再选带编程权限的 <T t="EDU edition">EDU 版</T>，通常是更好的选择。</p>
+
+  <h2 id="before-you-build-one">动手之前</h2>
+  <ul>
+    <li><strong>确认实际公开了什么。</strong>只有代码没有 CAD，或者只有 CAD 没有零件清单，可能意味着几周的逆向工程。</li>
+    <li><strong>确认许可证。</strong>硬件和软件可能采用不同的许可证，有些禁止商业使用。</li>
+    <li><strong>确认执行器还能买到。</strong>围绕一款已停产舵机设计的机器人很难复现。需要找替代品时，<a href="/learn/choosing-an-actuator/">如何选择执行器</a>可以帮上忙。</li>
+    <li><strong>确认还有谁造过它。</strong>有社区复刻、问题有人回复、有分支的项目，远比论文里的一次性样机容易完成。</li>
+    <li><strong>确认它是做什么用的。</strong>有几款开源设计是用于<T t="Teleoperation">遥操作</T>和采集训练数据的装置，而不是能自主工作的机器人；<a href={guideHref("teleoperation-and-data-collection")}>遥操作与数据采集</a>讲解了它们的用法。</li>
+  </ul>
+  <p>如果你更想买而不是自己造，<a href={guideHref("robot-availability")}>机器人供货状态详解</a>介绍了在售和预售的含义，而且有些开源项目也以套件形式出售。</p>
+</Guide>

@@ -4,14 +4,16 @@
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import RailList from "../../components/learn/RailList.astro";
-import { GUIDES, GUIDE_CATEGORIES, START_HERE } from "../../lib/guides";
+import { GUIDES, GUIDE_CATEGORIES, START_HERE, localGuide } from "../../lib/guides";
+import { isZh, t } from "../../lib/i18n";
 import { published } from "../../lib/topics";
 import { actuators, shortVendor } from "../../lib/data";
 import { headline, topTorque } from "../../lib/headline";
-import { TERMS } from "../../lib/glossary";
+import { TERMS, localTerm } from "../../lib/glossary";
+import { zhPath } from "../../lib/editions";
 import { guideHref, topicHref, compareRobotsHref, ACTUATORS, GLOSSARY, COMPARE } from "../../lib/routes";
 
-const lists = published.map((t) => ({ label: t.title, value: String(actuators.filter(t.match).length), href: topicHref(t.slug) }));
+const lists = published.map((x) => ({ label: t(x.title), value: String(actuators.filter(x.match).length), href: topicHref(x.slug) }));
 // the sizer searches these: top torque, no-load speed and mass, from the headline values
 const pool = actuators
   .map((a) => ({
@@ -23,22 +25,24 @@ const pool = actuators
     mass: headline(a, "mass_g")?.value ?? null,
   }))
   .filter((d) => d.torque !== null);
-const start = START_HERE.map((slug) => GUIDES.find((g) => g.slug === slug)).filter((g) => !!g);
-const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
+// titles and descriptions in the page's edition: on /zh/learn/, the zh copy's where a guide has one
+const guides = GUIDES.map(localGuide);
+const start = START_HERE.map((slug) => guides.find((g) => g.slug === slug)).filter((g) => !!g);
+const terms = TERMS.map(localTerm).map((x) => ({ term: x.term, slug: x.slug }));
 ---
 
 <Base
   section="learn"
-  edit="src/lib/guides.ts"
-  crumbs={["Learn"]}
-  title="Learn how robots are built: guides to robots and their parts"
-  description="Guides to what a robot is made of and how to choose one: joints and actuators, computers, sensors, software, prices, and how to read a datasheet."
+  edit={isZh() ? "src/lib/guides/zh.ts" : "src/lib/guides.ts"}
+  crumbs={[t("Learn")]}
+  title={t("Learn how robots are built: guides to robots and their parts")}
+  description={t("Guides to what a robot is made of and how to choose one: joints and actuators, computers, sensors, software, prices, and how to read a datasheet.")}
 >
-  <PageTitle title="Learn" lede="What a robot is made of, how to choose one, and how to choose the parts for one, from the records on this site." />
+  <PageTitle title={t("Learn")} lede={t("What a robot is made of, how to choose one, and how to choose the parts for one, from the records on this site.")} />
 
   <section class="page">
-    <nav class="guides" aria-label="Guides">
-      <h2 class="k-lbl cat" id="start">New to robots? Start here, in this order</h2>
+    <nav class="guides" aria-label={t("Guides")}>
+      <h2 class="k-lbl cat" id="start">{t("New to robots? Start here, in this order")}</h2>
       {
         start.map((g) => (
           <a href={guideHref(g.slug)}>
@@ -48,11 +52,11 @@ const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
         ))
       }
       {
-        GUIDE_CATEGORIES.map((c) => ({ ...c, guides: GUIDES.filter((g) => g.category === c.key) }))
+        GUIDE_CATEGORIES.map((c) => ({ ...c, guides: guides.filter((g) => g.category === c.key) }))
           .filter((c) => c.guides.length)
           .map((c) => (
             <>
-              <h2 class="k-lbl cat">{c.title}</h2>
+              <h2 class="k-lbl cat">{t(c.title)}</h2>
               {c.guides.map((g) => (
                 <a href={guideHref(g.slug)}>
                   <span class="t">{g.title}</span>
@@ -66,34 +70,34 @@ const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
 
     <aside class="rail">
       <div class="k-panel">
-        <div class="k-bar">Size a joint</div>
+        <div class="k-bar">{t("Size a joint")}</div>
         <form class="sizer" id="sizer" onsubmit="return false">
           <div class="fields">
-            <label for="jt">Torque the joint needs</label><input id="jt" name="t" class="k-in" type="text" inputmode="decimal" placeholder="N·m" />
-            <label for="js">Top speed</label><input id="js" name="s" class="k-in" type="text" inputmode="decimal" placeholder="rpm" />
-            <label for="jm">Heaviest it can be</label><input id="jm" name="m" class="k-in" type="text" inputmode="decimal" placeholder="g" />
+            <label for="jt">{t("Torque the joint needs")}</label><input id="jt" name="t" class="k-in" type="text" inputmode="decimal" placeholder="N·m" />
+            <label for="js">{t("Top speed")}</label><input id="js" name="s" class="k-in" type="text" inputmode="decimal" placeholder="rpm" />
+            <label for="jm">{t("Heaviest it can be")}</label><input id="jm" name="m" class="k-in" type="text" inputmode="decimal" placeholder="g" />
           </div>
-          <p class="k-lbl out" id="sizer-out" aria-live="polite"></p>
+          <p class="k-lbl out" id="sizer-out" aria-live="polite" data-fit={t("{n} of {total} fit, lightest first")}></p>
           <div class="fit" id="sizer-fit"></div>
-          <a class="k-btn k-ink go" href={ACTUATORS}>All actuators →</a>
+          <a class="k-btn k-ink go" href={ACTUATORS}>{t("All actuators →")}</a>
         </form>
         <script type="application/json" id="sizer-data" set:html={JSON.stringify(pool)} />
       </div>
 
-      <RailList title="Compare" links={[
-          { label: "Put actuators side by side →", href: COMPARE },
-          { label: "Put robots side by side →", href: compareRobotsHref() },
+      <RailList title={t("Compare")} links={[
+          { label: t("Put actuators side by side →"), href: COMPARE },
+          { label: t("Put robots side by side →"), href: compareRobotsHref() },
         ]} />
 
-      <RailList title="Ready-made lists" note="actuators" rows={lists} />
+      <RailList title={t("Ready-made lists")} note={t("actuators")} rows={lists} />
 
-      <RailList title="Glossary">
-        <form class="gl" action={GLOSSARY} method="get">
-          <label for="gq">Every term the site uses, in a sentence each.</label>
-          <input id="gq" name="q" class="k-in" type="search" placeholder="look up a term" list="gterms" autocomplete="off" />
+      <RailList title={t("Glossary")}>
+        <form class="gl" action={isZh() ? zhPath(GLOSSARY) : GLOSSARY} method="get">
+          <label for="gq">{t("Every term the site uses, in a sentence each.")}</label>
+          <input id="gq" name="q" class="k-in" type="search" placeholder={t("look up a term")} list="gterms" autocomplete="off" />
           <datalist id="gterms">{terms.map((t) => <option value={t.term} />)}</datalist>
           <script type="application/json" id="gterms-data" set:html={JSON.stringify(terms)} />
-          <a href={GLOSSARY}>Open the glossary →</a>
+          <a href={GLOSSARY}>{t("Open the glossary →")}</a>
         </form>
       </RailList>
     </aside>
@@ -102,6 +106,9 @@ const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
 
 <script>
   import { actuatorHref, termHref } from "../../lib/routes";
+  import { hasZh, langOf, zhPath } from "../../lib/editions";
+  // links built here, after the middleware ran: on a zh page they go to the zh copy where there is one
+  const local = (href: string) => (langOf(location.pathname) === "zh" && hasZh(href) ? zhPath(href) : href);
   type D = { id: string; vendor: string; name: string; torque: number | null; speed: number | null; mass: number | null };
   const pool: D[] = JSON.parse(document.getElementById("sizer-data")!.textContent!);
   const form = document.getElementById("sizer") as HTMLFormElement;
@@ -123,10 +130,10 @@ const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
     const hits = pool
       .filter((d) => (t === null || d.torque! >= t) && (s === null || (d.speed !== null && d.speed >= s)) && (m === null || (d.mass !== null && d.mass <= m)))
       .sort((x, y) => (x.mass ?? Infinity) - (y.mass ?? Infinity));
-    out.textContent = `${hits.length} of ${pool.length} fit, lightest first`;
+    out.textContent = out.dataset.fit!.replace("{n}", String(hits.length)).replace("{total}", String(pool.length));
     fit.innerHTML = hits
       .slice(0, 5)
-      .map((d) => `<a href="${actuatorHref(d.id)}"><span><span class="v">${esc(d.vendor)}</span> ${esc(d.name)}</span><span class="n">${d.mass !== null ? `${Math.round(d.mass)} g` : ""}</span></a>`)
+      .map((d) => `<a href="${local(actuatorHref(d.id))}"><span><span class="v">${esc(d.vendor)}</span> ${esc(d.name)}</span><span class="n">${d.mass !== null ? `${Math.round(d.mass)} g` : ""}</span></a>`)
       .join("");
   };
   form.addEventListener("input", run);
@@ -136,7 +143,7 @@ const terms = TERMS.map((t) => ({ term: t.term, slug: t.slug }));
   const gq = document.getElementById("gq") as HTMLInputElement;
   gq.addEventListener("change", () => {
     const hit = terms.find((x) => x.term.toLowerCase() === gq.value.trim().toLowerCase());
-    if (hit) location.href = termHref(hit.slug);
+    if (hit) location.href = local(termHref(hit.slug));
   });
 </script>
 

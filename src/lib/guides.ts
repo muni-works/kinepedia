@@ -11,6 +11,8 @@ import { ROBOT_GUIDES } from "./guides/robots";
 import { ON_BOARD_GUIDES } from "./guides/on-board";
 import { SOFTWARE_GUIDES } from "./guides/software";
 import { SYSTEMS_GUIDES } from "./guides/systems";
+import { GUIDES_ZH } from "./guides/zh";
+import { isZh, t } from "./i18n";
 export { GUIDE_CATEGORIES, type Guide, type GuideCategory } from "./guides/types";
 
 const ACTUATOR_GUIDES: Guide[] = [
@@ -75,6 +77,9 @@ const ACTUATOR_GUIDES: Guide[] = [
 /** every guide, in reading order: by category as the Learn page lists them */
 export const GUIDES: Guide[] = [...ROBOT_GUIDES, ...ON_BOARD_GUIDES, ...SOFTWARE_GUIDES, ...SYSTEMS_GUIDES, ...ACTUATOR_GUIDES];
 
+/** a guide's title and description in the page's edition: the zh copy's where it has one */
+export const localGuide = (g: Guide): Guide => (isZh() && GUIDES_ZH[g.slug] ? { ...g, ...GUIDES_ZH[g.slug] } : g);
+
 // ---------- the leaders: a guide's rail, drawn from the records ----------
 
 type Leaders = { title: string; unit: string; value: (a: Actuator) => number | undefined; pool?: (a: Actuator) => boolean };
@@ -95,7 +100,7 @@ export const leaders = (slug: string, n = 5) => {
     .sort((x, y) => y.v - x.v)
     .slice(0, n)
     .map(({ a, v }) => ({ pre: shortVendor(a.vendor), label: `${a.model}${a.variant ? ` ${a.variant}` : ""}`, value: short(v), href: actuatorHref(a.id), card: a.id }));
-  return rows.length ? { title: l.title, unit: l.unit, rows } : null;
+  return rows.length ? { title: t(l.title), unit: l.unit, rows } : null;
 };
 
 /** Where a newcomer starts: guides already written, in the order that builds up what a robot is

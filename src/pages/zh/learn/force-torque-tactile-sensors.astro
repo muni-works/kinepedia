@@ -1,0 +1,93 @@
+---
+// zh edition of src/pages/learn/force-torque-tactile-sensors.astro: the same frame, tables and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import MaybeLink from "../../../components/learn/MaybeLink.astro";
+import { parts } from "../../../lib/data";
+import { robots } from "../../../lib/robots";
+import { part, uses, robotsWith, robotName, placeOf, once, partHref, robotHref } from "../../../lib/onboard";
+import { guideHref } from "../../../lib/routes";
+
+const a = once();
+const has = (id: string) => parts.some((p) => p.id === id);
+const FT = "sensors/force-torque-sensor";
+const JOINT = "sensors/torque-sensor";
+const LOAD = "sensors/load-cell";
+const TACTILE = ["sensors/tactile-sensor", "sensors/xela-fingertips-tactile-sensors"].filter(has);
+const FSR = "sensors/force-sensitive-resistor";
+const GROUPS = [
+  { label: "Force-torque sensor", ids: [FT] },
+  { label: "Joint torque sensor", ids: [JOINT] },
+  { label: "Load cell", ids: [LOAD] },
+  { label: "Tactile sensor", ids: TACTILE },
+  { label: "Force-sensitive resistor", ids: [FSR] },
+].map((g) => ({ ...g, ids: g.ids.filter(has) })).filter((g) => g.ids.length);
+const all = GROUPS.flatMap((g) => g.ids);
+const any = robotsWith(all);
+const ftUses = uses(FT);
+// one entry can name both ("both ankles and wrists"), so each place is tested on its own
+const ftHands = ftUses.filter((u) => /wrist|hand|end effector|tool flange|腕部/i.test(u.where ?? "")).length;
+const ftLegs = ftUses.filter((u) => /ankle|feet|foot|leg/i.test(u.where ?? "")).length;
+const tactileUses = TACTILE.flatMap((id) => uses(id));
+const tactileHands = tactileUses.filter((u) => placeOf(u.where) === "hands and wrists").length;
+const tactileHead = tactileUses.filter((u) => placeOf(u.where) === "head").length;
+const rowsOf = (ids: string[]) => ids.flatMap((id) => uses(id).map((u) => ({ ...u, id })));
+
+// zh: the kinds are shown in Chinese; the English labels stay the keys
+const LABEL_ZH: Record<string, string> = { "Force-torque sensor": "六维力传感器", "Joint torque sensor": "关节扭矩传感器", "Load cell": "称重传感器", "Tactile sensor": "触觉传感器", "Force-sensitive resistor": "力敏电阻" };
+---
+
+<Guide slug="force-torque-tactile-sensors">
+  <p>相机告诉机器人东西在哪里。力传感器告诉它碰到东西时发生了什么：手按得有多用力，脚是否已经着地，手指是否打滑。机器人中会出现几种这样的传感器，每种都装在发生接触的地方。本站收录的 {robots.length} 款机器人中，有 {any.length} 款在来源中至少列出了一种。</p>
+
+  <h2 id="force-torque-sensors-in-wrists-and-ankles">腕部和踝部的六维力传感器</h2>
+  <p><T t="Force-torque sensor">六维力传感器</T>是一块内置应变片的刚性金属盘，用螺栓固定在机器人的两个部件之间。它测量穿过它的每一个推力和扭转：沿三个轴的力和绕三个轴的扭矩，一共六个数。装在手腕和手之间，它能告诉机器人手中物体的重量，以及压在桌面上有多用力，这让机械臂可以擦拭表面、插入销钉，或把东西递给人而不会捏坏。装在踝部，它显示机器人的重量在每只脚上如何分布，这正是平衡控制器需要的。</p>
+  <p>它们精度高，但价格贵、容易过载，所以主要出现在科研人形机器人和机械臂上。本站收录中，有 {ftHands} 条<MaybeLink href={a(partHref(FT))}>六维力传感器</MaybeLink>条目把它装在手腕、手或工具法兰上，{ftLegs} 条装在脚、踝或腿上。</p>
+
+  <h2 id="torque-sensors-in-the-joints">关节中的扭矩传感器</h2>
+  <p>装在关节内部的<MaybeLink href={a(partHref(JOINT))}>扭矩传感器</MaybeLink>测量该关节处的扭转。每个关节都装一个，机器人就能感知手臂或腿上任意位置受到的推力，而不仅仅是末端，也可以做得足够柔顺，与人并肩工作。获得关节扭矩的另一种方法是根据电机电流估算，称为<T t="Proprioceptive actuation">本体感知驱动</T>。当减速器减速比低、摩擦小时，这种方法效果很好，这也是腿足机器人偏爱<a href={guideHref("quasi-direct-drive")}>准直驱执行器</a>的原因之一，而且比在每个关节装传感器便宜。高减速比的减速器会把太多扭矩藏在摩擦里，所以基于它们的机器人需要真正的传感器来感知接触。</p>
+  <p><MaybeLink href={a(partHref(LOAD))}>称重传感器</MaybeLink>是同一思路最简单的形式：单个应变片测量一个方向上的力，比如一个会称量自己夹持力的夹爪。</p>
+
+  <h2 id="tactile-sensors-in-hands">手部的触觉传感器</h2>
+  <p><T t="Tactile sensor">触觉传感器</T>覆盖一个表面，而不是装在关节里。在指尖或手掌中，它是由许多小感测点组成的阵列，每个点读取压力，于是机器人能感觉到物体在哪里接触、接触面如何分布，以及是否开始打滑。精细操作需要的正是这些：拿起一枚鸡蛋、转动钥匙、不用看就摸到边缘。其感测原理是测量电阻、电容或磁场的变化，或者用一个微型相机从内部观察柔软表皮的形变。</p>
+  <p>本站收录的 {tactileUses.length} 条触觉传感器条目中，{tactileHands} 条在手上，{tactileHead} 条在头部，那里的触摸板让人可以拍一拍机器人来引起它的注意。<T t="Dexterous hand">灵巧手</T>常常把触觉指尖作为选配出售，所以机器人的条目可能取决于它配的是哪只手；<a href={guideHref("robot-hands")}>灵巧手与夹爪</a>介绍了什么时候值得用这样的手。</p>
+
+  <h2 id="force-sensitive-resistors-in-feet">足底的力敏电阻</h2>
+  <p><T t="Force-sensitive resistor">力敏电阻</T>是一片薄垫，受压时电阻下降。它便宜但粗糙，适合判断是否有东西压在上面，此外用处不大。对脚来说这就够了：鞋底下几片这样的垫子就能说明脚何时落地、何时抬起，行走控制器或外骨骼用它来把握步伐的时机。较大的腿足机器人通常改由关节扭矩推算足部接触，所以<MaybeLink href={a(partHref(FSR))}>力敏电阻</MaybeLink>主要出现在小型人形机器人和外骨骼上。把足部接触与 <T t="IMU">IMU</T> 给出的身体倾斜结合起来，是状态估计的核心；<a href={guideHref("imu")}>IMU 在行走机器人中的作用</a>解释了具体做法。</p>
+
+  <h2 id="which-robots-have-them">哪些机器人装有它们</h2>
+  <p>本站收录的每一条条目，来源给出的位置或选配信息以灰色显示。</p>
+  <table>
+    <thead><tr><th>类别</th><th>机器人</th></tr></thead>
+    <tbody>
+      {
+        GROUPS.map((g) => (
+          <tr>
+            <td>
+              {g.ids.map((id, i) => (
+                <>
+                  {i > 0 && <br />}
+                  <MaybeLink href={a(partHref(id))}>{i === 0 ? (LABEL_ZH[g.label] ?? g.label) : part(id).name}</MaybeLink>
+                </>
+              ))}
+            </td>
+            <td>
+              {rowsOf(g.ids).map((u, i) => (
+                <>
+                  {i > 0 && <br />}
+                  <MaybeLink href={a(robotHref(u.robot.slug))}>{robotName(u.robot)}</MaybeLink>
+                  {u.where && <span class="meta"> · {u.where}</span>}
+                </>
+              ))}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="do-you-need-them">你需要它们吗？</h2>
+  <p>取决于任务。行走和搬箱子的机器人，靠关节扭矩估算和 IMU 就能做得很好。装配零件、擦拭表面或与人接触作业的机器人，会受益于腕部的六维力传感器。要处理小件或易碎物品的机器人，手指需要触觉。规格表把这些传感器列为选配时，要问清哪个版本带有它们，因为它们往往正是科研版与基础版的区别所在。</p>
+</Guide>

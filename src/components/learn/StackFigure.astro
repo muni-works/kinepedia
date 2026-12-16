@@ -7,6 +7,7 @@
 import { robots } from "../../lib/robots";
 import { partById, robotsOf } from "../../lib/parts";
 import { robotName } from "../../lib/guides/software-parts";
+import { isZh } from "../../lib/i18n";
 
 interface Props {
   layers: { label: string; note?: string; ids: string[] }[];
@@ -34,18 +35,27 @@ const data = {
   robots: pool.map((r) => ({ s: r.slug, n: robotName(r), l: byLayer.map((m) => m.get(r.slug) ?? []) })),
 };
 const max = Math.max(...data.counts, 1);
+// the words, in the page's edition; zh also hands its readout words to the script (which can't call isZh())
+const zh = isZh();
+const L = zh
+  ? { robot: "机器人", pick: "选择机器人", prev: "上一个机器人", next: "下一个机器人", all: (n: number) => `全部 ${n} 款有相关记录的机器人` }
+  : { robot: "Robot", pick: "Pick a robot", prev: "Previous robot", next: "Next robot", all: (n: number) => `All ${n} that name any` };
+// zh readout: "{n} / {total} 款本站收录的机器人" (a noun passed in is used as it is)
+const zhNoun = noun === "robots on record" ? "款本站收录的机器人" : noun;
+const readout = (i: number) => (zh ? `${data.counts[i]} / ${data.total} ${zhNoun}` : `${data.counts[i]} of ${data.total} ${noun}`);
+const words = zh ? JSON.stringify({ of: "{n} / {total} " + zhNoun, none: "其来源未提及", sep: "、" }) : undefined;
 ---
 
-<figure class="fig stack" data-stack={JSON.stringify(data)}>
+<figure class="fig stack" data-stack={JSON.stringify(data)} data-words={words}>
   <div class="k-tool ctl">
-    <label>Robot
-      <select class="k-sel pick" aria-label="Pick a robot">
-        <option value="">All {pool.length} that name any</option>
+    <label>{L.robot}
+      <select class="k-sel pick" aria-label={L.pick}>
+        <option value="">{L.all(pool.length)}</option>
         {pool.map((r) => <option value={r.slug}>{robotName(r)}</option>)}
       </select>
     </label>
-    <button type="button" class="k-btn step" data-d="-1" aria-label="Previous robot">←</button>
-    <button type="button" class="k-btn step" data-d="1" aria-label="Next robot">→</button>
+    <button type="button" class="k-btn step" data-d="-1" aria-label={L.prev}>←</button>
+    <button type="button" class="k-btn step" data-d="1" aria-label={L.next}>→</button>
   </div>
   <ol class="layers">
     {
@@ -57,7 +67,7 @@ const max = Math.max(...data.counts, 1);
           </div>
           <div class="val">
             <span class="bar" style={`width: ${(100 * data.counts[i]) / max}%`} />
-            <span class="txt">{data.counts[i]} of {data.total} {noun}</span>
+            <span class="txt">{readout(i)}</span>
           </div>
         </li>
       ))
@@ -162,6 +172,9 @@ const max = Math.max(...data.counts, 1);
   type Data = { noun: string; total: number; counts: number[]; robots: { s: string; n: string; l: string[][] }[] };
   document.querySelectorAll<HTMLElement>("[data-stack]").forEach((fig) => {
     const d = JSON.parse(fig.dataset.stack!) as Data;
+    // the zh page's words, when it sends them; English otherwise
+    const w = fig.dataset.words ? (JSON.parse(fig.dataset.words) as { of: string; none: string; sep: string }) : undefined;
+    const of = (i: number) => (w ? w.of.replace("{n}", String(d.counts[i])).replace("{total}", String(d.total)) : `${d.counts[i]} of ${d.total} ${d.noun}`);
     const sel = fig.querySelector<HTMLSelectElement>(".pick")!;
     const rows = [...fig.querySelectorAll<HTMLElement>(".layer")];
     const show = () => {
@@ -171,7 +184,7 @@ const max = Math.max(...data.counts, 1);
         const txt = row.querySelector(".txt")!;
         const names = r?.l[i] ?? [];
         row.classList.toggle("has", names.length > 0);
-        txt.textContent = r ? (names.length ? names.join(", ") : "nothing named in its sources") : `${d.counts[i]} of ${d.total} ${d.noun}`;
+        txt.textContent = r ? (names.length ? names.join(w?.sep ?? ", ") : (w?.none ?? "nothing named in its sources")) : of(i);
       });
     };
     sel.addEventListener("change", show);

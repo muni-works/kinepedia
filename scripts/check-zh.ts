@@ -3,9 +3,15 @@
 // those of the English page it was made from. Prose is reordered in Chinese, so order isn't
 // compared; a figure dropped, added or changed by a catalog string or a zh template fails the build.
 // Text inside an element marked data-zh-only (a conversion shown only in zh, say) is left out.
+// A zh Learn page (the guides and their index, src/pages/zh/learn/) must also link to the same pages as
+// its English page, as a multiset: every record, guide, term and cited source, and the same section
+// anchors. And the guides with a zh copy must be the same in ZH_GUIDES (lib/editions.ts), the zh
+// titles (lib/guides/zh.ts), the zh sources and the built pages.
 // Run after `astro build` (npm run build runs it); `tsx scripts/check-zh.ts dist` to run it alone.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { ZH_GUIDES, ZH_PREFIX } from "../src/lib/editions.js";
+import { GUIDES_ZH } from "../src/lib/guides/zh.js";
 
 const dist = process.argv[2] ?? "dist";
 const zhRoot = join(dist, "zh");
@@ -39,10 +45,18 @@ const figures = (html: string) => {
   return (text.match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(/,/g, ""));
 };
 
+/** the links a reader can follow in <main>, each as its English address (a zh page's /zh/ dropped) */
+const links = (html: string) => {
+  const main = html.match(/<main\b[^>]*>([\s\S]*)<\/main>/)?.[1] ?? "";
+  return [...main.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => decode(m[1])).map((h) => (h === ZH_PREFIX || h.startsWith(`${ZH_PREFIX}/`) ? h.slice(ZH_PREFIX.length) || "/" : h));
+};
+
 const count = (xs: string[]) => xs.reduce((m, x) => m.set(x, (m.get(x) ?? 0) + 1), new Map<string, number>());
 const diff = (a: Map<string, number>, b: Map<string, number>) => [...a].flatMap(([k, n]) => Array(Math.max(0, n - (b.get(k) ?? 0))).fill(k));
 
 let bad = 0;
+let learn = 0;
+let badLinks = 0;
 const all = pages(zhRoot);
 for (const zhFile of all) {
   const enFile = join(dist, relative(zhRoot, zhFile));
@@ -52,12 +66,35 @@ for (const zhFile of all) {
     console.error(`${path}: no English page at ${enFile}`);
     continue;
   }
-  const [zh, en] = [count(figures(readFileSync(zhFile, "utf8"))), count(figures(readFileSync(enFile, "utf8")))];
+  const [zhHtml, enHtml] = [readFileSync(zhFile, "utf8"), readFileSync(enFile, "utf8")];
+  const [zh, en] = [count(figures(zhHtml)), count(figures(enHtml))];
   const [lost, added] = [diff(en, zh), diff(zh, en)];
   if (lost.length || added.length) {
     bad++;
     console.error(`${path}: figures differ from the English page${lost.length ? `; missing ${lost.join(", ")}` : ""}${added.length ? `; extra ${added.join(", ")}` : ""}`);
   }
+  if (path.startsWith("/zh/learn/")) {
+    learn++;
+    const [zl, el] = [count(links(zhHtml)), count(links(enHtml))];
+    const [lostL, addedL] = [diff(el, zl), diff(zl, el)];
+    if (lostL.length || addedL.length) {
+      badLinks++;
+      console.error(`${path}: links differ from the English page${lostL.length ? `; missing ${lostL.join(" ")}` : ""}${addedL.length ? `; extra ${addedL.join(" ")}` : ""}`);
+    }
+  }
 }
+
+// the guides with a zh copy: one list, one title each, one source each, one built page each
+const guideErrors: string[] = [];
+const sources = new Set(readdirSync("src/pages/zh/learn").filter((f) => f.endsWith(".astro") && f !== "index.astro").map((f) => f.replace(/\.astro$/, "")));
+const titled = new Set(Object.keys(GUIDES_ZH));
+const listed = new Set(ZH_GUIDES);
+for (const s of new Set([...sources, ...titled, ...listed])) {
+  const lacks = [!listed.has(s) && "ZH_GUIDES (lib/editions.ts)", !titled.has(s) && "GUIDES_ZH (lib/guides/zh.ts)", !sources.has(s) && `src/pages/zh/learn/${s}.astro`, !existsSync(join(zhRoot, "learn", s, "index.html")) && "a built page"].filter((x): x is string => !!x);
+  if (lacks.length) guideErrors.push(`zh guide ${s}: not in ${lacks.join(", ")}`);
+}
+guideErrors.forEach((e) => console.error(e));
+
 console.log(`${all.length - bad}/${all.length} zh pages show the English page's figures`);
-if (bad) process.exit(1);
+console.log(`${learn - badLinks}/${learn} zh Learn pages link to the English page's links; ${listed.size} zh guides`);
+if (bad || badLinks || guideErrors.length) process.exit(1);

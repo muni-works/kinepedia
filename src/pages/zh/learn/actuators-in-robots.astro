@@ -1,0 +1,129 @@
+---
+// zh edition of src/pages/learn/actuators-in-robots.astro: the same frame, figures and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import JointTorqueFigure from "../../../components/learn/JointTorqueFigure.astro";
+import PairingMapFigure from "../../../components/learn/PairingMapFigure.astro";
+import { actuatorHref, guideHref, vendorHref } from "../../../lib/routes";
+import { shortVendor, vendorSlug } from "../../../lib/data";
+import { usedIn } from "../../../lib/product";
+import { vendorLocal } from "../../../lib/names";
+import { actuatorName, actuatorsInRobots, jointGroups, linker, num, pairings, robotPath, robotsWithActuators, type JointRow } from "../../../lib/systems";
+
+const L = linker();
+const pairs = pairings();
+const withPage = robotsWithActuators();
+const linked = actuatorsInRobots();
+const labelOnly = pairs.filter((p) => p.robot && !p.actuator);
+const noPage = [...new Set(pairs.filter((p) => !p.robot).map((p) => p.robotLabel))];
+
+// actuator makers by how many robots name one of their actuators
+const makers = [
+  ...linked
+    .reduce((m, a) => {
+      const slug = vendorSlug(a);
+      const e = m.get(slug) ?? { slug, name: shortVendor(a.vendor), robots: new Set<string>() };
+      for (const u of usedIn(a)) e.robots.add(u.robot);
+      return m.set(slug, e);
+    }, new Map<string, { slug: string; name: string; robots: Set<string> }>())
+    .values(),
+].sort((a, b) => b.robots.size - a.robots.size || a.name.localeCompare(b.name));
+const topMakers = makers.slice(0, 3).map((m) => ({ ...m, local: vendorLocal(m.slug, m.name), href: L(vendorHref(m.slug)) }));
+// "、" between makers, "和" before the last (with a space before a Latin name)
+const sep = (i: number) => (i === 0 ? (/^[\w]/.test(topMakers[i].local) ? " " : "") : i === topMakers.length - 1 ? (/^[\w]/.test(topMakers[i].local) ? "和 " : "和") : "、");
+const robotsTable = L("/robots/");
+
+// table by robot, grouped in the order lib/systems gives
+const groups = [...pairs.reduce((m, p) => m.set(p.robotLabel, [...(m.get(p.robotLabel) ?? []), p]), new Map<string, JointRow[]>()).entries()];
+const byRobot = groups.flatMap(([label, rows]) =>
+  rows.map((p, i) => ({
+    robot: i === 0 ? label : "",
+    robotHref: i === 0 && p.robot ? L(robotPath(p.robot)) : undefined,
+    actuator: p.label,
+    actuatorHref: p.actuator ? L(actuatorHref(p.actuator.id)) : undefined,
+    where: p.where,
+  })),
+);
+// table by actuator: every robot its sources tie to it
+const byActuator = linked
+  .map((a) => ({ name: actuatorName(a), href: L(actuatorHref(a.id)), robots: usedIn(a).map((u) => u.robot) }))
+  .sort((a, b) => b.robots.length - a.robots.length || a.name.localeCompare(b.name));
+const regions = jointGroups();
+// the body regions' names (lib/systems JOINT_GROUPS titles), by key
+const REGION_ZH: Record<string, string> = { hand: "夹爪与手部", wrist: "腕部", head: "颈部与头部", leg: "髋、膝和踝", waist: "腰部与躯干", arm: "肩部与肘部" };
+const bigTable = L("/actuators/?peak_min=50&sort=peak&dir=desc");
+---
+
+<Guide slug="actuators-in-robots">
+  <p>机器人厂商很少公布零件清单，但很多厂商确实会点名关节里用的电机：写在规格表、仿真模型、组装指南或开源仓库里。执行器厂商反过来也会点名自己的产品装在哪些机器人上。本页把这两个方向对接起来，你既可以从一台机器人出发查看它的<T t="Actuator">执行器</T>，也可以从一款执行器出发查看谁在用它。</p>
+  <p>目前，本站记录把 {withPage.length} 款有页面的机器人与至少一款执行器关联起来，把 {linked.length} 款有页面的执行器与至少一款机器人关联起来，共 {pairs.length} 组配对。被点名最多的执行器厂商是{topMakers.map((m, i) => (<>{sep(i)}{m.href ? <a href={m.href}>{m.local}</a> : m.local}（{m.robots.size} 款机器人）</>))}。<a href={robotsTable}>机器人表</a>可以按执行器厂商筛选。</p>
+
+  <h2 id="why-some-robots-name-their-actuators-and-others-don-t">为什么有的机器人点名执行器，有的不点名</h2>
+  <p>开源机器人会公布完整的物料清单，因为组装者需要买齐每个零件，所以它们的执行器会具体到型号，往往还具体到关节。科研机器人在论文中点名执行器，好让其他实验室能复现结果。商业厂商则各不相同：有的自己销售关节模组，乐于说明哪一款装在哪里；有的自研电机，只用系列名或一个峰值扭矩数字来描述。仿真模型介于两者之间。厂商发布仿真模型是为了让研究人员训练策略，这是<a href={guideHref("sim-to-real")}>仿真到现实迁移</a>的第一步，而模型往往必须写明每个关节用的是哪款电机及其限值。</p>
+
+  <h2 id="how-a-pairing-gets-on-record">一组配对如何被收录</h2>
+  <p>下面的每一行都来自一个明确说明“这款执行器用在这台机器人上”的来源，并在记录中保留了引文。本站不会根据照片或电机尺寸做任何推断。这带来两个结果。</p>
+  <p>第一，厂商常常点名的是一个系列或一款自研电机，而不是能买到的具体型号。机器人一侧的条目中有 {labelOnly.length} 条点名的执行器在本站没有单独的记录，所以表中显示为无链接的文字。第二，关节信息只能和来源一样具体。仿真配置可以准确说出膝部用的是哪款电机；产品页面可能只说“全身关节”。来源没有指明关节时，该单元格显示为圆点。</p>
+
+  <h2 id="robots-and-the-actuators-their-makers-name">机器人及其厂商点名的执行器</h2>
+  <table>
+    <thead><tr><th>机器人</th><th>执行器</th><th>位置（来源原文）</th></tr></thead>
+    <tbody>
+      {byRobot.map((r) => (
+        <tr>
+          <td>{r.robotHref ? <a href={r.robotHref}>{r.robot}</a> : r.robot}</td>
+          <td>{r.actuatorHref ? <a href={r.actuatorHref}>{r.actuator}</a> : r.actuator}</td>
+          <td>{r.where ?? <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {noPage.length > 0 && <p>{noPage.join("、")} 的条目来自执行器自身的记录；本站暂时还没有对应机器人的页面。</p>}
+
+  <h2 id="actuators-and-the-robots-they-are-in">执行器及其所在的机器人</h2>
+  <p>同样的配对，反过来读。一款执行器出现在很多机器人里，通常意味着它便宜、文档齐全，被开源和科研项目共同采用。</p>
+  <PairingMapFigure />
+  <table>
+    <thead><tr><th>执行器</th><th>机器人</th></tr></thead>
+    <tbody>
+      {byActuator.map((a) => (
+        <tr>
+          <td>{a.href ? <a href={a.href}>{a.name}</a> : a.name}</td>
+          <td>{a.robots.join("、")}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="what-sits-at-which-joint">哪个关节用什么</h2>
+  <p>足式机器人的各个关节承担的工作差别很大，厂商据此选择执行器。髋部和膝部承载身体重量、吸收每一次落地的冲击，所以用最大的电机，<T t="Peak torque">峰值扭矩</T>也最高。足式机器人在这些位置偏爱<a href={guideHref("quasi-direct-drive")}>准直驱</a>执行器：大电机配低减速比，关节被反推时不会损坏，扭矩也可以从电机电流读出。踝部同样需要大扭矩，但离身体远，每一克重量都会随腿摆动，所以有些设计把电机放在更高处，通过连杆或绳索驱动踝部。</p>
+  <p>再往外，负载变小，精度变得更重要。肩部和肘部承载手臂和手中的物体；腕部只承载手和负载，所以用更小更轻的执行器，而夹爪往往用整台机器人上最小的电机。工业风格的机械臂倾向于在这些关节使用高减速比的<T t="Harmonic drive">谐波减速器</T>，因为它几乎没有回程间隙，这种取舍在<a href={guideHref("gear-types")}>减速器类型</a>指南中有解释。颈部只负责转动头部，所以用一个小舵机就够了。</p>
+  <p>本站记录也呈现出同样的规律。把每款有关联的执行器按来源所列的关节分组，并取本站对每款执行器的主扭矩值（峰值扭矩；没有公布峰值时用堵转扭矩）：</p>
+  <JointTorqueFigure />
+  <table>
+    <thead><tr><th>所列关节</th><th>执行器</th><th>最高扭矩中位数</th><th>范围</th></tr></thead>
+    <tbody>
+      {regions.map((g) => (
+        <tr>
+          <td>{REGION_ZH[g.key] ?? g.title}</td>
+          <td>{g.actuators.length}</td>
+          <td>{g.torque ? `${num(g.torque.median)} N·m` : <span class="k-z">·</span>}</td>
+          <td>{g.torque ? (g.torque.n > 1 ? `${num(g.torque.min)} 至 ${num(g.torque.max)} N·m` : `仅一款执行器`) : <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>这些分组样本很小，并且沿用来源自己的说法，所以来源写明用于“髋部和肘部”的执行器会同时计入两组。中位数能体现规律，但太粗略，不能用来确定关节选型。根据负载为关节选型，可参见<a href={guideHref("choosing-an-actuator")}>如何选择执行器</a>指南中的计算步骤；<a href={bigTable}>峰值扭矩在 50 N·m 及以上的执行器</a>是髋部和膝部常用的选择范围。</p>
+
+  <h2 id="reading-a-robot-s-actuator-list">解读机器人的执行器清单</h2>
+  <p>根据这些表格下结论之前，有几点需要注意。机器人的执行器可能在版本之间更换，而型号名不变。仿真配置反映的是厂商建模时用的东西，通常但不总是与出货产品一致。科研论文中为某台机器人点名的执行器，之后也可能已被替换。每款机器人的页面在“内部结构”下给出每一行的来源，每款执行器的页面列出其来源提到的所有机器人。</p>
+  <p>关节数本身在<a href={guideHref("degrees-of-freedom")}>什么是自由度</a>中有介绍，那篇指南解释了为什么两台身高相同的机器人可能需要数量相差很大的执行器。</p>
+</Guide>
+
+<style>
+  td {
+    overflow-wrap: anywhere;
+  }
+</style>

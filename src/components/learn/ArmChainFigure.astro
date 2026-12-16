@@ -1,10 +1,15 @@
 ---
 // A six-joint arm as a chain: three joints place the wrist, three orient the tool. Illustration
 // of the idea, not any one arm.
+import { isZh } from "../../lib/i18n";
+// the words, in the page's edition
+const L = isZh()
+  ? { aria: "六关节机械臂：关节一至三确定腕部位置，关节四至六确定工具姿态", waist: "腰部", shoulder: "肩部", elbow: "肘部", wrist: "腕部", tool: "工具", place: "关节 1 至 3 确定腕部位置", orient: "关节 4 至 6 确定工具姿态" }
+  : { aria: "A six-joint arm: joints one to three place the wrist, joints four to six orient the tool", waist: "waist", shoulder: "shoulder", elbow: "elbow", wrist: "wrist", tool: "tool", place: "joints 1 to 3 place the wrist", orient: "joints 4 to 6 orient the tool" };
 const J = [
-  { x: 96, y: 196, n: 1, label: "waist" },
-  { x: 96, y: 150, n: 2, label: "shoulder" },
-  { x: 268, y: 78, n: 3, label: "elbow" },
+  { x: 96, y: 196, n: 1, label: L.waist },
+  { x: 96, y: 150, n: 2, label: L.shoulder },
+  { x: 268, y: 78, n: 3, label: L.elbow },
   { x: 430, y: 118, n: 4, label: "" },
   { x: 470, y: 128, n: 5, label: "" },
   { x: 510, y: 138, n: 6, label: "" },
@@ -13,7 +18,7 @@ const path = J.map((j, i) => `${i ? "L" : "M"}${j.x} ${j.y}`).join(" ");
 ---
 
 <figure class="fig">
-  <svg viewBox="0 0 640 270" role="img" aria-label="A six-joint arm: joints one to three place the wrist, joints four to six orient the tool">
+  <svg viewBox="0 0 640 270" role="img" aria-label={L.aria}>
     <line class="faint" x1="40" y1="236" x2="200" y2="236" />
     <rect class="ink" x="66" y="204" width="60" height="32" style="fill: var(--raised)" />
     <path class="ink" d={path} style="stroke-width: 10; stroke: var(--line-hi); stroke-linejoin: round" />
@@ -27,13 +32,19 @@ const path = J.map((j, i) => `${i ? "L" : "M"}${j.x} ${j.y}`).join(" ");
         {j.label && <text x={j.x + (j.n === 3 ? 0 : -20)} y={j.n === 3 ? j.y - 22 : j.y + 4} text-anchor={j.n === 3 ? "middle" : "end"}>{j.label}</text>}
       </g>
     ))}
-    <text x="470" y="160" text-anchor="middle">wrist</text>
-    <text x="586" y="158">tool</text>
+    <text x="470" y="160" text-anchor="middle">{L.wrist}</text>
+    <text x="586" y="158">{L.tool}</text>
     <!-- what each half does -->
     <path class="thin" d="M60 28 L60 20 L300 20 L300 28" />
-    <text x="180" y="12" text-anchor="middle" class="strong">joints 1 to 3 place the wrist</text>
+    <text x="180" y="12" text-anchor="middle" class="strong">{L.place}</text>
     <path class="thin" d="M410 70 L410 62 L530 62 L530 70" />
-    <text x="470" y="54" text-anchor="middle" class="strong">joints 4 to 6 orient the tool</text>
+    <text x="470" y="54" text-anchor="middle" class="strong">{L.orient}</text>
   </svg>
-  <figcaption>Six joints reach any position at any angle within reach: three to put the wrist there, three to point the tool. Illustration, not to scale.</figcaption>
+  {
+    isZh() ? (
+      <figcaption>六个关节可以在工作半径内以任意角度到达任意位置：三个把腕部送到位，三个调整工具的指向。示意图，未按比例绘制。</figcaption>
+    ) : (
+      <figcaption>Six joints reach any position at any angle within reach: three to put the wrist there, three to point the tool. Illustration, not to scale.</figcaption>
+    )
+  }
 </figure>

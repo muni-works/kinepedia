@@ -4,16 +4,23 @@
 // further ahead it looks; a fast controller tracks the newest chunk, and holds still once a chunk
 // runs out before the next run arrives. Sliders set the model's rate and the chunk's length.
 // Illustration of the trade-off with made-up units, not any model.
+import { isZh } from "../../lib/i18n";
 const W = 640;
 const H = 250;
+// the words, in the page's edition; zh also hands its readout words to the script (which can't call isZh())
+const zh = isZh();
+const L = zh
+  ? { runs: "模型运行频率", plans: "每次向前规划", aria: "关节的目标轨迹，以及控制器根据模型的动作块生成的运动", modelRuns: "模型运行", ctrl: "控制器：每秒更新数百次，跟踪最新的动作块", pos: "关节位置" }
+  : { runs: "Model runs", plans: "Each plans ahead", aria: "A joint's target and the motion a controller produces from a model's action chunks", modelRuns: "model runs", ctrl: "controller: hundreds of updates a second, tracking the newest chunk", pos: "joint position" };
+const words = zh ? JSON.stringify({ held: "关节静止的时间占 {n}%", miss: "平均偏差 {n}（虚构单位）" }) : undefined;
 ---
 
-<figure class="fig chunks">
+<figure class="fig chunks" data-words={words}>
   <div class="k-tool ctl">
-    <label>Model runs <input type="range" class="rate" min="1" max="20" step="1" value="3" /> <output class="rate-v">3</output>/s</label>
-    <label>Each plans ahead <input type="range" class="len" min="0.05" max="1" step="0.05" value="0.25" /> <output class="len-v">0.25</output> s</label>
+    <label>{L.runs} <input type="range" class="rate" min="1" max="20" step="1" value="3" /> <output class="rate-v">3</output>/s</label>
+    <label>{L.plans} <input type="range" class="len" min="0.05" max="1" step="0.05" value="0.25" /> <output class="len-v">0.25</output> s</label>
   </div>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="A joint's target and the motion a controller produces from a model's action chunks">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={L.aria}>
     <line class="grid" x1="40" x2={W - 10} y1="105" y2="105" />
     <path class="thin dash target" />
     <g class="held"></g>
@@ -22,12 +29,18 @@ const H = 250;
     <line class="ink" x1="40" x2={W - 10} y1="200" y2="200" />
     <g class="calls"></g>
     <rect class="ctrl" x="40" y="214" width={W - 50} height="8" />
-    <text x="40" y="196">model runs</text>
-    <text x="40" y="240">controller: hundreds of updates a second, tracking the newest chunk</text>
-    <text x={W - 10} y="20" text-anchor="end">joint position</text>
+    <text x="40" y="196">{L.modelRuns}</text>
+    <text x="40" y="240">{L.ctrl}</text>
+    <text x={W - 10} y="20" text-anchor="end">{L.pos}</text>
   </svg>
   <p class="k-tool out"><span class="o-held"></span><span class="o-err"></span></p>
-  <figcaption>The <b>dashed</b> line is where the joint should go, and the <b>solid</b> line is what the controller does with the model's chunks. A grey block means a chunk ran out before the next model run, so the joint held still. Longer chunks cover the gaps but drift further from the target. The units are made up and show no particular model.</figcaption>
+  {
+    zh ? (
+      <figcaption><b>虚线</b>是关节应当到达的位置，<b>实线</b>是控制器根据模型输出的动作块实际做出的运动。灰色块表示一个动作块在下一次模型运行之前就已用完，关节只能保持不动。动作块越长，越能填补空档，但偏离目标也越远。图中单位为虚构，不代表任何具体模型。</figcaption>
+    ) : (
+      <figcaption>The <b>dashed</b> line is where the joint should go, and the <b>solid</b> line is what the controller does with the model's chunks. A grey block means a chunk ran out before the next model run, so the joint held still. Longer chunks cover the gaps but drift further from the target. The units are made up and show no particular model.</figcaption>
+    )
+  }
 </figure>
 
 <style>
@@ -83,6 +96,8 @@ const H = 250;
   document.querySelectorAll<HTMLElement>(".chunks").forEach((fig) => {
     const rate = fig.querySelector<HTMLInputElement>(".rate")!;
     const len = fig.querySelector<HTMLInputElement>(".len")!;
+    // the zh page's words, when it sends them; English otherwise
+    const w = fig.dataset.words ? (JSON.parse(fig.dataset.words) as { held: string; miss: string }) : undefined;
     const ns = "http://www.w3.org/2000/svg";
     const el = (tag: string, attrs: Record<string, string | number>) => {
       const e = document.createElementNS(ns, tag);
@@ -130,8 +145,10 @@ const H = 250;
       );
       const cg = fig.querySelector(".calls")!;
       cg.replaceChildren(...calls.map((ti) => el("rect", { class: "fill", x: sx(ti) - 2, y: 202, width: 4, height: 8 })));
-      fig.querySelector(".o-held")!.textContent = `held still ${Math.round((100 * held) / (N + 1))}% of the time`;
-      fig.querySelector(".o-err")!.textContent = `average miss ${((err / (N + 1)) * 100).toFixed(0)} (made-up units)`;
+      const heldPct = String(Math.round((100 * held) / (N + 1)));
+      const miss = ((err / (N + 1)) * 100).toFixed(0);
+      fig.querySelector(".o-held")!.textContent = w ? w.held.replace("{n}", heldPct) : `held still ${heldPct}% of the time`;
+      fig.querySelector(".o-err")!.textContent = w ? w.miss.replace("{n}", miss) : `average miss ${miss} (made-up units)`;
     };
     rate.addEventListener("input", draw);
     len.addEventListener("input", draw);

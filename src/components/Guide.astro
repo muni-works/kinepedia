@@ -9,10 +9,11 @@ import { guideHref, topicHref, termHref } from "../lib/routes";
 import Base from "../layouts/Base.astro";
 import RailList from "./learn/RailList.astro";
 import PageTitle from "./kit/PageTitle.astro";
-import { GUIDES, leaders } from "../lib/guides";
+import { GUIDES, leaders, localGuide } from "../lib/guides";
+import { isZh, t } from "../lib/i18n";
 import { published } from "../lib/topics";
 import { actuators } from "../lib/data";
-import { termBySlug } from "../lib/glossary";
+import { localTerm, termBySlug } from "../lib/glossary";
 import { slugify } from "../lib/routes";
 
 interface Props {
@@ -20,28 +21,31 @@ interface Props {
 }
 const { slug } = Astro.props;
 const i = GUIDES.findIndex((g) => g.slug === slug);
-const guide = GUIDES[i];
-const prev = GUIDES[(i - 1 + GUIDES.length) % GUIDES.length];
-const next = GUIDES[(i + 1) % GUIDES.length];
+// on a zh page, the titles of guides that have a zh copy are in Chinese (lib/guides/zh.ts)
+const guide = localGuide(GUIDES[i]);
+const prev = localGuide(GUIDES[(i - 1 + GUIDES.length) % GUIDES.length]);
+const next = localGuide(GUIDES[(i + 1) % GUIDES.length]);
 const lists = guide.topics
   .map((s) => published.find((t) => t.slug === s))
   .filter((t) => t !== undefined)
-  .map((t) => ({ label: t.title, value: String(actuators.filter(t.match).length), href: topicHref(t.slug) }));
+  .map((x) => ({ label: t(x.title), value: String(actuators.filter(x.match).length), href: topicHref(x.slug) }));
 const lead = leaders(slug);
 
 // the article, rendered here so its sections get anchors for the rail and its term links can
-// be listed: every <h2> gets an id from its text, every <T> carries data-term
+// be listed: every <h2> gets an id from its text, every <T> carries data-term. A zh guide gives each
+// <h2> the English page's id, so a section's address is the same in both editions.
 const decode = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').trim();
 const sections: { label: string; href: string }[] = [];
 const html = (await Astro.slots.render("default")).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs: string, inner: string) => {
   const label = decode(inner);
+  if (isZh() && !/\bid="/.test(attrs)) throw new Error(`zh guide ${slug}: <h2>${label}</h2> needs the English page's id`);
   const id = /\bid="([^"]+)"/.exec(attrs)?.[1] ?? slugify(label);
   sections.push({ label, href: `#${id}` });
   return /\bid="/.test(attrs) ? m : `<h2${attrs} id="${id}">${inner}</h2>`;
 });
 const terms = [...new Set([...html.matchAll(/data-term="([^"]+)"/g)].map((m) => m[1]))]
   .map((s) => termBySlug(s)!)
-  .map((t) => ({ label: t.term, href: termHref(t.slug) }));
+  .map((x) => ({ label: localTerm(x).term, href: termHref(x.slug) }));
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -52,22 +56,22 @@ const jsonLd = {
 };
 ---
 
-<Base section="learn" edit={`src/pages/learn/${slug}.astro`} crumbs={[{ label: "Learn", href: "/learn/" }, guide.title]} title={guide.title} description={guide.description}>
+<Base section="learn" edit={isZh() ? `src/pages/zh/learn/${slug}.astro` : `src/pages/learn/${slug}.astro`} crumbs={[{ label: t("Learn"), href: "/learn/" }, guide.title]} title={guide.title} description={guide.description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <section class="page">
     <div class="main">
       <div class="head"><PageTitle title={guide.title} lede={guide.description} /></div>
       <article class="k-read body" set:html={html} />
-      <nav class="more" aria-label="More guides">
-        <a href={guideHref(prev.slug)}><span class="k-lbl">← previous</span><span class="t">{prev.title}</span></a>
-        <a href={guideHref(next.slug)} class="nx"><span class="k-lbl">next →</span><span class="t">{next.title}</span></a>
+      <nav class="more" aria-label={t("More guides")}>
+        <a href={guideHref(prev.slug)}><span class="k-lbl">{t("← previous")}</span><span class="t">{prev.title}</span></a>
+        <a href={guideHref(next.slug)} class="nx"><span class="k-lbl">{t("next →")}</span><span class="t">{next.title}</span></a>
       </nav>
     </div>
     <aside class="rail">
-      {sections.length > 1 && <RailList title="On this page" links={sections} />}
+      {sections.length > 1 && <RailList title={t("On this page")} links={sections} />}
       {lead && <RailList title={lead.title} note={lead.unit} rows={lead.rows} />}
-      {terms.length > 0 && <RailList title="Terms used here" links={terms} />}
-      {lists.length > 0 && <RailList title="Ready-made lists" note="actuators" rows={lists} />}
+      {terms.length > 0 && <RailList title={t("Terms used here")} links={terms} />}
+      {lists.length > 0 && <RailList title={t("Ready-made lists")} note={t("actuators")} rows={lists} />}
     </aside>
   </section>
 </Base>

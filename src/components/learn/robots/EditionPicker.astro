@@ -6,9 +6,16 @@
 import "./fig.css";
 import { unitreeRobots, nameOf, entries, eduEntries, optionEntries, lowest, priceText, eduPrices, eduContactSales, usd, type Entry } from "../../../lib/guides/robot-data";
 import { money } from "../../../lib/price";
+import { isZh } from "../../../lib/i18n";
+import { vendorLocal } from "../../../lib/names";
 
-const KIND: Record<string, string> = { chips: "computer", sensors: "sensor", models: "model", software: "software" };
-const label = (e: Entry) => (e.entry.options?.length ? e.entry.options.map((o) => o.label).join(" or ") : e.entry.label);
+const zh = isZh();
+// the words, in the page's edition
+const L = zh
+  ? { or: " 或 ", contact: "联系销售", pick: "选择机器人", robot: "机器人", every: "每台都有", from: (p: string) => `${p} 起`, eduOnly: "仅 EDU 版", choice: "选配或可选", none: "暂无收录", noEdu: "暂无收录与 EDU 版绑定的条目", noChoice: "暂无收录" }
+  : { or: " or ", contact: "contact sales", pick: "Pick a robot", robot: "robot", every: "Every unit", from: (p: string) => `from ${p}`, eduOnly: "EDU edition only", choice: "Optional or a choice", none: "nothing on record", noEdu: "nothing tied to EDU on record", noChoice: "none on record" };
+const KIND: Record<string, string> = zh ? { chips: "计算机", sensors: "传感器", models: "模型", software: "软件" } : { chips: "computer", sensors: "sensor", models: "model", software: "software" };
+const label = (e: Entry) => (e.entry.options?.length ? e.entry.options.map((o) => o.label).join(L.or) : e.entry.label);
 const robots = [...unitreeRobots]
   .sort((a, b) => (usd(a) ?? Infinity) - (usd(b) ?? Infinity))
   .map((r) => {
@@ -19,14 +26,14 @@ const robots = [...unitreeRobots]
     const every = all.filter((e) => !edu.has(e.entry) && !choice.includes(e));
     const eduList = all.filter((e) => edu.has(e.entry));
     const ep = eduPrices(r)[0];
-    return { r, every, edu: eduList, choice, base: lowest(r), eduPrice: ep ? money(ep.amount, ep.currency) : eduContactSales(r) ? "contact sales" : null };
+    return { r, every, edu: eduList, choice, base: lowest(r), eduPrice: ep ? money(ep.amount, ep.currency) : eduContactSales(r) ? L.contact : null };
   })
   .filter((x) => x.edu.length || x.choice.length);
 ---
 
 <figure class="rf ep" data-rf="edition">
-  <div class="rf-tools" role="group" aria-label="Pick a robot">
-    <span class="rf-lab">robot</span>
+  <div class="rf-tools" role="group" aria-label={L.pick}>
+    <span class="rf-lab">{L.robot}</span>
     {robots.map((x, i) => <button type="button" class="rf-btn" aria-pressed={String(i === 0)} data-robot={x.r.slug}>{x.r.name}</button>)}
   </div>
   {
@@ -35,30 +42,36 @@ const robots = [...unitreeRobots]
         <div class="cols">
           <div class="col">
             <div class="head">
-              <span>Every unit</span>
-              <span>{x.base ? `from ${priceText(x.base)}` : ""}</span>
+              <span>{L.every}</span>
+              <span>{x.base ? L.from(priceText(x.base)) : ""}</span>
             </div>
-            <ul>{x.every.length ? x.every.map((e) => <li><span class="k">{KIND[e.kind]}</span> {label(e)}</li>) : <li class="none">nothing on record</li>}</ul>
+            <ul>{x.every.length ? x.every.map((e) => <li><span class="k">{KIND[e.kind]}</span> {label(e)}</li>) : <li class="none">{L.none}</li>}</ul>
           </div>
           <div class="col edu">
             <div class="head">
-              <span>EDU edition only</span>
+              <span>{L.eduOnly}</span>
               <span>{x.eduPrice ?? ""}</span>
             </div>
-            <ul>{x.edu.length ? x.edu.map((e) => <li><span class="k">{KIND[e.kind]}</span> {label(e)}</li>) : <li class="none">nothing tied to EDU on record</li>}</ul>
+            <ul>{x.edu.length ? x.edu.map((e) => <li><span class="k">{KIND[e.kind]}</span> {label(e)}</li>) : <li class="none">{L.noEdu}</li>}</ul>
           </div>
           <div class="col">
             <div class="head">
-              <span>Optional or a choice</span>
+              <span>{L.choice}</span>
               <span />
             </div>
-            <ul>{x.choice.length ? x.choice.map((e) => <li><span class="k">{KIND[e.kind]}</span> {label(e)}</li>) : <li class="none">none on record</li>}</ul>
+            <ul>{x.choice.length ? x.choice.map((e) => <li><span class="k">{KIND[e.kind]}</span> {label(e)}</li>) : <li class="none">{L.noChoice}</li>}</ul>
           </div>
         </div>
       </div>
     ))
   }
-  <figcaption class="rf-cap">What each Unitree robot's own sources say it carries. An entry counts as EDU only when its source ties it to the EDU edition, and as optional when it's a buyer option or its source calls it optional. The robot's page has every entry with its source.</figcaption>
+  {
+    zh ? (
+      <figcaption class="rf-cap">每款 {vendorLocal("unitree", "Unitree")} 机器人自身来源所列的配置。来源把某个条目与 EDU 版绑定时，它算作“仅 EDU 版”；条目属于选配，或来源称其为可选时，算作“可选”。机器人页面列出每个条目及其来源。</figcaption>
+    ) : (
+      <figcaption class="rf-cap">What each Unitree robot's own sources say it carries. An entry counts as EDU only when its source ties it to the EDU edition, and as optional when it's a buyer option or its source calls it optional. The robot's page has every entry with its source.</figcaption>
+    )
+  }
 </figure>
 
 <style>

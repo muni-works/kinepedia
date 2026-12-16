@@ -1,0 +1,42 @@
+---
+// zh edition of src/pages/learn/torque-density.astro: the same frame, figure and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import { ACTUATORS, actuatorHref, topicHref } from "../../../lib/routes";
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import { actuators, shortVendor } from "../../../lib/data";
+import { torqueDensity } from "../../../lib/headline";
+import { median } from "../../../lib/stats";
+import DensityStripFigure from "../../../components/learn/DensityStripFigure.astro";
+
+const ranked = actuators
+  .map((a) => ({ a, d: torqueDensity(a) }))
+  .filter((x) => x.d)
+  .sort((x, y) => y.d!.value - x.d!.value);
+const values = ranked.map((x) => x.d!.value);
+---
+
+<Guide slug="torque-density">
+  <p><T t="Torque density">扭矩密度</T>是执行器的扭矩除以它的质量，单位为牛·米每千克（N·m/kg）。它回答的是每个腿式或移动机器人都要面对的问题：为了背负的这些重量，我能换来多少关节扭矩？</p>
+
+  <h2 id="why-it-matters">为什么重要</h2>
+  <p>在腿或手臂上，每个执行器都是它与躯干之间那些关节的负载。膝关节电机更重，就需要更强的髋关节电机，而髋关节电机又需要更结实的躯干，重量就这样层层累加。高扭矩密度能打破这个循环，所以它是人形机器人和四足机器人关节最受关注的指标。对固定的机械臂或台面上的夹爪来说，它远不如精度或价格重要。</p>
+
+  <h2 id="how-it-s-worked-out-here">本站如何计算</h2>
+  <p class="formula">扭矩密度（N·m/kg）= 最高扭矩（N·m）÷ 质量（kg）</p>
+  <p>最高扭矩取厂商给出的<T t="Peak torque">峰值扭矩</T>；没有公布峰值时，取<T t="Stall torque">堵转扭矩</T>。在扭矩对质量的双对数坐标图上，每条等扭矩密度线都是一条斜直线，<a href={ACTUATORS}>执行器浏览器</a>上的参考线就是这样画出来的。</p>
+
+  <h2 id="its-limits">它的局限</h2>
+  <ul>
+    <li><strong>是峰值，不是连续值。</strong>用峰值扭矩计算，会让无法持续输出该扭矩的执行器显得更好。每千克的<T t="Rated torque">额定扭矩</T>更能公平地衡量一个关节能持续承受多少，但公布它的厂商更少。参见<a href="/learn/torque-ratings/">扭矩的几种标称值</a>。</li>
+    <li><strong>到底是什么的<T t="Mass">质量</T>。</strong>有些数值包括集成的驱动器和编码器，有些则不包括。执行器的页面会显示厂商的原始说法。</li>
+    <li><strong>它不考虑速度。</strong>高减速比的执行器可以有很高的扭矩密度，却仍然太慢，用不到腿上。</li>
+  </ul>
+
+  <DensityStripFigure />
+  <p class="data">在 {values.length} 款执行器中，扭矩密度中位数为 {Math.round(median(values))} N·m/kg；最高的是 {ranked.slice(0, 5).map((x, i) => (
+    <>
+      {i > 0 && "、"}<a href={actuatorHref(x.a.id)} data-card={x.a.id}>{shortVendor(x.a.vendor)} {x.a.model}</a>（{Math.round(x.d!.value)}）</>
+  ))}。<a href={topicHref("high-torque-density")}>所有 50 N·m/kg 及以上的执行器 →</a></p>
+</Guide>

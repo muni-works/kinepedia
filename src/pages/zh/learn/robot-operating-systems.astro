@@ -1,0 +1,135 @@
+---
+// zh edition of src/pages/learn/robot-operating-systems.astro: the same frame, figures and links, the
+// prose in Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails
+// the build if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import StackFigure from "../../../components/learn/StackFigure.astro";
+import RateLadderFigure from "../../../components/learn/RateLadderFigure.astro";
+import { robots, type Robot } from "../../../lib/robots";
+import { parts } from "../../../lib/data";
+import { partsHref } from "../../../lib/routes";
+import { partById, usesOf } from "../../../lib/parts";
+import { partRowsOf, robotsNaming, linker, countOf, robotName } from "../../../lib/guides/software-parts";
+
+const L = linker();
+// which layer each piece of software is, in this guide's words; names and robots come from the records
+const ROLES = [
+  { role: "Linux 及其发行版", ids: ["software/ubuntu", "software/linux", "software/jetson-linux", "software/open-nao"] },
+  { role: "基于 Linux 的软件栈", ids: ["software/jetpack", "software/pal-os"] },
+  { role: "实时 Linux 与控制", ids: ["software/preempt-rt", "software/orocos"] },
+  { role: "微控制器 RTOS 与固件", ids: ["software/freertos", "software/k-scale-os", "software/cm740-firmware", "software/exocode-ino", "software/arduino"] },
+  { role: "厂商自有的机器人系统", ids: ["software/naoqi", "software/cosa", "software/nebula-system", "software/darwin-op-open-source-software"] },
+];
+const groups = ROLES.map((g) => ({ ...g, rows: partRowsOf(g.ids) })).filter((g) => g.rows.length);
+const linux = robotsNaming(ROLES[0].ids.concat(ROLES[1].ids, ["software/preempt-rt"]));
+
+// Ubuntu releases as the robots' own sources write them ("Ubuntu 22.04", "Ubuntu LTS")
+const ubuntu = partById.get("software/ubuntu");
+const releases = new Map<string, Map<string, Robot>>();
+for (const { rec, entry } of ubuntu ? usesOf(ubuntu) : []) {
+  const v = /\b(\d{2}\.\d{2})\b/.exec(entry.label)?.[1] ?? (/\bLTS\b/i.test(entry.label) ? "LTS，未注明具体版本" : "未注明版本");
+  const r = robots.find((x) => x.record?.id === rec.id);
+  if (r) releases.set(v, (releases.get(v) ?? new Map()).set(r.slug, r));
+}
+// numbered releases newest first, then the ones the sources leave unnumbered
+const releaseRows = [...releases.entries()].sort((a, b) => (/^\d/.test(b[0]) ? 1 : 0) - (/^\d/.test(a[0]) ? 1 : 0) || b[0].localeCompare(a[0]));
+// robots carrying an NVIDIA Jetson module, from the chip records
+const jetson = robotsNaming(parts.filter((p) => p.kind === "chips" && /jetson/i.test(p.id)).map((p) => p.id));
+// JetPack versions, as labelled (the labels stay as recorded)
+const jetpack = partById.get("software/jetpack");
+const jpUses = jetpack ? usesOf(jetpack).map(({ rec, entry }) => ({ r: robots.find((x) => x.record?.id === rec.id), label: entry.label })).filter((u) => u.r) : [];
+---
+
+<Guide slug="robot-operating-systems">
+  <p>机器人运行的不是一个操作系统。一台人形机器人或科研用机械臂，通常有一台运行 Linux 的主计算机，有时还有第二台用于感知或 AI 的计算机，而每个执行器和传感器板上都有一个微控制器，运行的固件要么完全没有操作系统，要么只有一个非常小的操作系统。每一层都有自己的任务和自己的时序。本指南从上到下逐层介绍，并列出本站收录的厂商在每一层提到了什么。</p>
+
+  <h2 id="the-layers">各层软件</h2>
+  <ul>
+    <li><strong>主计算机。</strong>它运行通用操作系统，几乎总是 Linux，上面跑着机器人的高层软件：规划、感知、<a href="/learn/ros-2-dds-and-sdks/">ROS 2 或厂商 SDK</a>，以及各种 AI 模型。它偶尔晚几毫秒也无妨。</li>
+    <li><strong>实时控制。</strong>这些回路负责足式机器人的平衡或机械臂的伺服控制，频率常常是每秒数百到数千次。它们运行在<T t="Real-time kernel">实时内核</T>上、独立的控制器上，或者两者兼有，因为一条迟到的指令就可能导致摔倒。</li>
+    <li><strong>微控制器。</strong>每个执行器驱动器和每块传感器板里的<T t="Firmware">固件</T>负责运行电机电流环或读取 IMU，频率达每秒数万次，所用的芯片根本装不下 Linux。</li>
+  </ul>
+  <RateLadderFigure />
+  <p>各层背后的芯片见<a href="/chips/">机器人搭载的芯片表</a>。</p>
+
+  <h2 id="linux-and-ubuntu">Linux 与 Ubuntu</h2>
+  <p>主计算机运行 Linux，是因为机器人需要的一切都已经能在它上面运行：相机和激光雷达驱动、GPU 库、Python 和 ROS。每个 ROS 2 发行版只支持一个 <Fragment set:html={L.id("software/ubuntu")} /> 长期支持（LTS）版本，所以 Ubuntu 的版本很重要。出厂时装着较老 Ubuntu 的机器人，在不升级系统的情况下，能装的 ROS 2 版本会受到限制。本站收录的机器人中，有 {linux.length} 款提到了 Linux、某个 Linux 发行版或基于 Linux 的软件栈。它们的来源中提到的 Ubuntu 版本如下：</p>
+  <div class="sw">
+    <table>
+      <thead><tr><th>Ubuntu</th><th>机器人</th></tr></thead>
+      <tbody>
+        {
+          releaseRows.map(([v, rs]) => (
+            <tr>
+              <td>{v}</td>
+              <td><Fragment set:html={L.robots([...rs.values()].sort((a, b) => robotName(a).localeCompare(robotName(b))))} /></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="nvidia-jetson-computers">NVIDIA Jetson 计算机</h2>
+  <p>本站收录的机器人中，有 {jetson.length} 款搭载 <a href={partsHref("chips", "Jetson")}>NVIDIA Jetson 模组</a>作为主计算机或 AI 计算机。Jetson 模组运行 <Fragment set:html={L.id("software/jetson-linux")} />，这是 NVIDIA 基于 Ubuntu 的 Linux，作为 <Fragment set:html={L.id("software/jetpack")} /> 的一部分提供；JetPack 是在其上加入 NVIDIA AI 库和工具的软件栈。JetPack 的版本决定了你能用哪些 CUDA 和 AI 库，所以部署模型时很重要。如果你打算运行自己的模型，购买前先确认版本，因为在机器人上升级 JetPack 可能会让厂商为旧版本开发的软件无法运行。各机器人来源中的写法如下：{jpUses.map((u, i) => <>{i ? "；" : ""}<Fragment set:html={L.robot(u.r!)} />（{u.label}）</>)}。</p>
+
+  <h2 id="real-time-kernels">实时内核</h2>
+  <p>标准 Linux 的调度追求吞吐量，而不是截止时间，所以磁盘写入或繁忙的网络都可能拖住控制回路。<Fragment set:html={L.id("software/preempt-rt")} /> 是 Real-Time Linux 项目让内核可抢占的工作成果，使时间敏感的任务可以与其他所有任务一起运行，同时仍能满足截止时间。本站收录的机器人中有 {countOf("software/preempt-rt")} 款提到了它。<Fragment set:html={L.id("software/orocos")} /> 等框架在其上以严格的时序运行控制回路，与 ROS 并行。</p>
+  <p>另一种做法是让 Linux 完全不进入硬实时路径。主计算机通过 CAN 或 EtherCAT 等总线（参见<a href="/learn/communication-buses/">如何选择总线</a>）把目标值发给控制器，由控制器自己运行快速回路。</p>
+
+  <h2 id="microcontrollers-and-firmware">微控制器与固件</h2>
+  <p>在 Linux 之下，小芯片运行着固件。有的直接运行为电路板编写的裸机循环；有的使用<T t="Real-time operating system (RTOS)">实时操作系统</T>，即按严格时间表调度任务的小型内核。<Fragment set:html={L.id("software/freertos")} /> 就是其中之一，本站收录的机器人中有 {countOf("software/freertos")} 款提到它用于控制板上的固件。<Fragment set:html={L.id("software/k-scale-os")} /> 是 K-Scale Labs 用 Rust 编写的开源固件框架。业余和科研机器人常用 <Fragment set:html={L.id("software/arduino")} /> 的电路板和工具。固件通过烧录来更新，而执行器固件往往是闭源的。购买前，确认厂商是否发布更新、以什么方式发布。</p>
+
+  <h2 id="makers-own-systems">厂商自有的系统</h2>
+  <p>厂商说某样东西是机器人的“OS”时，通常指的是运行在 Linux 之上的软件平台，而不是内核。<Fragment set:html={L.id("software/naoqi")} /> 在嵌入式 Linux 上运行，管理 NAO 的电机、传感器和语音，并为程序提供控制它们的途径。<Fragment set:html={L.id("software/pal-os")} /> 运行在 Ubuntu 和 ROS 2 之上。<Fragment set:html={L.id("software/cosa")} /> 是 LimX Dynamics 将推理与全身运动结合起来的系统。这些系统决定了你能编程做什么、怎么编程，所以应当把它们当作 SDK 的问题来看，而不是操作系统的问题。</p>
+
+  <h2 id="what-each-robot-names">每款机器人提到了什么</h2>
+  <p>每款机器人自己的来源提到的操作系统、实时软件和固件，按层排列。完整列表见<a href="/software/">机器人软件表</a>。</p>
+  <StackFigure
+    layers={[4, 1, 0, 2, 3].map((i) => ({ label: ROLES[i].role, ids: ROLES[i].ids }))}
+    caption="机器人的软件，从厂商自有的系统一直到固件。选择一款机器人，可以看到它自己的来源在每一层提到了什么；虚线框表示来源在这一层什么都没提，并不代表它没有。"
+  />
+  <div class="sw">
+    <table class="parts">
+      <thead><tr><th>软件</th><th>机器人数</th><th>提及的机器人</th></tr></thead>
+      {
+        groups.map((g) => (
+          <tbody>
+            <tr class="grp"><th colspan="3">{g.role}</th></tr>
+            {g.rows.map(({ part, robots: rs }) => (
+              <tr>
+                <td><Fragment set:html={L.part(part)} /></td>
+                <td>{rs.length}</td>
+                <td><Fragment set:html={L.robots(rs)} /></td>
+              </tr>
+            ))}
+          </tbody>
+        ))
+      }
+    </table>
+  </div>
+</Guide>
+
+<style>
+  .sw {
+    overflow-wrap: break-word;
+  }
+  .sw :global(table.parts) {
+    table-layout: fixed;
+  }
+  .sw :global(table.parts thead th:first-child) {
+    width: 34%;
+  }
+  .sw :global(table.parts thead th:nth-child(2)) {
+    width: 4.5em;
+  }
+  .sw :global(table.parts td) {
+    overflow-wrap: anywhere;
+  }
+  .sw :global(tr.grp th) {
+    padding-top: 18px;
+    color: var(--text);
+    border-bottom-color: var(--line);
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+// zh edition of src/pages/learn/sim-to-real.astro: the same frame, figures and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import PartMatrix from "../../../components/learn/PartMatrix.astro";
+import RandomizationFigure from "../../../components/learn/RandomizationFigure.astro";
+import { robots } from "../../../lib/robots";
+import { partRowsOf, robotsNaming, linker, countOf } from "../../../lib/guides/software-parts";
+import { partById } from "../../../lib/parts";
+
+const L = linker();
+// which layer each piece of software is, in this guide's words; names and robots come from the records
+const ROLES = [
+  { role: "仿真器或物理引擎", ids: ["software/mujoco", "software/isaac-sim", "software/gazebo"] },
+  { role: "机器人学习框架", ids: ["software/isaac-lab", "software/isaac-gym"] },
+  { role: "厂商的训练与仿真代码", ids: ["software/unitree-rl-mjlab", "software/unitree-rl-gym", "software/unitree-rl-lab", "software/unitree-sim-isaaclab", "software/booster-train", "software/openarm-mujoco", "software/booster-studio"] },
+  { role: "运动学与动力学", ids: ["software/pinocchio", "software/scikit-robot"] },
+];
+const maker = (id: string) => partById.get(id)?.maker ?? "其厂商";
+const unitreeRepos = partRowsOf(ROLES[2].ids).filter((r) => r.part.maker === "Unitree");
+const groups = ROLES.map((g) => ({ ...g, rows: partRowsOf(g.ids) })).filter((g) => g.rows.length);
+const anySim = robotsNaming(ROLES.slice(0, 3).flatMap((g) => g.ids));
+const docs = (fmt: string) => robots.filter((r) => (r.record?.documents ?? []).some((d) => d.format === fmt));
+const mjcf = docs("mjcf");
+const urdf = docs("urdf");
+const either = robots.filter((r) => mjcf.includes(r) || urdf.includes(r));
+---
+
+<Guide slug="sim-to-real">
+  <p>机器人的许多技能，尤其是行走，都是先在仿真器里学会，再到硬件上运行的。一台仿真机器人可以在一排 GPU 上一夜摔倒一百万次；真实的机器人摔一次就得修。<T t="Sim to real">仿真到现实</T>（sim-to-real）指的就是这套工作流程，以及其中的难点：让在软件里学到的技能在实体机器上也能用。</p>
+
+  <h2 id="what-simulation-is-for">仿真用来做什么</h2>
+  <p><T t="Physics simulator">物理仿真器</T>对机器人的连杆、关节、电机、它与地面和物体的接触，以及它的传感器进行建模。机器人厂商和用户用它做四件事：</p>
+  <ul>
+    <li><strong>测试代码</strong>，而不必让机器人冒险：新的步态、一段运动规划、一个安全停止。</li>
+    <li><strong>训练策略</strong>，使用<T t="Reinforcement learning">强化学习</T>，让网络根据奖励在反复试错中学习。大多数通过学习得到的行走控制器都出自这种方法，包括本站收录的<Fragment set:html={L.id("models/locomotion-policy", "学习得到的控制策略")} />。</li>
+    <li><strong>生成数据</strong>，例如带有完美标注的渲染图像，用来训练感知模型。</li>
+    <li><strong>对应真实机器人</strong>：做一个使用相同接口的仿真副本，让同一个程序在两边都能运行。</li>
+  </ul>
+
+  <h2 id="the-simulators-on-record">本站收录的仿真器</h2>
+  <p><Fragment set:html={L.id("software/mujoco")} />（Multi-Joint dynamics with Contact，带接触的多关节动力学）是由 {maker("software/mujoco")} 维护的通用物理引擎。机器人研究者用它仿真与周围环境发生接触的多关节物体，本站收录的机器人中有 {countOf("software/mujoco")} 款提到了它。<Fragment set:html={L.id("software/isaac-sim")} /> 是 {maker("software/isaac-sim")} 基于 Omniverse 构建的仿真应用，用于在虚拟场景中测试和训练机器人、生成合成数据。有 {countOf("software/isaac-sim")} 款机器人提到了它。<Fragment set:html={L.id("software/gazebo")} /> 是一款开源机器人仿真器，带有物理、渲染和传感器模型，用于验证设计和控制策略。有 {countOf("software/gazebo")} 款机器人提到了它。</p>
+  <p>光有仿真器训练不了任何东西。<Fragment set:html={L.id("software/isaac-lab")} /> 是 {maker("software/isaac-lab")} 的开源框架，用于在仿真中通过强化学习和模仿学习训练机器人策略。它取代了 NVIDIA 已不再支持的 <Fragment set:html={L.id("software/isaac-gym")} />。在 MuJoCo 这一边，<Fragment set:html={L.id("software/unitree-rl-mjlab")} /> 用 mjlab 训练，以 MuJoCo 作为物理后端。</p>
+
+  <h2 id="makers-own-training-code">厂商自己的训练代码</h2>
+  <p>有些厂商为自己的机器人发布了现成的训练代码：机器人模型、用于行走或动作跟踪的奖励函数，以及部署训练好的策略的脚本。这样就不必从零搭建训练环境。<Fragment set:html={L.vendor("unitree")} /> 的机器人在其来源中提到了它的 {unitreeRepos.length} 个训练代码仓库，<Fragment set:html={L.vendor("booster")} /> 则发布了基于 Isaac Lab 的 <Fragment set:html={L.id("software/booster-train")} />。一种常见做法（<Fragment set:html={L.id("software/unitree-rl-gym")} /> 就采用了）是在一个仿真器里训练，再在另一个仿真器里检验策略，之后才放心地用到硬件上。一个只在训练它的那个仿真器里有效的策略，很可能学到的是那个仿真器的怪癖。</p>
+
+  <h2 id="which-makers-name-which">哪些厂商提到了哪些</h2>
+  <p>每款机器人自己的来源提到的仿真器和训练代码。本站收录的 {robots.length} 款机器人中，有 {anySim.length} 款提到了仿真器、学习框架或厂商自己的训练代码。完整列表见<a href="/software/">机器人软件表</a>。</p>
+  <div class="sw">
+    <table class="parts">
+      <thead><tr><th>软件</th><th>机器人数</th><th>提及的机器人</th></tr></thead>
+      {
+        groups.map((g) => (
+          <tbody>
+            <tr class="grp"><th colspan="3">{g.role}</th></tr>
+            {g.rows.map(({ part, robots: rs }) => (
+              <tr>
+                <td><Fragment set:html={L.part(part)} /></td>
+                <td>{rs.length}</td>
+                <td><Fragment set:html={L.robots(rs)} /></td>
+              </tr>
+            ))}
+          </tbody>
+        ))
+      }
+    </table>
+  </div>
+
+  <PartMatrix
+    columns={[
+      { label: "MuJoCo", ids: ["software/mujoco"] },
+      { label: "Isaac Sim", ids: ["software/isaac-sim"] },
+      { label: "Isaac Lab 或 Gym", ids: ["software/isaac-lab", "software/isaac-gym"] },
+      { label: "Gazebo", ids: ["software/gazebo"] },
+      { label: "厂商自己的代码", ids: ROLES[2].ids },
+      { label: "动力学库", ids: ROLES[3].ids },
+    ]}
+    caption="来源提到了仿真器或训练代码的每一款机器人，以及它提到的是哪些。与上表是同一批记录，按机器人排列。将鼠标悬停在方块上可查看名称。"
+  />
+
+  <h2 id="the-reality-gap">现实差距</h2>
+  <p>没有哪个仿真器就是真实的机器人。电机有摩擦、回程间隙和发热，模型里却没有；总线会带来延迟；地面的摩擦从来不完全是仿真器假设的那样；传感器有噪声。一个钻了仿真器“干净”物理漏洞的策略，到了硬件上就会摔倒。</p>
+  <p>差距在接触处最大，因为仿真器在那里最没有把握：脚底打滑、手指滚动物体、夹爪夹起布料。行走往往更容易迁移，因为它的接触简单且重复；灵巧操作则更难，这也是人们更常用真实演示来教机器人操作的原因之一（参见<a href="/learn/teleoperation-and-data-collection/">遥操作与数据采集</a>）。</p>
+  <p>有两种手段可以缩小差距。<T t="Domain randomization">域随机化</T>在许多略有差异的仿真机器人（更重、更轻、延迟更大、更滑）上训练，让策略无法依赖其中任何一个。更好的执行器模型（通常根据对真实电机的测量拟合而来）让仿真机器人更接近真实机器人。两者都依赖于了解硬件的扭矩极限、减速比和质量，这就是为什么<a href="/learn/torque-ratings/">峰值、额定与堵转扭矩</a>对那些从不碰数据手册的人也很重要。</p>
+  <RandomizationFigure />
+
+  <h2 id="before-you-train">训练之前</h2>
+  <p>任何仿真器都需要机器人的模型文件：URDF 是 ROS 世界通用的格式，MJCF 是 MuJoCo 自己的格式。本站收录的机器人中，有 {urdf.length} 款发布了 URDF，{mjcf.length} 款发布了 MJCF 模型（至少有其一的共 {either.length} 款），每款机器人的页面都会在文档中列出。检查模型里是否是真实的质量和关节限位，而不是占位值；还要确认厂商的 SDK 或 <a href="/learn/ros-2-dds-and-sdks/">ROS 2 接口</a>开放了策略要用的控制模式（通常是设定刚度的关节位置目标），并且频率足够高。</p>
+</Guide>
+
+<style>
+  .sw {
+    overflow-wrap: break-word;
+  }
+  .sw :global(table.parts) {
+    table-layout: fixed;
+  }
+  .sw :global(table.parts thead th:first-child) {
+    width: 34%;
+  }
+  .sw :global(table.parts thead th:nth-child(2)) {
+    width: 4.5em;
+  }
+  .sw :global(table.parts td) {
+    overflow-wrap: anywhere;
+  }
+  .sw :global(tr.grp th) {
+    padding-top: 18px;
+    color: var(--text);
+    border-bottom-color: var(--line);
+  }
+</style>

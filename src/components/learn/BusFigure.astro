@@ -2,17 +2,22 @@
 // How the common buses are wired: a terminated two-wire bus (CAN, CAN FD, RS-485), a line
 // that runs out and back through every node (EtherCAT), and a single-wire daisy chain (TTL).
 // Illustrations.
+import { isZh } from "../../lib/i18n";
+// the words, in the page's edition
+const L = isZh()
+  ? { aria: "CAN 或 RS-485 总线、EtherCAT 线路和 TTL 菊花链的接线方式", canNote: "两根线，多个节点，两端各接一个终端电阻", controller: "控制器", ecatNote: "一条线路穿过每个节点，数据在途中即时处理，再返回主站", master: "主站", ttlNote: "一根共用信号线，舵机串舵机" }
+  : { aria: "Wiring of CAN or RS-485 bus, EtherCAT line, and TTL daisy chain", canNote: "two wires, many nodes, a terminator at each end", controller: "controller", ecatNote: "one line through every node, processed on the fly, back to the master", master: "master", ttlNote: "one shared signal wire, servo to servo" };
 const nodes = [200, 300, 400, 500];
 ---
 
 <figure class="fig">
-  <svg viewBox="0 0 640 330" role="img" aria-label="Wiring of CAN or RS-485 bus, EtherCAT line, and TTL daisy chain">
+  <svg viewBox="0 0 640 330" role="img" aria-label={L.aria}>
     <!-- CAN / RS-485 -->
     <g transform="translate(0 20)">
       <text x="0" y="0" class="strong">CAN · CAN FD · RS-485</text>
-      <text x="0" y="16">two wires, many nodes, a terminator at each end</text>
+      <text x="0" y="16">{L.canNote}</text>
       <rect class="ink paper" x="40" y="40" width="80" height="34" />
-      <text x="80" y="62" text-anchor="middle" class="strong">controller</text>
+      <text x="80" y="62" text-anchor="middle" class="strong">{L.controller}</text>
       <line class="ink" x1="120" y1="50" x2="590" y2="50" />
       <line class="ink" x1="120" y1="64" x2="590" y2="64" />
       <rect class="fill" x="132" y="46" width="10" height="22" />
@@ -30,9 +35,9 @@ const nodes = [200, 300, 400, 500];
     <!-- EtherCAT -->
     <g transform="translate(0 150)">
       <text x="0" y="0" class="strong">EtherCAT</text>
-      <text x="0" y="16">one line through every node, processed on the fly, back to the master</text>
+      <text x="0" y="16">{L.ecatNote}</text>
       <rect class="ink paper" x="40" y="36" width="80" height="34" />
-      <text x="80" y="58" text-anchor="middle" class="strong">master</text>
+      <text x="80" y="58" text-anchor="middle" class="strong">{L.master}</text>
       {nodes.map((x, i) => (
         <g>
           <rect class="ink paper" x={x - 15} y="36" width="40" height="34" />
@@ -47,9 +52,9 @@ const nodes = [200, 300, 400, 500];
     <!-- TTL -->
     <g transform="translate(0 260)">
       <text x="0" y="0" class="strong">TTL</text>
-      <text x="0" y="16">one shared signal wire, servo to servo</text>
+      <text x="0" y="16">{L.ttlNote}</text>
       <rect class="ink paper" x="40" y="30" width="80" height="34" />
-      <text x="80" y="52" text-anchor="middle" class="strong">controller</text>
+      <text x="80" y="52" text-anchor="middle" class="strong">{L.controller}</text>
       {nodes.map((x, i) => (
         <g>
           <line class="ink" x1={i === 0 ? 120 : nodes[i - 1] + 25} y1="47" x2={x - 15} y2="47" />
@@ -59,5 +64,11 @@ const nodes = [200, 300, 400, 500];
       ))}
     </g>
   </svg>
-  <figcaption>How each bus is wired. Illustrations; real buses add power, ground and connectors.</figcaption>
+  {
+    isZh() ? (
+      <figcaption>各种总线的接线方式。仅为示意；实际总线还要加上电源线、地线和接插件。</figcaption>
+    ) : (
+      <figcaption>How each bus is wired. Illustrations; real buses add power, ground and connectors.</figcaption>
+    )
+  }
 </figure>

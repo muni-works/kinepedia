@@ -6,6 +6,8 @@ import { vendors, shortVendor, type Part } from "../data";
 import { robots, type Robot } from "../robots";
 import { partById, robotsOf } from "../parts";
 import { partHref, robotHref, vendorHref } from "../routes";
+import { isZh } from "../i18n";
+import { vendorLocal } from "../names";
 
 export type Role = { role: string; ids: string[] };
 export type PartRow = { part: Part; robots: Robot[] };
@@ -48,9 +50,10 @@ export const linker = () => {
     a,
     part: (p: Part, text = p.name) => a(partHref(p.id), text),
     robot: (r: Robot, text = robotName(r)) => a(robotHref(r.slug), text),
-    vendor: (slug: string | undefined, text?: string) => (slug ? a(vendorHref(slug), text ?? shortVendor(vendorName(slug) ?? slug)) : esc(text ?? "")),
-    /** robots as a comma list, each linked once */
-    robots: (rs: Robot[]) => rs.map((r) => a(robotHref(r.slug), robotName(r))).join(", "),
+    // on a zh page a maker with a Chinese name on record goes by both ("宇树科技 Unitree")
+    vendor: (slug: string | undefined, text?: string) => (slug ? a(vendorHref(slug), text ?? vendorLocal(slug, shortVendor(vendorName(slug) ?? slug))) : esc(text ?? "")),
+    /** robots as a comma list ("、" on a zh page), each linked once */
+    robots: (rs: Robot[]) => rs.map((r) => a(robotHref(r.slug), robotName(r))).join(isZh() ? "、" : ", "),
     /** a part by id: linked name, or the fallback words when there is no such record */
     id: (id: string, text?: string) => {
       const p = partById.get(id);

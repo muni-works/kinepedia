@@ -2,6 +2,9 @@
 // Every stated runtime as a dot, stacked, filled where the claim names what the robot was
 // doing (lib/systems runtimeConditionsStated) and hollow where it gives a bare number.
 import { batteryRows, linScale, num, robotName, robotPath, runtimeConditionsStated, stack } from "../../lib/systems";
+import { isZh } from "../../lib/i18n";
+const zh = isZh();
+const sep = zh ? "：" : ": ";
 
 const stated = new Set(runtimeConditionsStated().map((r) => r.robot.slug));
 const rows = batteryRows().filter((r) => r.h).sort((a, b) => a.h!.value - b.h!.value);
@@ -16,7 +19,7 @@ const ticks = Array.from({ length: max / 2 + 1 }, (_, i) => i * 2);
 ---
 
 <figure class="fig runstrip">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Stated runtime of ${rows.length} robots; ${rows.filter((r) => stated.has(r.robot.slug)).length} name the conditions`}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={zh ? `${rows.length} 款机器人标明的续航时间；其中 ${rows.filter((r) => stated.has(r.robot.slug)).length} 款注明了条件` : `Stated runtime of ${rows.length} robots; ${rows.filter((r) => stated.has(r.robot.slug)).length} name the conditions`}>
     <line class="ink" x1="24" x2={W - 24} y1={base} y2={base} />
     {ticks.map((v) => (
       <g>
@@ -24,19 +27,25 @@ const ticks = Array.from({ length: max / 2 + 1 }, (_, i) => i * 2);
         <text x={sx(v)} y={base + 20} text-anchor="middle">{v}</text>
       </g>
     ))}
-    <text x={W - 24} y={base + 38} text-anchor="end">hours →</text>
+    <text x={W - 24} y={base + 38} text-anchor="end">{zh ? "小时 →" : "hours →"}</text>
     {dots.map((d) => (
-      <a href={robotPath(d.item.robot)} aria-label={`${robotName(d.item.robot)}: ${num(d.item.h!.value)} h`}>
-        <title>{robotName(d.item.robot)}: {num(d.item.h!.value)} h</title>
+      <a href={robotPath(d.item.robot)} aria-label={`${robotName(d.item.robot)}${sep}${num(d.item.h!.value)} h`}>
+        <title>{`${robotName(d.item.robot)}${sep}${num(d.item.h!.value)} h`}</title>
         <circle class:list={["pt", { on: stated.has(d.item.robot.slug) }]} cx={d.x} cy={base - 8 - d.level * 12} r="5.5" />
       </a>
     ))}
     <g transform={`translate(24 ${base + 58})`}>
-      <circle class="pt on" cx="5" cy="-4" r="5" /><text x="16" y="0">conditions named</text>
-      <circle class="pt" cx="170" cy="-4" r="5" /><text x="181" y="0">bare number</text>
+      <circle class="pt on" cx="5" cy="-4" r="5" /><text x="16" y="0">{zh ? "注明条件" : "conditions named"}</text>
+      <circle class="pt" cx="170" cy="-4" r="5" /><text x="181" y="0">{zh ? "仅有数字" : "bare number"}</text>
     </g>
   </svg>
-  <figcaption>Stated runtime for {rows.length} robots, one dot each. Hover a dot for its name.</figcaption>
+  {
+    zh ? (
+      <figcaption>{rows.length} 款机器人标明的续航时间，每款一个点。悬停在点上可查看名称。</figcaption>
+    ) : (
+      <figcaption>Stated runtime for {rows.length} robots, one dot each. Hover a dot for its name.</figcaption>
+    )
+  }
 </figure>
 
 <style>

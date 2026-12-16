@@ -1,6 +1,11 @@
 ---
 // A parallel-jaw gripper beside a dexterous hand, as line schematics: the gripper's one joint,
 // the hand's many finger joints. Illustration, not any one product.
+import { isZh } from "../../lib/i18n";
+// the words, in the page's edition
+const L = isZh()
+  ? { aria: "单关节的平行夹爪与多手指关节的灵巧手对比", gripper: "夹爪", gripperNote: "一个执行器同时闭合两个夹指", dof: "1 个自由度", hand: "灵巧手", handNote: "多关节手指和一根拇指", joint: "一个手指关节" }
+  : { aria: "A parallel-jaw gripper with one joint beside a dexterous hand with many finger joints", gripper: "Gripper", gripperNote: "one actuator closes both jaws", dof: "1 degree of freedom", hand: "Dexterous hand", handNote: "jointed fingers and a thumb", joint: "a finger joint" };
 const fingers = [-36, -12, 12, 36].map((dx, i) => {
   const lens = [i === 0 || i === 3 ? 26 : 30, 22, 18];
   let y = 120;
@@ -18,7 +23,7 @@ const thumb = [
 ---
 
 <figure class="fig">
-  <svg viewBox="0 0 640 350" role="img" aria-label="A parallel-jaw gripper with one joint beside a dexterous hand with many finger joints">
+  <svg viewBox="0 0 640 350" role="img" aria-label={L.aria}>
     <!-- gripper -->
     <g transform="translate(170 20)">
       <rect class="ink" x="-20" y="228" width="40" height="46" style="fill: var(--raised)" />
@@ -30,9 +35,9 @@ const thumb = [
       <rect class="shade" x="-22" y="128" width="44" height="40" />
       <rect class="thin" x="-22" y="128" width="44" height="40" />
       <circle class="fill" cx="0" cy="212" r="4" />
-      <text y="40" text-anchor="middle" class="strong big">Gripper</text>
-      <text y="58" text-anchor="middle">one actuator closes both jaws</text>
-      <text y="76" text-anchor="middle">1 degree of freedom</text>
+      <text y="40" text-anchor="middle" class="strong big">{L.gripper}</text>
+      <text y="58" text-anchor="middle">{L.gripperNote}</text>
+      <text y="76" text-anchor="middle">{L.dof}</text>
     </g>
     <!-- hand -->
     <g transform="translate(470 30)">
@@ -52,11 +57,17 @@ const thumb = [
         </g>
       ))}
       </g>
-      <text y="10" text-anchor="middle" class="strong big">Dexterous hand</text>
-      <text y="28" text-anchor="middle">jointed fingers and a thumb</text>
+      <text y="10" text-anchor="middle" class="strong big">{L.hand}</text>
+      <text y="28" text-anchor="middle">{L.handNote}</text>
       <circle class="fill" cx="-50" cy="306" r="3.5" />
-      <text x="-40" y="310">a finger joint</text>
+      <text x="-40" y="310">{L.joint}</text>
     </g>
   </svg>
-  <figcaption>A gripper moves on one joint; a dexterous hand spreads its motion over many finger joints, though not every joint has its own motor. Illustration, not to scale.</figcaption>
+  {
+    isZh() ? (
+      <figcaption>夹爪靠一个关节运动；灵巧手把运动分散到许多手指关节上，但并非每个关节都有自己的电机。示意图，未按比例绘制。</figcaption>
+    ) : (
+      <figcaption>A gripper moves on one joint; a dexterous hand spreads its motion over many finger joints, though not every joint has its own motor. Illustration, not to scale.</figcaption>
+    )
+  }
 </figure>

@@ -1,6 +1,11 @@
 ---
 // How the DOF claims on record treat hands: counts per case (lib/systems handBasis).
 import { dofHandRows, handBasis, HAND_BASES } from "../../lib/systems";
+import { isZh } from "../../lib/i18n";
+const zh = isZh();
+// what a DOF claim says about hands (lib/systems HAND_BASES), in Chinese
+const BASIS_ZH: Record<string, string> = { "hands counted": "计入手部", "gripper counted": "计入夹爪", "hands left out": "不计手部", "hands in other versions": "手部见其他版本" };
+const label = (k: string) => (zh ? (BASIS_ZH[k] ?? k) : k);
 
 const rows = dofHandRows();
 const counts = HAND_BASES.map((b) => ({ k: b, n: rows.filter((r) => handBasis(r) === b).length }));
@@ -11,15 +16,21 @@ const x = (n: number) => x0 + (n / max) * (W - x0 - 60);
 ---
 
 <figure class="fig">
-  <svg viewBox={`0 0 ${W} ${16 + counts.length * 36}`} role="img" aria-label={`Of ${rows.length} DOF claims that mention hands: ${counts.map((c) => `${c.n} ${c.k}`).join(", ")}`}>
+  <svg viewBox={`0 0 ${W} ${16 + counts.length * 36}`} role="img" aria-label={zh ? `在 ${rows.length} 条提到手部的自由度声明中：${counts.map((c) => `${c.n} 条${label(c.k)}`).join("，")}` : `Of ${rows.length} DOF claims that mention hands: ${counts.map((c) => `${c.n} ${c.k}`).join(", ")}`}>
     {counts.map((c, i) => (
       <g transform={`translate(0 ${8 + i * 36})`}>
-        <text x={x0 - 12} y="17" text-anchor="end" class="strong">{c.k}</text>
+        <text x={x0 - 12} y="17" text-anchor="end" class="strong">{label(c.k)}</text>
         <rect class="grid" x={x0} y="2" width={W - x0 - 60} height="22" />
         <rect class="fill" x={x0} y="2" width={x(c.n) - x0} height="22" style="fill-opacity: 0.75" />
         <text x={x(c.n) + 8} y="17">{c.n}</text>
       </g>
     ))}
   </svg>
-  <figcaption>How the {rows.length} DOF claims on record that mention hands or grippers treat them.</figcaption>
+  {
+    zh ? (
+      <figcaption>本站收录的 {rows.length} 条提到手部或夹爪的自由度声明如何处理手部。</figcaption>
+    ) : (
+      <figcaption>How the {rows.length} DOF claims on record that mention hands or grippers treat them.</figcaption>
+    )
+  }
 </figure>

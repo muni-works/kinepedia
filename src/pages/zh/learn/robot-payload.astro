@@ -1,0 +1,129 @@
+---
+// zh edition of src/pages/learn/robot-payload.astro: the same frame, figures and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import LeverFigure from "../../../components/learn/LeverFigure.astro";
+import PayloadFigure from "../../../components/learn/PayloadFigure.astro";
+import { guideHref } from "../../../lib/routes";
+import { claimRows, linker, num, payloadBases, payloadRows, PAYLOAD_BASES, reachQuotes, robotName, robotPath, type SpecRow } from "../../../lib/systems";
+
+const L = linker();
+const armTable = L("/robots/?type=arm&sort=payload&dir=desc");
+const all = claimRows("payload_kg");
+const robotsWith = new Set(all.map((r) => r.robot.slug)).size;
+const count = (key: string) => all.filter((r) => payloadBases(r).some((b) => b.key === key)).length;
+const bare = all.filter((r) => payloadBases(r).length === 0).length;
+const bothRatedPeak = all.filter((r) => ["peak", "rated"].every((k) => payloadBases(r).some((b) => b.key === k)));
+const pairs = bothRatedPeak.map((r) => ({ name: robotName(r.robot), href: L(robotPath(r.robot)), note: r.note }));
+const reach = reachQuotes().map((r) => ({ name: robotName(r.robot), href: L(robotPath(r.robot)), quote: r.quote }));
+const humanoidTable = L("/robots/?type=humanoid&sort=payload&dir=desc");
+// how a payload claim's wording reads (lib/systems PAYLOAD_BASES titles), by key
+const BASIS_ZH: Record<string, string> = { "per-arm": "单臂", dual: "双臂合计", peak: "峰值或最大", rated: "额定、标称或连续", pose: "注明工作半径或姿态" };
+const shape = (r: SpecRow) => ({
+  name: robotName(r.robot),
+  href: L(robotPath(r.robot)),
+  kg: num(r.claim.value),
+  wording: r.wording,
+  note: r.note,
+  basis: payloadBases(r).map((b) => BASIS_ZH[b.key] ?? b.title).join(" · "),
+});
+const rows = payloadRows();
+const armRows = rows.filter((r) => r.robot.record!.type === "arm").map(shape);
+const otherRows = rows.filter((r) => r.robot.record!.type !== "arm").map(shape);
+---
+
+<Guide slug="robot-payload">
+  <p>负载看起来是规格表上最简单的数字：机器人能举起多重的东西。实际上它是条件最多的数字之一。单臂还是双臂、短时举起还是全天保持、贴近身体还是完全伸展，答案可能相差好几倍。本指南说明<T t="Payload">负载</T>额定值对机械臂和人形机器人分别意味着什么，并列出本站收录的每条负载声明及厂商给出的条件。</p>
+
+  <h2 id="what-a-payload-rating-measures">负载额定值衡量的是什么</h2>
+  <p>对机械臂来说，负载是它在手臂末端（工具法兰或腕部）能携带的质量，同时仍能保持标称的速度和精度。有些厂商把<T t="End effector">末端执行器</T>算在负载里，有些不算，所以一个沉重的夹爪可能占掉小型机械臂额定负载的一大部分。</p>
+  <p>限制几乎总是来自某一个关节的扭矩。离身体越远的负载，对它后面的每个关节拉力越大，而且拉力随距离增大。扭矩等于重量乘以力臂。两千克的负载伸出半米，对肩部产生约 10 N·m 的扭矩；同样的负载伸出整整一米，约为 20 N·m，这还没算手臂自身的重量。所以通常由离负载最远的关节，也就是肩部，决定额定值，而这个额定值只在厂商假设的距离上成立。</p>
+  <LeverFigure />
+
+  <h2 id="continuous-or-peak">连续还是峰值</h2>
+  <p>执行器有可以全天保持的<T t="Rated torque">额定扭矩</T>，也有能维持几秒的更高的<T t="Peak torque">峰值扭矩</T>，两者的区别见<a href={guideHref("torque-ratings")}>峰值、额定与堵转扭矩</a>指南。负载额定值也同样分为两种。额定、标称或连续负载是机械臂可以无限期工作的负载；最大或峰值负载是它能短时举起而不损坏的负载。两者可能相差两倍。</p>
+  <p>{pairs.length > 0 ? <>本站收录的负载声明中，有 {pairs.length} 条同时给出了这两种数值：{pairs.map((p, i) => (<>{i > 0 && "、"}{p.href ? <a href={p.href}>{p.name}</a> : p.name}{p.note && `（${p.note}）`}</>))}。</> : null}在 {robotsWith} 款机器人的全部 {all.length} 条声明中，{count("rated")} 条标为额定、标称或连续，{count("peak")} 条标为最大、峰值或“最高可达”；{bare} 条没有任何限定词。没有限定的数字最好按最大值理解。</p>
+
+  <h2 id="at-what-reach">在多大工作半径下</h2>
+  <p><T t="Reach">工作半径</T>是机械臂能把末端执行器伸到离基座多远的地方。由于负载所需的扭矩随距离增大，负载会随工作半径增大而下降，不注明工作半径的负载额定值是不完整的。严谨的厂商会说明额定值适用的位置：在腕部中心、手臂完全伸展、弯曲 90 度，或在全工作半径的某个比例处。本站收录的声明中，有 {count("pose")} 条像这样注明了姿态或工作半径。</p>
+  {reach.length > 0 && (
+    <>
+      <p>有几条引文在负载旁给出了工作半径，用厂商自己的话：</p>
+      <ul>
+        {reach.map((q) => (
+          <li>{q.href ? <a href={q.href}>{q.name}</a> : q.name}：“{q.quote}”</li>
+        ))}
+      </ul>
+    </>
+  )}
+  <p>工作半径在本站记录中还不是一项单独的数值，所以在这里只出现在负载引文里。</p>
+
+  <h2 id="payload-on-a-humanoid">人形机器人的负载</h2>
+  <p>人形机器人多了两个复杂因素。第一，它有两条手臂，厂商可能报单臂，也可能报双臂。本站收录的声明中，{count("per-arm")} 条是单臂，{count("dual")} 条是双臂合计，所以同一台机器人可能因措辞不同而显得强了一倍。第二，手臂并不是唯一的限制。人形机器人从地面搬起东西要用到腿和腰背，带着负载行走时每一步都要保持平衡并承担额外的重量，这会消耗续航。有些厂商分别给出搬起、搬运和伸臂持握的数字；这些是不同的测试，不要拿一种和另一种比较。</p>
+  <p><a href={humanoidTable}>按负载排序的人形机器人表</a>按本站的通常规则，每款机器人只取一个数字。下面的表格保留了每一条声明。</p>
+
+  <h2 id="every-payload-claim-on-record">本站收录的每条负载声明</h2>
+  <p>每行是一条声明。机器人下面的一行是厂商对该数字的原文标注，然后是记录中关于条件的备注；最后一列是按上述几种情况对措辞的解读。</p>
+  <PayloadFigure />
+  <h3>机械臂</h3>
+  <p>也可在<a href={armTable}>按负载排序的机械臂表</a>中查看排名。</p>
+  <table>
+    <thead><tr><th>机械臂</th><th>负载</th><th>标注方式</th></tr></thead>
+    <tbody>
+      {armRows.map((r) => (
+        <tr>
+          <td>
+            {r.href ? <a href={r.href}>{r.name}</a> : r.name}
+            {(r.wording || r.note) && <span class="said">{r.wording && `“${r.wording}”`}{r.wording && r.note && " · "}{r.note}</span>}
+          </td>
+          <td>{r.kg} kg</td>
+          <td>{r.basis || <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <h3>人形机器人及其他机器人</h3>
+  <table>
+    <thead><tr><th>机器人</th><th>负载</th><th>标注方式</th></tr></thead>
+    <tbody>
+      {otherRows.map((r) => (
+        <tr>
+          <td>
+            {r.href ? <a href={r.href}>{r.name}</a> : r.name}
+            {(r.wording || r.note) && <span class="said">{r.wording && `“${r.wording}”`}{r.wording && r.note && " · "}{r.note}</span>}
+          </td>
+          <td>{r.kg} kg</td>
+          <td>{r.basis || <span class="k-z">·</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="how-to-compare-two-payload-figures">如何比较两个负载数字</h2>
+  <ul>
+    <li><strong>单臂还是双臂。</strong>把双臂数字和单臂数字放在一起之前，先减半；还要记住，机器人未必能让每条手臂同时承担满额定负载。</li>
+    <li><strong>额定还是峰值。</strong>按额定值规划工作；峰值只用于偶尔的举升。</li>
+    <li><strong>在什么工作半径和姿态下。</strong>腕部中心或手臂弯曲时的数字，会比完全伸展时的高。</li>
+    <li><strong>是否包含末端执行器。</strong>如果额定值包含夹爪或手，要把它减掉。</li>
+    <li><strong>搬起、搬运还是持握。</strong>全身搬起、边走边搬运和用手臂持握是不同的数字。</li>
+  </ul>
+  <p>末端执行器的重量会占用负载，而灵巧手比夹爪重；<a href={guideHref("robot-hands")}>灵巧手与夹爪</a>指南介绍了这种取舍。至于决定这个极限的电机，参见<a href={guideHref("actuators-in-robots")}>哪些执行器用在哪些机器人上</a>。</p>
+</Guide>
+
+<style>
+  td {
+    overflow-wrap: anywhere;
+  }
+  td:nth-child(2) {
+    white-space: nowrap;
+  }
+  .said {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 17px;
+    color: var(--label);
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+// zh edition of src/pages/learn/vision-language-action-models.astro: the same frame, figures and links,
+// the prose in Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts
+// fails the build if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import ActionChunkFigure from "../../../components/learn/ActionChunkFigure.astro";
+import { parts } from "../../../lib/data";
+import { robots } from "../../../lib/robots";
+import { partRowsOf, robotsNaming, linker } from "../../../lib/guides/software-parts";
+
+const L = linker();
+// which kind of model each record is, in this guide's words; a model record not placed here
+// still shows, under "其他"
+const ROLES = [
+  { role: "视觉-语言-动作模型", ids: ["models/gr00t", "models/redwood-ai"] },
+  { role: "模仿学习策略", ids: ["models/act"] },
+  { role: "厂商自有 AI 系统", ids: ["models/makers-own-model", "models/astrabrain", "models/co-agent", "models/brainnet-2-0"] },
+  { role: "学习得到的控制策略", ids: ["models/locomotion-policy", "models/gait-estimator"] },
+  { role: "语言与语音", ids: ["models/large-language-model", "models/spark-4-0-ultra", "models/speech-recognition", "models/text-to-speech"] },
+  { role: "感知", ids: ["models/yolo", "models/yolov3", "models/resnet-18", "models/part-affinity-fields", "models/deep-cascaded-multi-task-framework"] },
+];
+const placed = ROLES.flatMap((g) => g.ids);
+const rest = parts.filter((p) => p.kind === "models" && !placed.includes(p.id)).map((p) => p.id);
+const groups = [...ROLES, { role: "其他", ids: rest }].map((g) => ({ ...g, rows: partRowsOf(g.ids) })).filter((g) => g.rows.length);
+
+const withModels = robots.filter((r) => (r.record?.models ?? []).length > 0);
+const vla = robotsNaming(ROLES[0].ids);
+const lang = robotsNaming(ROLES[4].ids);
+const own = robotsNaming(ROLES[2].ids);
+---
+
+<Guide slug="vision-language-action-models">
+  <p><T t="Vision-language-action model (VLA)">视觉-语言-动作模型</T>是一种神经网络：它看相机图像，读取一条指令，比如“把杯子放进水槽”，然后输出机器人接下来的动作。本指南介绍这个术语的含义、VLA 与机器人原有的语言模型和控制器有什么不同，以及本站收录的机器人实际提到了哪些模型。</p>
+
+  <h2 id="what-the-term-means">这个术语是什么意思</h2>
+  <p>这三个词分别说的是模型的输入和输出。视觉是一张或多张相机图像，按图像模型的方式编码。语言是指令，由一个语言模型主干来读取，这个主干通常先用网上的文本和图像训练过。动作是输出：电机指令，比如关节位置、末端执行器位姿或夹爪状态。模型通常一次输出一小段动作，由下层的控制器去跟踪。</p>
+  <p>模型与其下层控制器之间的分工，取决于速度。一个大型网络每秒也许只能产生几组新动作，而一个关节每秒需要数百次新指令才能平稳、稳定地运动。所以 VLA 预测一小段轨迹，控制器对它插值并跟踪，模型在这段动作用完之前再看一次。平衡和接触力仍交给快速的控制器处理。</p>
+  <ActionChunkFigure />
+  <p>大多数 VLA 都是<T t="Foundation model">基础模型</T>。开发者先用大量混合的机器人演示数据训练一次，用户再用在自己的机器人和任务上录制的较小数据集做微调。这些微调数据来自人操控机器人，所以<a href="/learn/teleoperation-and-data-collection/">遥操作与数据采集</a>和模型本身同样重要。</p>
+
+  <h2 id="how-it-differs-from-a-language-model">它与语言模型有何不同</h2>
+  <p>大语言模型接收文本（有时也接收图像），返回文本。在机器人上，它可以对话、回答问题，或者把一个请求拆成几个步骤，但它动不了关节；必须有别的东西把它的计划变成运动。本站收录的机器人中有 {lang.length} 款提到了语言或语音模型；厂商没有说明是哪个语言模型的，机器人列在<Fragment set:html={L.id("models/large-language-model", "大语言模型")} />页面上。</p>
+  <p>VLA 则自己产生动作。机器人常常两者都用：语言模型负责对话和规划，VLA 或一组学习得到的技能负责双手，另有单独的控制器负责平衡。</p>
+
+  <h2 id="how-it-differs-from-a-classic-controller">它与传统控制器有何不同</h2>
+  <p>传统控制器由工程师手工编写。它用逆运动学到达某个点，用轨迹规划器避开障碍，用反馈回路把关节保持在指定位置。它行为可预测、便于检查，但每个任务都要单独编程，而布料、线缆或食物这类形状多变的物体很难用代码描述。</p>
+  <p>学习得到的<T t="Policy">策略</T>用一个在示例上训练的网络取代其中一部分代码。VLA 是最通用的一种：一个网络对应多种任务，由指令来选择。更常见的是较窄的策略。足式机器人的行走往往是在仿真中用<T t="Reinforcement learning">强化学习</T>训练出来的策略（参见<a href="/learn/sim-to-real/">仿真到现实</a>），许多操作技能则来自完全不涉及语言的<T t="Imitation learning">模仿学习</T>，比如 <Fragment set:html={L.id("models/act", "ACT")} />（action chunking with transformers，基于 Transformer 的动作分块），本站收录的机器人中有 {robotsNaming(["models/act"]).length} 款提到了它。</p>
+
+  <h2 id="which-models-robots-on-record-name">本站收录的机器人提到了哪些模型</h2>
+  <p>本站收录的 {robots.length} 款机器人中，有 {withModels.length} 款在其自己的来源中提到了 AI 模型。{vla.length} 款提到了视觉-语言-动作模型：<Fragment set:html={L.robots(vla)} />。{own.length} 款提到了厂商自有的系统，厂商对它的工作原理着墨不多。</p>
+  <div class="sw">
+    <table class="parts">
+      <thead><tr><th>模型</th><th>机器人数</th><th>提及的机器人</th></tr></thead>
+      {
+        groups.map((g) => (
+          <tbody>
+            <tr class="grp"><th colspan="3">{g.role}</th></tr>
+            {g.rows.map(({ part, robots: rs }) => (
+              <tr>
+                <td><Fragment set:html={L.part(part)} /></td>
+                <td>{rs.length}</td>
+                <td><Fragment set:html={L.robots(rs)} /></td>
+              </tr>
+            ))}
+          </tbody>
+        ))
+      }
+    </table>
+  </div>
+  <p>Kinepedia 根据每个模型的描述对它们做了分组。每个模型都链接到它的页面，附有厂商的原文措辞和来源。完整列表见 <a href="/models/">AI 模型表</a>。</p>
+
+  <h2 id="reading-a-maker-s-ai-claims">如何看待厂商的 AI 宣传</h2>
+  <ul>
+    <li><strong>模型有名字吗？</strong>像 <Fragment set:html={L.id("models/gr00t")} /> 这样有名称、已公开的模型，可以查阅资料、互相比较。“我们自研的大模型”则不行。</li>
+    <li><strong>它在哪里运行？</strong>在机器人自己的计算机上（参见<a href="/chips/">机器人搭载的芯片</a>），还是在云端。云端模型需要网络，并且会增加延迟。</li>
+    <li><strong>能微调吗？</strong>开放权重加上训练方法，意味着你可以教它做你的任务。否则你只能用它出厂时自带的技能。</li>
+    <li><strong>它控制什么？</strong>只控制手臂和手，还是控制全身。用于操作的 VLA 通常运行在一个独立的行走控制器之上。</li>
+  </ul>
+</Guide>
+
+<style>
+  .sw {
+    overflow-wrap: break-word;
+  }
+  .sw :global(table.parts) {
+    table-layout: fixed;
+  }
+  .sw :global(table.parts thead th:first-child) {
+    width: 34%;
+  }
+  .sw :global(table.parts thead th:nth-child(2)) {
+    width: 4.5em;
+  }
+  .sw :global(table.parts td) {
+    overflow-wrap: anywhere;
+  }
+  .sw :global(tr.grp th) {
+    padding-top: 18px;
+    color: var(--text);
+    border-bottom-color: var(--line);
+  }
+</style>

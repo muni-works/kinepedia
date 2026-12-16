@@ -1,6 +1,11 @@
 ---
 // Torque from a load held out at a distance: the joint, the arm, the mass and its weight,
 // and the torque the joint must hold against it. Illustration, not to scale.
+import { isZh } from "../../lib/i18n";
+// the words, in the page's edition
+const L = isZh()
+  ? { aria: "关节在距离 r 处托住质量 m：扭矩等于质量乘以 g 再乘以 r", worst: "最不利情况：手臂水平" }
+  : { aria: "A joint holding a mass at distance r: torque equals mass times g times r", worst: "worst case: arm horizontal" };
 const J = { x: 110, y: 120 };
 const R = 40;
 const pt = (deg: number) => [J.x + R * Math.cos((deg * Math.PI) / 180), J.y + R * Math.sin((deg * Math.PI) / 180)].map((v) => v.toFixed(1));
@@ -9,7 +14,7 @@ const [bx, by] = pt(-155);
 ---
 
 <figure class="fig">
-  <svg viewBox="0 0 640 240" role="img" aria-label="A joint holding a mass at distance r: torque equals mass times g times r">
+  <svg viewBox="0 0 640 240" role="img" aria-label={L.aria}>
     <line class="faint" x1="40" y1="206" x2="200" y2="206" />
     <!-- arm first, so the joint sits on top of it -->
     <rect class="ink paper" x={J.x} y={J.y - 8} width="380" height="16" />
@@ -34,7 +39,13 @@ const [bx, by] = pt(-155);
     <text x={J.x - 58} y={J.y - 30} class="strong big">τ</text>
     <!-- formula -->
     <text x="630" y="24" text-anchor="end" class="strong big">τ = m · g · r</text>
-    <text x="630" y="40" text-anchor="end">worst case: arm horizontal</text>
+    <text x="630" y="40" text-anchor="end">{L.worst}</text>
   </svg>
-  <figcaption>The joint must hold <b>τ = m·g·r</b> for every mass beyond it, each at its own distance. Illustration, not to scale.</figcaption>
+  {
+    isZh() ? (
+      <figcaption>关节外侧的每一个质量，都要按各自的距离计入，关节必须承受 <b>τ = m·g·r</b>。示意图，未按比例绘制。</figcaption>
+    ) : (
+      <figcaption>The joint must hold <b>τ = m·g·r</b> for every mass beyond it, each at its own distance. Illustration, not to scale.</figcaption>
+    )
+  }
 </figure>

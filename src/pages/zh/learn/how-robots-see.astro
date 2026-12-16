@@ -1,0 +1,106 @@
+---
+// zh edition of src/pages/learn/how-robots-see.astro: the same frame, tables and links, the prose in
+// Chinese, written by hand. Each <h2> carries the English page's id. scripts/check-zh.ts fails the build
+// if this page's figures or links differ from the English page's.
+import Guide from "../../../components/Guide.astro";
+import T from "../../../components/learn/T.astro";
+import MaybeLink from "../../../components/learn/MaybeLink.astro";
+import { robots } from "../../../lib/robots";
+import { parts } from "../../../lib/data";
+import { uses, robotsWith, robotName, placeOf, PLACES, once, partHref, robotHref, type Place } from "../../../lib/onboard";
+import { guideHref } from "../../../lib/routes";
+
+const a = once();
+const has = (id: string) => parts.some((p) => p.id === id);
+// the vision sensors on record, sorted into kinds by what their part records say they are
+const KINDS = [
+  {
+    key: "colour",
+    label: "Colour camera",
+    page: "sensors/camera",
+    ids: ["sensors/camera", "sensors/rgb-camera", "sensors/logitech-c905", "sensors/logitech-c920", "sensors/logitech-c922x", "sensors/ov5640", "sensors/arducam-b0495", "sensors/arducam-imx296", "sensors/dc-v93", "sensors/tier-iv-c1-camera", "sensors/shf3l-camera", "sensors/rgb-usb-camera-100-720p", "sensors/oak-1-w"],
+  },
+  { key: "stereo", label: "Stereo camera", page: "sensors/stereo-camera", ids: ["sensors/stereo-camera", "sensors/ultra-wide-field-of-view-binocular-camera-x2", "sensors/zed-mini", "sensors/zed-x"] },
+  {
+    key: "depth",
+    label: "Depth camera",
+    page: "sensors/depth-camera",
+    ids: ["sensors/depth-camera", "sensors/realsense-d405", "sensors/realsense-d435", "sensors/realsense-d435i", "sensors/gemini-2", "sensors/gemini-305", "sensors/gemini-336", "sensors/orbbec-astra-pro", "sensors/oak-ffc-tof-33d"],
+  },
+  {
+    key: "lidar",
+    label: "Lidar",
+    page: "sensors/lidar",
+    ids: ["sensors/lidar", "sensors/lidar-3d", "sensors/livox-mid-360", "sensors/livox-mid-360s", "sensors/hesai-jt128", "sensors/unitree-l2", "sensors/rplidar-s2", "sensors/lakibeam-1", "sensors/sick-571", "sensors/laser-range-finder"],
+  },
+].map((k) => ({ ...k, ids: k.ids.filter(has) }));
+const kind = (key: string) => KINDS.find((k) => k.key === key)!;
+// the colour cameras named by model, as their part records name them
+const namedColour = kind("colour").ids.map((id) => parts.find((p) => p.id === id)!).filter((p) => !p.generic && uses(p.id).length);
+const table = KINDS.map((k) => {
+  const all = k.ids.flatMap((id) => uses(id));
+  const by = Object.fromEntries(PLACES.map((p) => [p, all.filter((u) => placeOf(u.where) === p).length])) as Record<Place, number>;
+  return { ...k, robots: robotsWith(k.ids).length, entries: all.length, by };
+});
+const cols = PLACES.filter((p) => table.some((r) => r.by[p]));
+const pct = (k: string, p: Place) => {
+  const r = table.find((x) => x.key === k)!;
+  return r.entries ? Math.round((100 * r.by[p]) / r.entries) : 0;
+};
+const withAny = robotsWith(KINDS.flatMap((k) => k.ids));
+const several = withAny.filter((r) => KINDS.filter((k) => robotsWith(k.ids).includes(r)).length >= 2).length;
+const withLidar = new Set(robotsWith(kind("lidar").ids).map((r) => r.slug));
+const with3d = robotsWith([...kind("stereo").ids, ...kind("depth").ids]).filter((r) => withLidar.has(r.slug));
+
+// zh: the kinds and places are shown in Chinese; the English words above stay the keys
+const KIND_ZH: Record<string, string> = { colour: "彩色相机", stereo: "双目相机", depth: "深度相机", lidar: "激光雷达" };
+const PLACE_ZH: Record<Place, string> = { head: "头部", torso: "躯干", "hands and wrists": "手部和腕部", "legs and joints": "腿部和关节", base: "底盘或底座", "inside another part": "内置于其他部件", "not stated": "未注明" };
+---
+
+<Guide slug="how-robots-see">
+  <p>机器人靠多种传感器的组合来看，每种回答一个不同的问题。彩色相机告诉它东西是什么。双目相机或深度相机告诉它东西有多远。激光雷达把机器人周围的空间测得足够精确，可以据此建图。本站收录的 {robots.length} 款机器人中，有 {withAny.length} 款在来源中至少列出了其中一种，{several} 款列出了不止一种。</p>
+
+  <h2 id="colour-cameras-what-things-are">彩色相机：东西是什么</h2>
+  <p>普通的<MaybeLink href={a(partHref("sensors/camera"))}>相机</MaybeLink>，常写作 <MaybeLink href={a(partHref("sensors/rgb-camera"))}>RGB 相机</MaybeLink>，给出一幅平面的彩色图像。视觉模型就是用这种图像训练的，所以机器人靠它识别物体、读标签、找人脸、跟随人。它便宜、小巧，一台机器人可以装好几个。它单靠自己给不出的是距离：远处的大箱子和近处的小箱子看起来一样。</p>
+  <p>为从示教中学习而设计的机械臂最依赖彩色相机，通常每个手腕一个，再加一两个对着桌面。学习得到的策略是用这些图像训练的，所以相机的安装位置也成了机器人技能的一部分。厂商写出相机型号时，往往是普通的网络摄像头或小型相机模组：本站收录有 {namedColour.map((p, i) => <>{i > 0 && (i === namedColour.length - 1 ? "和 " : "、")}<MaybeLink href={a(partHref(p.id))}>{p.name}</MaybeLink></>)}。训练这样的策略要从录制的示教数据开始；<a href={guideHref("teleoperation-and-data-collection")}>遥操作与模仿学习</a>解释了这些数据是如何采集的。</p>
+
+  <h2 id="stereo-cameras-depth-from-two-eyes">双目相机：用两只眼睛测深度</h2>
+  <p><T t="Stereo camera">双目相机</T>是相距几厘米的两个相机。前方的一个点在两幅图像中落在略微不同的位置，这个偏移就给出了它的距离：点越近偏移越大，越远越小。结果是一幅大部分区域都带有深度的彩色图像。双目在户外阳光下也能工作，量程只受相机分辨率的限制，但在空白墙面和昏暗场景中会吃力，因为两幅图像之间没有可以匹配的东西。</p>
+  <p>很多人形机器人把双目相机装在头部、眼睛的位置。厂商把它写作<MaybeLink href={a(partHref("sensors/stereo-camera"))}>双目或立体相机</MaybeLink>，通常不写型号。</p>
+
+  <h2 id="depth-cameras-distance-for-every-pixel">深度相机：每个像素都有距离</h2>
+  <p><T t="Depth camera">深度相机</T>为每个像素给出一个距离，通常同时提供彩色图像。多数深度相机会自带光源来降低难度：投射红外散斑图案，让一对双目相机有东西可以匹配；或者发出光脉冲，对其返回计时。深度相机是抓取和查看脚前地面的主力，工作距离从几厘米到几米。<a href={guideHref("depth-cameras")}>深度相机指南</a>比较了本站收录的 RealSense、Orbbec、ZED 和 OAK 型号。</p>
+
+  <h2 id="lidar-measuring-the-room">激光雷达：测量整个空间</h2>
+  <p><T t="Lidar">激光雷达</T>对从表面反射回来的激光脉冲计时，并让它们绕机器人扫描。它给出的点远少于相机的像素，但每个点都是精确的距离，可达几十米，任何光照下都能工作。因此它是建图以及确定机器人在地图中位置的传感器。轮式机器人通常在底盘低处装一个平面 2D 扫描仪；行走机器人需要看见台阶和坡道，所以搭载 <MaybeLink href={a(partHref("sensors/lidar-3d"))}>3D 激光雷达</MaybeLink>，常装在头部。<a href={guideHref("robot-lidar")}>人形与腿足机器人上的激光雷达</a>介绍了本站收录的型号。本站收录中有 {with3d.length} 款机器人同时搭载激光雷达和双目或深度相机。</p>
+
+  <h2 id="where-each-sensor-sits">各传感器装在哪里</h2>
+  <p>本站收录中每种视觉传感器的每一条条目，按机器人来源所说的安装位置分类，另列出搭载各类传感器的机器人数。一台机器人在不同位置装了两个相机就计两次；“未注明”表示来源列出了该传感器，但没有说明位置。</p>
+  <table>
+    <thead>
+      <tr>
+        <th>位置</th>
+        {table.map((r) => <th><MaybeLink href={a(partHref(r.page))}>{KIND_ZH[r.key] ?? r.label}</MaybeLink></th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        cols.map((c) => (
+          <tr>
+            <td>{PLACE_ZH[c]}</td>
+            {table.map((r) => <td>{r.by[c] || <span class="k-z">·</span>}</td>)}
+          </tr>
+        ))
+      }
+      <tr>
+        <td>机器人数</td>
+        {table.map((r) => <td>{r.robots}</td>)}
+      </tr>
+    </tbody>
+  </table>
+  <p>规律跟着任务走。头部是最高点，并随机器人的注意力转动，所以 {pct("stereo", "head")}% 的双目相机条目在头部。手部和腕部装相机，是因为抓取需要近距离的视野，而手一旦挡在前面，头部就看不到了：{pct("depth", "hands and wrists")}% 的深度相机条目和 {pct("colour", "hands and wrists")}% 的彩色相机条目位于手腕或手上。胸部和腰部的相机朝下看地面和双脚。激光雷达在行走机器人上装在头部，在轮式机器人上装在底盘上。</p>
+
+  <h2 id="why-robots-carry-several">为什么机器人要装好几种</h2>
+  <p>没有哪一种传感器能覆盖所有情况。相机信息丰富，但需要光照和纹理；深度相机量程短，有些会被阳光致盲；激光雷达精确但稀疏，而且完全不提供颜色信息。机器人把它们结合起来：把彩色图像中检测到的物体与深度相机给出的距离对应起来，并在激光雷达地图上核对自身位置。这一切还需要机器人知道自己的头部如何运动，这来自 <T t="IMU">IMU</T>；<a href={guideHref("imu")}>IMU 的作用</a>解释了这一部分。</p>
+  <p>比较机器人时，不要只看相机数量，要看它们装在哪里、属于哪一类。要拿东西的机器人需要近距离看清自己的手；要在楼宇中行走的机器人需要宽阔的地面视野和一张地图。<a href="/sensors/?named=generic">通用传感器条目</a>显示了哪些机器人只列出了传感器类别，而没有写型号。</p>
+</Guide>

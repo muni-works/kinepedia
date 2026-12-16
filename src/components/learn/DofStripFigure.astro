@@ -2,6 +2,11 @@
 // Every humanoid's stated DOF as a dot on one axis, stacked where they overlap, shaded by what
 // the claim says about hands (lib/systems). Dots link to the robot pages.
 import { dofRows, dofHandRows, handBasis, linScale, num, robotName, robotPath, spread, stack } from "../../lib/systems";
+import { isZh } from "../../lib/i18n";
+// the words, in the page's edition
+const L = isZh()
+  ? { axis: "自由度 →", median: "中位数", dof: "个自由度", sep: "：", on: "计入手部", grip: "计入夹爪", off: "不计手部", plain: "未说明或见其他版本" }
+  : { axis: "DOF →", median: "median", dof: "DOF", sep: ": ", on: "hands counted", grip: "gripper counted", off: "hands left out", plain: "not stated or other versions" };
 
 const rows = dofRows("humanoid").sort((a, b) => a.value - b.value);
 const basis = new Map(dofHandRows().map((r) => [r.robot.slug, handBasis(r)]));
@@ -22,7 +27,7 @@ const ticks = Array.from({ length: max / 10 + 1 }, (_, i) => i * 10);
 ---
 
 <figure class="fig dofstrip">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Degrees of freedom of ${s.n} humanoids, ${s.min} to ${s.max}, median ${num(s.median)}`}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={isZh() ? `${s.n} 款人形机器人的自由度，${s.min} 至 ${s.max}，中位数 ${num(s.median)}` : `Degrees of freedom of ${s.n} humanoids, ${s.min} to ${s.max}, median ${num(s.median)}`}>
     <line class="ink" x1="24" x2={W - 24} y1={base} y2={base} />
     {ticks.map((v) => (
       <g>
@@ -30,12 +35,12 @@ const ticks = Array.from({ length: max / 10 + 1 }, (_, i) => i * 10);
         <text x={sx(v)} y={base + 20} text-anchor="middle">{v}</text>
       </g>
     ))}
-    <text x={W - 24} y={base + 38} text-anchor="end">DOF →</text>
+    <text x={W - 24} y={base + 38} text-anchor="end">{L.axis}</text>
     <line class="thin dash" x1={sx(s.median)} x2={sx(s.median)} y1="4" y2={base} />
-    <text x={sx(s.median) + 6} y="12">median {num(s.median)}</text>
+    <text x={sx(s.median) + 6} y="12">{L.median} {num(s.median)}</text>
     {dots.map((d) => (
-      <a href={robotPath(d.item.robot)} aria-label={`${robotName(d.item.robot)}: ${num(d.item.value)} DOF`}>
-        <title>{robotName(d.item.robot)}: {num(d.item.value)} DOF</title>
+      <a href={robotPath(d.item.robot)} aria-label={`${robotName(d.item.robot)}${L.sep}${num(d.item.value)} ${L.dof}`}>
+        <title>{`${robotName(d.item.robot)}${L.sep}${num(d.item.value)} ${L.dof}`}</title>
         <circle class:list={["pt", kind(d.item.robot.slug)]} cx={d.x} cy={base - 8 - d.level * 12} r="5.5" />
       </a>
     ))}
@@ -46,13 +51,19 @@ const ticks = Array.from({ length: max / 10 + 1 }, (_, i) => i * 10);
       </g>
     ))}
     <g transform={`translate(24 ${base + 58})`}>
-      <circle class="pt on" cx="5" cy="-4" r="5" /><text x="16" y="0">hands counted</text>
-      <circle class="pt grip" cx="135" cy="-4" r="5" /><text x="146" y="0">gripper counted</text>
-      <circle class="pt off" cx="275" cy="-4" r="5" /><text x="286" y="0">hands left out</text>
-      <circle class="pt plain" cx="410" cy="-4" r="5" /><text x="421" y="0">not stated or other versions</text>
+      <circle class="pt on" cx="5" cy="-4" r="5" /><text x="16" y="0">{L.on}</text>
+      <circle class="pt grip" cx="135" cy="-4" r="5" /><text x="146" y="0">{L.grip}</text>
+      <circle class="pt off" cx="275" cy="-4" r="5" /><text x="286" y="0">{L.off}</text>
+      <circle class="pt plain" cx="410" cy="-4" r="5" /><text x="421" y="0">{L.plain}</text>
     </g>
   </svg>
-  <figcaption>The stated DOF of {s.n} humanoids, one dot each, shaded by what the claim says about hands. Hover a dot for its name.</figcaption>
+  {
+    isZh() ? (
+      <figcaption>{s.n} 款人形机器人标明的自由度，每款一个点，按声明对手部的说明着色。悬停在点上可查看名称。</figcaption>
+    ) : (
+      <figcaption>The stated DOF of {s.n} humanoids, one dot each, shaded by what the claim says about hands. Hover a dot for its name.</figcaption>
+    )
+  }
 </figure>
 
 <style>
