@@ -5,7 +5,9 @@
 //   simulation  the sentence puts it in simulation only
 //   mention     named, but nothing in the sentence says they used it
 // "Papers using X" counts only hardware; every page shows the grade beside each paper.
+import { existsSync } from "node:fs";
 import { parse } from "yaml";
+import type { Pic } from "./pics";
 import { actuators, parts, shortVendor } from "./data";
 import { robots } from "./robots";
 import { hands, handName } from "./hands";
@@ -102,6 +104,28 @@ export const authorLine = (p: Paper, n = 3) => (p.authors.length > n ? `${p.auth
 /** every author: "A, B and C" */
 export const allAuthors = (p: Paper) => (p.authors.length > 1 ? `${p.authors.slice(0, -1).join(", ")} and ${p.authors.at(-1)}` : (p.authors[0] ?? ""));
 export { paperHref };
+
+/** a paper's matches grouped by the sentence they quote (one sentence often names several records),
+ *  in the order given; the grade is part of the key, since one sentence can grade two names apart */
+export type QuoteGroup = { quote: string; grade: PaperGrade; matches: PaperMatch[] };
+export const quoteGroups = (ms: PaperMatch[]): QuoteGroup[] => {
+  const out: QuoteGroup[] = [];
+  for (const m of ms) {
+    const g = out.find((x) => x.quote === m.quote && x.grade === m.grade);
+    if (g) g.matches.push(m);
+    else out.push({ quote: m.quote, grade: m.grade, matches: [m] });
+  }
+  return out;
+};
+/** the tooltip lines for a paper's quotes: "Unitree G1, Unitree H1 (hardware): “…”" */
+export const quoteLines = (ms: PaperMatch[]) => quoteGroups(ms).map((g) => `${g.matches.map((m) => recordOf(m.record)?.name).join(", ")} (${GRADE_WORD[g.grade]}): “${g.quote}”`);
+
+/** page 1 of the paper, small (scripts/paper-pages.mjs): public/images/papers/<id>.webp, where made */
+export const PAGE_W = 320;
+export const paperPic = (id: string): Pic | null => {
+  const src = `/images/papers/${id.replace("/", "_")}.webp`;
+  return existsSync(`public${src}`) ? { src, studio: true } : null;
+};
 
 /** a title without its TeX: "Kin-$\\Pi$: ..." → "Kin-Π: ...", "$π_{0.5}$" → "π0.5" */
 const TEX: Record<string, string> = { Pi: "Π", pi: "π", Psi: "Ψ", psi: "ψ", zeta: "ζ", alpha: "α", beta: "β", times: "×", mu: "μ", Delta: "Δ", delta: "δ", lambda: "λ", sigma: "σ", Sigma: "Σ", theta: "θ", phi: "φ", Phi: "Φ", omega: "ω", Omega: "Ω", epsilon: "ε", rho: "ρ", tau: "τ" };

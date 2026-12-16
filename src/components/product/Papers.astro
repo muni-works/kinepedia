@@ -6,7 +6,7 @@
 //   <Papers record={`robot:${rec.id}`} name={robot.name} />
 import Section from "../kit/Section.astro";
 import DataTable from "../kit/DataTable.astro";
-import { papersFor, paperHref, authorLine, plainTitle, GRADE_WORD, GRADE_NOTE, latestPaper, type PaperGrade } from "../../lib/papers";
+import { papersFor, paperHref, paperPic, authorLine, plainTitle, GRADE_WORD, GRADE_NOTE, latestPaper, type PaperGrade } from "../../lib/papers";
 import { papersHref } from "../../lib/routes";
 import type { Row } from "../../lib/kit";
 
@@ -24,7 +24,7 @@ const rows: Row[] = list.slice(0, SHOW).map(({ paper, match }) => ({
   id: paper.id,
   cells: {
     date: paper.date,
-    paper: { text: plainTitle(paper.title), href: paperHref(paper.id), title: `${authorLine(paper)}\n\n“${match.quote}”` },
+    paper: { text: plainTitle(paper.title), href: paperHref(paper.id), title: `${authorLine(paper)}\n\n“${match.quote}”`, thumb: paperPic(paper.id) },
     grade: { chips: [GRADE_WORD[match.grade]], live: match.grade === "hardware" ? [GRADE_WORD[match.grade]] : [] },
   },
 }));

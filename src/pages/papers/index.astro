@@ -9,7 +9,7 @@ import Section from "../../components/kit/Section.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
-import { papers, recordOf, papersFor, recordsWithPapers, trending, paperHref, authorLine, latestPaper, plainTitle, GRADE_WORD, GRADE_NOTE, KIND_WORD, type PaperGrade } from "../../lib/papers";
+import { papers, recordOf, papersFor, recordsWithPapers, trending, paperHref, paperPic, quoteLines, authorLine, latestPaper, plainTitle, GRADE_WORD, GRADE_NOTE, KIND_WORD, type PaperGrade } from "../../lib/papers";
 import { papersHref } from "../../lib/routes";
 import type { Column, Facet, Row, SortOption } from "../../lib/kit";
 
@@ -34,7 +34,7 @@ const rows: Row[] = list.map((p) => {
     name: p.title,
     cells: {
       date: p.date,
-      name: { text: plainTitle(p.title), href: paperHref(p.id), title: [authorLine(p), ...ms.map((m) => `${recordOf(m.record)!.name} (${GRADE_WORD[m.grade]}): “${m.quote}”`)].join("\n\n") },
+      name: { text: plainTitle(p.title), href: paperHref(p.id), title: [authorLine(p), ...quoteLines(ms)].join("\n\n"), thumb: paperPic(p.id) },
       hw: { links: ms.map((m) => ({ text: recordOf(m.record)!.name, href: recordOf(m.record)!.href, title: `${GRADE_WORD[m.grade]}: “${m.quote}”` })) },
       grade: { chips: grades.map((g) => GRADE_WORD[g]), live: grades.includes("hardware") ? [GRADE_WORD.hardware] : [] },
     },

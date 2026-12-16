@@ -14,6 +14,7 @@ doesn't have yet (Fourier's GR-2 turned up in a paper).
 data/papers/2026-12.yaml   one file per month, newest first; a paper is filed by its v1 date
 data/papers/leads.yaml     hardware papers name that has no record, for a person to look at
 scripts/papers.ts          harvest, match, grade, write
+scripts/paper-pages.mjs    page 1 of each paper as a small picture: public/images/papers/<id>.webp
 scripts/papers/config.yaml paper-side aliases, bare-name rules, exclusions, makers for leads
 src/lib/papers.ts          loads the files; names, trending, title cleanup
 src/pages/papers/          the index (?hw=<record key> filters to one record) and a page per paper
@@ -249,7 +250,28 @@ The tie-in, when wanted:
   with `about` pointing at the records, an OG card per paper, and in the sitemap. Every title on
   the index and record pages links here. The abstract is not reprinted, only the one quoted
   sentence per record, so the page adds what arXiv doesn't (which hardware, and how it's used)
-  instead of copying it.
+  instead of copying it. A sentence that names several records is quoted once, on one row, with
+  the records beside it.
+
+### First pages
+
+`npm run paper-pages` makes a picture of page 1 of every paper on file that hasn't one:
+`public/images/papers/<id>.webp`, 320 px wide (shown at 160), WebP at quality 60, about 21 KB, so
+about 12 MB for the 554 and about 4 MB a month at today's rate. They're committed, like the other
+pictures, since the deploy builds from git; `scripts/thumbs.mjs` makes the table-row copies. The
+detail page shows it beside the key specs, linked to the PDF, and gives it as the JSON-LD `image`;
+the index, the record sections and the related table show the row thumbnail. A paper without one
+gets the empty frame, and the build doesn't need them.
+
+- One PDF from `arxiv.org/pdf/<id>` every 15 s, the crawl delay arxiv.org's robots.txt asks for
+  (export.arxiv.org disallows everything), through the shared fetcher. The PDF isn't kept: it's
+  rendered with poppler's `pdftoppm` and thrown away. The backfill took about 2.3 hours; a day's
+  papers take a minute or two. The workflow installs poppler and makes at most 80 a run.
+- Rights: most arXiv papers are under arXiv's own non-exclusive licence, not CC, so the picture is
+  a reproduction of the authors' page. It's kept small (the body text isn't comfortably readable
+  at 320 px) and links to arXiv, as Semantic Scholar's and Hugging Face's paper thumbnails do. If
+  that's not enough, arXivRaw gives each paper's `<license>`: store it and keep pictures to CC
+  papers.
 
 The grade filter on the index is per paper (any of its matches); a record's own count is on its
 page.
@@ -271,6 +293,7 @@ matcher; `--sample` writes every match, and every unmatched paper's abstract, as
 - Full-text reading (arXiv HTML) for recall, on trial.
 - Venue lines (ICRA, CoRL) from OpenAlex, one request per matched paper.
 - Franka Emika Panda and Unitree Go1 as records: the two most-named robots without one.
+- Store each paper's licence (it's in the arXivRaw record already harvested).
 - Page weight: `/papers/` is about 0.8 MB of HTML for 554 papers (every row is in the page, 50
   shown at a time). Past a few thousand papers, split it by year or month and keep the index to
   the last 90 days.

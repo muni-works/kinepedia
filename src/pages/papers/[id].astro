@@ -8,7 +8,7 @@ import PageTitle from "../../components/kit/PageTitle.astro";
 import KeySpecs from "../../components/kit/KeySpecs.astro";
 import Section from "../../components/kit/Section.astro";
 import DataTable from "../../components/kit/DataTable.astro";
-import { papers, recordOf, papersFor, arxivHref, paperHref, plainTitle, allAuthors, authorLine, GRADE_WORD, GRADE_NOTE, KIND_WORD, type Paper, type PaperGrade } from "../../lib/papers";
+import { papers, recordOf, papersFor, arxivHref, paperHref, paperPic, quoteGroups, PAGE_W, plainTitle, allAuthors, authorLine, GRADE_WORD, GRADE_NOTE, KIND_WORD, type Paper, type PaperGrade } from "../../lib/papers";
 import { PAPERS, papersHref } from "../../lib/routes";
 import type { Row } from "../../lib/kit";
 
@@ -24,16 +24,22 @@ const named = [...ms].sort((a, b) => RANK[a.grade] - RANK[b.grade] || recordOf(a
 const onHardware = named.filter((m) => m.grade === "hardware");
 const legend = (["hardware", "simulation", "mention"] as PaperGrade[]).map((g) => `${GRADE_WORD[g]}: ${GRADE_NOTE[g]}`).join(" · ");
 
-const namedRows: Row[] = named.map((m) => {
-  const r = recordOf(m.record)!;
+// one row per sentence: a sentence naming four records is quoted once, with the four beside it
+const namedRows: Row[] = quoteGroups(named).map((g) => {
+  const rs = g.matches.map((m) => ({ m, r: recordOf(m.record)! }));
+  const unstated = rs.filter(({ m }) => m.variant_stated === false);
+  const which = unstated.length === 0 ? "" : unstated.length === rs.length ? " (which version isn't stated)" : ` (which version isn't stated: ${unstated.map(({ r }) => r.name).join(", ")})`;
+  const one = rs.length === 1;
   return {
-    id: m.record,
+    id: g.matches.map((m) => m.record).join("+"),
     cells: {
-      name: { text: r.name, href: r.href },
-      kind: KIND_WORD[r.kind],
-      grade: { chips: [GRADE_WORD[m.grade]], live: m.grade === "hardware" ? [GRADE_WORD.hardware] : [] },
-      quote: `“${m.quote}”${m.variant_stated === false ? " (which version isn't stated)" : ""}`,
-      all: { text: `${papersFor(m.record).length} →`, href: papersHref(m.record) },
+      name: one ? { text: rs[0].r.name, href: rs[0].r.href } : { links: rs.map(({ r }) => ({ text: r.name, href: r.href })) },
+      kind: [...new Set(rs.map(({ r }) => KIND_WORD[r.kind]))].join(", "),
+      grade: { chips: [GRADE_WORD[g.grade]], live: g.grade === "hardware" ? [GRADE_WORD.hardware] : [] },
+      quote: `“${g.quote}”${which}`,
+      all: one
+        ? { text: `${papersFor(rs[0].m.record).length} →`, href: papersHref(rs[0].m.record) }
+        : { links: rs.map(({ m, r }) => ({ text: `${papersFor(m.record).length} →`, href: papersHref(m.record), title: `Papers naming the ${r.name}` })) },
     },
   };
 });
@@ -67,6 +73,7 @@ const firstAuthor = p.authors.length > 1 ? `${p.authors[0]} et al.` : p.authors[
 const said = onHardware.length ? `Runs on the ${names(onHardware)}` : `Names the ${names(named)}`;
 const description = `${firstAuthor}, ${p.date.slice(0, 4)}. ${said}: what the paper says about each, and other research on the same hardware.`;
 const pdf = `https://arxiv.org/pdf/${p.id}`;
+const pic = paperPic(p.id);
 
 const ld = {
   "@context": "https://schema.org",
@@ -79,6 +86,7 @@ const ld = {
   sameAs: [arxivHref(p.id), ...(p.doi ? [`https://doi.org/${p.doi}`] : [])],
   identifier: { "@type": "PropertyValue", propertyID: "arXiv", value: p.id },
   isAccessibleForFree: true,
+  ...(pic ? { image: new URL(pic.src, Astro.site).href } : {}),
   about: named.map((m) => ({ "@type": recordOf(m.record)!.kind === "robot" ? "Product" : "Thing", name: recordOf(m.record)!.name, url: new URL(recordOf(m.record)!.href, Astro.site).href })),
   ...(p.venue ? { isPartOf: { "@type": "PublicationIssue", name: p.venue } } : {}),
 };
@@ -91,6 +99,7 @@ const ld = {
     <a slot="actions" class="k-btn" href={pdf} rel="noopener">PDF ↗</a>
   </PageTitle>
 
+  <div class:list={["top", { pic }]}>
   <div class="totals">
     <KeySpecs
       items={[
@@ -101,6 +110,15 @@ const ld = {
     />
     {p.venue && <p class="venue k-lbl">Published: {p.venue}{p.doi && <> · <a href={`https://doi.org/${p.doi}`} rel="noopener">doi:{p.doi}</a></>}</p>}
     {!p.venue && p.doi && <p class="venue k-lbl"><a href={`https://doi.org/${p.doi}`} rel="noopener">doi:{p.doi}</a></p>}
+  </div>
+  {
+    pic && (
+      <a class="page1" href={pdf} rel="noopener" title="The paper on arXiv (PDF)">
+        <img src={pic.src} alt={`First page of “${title}”`} width={PAGE_W} height={Math.round(PAGE_W * 1.294)} loading="lazy" decoding="async" />
+        <span class="k-lbl">page 1 · PDF ↗</span>
+      </a>
+    )
+  }
   </div>
 
   <Section title="Hardware it names" id="hardware" note="and what the abstract says about each" />
@@ -145,8 +163,38 @@ const ld = {
 </Base>
 
 <style>
-  .totals {
+  .top {
     margin-top: 28px;
+  }
+  .top.pic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 160px;
+    gap: 24px;
+    align-items: start;
+  }
+  .page1 {
+    display: grid;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .page1 img {
+    display: block;
+    width: 160px;
+    height: auto;
+    background: #fff;
+    border: 1px solid var(--rule);
+  }
+  .page1:hover img {
+    border-color: currentColor;
+  }
+  @media (max-width: 640px) {
+    .top.pic {
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: 14px;
+    }
+    .page1 img {
+      width: 96px;
+    }
   }
   .venue {
     display: block;

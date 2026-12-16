@@ -1,7 +1,8 @@
 name: papers
 
 # Reads the new arXiv cs.RO papers since the newest one on file (scripts/papers.ts), matches them
-# to the records, and opens a pull request with data/papers/ and the run's report: the papers
+# to the records, makes a picture of each new paper's first page, and opens a pull request with
+# data/papers/, public/images/papers/ and the run's report: the papers
 # found, and hardware named that has no record yet (leads, for a person). docs/papers.md.
 #
 # OFF until switched on. As committed it runs only by hand (Actions tab → papers → Run). Nothing
@@ -26,7 +27,7 @@ concurrency:
 jobs:
   papers:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +39,16 @@ jobs:
       - run: npm ci
       - name: Read new papers
         run: npm run papers -- --report papers-report.md
+      # page 1 of each new paper as a small picture (scripts/paper-pages.mjs): pdftoppm, from poppler,
+      # which the forgejo runner's image lacks; 15 s a PDF, a few minutes a day; at most 80 a run (20 min),
+      # the rest the next day
+      - name: Install pdftoppm
+        run: |
+          command -v pdftoppm && exit 0
+          SUDO=$(command -v sudo || true)
+          $SUDO apt-get update -qq && $SUDO apt-get install -y -qq poppler-utils
+      - name: First pages
+        run: npm run paper-pages -- --limit 80
       - name: Validate
         run: npm run validate
       - name: Open a pull request
@@ -45,14 +56,14 @@ jobs:
           HAS_PR_TOKEN: ${{ secrets.DATA_PR_TOKEN != '' }}
         run: |
           cat papers-report.md >> "$GITHUB_STEP_SUMMARY"
-          if [ -z "$(git status --porcelain -- data/papers)" ]; then
+          if [ -z "$(git status --porcelain -- data/papers public/images/papers)" ]; then
             echo "no new papers"
             exit 0
           fi
           day=$(date -u +%F)
           git config user.name "forgejo-actions"
           git config user.email "actions@git.pedersen.garden"
-          git add data/papers
+          git add data/papers public/images/papers
           git commit -m "papers: $day"
           if [ "$HAS_PR_TOKEN" != true ]; then
             branch="data/papers-$(date -u +%F-%H%M)"
