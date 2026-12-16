@@ -22,6 +22,7 @@ import { drivers, driverName, driverModel, DRIVER_KIND_LABEL } from "../drivers"
 import { robotHref, actuatorHref, handHref, driverHref, vendorHref, partHref, partsHref, guideHref, termHref, topicHref, ogHref, teleopHref, TELEOP, SUPPLIERS, supplierHref } from "../routes";
 import { suppliers, graphCounts } from "../suppliers";
 import { papers, recordOf, plainTitle, paperHref } from "../papers";
+import { vsPairs, vsSummary, vsHref, shortPair } from "../vs";
 
 export type Card = {
   /** the page's address */
@@ -336,6 +337,18 @@ const build = (): Map<string, Card> => {
       specs: carried ? [{ k: "In robots on record", v: String(carried), u: "" }] : undefined,
       pic,
       alt: pic ? x.name : "",
+    });
+  }
+  // comparison pages (lib/vs): both pictures side by side, and the first lines of "What's different"
+  for (const p of vsPairs()) {
+    const pics = some([p.a.pic, p.b.pic]);
+    cards.push({
+      path: vsHref(p.slug),
+      kicker: `compare / ${p.a.kind}s`,
+      title: shortPair(p),
+      lede: lead(vsSummary(p).slice(1, 3).join(" "), 150),
+      ...(pics.length === 2 ? { mosaic: pics } : { pic: pics[0] ?? null }),
+      alt: pics.length ? `${p.a.name} and ${p.b.name}` : "",
     });
   }
   return new Map(cards.map((c) => [c.path, latin(c)]));

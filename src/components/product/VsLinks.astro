@@ -1,0 +1,46 @@
+---
+// One line under a record's datasheet: its comparison pages (lib/vs), nearest first, each named the
+// way people search them ("Unitree G1 vs H1"). Nothing when the record has none.
+//   <VsLinks kind="robot" id={rec.id} />
+import { vsOf, shortPair, type VsKind } from "../../lib/vs";
+import { t } from "../../lib/i18n";
+
+interface Props {
+  kind: VsKind;
+  /** the record id ("unitree/g1") */
+  id: string;
+}
+const { kind, id } = Astro.props;
+const MAX = 6;
+const links = vsOf(kind, id)
+  .slice(0, MAX)
+  .map((x) => ({ href: x.href, text: shortPair(x.pair) }));
+---
+
+{
+  links.length > 0 && (
+    <p class="vs-links">
+      <span class="k-lbl">{t("Compare")}</span>
+      {links.map((l) => (
+        <a href={l.href}>{l.text}</a>
+      ))}
+    </p>
+  )
+}
+
+<style>
+  .vs-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 18px;
+    margin: 20px 0 0;
+    font: 400 13px/24px var(--mono);
+  }
+  .vs-links a {
+    text-decoration: none;
+  }
+  .vs-links a:hover {
+    color: var(--sel);
+  }
+</style>

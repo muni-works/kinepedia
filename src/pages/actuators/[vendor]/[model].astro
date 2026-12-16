@@ -26,6 +26,7 @@ import EditLine from "../../../components/product/EditLine.astro";
 import { actuatorSummary } from "../../../lib/summary";
 import Section from "../../../components/kit/Section.astro";
 import Datasheet from "../../../components/kit/Datasheet.astro";
+import VsLinks from "../../../components/product/VsLinks.astro";
 import DataTable from "../../../components/kit/DataTable.astro";
 import models from "../../../data/models.json";
 import images from "../../../data/images.json";
@@ -183,6 +184,7 @@ const path = `data/actuators/${a.id}.yaml`;
       )
     }
   </Datasheet>
+  <VsLinks kind="actuator" id={a.id} />
   {sheet.length === 0 && sellers.length === 0 && !a.cad?.length && <p class="k-lbl">{t("No specs on record yet.")}</p>}
 
   {
