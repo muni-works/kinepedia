@@ -13,7 +13,7 @@
 // into cs.RO too. It is arXiv's channel for harvesting metadata; its host has no robots.txt
 // rule against it, unlike export.arxiv.org (the search API), whose robots.txt disallows all. Every
 // request goes through the shared fetcher (its user agent, robots.txt, pacing) plus a 3 s gap,
-// as arXiv's API terms ask. Metadata is CC0; we keep the id, title, first authors, date,
+// as arXiv's API terms ask. Metadata is CC0; we keep the id, title, authors, date,
 // categories and, per match, the one abstract sentence that names the record. We link out to
 // arXiv for the rest and never republish abstracts.
 //
@@ -359,20 +359,18 @@ export type Paper = {
   date: string;
   title: string;
   authors: string[];
-  more_authors?: number;
   categories: string[];
   doi?: string;
   venue?: string;
   matches: { record: string; grade: Grade; quote: string; variant_stated?: false }[];
 };
 
-const MAX_AUTHORS = 3;
+// every author: the paper's own page lists them, and they're what people search a paper by
 const toPaper = (p: Raw, ms: Match[]): Paper => ({
   id: p.id,
   date: p.created,
   title: p.title,
-  authors: p.authors.slice(0, MAX_AUTHORS),
-  ...(p.authors.length > MAX_AUTHORS ? { more_authors: p.authors.length - MAX_AUTHORS } : {}),
+  authors: p.authors,
   categories: p.categories,
   ...(p.doi ? { doi: p.doi } : {}),
   ...(p.journal ? { venue: p.journal } : {}),

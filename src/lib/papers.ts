@@ -1,5 +1,5 @@
 // Papers that name hardware on the site (data/papers/<yyyy-mm>.yaml, written by scripts/papers.ts;
-// docs/papers.md). A paper links to arXiv; we keep its title, first authors, date and, per record
+// docs/papers.md). A paper links to arXiv; we keep its title, authors, date and, per record
 // it names, the one abstract sentence that names it and what that sentence supports:
 //   hardware    the sentence says the authors ran it: real-world experiments, deployed on it
 //   simulation  the sentence puts it in simulation only
@@ -11,7 +11,7 @@ import { robots } from "./robots";
 import { hands, handName } from "./hands";
 import { drivers, driverName } from "./drivers";
 import { teleop, fullName as teleopName } from "./teleop";
-import { actuatorHref, driverHref, handHref, partHref, robotHref, teleopHref } from "./routes";
+import { actuatorHref, driverHref, handHref, paperHref, partHref, robotHref, teleopHref } from "./routes";
 
 export type PaperGrade = "hardware" | "simulation" | "mention";
 export type PaperMatch = { record: string; grade: PaperGrade; quote: string; variant_stated?: false };
@@ -20,7 +20,6 @@ export type Paper = {
   date: string;
   title: string;
   authors: string[];
-  more_authors?: number;
   categories: string[];
   doi?: string;
   venue?: string;
@@ -99,7 +98,10 @@ export const trending = (days = 30): Trend[] => {
 };
 
 /** "Ziwen Zhuang, Haoyang Weng, Xinyu Liu and 7 more" */
-export const authorLine = (p: Paper) => (p.more_authors ? `${p.authors.join(", ")} and ${p.more_authors} more` : p.authors.join(", "));
+export const authorLine = (p: Paper, n = 3) => (p.authors.length > n ? `${p.authors.slice(0, n).join(", ")} and ${p.authors.length - n} more` : p.authors.join(", "));
+/** every author: "A, B and C" */
+export const allAuthors = (p: Paper) => (p.authors.length > 1 ? `${p.authors.slice(0, -1).join(", ")} and ${p.authors.at(-1)}` : (p.authors[0] ?? ""));
+export { paperHref };
 
 /** a title without its TeX: "Kin-$\\Pi$: ..." → "Kin-Π: ...", "$π_{0.5}$" → "π0.5" */
 const TEX: Record<string, string> = { Pi: "Π", pi: "π", Psi: "Ψ", psi: "ψ", zeta: "ζ", alpha: "α", beta: "β", times: "×", mu: "μ", Delta: "Δ", delta: "δ", lambda: "λ", sigma: "σ", Sigma: "Σ", theta: "θ", phi: "φ", Phi: "Φ", omega: "ω", Omega: "Ω", epsilon: "ε", rho: "ρ", tau: "τ" };

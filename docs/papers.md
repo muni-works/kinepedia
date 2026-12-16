@@ -16,11 +16,11 @@ data/papers/leads.yaml     hardware papers name that has no record, for a person
 scripts/papers.ts          harvest, match, grade, write
 scripts/papers/config.yaml paper-side aliases, bare-name rules, exclusions, makers for leads
 src/lib/papers.ts          loads the files; names, trending, title cleanup
-src/pages/papers/          the index; ?hw=<record key> filters to one record
+src/pages/papers/          the index (?hw=<record key> filters to one record) and a page per paper
 src/components/product/Papers.astro   the section on robot, actuator, hand, driver, teleop, part pages
 ```
 
-A paper keeps its arXiv id, v1 date, title, first three authors (and how many more), categories,
+A paper keeps its arXiv id, v1 date, title, every author, categories,
 DOI and journal ref when arXiv has them, and per record it names: the record key, a grade, and the
 one abstract sentence that names it, verbatim. Abstracts stay on arXiv; the page links out.
 
@@ -28,8 +28,7 @@ one abstract sentence that names it, verbatim. Abstracts stay on arXiv; the page
 - id: "2612.22832"
   date: 2026-12-14
   title: "Playing to Their Strengths: ..."
-  authors: [Xialin He, Runpei Dong, Wentao Ni]
-  more_authors: 3
+  authors: [Xialin He, Runpei Dong, Wentao Ni, ...]
   categories: [cs.RO]
   matches:
     - record: robot:unitree/g1
@@ -244,6 +243,13 @@ The tie-in, when wanted:
 - Record pages: "In research", after "Nearest in price" and before "Learn more", on robot,
   actuator, hand, driver, teleop and part pages: the six newest papers, "N of M on hardware", and
   a link to the filtered index. Nothing shows when no paper names the record.
+- `/papers/<arxiv id>/`: one page per paper (554), for search. Title, every author, arXiv and
+  PDF links, the hardware it names with each grade and quote and a link to that record's other
+  papers, and up to 8 related papers (most shared records first). `ScholarlyArticle` JSON-LD
+  with `about` pointing at the records, an OG card per paper, and in the sitemap. Every title on
+  the index and record pages links here. The abstract is not reprinted, only the one quoted
+  sentence per record, so the page adds what arXiv doesn't (which hardware, and how it's used)
+  instead of copying it.
 
 The grade filter on the index is per paper (any of its matches); a record's own count is on its
 page.

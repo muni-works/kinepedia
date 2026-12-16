@@ -14,6 +14,7 @@ import { published } from "../lib/topics";
 import { TERMS } from "../lib/glossary";
 import { suppliers } from "../lib/suppliers";
 import { SUPPLIERS, supplierHref, PAPERS } from "../lib/routes";
+import { papers, paperHref, recordOf } from "../lib/papers";
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
@@ -41,6 +42,7 @@ export const GET: APIRoute = ({ site }) => {
     ...published.map((t) => topicHref(t.slug)),
     ...vendors.map((v) => vendorHref(v.slug)),
     ...suppliers().map((s) => supplierHref(s.slug)),
+    ...papers.filter((p) => p.matches.some((m) => recordOf(m.record))).map((p) => paperHref(p.id)),
     ...actuators.map((a) => actuatorHref(a.id)),
     ...robots.map((r) => robotHref(r.slug)),
     ...hands.map((h) => handHref(h.id)),

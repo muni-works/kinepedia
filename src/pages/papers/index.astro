@@ -9,7 +9,7 @@ import Section from "../../components/kit/Section.astro";
 import FilterBar from "../../components/kit/FilterBar.astro";
 import DataTable from "../../components/kit/DataTable.astro";
 import UrlFilters from "../../components/tables/UrlFilters.astro";
-import { papers, recordOf, papersFor, recordsWithPapers, trending, arxivHref, latestPaper, plainTitle, GRADE_WORD, GRADE_NOTE, KIND_WORD, type PaperGrade } from "../../lib/papers";
+import { papers, recordOf, papersFor, recordsWithPapers, trending, paperHref, authorLine, latestPaper, plainTitle, GRADE_WORD, GRADE_NOTE, KIND_WORD, type PaperGrade } from "../../lib/papers";
 import { papersHref } from "../../lib/routes";
 import type { Column, Facet, Row, SortOption } from "../../lib/kit";
 
@@ -34,7 +34,7 @@ const rows: Row[] = list.map((p) => {
     name: p.title,
     cells: {
       date: p.date,
-      name: { text: plainTitle(p.title), href: arxivHref(p.id), title: [p.authors.join(", ") + (p.more_authors ? ` and ${p.more_authors} more` : ""), ...ms.map((m) => `${recordOf(m.record)!.name} (${GRADE_WORD[m.grade]}): “${m.quote}”`)].join("\n\n") },
+      name: { text: plainTitle(p.title), href: paperHref(p.id), title: [authorLine(p), ...ms.map((m) => `${recordOf(m.record)!.name} (${GRADE_WORD[m.grade]}): “${m.quote}”`)].join("\n\n") },
       hw: { links: ms.map((m) => ({ text: recordOf(m.record)!.name, href: recordOf(m.record)!.href, title: `${GRADE_WORD[m.grade]}: “${m.quote}”` })) },
       grade: { chips: grades.map((g) => GRADE_WORD[g]), live: grades.includes("hardware") ? [GRADE_WORD.hardware] : [] },
     },
@@ -120,7 +120,7 @@ const lede = "Research papers that name the robots, hands and parts on Kinepedia
     <DataTable id="papers" label="Papers" columns={columns} rows={rows} sort={SORT} />
   </div>
   <p class="note k-lbl">
-    Read each day from arXiv's cs.RO listing, cross-lists included, by a script that looks for the records' names in titles and abstracts; nobody has checked these yet. "Used" grades only the sentence that names the record: hardware when it says the authors ran it (real-world experiments, deployment, the platform they built on), simulation when it puts the record in simulation only, mention otherwise. Hover a title or a name for that sentence. Abstracts and papers stay on arXiv.
+    Read each day from arXiv's cs.RO listing, cross-lists included, by a script that looks for the records' names in titles and abstracts; nobody has checked these yet. "Used" grades only the sentence that names the record: hardware when it says the authors ran it (real-world experiments, deployment, the platform they built on), simulation when it puts the record in simulation only, mention otherwise. Hover a title or a name for that sentence; each paper's page has every quote and links to arXiv, where the abstract and the paper are.
   </p>
 </Base>
 
