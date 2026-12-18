@@ -70,6 +70,14 @@ sources:
     type: vendor
     retrieved: 2026-12-07
     page: https://github.com/unitreerobotics/xr_teleoperate
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/unitree-h1
+    type: reseller
+    retrieved: 2026-12-18
+  robotsusa_com:
+    url: https://www.robotsusa.com/Unitree-H1.htm
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1800
@@ -128,6 +136,20 @@ prices:
     seller: Stemfinity
     availability: in_stock
     note: reseller regular price
+  - amount: 99800
+    currency: USD
+    source: roboticscenter_ai
+    quote: Unitree H1 Humanoid Robot $99,800.00 Backorder
+    seller: Robotics Center (roboticscenter.ai)
+    availability: backorder
+    note: Shipping estimated separately.
+  - amount: 94905
+    currency: USD
+    source: robotsusa_com
+    quote: 'SKU: Unitree-H1 $94,905.00'
+    seller: Robots USA (robotsusa.com)
+    availability: unknown
+    note: 'Free shipping; "subject to availability".'
 actuators:
   - label: Unitree M107 Joint Motor
     source: unitree_com

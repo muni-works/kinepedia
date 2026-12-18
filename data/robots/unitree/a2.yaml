@@ -21,6 +21,10 @@ sources:
     url: https://www.roboticscenter.ai/store/product/unitree-a2
     type: reseller
     retrieved: 2026-12-10
+  roboticscenter_ai_pro:
+    url: https://www.roboticscenter.ai/store/product/unitree-a2-pro
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 570
@@ -97,13 +101,23 @@ prices:
     quote: UNITREE-A2-STANDARD £ 22,319. 99 Add To Basket
     seller: Scan Computers
     availability: in_stock
-    note: A2 Standard; page showed In stock
+    config: A2
+    note: A2 Standard (Scan's name for the base A2); page showed In stock
   - amount: 31900
     currency: USD
     source: roboticscenter_ai
     quote: Unitree A2 Quadruped Robot $31,900.00 Backorder Buy
     seller: Robotics Center
     availability: backorder
+    config: A2
+  - amount: 40900
+    currency: USD
+    source: roboticscenter_ai_pro
+    quote: Unitree A2 Pro $40,900.00 In stock
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: A2-PRO
+    note: Unitree's name is A2-PRO; adds front and rear 3D LiDAR, GPS and 4G modules per the listing. Shipping estimated separately.
 documents:
   - kind: model
     title: a2.urdf

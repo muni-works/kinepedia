@@ -21,6 +21,18 @@ sources:
     url: https://shop.unitree.com/products/unitree-go2.json
     type: vendor
     retrieved: 2026-12-10
+  top3dshop_com:
+    url: https://top3dshop.com/product/unitree-robotics-go2-air
+    type: reseller
+    retrieved: 2026-12-18
+  scan_co_uk:
+    url: https://www.scan.co.uk/products/unitree-go2-air
+    type: reseller
+    retrieved: 2026-12-18
+  robotsusa_com:
+    url: https://www.robotsusa.com/Unitree-Go2-Air-Quadruped-Robot-Dog.htm
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 400
@@ -82,6 +94,7 @@ prices:
     quote: '"title":"Go2 Air（without controller）","price":"1600.00"'
     seller: Unitree official store (shop.unitree.com)
     availability: in_stock
+    config: without controller
     note: without controller; Shopify reports available=true
   - amount: 1850
     currency: USD
@@ -89,13 +102,38 @@ prices:
     quote: '"title":"Go2 Air（with controller）","price":"1850.00"'
     seller: Unitree official store (shop.unitree.com)
     availability: in_stock
+    config: with controller
     note: with controller
   - amount: 1600
     currency: USD
     source: unitree_com
     quote: Price（Tax and freight excluded） $1600 $2800 $4500
     seller: Unitree (vendor page)
-    note: Air column (first); tax and freight excluded
+    config: without controller
+    note: Air column (first); tax and freight excluded. Same price as the store's Go2 Air (without controller).
+  - amount: 1999
+    currency: USD
+    source: top3dshop_com
+    quote: Unitree Go2 Air Quadruped Robot with Remote Controller ... Price $1,999.00 $2,590.00
+    seller: Top3DShop
+    availability: in_stock
+    config: with controller
+    note: 'Sale price, down from $2,590; the listing title says "with Remote Controller"; lead time 3-7 business days.'
+  - amount: 2099.99
+    currency: GBP
+    source: scan_co_uk
+    quote: Unitree Go2 Air Robot Dog with Remote Controller Bundle ... Was £2,199.98 £2,099.99 Add To Basket
+    seller: Scan Computers
+    availability: in_stock
+    config: with controller
+    note: Remote-controller bundle; sale price, was £2,199.98; page shows low stock.
+  - amount: 2365
+    currency: USD
+    source: robotsusa_com
+    quote: 'SKU: Unitree-Go2-Air $2,365.00'
+    seller: Robots USA (robotsusa.com)
+    availability: unknown
+    note: 'Page does not say whether the remote controller is included, so no configuration is set; "subject to availability".'
 documents:
   - kind: model
     title: go2_description.urdf
