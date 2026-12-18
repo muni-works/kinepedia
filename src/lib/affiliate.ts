@@ -99,12 +99,12 @@ const aliexpress: Affiliate = {
   tag: { kind: "links", links: {} },
 };
 // GRID: used humanoid robots, Los Angeles. No public program: a deal with the founder, who knows the
-// owner. Fill in the parameter and code GRID gives; the disclosure page names the tie while it's on.
+// owner. Code "muni"; ?ref= is our guess at the parameter until GRID confirms how it tracks.
 const grid: Affiliate = {
   name: "GRID",
   program: "GRID referral agreement (direct; the founder knows Kinepedia's owner)",
   rate: "as agreed",
-  tag: { kind: "param", param: "", id: "" },
+  tag: { kind: "param", param: "ref", id: "muni" },
 };
 
 /** store host (subdomains match) → its program. IDs empty: nothing is tagged until one is filled in. */
