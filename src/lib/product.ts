@@ -88,7 +88,7 @@ export const storeLink = (rec: Priced & { id?: string }, vendor: string): Store 
     sponsored: l.sponsored,
     used: l.used,
   }));
-  return { label: label(best), href: best.url, sponsored: best.sponsored, via: best.kind === "maker store" ? undefined : [best.used && t("used"), t(best.kind)].filter(Boolean).join(" · "), others: all.length - 1, options };
+  return { label: label(best), href: best.url, price: money(best.amount, best.currency), sponsored: best.sponsored, via: best.kind === "maker store" ? undefined : [best.used && t("used"), t(best.kind)].filter(Boolean).join(" · "), others: all.length - 1, options };
 };
 
 /** quick links beside the buy button: the maker's page for it, then its papers */

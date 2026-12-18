@@ -77,10 +77,13 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
       price && (
         <div class="price">
           <div class="amount-row">
-            <div class="amount">{price.amount}</div>
+            <p class="from">
+              <span class="k-lbl">{t("From")}</span>
+              <span class="amount">{price.amount}</span>
+              <span class="k-lbl note">{price.note}</span>
+            </p>
             {build && <a class="to-build" href={build}>{t("Add to a build →")}</a>}
           </div>
-          <div class="k-lbl">{price.note}</div>
         </div>
       )
     }
@@ -119,7 +122,8 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
         store && (
           <div class="buy-wrap">
             <a class="k-btn k-ink buy" href={store.href} rel={storeRel(!!store.sponsored)} target="_blank">
-              {store.label}
+              <span class="buy-label">{store.label}</span>
+              {store.price && <b class="buy-price">{store.price}</b>}
             </a>
             {store.options && store.options.length > 1 && (
               <details class="pick">
@@ -231,11 +235,19 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
     font: 400 15px/23px var(--sans);
     color: var(--label);
   }
+  /* the lowest price for a new one: a quiet line, the buy button carries the price you click through to */
   .price {
-    margin-top: 22px;
+    margin-top: 18px;
+  }
+  .from {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    margin: 0;
   }
   .amount {
-    font: 500 40px/44px var(--mono);
+    font: 500 22px/28px var(--mono);
     font-variant-numeric: tabular-nums;
   }
   .amount-row {
@@ -252,8 +264,8 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
   .to-build:hover {
     color: var(--sel);
   }
-  .price .k-lbl {
-    margin-top: 2px;
+  .from .note {
+    flex-basis: 100%;
   }
   .versions {
     display: flex;
@@ -330,6 +342,16 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
   }
   .buttons .buy {
     flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: left;
+  }
+  .buy-price {
+    font: 500 15px/20px var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .pick summary {
     list-style: none;
