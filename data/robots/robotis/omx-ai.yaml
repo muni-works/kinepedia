@@ -29,6 +29,10 @@ sources:
     url: https://ai.robotis.com/omx/software_omx.html
     type: vendor
     retrieved: 2026-12-07
+  robotis_us:
+    url: https://www.robotis.us/products/omx-ai-us
+    type: vendor
+    retrieved: 2026-12-18
 specs:
   dof:
     - value: 6
@@ -82,6 +86,13 @@ prices:
     seller: Generation Robots
     availability: unknown
     note: VAT incl. (€370.00 excl.); delivery within 3 to 4 weeks; listing does not say whether leader and follower are both included
+  - amount: 343.85
+    currency: USD
+    source: robotis_us
+    quote: OMX-AI [US] Regular price $343.85
+    seller: ROBOTIS America (robotis.us)
+    availability: in_stock
+    note: The page describes the product as a bundle for a leader/follower arm system and says no camera is included for the OMX-F follower arm. Shopify product data reports available=true; the page's 'Sold out' text is a template label.
 chips:
   - part: chips/openrb-150
     label: OpenRB-150

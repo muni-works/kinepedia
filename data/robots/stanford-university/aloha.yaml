@@ -29,6 +29,10 @@ sources:
     url: https://arxiv.org/abs/2304.13705
     type: vendor
     retrieved: 2026-12-07
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/trossen-robotics-trossen-robotics-aloha-stationary
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   dof:
     - value: 14
@@ -48,6 +52,15 @@ specs:
       quote: The ViperX arm used has a working payload of 750g
       conditions:
         note: per follower arm (ViperX 6-DoF), as the paper states it
+prices:
+  - amount: 27999
+    currency: USD
+    source: roboticscenter_ai
+    quote: Trossen Robotics ALOHA Stationary $27,999.00 Backorder
+    seller: Robotics Center
+    availability: backorder
+    includes: 4 WidowX arms (2 leader, 2 follower) on a stationary frame
+    note: Trossen Robotics' ALOHA Stationary kit; the store also lists Trossen's ALOHA Mobile ($36,999) and ALOHA Solo ($8,999.95), which are not recorded here.
 sensors:
   - part: sensors/logitech-c922x
     label: Logitech C922x webcams
