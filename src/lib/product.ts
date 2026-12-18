@@ -85,11 +85,11 @@ export const storeLink = (rec: Priced & { id?: string }, vendor: string): Store 
     config: l.config,
     href: l.url,
     price: money(l.amount, l.currency),
-    meta: [l.used && t("used"), t(l.kind), l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · "),
+    meta: [l.used && t("used"), l.newFrom && t("new from {price}", { price: l.newFrom }), t(l.kind), l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · "),
     sponsored: l.sponsored,
     used: l.used,
   }));
-  return { label: label(best), href: best.url, price: money(best.amount, best.currency), sponsored: best.sponsored, via: [best.config, best.used && t("used"), best.kind !== "maker store" && t(best.kind)].filter(Boolean).join(" · ") || undefined, others: all.length - 1, options };
+  return { label: label(best), href: best.url, price: money(best.amount, best.currency), sponsored: best.sponsored, via: [best.config, best.used && t("used"), best.newFrom && t("new from {price}", { price: best.newFrom }), best.kind !== "maker store" && t(best.kind)].filter(Boolean).join(" · ") || undefined, others: all.length - 1, options };
 };
 
 /** quick links beside the buy button: the maker's page for it, then its papers */
@@ -146,10 +146,17 @@ export const listings = (rec: Priced & { id?: string }, { used = false } = {}) =
   return ((used ? rec.used_prices : rec.prices) ?? [])
     .map((p) => {
       const s = rec.sources[p.source];
-      return { ...p, ...outLink(s.url), seller: p.seller ?? host(s.url), kind: sellerKind(rec, s.url, s.type), n: numbers.get(p.source), pct: commissionFor(shopHref(s.url), rec.id), used };
+      return { ...p, ...outLink(s.url), seller: p.seller ?? host(s.url), kind: sellerKind(rec, s.url, s.type), n: numbers.get(p.source), pct: commissionFor(shopHref(s.url), rec.id), used, newFrom: used ? newFrom(rec, p) : undefined };
     })
     .sort(byListing);
 };
+/** a used unit's comp: the lowest new price for the same configuration, in the same currency */
+const newFrom = (rec: Priced, u: Price): string | undefined => {
+  if (!u.config) return undefined;
+  const same = (rec.prices ?? []).filter((p) => p.config === u.config && p.currency === u.currency);
+  return same.length ? money(Math.min(...same.map((p) => p.amount)), u.currency) : undefined;
+};
+
 /** new and used listings together, in listings' order */
 export const allListings = (rec: Priced & { id?: string }) => [...listings(rec), ...listings(rec, { used: true })].sort(byListing);
 type Listed = { availability?: string; pct: number; currency: string; amount: number };

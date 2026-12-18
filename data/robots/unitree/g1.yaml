@@ -117,6 +117,22 @@ sources:
     url: https://grid.auction/robots/unitree-g1-edu-plus-u2-g1-001
     type: reseller
     retrieved: 2026-12-16
+  roboticscenter_ai_u2:
+    url: https://www.roboticscenter.ai/store/product/unitree-g1-edu-u2
+    type: reseller
+    retrieved: 2026-12-18
+  roboticscenter_ai_u1:
+    url: https://www.roboticscenter.ai/store/product/unitree-g1-edu-u1
+    type: reseller
+    retrieved: 2026-12-18
+  robotsusa_com:
+    url: https://www.robotsusa.com/Unitree-G1-Edu-Plus.htm
+    type: reseller
+    retrieved: 2026-12-18
+  stemfinity_com_u2:
+    url: https://stemfinity.com/products/unitree-g1-edu-plus-robotic-humanoid-u2
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1320
@@ -185,6 +201,37 @@ prices:
     availability: in_stock
     config: Pro
     note: G1 Pro variant as named in store; G1 EDU on vendor page is 'Contact sales'
+  - amount: 43800
+    currency: USD
+    source: roboticscenter_ai_u1
+    quote: Unitree G1 Edu Standard $43,800.00 In stock
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: EDU Standard (U1)
+    note: G1 EDU-U1 as the store's price list names it; shipping estimated separately.
+  - amount: 53800
+    currency: USD
+    source: roboticscenter_ai_u2
+    quote: Unitree G1 Edu Plus $53,800.00 In stock
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: EDU Plus (U2)
+    note: G1 EDU-U2 as the store's price list names it; shipping estimated separately.
+  - amount: 50950
+    currency: USD
+    source: robotsusa_com
+    quote: "SKU: Unitree-G1-Edu-Plus $53,900.00 $50,950.00"
+    seller: Robots USA (robotsusa.com)
+    availability: unknown
+    config: EDU Plus (U2)
+    note: Sale price, down from $53,900; the page says "subject to availability".
+  - amount: 60637.5
+    currency: USD
+    source: stemfinity_com_u2
+    quote: "Unitree G1 EDU Plus Robotic Humanoid (U2) Unitree SKU: UNI-RS_G1_U2 ... Sale price $60,637.50"
+    seller: STEMfinity
+    availability: in_stock
+    config: EDU Plus (U2)
 used_prices:
   - amount: 29500
     currency: USD
@@ -193,7 +240,7 @@ used_prices:
     seller: GRID
     availability: in_stock
     includes: Box, hands, charger, battery
-    config: EDU U2
+    config: EDU Plus (U2)
     note: G1 EDU U2, unit GRID-G1-003; free US shipping and a 6-month GRID warranty.
   - amount: 34500
     currency: USD
@@ -202,7 +249,7 @@ used_prices:
     seller: GRID
     availability: in_stock
     includes: Robot only
-    config: EDU Plus U2
+    config: EDU Plus (U2)
     note: G1 EDU Plus U2, unit GRID-G1-001; free US shipping.
 actuators:
   - actuator: unitree/n7520-14-3
