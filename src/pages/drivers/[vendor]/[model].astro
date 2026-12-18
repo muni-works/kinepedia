@@ -16,6 +16,7 @@ import { listings, priceBlock, robotDownloads, robotLinks, sourceList, storeLink
 import { driverPhoto } from "../../../lib/driver-photos";
 import ProductTop from "../../../components/product/ProductTop.astro";
 import Gallery from "../../../components/product/Gallery.astro";
+import { DISCLOSURE } from "../../../lib/affiliate";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
 import Sources from "../../../components/product/Sources.astro";
 import EditLine from "../../../components/product/EditLine.astro";
@@ -173,6 +174,15 @@ const productLd = {
     <Gallery alt={name} photo={photo ? { src: photo.src, page: photo.page } : undefined} />
   </ProductTop>
 
+  {
+    sellers.length > 0 && (
+      <>
+        <Section title="Where to buy" id="where-to-buy" note="stores that pay us first" link={{ label: "How affiliate links work", href: DISCLOSURE }} />
+        <LinkPanel title="Where to buy" rows={sellers} bare />
+      </>
+    )
+  }
+
   <Section title="Datasheet" id="datasheet" />
   <Datasheet groups={sheet}>
     {
@@ -219,7 +229,6 @@ const productLd = {
         </div>
       )
     }
-    <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
     <PriceHistory kind="driver" id={d.id} rec={d} />
     <LinkPanel title="Downloads" rows={downloads} />
   </Datasheet>

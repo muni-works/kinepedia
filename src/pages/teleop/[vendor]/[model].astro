@@ -6,6 +6,7 @@
 import Base from "../../../layouts/Base.astro";
 import ProductTop from "../../../components/product/ProductTop.astro";
 import Gallery from "../../../components/product/Gallery.astro";
+import { DISCLOSURE } from "../../../lib/affiliate";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
 import Sources from "../../../components/product/Sources.astro";
 import EditLine from "../../../components/product/EditLine.astro";
@@ -120,6 +121,7 @@ const plain = drives.filter((d) => !(d.href && previews[d.href]));
 const summary = teleopSummary(t);
 const path = `data/teleop/${t.id}.yaml`;
 const contents = [
+  sellers.length > 0 && { label: "Where to buy", id: "where-to-buy" },
   { label: "Datasheet", id: "datasheet" },
   drives.length > 0 && { label: "Drives", id: "drives" },
   { label: "Sources", id: "sources" },
@@ -167,6 +169,15 @@ const ld = {
     {contents.map((c) => <a href={`#${c.id}`}>{tt(c.label)}</a>)}
   </nav>
 
+  {
+    sellers.length > 0 && (
+      <>
+        <Section title="Where to buy" id="where-to-buy" note="stores that pay us first" link={{ label: "How affiliate links work", href: DISCLOSURE }} />
+        <LinkPanel title="Where to buy" rows={sellers} bare />
+      </>
+    )
+  }
+
   <Section title="Datasheet" id="datasheet" />
   <Datasheet groups={sheet}>
     {
@@ -191,7 +202,6 @@ const ld = {
         </div>
       ))
     }
-    <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
     <PriceHistory kind="teleop" id={t.id} rec={t} />
     <LinkPanel title="Downloads" rows={downloads} />
   </Datasheet>

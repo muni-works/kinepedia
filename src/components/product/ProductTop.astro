@@ -117,9 +117,32 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
     <div class="buttons">
       {
         store && (
-          <a class="k-btn k-ink buy" href={store.href} rel={storeRel(!!store.sponsored)} target="_blank">
-            {store.label}
-          </a>
+          <div class="buy-wrap">
+            <a class="k-btn k-ink buy" href={store.href} rel={storeRel(!!store.sponsored)} target="_blank">
+              {store.label}
+            </a>
+            {store.options && store.options.length > 1 && (
+              <details class="pick">
+                <summary class="k-btn k-ink caret" aria-label={t("Other stores")} title={t("Other stores")}>
+                  ▾
+                </summary>
+                <ul class="menu">
+                  {store.options.map((o) => (
+                    <li>
+                      <a href={o.href} rel={storeRel(!!o.sponsored)} target="_blank">
+                        <span class="who">
+                          {o.seller}
+                          {o.sponsored && <span class="k-lbl tag">{t("paid link")}</span>}
+                          {o.meta && <span class="k-lbl">{o.meta}</span>}
+                        </span>
+                        <b>{o.price}</b>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
         )
       }
       <a class="k-btn" href={compare.href}>{t(compare.label)}</a>
@@ -154,6 +177,16 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
     <div class="specs"><KeySpecs items={specs} /></div>
   </div>
 </section>
+
+<script>
+  // the store menu closes on a click outside it or on Escape
+  document.addEventListener("click", (e) => {
+    for (const d of document.querySelectorAll<HTMLDetailsElement>("details.pick[open]")) if (!d.contains(e.target as Node)) d.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") for (const d of document.querySelectorAll<HTMLDetailsElement>("details.pick[open]")) d.open = false;
+  });
+</script>
 
 <style>
   .top {
@@ -288,8 +321,73 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
     padding: 9px 12px;
     text-align: center;
   }
+  /* the buy button and its menu of every store: one control, split at the caret */
+  .buy-wrap {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+  }
   .buttons .buy {
     flex: 1;
+  }
+  .pick summary {
+    list-style: none;
+    height: 100%;
+    margin-left: -1px;
+    padding: 9px 12px;
+    cursor: pointer;
+    border-left-color: var(--line);
+  }
+  .pick summary::-webkit-details-marker {
+    display: none;
+  }
+  .pick[open] summary {
+    background: var(--text);
+  }
+  .menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+  }
+  .menu li + li {
+    border-top: 1px solid var(--line);
+  }
+  .menu a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 9px 12px;
+    text-decoration: none;
+    font: 400 14px/20px var(--sans);
+  }
+  .menu a:hover {
+    background: var(--bg);
+    color: var(--sel);
+  }
+  .menu .who {
+    min-width: 0;
+  }
+  .menu .who .k-lbl {
+    display: block;
+  }
+  .menu .who .tag {
+    display: inline;
+    margin-left: 6px;
+  }
+  .menu b {
+    font: 500 15px/20px var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .paid {
     margin: 6px 0 0;

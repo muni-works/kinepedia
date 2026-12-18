@@ -1,6 +1,6 @@
 ---
 // The affiliate disclosure: which stores pay us when a reader buys through a link, at what rate,
-// and what payment never changes. The list of stores is payingStores() (lib/affiliate): the programs
+// what payment changes (the order of stores and the buy button's default) and what it never does. The list of stores is payingStores() (lib/affiliate): the programs
 // whose ID is filled in, by the same test that tags the links, so the page and the links can't
 // disagree. Linked from the footer and from every "paid link" label.
 import Base from "../../layouts/Base.astro";
@@ -15,7 +15,7 @@ const stores = payingStores();
 // sentences a program requires on the site (Amazon's), once each
 const statements = [...new Set(stores.flatMap((s) => (s.statement ? [s.statement] : [])))];
 const title = "Affiliate links";
-const lede = `How ${SITE.name} makes money from buy links, and what that never changes.`;
+const lede = `How ${SITE.name} makes money from buy links, what that changes and what it never does.`;
 ---
 
 <Base title={title} description={lede} edit="src/lib/affiliate.ts" crumbs={[title]}>
@@ -64,12 +64,18 @@ const lede = `How ${SITE.name} makes money from buy links, and what that never c
         )
       }
 
+      <h2>What payment changes</h2>
+      <ul>
+        <li>The order of the stores. In the buy menu and under Where to buy, stores that can sell one now come first; among those, the store that pays us the highest commission comes first, then the higher price.</li>
+        <li>Which store the big buy button opens. It goes to the first store in that order, so a store that pays us can come before the maker's own store. The menu next to the button lists every store.</li>
+      </ul>
+
       <h2>What payment never changes</h2>
       <ul>
         <li>Which facts a page shows. Every value comes from a source, and is the same whether or not the store pays us.</li>
-        <li>The order of the listings. Stores are listed in stock first, then by price, and a commission is never part of that.</li>
-        <li>Which store gets the big buy button. It goes to the maker's own store, when the maker sells direct.</li>
-        <li>Whether a store is listed. A maker's own store stays on the page even when it pays nothing.</li>
+        <li>The price a page leads with. It is the lowest price for a new one, from whichever store lists it.</li>
+        <li>Whether a store is listed. Every store we know of stays on the page, paid or not, and a used unit is always marked used.</li>
+        <li>The label. Every link that earns us a commission says <b>paid link</b>.</li>
       </ul>
       <p>
         The records themselves hold the plain store address. The affiliate tag is added to the link only when the site is built, so the open data ({SITE.name}'s records under CC BY-SA)

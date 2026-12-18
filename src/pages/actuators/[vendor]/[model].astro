@@ -18,6 +18,7 @@ import { actuatorDownloads, actuatorLinks, actuatorExtras, actuatorVersions, clo
 import ProductTop from "../../../components/product/ProductTop.astro";
 import Watch from "../../../components/kit/Watch.astro";
 import Gallery from "../../../components/product/Gallery.astro";
+import { DISCLOSURE } from "../../../lib/affiliate";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
 import PriceHistory from "../../../components/product/PriceHistory.astro";
 import Sources from "../../../components/product/Sources.astro";
@@ -150,9 +151,17 @@ const path = `data/actuators/${a.id}.yaml`;
     <Watch slot="watch" target={`actuator:${a.id}`} label={name} align="left" />
   </ProductTop>
 
+  {
+    sellers.length > 0 && (
+      <>
+        <Section title="Where to buy" id="where-to-buy" note="stores that pay us first" link={{ label: "How affiliate links work", href: DISCLOSURE }} />
+        <LinkPanel title="Where to buy" rows={sellers} bare />
+      </>
+    )
+  }
+
   <Section title="Datasheet" id="datasheet" />
   <Datasheet groups={sheet}>
-    <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
     <PriceHistory kind="actuator" id={a.id} rec={a} />
     <LinkPanel title="Downloads" rows={actuatorDownloads(a)} />
     {
