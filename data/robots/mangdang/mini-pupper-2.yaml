@@ -21,6 +21,10 @@ sources:
     url: https://mangdang.store/products/mp2
     type: vendor
     retrieved: 2026-12-10
+  mangdang_store_json:
+    url: https://mangdang.store/products/mp2.json
+    type: vendor
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 140
@@ -58,6 +62,7 @@ prices:
     source: ozrobotics_com
     quote: Pre-Assembled Kit Mini Pupper 2 $ 649.00
     seller: Oz Robotics (MangDang Technology Store)
+    config: Pre-assembled Kit
     note: pre-assembled kit; ships from Hong Kong
   - amount: 649
     currency: USD
@@ -65,7 +70,16 @@ prices:
     quote: Mini Pupper 2 Pre-assembled Kit $649.00 Sale price $649.00 Regular price $649.00 Sold out
     seller: MangDang store
     availability: out_of_stock
+    config: Pre-assembled Kit
     note: maker's own store; all three Mini Pupper 2 kits sold out
+  - amount: 604
+    currency: USD
+    source: mangdang_store_json
+    quote: '"title":"Legs Pre-assembled Kit","price":"604.00"'
+    seller: MangDang store
+    availability: out_of_stock
+    config: Legs Pre-assembled Kit
+    note: maker's own store; legs come pre-assembled, the rest is assembled by the buyer; variant marked unavailable in the store's .js feed
 documents:
   - kind: manual
     title: Mini Pupper User Manual
