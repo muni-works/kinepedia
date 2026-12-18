@@ -87,6 +87,7 @@ const build: SheetGroup = {
 const sheet = [...datasheet(h, { specs: HAND_SPECS, groups: HAND_SPEC_GROUPS, terms: false }), ...(build.rows.length ? [build] : [])];
 const sellers = listings(h).map((l) => ({
   title: l.seller,
+  config: l.config,
   href: l.url,
   meta: [t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),

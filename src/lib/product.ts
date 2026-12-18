@@ -35,7 +35,7 @@ export const priceBlock = (rec: Priced) => {
   const p = lowestPrice(rec.prices);
   if (!p) return null;
   const s = rec.sources[p.source];
-  return { amount: money(p.amount, p.currency), note: [p.seller ?? host(s.url), t("listed {date}", { date: s.retrieved })].join(" · ") };
+  return { amount: money(p.amount, p.currency), note: [p.config, p.seller ?? host(s.url), t("listed {date}", { date: s.retrieved })].filter(Boolean).join(" · ") };
 };
 
 /** configurations of one product sold side by side (storage, colour, kit), shown under the big price:
@@ -71,7 +71,7 @@ const onVendorSite = (rec: Priced & { id?: string }, url: string) => {
 /** the page's buy button: a menu of every listing, new and used, in listings' order (the store paying
  *  us most first); the button itself goes to the first that can be ordered. A paid store's link is
  *  tagged (lib/affiliate) and says so. others: how many more listings the menu and "Where to buy" hold. */
-export type BuyOption = { label: string; seller: string; href: string; price: string; meta: string; sponsored?: boolean; used?: boolean };
+export type BuyOption = { label: string; seller: string; config?: string; href: string; price: string; meta: string; sponsored?: boolean; used?: boolean };
 export type Store = { label: string; href: string; sponsored?: boolean; via?: string; others?: number; options: BuyOption[] };
 export const storeLink = (rec: Priced & { id?: string }, vendor: string): Store | null => {
   const all = allListings(rec);
@@ -82,13 +82,14 @@ export const storeLink = (rec: Priced & { id?: string }, vendor: string): Store 
   const options = all.map((l) => ({
     label: label(l),
     seller: l.seller,
+    config: l.config,
     href: l.url,
     price: money(l.amount, l.currency),
     meta: [l.used && t("used"), t(l.kind), l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · "),
     sponsored: l.sponsored,
     used: l.used,
   }));
-  return { label: label(best), href: best.url, price: money(best.amount, best.currency), sponsored: best.sponsored, via: best.kind === "maker store" ? undefined : [best.used && t("used"), t(best.kind)].filter(Boolean).join(" · "), others: all.length - 1, options };
+  return { label: label(best), href: best.url, price: money(best.amount, best.currency), sponsored: best.sponsored, via: [best.config, best.used && t("used"), best.kind !== "maker store" && t(best.kind)].filter(Boolean).join(" · ") || undefined, others: all.length - 1, options };
 };
 
 /** quick links beside the buy button: the maker's page for it, then its papers */
@@ -137,7 +138,7 @@ const sellerKind = (rec: Priced & { id?: string }, url: string, type: string): S
 const BUYABLE = new Set([undefined, "in_stock", "preorder", "backorder", "unknown"]);
 
 /** every listing, each with its source number, seller kind and commission (lib/affiliate): ones that
- *  can be ordered first, then the store paying us most, then dollars, then the dearest. The order is
+ *  can be ordered first, then the store paying us most, then dollars, then the cheapest. The order is
  *  the buy button's too, and the disclosure page says payment sets it. used: the second-hand units
  *  (used_prices) in place of the new ones */
 export const listings = (rec: Priced & { id?: string }, { used = false } = {}) => {
@@ -157,7 +158,7 @@ const byListing = (x: Listed, y: Listed) =>
   y.pct - x.pct ||
   Number(x.currency !== "USD") - Number(y.currency !== "USD") ||
   x.currency.localeCompare(y.currency) ||
-  y.amount - x.amount;
+  x.amount - y.amount;
 
 // ---------- versions ----------
 

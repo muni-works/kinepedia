@@ -24,6 +24,8 @@ export type Price = {
   seller?: string;
   availability?: "in_stock" | "out_of_stock" | "backorder" | "preorder" | "discontinued" | "unknown";
   includes?: string;
+  /** which configuration this listing is, when the product is sold in several */
+  config?: string;
   quote?: string;
   note?: string;
 };

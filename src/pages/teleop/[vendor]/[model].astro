@@ -85,6 +85,7 @@ const asRobot = t as unknown as RobotRecord;
 const sheet = datasheet(t, { specs: TELEOP_SPECS, groups: TELEOP_SPEC_GROUPS, terms: false });
 const sellers = listings(t).map((l) => ({
   title: l.seller,
+  config: l.config,
   href: l.url,
   meta: [tt(l.kind), l.includes, l.availability && tt(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),

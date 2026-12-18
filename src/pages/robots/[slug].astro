@@ -78,6 +78,7 @@ const sheet = rec.specs ? datasheet(rec, { specs: ROBOT_SPECS, groups: ROBOT_SPE
 // new and used units together, in the buy menu's order; a used one is marked used and is never the robot's price
 const sellers = allListings(rec).map((l) => ({
   title: l.seller,
+  config: l.config,
   href: l.url,
   meta: [l.used && t("used"), t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),

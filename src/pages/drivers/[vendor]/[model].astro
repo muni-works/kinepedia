@@ -91,6 +91,7 @@ const build: SheetGroup = {
 const sheet = [...datasheet(d, { specs: DRIVER_SPECS, groups: DRIVER_SPEC_GROUPS, terms: false }), ...(build.rows.length ? [build] : [])];
 const sellers = listings(d).map((l) => ({
   title: l.seller,
+  config: l.config,
   href: l.url,
   meta: [t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
