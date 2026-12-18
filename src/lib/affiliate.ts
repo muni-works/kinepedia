@@ -103,7 +103,7 @@ const aliexpress: Affiliate = {
 const grid: Affiliate = {
   name: "GRID",
   program: "GRID referral agreement (direct; the founder knows Kinepedia's owner)",
-  rate: "as agreed",
+  rate: "2–3% on the Unitree R1; 5% on the G1 and other models and brands",
   tag: { kind: "param", param: "ref", id: "muni" },
 };
 

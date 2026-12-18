@@ -143,7 +143,8 @@ We link nothing on Amazon today, so nothing needs changing now. If parts pages e
 - **Built:** `grid.auction` in `src/lib/affiliate.ts` with `param` and `id` empty. Paste both once GRID says what its referral link looks like. The program text on the disclosure page names the personal tie.
 - **Used units:** records hold them in `used_prices`, apart from `prices`, so a used G1 at $29,500 never becomes the G1's price (headline, filters, "nearest in price", price history and alerts read `prices` only). Robot pages list them under Where to buy after the new listings, marked "used". A unit GRID lists as brand new goes in `prices` like any reseller.
 - **On record (2026-12-16):** G1 EDU U2 $29,500 and G1 EDU Plus U2 $34,500 (used, `unitree/g1`); R1 Air $5,500 (used) and R1 EDU Standard $14,500 (new) on `unitree/r1`. GRID's AgiBot A3 has no Kinepedia record yet.
-- **Ask GRID:** the link format and cookie length; the rate; and a URL per model that outlives a unit selling, since unit pages end with the sale.
+- **Rate (GRID, 2026-12-18):** "2-3% on R1 Unitree", "5% on the G1" "and other models & brands".
+- **Ask GRID:** the link format (we use `?ref=muni` until GRID confirms) and cookie length; and a URL per model that outlives a unit selling, since unit pages end with the sale.
 
 ## Appendix: the 2026-12-08 research
 
