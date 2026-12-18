@@ -21,6 +21,14 @@ sources:
     url: https://americas.shop.elephantrobotics.com/products/mycobot-pro-raspberry-pi
     type: vendor
     retrieved: 2026-12-16
+  shop_elephantrobotics_com_json:
+    url: https://shop.elephantrobotics.com/products/mycobot-pro-raspberry-pi.json
+    type: vendor
+    retrieved: 2026-12-18
+  americas_shop_elephantrobotics_com_json:
+    url: https://americas.shop.elephantrobotics.com/products/mycobot-pro-raspberry-pi.json
+    type: vendor
+    retrieved: 2026-12-18
 specs:
   reach_mm:
     - value: 350
@@ -69,6 +77,7 @@ prices:
     quote: $2,499.00
     seller: Elephant Robotics official shop (international store, excl. Americas)
     availability: unknown
+    config: myCobot 320 PI 2022
     note: Arm with flat base; shipping, taxes and tariffs extra.
   - amount: 2399
     currency: USD
@@ -76,7 +85,32 @@ prices:
     quote: $2,399.00 USD
     seller: Elephant Robotics official Americas store
     availability: unknown
-    note: Arm with flat base; sale price, regular $2,499.
+    config: myCobot 320 PI 2022
+    note: Arm with flat base; sale price, regular $2,499. The Americas store names it "myCobot 320 PI".
+  - amount: 3098
+    currency: USD
+    source: shop_elephantrobotics_com_json
+    quote: '"title":"White / myCobot 320 PI 2022+myGripper F100","price":"3098.00"'
+    seller: Elephant Robotics official shop (international store, excl. Americas)
+    availability: unknown
+    config: myCobot 320 PI 2022 + myGripper F100
+    note: Store variant (white; black is the same price); shipping, taxes and tariffs extra.
+  - amount: 3298
+    currency: USD
+    source: shop_elephantrobotics_com_json
+    quote: '"title":"White / myCobot 320 PI 2022+Electric Parallel Gripper","price":"3298.00"'
+    seller: Elephant Robotics official shop (international store, excl. Americas)
+    availability: unknown
+    config: myCobot 320 PI 2022 + Electric Parallel Gripper
+    note: Store variant (white; black is the same price); shipping, taxes and tariffs extra.
+  - amount: 3068
+    currency: USD
+    source: americas_shop_elephantrobotics_com_json
+    quote: '"title":"myCobot 320 PI +myGripper F100","price":"3068.00"'
+    seller: Elephant Robotics official Americas store
+    availability: unknown
+    config: myCobot 320 PI 2022 + myGripper F100
+    note: The Americas store names it "myCobot 320 PI +myGripper F100"; sale price, regular $3,098.
 documents:
   - kind: model
     title: myCobot 320 PI 2022 3D model
