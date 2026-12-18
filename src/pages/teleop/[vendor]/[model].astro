@@ -14,6 +14,7 @@ import EditLine from "../../../components/product/EditLine.astro";
 import PriceHistory from "../../../components/product/PriceHistory.astro";
 import History from "../../../components/product/History.astro";
 import Watch from "../../../components/kit/Watch.astro";
+import PageNav from "../../../components/kit/PageNav.astro";
 import Section from "../../../components/kit/Section.astro";
 import Datasheet from "../../../components/kit/Datasheet.astro";
 import Preview from "../../../components/kit/Preview.astro";
@@ -166,10 +167,7 @@ const ld = {
     <Watch slot="watch" target={`teleop:${t.id}`} label={fullName(t)} align="left" />
   </ProductTop>
 
-  <nav class="contents" aria-label={tt("On this page")}>
-    <span class="k-lbl">{tt("On this page")}</span>
-    {contents.map((c) => <a href={`#${c.id}`}>{tt(c.label)}</a>)}
-  </nav>
+  <PageNav items={contents} />
 
   {
     sellers.length > 0 && (
@@ -248,23 +246,6 @@ const ld = {
 </Base>
 
 <style>
-  .contents {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 18px;
-    margin-top: 28px;
-    padding: 8px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    font: 400 13px/24px var(--mono);
-  }
-  .contents a {
-    text-decoration: none;
-  }
-  .contents a:hover {
-    color: var(--sel);
-  }
   .drives-cards {
     margin-top: 20px;
   }

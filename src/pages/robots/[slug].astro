@@ -28,6 +28,7 @@ import EditLine from "../../components/product/EditLine.astro";
 import OnBoard from "../../components/product/OnBoard.astro";
 import BuildList from "../../components/product/BuildList.astro";
 import SupplyChain from "../../components/product/SupplyChain.astro";
+import PageNav from "../../components/kit/PageNav.astro";
 import Section from "../../components/kit/Section.astro";
 import Datasheet from "../../components/kit/Datasheet.astro";
 import VsLinks from "../../components/product/VsLinks.astro";
@@ -184,10 +185,7 @@ const robotLd = {
     <Watch slot="watch" target={`robot:${robot.slug}`} label={`${vendorName} ${robot.name}`} align="left" />
   </ProductTop>
 
-  <nav class="contents" aria-label={t("On this page")}>
-    <span class="k-lbl">{t("On this page")}</span>
-    {contents.map((c) => <a href={`#${c.id}`}>{t(c.label)}</a>)}
-  </nav>
+  <PageNav items={contents} />
 
   {
     sellers.length > 0 && (
@@ -369,24 +367,6 @@ const robotLd = {
 </Base>
 
 <style>
-  /* the jump list: a long page's sections, one line under the top */
-  .contents {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 18px;
-    margin-top: 28px;
-    padding: 8px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    font: 400 13px/24px var(--mono);
-  }
-  .contents a {
-    text-decoration: none;
-  }
-  .contents a:hover {
-    color: var(--sel);
-  }
   .inside :global(.plate .sheet) {
     height: min(80vh, 680px);
   }

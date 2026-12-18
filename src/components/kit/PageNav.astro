@@ -1,0 +1,140 @@
+---
+// PageNav: the "On this page" jump list of a long product page. It sticks to the top of the window
+// while the page scrolls, marks the section being read (an orange square, the Pilot Light accent),
+// and scrolls sideways on a phone instead of wrapping. No rules above or below: a soft shade under it
+// shows only once it is stuck over the page.
+//   <PageNav items={[{ label: "Datasheet", id: "datasheet" }, …]} />
+import { t } from "../../lib/i18n";
+
+interface Props {
+  items: { label: string; id: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="page-nav" aria-label={t("On this page")} data-page-nav>
+  <span class="k-lbl lead">{t("On this page")}</span>
+  <div class="track">
+    {
+      items.map((c) => (
+        <a href={`#${c.id}`} data-for={c.id}>
+          {t(c.label)}
+        </a>
+      ))
+    }
+  </div>
+</nav>
+
+<script>
+  for (const nav of document.querySelectorAll<HTMLElement>("[data-page-nav]")) {
+    const track = nav.querySelector<HTMLElement>(".track")!;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>("a[data-for]")];
+    const sections = links.map((a) => document.getElementById(a.dataset.for!)).filter((s): s is HTMLElement => !!s);
+    // the section being read: the last whose heading has passed under the nav
+    const mark = () => {
+      // stuck: the nav sits at the top of the window, over the page; until then nothing is marked
+      const box = nav.getBoundingClientRect();
+      const stuck = box.top <= 1;
+      nav.classList.toggle("stuck", stuck);
+      const line = box.bottom + 48;
+      let on: HTMLElement | null = null;
+      if (stuck) for (const s of sections) if (s.getBoundingClientRect().top <= line) on = s;
+      for (const a of links) {
+        const here = a.dataset.for === on?.id;
+        a.classList.toggle("on", here);
+        if (here) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+        // keep the marked link in view on a phone, scrolling the track only, never the page
+        if (here && stuck && (a.offsetLeft < track.scrollLeft || a.offsetLeft + a.offsetWidth > track.scrollLeft + track.clientWidth)) track.scrollLeft = a.offsetLeft - 10;
+      }
+    };
+    addEventListener("scroll", mark, { passive: true });
+    addEventListener("resize", mark);
+    mark();
+  }
+</script>
+
+<style>
+  .page-nav {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-top: 28px;
+    padding: 10px 0;
+    font: 400 13px/24px var(--mono);
+    background: var(--bg);
+    /* the background runs to the window's edges, the content stays in the column */
+    box-shadow: 0 0 0 100vmax var(--bg);
+    clip-path: inset(0 -100vmax -24px);
+    transition: filter 0.2s;
+  }
+  .page-nav::after {
+    content: "";
+    position: absolute;
+    left: -100vmax;
+    right: -100vmax;
+    top: 100%;
+    height: 18px;
+    background: linear-gradient(var(--bg), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .page-nav.stuck::after {
+    opacity: 1;
+  }
+  .lead {
+    flex: none;
+  }
+  .track {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .track a {
+    position: relative;
+    flex: none;
+    color: var(--label);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .track a:hover,
+  .track a.on {
+    color: var(--text);
+  }
+  .track a.on::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin-top: -2px;
+    background: var(--sel);
+  }
+  .track a:first-child.on::before {
+    left: -9px;
+  }
+  .track {
+    padding-left: 10px;
+    margin-left: -10px;
+  }
+  @media (max-width: 640px) {
+    .lead {
+      display: none;
+    }
+  }
+  /* a jump lands below the stuck nav, not under it */
+  :global(html) {
+    scroll-padding-top: 76px;
+  }
+</style>
