@@ -1,6 +1,6 @@
 // Affiliate links, added at build time and never stored in the records. Records keep the clean
 // store URL they were read from; when a store's program has approved the site and its ID is filled
-// in below, the outgoing buy link gets the program's tag, rel="sponsored" and a "paid link" label
+// in below, the outgoing buy link gets the program's tag, rel="sponsored" and an "affiliate" label
 // pointing at the disclosure page, and the store is listed there. Payment also orders the stores
 // and picks the buy button's default (highest commission first, lib/product listings), which the
 // disclosure page says; it never changes which facts or prices are shown (docs/affiliates.md has

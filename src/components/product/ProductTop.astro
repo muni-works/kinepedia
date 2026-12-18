@@ -137,7 +137,7 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
                         <span class="who">
                           {o.seller}
                           {o.config && <span class="cfg">{o.config}</span>}
-                          {o.sponsored && <span class="k-lbl tag">{t("paid link")}</span>}
+                          {o.sponsored && <span class="k-lbl tag">{t("affiliate")}</span>}
                           {o.meta && <span class="k-lbl">{o.meta}</span>}
                         </span>
                         <b>{o.price}</b>
@@ -157,14 +157,17 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
     {
       store && (store.via || more || store.sponsored) && (
         <p class="paid k-lbl">
-          {store.via && <span>{store.via}</span>}
-          {store.via && more && " · "}
-          {more && <a href="#where-to-buy">{more} ↓</a>}
-          {store.sponsored && (
-            <span class="disclose">
-              {t("Paid link: we earn a commission if you buy through it.")} <a href={DISCLOSURE}>{t("How affiliate links work here")}</a>
-            </span>
-          )}
+          {[
+            store.via && <span>{store.via}</span>,
+            more && <a href="#where-to-buy">{more} ↓</a>,
+            store.sponsored && (
+              <a class="aff" href={DISCLOSURE} title={t("How affiliate links work here")}>
+                {t("affiliate: we earn a commission")}
+              </a>
+            ),
+          ]
+            .filter(Boolean)
+            .flatMap((x, i) => (i ? [" · ", x] : [x]))}
         </p>
       )
     }
@@ -428,9 +431,9 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
   .paid a:hover {
     color: var(--sel);
   }
-  .disclose {
-    display: block;
-    margin-top: 2px;
+  .paid .aff {
+    text-decoration: none;
+    border-bottom: 1px dotted var(--label);
   }
   /* the maker's page and papers: small, quiet, a row that wraps */
   .links {

@@ -8,7 +8,7 @@ interface Props {
   title: string;
   /** an anchor, for links that jump here */
   id?: string;
-  /** sponsored: the store pays us for referrals (lib/affiliate); the row carries a "paid link" label */
+  /** sponsored: the store pays us for referrals (lib/affiliate); the row carries an "affiliate" label */
   rows: { title: string; href: string; config?: string; meta?: string; value?: string; source?: number; sponsored?: boolean }[];
   /** under a page Section of its own (Where to buy): no title bar, full width */
   bare?: boolean;
@@ -29,7 +29,7 @@ const { title, id, rows, bare = false } = Astro.props;
             {r.config && <span class="cfg">{r.config}</span>}
             {r.sponsored && (
               <a class="paid" href={DISCLOSURE} title={t("We earn a commission if you buy through this link")}>
-                {t("paid link")}
+                {t("affiliate")}
               </a>
             )}
             {r.meta && r.value && <span class="sub">{r.meta}</span>}

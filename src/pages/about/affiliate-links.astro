@@ -2,7 +2,7 @@
 // The affiliate disclosure: which stores pay us when a reader buys through a link, at what rate,
 // what payment changes (the order of stores and the buy button's default) and what it never does. The list of stores is payingStores() (lib/affiliate): the programs
 // whose ID is filled in, by the same test that tags the links, so the page and the links can't
-// disagree. Linked from the footer and from every "paid link" label.
+// disagree. Linked from the footer and from every "affiliate" label.
 import Base from "../../layouts/Base.astro";
 import PageTitle from "../../components/kit/PageTitle.astro";
 import { payingStores } from "../../lib/affiliate";
@@ -29,7 +29,7 @@ const lede = `How ${SITE.name} makes money from buy links, what that changes and
 
       <h2>How to tell</h2>
       <p>
-        Every affiliate link is labelled <b>paid link</b> right next to it, and links to this page. Links without the label earn us nothing. In the page source, affiliate links carry
+        Every affiliate link is labelled <b>affiliate</b> right next to it, and the buy button says <b>we earn a commission</b> under it, and links to this page. Links without the label earn us nothing. In the page source, affiliate links carry
         <code>rel="sponsored"</code>.
       </p>
 
@@ -75,7 +75,7 @@ const lede = `How ${SITE.name} makes money from buy links, what that changes and
         <li>Which facts a page shows. Every value comes from a source, and is the same whether or not the store pays us.</li>
         <li>The price a page leads with. It is the lowest price for a new one, from whichever store lists it.</li>
         <li>Whether a store is listed. Every store we know of stays on the page, paid or not, and a used unit is always marked used.</li>
-        <li>The label. Every link that earns us a commission says <b>paid link</b>.</li>
+        <li>The label. Every link that earns us a commission says <b>affiliate</b>.</li>
       </ul>
       <p>
         The records themselves hold the plain store address. The affiliate tag is added to the link only when the site is built, so the open data ({SITE.name}'s records under CC BY-SA)

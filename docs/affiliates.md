@@ -14,7 +14,7 @@ Research for the owner. First pass 2026-12-08; inventory, link formats and the s
 
 **Skip:** Waveshare (its terms ban sending traffic to other sellers, which a store-comparison list does), Robotics Center's paid membership, Robots International (unverifiable), Scan (1%), Mouser, Digi-Key, Adafruit and Pololu (no programs).
 
-**What's built:** `src/lib/affiliate.ts` now lists every program above with its link format and an **empty ID**. Nothing on the site changes until an ID is pasted in: the build with empty IDs is byte-identical to main's (all 745 pages, `diff -rq`). With an ID filled in, that store's buy links get the tag, `rel="sponsored noopener"`, the "paid link" label, and a row on `/about/affiliate-links/` (checked with dummy IDs for each link format).
+**What's built:** `src/lib/affiliate.ts` now lists every program above with its link format and an **empty ID**. Nothing on the site changes until an ID is pasted in: the build with empty IDs is byte-identical to main's (all 745 pages, `diff -rq`). With an ID filled in, that store's buy links get the tag, `rel="sponsored noopener"`, the "affiliate" label, and a row on `/about/affiliate-links/` (checked with dummy IDs for each link format).
 
 ---
 
@@ -90,7 +90,7 @@ To redo the count: the script is short (walk `data/**/*.yaml`, take `sources[p.s
 
 ## 3. Sign-up checklist for the owner
 
-You sign up yourself; nothing here was submitted. The site has been live at kinepedia.com since 2026-12-10, with the disclosure page at `/about/affiliate-links/`, a "paid link" label beside every affiliate link and `rel="sponsored"`: give reviewers that page's URL. Programs review by hand, so a few weeks of pages and some traffic help.
+You sign up yourself; nothing here was submitted. The site has been live at kinepedia.com since 2026-12-10, with the disclosure page at `/about/affiliate-links/`, an "affiliate" label beside every affiliate link (and "affiliate: we earn a commission" under the buy button) and `rel="sponsored"`: give reviewers that page's URL. Programs review by hand, so a few weeks of pages and some traffic help.
 
 1. [ ] **OpenELAB:** apply at [openelab.io/pages/affiliate-program](https://openelab.io/pages/affiliate-program) (goes to UpPromote). Ask the cookie length and payout method. After approval, copy your referral link and check it ends `?sca_ref=<code>`; paste `<code>` into `openelab`'s `tag.id`. Our OpenELAB links go to both openelab.io and openelab.com, which share one config entry: ask whether one code tracks on both, and if not, give `openelab.com` its own entry (or remove it) so its links aren't labelled paid while earning nothing.
 2. [ ] **Seeed Studio:** sign in to a Seeed account and join the affiliate program from account settings ([program page](https://www.seeedstudio.com/blog/affiliate-program/)). Ask whether 3% applies to third-party items (Damiao, RobStride, Jetson). From a tracking link in the dashboard, read the parameter name and your code: put them in `seeed`'s `tag.param` and `tag.id`.
@@ -101,7 +101,7 @@ You sign up yourself; nothing here was submitted. The site has been live at kine
 7. [ ] Optional: **DFRobot** ([dfrobot.com/affiliates](https://www.dfrobot.com/affiliates)) and **SparkFun** ([sparkfun.com/affiliate-program](https://www.sparkfun.com/affiliate-program)): one part each; fill `param` and `id` from the dashboard.
 8. [ ] Optional: **OzRobotics** is invite-only: ask for an invite. Fill `param` and `id` from its Link Generator.
 9. [ ] Later, only if parts pages link Amazon: **Amazon Associates**. Read §5 first.
-10. [ ] After pasting any ID: run `npm run build`, open a product page for that store and check the buy link carries the tag, the "paid link" label shows, and the store appears on `/about/affiliate-links/`. Then click through once to see the program's dashboard count it.
+10. [ ] After pasting any ID: run `npm run build`, open a product page for that store and check the buy link carries the tag, the "affiliate" label shows, and the store appears on `/about/affiliate-links/`. Then click through once to see the program's dashboard count it.
 
 ## 4. Where each ID goes
 
