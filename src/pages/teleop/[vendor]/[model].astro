@@ -7,6 +7,7 @@ import Base from "../../../layouts/Base.astro";
 import ProductTop from "../../../components/product/ProductTop.astro";
 import Gallery from "../../../components/product/Gallery.astro";
 import { DISCLOSURE } from "../../../lib/affiliate";
+import StoreGrid from "../../../components/product/StoreGrid.astro";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
 import Sources from "../../../components/product/Sources.astro";
 import EditLine from "../../../components/product/EditLine.astro";
@@ -19,7 +20,7 @@ import Preview from "../../../components/kit/Preview.astro";
 import GuidesAbout from "../../../components/learn/GuidesAbout.astro";
 import Papers from "../../../components/product/Papers.astro";
 import { datasheet, sourceNumbers } from "../../../lib/kit";
-import { listings, priceBlock, priceOptions, robotDownloads, robotLinks, sourceList, storeLink, STOCK, termFor } from "../../../lib/product";
+import { allListings, listings, priceBlock, priceOptions, robotDownloads, robotLinks, sourceList, storeLink, STOCK, termFor } from "../../../lib/product";
 import { money } from "../../../lib/price";
 import { robotPhoto } from "../../../lib/robot-photos";
 import { allPreviews } from "../../../lib/card";
@@ -174,7 +175,7 @@ const ld = {
     sellers.length > 0 && (
       <>
         <Section title="Where to buy" id="where-to-buy" note="stores that pay us first" link={{ label: "How affiliate links work", href: DISCLOSURE }} />
-        <LinkPanel title="Where to buy" rows={sellers} bare />
+        <StoreGrid rows={allListings(t)} />
       </>
     )
   }

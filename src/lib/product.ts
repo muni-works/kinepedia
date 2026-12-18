@@ -89,7 +89,7 @@ export const storeLink = (rec: Priced & { id?: string }, vendor: string): Store 
     sponsored: l.sponsored,
     used: l.used,
   }));
-  return { label: label(best), href: best.url, price: money(best.amount, best.currency), sponsored: best.sponsored, via: [best.config, best.used && t("used"), best.newFrom && t("new from {price}", { price: best.newFrom }), best.kind !== "maker store" && t(best.kind)].filter(Boolean).join(" · ") || undefined, others: all.length - 1, options };
+  return { label: label(best), href: best.url, price: money(best.amount, best.currency), sponsored: best.sponsored, via: [best.config, best.used && t("used"), best.newFrom && t("new from {price}", { price: best.newFrom }), best.kind !== "maker store" && t(best.kind)].filter(Boolean).join(" · ") || undefined, others: all.length - 1, options, rows: all };
 };
 
 /** quick links beside the buy button: the maker's page for it, then its papers */
@@ -156,6 +156,8 @@ const newFrom = (rec: Priced, u: Price): string | undefined => {
   const same = (rec.prices ?? []).filter((p) => p.config === u.config && p.currency === u.currency);
   return same.length ? money(Math.min(...same.map((p) => p.amount)), u.currency) : undefined;
 };
+
+export type Listing = ReturnType<typeof listings>[number];
 
 /** new and used listings together, in listings' order */
 export const allListings = (rec: Priced & { id?: string }) => [...listings(rec), ...listings(rec, { used: true })].sort(byListing);

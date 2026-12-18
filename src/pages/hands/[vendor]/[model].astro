@@ -13,11 +13,12 @@ import { lowestPrice, lowestUsd, money } from "../../../lib/price";
 import { roundText } from "../../../lib/round";
 import { AVAILABILITY_LABEL } from "../../../lib/robots";
 import { datasheet, sourceNumbers, type Row, type SheetGroup } from "../../../lib/kit";
-import { listings, priceBlock, robotDownloads, robotLinks, sourceList, storeLink, STOCK, termFor } from "../../../lib/product";
+import { allListings, listings, priceBlock, robotDownloads, robotLinks, sourceList, storeLink, STOCK, termFor } from "../../../lib/product";
 import { handPhoto } from "../../../lib/hand-photos";
 import ProductTop from "../../../components/product/ProductTop.astro";
 import Gallery from "../../../components/product/Gallery.astro";
 import { DISCLOSURE } from "../../../lib/affiliate";
+import StoreGrid from "../../../components/product/StoreGrid.astro";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
 import Sources from "../../../components/product/Sources.astro";
 import EditLine from "../../../components/product/EditLine.astro";
@@ -175,7 +176,7 @@ const productLd = {
     sellers.length > 0 && (
       <>
         <Section title="Where to buy" id="where-to-buy" note="stores that pay us first" link={{ label: "How affiliate links work", href: DISCLOSURE }} />
-        <LinkPanel title="Where to buy" rows={sellers} bare />
+        <StoreGrid rows={allListings(h)} />
       </>
     )
   }

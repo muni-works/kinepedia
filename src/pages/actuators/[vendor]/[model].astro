@@ -14,11 +14,12 @@ import { tagsOf } from "../../../lib/tags";
 import { lowestPrice, money } from "../../../lib/price";
 import { roundText } from "../../../lib/round";
 import { datasheet, type Row } from "../../../lib/kit";
-import { actuatorDownloads, actuatorLinks, actuatorExtras, actuatorVersions, closestInDensity, densityRank, termFor, usedIn, listings, priceBlock, sourceList, storeLink, STOCK } from "../../../lib/product";
+import { allListings, actuatorDownloads, actuatorLinks, actuatorExtras, actuatorVersions, closestInDensity, densityRank, termFor, usedIn, listings, priceBlock, sourceList, storeLink, STOCK } from "../../../lib/product";
 import ProductTop from "../../../components/product/ProductTop.astro";
 import Watch from "../../../components/kit/Watch.astro";
 import Gallery from "../../../components/product/Gallery.astro";
 import { DISCLOSURE } from "../../../lib/affiliate";
+import StoreGrid from "../../../components/product/StoreGrid.astro";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
 import PriceHistory from "../../../components/product/PriceHistory.astro";
 import Sources from "../../../components/product/Sources.astro";
@@ -156,7 +157,7 @@ const path = `data/actuators/${a.id}.yaml`;
     sellers.length > 0 && (
       <>
         <Section title="Where to buy" id="where-to-buy" note="stores that pay us first" link={{ label: "How affiliate links work", href: DISCLOSURE }} />
-        <LinkPanel title="Where to buy" rows={sellers} bare />
+        <StoreGrid rows={allListings(a)} />
       </>
     )
   }
