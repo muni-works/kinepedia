@@ -21,6 +21,10 @@ sources:
     url: https://americas.shop.elephantrobotics.com/products/mycobot-280-pi-worlds-smallest-and-lightest-six-axis-collaborative-robot
     type: vendor
     retrieved: 2026-12-16
+  shop_elephantrobotics_com_json:
+    url: https://shop.elephantrobotics.com/products/mycobot-pi-worlds-smallest-and-lightest-six-axis-collaborative-robot.json
+    type: vendor
+    retrieved: 2026-12-18
 specs:
   reach_mm:
     - value: 280
@@ -69,6 +73,7 @@ prices:
     quote: $799.00
     seller: Elephant Robotics official shop (international store, excl. Americas)
     availability: unknown
+    config: myCobot 280 PI 2023
     note: Package "myCobot 280 PI 2023" (arm only; base/gripper bundles are separate variants). "+ Shipping and any applicable taxes and tarrifs."
   - amount: 759
     currency: USD
@@ -76,7 +81,40 @@ prices:
     quote: $759.00 USD
     seller: Elephant Robotics official Americas store
     availability: unknown
-    note: Sale price; regular $799.
+    config: myCobot 280 PI 2023
+    note: Sale price; regular $799. Americas store variant "myCobot 280 PI 2023" (arm only).
+  - amount: 858
+    currency: USD
+    source: shop_elephantrobotics_com_json
+    quote: '"title":"myCobot 280 PI 2023+Flat Base","price":"858.00"'
+    seller: Elephant Robotics official shop (international store, excl. Americas)
+    availability: unknown
+    config: myCobot 280 PI 2023 + Flat Base
+    note: Store variant; shipping, taxes and tariffs extra.
+  - amount: 978
+    currency: USD
+    source: shop_elephantrobotics_com_json
+    quote: '"title":"mycobot 280 PI 2023+Flat Base+Adaptive Gripper","price":"978.00"'
+    seller: Elephant Robotics official shop (international store, excl. Americas)
+    availability: unknown
+    config: myCobot 280 PI 2023 + Flat Base + Adaptive Gripper
+    note: Store variant; shipping, taxes and tariffs extra.
+  - amount: 1298
+    currency: USD
+    source: shop_elephantrobotics_com_json
+    quote: '"title":"mycobot 280 PI 2023+AI Kit 2023","price":"1298.00"'
+    seller: Elephant Robotics official shop (international store, excl. Americas)
+    availability: unknown
+    config: myCobot 280 PI 2023 + AI Kit 2023
+    note: Store variant; shipping, taxes and tariffs extra.
+  - amount: 1517
+    currency: USD
+    source: shop_elephantrobotics_com_json
+    quote: '"title":"myCobot 280 PI 2023 All-in-one Suite","price":"1517.00"'
+    seller: Elephant Robotics official shop (international store, excl. Americas)
+    availability: unknown
+    config: myCobot 280 PI 2023 All-in-one Suite
+    note: Store variant; shipping, taxes and tariffs extra.
 documents:
   - kind: model
     title: myCobot 280 PI 3D model (STEP)

@@ -25,6 +25,18 @@ sources:
     url: https://www.limxdynamics.com/en/products/oli
     type: vendor
     retrieved: 2026-12-07
+  aifitlab_com:
+    url: https://aifitlab.com/products/limx-oli-humanoid-robot.json
+    type: reseller
+    retrieved: 2026-12-18
+  funduinoshop_com:
+    url: https://funduinoshop.com/en/products/limx-dynamics-oli-edu
+    type: reseller
+    retrieved: 2026-12-18
+  maverickdrone_com:
+    url: https://www.maverickdrone.com/products/limx-oli-full-size-general-purpose-humanoid-robot.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1650
@@ -93,6 +105,28 @@ prices:
     seller: Knoxlabs
     availability: in_stock
     note: Knoxlabs reseller listing 'LimX Oli Full-Size Humanoid Robot'; edition not stated in the price row
+  - amount: 64000
+    currency: USD
+    source: aifitlab_com
+    quote: '"title":"Oli EDU","price":"64000.00"'
+    seller: AIFitLab
+    availability: backorder
+    note: 'Oli EDU variant of the "LimX Oli Humanoid Robot" listing (which also offers Oli Lite and Oli Super); product page says backordered.'
+  - amount: 84999
+    currency: EUR
+    source: funduinoshop_com
+    quote: LimX Dynamics Oli EDU humanoid robot 165 cm 31 degrees of freedom 84,999.00 incl. VAT
+    seller: Funduino
+    availability: unknown
+    note: 'Incl. VAT, plus shipping; "available to order, with you in 21 working days".'
+used_prices:
+  - amount: 72000
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"Default Title","price":"72000.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    note: 'Open-box unit: listing "LimX Oli EDU Full-Size General-Purpose Humanoid Robot (Open Box)"; the page asks buyers to request a quote for configuration and lead time.'
 chips:
   - part: chips/rk3588
     label: RK3588

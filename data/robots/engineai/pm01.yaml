@@ -29,6 +29,10 @@ sources:
     url: https://github.com/engineai-robotics/engineai_robotics_chat/blob/01063c79a335c79aa551f8579a97f6c72de44685/data/knowledge_text.txt
     type: vendor
     retrieved: 2026-12-07
+  maverickdrone_com:
+    url: https://www.maverickdrone.com/products/engineai-pm01-edu-bipedal-robot.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1400
@@ -86,6 +90,13 @@ prices:
     seller: aifitlab.com (reseller)
     availability: backorder
     note: Education Edition; listing says it is backordered
+  - amount: 43000
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"Default Title","price":"43000.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    note: 'Listing "EngineAI PM01 EDU Bipedal Robot".'
 chips:
   - part: chips/cpu
     label: 8 CORE High Performance CPU

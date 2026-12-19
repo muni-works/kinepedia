@@ -53,6 +53,22 @@ sources:
     type: vendor
     retrieved: 2026-12-07
     page: https://github.com/unitreerobotics/xr_teleoperate
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/unitree-h2
+    type: reseller
+    retrieved: 2026-12-18
+  roboticscenter_ai_edu:
+    url: https://www.roboticscenter.ai/store/product/unitree-h2-edu
+    type: reseller
+    retrieved: 2026-12-18
+  robotsusa_com:
+    url: https://www.robotsusa.com/Unitree-H2-Humanoid-Robot.htm
+    type: reseller
+    retrieved: 2026-12-18
+  robotsusa_com_edu:
+    url: https://www.robotsusa.com/Unitree-H2-EDU-Humanoid-Robot.htm
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1820
@@ -112,7 +128,40 @@ prices:
     quote: Model Price（Tax and Shipping cost excluded） H2 $29,900 H2 EDU Contact Sales
     seller: Unitree (vendor page)
     availability: unknown
+    config: H2
     note: H2 base; also listed in shop.unitree.com at 29900.00 but marked unavailable ("available":false); EDU is Contact Sales
+  - amount: 40800
+    currency: USD
+    source: roboticscenter_ai
+    quote: Unitree H2 Basic Humanoid Robot $40,800.00 Backorder
+    seller: Robotics Center (roboticscenter.ai)
+    availability: backorder
+    config: H2
+    note: 'The store calls it "H2 Basic"; Unitree''s name is H2. Shipping estimated separately.'
+  - amount: 37500
+    currency: USD
+    source: robotsusa_com
+    quote: 'SKU: Unitree-H2 $39,900.00 $37,500.00'
+    seller: Robots USA (robotsusa.com)
+    availability: in_stock
+    config: H2
+    note: Sale price, down from $39,900; usually ships in 7-14 business days; free shipping.
+  - amount: 68800
+    currency: USD
+    source: roboticscenter_ai_edu
+    quote: Unitree H2 EDU Standard $68,800.00 Backorder
+    seller: Robotics Center (roboticscenter.ai)
+    availability: backorder
+    config: H2 EDU
+    note: 'The store calls it "H2 EDU Standard": ships without dexterous hands (sold separately). Unitree lists H2 EDU as Contact Sales. Shipping estimated separately.'
+  - amount: 67995
+    currency: USD
+    source: robotsusa_com_edu
+    quote: 'SKU: Unitree-H2-EDU $68,900.00 $67,995.00'
+    seller: Robots USA (robotsusa.com)
+    availability: in_stock
+    config: H2 EDU
+    note: Sale price, down from $68,900; usually ships in 7-14 business days; free shipping.
 chips:
   - part: chips/ai-compute-module
     label: 2070 TFLOPs (Sparse FP4) chip

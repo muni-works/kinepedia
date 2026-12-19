@@ -29,6 +29,26 @@ sources:
     url: https://docs.booster.tech/docs/developer-guide/open-source/booster-train/
     type: vendor
     retrieved: 2026-12-07
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/booster-k1
+    type: reseller
+    retrieved: 2026-12-18
+  maverickdrone_com:
+    url: https://www.maverickdrone.com/products/booster-k1-humanoid-robot.json
+    type: reseller
+    retrieved: 2026-12-18
+  funduinoshop_com:
+    url: https://funduinoshop.com/en/products/booster-robotics-k1-geek-humanoid-robot-90-cm-48-tops
+    type: reseller
+    retrieved: 2026-12-18
+  funduinoshop_com_2:
+    url: https://funduinoshop.com/en/products/booster-robotics-k1-basic-edu-117-tops
+    type: reseller
+    retrieved: 2026-12-18
+  funduinoshop_com_3:
+    url: https://funduinoshop.com/en/products/booster-robotics-k1-pro-agx-orin-200-tops
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 950
@@ -81,7 +101,89 @@ prices:
     quote: Booster K1 humanoid robot Booster Robotics | A-000000-07707 From €9,000.00 VAT incl. €7,500.00 VAT excl.
     seller: Generation Robots
     availability: in_stock
+    config: Geek
     note: "'From' price (Geek version), VAT incl.; €7,500.00 VAT excl."
+  - amount: 11998
+    currency: USD
+    source: roboticscenter_ai
+    quote: K1 Geek $11,998.00
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: Geek
+  - amount: 19998
+    currency: USD
+    source: roboticscenter_ai
+    quote: K1 EDU $19,998.00
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: EDU
+  - amount: 26998
+    currency: USD
+    source: roboticscenter_ai
+    quote: K1 Pro $26,998.00
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: Pro
+  - amount: 15398
+    currency: USD
+    source: roboticscenter_ai
+    quote: K1 Geek Upgrade Package $15,398.00
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: Geek Upgrade Package
+  - amount: 11999
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"K1 Geek with Qualcomm QCS 8550","price":"11999.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    config: Geek
+  - amount: 14999
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"K1 EDU with NVIDIA Jetson Orin NX 8 GB","price":"14999.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    config: EDU
+  - amount: 18999
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"K1 Pro with NVIDIA Jetson AGX Orin 32 GB","price":"18999.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    config: Pro
+  - amount: 14999
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"K1 Geek Upgrade Package with Qualcomm QCS 8550","price":"14999.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    config: Geek Upgrade Package
+    note: Geek with a hard case and 12-month warranty, per the listing.
+  - amount: 11999
+    currency: EUR
+    source: funduinoshop_com
+    quote: Booster Robotics K1 Geek humanoid robot 90 cm 48 TOPS 11,999.00 incl. VAT
+    seller: Funduino
+    availability: unknown
+    config: Geek
+    note: 'Incl. VAT, plus shipping; "available to order, with you in 4-7 working days".'
+  - amount: 16128
+    currency: EUR
+    source: funduinoshop_com_2
+    quote: Booster Robotics K1 Basic EDU humanoid robot 90 cm 117 TOPS 16,128.00 incl. VAT
+    seller: Funduino
+    availability: unknown
+    config: EDU
+    note: 'Store calls it "K1 Basic EDU" (117 TOPS); incl. VAT, plus shipping; "with you in 4-7 working days".'
+  - amount: 17899.99
+    currency: EUR
+    source: funduinoshop_com_3
+    quote: Booster Robotics K1 Pro humanoid robot 90 cm 200 TOPS 17,899.99 incl. VAT
+    seller: Funduino
+    availability: unknown
+    config: Pro
+    note: 'Incl. VAT, plus shipping; "with you in 4-7 working days".'
 chips:
   - part: chips/cpu
     label: High-performance ARM Processor

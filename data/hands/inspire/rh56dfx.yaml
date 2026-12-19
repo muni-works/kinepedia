@@ -27,6 +27,10 @@ sources:
     url: https://inspire-robots.store/products/the-dexterous-hands-rh56dfx-series.json
     type: reseller
     retrieved: 2026-12-10
+  usrobotstore_com:
+    url: https://www.usrobotstore.com/products/inspire-robots-rh56dfx-5-finger-robotic-dexterous-hand.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   dof:
     - value: 12
@@ -147,6 +151,7 @@ prices:
     seller: inspire-robots.store
     availability: in_stock
     note: one hand, without wrist; same price for right hand (RH56DFX-2R+WH2)
+    config: Without wrist
   - amount: 24399.99
     currency: USD
     source: inspire_robots_store_2
@@ -156,6 +161,31 @@ prices:
     availability: in_stock
     includes: wrist module
     note: one hand with wrist (6+2 DOF version)
+    config: With wrist
+  - amount: 5600
+    currency: USD
+    source: usrobotstore_com
+    quote: '"title":"Left Hand \/ RS485","price":"5600.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: Without wrist
+    note: 'One hand, left or right, RS485 or CAN at the same price; listed as ''RH56DFX/RH56DFQ'''
+  - amount: 6800
+    currency: USD
+    source: usrobotstore_com
+    quote: '"title":"Left Hand with Wrist \/ RS485","price":"6800.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: With wrist
+    note: 'One hand with wrist, left or right, RS485 or CAN at the same price; listed as ''RH56DFX/RH56DFQ'''
+  - amount: 10800
+    currency: USD
+    source: usrobotstore_com
+    quote: '"title":"Left & Right Hand \/ RS485","price":"10800.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: 'Without wrist, pair'
+    note: Left + right pair, without wrist
 actuators:
   - label: linear servo actuators
     where: fingers

@@ -17,6 +17,18 @@ sources:
     url: https://www.robotshop.com/products/dobot-mg400-robotic-arm
     type: reseller
     retrieved: 2026-12-16
+  top3dshop_com:
+    url: https://top3dshop.com/product/dobot-mg400-robotic-arm
+    type: reseller
+    retrieved: 2026-12-18
+  aifitlab_com:
+    url: https://aifitlab.com/products/dobot-mg400-collaborative-robot.json
+    type: reseller
+    retrieved: 2026-12-18
+  pololu_com:
+    url: https://www.pololu.com/product/5400
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   reach_mm:
     - value: 440
@@ -64,4 +76,23 @@ prices:
     quote: "Price: 3780.00 USD"
     seller: RobotShop (US)
     availability: in_stock
+  - amount: 3780
+    currency: USD
+    source: top3dshop_com
+    quote: Price $3,780.00 View add-ons
+    seller: Top3DShop
+    availability: backorder
+    note: Lead time 2-3 weeks; comes with suction cup, power adapter, accessories and quick start guide.
+  - amount: 3700
+    currency: USD
+    source: aifitlab_com
+    quote: '"title":"MG400","price":"3700.00"'
+    seller: AIFitLab
+    availability: unknown
+  - amount: 3495
+    currency: USD
+    source: pololu_com
+    quote: 'Price break Unit price (US$) 1 3,495.00 Quantity: Backorders allowed'
+    seller: Pololu
+    availability: backorder
 notes: Four-axis desktop arm.

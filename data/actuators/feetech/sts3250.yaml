@@ -30,6 +30,10 @@ sources:
     url: https://www.feetechrc.com/562636.html
     type: vendor
     retrieved: 2026-12-15
+  aifitlab_com_json:
+    url: https://aifitlab.com/products/feetech-sts3250-servo-motor.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   voltage_min_v:
     - value: 6
@@ -220,4 +224,14 @@ prices:
       Regular price
       $97.00
     note: AIFITLAB listing, version 'ST-3250-C001 Motor (With Bracket)', servo only; the listing's ST-3250-C002 (without bracket) is $88.00; seen 2026-12-10
+    config: ST-3250-C001 (with bracket)
+  - amount: 88
+    currency: USD
+    source: aifitlab_com_json
+    quote: '"title":"ST-3250-C002 Motor (Without Bracket)","price":"88.00"'
+    seller: AIFITLAB
+    availability: in_stock
+    config: ST-3250-C002 (without bracket)
+    includes: Servo only, no bracket
+    note: Shopify product data (available=true). C001 and C002 are the same servo sold with and without the mounting bracket.
 notes: "Quotes are whitespace-normalised innerText (table cells joined). Vendor page read via Internet Archive snapshot (live feetechrc.com failed DNS resolution from both WebFetch and the browser pane this session); source_type 'vendor' refers to the vendor's own content, url is the archive snapshot actually read. Snapshot dated 2025-02-11 (most recent available via /web/2026/ redirect). The '0°' rocker phantom (horn free play) is the closest thing to a backlash figure; it is not labelled backlash. Gear ratio not published on page. Vendor spec PDF (not opened): https://www.feetechrc.com/Data/feetechrc/upload/file/20240120/6384135881578380868917773.pdf (STS3250-C001规格书--20240116.pdf)."

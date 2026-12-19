@@ -25,6 +25,14 @@ sources:
     url: https://www.limxdynamics.com/en/documents/888809298023550976
     type: vendor
     retrieved: 2026-12-07
+  funduinoshop_com:
+    url: https://funduinoshop.com/en/products/limx-dynamics-luna
+    type: reseller
+    retrieved: 2026-12-18
+  maverickdrone_com:
+    url: https://www.maverickdrone.com/products/limx-luna-full-size-interactive-humanoid-robot.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1600
@@ -89,6 +97,20 @@ prices:
     seller: Knoxlabs
     availability: in_stock
     note: Knoxlabs reseller listing 'LimX Luna Interactive Humanoid Robot'
+  - amount: 76000
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"Default Title","price":"76000.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    note: 'Listing "LimX Luna Full-Size Interactive Humanoid Robot".'
+  - amount: 92900
+    currency: EUR
+    source: funduinoshop_com
+    quote: LimX Dynamics Luna humanoid robot 160 cm 27 degrees of freedom 92,900.00 incl. VAT
+    seller: Funduino
+    availability: unknown
+    note: 'Incl. VAT, plus shipping; "available to order, with you in 21 working days".'
 chips:
   - part: chips/rk3588
     label: RK3588

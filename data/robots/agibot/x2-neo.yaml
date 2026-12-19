@@ -21,6 +21,18 @@ sources:
     url: https://store.agibot.com/products/x2.json
     type: vendor
     retrieved: 2026-12-10
+  maverickdrone_com:
+    url: https://www.maverickdrone.com/products/agibot-x2-series-fully-intelligent-agile-humanoid-robot.json
+    type: reseller
+    retrieved: 2026-12-18
+  openelab_io:
+    url: https://openelab.io/products/agibot-x2-humanoid-ai-robot
+    type: reseller
+    retrieved: 2026-12-18
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/agibot-x2
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1310
@@ -96,6 +108,27 @@ prices:
     seller: AGIBOT Store (store.agibot.com)
     availability: in_stock
     note: Shopify store currency USD
+  - amount: 29999
+    currency: USD
+    source: roboticscenter_ai
+    quote: X2 Neo $29,999.00
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    note: X2 Neo option of the AGIBOT X2 listing; page shows In stock; shipping calculated at checkout.
+  - amount: 42199
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"X2 Neo","price":"42199.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    note: 'X2 Neo variant of the "AGIBOT X2 Series" listing.'
+  - amount: 34498.85
+    currency: EUR
+    source: openelab_io
+    quote: sku agibot-x2 regular price 34.498,85
+    seller: OpenELAB
+    availability: unknown
+    note: 'Incl. VAT; listing "AGIBOT X2 Neo 30 DOF Humanoid Robot", ships from China within 5-10 working days.'
 actuators:
   - label: PowerFlow motors
     where: whole-body joints

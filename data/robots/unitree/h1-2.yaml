@@ -21,6 +21,14 @@ sources:
     url: https://stemfinity.com/products/unitree-h1-2-robotic-humanoid.js
     type: reseller
     retrieved: 2026-12-16
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/unitree-h1-2
+    type: reseller
+    retrieved: 2026-12-18
+  robotsusa_com:
+    url: https://www.robotsusa.com/Unitree-H1-2-Universal-Humanoid-Robot.htm
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1780
@@ -90,6 +98,20 @@ prices:
     seller: Stemfinity
     availability: in_stock
     note: reseller; Shopify price in cents (14501250 = $145,012.50)
+  - amount: 128800
+    currency: USD
+    source: roboticscenter_ai
+    quote: Unitree H1-2 $128,800.00 Backorder
+    seller: Robotics Center (roboticscenter.ai)
+    availability: backorder
+    note: Shipping estimated separately.
+  - amount: 122455
+    currency: USD
+    source: robotsusa_com
+    quote: 'SKU: Unitree-H1-2 $122,455.00'
+    seller: Robots USA (robotsusa.com)
+    availability: unknown
+    note: '"Subject to availability".'
 sensors:
   - part: sensors/realsense-d435i
     label: Intel RealSense depth camera D435i

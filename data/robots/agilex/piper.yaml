@@ -21,6 +21,10 @@ sources:
     url: https://global.agilex.ai/products/piper-6-dof-robotic-arm.json
     type: vendor
     retrieved: 2026-12-10
+  aifitlab_com:
+    url: https://aifitlab.com/products/agilex-piper-robotic-arm.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   mass_kg:
     - value: 4.2
@@ -72,6 +76,22 @@ prices:
     quote: '"title":"Default Title","price":"1999.00"'
     seller: AgileX Robotics
     note: AgileX's own Shopify listing for PiPER (store currency USD; its product image reads 1999 USD excluding shipping and tax). The AgileX site's privacy policy says it does not offer online checkout, so this is a list price, not an order page.
+  - amount: 1999
+    currency: USD
+    source: aifitlab_com
+    quote: '"title":"PiPER / ONLY Arm","price":"1999.00"'
+    seller: AIFitLab
+    availability: backorder
+    config: Arm only
+    note: Store variant "PiPER / ONLY Arm"; gripper ($250) and teach pendant ($250) sold separately.
+  - amount: 2584
+    currency: USD
+    source: aifitlab_com
+    quote: '"title":"PiPER / Include All","price":"2584.00"'
+    seller: AIFitLab
+    availability: unknown
+    config: Include All
+    note: Store variant "PiPER / Include All", the arm with AIFitLab's accessory set (flange, camera parts, desktop mount, binocular camera, teach pendant, gripper).
 documents:
   - kind: manual
     title: PiPER Product User Manual

@@ -21,6 +21,26 @@ sources:
     url: https://shop.unitree.com/products/unitree-go2.json
     type: vendor
     retrieved: 2026-12-10
+  top3dshop_com:
+    url: https://top3dshop.com/product/unitree-robotics-go2-pro
+    type: reseller
+    retrieved: 2026-12-18
+  scan_co_uk:
+    url: https://www.scan.co.uk/products/unitree-go2-pro
+    type: reseller
+    retrieved: 2026-12-18
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/unitree-go2
+    type: reseller
+    retrieved: 2026-12-18
+  robotsusa_com:
+    url: https://www.robotsusa.com/Unitree-Go2-PRO-Robot-Dog.htm
+    type: reseller
+    retrieved: 2026-12-18
+  stemfinity_com:
+    url: https://stemfinity.com/products/unitree-go2-pro-ai-quadruped-robot-dog.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 400
@@ -91,6 +111,7 @@ prices:
     quote: '"title":"Go2 Pro（without controller）","price":"2800.00"'
     seller: Unitree official store (shop.unitree.com)
     availability: in_stock
+    config: without controller
     note: without controller; Shopify reports available=true
   - amount: 3050
     currency: USD
@@ -98,13 +119,53 @@ prices:
     quote: '"title":"Go2 Pro（with controller）","price":"3050.00"'
     seller: Unitree official store (shop.unitree.com)
     availability: in_stock
+    config: with controller
     note: with controller
   - amount: 2800
     currency: USD
     source: unitree_com
     quote: Price（Tax and freight excluded） $1600 $2800 $4500
     seller: Unitree (vendor page)
-    note: Pro column (second); tax and freight excluded
+    config: without controller
+    note: Pro column (second); tax and freight excluded. Same price as the store's Go2 Pro (without controller).
+  - amount: 3706
+    currency: USD
+    source: top3dshop_com
+    quote: 'This robot comes with: battery, battery charger, power adaptor, user manual Price $3,706.00'
+    seller: Top3DShop
+    availability: in_stock
+    config: without controller
+    note: Box contents list no remote controller (the spec table marks it optional); lead time 3-7 business days.
+  - amount: 2999.99
+    currency: GBP
+    source: scan_co_uk
+    quote: Unitree Go2 Pro Quadruped Robotic Dog with Controller Bundle ... Was £3,119.99 £2,999.99 Add To Basket
+    seller: Scan Computers
+    availability: in_stock
+    config: with controller
+    note: Controller bundle; sale price, was £3,119.99; page shows low stock.
+  - amount: 3790
+    currency: USD
+    source: roboticscenter_ai
+    quote: Unitree Go2 Robot Dog $3,790.00 In stock
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: without controller
+    note: 'Listed as "Unitree Go2 Robot Dog", not named Pro; filed as Pro because its spec list has the 8-core CPU and 4G module with GPS, and says "remote controller optional". Shipping estimated separately.'
+  - amount: 3790
+    currency: USD
+    source: robotsusa_com
+    quote: 'SKU: Unitree-Go2-Pro $3,790.00'
+    seller: Robots USA (robotsusa.com)
+    availability: unknown
+    note: 'Page does not say whether the remote controller is included, so no configuration is set; "subject to availability".'
+  - amount: 4488.75
+    currency: USD
+    source: stemfinity_com
+    quote: '"title":"Default Title","price":"4488.75"'
+    seller: STEMfinity
+    availability: in_stock
+    note: Unitree Go2 Pro AI Quadruped Robot Dog (SKU UNI-RS_GO2_PRO); page does not say whether the remote controller is included, so no configuration is set.
 documents:
   - kind: model
     title: go2_description.urdf

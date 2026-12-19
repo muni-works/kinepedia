@@ -17,6 +17,10 @@ sources:
     url: https://robotis.us/koch-v1-1-low-cost-robot-arm-follower/
     type: reseller
     retrieved: 2026-12-15
+  robotis_us_json:
+    url: https://www.robotis.us/products/koch-v1-1-low-cost-robot-arm-follower.json
+    type: reseller
+    retrieved: 2026-12-18
 specs: {}
 prices:
   - amount: 212.92
@@ -25,8 +29,18 @@ prices:
     quote: "Koch v1.1 Low-Cost Robot Arm: Follower Regular price $212.92"
     seller: ROBOTIS America
     availability: out_of_stock
+    config: No 3D Printed Parts
     includes: "Koch v1.1 Follower bundle (SKU INC-312): Dynamixel servos, OpenRB-150, frames; 3D-printed parts optional (+$40); leader not included"
     note: "ROBOTIS's official Koch v1.1 parts bundle, not assembled; page says third-party components and 3D-printed parts listed on the project site are not included. Page shows 'Sold out', 'Expected ship date: Q1 2026', lead time ~2 months."
+  - amount: 252.92
+    currency: USD
+    source: robotis_us_json
+    quote: '"title":"[3D Printed Parts] Koch Follower ($40) Lead Time 3-4 Business Days","price":"252.92"'
+    seller: ROBOTIS America
+    availability: out_of_stock
+    config: 3D Printed Parts
+    includes: Koch v1.1 Follower bundle (SKU INC-312) plus the follower's 3D-printed parts (+$40); leader not included
+    note: Shopify product data reports this option as not available; the store names the options 'No 3D Printed Parts' and '[3D Printed Parts] Koch Follower ($40)'.
 actuators:
   - actuator: robotis/xl430-w250-t
     label: Dynamixel XL430-W250-T

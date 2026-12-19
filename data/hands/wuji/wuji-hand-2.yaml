@@ -35,6 +35,10 @@ sources:
     url: https://www.usrobotstore.com/products/wuji-hand-2-20-dof-dexterous-robotic-hand-for-humanoid-robots
     type: reseller
     retrieved: 2026-12-11
+  usrobotstore_com_2:
+    url: https://www.usrobotstore.com/products/wuji-hand-2-20-dof-dexterous-robotic-hand-for-humanoid-robots.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   actuated_dof:
     - value: 20
@@ -133,6 +137,7 @@ prices:
     seller: US Robot Store
     availability: unknown
     note: One hand, left or right; both sides $38,000.00
+    config: Single hand
   - amount: 16995
     currency: EUR
     source: mybotshop_de
@@ -140,6 +145,15 @@ prices:
     seller: MYBOTSHOP.DE
     availability: backorder
     note: Incl. VAT, one hand (right or left); ready for shipment 50 days after order
+    config: Single hand
+  - amount: 38000
+    currency: USD
+    source: usrobotstore_com_2
+    quote: '"title":"Both sides","price":"38000.00"'
+    seller: US Robot Store
+    availability: unknown
+    note: Both sides (left + right)
+    config: Pair
 documents:
   - kind: manual
     title: Specifications - WUJI Docs

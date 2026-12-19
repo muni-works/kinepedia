@@ -38,6 +38,10 @@ sources:
     type: reseller
     retrieved: 2026-12-10
     page: https://shop.wowrobo.com/products/openarm-2
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/openarm-2
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   dof:
     - value: 7
@@ -80,6 +84,7 @@ prices:
     quote: '"title":"Without Top Stereo Camera","price":"6500.00"'
     seller: WowRobo Robotics
     availability: in_stock
+    config: Without top stereo camera
     includes: factory-assembled bimanual system (left and right arms, grippers with RGB cameras, USB-to-CANFD converter, emergency stop, two 24V power adapters), without the top stereo camera
     note: Shopify store currency USD. Two arms, not one. The page gives a typical lead time of 20–30 days.
   - amount: 7300
@@ -88,8 +93,25 @@ prices:
     quote: '"title":"With Top Stereo Camera","price":"7300.00"'
     seller: WowRobo Robotics
     availability: in_stock
+    config: With top stereo camera
     includes: factory-assembled bimanual system (left and right arms, grippers with RGB cameras, USB-to-CANFD converter, emergency stop, two 24V power adapters), plus the ZED-121210 top stereo camera and its mount
     note: Shopify store currency USD. Two arms, not one. The page gives a typical lead time of 20–30 days.
+  - amount: 8900
+    currency: USD
+    source: roboticscenter_ai
+    quote: Without Top Stereo Camera $8,900.00
+    seller: Robotics Center
+    availability: in_stock
+    config: Without top stereo camera
+    note: Sold as 'RC OpenArm v2 Follower', a left and right arm pair built by Robotics Center to the open-source OpenArm 2.0 design; the store's leader set is a separate product.
+  - amount: 9900
+    currency: USD
+    source: roboticscenter_ai
+    quote: With Top Stereo Camera $9,900.00
+    seller: Robotics Center
+    availability: in_stock
+    config: With top stereo camera
+    note: Sold as 'RC OpenArm v2 Follower', a left and right arm pair built by Robotics Center to the open-source OpenArm 2.0 design.
 sensors:
   - part: sensors/arducam-b0495
     label: Arducam B0495

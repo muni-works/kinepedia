@@ -48,6 +48,14 @@ sources:
     url: https://github.com/dmBots/DM-J4310-2EC/blob/master/manual/DM-J4310-2EC%20V1.1%20Geared%20Motor%20User%20Manual%20V1.3%202026-09-14.pdf
     type: vendor
     retrieved: 2026-11-30
+  openelab_io_json:
+    url: https://openelab.io/products/damiao-brushless-servo-dm-j4310.json?country=DE
+    type: reseller
+    retrieved: 2026-12-18
+  aifitlab_com_json:
+    url: https://aifitlab.com/products/damiao-dm-j4310-2ec-v1-1-servo-motor.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   rated_torque_nm:
     - value: 3
@@ -241,6 +249,7 @@ prices:
     quote: $120.00
     note: "24V option selected (48V shows a higher price; the range is '$120.00 - $129.00'). 'Black Friday: 5% Off' banner. Add to Cart present; JSON-LD says InStock; 'Current Stock:' shows no number."
     source: store_foxtech_com
+    config: '24V'
   - seller: AIFITLAB
     amount: 125
     currency: USD
@@ -248,6 +257,7 @@ prices:
     quote: $125.00
     note: Default variant 'V3 Drive (24V) / NOT Include / NOT Include'. V3 drive = V1.1 per OpenELAB's mapping, and the page's downloads are V1.1 files. The V4 Drive (V1.2) 24V variant is also $125. Options add a USB-CAN module (+$15–30) or a power board + cable (+$5). Add to cart shown.
     source: aifitlab_com
+    config: '24V'
   - seller: OpenELAB
     amount: 139.95
     currency: EUR
@@ -255,6 +265,7 @@ prices:
     quote: Pre-order - 139,95 €
     note: "Variant 'V3 / 24V' loaded with ?country=DE (OpenELAB prices by visitor country; the docs pin euro links to Germany so the page shows one price). Button reads 'Pre-order - 139,95 €'; shop data agrees (13995). Incl. VAT. Earlier readings of 131,38 € came from other countries."
     source: openelab_io_2
+    config: '24V'
   - seller: Switch Science (Japan)
     amount: 21780
     currency: JPY
@@ -262,6 +273,7 @@ prices:
     quote: ¥21,780
     note: "（税込） tax incl. '在庫数: 0', 売り切れ (sold out), restock date undetermined. Consignment item (受託販売商品, product code ENACTIC-001)."
     source: switch_science_com
+    config: '24V'
   - seller: Seeed Studio
     amount: 120
     currency: USD
@@ -270,6 +282,25 @@ prices:
     quote: USD$120.00
     note: The page doesn't say V1.1 or V1.2. Specs (3 Nm rated / 7 Nm peak, 24V, 10:1) match V1.1. The server-rendered page shows 'USD$120.00' (CN/DE price, JSON-LD 120). In the browser the US warehouse shows '$133.99'. The warehouse grid shows In Stock for CN, US and DE. The Part List says '6010 Motor', which is likely a copy error. Listing does not say which hardware revision.
     source: seeedstudio_com
+    config: '24V'
+  - amount: 149.95
+    currency: EUR
+    source: openelab_io_json
+    quote: '"title":"V3 / 48V","price":"149.95"'
+    seller: OpenELAB
+    availability: unknown
+    config: '48V'
+    includes: 'Variant ''V3 / 48V'''
+    note: 'Shopify product data for OpenELAB''s German storefront (?country=DE), incl. VAT; V3 = V1.1 per OpenELAB. The page shows no stock state per variant.'
+  - amount: 135
+    currency: USD
+    source: aifitlab_com_json
+    quote: '"title":"V3 Drive (48V) / NOT Include / NOT Include","price":"135.00"'
+    seller: AIFITLAB
+    availability: unknown
+    config: '48V'
+    includes: 'Variant ''V3 Drive (48V) / NOT Include / NOT Include'' (no comm module, no accessory kit)'
+    note: Shopify product data; V3 drive = V1.1 per OpenELAB.
 cad:
   - url: https://github.com/dmBots/DM-J4310-2EC/blob/master/models/3d/DM-J4310-2EC-V1.1_3d_20260228_1.stp
     format: step

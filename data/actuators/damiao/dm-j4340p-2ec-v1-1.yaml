@@ -32,6 +32,14 @@ sources:
     url: https://aifitlab.com/products/damiao-dm-j4340p-2ec-servo-motor?variant=44539956363400
     type: reseller
     retrieved: 2026-12-15
+  openelab_com_json:
+    url: https://openelab.com/products/damiao-brushless-servo-dm-j4340p.json
+    type: reseller
+    retrieved: 2026-12-18
+  aifitlab_com_json:
+    url: https://aifitlab.com/products/damiao-dm-j4340p-2ec-servo-motor.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   rated_torque_nm:
     - value: 12
@@ -214,6 +222,7 @@ prices:
     availability: in_stock
     includes: 'V4 / 24V (page spec table row "motor revision": V4 = V1.1)'
     note: openelab.com (US store), USD, page says "duties customs fees included"; sale price; regular $277.99. Page text shows default-variant price, which equals the V4/24V variant price (235.99 per Shopify variant data). Record is 24 V rated.
+    config: '24V'
   - amount: 175
     currency: USD
     source: aifitlab_com
@@ -222,4 +231,23 @@ prices:
     availability: unknown
     includes: V4 Drive (24V), no comm module, no accessory kit
     note: aifitlab.com, USD (Shopify currency USD). V4 Drive (24V) variant priced $175 (same as V3); V4 = V1.1 per OpenELAB, aifitlab links a V1.1 manual but does not label V4 as V1.1 itself.
+    config: '24V'
+  - amount: 248.99
+    currency: USD
+    source: openelab_com_json
+    quote: '"title":"V4 / 48V","price":"248.99"'
+    seller: OpenELAB
+    availability: unknown
+    config: '48V'
+    includes: 'Variant ''V4 / 48V'''
+    note: Shopify product data (openelab.com US store); V4 = V1.1 per the page spec table. The page shows no stock state per variant.
+  - amount: 185
+    currency: USD
+    source: aifitlab_com_json
+    quote: '"title":"V4 Drive (48V) / NOT Include / NOT Include","price":"185.00"'
+    seller: AIFITLAB
+    availability: unknown
+    config: '48V'
+    includes: 'Variant ''V4 Drive (48V) / NOT Include / NOT Include'' (no comm module, no accessory kit)'
+    note: Shopify product data; V4 drive = V1.1 per OpenELAB (aifitlab does not say).
 notes: "Each page embeds two images in the 产品参数 tab: the first is a dimension drawing (viewed; consistent with the table's 外径/高度), the second the spec table. Specs are only in an embedded image on the '产品参数' (product parameters) tab; transcribed in-browser. Vendor page lists no price, IP rating, backlash, torque constant or inertia. Gear type not stated in the image ('减速比' only); transmission recorded as planetary is NOT vendor-stated - left null. V1.1 revision; 24V and 48V columns. Currents given as 'phase/supply' pairs. Conflicts with original version: rated/peak torque 12/40 vs 9/27 Nm, encoder 16 vs 14 bit, phase R/L 0.72Ω/290uH vs 0.88Ω/360uH."

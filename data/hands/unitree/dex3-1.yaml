@@ -28,6 +28,14 @@ sources:
     url: https://www.unitree.com/g1
     type: vendor
     retrieved: 2026-12-10
+  robostore_com:
+    url: https://robostore.com/products/unitree-dex3-1-dexterous-hands.json
+    type: reseller
+    retrieved: 2026-12-18
+  usrobotstore_com:
+    url: https://www.usrobotstore.com/products/unitree-dex3-1-gripper-compatible-with-all-unitree-g1-r1-and-h2.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   dof:
     - value: 7
@@ -105,6 +113,41 @@ prices:
     seller: RoboSavvy
     availability: in_stock
     note: single hand with tactile sensors; the page prints £6,846.10 and £5,705.08 side by side without labels (ratio 1.2, consistent with incl./excl. UK VAT)
+    config: With tactile sensors
+  - amount: 6500
+    currency: USD
+    source: robostore_com
+    quantity: 1
+    quote: '"title":"No Sensors \/ Left Hand Only","price":"6500.00"'
+    seller: RoboStore
+    availability: unknown
+    config: Without tactile sensors
+    note: 'One hand, left or right at the same price; RoboStore calls it ''No Sensors'''
+  - amount: 7800
+    currency: USD
+    source: robostore_com
+    quantity: 1
+    quote: '"title":"With Tactile Sensors \/ Left Hand Only","price":"7800.00"'
+    seller: RoboStore
+    availability: unknown
+    config: With tactile sensors
+    note: One hand, left or right at the same price
+  - amount: 6000
+    currency: USD
+    source: usrobotstore_com
+    quantity: 1
+    quote: '"title":"Without Tactile Sensing","price":"6000.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: Without tactile sensors
+  - amount: 7000
+    currency: USD
+    source: usrobotstore_com
+    quantity: 1
+    quote: '"title":"With Tactile Sensing","price":"7000.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: With tactile sensors
 actuators:
   - label: micro brushless force control joint
     where: direct drive joints

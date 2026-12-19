@@ -33,6 +33,18 @@ sources:
     url: https://docs.booster.tech/docs/developer-guide/open-source/booster-train/
     type: vendor
     retrieved: 2026-12-07
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/booster-t2
+    type: reseller
+    retrieved: 2026-12-18
+  funduinoshop_com:
+    url: https://funduinoshop.com/en/products/booster-robotics-t2-edu-350-tops
+    type: reseller
+    retrieved: 2026-12-18
+  funduinoshop_com_2:
+    url: https://funduinoshop.com/en/products/booster-robotics-t2-pro
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1400
@@ -94,7 +106,38 @@ prices:
     quote: Booster T2 humanoid robot Booster Robotics | A-000000-08234 From €27,060.00 VAT incl. €22,500.00 VAT excl.
     seller: Generation Robots
     availability: in_stock
+    config: EDU E1
     note: "'From' price (Edu E1 package), VAT incl.; €22,500.00 VAT excl."
+  - amount: 38850
+    currency: USD
+    source: roboticscenter_ai
+    quote: EDU E1 (No Hands) $38,850.00
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: EDU E1
+  - amount: 44850
+    currency: USD
+    source: roboticscenter_ai
+    quote: Pro P1 (No Hands) $44,850.00
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: Pro P1
+  - amount: 32500
+    currency: EUR
+    source: funduinoshop_com
+    quote: Booster Robotics T2 EDU humanoid robot 350 TOPS 32,500.00 incl. VAT
+    seller: Funduino
+    availability: unknown
+    config: EDU E1
+    note: 'Store lists it as "T2 EDU" with separate gripper and dex-hand listings, so taken as EDU E1 (no hands); incl. VAT, "with you in 21 working days".'
+  - amount: 38259
+    currency: EUR
+    source: funduinoshop_com_2
+    quote: Booster Robotics T2 Pro humanoid robot 31 DoF 38,259.00 incl. VAT
+    seller: Funduino
+    availability: unknown
+    config: Pro P1
+    note: 'Store lists it as "T2 Pro" 31 DoF with separate gripper and dex-hand listings, so taken as Pro P1 (no hands); incl. VAT, "with you in 21 working days".'
 chips:
   - part: chips/cpu
     label: 'High‑performance ARM processor'

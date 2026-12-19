@@ -69,6 +69,26 @@ sources:
     url: https://grid.auction/robots/unitree-r1-air
     type: reseller
     retrieved: 2026-12-16
+  roboticscenter_ai_air:
+    url: https://www.roboticscenter.ai/store/product/unitree-r1-air
+    type: reseller
+    retrieved: 2026-12-18
+  roboticscenter_ai_edu_standard:
+    url: https://www.roboticscenter.ai/store/product/unitree-r1-edu-standard
+    type: reseller
+    retrieved: 2026-12-18
+  roboticscenter_ai_edu_smart:
+    url: https://www.roboticscenter.ai/store/product/unitree-r1-edu-smart
+    type: reseller
+    retrieved: 2026-12-18
+  robotsusa_com_u1:
+    url: https://www.robotsusa.com/Unitree-Robotics-R1-Edu-Standard-U1.htm
+    type: reseller
+    retrieved: 2026-12-18
+  robotsusa_com_u2:
+    url: https://www.robotsusa.com/Unitree-Robotics-R1-Edu-Smart-U2.htm
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1230
@@ -135,15 +155,55 @@ prices:
     seller: Unitree official store (shop.unitree.com)
     availability: in_stock
     config: EDU
-    note: R1 EDU (vendor page says Contact Sales; store lists this price)
+    note: The store's "R1 EDU", its single EDU option; the store doesn't say which EDU trim (U1 Standard, U2 Smart) it is, and resellers price the U1 at $15,950, so it is kept apart. Vendor page says Contact Sales; the store lists this price.
   - amount: 14500
     currency: USD
     source: grid_auction
     quote: Unitree R1 EDU Standard Free shipping6 month GRID warrantyLive video call Available nowDelivery in 1 to 2 weeks This unit$14,500
     seller: GRID
     availability: in_stock
-    config: EDU Standard
+    config: EDU Standard (U1)
     note: R1 EDU Standard, unit GRID-R1-002, listed as "Brand new"; free US shipping and a 6-month GRID warranty.
+  - amount: 6770
+    currency: USD
+    source: roboticscenter_ai_air
+    quote: Unitree R1 Air $6,770.00 Backorder
+    seller: Robotics Center (roboticscenter.ai)
+    availability: backorder
+    config: Air
+    note: Shipping estimated separately.
+  - amount: 15950
+    currency: USD
+    source: roboticscenter_ai_edu_standard
+    quote: Unitree R1 EDU Standard $15,950.00 Backorder
+    seller: Robotics Center (roboticscenter.ai)
+    availability: backorder
+    config: EDU Standard (U1)
+    note: Shipping estimated separately.
+  - amount: 15950
+    currency: USD
+    source: robotsusa_com_u1
+    quote: 'SKU: Unitree-Robotics-R1-EDU-U1 $15,950.00'
+    seller: Robots USA (robotsusa.com)
+    availability: in_stock
+    config: EDU Standard (U1)
+    note: 'R1 EDU U1 ("R1 EDU Standard"): 26 DOF with a 40 TOPS Jetson Orin, non-actuated hands; allow 2-4 weeks; free shipping.'
+  - amount: 18900
+    currency: USD
+    source: roboticscenter_ai_edu_smart
+    quote: Unitree R1 EDU Smart $18,900.00 In stock
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: EDU Smart (U2)
+    note: Shipping estimated separately.
+  - amount: 18800
+    currency: USD
+    source: robotsusa_com_u2
+    quote: 'SKU: Unitree-Robotics-R1-EDU-U2 $18,800.00'
+    seller: Robots USA (robotsusa.com)
+    availability: unknown
+    config: EDU Smart (U2)
+    note: 'R1 EDU U2 ("EDU Smart"): 100 TOPS compute dock, no dexterous hands; free shipping.'
 used_prices:
   - amount: 5500
     currency: USD
