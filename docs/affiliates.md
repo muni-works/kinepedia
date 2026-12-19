@@ -14,7 +14,7 @@ Research for the owner. First pass 2026-12-08; inventory, link formats and the s
 
 **Skip:** Waveshare (its terms ban sending traffic to other sellers, which a store-comparison list does), Robotics Center's paid membership, Robots International (unverifiable), Scan (1%), Mouser, Digi-Key, Adafruit and Pololu (no programs).
 
-**What's built:** `src/lib/affiliate.ts` now lists every program above with its link format and an **empty ID**. Nothing on the site changes until an ID is pasted in: the build with empty IDs is byte-identical to main's (all 745 pages, `diff -rq`). With an ID filled in, that store's buy links get the tag, `rel="sponsored noopener"`, the "paid link" label, and a row on `/about/affiliate-links/` (checked with dummy IDs for each link format).
+**What's built:** `src/lib/affiliate.ts` now lists every program above with its link format and an **empty ID**. Nothing on the site changes until an ID is pasted in: the build with empty IDs is byte-identical to main's (all 745 pages, `diff -rq`). With an ID filled in, that store's buy links get the tag, `rel="sponsored noopener"`, the "affiliate" label, and a row on `/about/affiliate-links/` (checked with dummy IDs for each link format).
 
 ---
 
@@ -90,7 +90,7 @@ To redo the count: the script is short (walk `data/**/*.yaml`, take `sources[p.s
 
 ## 3. Sign-up checklist for the owner
 
-You sign up yourself; nothing here was submitted. The site has been live at kinepedia.com since 2026-12-10, with the disclosure page at `/about/affiliate-links/`, a "paid link" label beside every affiliate link and `rel="sponsored"`: give reviewers that page's URL. Programs review by hand, so a few weeks of pages and some traffic help.
+You sign up yourself; nothing here was submitted. The site has been live at kinepedia.com since 2026-12-10, with the disclosure page at `/about/affiliate-links/`, an "affiliate" label beside every affiliate link (and "affiliate: we earn a commission" under the buy button) and `rel="sponsored"`: give reviewers that page's URL. Programs review by hand, so a few weeks of pages and some traffic help.
 
 1. [ ] **OpenELAB:** apply at [openelab.io/pages/affiliate-program](https://openelab.io/pages/affiliate-program) (goes to UpPromote). Ask the cookie length and payout method. After approval, copy your referral link and check it ends `?sca_ref=<code>`; paste `<code>` into `openelab`'s `tag.id`. Our OpenELAB links go to both openelab.io and openelab.com, which share one config entry: ask whether one code tracks on both, and if not, give `openelab.com` its own entry (or remove it) so its links aren't labelled paid while earning nothing.
 2. [ ] **Seeed Studio:** sign in to a Seeed account and join the affiliate program from account settings ([program page](https://www.seeedstudio.com/blog/affiliate-program/)). Ask whether 3% applies to third-party items (Damiao, RobStride, Jetson). From a tracking link in the dashboard, read the parameter name and your code: put them in `seeed`'s `tag.param` and `tag.id`.
@@ -101,7 +101,7 @@ You sign up yourself; nothing here was submitted. The site has been live at kine
 7. [ ] Optional: **DFRobot** ([dfrobot.com/affiliates](https://www.dfrobot.com/affiliates)) and **SparkFun** ([sparkfun.com/affiliate-program](https://www.sparkfun.com/affiliate-program)): one part each; fill `param` and `id` from the dashboard.
 8. [ ] Optional: **OzRobotics** is invite-only: ask for an invite. Fill `param` and `id` from its Link Generator.
 9. [ ] Later, only if parts pages link Amazon: **Amazon Associates**. Read §5 first.
-10. [ ] After pasting any ID: run `npm run build`, open a product page for that store and check the buy link carries the tag, the "paid link" label shows, and the store appears on `/about/affiliate-links/`. Then click through once to see the program's dashboard count it.
+10. [ ] After pasting any ID: run `npm run build`, open a product page for that store and check the buy link carries the tag, the "affiliate" label shows, and the store appears on `/about/affiliate-links/`. Then click through once to see the program's dashboard count it.
 
 ## 4. Where each ID goes
 
@@ -135,6 +135,16 @@ We link nothing on Amazon today, so nothing needs changing now. If parts pages e
 - **Keep the account alive:** 3 sales in the first 180 days or it is closed, and a rejected site can't reapply.
 
 ---
+
+## 6. GRID (used humanoids), added 2026-12-16
+
+[GRID](https://grid.auction/) (GRID Robotics LLC, Los Angeles) sells used Unitree and AgiBot humanoids, one listing per unit (`/robots/unitree-g1-edu-u2-g1-003`), with free US shipping and a 6-month warranty on some units. It has no public program; the founder knows the owner, so this is a direct agreement.
+
+- **Built:** `grid.auction` in `src/lib/affiliate.ts` with `param` and `id` empty. Paste both once GRID says what its referral link looks like. The program text on the disclosure page names the personal tie.
+- **Used units:** records hold them in `used_prices`, apart from `prices`, so a used G1 at $29,500 never becomes the G1's price (headline, filters, "nearest in price", price history and alerts read `prices` only). Robot pages list them under Where to buy after the new listings, marked "used". A unit GRID lists as brand new goes in `prices` like any reseller.
+- **On record (2026-12-16):** G1 EDU U2 $29,500 and G1 EDU Plus U2 $34,500 (used, `unitree/g1`); R1 Air $5,500 (used) and R1 EDU Standard $14,500 (new) on `unitree/r1`. GRID's AgiBot A3 has no Kinepedia record yet.
+- **Rate (GRID, 2026-12-18):** "2-3% on R1 Unitree", "5% on the G1" "and other models & brands".
+- **Ask GRID:** the link format (we use `?ref=muni` until GRID confirms) and cookie length; and a URL per model that outlives a unit selling, since unit pages end with the sale.
 
 ## Appendix: the 2026-12-08 research
 
@@ -273,7 +283,7 @@ Not yet: AIFitLab, Foxtech, Top3DShop, Stemfinity and Maverick Drone, until thei
 ### D. Disclosure rules
 
 - **Site live** (done 2026-12-10), with real pages. CJ requires "an active website". Amazon wants recent content, ~10 posts and public access. Programs review sites by hand.
-- **A disclosure page** (for example `/about/affiliates`) saying which stores pay us, at what rate, and that payment never changes which facts, prices or listings are shown or their order. Link it from the footer and from each buy panel.
+- **A disclosure page** (for example `/about/affiliates`) saying which stores pay us, at what rate, and what payment changes: since 2026-12-18 stores are ordered by commission (highest first, then price, lowest first) and the buy button opens the first, with a menu of every store; payment never changes which facts or prices are shown. Link it from the footer and from each buy panel.
 - **Per-link disclosure** right next to each affiliate button, not only in the footer: "paid link", or "we earn a commission if you buy through this link". For Amazon pages, add Amazon's exact sentence.
 - **`rel="sponsored"`** on every affiliate link (`rel="sponsored noopener"`). Google: "Mark links that are advertisements or paid placements (commonly called paid links) with the sponsored value." ([Google Search Central](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links), read 2026-12-08)
 - **Sorting stays the same.** Listings already sort by stock, currency and then price (`listings` in `src/lib/product.ts`). Affiliate status must never enter that sort or decide which store gets the big button.

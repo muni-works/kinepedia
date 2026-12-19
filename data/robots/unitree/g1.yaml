@@ -109,6 +109,30 @@ sources:
     url: https://nvidia-isaac.github.io/GR00T-E2E-Reference-Workflow/
     type: independent
     retrieved: 2026-12-10
+  grid_auction:
+    url: https://grid.auction/robots/unitree-g1-edu-u2-g1-003
+    type: reseller
+    retrieved: 2026-12-16
+  grid_auction_2:
+    url: https://grid.auction/robots/unitree-g1-edu-plus-u2-g1-001
+    type: reseller
+    retrieved: 2026-12-16
+  roboticscenter_ai_u2:
+    url: https://www.roboticscenter.ai/store/product/unitree-g1-edu-u2
+    type: reseller
+    retrieved: 2026-12-18
+  roboticscenter_ai_u1:
+    url: https://www.roboticscenter.ai/store/product/unitree-g1-edu-u1
+    type: reseller
+    retrieved: 2026-12-18
+  robotsusa_com:
+    url: https://www.robotsusa.com/Unitree-G1-Edu-Plus.htm
+    type: reseller
+    retrieved: 2026-12-18
+  stemfinity_com_u2:
+    url: https://stemfinity.com/products/unitree-g1-edu-plus-robotic-humanoid-u2
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1320
@@ -123,7 +147,7 @@ specs:
       source: unitree_com
       vendor_term: Weight (With Battery)
       stated_unit: kg
-      quote: "Weight (With Battery) | Approx. 35kg | Approx. 35kg+"
+      quote: Weight (With Battery) | Approx. 35kg | Approx. 35kg+
       conditions:
         note: "G1 EDU: About 35kg+"
   dof:
@@ -141,7 +165,7 @@ specs:
       source: unitree_com
       vendor_term: Maximum Torque of Knee Joint
       stated_unit: N.m
-      quote: "Maximum Torque of Knee Joint | 90N.m | 120N.m"
+      quote: Maximum Torque of Knee Joint | 90N.m | 120N.m
       conditions:
         note: "G1; G1 EDU: 120N.m"
   payload_kg:
@@ -150,7 +174,7 @@ specs:
       source: unitree_com
       vendor_term: Arm Maximum Payload
       stated_unit: Kg
-      quote: "Arm Maximum Payload | Approx. 2kg | Approx. 3kg"
+      quote: Arm Maximum Payload | Approx. 2kg | Approx. 3kg
       conditions:
         note: "per arm, G1; G1 EDU: About 3Kg"
   runtime_h:
@@ -159,7 +183,7 @@ specs:
       source: unitree_com
       vendor_term: Battery Life
       stated_unit: h
-      quote: "Battery Life | Approx. 2h | Approx. 2h"
+      quote: Battery Life | Approx. 2h | Approx. 2h
 prices:
   - amount: 13500
     currency: USD
@@ -167,6 +191,7 @@ prices:
     quote: '"title":"G1","price":"13500.00"'
     seller: Unitree official store (shop.unitree.com)
     availability: in_stock
+    config: Base
     note: G1 base version; tax and shipping excluded per vendor page
   - amount: 21500
     currency: USD
@@ -174,7 +199,58 @@ prices:
     quote: '"title":"G1 Pro","price":"21500.00"'
     seller: Unitree official store (shop.unitree.com)
     availability: in_stock
+    config: Pro
     note: G1 Pro variant as named in store; G1 EDU on vendor page is 'Contact sales'
+  - amount: 43800
+    currency: USD
+    source: roboticscenter_ai_u1
+    quote: Unitree G1 Edu Standard $43,800.00 In stock
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: EDU Standard (U1)
+    note: G1 EDU-U1 as the store's price list names it; shipping estimated separately.
+  - amount: 53800
+    currency: USD
+    source: roboticscenter_ai_u2
+    quote: Unitree G1 Edu Plus $53,800.00 In stock
+    seller: Robotics Center (roboticscenter.ai)
+    availability: in_stock
+    config: EDU Plus (U2)
+    note: G1 EDU-U2 as the store's price list names it; shipping estimated separately.
+  - amount: 50950
+    currency: USD
+    source: robotsusa_com
+    quote: "SKU: Unitree-G1-Edu-Plus $53,900.00 $50,950.00"
+    seller: Robots USA (robotsusa.com)
+    availability: unknown
+    config: EDU Plus (U2)
+    note: Sale price, down from $53,900; the page says "subject to availability".
+  - amount: 60637.5
+    currency: USD
+    source: stemfinity_com_u2
+    quote: "Unitree G1 EDU Plus Robotic Humanoid (U2) Unitree SKU: UNI-RS_G1_U2 ... Sale price $60,637.50"
+    seller: STEMfinity
+    availability: in_stock
+    config: EDU Plus (U2)
+used_prices:
+  - amount: 29500
+    currency: USD
+    source: grid_auction
+    quote: Unitree G1 EDU U2 Free shipping6 month GRID warrantyLive video call Available nowDelivery in 1 to 2 weeks This unit$53,800 new$29,500
+    seller: GRID
+    availability: in_stock
+    includes: Box, hands, charger, battery
+    config: EDU Plus (U2)
+    note: G1 EDU U2, unit GRID-G1-003; free US shipping and a 6-month GRID warranty.
+  - amount: 34500
+    currency: USD
+    source: grid_auction_2
+    quote: Unitree G1 EDU Plus U2 Free shippingLive video call Available nowDelivery in 1 to 2 weeks This unit$34,500
+    seller: GRID
+    availability: in_stock
+    includes: Robot only
+    config: EDU Plus (U2)
+    note: G1 EDU Plus U2, unit GRID-G1-001; free US shipping.
 actuators:
   - actuator: unitree/n7520-14-3
     label: N7520-14.3
@@ -224,7 +300,7 @@ sensors:
     maker: Livox
     where: head; units produced after April 2026
     source: support_unitree_com_lidar_services
-    quote: "The lidar of G1 produced after April 2026 has been changed to 'Mid360s'."
+    quote: The lidar of G1 produced after April 2026 has been changed to 'Mid360s'.
   - part: sensors/realsense-d435i
     label: realsense D435i
     maker: Intel RealSense

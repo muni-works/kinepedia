@@ -21,6 +21,14 @@ sources:
     url: https://store.agibot.com/products/a2-lite.json
     type: vendor
     retrieved: 2026-12-10
+  aifitlab_com:
+    url: https://aifitlab.com/products/agibot-a2-lite-robot.json
+    type: reseller
+    retrieved: 2026-12-18
+  openelab_io:
+    url: https://openelab.io/products/agibot-a2-lite-humanoid-robot
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1690
@@ -87,6 +95,20 @@ prices:
     seller: AGIBOT Store (store.agibot.com)
     availability: in_stock
     note: Shopify store currency USD
+  - amount: 44500
+    currency: USD
+    source: aifitlab_com
+    quote: '"title":"A2 Lite","price":"44500.00"'
+    seller: AIFitLab
+    availability: backorder
+    note: Product page says A2 Lite is backordered and will ship when back in stock.
+  - amount: 65548.85
+    currency: EUR
+    source: openelab_io
+    quote: sku agibot-a2-lite regular price 65.548,85
+    seller: OpenELAB
+    availability: unknown
+    note: 'Incl. VAT; listing "AGIBOT A2 Lite 23 DOF Full-Size Humanoid Robot", ships from China within 5-10 working days.'
 chips:
   - part: chips/cpu
     label: 16-core high-performance CPU

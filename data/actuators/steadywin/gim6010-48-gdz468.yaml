@@ -29,6 +29,14 @@ sources:
     url: https://aifitlab.com/products/steadywin-gim6010-48-planetary-reducer-servo-motor?variant=44390407176328
     type: reseller
     retrieved: 2026-12-15
+  openelab_com_json:
+    url: https://openelab.com/products/steadywin-gim6010-48-robot-joint.json
+    type: reseller
+    retrieved: 2026-12-18
+  aifitlab_com_json:
+    url: https://aifitlab.com/products/steadywin-gim6010-48-planetary-reducer-servo-motor.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   nominal_voltage_v:
     - value: 24
@@ -158,6 +166,7 @@ prices:
     availability: in_stock
     includes: GDZ468 driver / no dual encoder (not GDZ468H high-voltage, $330.99)
     note: openelab.com (US store), USD, page says "duties customs fees included"; regular = sale (no discount). openelab.io EU store (the record source) is EUR geo-priced and not used.
+    config: Single encoder
   - amount: 205
     currency: USD
     source: aifitlab_com
@@ -166,4 +175,41 @@ prices:
     availability: unknown
     includes: without Break / GDZ468 (SDC215) Driver (12-40V) / Without Secondary Encoder
     note: aifitlab.com, USD (Shopify currency USD). Price from JSON-LD offer for this variant (visible text shows default $135). GDZ468H (12-52V) is a separate $225 variant.
+    config: Single encoder
+  - amount: 321.99
+    currency: USD
+    source: openelab_com_json
+    quote: '"title":"GDZ468 / Dual Encoder","price":"321.99"'
+    seller: OpenELAB
+    availability: unknown
+    config: Dual encoder
+    includes: 'Variant ''GDZ468 / Dual Encoder'''
+    note: 'Shopify product data, openelab.com (US store), duties included. Encoder ''None'' = no second (output-side) encoder, i.e. single encoder.'
+  - amount: 215
+    currency: USD
+    source: aifitlab_com_json
+    quote: '"title":"GIM6010-48 (48-Slot Star Winding) without Break / GDZ468 (SDC215) Driver (12-40V) / With Secondary Encoder","price":"215.00"'
+    seller: AIFITLAB
+    availability: unknown
+    config: Dual encoder
+    includes: 'Variant ''GIM6010-48 (48-Slot Star Winding) without Break / GDZ468 (SDC215) Driver (12-40V) / With Secondary Encoder'''
+    note: 'Shopify product data. ''Break'' is the store''s spelling of brake.'
+  - amount: 260
+    currency: USD
+    source: aifitlab_com_json
+    quote: '"title":"GIM6010-48 (48-Slot Star Winding) with Break / GDZ468 (SDC215) Driver (12-40V) / Without Secondary Encoder","price":"260.00"'
+    seller: AIFITLAB
+    availability: unknown
+    config: Single encoder, brake
+    includes: 'Variant ''GIM6010-48 (48-Slot Star Winding) with Break / GDZ468 (SDC215) Driver (12-40V) / Without Secondary Encoder'''
+    note: 'Shopify product data. ''Break'' is the store''s spelling of brake.'
+  - amount: 270
+    currency: USD
+    source: aifitlab_com_json
+    quote: '"title":"GIM6010-48 (48-Slot Star Winding) with Break / GDZ468 (SDC215) Driver (12-40V) / With Secondary Encoder","price":"270.00"'
+    seller: AIFITLAB
+    availability: unknown
+    config: Dual encoder, brake
+    includes: 'Variant ''GIM6010-48 (48-Slot Star Winding) with Break / GDZ468 (SDC215) Driver (12-40V) / With Secondary Encoder'''
+    note: 'Shopify product data. ''Break'' is the store''s spelling of brake.'
 notes: OpenELAB reseller text table with two official configurations (GDS68, GDZ468), full-row quotes. Hardware same 48:1 planetary motor, different drivers, so electrical/speed values differ. Steadywin own page not read.

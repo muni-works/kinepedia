@@ -32,6 +32,14 @@ sources:
     url: https://aifitlab.com/products/damiao-dm-j4340p-2ec-servo-motor?variant=43549480616072
     type: reseller
     retrieved: 2026-12-15
+  openelab_com_json:
+    url: https://openelab.com/products/damiao-brushless-servo-dm-j4340p.json
+    type: reseller
+    retrieved: 2026-12-18
+  aifitlab_com_json:
+    url: https://aifitlab.com/products/damiao-dm-j4340p-2ec-servo-motor.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   rated_torque_nm:
     - value: 9
@@ -224,6 +232,7 @@ prices:
     availability: in_stock
     includes: 'V3 / 24V (page spec table: V3 = motor revision "original", V4 = "V1.1")'
     note: openelab.com (US store), USD, page says "duties customs fees included"; sale price; regular $277.99. V3/24V and V4/24V both $235.99; 48V variants $248.99. Availability from Shopify variant available:true and "US Stock" label.
+    config: '24V'
   - amount: 175
     currency: USD
     source: aifitlab_com
@@ -232,4 +241,23 @@ prices:
     availability: backorder
     includes: V3 Drive (24V), no comm module, no accessory kit
     note: aifitlab.com, USD (Shopify currency USD). Page says this variant "is backordered and will ship as soon as it is back in stock". Page does not itself map V3/V4 to original/V1.1 (mapping from OpenELAB); V3 and V4 24V are the same price.
+    config: '24V'
+  - amount: 248.99
+    currency: USD
+    source: openelab_com_json
+    quote: '"title":"V3 / 48V","price":"248.99"'
+    seller: OpenELAB
+    availability: unknown
+    config: '48V'
+    includes: 'Variant ''V3 / 48V'''
+    note: Shopify product data (openelab.com US store); V3 = original revision per the page spec table. The page shows no stock state per variant.
+  - amount: 185
+    currency: USD
+    source: aifitlab_com_json
+    quote: '"title":"V3 Drive (48V) / NOT Include / NOT Include","price":"185.00"'
+    seller: AIFITLAB
+    availability: unknown
+    config: '48V'
+    includes: 'Variant ''V3 Drive (48V) / NOT Include / NOT Include'' (no comm module, no accessory kit)'
+    note: Shopify product data; V3 drive = original revision per OpenELAB (aifitlab does not say).
 notes: "Each page embeds two images in the 产品参数 tab: the first is a dimension drawing (viewed; consistent with the table's 外径/高度), the second the spec table. Specs are only in an embedded image on the '产品参数' (product parameters) tab; transcribed in-browser. Vendor page lists no price, IP rating, backlash, torque constant or inertia. Gear type not stated in the image ('减速比' only); transmission recorded as planetary is NOT vendor-stated - left null. Original (pre-V1.1) version. Table gives two columns: 24V and 48V versions ('DM-J4340P-2EC（48V）'). Damiao also lists a newer 'DM-J4340P-2EC V1.1' (separate entry) with higher torque (12/40 Nm vs 9/27 Nm) - which version OpenArm uses is not established here. Overcurrent line reads '建议不超过 0.98' (ratio, no unit) - not recorded."

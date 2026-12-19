@@ -29,6 +29,10 @@ sources:
     url: https://i2rt.com/products/yam-6-dof-arm
     type: vendor
     retrieved: 2026-12-16
+  i2rt_com_json:
+    url: https://i2rt.com/products/yam-6-dof-arm.json
+    type: vendor
+    retrieved: 2026-12-18
 specs:
   payload_kg:
     - value: 2
@@ -85,6 +89,13 @@ prices:
     quote: i2rt YAM 6-DOF Robot Arm $2,999.00 In stock Buy
     seller: Robotics Center
     availability: in_stock
+  - amount: 2999
+    currency: USD
+    source: i2rt_com_json
+    quote: '"title":"with Gripper","price":"2999.00"'
+    seller: I2RT Robotics (i2rt.com)
+    availability: in_stock
+    note: i2RT's own store lists YAM as a single "with Gripper" variant; the store's product data marks it available.
 software:
   - part: software/i2rt-python-api
     label: I2RT Python API

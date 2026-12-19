@@ -179,9 +179,17 @@
           "includes": {
             "description": "What the listing includes when it is more than the bare actuator.",
             "type": "string"
+          },
+          "config": {
+            "description": "Which configuration of the product this listing is (\"Base\", \"Pro\", \"EDU U2\"), shown beside the store wherever the listing appears. Only when the product is sold in configurations that change the price.",
+            "type": "string"
           }
         }
       }
+    },
+    "used_prices": {
+      "description": "Second-hand units for sale, one entry per listed unit. Kept apart from prices so a used unit never becomes the robot's price: the headline, filters, price history and alerts read prices only. A unit sold as brand new by a reseller goes in prices.",
+      "$ref": "#/properties/prices"
     },
     "actuators": {
       "type": "array",

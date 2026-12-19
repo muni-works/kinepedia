@@ -25,6 +25,10 @@ sources:
     url: https://cdn.robotshop.com/media/E/ERA/RB-Era-01/pdf/robotera-xhand1-brochure.pdf
     type: reseller
     retrieved: 2026-12-10
+  aifitlab_com_2:
+    url: https://aifitlab.com/products/robotera-xhand-1.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   actuated_dof:
     - value: 12
@@ -135,6 +139,15 @@ prices:
     seller: AIFITLAB
     availability: backorder
     note: XHAND 1 with tactile sensor, left hand (the default selection)
+    config: With Tactile Sensor
+  - amount: 13500
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"XHAND 1  (Without Tactile Sensor) \/ Left","price":"13500.00"'
+    seller: AIFITLAB
+    availability: backorder
+    config: Without Tactile Sensor
+    note: One hand, left or right at the same price
 actuators:
   - label: gear-driven force-controlled joint module
     where: thumb

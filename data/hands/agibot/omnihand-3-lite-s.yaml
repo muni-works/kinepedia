@@ -16,6 +16,14 @@ sources:
     url: https://store.agibot.com/products/omnihand3-lite-s?variant=67875337371691
     type: vendor
     retrieved: 2026-12-10
+  store_agibot_com_3:
+    url: https://store.agibot.com/products/omnihand-3-lite-w-tactile.json
+    type: vendor
+    retrieved: 2026-12-18
+  robostore_com:
+    url: https://robostore.com/products/agilink-omnihand-3-lite-s-dexterous-hand.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   mass_g:
     - value: 350
@@ -126,6 +134,23 @@ prices:
     seller: AGIBOT Store
     availability: in_stock
     note: One hand, standard configuration without tactile sensors; the w. Tactile version is $999
+    config: Without tactile
+  - amount: 999
+    currency: USD
+    source: store_agibot_com_3
+    quote: '"title":"Left","price":"999.00"'
+    seller: AGIBOT Store
+    availability: in_stock
+    config: With tactile
+    note: 'One hand, left or right at the same price; sold as ''AGIBOT OmniHand 3 Lite-S(w.Tactile)'''
+  - amount: 1499
+    currency: USD
+    source: robostore_com
+    quote: '"title":"Left","price":"1499.00"'
+    seller: RoboStore
+    availability: unknown
+    config: With tactile
+    note: 'One hand, left or right at the same price; listed as ''AGILINK OmniHand 3 Lite-S Dexterous Hand (with Tactile)'''
 aliases:
   - OmniHand 3 Lite
 notes: The tactile version (OmniHand 3 Lite-S w. Tactile, $999) is a separate store listing and has no record here.

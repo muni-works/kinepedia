@@ -232,7 +232,7 @@ const robotFiles = process.argv[2] ? [] : (() => {
 })();
 let robotFailures = 0;
 for (const file of robotFiles) {
-  type R = { id: string; sources: Record<string, unknown>; availability: { source: string }; specs?: Record<string, Claim[]>; prices?: { source: string }[]; actuators?: { source: string; count?: number; quote: string }[]; chips?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[]; sensors?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[]; models?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[]; software?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[] };
+  type R = { id: string; sources: Record<string, unknown>; availability: { source: string }; specs?: Record<string, Claim[]>; prices?: { source: string }[]; used_prices?: { source: string }[]; actuators?: { source: string; count?: number; quote: string }[]; chips?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[]; sensors?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[]; models?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[]; software?: { source: string; part?: string; label: string; options?: { part: string; label: string }[] }[] };
   const doc = parse(readFileSync(file, "utf8")) as R;
   const errors = validateRobot(doc) ? [] : (validateRobot.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message}${e.params ? ` ${JSON.stringify(e.params)}` : ""}`);
   if (!errors.length) {
@@ -244,6 +244,7 @@ for (const file of robotFiles) {
     ref(doc.availability.source, "availability");
     for (const [k, cs] of Object.entries(doc.specs ?? {})) cs.forEach((c, i) => (ref(c.source, `specs.${k}[${i}]`), !c.quote && errors.push(`specs.${k}[${i}]: claimed value needs a quote`)));
     (doc.prices ?? []).forEach((p, i) => ref(p.source, `prices[${i}]`));
+    (doc.used_prices ?? []).forEach((p, i) => ref(p.source, `used_prices[${i}]`));
     (doc.actuators ?? []).forEach((x, i) => {
       ref(x.source, `actuators[${i}]`);
       // a count is the source's number: the quote has to print it

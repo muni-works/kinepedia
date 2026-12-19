@@ -18,6 +18,22 @@ sources:
     type: reseller
     retrieved: 2026-12-10
     page: https://shop.wowrobo.com/products/so-arm101-diy-kit-assembled-version-1
+  seeedstudio_com:
+    url: https://www.seeedstudio.com/SO-101-Assembled-Kit-Pro-p-6691.html
+    type: reseller
+    retrieved: 2026-12-18
+  partabot_com:
+    url: https://partabot.com/products/so-arm101.json
+    type: reseller
+    retrieved: 2026-12-18
+  partabot_com_follower:
+    url: https://partabot.com/products/so-arm101-follower-only.json
+    type: reseller
+    retrieved: 2026-12-18
+  roboticscenter_ai:
+    url: https://www.roboticscenter.ai/store/product/seeed-studio-so-arm101-pro-servo-motor-kit
+    type: reseller
+    retrieved: 2026-12-18
 specs: {}
 prices:
   - amount: 259
@@ -26,6 +42,7 @@ prices:
     quote: '"title":"Package 2: Unassembled Kit for the SO-101 Arms(1 Leader + 1 Follower +1 camera) \/ Black","price":"259.00"'
     seller: WowRobo Robotics
     availability: in_stock
+    config: Leader + follower, unassembled kit
     includes: unassembled kit, 1 leader arm + 1 follower arm + 1 camera
     note: Shopify store currency USD; same price in Black, White, Blue and Orange. The kit has both arms, not the follower alone. WowRobo is one of the kit sellers the SO-ARM100 README lists.
   - amount: 299
@@ -34,8 +51,88 @@ prices:
     quote: '"title":"Package 3: Assembled SO-101 Arm (1 Leader + 1 Follower +1 camera) \/ Black","price":"299.00"'
     seller: WowRobo Robotics
     availability: in_stock
+    config: Leader + follower, assembled
     includes: assembled, 1 leader arm + 1 follower arm + 1 camera
     note: Shopify store currency USD; same price in all four colours. Both arms, not the follower alone.
+  - amount: 249.9
+    currency: USD
+    source: seeedstudio_com
+    quote: SO-ARM101 Pro Servo Motor Kit SO-ARM101 Pro Unassembled Bundle SO-ARM 101 Assembled Kit Price $249.90 $297.31 $299.00
+    seller: Seeed Studio
+    availability: unknown
+    config: Leader + follower, electronics only
+    includes: 12 STS3215 servos (12V on the follower), 2 driver boards, power supplies and cables; 3D-printed parts not included
+    note: Seeed's 'SO-ARM101 Pro Servo Motor Kit', first price in the page's kit comparison table. 'Pro' is Seeed's name for the 12V follower motors. The servo-kit page's own table shows older figures ($189/$295/$299).
+  - amount: 297.31
+    currency: USD
+    source: seeedstudio_com
+    quote: SO-ARM101 Pro Servo Motor Kit SO-ARM101 Pro Unassembled Bundle SO-ARM 101 Assembled Kit Price $249.90 $297.31 $299.00
+    seller: Seeed Studio
+    availability: unknown
+    config: Leader + follower, unassembled kit
+    note: Seeed's 'SO-ARM101 Pro Unassembled Bundle' (servo kit plus 3D-printed parts), second price in the kit comparison table; the table marks the USB camera as excluded. 12V follower motors.
+  - amount: 299
+    currency: USD
+    source: seeedstudio_com
+    quote: SO-ARM101 Pro Servo Motor Kit SO-ARM101 Pro Unassembled Bundle SO-ARM 101 Assembled Kit Price $249.90 $297.31 $299.00
+    seller: Seeed Studio
+    availability: unknown
+    config: Leader + follower, assembled
+    includes: pre-assembled leader and follower arms, USB camera
+    note: Seeed's 'SO-ARM 101 Assembled Kit' (SKU 100046482), third price in the kit comparison table. 12V follower motors.
+  - amount: 329
+    currency: USD
+    source: partabot_com
+    quote: '"title":"Electronics only \/ Unassembled","price":"329.00"'
+    seller: PartaBot
+    availability: out_of_stock
+    config: Leader + follower, electronics only
+    includes: 6x 12V and 6x 7.4V STS3215 motors, 12V and 5V power supplies, 2 motor control boards, 2 USB-C cables, 4 table clamps; no 3D-printed parts
+    note: PartaBot's 'Electronics only' option; ships from the US. Shopify product data reports it not available.
+  - amount: 399
+    currency: USD
+    source: partabot_com
+    quote: '"title":"Full Kit \/ Unassembled","price":"399.00"'
+    seller: PartaBot
+    availability: out_of_stock
+    config: Leader + follower, unassembled kit
+    includes: 1 leader + 1 follower arm (12V follower motors), electronics and PLA+ 3D-printed parts, unassembled
+    note: PartaBot's 'Full Kit / Unassembled'; Shopify product data reports it not available.
+  - amount: 479
+    currency: USD
+    source: partabot_com
+    quote: '"title":"Full Kit \/ Assembled","price":"479.00"'
+    seller: PartaBot
+    availability: out_of_stock
+    config: Leader + follower, assembled
+    includes: 1 leader + 1 follower arm (12V follower motors), assembled
+    note: PartaBot's 'Full Kit / Assembled'; Shopify product data reports it not available.
+  - amount: 249
+    currency: USD
+    source: partabot_com_follower
+    quote: '"title":"Unassembled","price":"249.00"'
+    seller: PartaBot
+    availability: out_of_stock
+    config: Follower only, unassembled kit
+    includes: 1 follower arm (12V STS3215 motors), unassembled
+    note: PartaBot's 'SO-ARM101 (Follower only)'; Shopify product data reports it not available.
+  - amount: 299
+    currency: USD
+    source: partabot_com_follower
+    quote: '"title":"Assembled","price":"299.00"'
+    seller: PartaBot
+    availability: out_of_stock
+    config: Follower only, assembled
+    includes: 1 follower arm (12V STS3215 motors), assembled
+    note: PartaBot's 'SO-ARM101 (Follower only)'; Shopify product data reports it not available.
+  - amount: 450
+    currency: USD
+    source: roboticscenter_ai
+    quote: Seeed Studio SO-ARM101 Pro Servo Motor Kit $450.00 Backorder
+    seller: Robotics Center
+    availability: backorder
+    config: Leader + follower, electronics only
+    note: Resale of Seeed's SO-ARM101 Pro Servo Motor Kit (no 3D-printed parts).
 actuators:
   - actuator: feetech/sts3215-7-4v-st-3215-c001
     label: STS3215 Servo 7.4V, 1/345 gear (C001)

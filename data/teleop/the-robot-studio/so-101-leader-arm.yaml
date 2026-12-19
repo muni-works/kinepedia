@@ -25,6 +25,14 @@ sources:
     url: https://shop.wowrobo.com/products/so-arm101-diy-kit-assembled-version-1.json
     type: reseller
     retrieved: 2026-12-10
+  partabot_com:
+    url: https://partabot.com/products/so-arm101.json
+    type: reseller
+    retrieved: 2026-12-18
+  seeedstudio_com:
+    url: https://www.seeedstudio.com/SO-101-Assembled-Kit-Pro-p-6691.html
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   tracked_dof:
     - value: 6
@@ -65,6 +73,7 @@ prices:
     seller: WowRobo
     availability: in_stock
     note: Leader + follower kit, unassembled (1 leader, 1 follower, 1 camera)
+    config: Leader + follower, unassembled kit
   - amount: 299
     currency: USD
     source: shop_wowrobo_com
@@ -72,6 +81,52 @@ prices:
     seller: WowRobo
     availability: in_stock
     note: Leader + follower kit, assembled (1 leader, 1 follower, 1 camera)
+    config: Leader + follower, assembled
+  - amount: 329
+    currency: USD
+    source: partabot_com
+    quote: '"title":"Electronics only \/ Unassembled","price":"329.00"'
+    seller: PartaBot
+    availability: unknown
+    config: Leader + follower, electronics only
+  - amount: 399
+    currency: USD
+    source: partabot_com
+    quote: '"title":"Full Kit \/ Unassembled","price":"399.00"'
+    seller: PartaBot
+    availability: unknown
+    config: Leader + follower, unassembled kit
+  - amount: 479
+    currency: USD
+    source: partabot_com
+    quote: '"title":"Full Kit \/ Assembled","price":"479.00"'
+    seller: PartaBot
+    availability: unknown
+    config: Leader + follower, assembled
+  - amount: 249.9
+    currency: USD
+    source: seeedstudio_com
+    quote: SO-ARM101 Pro Servo Motor Kit SO-ARM101 Pro Unassembled Bundle SO-ARM 101 Assembled Kit Price $249.90 $297.31 $299.00
+    seller: Seeed Studio
+    availability: unknown
+    config: Leader + follower, electronics only
+    note: SO-ARM101 Pro Servo Motor Kit
+  - amount: 297.31
+    currency: USD
+    source: seeedstudio_com
+    quote: SO-ARM101 Pro Servo Motor Kit SO-ARM101 Pro Unassembled Bundle SO-ARM 101 Assembled Kit Price $249.90 $297.31 $299.00
+    seller: Seeed Studio
+    availability: unknown
+    config: Leader + follower, unassembled kit
+    note: SO-ARM101 Pro Unassembled Bundle
+  - amount: 299
+    currency: USD
+    source: seeedstudio_com
+    quote: SO-ARM101 Pro Servo Motor Kit SO-ARM101 Pro Unassembled Bundle SO-ARM 101 Assembled Kit Price $249.90 $297.31 $299.00
+    seller: Seeed Studio
+    availability: unknown
+    config: Leader + follower, assembled
+    note: SO-ARM 101 Assembled Kit
 documents:
   - kind: repository
     title: SO-ARM100 / SO-101 (STL files and bill of materials)

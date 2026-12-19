@@ -441,7 +441,7 @@ const priced = (xs: { p?: unknown }[]) => xs.filter((x) => x.p).length;
       const p = l.item.p;
       const tier = p ? unit(p, l.qty) : { n: 1, a: 0 };
       const seller = p
-        ? `<a class="k-a" href="${esc(p.u)}" rel="noopener${p.sp ? " sponsored" : ""}">${esc(p.s)}&nbsp;↗</a>${p.sp ? ` <a class="k-a paid" href="${DISCLOSURE}" title="We earn a commission if you buy through this link">paid link</a>` : ""}${[tier.n > 1 ? `${tier.n}+ price` : "", p.x].filter(Boolean).map((t) => `<small class="k-lbl">${esc(t)}</small>`).join("")}`
+        ? `<a class="k-a" href="${esc(p.u)}" rel="noopener${p.sp ? " sponsored" : ""}">${esc(p.s)}&nbsp;↗</a>${p.sp ? ` <a class="k-a paid" href="${DISCLOSURE}" title="We earn a commission if you buy through this link">affiliate</a>` : ""}${[tier.n > 1 ? `${tier.n}+ price` : "", p.x].filter(Boolean).map((t) => `<small class="k-lbl">${esc(t)}</small>`).join("")}`
         : l.item.b
           ? `<a class="k-a" href="${esc(l.item.b.u)}" rel="noopener">${esc(l.item.b.l)}&nbsp;↗</a><small class="k-lbl">no price listed</small>`
           : DOT;

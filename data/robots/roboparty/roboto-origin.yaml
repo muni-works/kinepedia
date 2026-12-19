@@ -21,6 +21,10 @@ sources:
     url: https://roboparty.com/products/RPO
     type: vendor
     retrieved: 2026-12-10
+  aifitlab_com:
+    url: https://aifitlab.com/products/roboparty-roboto-origin.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 1250
@@ -82,6 +86,16 @@ specs:
         120 N·m
       conditions:
         note: leg joints; arm joints are stated as 27 N·m
+prices:
+  - amount: 12450
+    currency: USD
+    source: aifitlab_com
+    quote: '"title":"Official Full Kit (NOT INCLUDE Battery)","price":"12450.00"'
+    seller: AIFIT Lab (aifitlab.com)
+    availability: backorder
+    config: Official Full Kit
+    includes: Full ROBOTO Origin kit, battery not included
+    note: The product page says the Official Full Kit 'is backordered and will ship as soon as it is back in stock'. The same listing also sells 'Official Kit 1' ($11,800) and 'Official Kit 2' ($2,400) and part kits, whose contents the page does not spell out.
 actuators:
   - label: DM 4340P (48V)
     count: 14

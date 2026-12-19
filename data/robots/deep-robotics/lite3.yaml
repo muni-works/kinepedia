@@ -21,6 +21,26 @@ sources:
     url: https://aifitlab.com/products/deep-robotics-lite3-robot.json
     type: reseller
     retrieved: 2026-12-10
+  maverickdrone_com:
+    url: https://www.maverickdrone.com/products/deep-robotics-jueying-lite-3.json
+    type: reseller
+    retrieved: 2026-12-18
+  openelab_io:
+    url: https://openelab.io/products/dr-lite3-basic
+    type: reseller
+    retrieved: 2026-12-18
+  openelab_io_2:
+    url: https://openelab.io/products/dr-lite3-venture
+    type: reseller
+    retrieved: 2026-12-18
+  openelab_io_3:
+    url: https://openelab.io/products/dr-lite3-pro
+    type: reseller
+    retrieved: 2026-12-18
+  openelab_io_4:
+    url: https://openelab.io/products/dr-lite3-lidar
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 406
@@ -74,6 +94,7 @@ prices:
     quote: '"title":"Basic \/ Without controller","price":"4250.00"'
     seller: AIFitLab
     availability: backorder
+    config: Basic, without controller
     note: Basic edition without controller; product page says it is backordered (still orderable)
   - amount: 4900
     currency: USD
@@ -81,6 +102,7 @@ prices:
     quote: '"title":"Basic \/ With controller","price":"4900.00"'
     seller: AIFitLab
     availability: backorder
+    config: Basic
     note: Basic edition with controller
   - amount: 17500
     currency: USD
@@ -88,7 +110,96 @@ prices:
     quote: '"title":"Pro \/ Without controller","price":"17500.00"'
     seller: AIFitLab
     availability: backorder
+    config: Pro, without controller
     note: Pro edition (adds NVIDIA Xavier NX and depth camera) without controller
+  - amount: 9650
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"Venture \/ With controller","price":"9650.00"'
+    seller: AIFitLab
+    availability: backorder
+    config: Venture
+    note: Venture edition with controller; product page says backordered.
+  - amount: 18150
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"Pro \/ With controller","price":"18150.00"'
+    seller: AIFitLab
+    availability: backorder
+    config: Pro
+    note: Pro edition with controller; product page says backordered.
+  - amount: 18950
+    currency: USD
+    source: aifitlab_com_2
+    quote: '"title":"LiDAR \/ With controller","price":"18950.00"'
+    seller: AIFitLab
+    availability: backorder
+    config: LiDAR
+    note: LiDAR edition with controller; product page says backordered.
+  - amount: 4950
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"Basic - RC","price":"4950.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    config: Basic
+    note: 'Store names it "Basic - RC": "Core Lite 3 platform with RC controller".'
+  - amount: 6500
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"Venture","price":"6500.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    config: Venture
+    note: The listing does not say whether the controller is included.
+  - amount: 12000
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"Pro","price":"12000.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    config: Pro
+    note: The listing does not say whether the controller is included.
+  - amount: 18000
+    currency: USD
+    source: maverickdrone_com
+    quote: '"title":"LiDAR","price":"18000.00"'
+    seller: Maverick Drone Systems
+    availability: unknown
+    config: LiDAR
+    note: The listing does not say whether the controller is included.
+  - amount: 5635
+    currency: EUR
+    source: openelab_io
+    quote: sku dr-lite3-basic regular price sale price 5.635,00
+    seller: OpenELAB
+    availability: unknown
+    config: Basic
+    note: Incl. VAT; listing says with remote control and battery.
+  - amount: 7187.5
+    currency: EUR
+    source: openelab_io_2
+    quote: sku dr-lite3-venture regular price sale price 7.187,50
+    seller: OpenELAB
+    availability: unknown
+    config: Venture
+    note: Incl. VAT; listing says with remote control and battery.
+  - amount: 10925
+    currency: EUR
+    source: openelab_io_3
+    quote: sku dr-lite3-pro regular price sale price 10.925,00
+    seller: OpenELAB
+    availability: unknown
+    config: Pro
+    note: Incl. VAT; listing says with remote control and battery.
+  - amount: 17825
+    currency: EUR
+    source: openelab_io_4
+    quote: sku dr-lite3-lidar regular price sale price 17.825,00
+    seller: OpenELAB
+    availability: unknown
+    config: LiDAR
+    note: Incl. VAT; listing says with remote control and battery.
 documents:
   - kind: model
     title: Lite3.urdf

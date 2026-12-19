@@ -19,6 +19,10 @@ sources:
     url: https://www.sharpa.com/pages/w01
     type: vendor
     retrieved: 2026-12-10
+  usrobotstore_com:
+    url: https://www.usrobotstore.com/products/sharpa-wave-w01.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   mass_g:
     - value: 1300
@@ -113,6 +117,31 @@ prices:
     seller: Robotics Center
     availability: in_stock
     note: Right hand
+    config: W01
+  - amount: 50000
+    currency: USD
+    source: usrobotstore_com
+    quote: '"title":"W01 \/ Left","price":"50000.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: W01
+    note: One hand, left or right at the same price
+  - amount: 95000
+    currency: USD
+    source: usrobotstore_com
+    quote: '"title":"W01 \/ Both sides","price":"95000.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: 'W01, pair'
+    note: Both sides (left + right)
+  - amount: 30000
+    currency: USD
+    source: usrobotstore_com
+    quote: '"title":"W01 - SE \/ Left","price":"30000.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: W01 SE
+    note: 'One hand, left or right at the same price; listed as ''W01 - SE'''
 actuators:
   - label: Proprietary Actuation Modules
     where: each active joint

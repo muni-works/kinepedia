@@ -17,6 +17,14 @@ sources:
     url: https://www.ufactory.cc/lite-6-collaborative-robot
     type: vendor
     retrieved: 2026-12-10
+  ufactory_us:
+    url: https://www.ufactory.us/product/lite-6
+    type: vendor
+    retrieved: 2026-12-18
+  generationrobots_com:
+    url: https://www.generationrobots.com/en/404225-lite-6-robotic-arm.html
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   payload_kg:
     - value: 0.6
@@ -68,7 +76,32 @@ prices:
     quote: Lite 6 (without accessories) $3,500.00
     seller: Robotics Center
     availability: in_stock
+    config: Lite 6 (Without Accessories)
     note: Arm only; the kit with Lite Gripper and Lite Vacuum Gripper is a separate configuration.
+  - amount: 4500
+    currency: USD
+    source: roboticscenter_ai
+    quote: Lite 6 Kit with Lite Gripper and Lite Vacuum Gripper $4,500.00
+    seller: Robotics Center
+    availability: unknown
+    config: Lite 6 Kit (Includes Lite Gripper & Lite Vacuum Gripper)
+    note: From the store's configuration selector; the page's in-stock label belongs to the default (arm-only) configuration.
+  - amount: 3500
+    currency: USD
+    source: ufactory_us
+    quote: Lite 6 (Without Accessories) Lite 6 Kit (Includes Lite Gripper & Lite Vacuum Gripper) Quantity $ 3,500.00 USD
+    seller: UFACTORY USA (ufactory.us)
+    availability: unknown
+    config: Lite 6 (Without Accessories)
+    note: Price shown for the default selection, the arm without accessories; the kit price only appears after choosing it in the store's selector.
+  - amount: 3600
+    currency: EUR
+    source: generationrobots_com
+    quote: UFactory | A-000000-07131 €3,600.00 VAT incl. €3,000.00 VAT excl.
+    seller: Generation Robots
+    availability: unknown
+    config: Lite 6 (Without Accessories)
+    note: VAT incl. (€3,000 excl.); delivery within 2 weeks. The page lists the Lite Gripper and vacuum pump as separate recommended accessories, so this is the arm alone.
 documents:
   - kind: datasheet
     title: UFACTORY Lite 6 specifications

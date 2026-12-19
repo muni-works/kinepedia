@@ -8,25 +8,28 @@ interface Props {
   title: string;
   /** an anchor, for links that jump here */
   id?: string;
-  /** sponsored: the store pays us for referrals (lib/affiliate); the row carries a "paid link" label */
-  rows: { title: string; href: string; meta?: string; value?: string; source?: number; sponsored?: boolean }[];
+  /** sponsored: the store pays us for referrals (lib/affiliate); the row carries an "affiliate" label */
+  rows: { title: string; href: string; config?: string; meta?: string; value?: string; source?: number; sponsored?: boolean }[];
+  /** under a page Section of its own (Where to buy): no title bar, full width */
+  bare?: boolean;
 }
-const { title, id, rows } = Astro.props;
+const { title, id, rows, bare = false } = Astro.props;
 ---
 
 {
   rows.length > 0 && (
-    <div class="k-panel" id={id}>
-      <div class="k-bar">{t(title)}</div>
+    <div class:list={["k-panel", { bare }]} id={id}>
+      {!bare && <div class="k-bar">{t(title)}</div>}
       {rows.map((r) => (
         <div class="k-dr link-row">
           <span>
             <a class="k-a" href={r.href} rel={storeRel(!!r.sponsored)} target="_blank">
               {r.title}
             </a>
+            {r.config && <span class="cfg">{r.config}</span>}
             {r.sponsored && (
               <a class="paid" href={DISCLOSURE} title={t("We earn a commission if you buy through this link")}>
-                {t("paid link")}
+                {t("affiliate")}
               </a>
             )}
             {r.meta && r.value && <span class="sub">{r.meta}</span>}
@@ -48,8 +51,20 @@ const { title, id, rows } = Astro.props;
 }
 
 <style>
+  .bare {
+    margin-bottom: 8px;
+  }
   .link-row a {
     text-decoration: none;
+  }
+  /* which configuration the listing is: the thing that explains two prices for one product */
+  .cfg {
+    margin-left: 8px;
+    padding: 0 5px;
+    font: 500 11px/16px var(--mono);
+    color: var(--text);
+    border: 1px solid var(--line);
+    white-space: nowrap;
   }
   .paid {
     margin-left: 6px;

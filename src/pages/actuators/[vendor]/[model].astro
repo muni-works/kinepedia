@@ -14,10 +14,12 @@ import { tagsOf } from "../../../lib/tags";
 import { lowestPrice, money } from "../../../lib/price";
 import { roundText } from "../../../lib/round";
 import { datasheet, type Row } from "../../../lib/kit";
-import { actuatorDownloads, actuatorLinks, actuatorExtras, actuatorVersions, closestInDensity, densityRank, termFor, usedIn, listings, priceBlock, sourceList, storeLink, STOCK } from "../../../lib/product";
+import { allListings, actuatorDownloads, actuatorLinks, actuatorExtras, actuatorVersions, closestInDensity, densityRank, termFor, usedIn, listings, priceBlock, sourceList, storeLink, STOCK } from "../../../lib/product";
 import ProductTop from "../../../components/product/ProductTop.astro";
 import Watch from "../../../components/kit/Watch.astro";
 import Gallery from "../../../components/product/Gallery.astro";
+import { DISCLOSURE } from "../../../lib/affiliate";
+import StoreGrid from "../../../components/product/StoreGrid.astro";
 import LinkPanel from "../../../components/product/LinkPanel.astro";
 import PriceHistory from "../../../components/product/PriceHistory.astro";
 import Sources from "../../../components/product/Sources.astro";
@@ -70,6 +72,7 @@ const inHands = handsWithActuator(a.id);
 const summary = actuatorSummary(a, uses.map((u) => u.robot));
 const sellers = listings(a).map((l) => ({
   title: l.seller,
+  config: l.config,
   href: l.url,
   meta: [t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
@@ -150,9 +153,17 @@ const path = `data/actuators/${a.id}.yaml`;
     <Watch slot="watch" target={`actuator:${a.id}`} label={name} align="left" />
   </ProductTop>
 
+  {
+    sellers.length > 0 && (
+      <>
+        <Section title="Where to buy" id="where-to-buy" note="stores that pay us first" link={{ label: "How affiliate links work", href: DISCLOSURE }} />
+        <StoreGrid rows={allListings(a)} />
+      </>
+    )
+  }
+
   <Section title="Datasheet" id="datasheet" />
   <Datasheet groups={sheet}>
-    <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
     <PriceHistory kind="actuator" id={a.id} rec={a} />
     <LinkPanel title="Downloads" rows={actuatorDownloads(a)} />
     {

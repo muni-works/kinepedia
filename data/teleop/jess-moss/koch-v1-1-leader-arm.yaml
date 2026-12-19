@@ -17,6 +17,10 @@ sources:
     url: https://robotis.us/koch-v1-1-low-cost-robot-arm-leader/
     type: reseller
     retrieved: 2026-12-15
+  robotis_us_json:
+    url: https://www.robotis.us/products/koch-v1-1-low-cost-robot-arm-leader.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   tracked_dof:
     - value: 6
@@ -59,6 +63,15 @@ prices:
     availability: out_of_stock
     includes: "Koch v1.1 Leader bundle (SKU INC-311): Dynamixel parts for the leader arm; 3D-printed parts optional (+$40); follower not included"
     note: "ROBOTIS's official parts bundle, not assembled; third-party components not included. Page shows 'Sold out', 'Expected ship date: Q1 2026'."
+    config: No 3D Printed Parts
+  - amount: 244.85
+    currency: USD
+    source: robotis_us_json
+    quote: '"title":"[3D Printed Parts] Koch Leader ($40) - Lead Time 3-4 Business Days","price":"244.85"'
+    seller: ROBOTIS America
+    availability: out_of_stock
+    config: 3D Printed Parts
+    note: Leader bundle with the 3D-printed parts added (+$40); follower not included
 documents:
   - kind: repository
     title: Koch v1.1 low-cost robot arm

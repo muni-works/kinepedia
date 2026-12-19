@@ -1,9 +1,10 @@
 // Affiliate links, added at build time and never stored in the records. Records keep the clean
 // store URL they were read from; when a store's program has approved the site and its ID is filled
-// in below, the outgoing buy link gets the program's tag, rel="sponsored" and a "paid link" label
-// pointing at the disclosure page, and the store is listed there. Nothing else changes: payment
-// never decides sort order, which listing gets the big button, or which facts are shown
-// (docs/affiliates.md has the programs, how to join them and where each ID comes from).
+// in below, the outgoing buy link gets the program's tag, rel="sponsored" and an "affiliate" label
+// pointing at the disclosure page, and the store is listed there. Payment also orders the stores
+// and picks the buy button's default (highest commission first, lib/product listings), which the
+// disclosure page says; it never changes which facts or prices are shown (docs/affiliates.md has
+// the programs, how to join them and where each ID comes from).
 //
 // Every program we might join is listed with its ID left empty, and an empty ID means the store
 // does not pay us: its links stay exactly as they are, unlabelled, and the disclosure page leaves
@@ -27,6 +28,9 @@ export type Affiliate = {
   program: string;
   /** the commission as the program states it, for the disclosure page */
   rate: string;
+  /** the commission as a number, percent, for ordering listings; pctFor overrides it per record id */
+  pct?: number;
+  pctFor?: Record<string, number>;
   tag: Tag;
   /** a sentence the program requires on the site (Amazon's), shown on the disclosure page while the program is on */
   statement?: string;
@@ -38,12 +42,14 @@ const seeed: Affiliate = {
   name: "Seeed Studio",
   program: "Seeed Studio affiliate program (in-house)",
   rate: "3%",
+  pct: 3,
   tag: { kind: "param", param: "", id: "" },
 };
 const openelab: Affiliate = {
   name: "OpenELAB",
   program: "OpenELAB affiliate program (UpPromote)",
   rate: "5%",
+  pct: 5,
   tag: { kind: "param", param: "sca_ref", id: "" },
 };
 const knoxlabs: Affiliate = {
@@ -62,6 +68,7 @@ const ozrobotics: Affiliate = {
   name: "OzRobotics",
   program: "OzRobotics affiliate program (in-house)",
   rate: "5%",
+  pct: 5,
   tag: { kind: "param", param: "", id: "" },
 };
 const dfrobot: Affiliate = {
@@ -98,6 +105,16 @@ const aliexpress: Affiliate = {
   rate: "by category",
   tag: { kind: "links", links: {} },
 };
+// GRID: used humanoid robots, Los Angeles. No public program: a deal with the founder, who knows the
+// owner. Code "muni"; ?ref= is our guess at the parameter until GRID confirms how it tracks.
+const grid: Affiliate = {
+  name: "GRID",
+  program: "GRID referral agreement (direct; the founder knows Kinepedia's owner)",
+  rate: "2–3% on the Unitree R1; 5% on the G1 and other models and brands",
+  pct: 5,
+  pctFor: { "unitree/r1": 2.5 },
+  tag: { kind: "param", param: "ref", id: "muni" },
+};
 
 /** store host (subdomains match) → its program. IDs empty: nothing is tagged until one is filled in. */
 export const AFFILIATES: Record<string, Affiliate> = {
@@ -112,6 +129,7 @@ export const AFFILIATES: Record<string, Affiliate> = {
   "logitech.com": logitech,
   "amazon.com": amazon,
   "aliexpress.com": aliexpress,
+  "grid.auction": grid,
 };
 
 export const DISCLOSURE = "/about/affiliate-links/";
@@ -175,6 +193,13 @@ export const affiliateLink = (
   const a = affiliateFor(url);
   const href = a && tagged(url, a.tag);
   return href ? { href, sponsored: true } : { href: url, sponsored: false };
+};
+
+/** what a store pays us on a record, percent; 0 when it doesn't pay (or states no number) */
+export const commissionFor = (url: string, recordId?: string): number => {
+  const a = affiliateFor(url);
+  if (!a) return 0;
+  return (recordId && a.pctFor?.[recordId]) ?? a.pct ?? 0;
 };
 
 /** rel for an outgoing store link */

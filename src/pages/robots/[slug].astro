@@ -13,9 +13,11 @@ import { headline, topTorque, fmt } from "../../lib/headline";
 import { lowestPrice, money } from "../../lib/price";
 import { roundText } from "../../lib/round";
 import { datasheet, ROBOT_SPECS, ROBOT_SPEC_GROUPS, type Row } from "../../lib/kit";
-import { jointActuators, listings, nearestInPrice, plateCallouts, plateOf, priceBlock, robotDownloads, robotLinks, robotVersions, sourceList, storeLink, STOCK, termFor } from "../../lib/product";
+import { jointActuators, allListings, nearestInPrice, plateCallouts, plateOf, priceBlock, robotDownloads, robotLinks, robotVersions, sourceList, storeLink, STOCK, termFor } from "../../lib/product";
 import ProductTop from "../../components/product/ProductTop.astro";
 import Gallery from "../../components/product/Gallery.astro";
+import { DISCLOSURE } from "../../lib/affiliate";
+import StoreGrid from "../../components/product/StoreGrid.astro";
 import LinkPanel from "../../components/product/LinkPanel.astro";
 import PriceHistory from "../../components/product/PriceHistory.astro";
 import GuidesAbout from "../../components/learn/GuidesAbout.astro";
@@ -26,6 +28,7 @@ import EditLine from "../../components/product/EditLine.astro";
 import OnBoard from "../../components/product/OnBoard.astro";
 import BuildList from "../../components/product/BuildList.astro";
 import SupplyChain from "../../components/product/SupplyChain.astro";
+import PageNav from "../../components/kit/PageNav.astro";
 import Section from "../../components/kit/Section.astro";
 import Datasheet from "../../components/kit/Datasheet.astro";
 import VsLinks from "../../components/product/VsLinks.astro";
@@ -74,10 +77,12 @@ const chips = [
 ];
 
 const sheet = rec.specs ? datasheet(rec, { specs: ROBOT_SPECS, groups: ROBOT_SPEC_GROUPS, terms: true }) : [];
-const sellers = listings(rec).map((l) => ({
+// new and used units together, in the buy menu's order; a used one is marked used and is never the robot's price
+const sellers = allListings(rec).map((l) => ({
   title: l.seller,
+  config: l.config,
   href: l.url,
-  meta: [t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
+  meta: [l.used && t("used"), l.newFrom && t("new from {price}", { price: l.newFrom }), t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
   value: money(l.amount, l.currency),
   source: l.n,
   sponsored: l.sponsored,
@@ -125,6 +130,7 @@ const toBuild = rec.availability.status === "open_source" && (robot.uses.length 
 
 // the page's sections, for the jump list under the top: only those this robot has
 const contents = [
+  sellers.length > 0 && { label: "Where to buy", id: "where-to-buy" },
   { label: "Datasheet", id: "datasheet" },
   toBuild && { label: "Actuators to build it", id: "build" },
   onBoard && { label: "On board", id: "on-board" },
@@ -179,10 +185,16 @@ const robotLd = {
     <Watch slot="watch" target={`robot:${robot.slug}`} label={`${vendorName} ${robot.name}`} align="left" />
   </ProductTop>
 
-  <nav class="contents" aria-label={t("On this page")}>
-    <span class="k-lbl">{t("On this page")}</span>
-    {contents.map((c) => <a href={`#${c.id}`}>{t(c.label)}</a>)}
-  </nav>
+  <PageNav items={contents} />
+
+  {
+    sellers.length > 0 && (
+      <>
+        <Section title="Where to buy" id="where-to-buy" note="stores that pay us first" link={{ label: "How affiliate links work", href: DISCLOSURE }} />
+        <StoreGrid rows={allListings(rec)} />
+      </>
+    )
+  }
 
   <Section title="Datasheet" id="datasheet" link={manual ? { label: `${manual.kind === "manual" ? "User manual" : "Datasheet"} ↗`, href: manual.url } : undefined} />
   <Datasheet groups={sheet}>
@@ -258,7 +270,6 @@ const robotLd = {
         </div>
       ) : null
     }
-    <LinkPanel title="Where to buy" id="where-to-buy" rows={sellers} />
     <PriceHistory kind="robot" id={rec.id} rec={rec} />
     <LinkPanel title="Downloads" rows={downloads} />
     {
@@ -356,24 +367,6 @@ const robotLd = {
 </Base>
 
 <style>
-  /* the jump list: a long page's sections, one line under the top */
-  .contents {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 18px;
-    margin-top: 28px;
-    padding: 8px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    font: 400 13px/24px var(--mono);
-  }
-  .contents a {
-    text-decoration: none;
-  }
-  .contents a:hover {
-    color: var(--sel);
-  }
   .inside :global(.plate .sheet) {
     height: min(80vh, 680px);
   }

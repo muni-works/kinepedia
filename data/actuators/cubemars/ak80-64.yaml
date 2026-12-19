@@ -21,6 +21,10 @@ sources:
     url: https://www.cubemars.com/product/ak80-64-kv80-robotic-actuator.html
     type: vendor
     retrieved: 2026-12-11
+  store_cubemars_com_json:
+    url: https://store.cubemars.com/products/ak80-64.json
+    type: vendor
+    retrieved: 2026-12-18
 specs:
   peak_torque_nm:
     - value: 120
@@ -173,4 +177,14 @@ prices:
     quote: $889.90
     note: list price on vendor page
     source: cubemars_com
+    config: Without driver board
+  - amount: 989.9
+    currency: USD
+    source: store_cubemars_com_json
+    quote: '"title":"YES","price":"989.90"'
+    seller: CubeMars Store (store.cubemars.com)
+    availability: in_stock
+    config: With driver board
+    includes: 'Driver Board: YES'
+    note: 'Store listing ''AK80-64 KV80'' offers only the Driver Board YES variant (available=true). The cubemars.com $889.90 entry is tagged Without driver board: that page''s selector reads ''Driver Board NO / 有'', and the $100 gap matches the NO/YES spread on other AK listings (inferred, not shown per option).'
 notes: Read vendor product page text (Specification block). Peak/rated figures as published; AK-series page lists CAN and UART connectors.

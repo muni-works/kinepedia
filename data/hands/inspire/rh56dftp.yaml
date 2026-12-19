@@ -17,6 +17,10 @@ sources:
     url: https://robosavvy.co.uk/rh56dftphands.html
     type: reseller
     retrieved: 2026-12-10
+  usrobotstore_com:
+    url: https://www.usrobotstore.com/products/inspire-robots-5-finger-robotic-dexterous-hand-rh56e2.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   dof:
     - value: 12
@@ -101,6 +105,14 @@ prices:
     seller: RoboSavvy
     availability: in_stock
     note: one hand; the page prints £6,218.06 and £5,181.72 side by side without labels (ratio 1.2, consistent with incl./excl. UK VAT)
+  - amount: 8900
+    currency: USD
+    source: usrobotstore_com
+    quantity: 1
+    quote: '"title":"RS485 + ModbusTCP \/ Left Hand","price":"8900.00"'
+    seller: US Robot Store
+    availability: unknown
+    note: 'One hand, left or right, RS485 or CAN at the same price; listed as ''RH56E2 (RH56DFTP for Unitree G1, H2 Humanoid Robot)'''
 actuators:
   - label: micro actuator
     count: 6

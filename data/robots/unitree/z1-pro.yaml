@@ -17,6 +17,22 @@ sources:
     url: https://www.robotshop.com/products/unitree-z1-pro-robot-arm
     type: reseller
     retrieved: 2026-12-16
+  shop_unitree_com:
+    url: https://shop.unitree.com/products/unitree-z1.json
+    type: vendor
+    retrieved: 2026-12-18
+  stemfinity_com:
+    url: https://stemfinity.com/products/unitree-z1-robotic-arms.json
+    type: reseller
+    retrieved: 2026-12-18
+  top3dshop_com:
+    url: https://top3dshop.com/product/unitree-robotics-z1-pro
+    type: reseller
+    retrieved: 2026-12-18
+  scan_co_uk:
+    url: https://www.scan.co.uk/products/unitree-z1-pro-robotic-arm-6-degrees-of-freedom-3-kg-payload-740-mm-reach-high-torque-joint-design
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   reach_mm:
     - value: 740
@@ -64,6 +80,34 @@ prices:
     quote: "Price: 14041.75 USD"
     seller: RobotShop (US)
     availability: unknown
+  - amount: 15999
+    currency: USD
+    source: shop_unitree_com
+    quote: '"title":"Z1 Pro","price":"15999.00"'
+    seller: Unitree official store (shop.unitree.com)
+    availability: in_stock
+    note: Only Z1 variant in the store; Shopify reports available=true.
+  - amount: 15637.5
+    currency: USD
+    source: stemfinity_com
+    quote: '"title":"Z1 Pro","price":"15637.50"'
+    seller: STEMfinity
+    availability: in_stock
+    note: 'Z1 Pro variant of the "Unitree Z1 Robotic Arms" listing.'
+  - amount: 10599
+    currency: USD
+    source: top3dshop_com
+    quote: Price $10,599.00
+    seller: Top3DShop
+    availability: backorder
+    note: End effectors optional (sold as add-ons); lead time 3-4 weeks.
+  - amount: 8399.99
+    currency: GBP
+    source: scan_co_uk
+    quote: 'Manufacturer code: Z1 PRO £8,399.99 Item currently awaiting an ETA Pre Order'
+    seller: Scan Computers
+    availability: preorder
+    note: Awaiting an ETA.
 documents:
   - kind: model
     title: z1_description

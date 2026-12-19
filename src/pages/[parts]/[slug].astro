@@ -58,6 +58,7 @@ const options = priced ? priceOptions(priced) : [];
 const sellers = priced
   ? listings(priced).map((l) => ({
       title: l.seller,
+      config: l.config,
       href: l.url,
       meta: [t(l.kind), l.includes, l.availability && t(STOCK[l.availability])].filter(Boolean).join(" · ") || undefined,
       value: money(l.amount, l.currency),

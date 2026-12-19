@@ -28,6 +28,10 @@ sources:
     url: https://steadywin.cn/h-pd-134.html
     type: vendor
     retrieved: 2026-12-15
+  openelab_com_json:
+    url: https://openelab.com/products/steadywin-gim6010-8-brushless-gearmotor.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   nominal_voltage_v:
     - value: 24
@@ -412,4 +416,59 @@ prices:
     source: openelab_com
     quote: "GDS68(24V) / Dual Encoder / None - $151.99"
     note: "Variant 'GDS68(24V) / Dual Encoder / None' (SKU SW-GIM6010-8-S68-2E-24V), the page's default; no sale on 2026-12-10 (was sale $131.99, regular $142.99 on 2026-11-29). 'Duties & Customs Fees Included'."
+    config: GDS68, dual encoder
+  - amount: 139.99
+    currency: USD
+    source: openelab_com_json
+    quote: '"title":"GDS68(24V) / None / None","price":"139.99"'
+    seller: OpenELAB
+    availability: unknown
+    config: GDS68, single encoder
+    includes: 'Variant ''GDS68(24V) / None / None'''
+    note: 'Shopify product data, openelab.com (US store), duties included. Encoder ''None'' = no second (output-side) encoder, i.e. single encoder. The 48V GDS68 variant is the same price.'
+  - amount: 217.99
+    currency: USD
+    source: openelab_com_json
+    quote: '"title":"GDS68(48V) / Dual Encoder / With brake","price":"217.99"'
+    seller: OpenELAB
+    availability: unknown
+    config: GDS68, dual encoder, brake
+    includes: 'Variant ''GDS68(48V) / Dual Encoder / With brake'''
+    note: 'Shopify product data, openelab.com (US store), duties included. Encoder ''None'' = no second (output-side) encoder, i.e. single encoder. Brake offered only with the 48V GDS68.'
+  - amount: 197.99
+    currency: USD
+    source: openelab_com_json
+    quote: '"title":"GDZ468 / None / None","price":"197.99"'
+    seller: OpenELAB
+    availability: unknown
+    config: GDZ468, single encoder
+    includes: 'Variant ''GDZ468 / None / None'''
+    note: 'Shopify product data, openelab.com (US store), duties included. Encoder ''None'' = no second (output-side) encoder, i.e. single encoder.'
+  - amount: 214.99
+    currency: USD
+    source: openelab_com_json
+    quote: '"title":"GDZ468 / Dual Encoder / None","price":"214.99"'
+    seller: OpenELAB
+    availability: unknown
+    config: GDZ468, dual encoder
+    includes: 'Variant ''GDZ468 / Dual Encoder / None'''
+    note: 'Shopify product data, openelab.com (US store), duties included. Encoder ''None'' = no second (output-side) encoder, i.e. single encoder.'
+  - amount: 161.99
+    currency: USD
+    source: openelab_com_json
+    quote: '"title":"GDK468(24V） / None / None","price":"161.99"'
+    seller: OpenELAB
+    availability: unknown
+    config: GDK468, single encoder
+    includes: 'Variant ''GDK468(24V） / None / None'''
+    note: 'Shopify product data, openelab.com (US store), duties included. Encoder ''None'' = no second (output-side) encoder, i.e. single encoder. The 48V GDK468 variant is the same price.'
+  - amount: 179.99
+    currency: USD
+    source: openelab_com_json
+    quote: '"title":"GDK468(24V） / Dual Encoder / None","price":"179.99"'
+    seller: OpenELAB
+    availability: unknown
+    config: GDK468, dual encoder
+    includes: 'Variant ''GDK468(24V） / Dual Encoder / None'''
+    note: 'Shopify product data, openelab.com (US store), duties included. Encoder ''None'' = no second (output-side) encoder, i.e. single encoder. The 48V GDK468 variant is the same price.'
 notes: "Vendor product page has no text specs; vendor facts transcribed from spec-table image '6010-8.jpg' embedded on steadywin.cn/h-pd-115.html (https://14180476.s21i.faiusr.com/2/ABUIABACGAAgxr7y0QYotIOoyQUw1As4rQ8.jpg), which has two columns: rated voltage 24 V and 48 V (different windings - different Kt, resistance, current). Each fact's conditions names the column. TERMINOLOGY: '堵转扭矩(Peak torque)' = stall torque in Chinese. CONFLICTS vs OpenELAB (SDC104-driver spec table, 24V): rated torque 4.85 (vendor 24V) vs 5 N·m; stall 12.39 vs 11 N·m; rated speed 245 vs 120 rpm; max speed 291.2 vs 420 rpm; torque constant 0.61 vs 0.47; speed constant 11.54 vs 17.5 rpm/V; voltage range 12~48 vs 12–56 V; comms CAN vs CAN & Type-C. Line inductance values (230.77 / 823.47 mH) look like µH mislabeled as mH. Manual 'GIM6010-8使用说明手册_rev2.2' is a download - not opened."

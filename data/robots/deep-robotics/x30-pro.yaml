@@ -17,6 +17,14 @@ sources:
     url: https://www.deeprobotics.cn/en/products/detail/6.html
     type: vendor
     retrieved: 2026-12-10
+  aifitlab_com:
+    url: https://aifitlab.com/products/deep-robotics-x30-robot.json
+    type: reseller
+    retrieved: 2026-12-18
+  openelab_io:
+    url: https://openelab.io/products/dr-x30-pro
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   height_mm:
     - value: 715
@@ -71,6 +79,20 @@ prices:
     seller: Maverick Drone Systems
     availability: unknown
     note: dealer list price; special order, placed by quote request
+  - amount: 100000
+    currency: USD
+    source: aifitlab_com
+    quote: '"title":"X30 Pro","price":"100000.00"'
+    seller: AIFitLab
+    availability: backorder
+    note: 'X30 Pro variant of the "DEEP Robotics X30 Robot" listing; product page says backordered.'
+  - amount: 96600
+    currency: EUR
+    source: openelab_io
+    quote: sku dr-x30-pro regular price sale price 96.600,00
+    seller: OpenELAB
+    availability: unknown
+    note: 'Incl. VAT; listing "DEEP Robotics Jueying X30 Pro ... with remote control and battery".'
 documents:
   - kind: model
     title: X30.urdf

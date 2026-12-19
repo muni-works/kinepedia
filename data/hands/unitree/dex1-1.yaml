@@ -23,6 +23,18 @@ sources:
     url: https://shop.unitree.com/products/unitree-dex1-1.json
     type: vendor
     retrieved: 2026-12-10
+  robostore_com:
+    url: https://robostore.com/products/unitree-dex1-1-v1-standard-gripper.json
+    type: reseller
+    retrieved: 2026-12-18
+  robostore_com_2:
+    url: https://robostore.com/products/unitree-dex1-1-v2-advanced-gripper-rgb-camera.json
+    type: reseller
+    retrieved: 2026-12-18
+  usrobotstore_com:
+    url: https://www.usrobotstore.com/products/dex1-1-gripper-compatible-with-all-unitree-g1-models-and-h2.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   mass_g:
     - value: 550
@@ -119,6 +131,7 @@ prices:
     seller: Unitree official store (shop.unitree.com)
     availability: in_stock
     note: Standard version
+    config: Standard
   - amount: 450
     currency: USD
     source: shop_unitree_com_2
@@ -128,6 +141,42 @@ prices:
     availability: in_stock
     includes: camera
     note: Advanced version with camera
+    config: Advanced
+  - amount: 380
+    currency: USD
+    source: robostore_com
+    quantity: 1
+    quote: '"title":"Single Hand","price":"380.00"'
+    seller: RoboStore
+    availability: unknown
+    config: Standard
+    note: 'listed as ''Unitree Dex1-1 V1 Standard Gripper'''
+  - amount: 580
+    currency: USD
+    source: robostore_com_2
+    quantity: 1
+    quote: '"title":"Single Hand","price":"580.00"'
+    seller: RoboStore
+    availability: unknown
+    config: Advanced
+    includes: RGB camera
+    note: 'listed as ''Unitree Dex1-1 V2 Advanced Gripper with RGB Camera'''
+  - amount: 380
+    currency: USD
+    source: usrobotstore_com
+    quantity: 1
+    quote: '"title":"Standard","price":"380.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: Standard
+  - amount: 580
+    currency: USD
+    source: usrobotstore_com
+    quantity: 1
+    quote: '"title":"Advanced","price":"580.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: Advanced
 actuators:
   - label: Motor
     source: unitree_com

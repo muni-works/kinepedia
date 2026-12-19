@@ -1,0 +1,214 @@
+---
+// StoreGrid: every listing of a product as a table, one row per store and configuration, the way
+// price-comparison sites (PCPartPicker, Octopart) lay out their sellers. Each fact has its own
+// column and chip, nothing is cut off: configuration, store (with an "affiliate" chip when the
+// store pays us, and "maker" for the maker's own store), condition (used units show what the same
+// configuration costs new), stock and price. Rows come in lib/product listings order.
+//   <StoreGrid rows={allListings(rec)} />                   the Where to buy section
+//   <StoreGrid rows={store.rows} compact />                  the buy button's menu: each row is the link
+import { t } from "../../lib/i18n";
+import { DISCLOSURE, storeRel } from "../../lib/affiliate";
+import { money } from "../../lib/price";
+import { STOCK, type Listing } from "../../lib/product";
+
+interface Props {
+  rows: Listing[];
+  /** the menu under the buy button: whole rows are links, no source numbers */
+  compact?: boolean;
+}
+const { rows, compact = false } = Astro.props;
+const hasConfig = rows.some((r) => r.config);
+const hasUsed = rows.some((r) => r.used);
+// "Unitree official store (shop.unitree.com)" → "Unitree": the maker chip says whose store it is
+const store = (s: string) => s.replace(/\s*\([^)]*\)$/, "").replace(/\s+(official\s+)?(online\s+)?store$/i, "");
+const stockClass = (a?: string) => (a === "in_stock" ? "good" : a === "out_of_stock" || a === "discontinued" ? "off" : "");
+const cols = ["store", hasConfig && "config", hasUsed && "cond", "stock", "price"].filter(Boolean) as string[];
+---
+
+{
+  rows.length > 0 && (
+    <div class:list={["sg", { compact }]} style={`--gtc: minmax(0, 1.6fr) ${"auto ".repeat(cols.length - 1)}`} role="table" aria-label={t("Where to buy")}>
+      <div class="sg-row sg-head k-lbl" role="row">
+        <span role="columnheader">{t("Store")}</span>
+        {hasConfig && <span role="columnheader">{t("Configuration")}</span>}
+        {hasUsed && <span role="columnheader">{t("Condition")}</span>}
+        <span role="columnheader">{t("Stock")}</span>
+        <span role="columnheader" class="num">{t("Price")}</span>
+      </div>
+      {rows.map((r) => {
+        const Row = compact ? "a" : "div";
+        return (
+          <Row class="sg-row" role="row" {...(compact ? { href: r.url, rel: storeRel(!!r.sponsored), target: "_blank" } : {})}>
+            <span class="who" role="cell">
+              {compact ? (
+                <span class="name">{store(r.seller)}</span>
+              ) : (
+                <a class="name k-a" href={r.url} rel={storeRel(!!r.sponsored)} target="_blank">
+                  {store(r.seller)} ↗
+                </a>
+              )}
+              {r.kind === "maker store" && <span class="k-chip">{t("maker")}</span>}
+              {r.sponsored &&
+                (compact ? (
+                  <span class="k-chip aff" title={t("We earn a commission if you buy through this link")}>{t("affiliate")}</span>
+                ) : (
+                  <a class="k-chip aff" href={DISCLOSURE} title={t("We earn a commission if you buy through this link")}>
+                    {t("affiliate")}
+                  </a>
+                ))}
+              {!compact && r.includes && <span class="k-lbl inc">{r.includes}</span>}
+            </span>
+            {hasConfig && (
+              <span class="cfg" role="cell">
+                {r.config ?? <span class="k-z">·</span>}
+              </span>
+            )}
+            {hasUsed && (
+              <span role="cell">
+                <span class:list={["k-chip", { live: r.used }]}>{t(r.used ? "used" : "new")}</span>
+                {r.newFrom && <span class="k-lbl comp">{t("new from {price}", { price: r.newFrom })}</span>}
+              </span>
+            )}
+            <span role="cell">
+              {r.availability && STOCK[r.availability] ? <span class:list={["k-chip", stockClass(r.availability)]}>{t(STOCK[r.availability])}</span> : <span class="k-z">·</span>}
+            </span>
+            <span class="num price" role="cell">
+              {money(r.amount, r.currency)}
+              {!compact && r.n !== undefined && (
+                <sup>
+                  <a href={`#source-${r.n}`} aria-label={t("source {n}", { n: r.n })}>
+                    {r.n}
+                  </a>
+                </sup>
+              )}
+            </span>
+          </Row>
+        );
+      })}
+    </div>
+  )
+}
+
+<style>
+  /* one grid for the whole table; each row is a subgrid so the columns line up across rows */
+  .sg {
+    display: grid;
+    grid-template-columns: var(--gtc);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .sg-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    column-gap: 20px;
+    padding: 9px 14px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .sg-row + .sg-row {
+    border-top: 1px solid var(--line);
+  }
+  .sg-head {
+    padding-block: 6px;
+  }
+  a.sg-row:hover {
+    background: var(--bg);
+  }
+  a.sg-row:hover .name {
+    color: var(--sel);
+  }
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    min-width: 0;
+  }
+  .name {
+    font: 400 14px/20px var(--sans);
+    text-decoration: none;
+  }
+  .aff {
+    border-style: dashed;
+  }
+  a.aff:hover {
+    color: var(--sel);
+    border-color: var(--sel);
+  }
+  .inc {
+    flex-basis: 100%;
+  }
+  .cfg {
+    font: 500 13px/20px var(--mono);
+    white-space: nowrap;
+  }
+  .comp {
+    display: block;
+    white-space: nowrap;
+  }
+  .k-chip.off {
+    color: var(--label);
+    border-color: var(--line);
+    text-decoration: line-through;
+  }
+  .num {
+    text-align: right;
+    justify-self: end;
+  }
+  .price {
+    font: 500 15px/20px var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .price sup {
+    font-size: 10px;
+    margin-left: 2px;
+  }
+  .compact {
+    border: 0;
+    background: none;
+  }
+  .compact .sg-row {
+    column-gap: 14px;
+    padding: 8px 12px;
+  }
+  /* a phone: store and price on the first line, configuration, condition and stock in one line under them */
+  @media (max-width: 640px) {
+    .sg {
+      display: block;
+    }
+    .sg-row.sg-head {
+      display: none;
+    }
+    .sg-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+    }
+    .sg-row > .who {
+      flex: 1 1 60%;
+    }
+    .sg-row > .price {
+      order: 1;
+    }
+    /* a line break after the price */
+    .sg-row::after {
+      content: "";
+      order: 1;
+      flex-basis: 100%;
+    }
+    .sg-row > span:not(.who):not(.price) {
+      order: 2;
+    }
+    .sg-row > span:not(.who):not(.price):has(> .k-z:only-child) {
+      display: none;
+    }
+    .comp {
+      display: inline;
+      margin-left: 6px;
+    }
+  }
+</style>
