@@ -24,6 +24,10 @@ sources:
     url: https://aifitlab.com/products/steadywin-gim6010-48-planetary-reducer-servo-motor?variant=44390407143560
     type: reseller
     retrieved: 2026-12-15
+  aifitlab_com_json:
+    url: https://aifitlab.com/products/steadywin-gim6010-48-planetary-reducer-servo-motor.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   nominal_voltage_v:
     - value: 24
@@ -153,4 +157,14 @@ prices:
     availability: unknown
     includes: GIM6010-48 (48-Slot Star Winding) without Break / GDS68 (SDC104) Driver / Without Secondary Encoder
     note: aifitlab.com, USD (Shopify currency USD). Visible price text is the default motor-only variant ($135); the GDS68 variant price $165 is from the page JSON-LD offer. With-brake GDS68 variant is $215. OpenELAB does not offer a GDS68 option.
+    config: Single encoder
+  - amount: 215
+    currency: USD
+    source: aifitlab_com_json
+    quote: '"title":"GIM6010-48 (48-Slot Star Winding) with Break / GDS68 (SDC104) Driver / Without Secondary Encoder","price":"215.00"'
+    seller: AIFITLAB
+    availability: unknown
+    config: Single encoder, brake
+    includes: 'Variant ''GIM6010-48 (48-Slot Star Winding) with Break / GDS68 (SDC104) Driver / Without Secondary Encoder'''
+    note: 'Shopify product data. ''Break'' is the store''s spelling of brake.'
 notes: OpenELAB reseller text table with two official configurations (GDS68, GDZ468), full-row quotes. Hardware same 48:1 planetary motor, different drivers, so electrical/speed values differ. Steadywin own page not read.

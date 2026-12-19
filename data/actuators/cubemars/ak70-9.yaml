@@ -227,6 +227,7 @@ prices:
     availability: in_stock
     includes: "Driver Board: NO"
     note: Default variant is Driver Board NO; available=true in Shopify product data. This fills the 'NO' price the record notes could not select on cubemars.com (header there shows '$398.90 ~ $498.90').
+    config: Without driver board
   - amount: 498.9
     currency: USD
     source: store_cubemars_com
@@ -235,4 +236,5 @@ prices:
     availability: in_stock
     includes: "Driver Board: YES"
     note: Variant price from product data only (not default-rendered). Matches cubemars.com YES price already in record notes. A separate older store item 'AK70-9 KV60' (handle ak70-9) is $498.90, compare-at $518.90 - not V3.0.
+    config: With driver board
 notes: "Description: '9:1 planetary gearbox'; cross-roller bearing; position/speed/torque/MIT modes. Spec table lists no 'Communication Method' row, only CAN/UART/Power connectors; protocols = CAN inferred from 'CAN Connector' row (UART connector also present). Price: after page scripts load the header shows '$398.90 ~ $498.90'; selecting Driver Board 'YES' shows $498.90; the 'NO' option could not be selected (unavailable), so $398.90 is presumably the no-driver-board price but unconfirmed. 21-bit encoder resolution is as published (unusually high vs AK45-36 16-bit)."

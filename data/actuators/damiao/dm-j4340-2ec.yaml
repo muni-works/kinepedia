@@ -44,6 +44,14 @@ sources:
     url: https://github.com/dmBots/DM-J4340-2EC/blob/master/manual/DM-J4340-2EC%20%20Geared%20Motor%20User%20Manual%20V1.1%202026-09-08.pdf
     type: vendor
     retrieved: 2026-11-30
+  openelab_io_json:
+    url: https://openelab.io/products/damiao-brushless-servo-dm-j4340.json?country=DE
+    type: reseller
+    retrieved: 2026-12-18
+  aifitlab_com_json:
+    url: https://aifitlab.com/products/damiao-dm-j4340-2ec-servo-motor.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   rated_torque_nm:
     - value: 9
@@ -258,6 +266,7 @@ prices:
     quote: 197,09 €
     note: "Variant 'V3 / 24V'. Page spec table: V3 = motor revision 'original' (9 Nm rated / 27 Nm peak). 'Pre-order, restock in 10-20 days'. Incl. VAT (regular 243,74 €). Listing does not say which hardware revision."
     source: openelab_io_2
+    config: '24V'
   - seller: Foxtech
     amount: 161
     currency: USD
@@ -266,6 +275,7 @@ prices:
     quote: $161.00
     note: 24V option selected (range '$161.00 - $172.00'; 48V is higher). The page text gives no revision or torque figures. Add to Cart present. Listing does not say which hardware revision.
     source: store_foxtech_com
+    config: '24V'
   - seller: AIFITLAB
     amount: 155
     currency: USD
@@ -273,6 +283,7 @@ prices:
     quote: $155.00
     note: Default variant 'V3 Drive (24V) / NOT Include / NOT Include'. The page doesn't name a revision. Its spec table says 'Peak Torque 40NM' and it links a V1.1 manual, which points to V1.1, but OpenELAB maps the V3 driver to the original J4340 (27 Nm), so it's unclear. V4 Drive (24V) is also $155. Add to cart shown. Listing does not say which hardware revision.
     source: aifitlab_com
+    config: '24V'
   - seller: Switch Science (Japan)
     amount: 26400
     currency: JPY
@@ -280,6 +291,25 @@ prices:
     quote: ¥26,400
     note: "（税込）. Specs on page: rated 9Nm / peak 27Nm, i.e. the original revision. '在庫数: 0', sold out, restock undetermined. Consignment item (ENACTIC-002). Listing does not say which hardware revision."
     source: switch_science_com
+    config: '24V'
+  - amount: 190.95
+    currency: EUR
+    source: openelab_io_json
+    quote: '"title":"V3 / 48V","price":"190.95"'
+    seller: OpenELAB
+    availability: unknown
+    config: '48V'
+    includes: 'Variant ''V3 / 48V'''
+    note: 'Shopify product data for OpenELAB''s German storefront (?country=DE), incl. VAT; V3 = original revision per the page spec table. The page shows no stock state per variant.'
+  - amount: 165
+    currency: USD
+    source: aifitlab_com_json
+    quote: '"title":"V3 Drive (48V) / NOT Include / NOT Include","price":"165.00"'
+    seller: AIFITLAB
+    availability: unknown
+    config: '48V'
+    includes: 'Variant ''V3 Drive (48V) / NOT Include / NOT Include'' (no comm module, no accessory kit)'
+    note: Shopify product data; V3 drive = original revision per OpenELAB (aifitlab does not say).
 used_in:
   - robot: OpenArm 2.0
     maker: Enactic

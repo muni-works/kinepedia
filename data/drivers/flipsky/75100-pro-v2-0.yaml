@@ -39,6 +39,10 @@ sources:
     url: https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller
     type: vendor
     retrieved: 2026-12-11
+  flipsky_net_json:
+    url: https://flipsky.net/products/flipsky-75100-pro-v2-0-with-aluminum-pcb-based-on-vesc-for-electric-skateboard-electric-scooter-ebike-speed-controller.json
+    type: vendor
+    retrieved: 2026-12-18
 specs:
   voltage_min_v:
     - value: 14
@@ -91,6 +95,15 @@ prices:
     quote: With Power Button - $98.00 USD
     seller: Flipsky
     note: With Power Button option; the key-switch option is $104.00
+    config: With power button
+  - amount: 104
+    currency: USD
+    source: flipsky_net_json
+    quote: '"title":"With key switch","price":"104.00"'
+    seller: Flipsky
+    availability: in_stock
+    config: With key switch
+    note: Shopify product data for the key-switch variant (available=true).
 documents:
   - kind: manual
     title: Instruction manual for 75100 Pro V2.0
