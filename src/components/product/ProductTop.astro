@@ -364,15 +364,25 @@ const more = store?.others ? t(store.others === 1 ? "{n} more store" : "{n} more
     position: absolute;
     z-index: 20;
     top: calc(100% + 4px);
-    left: 0;
-    min-width: max(100%, 560px);
-    max-width: calc(100vw - 32px);
+    right: 0;
+    width: max(100%, min(560px, calc(100vw - 32px)));
     margin: 0;
     padding: 0;
     list-style: none;
     background: var(--surface);
     border: 1px solid var(--line);
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+  }
+  /* a phone: the button starts at the page's left edge, so the menu opens from there, the window's width */
+  @media (max-width: 640px) {
+    .buy-wrap {
+      flex-basis: 100%;
+    }
+    .menu {
+      left: 0;
+      right: auto;
+      width: calc(100vw - 32px);
+    }
   }
   .paid {
     margin: 6px 0 0;
