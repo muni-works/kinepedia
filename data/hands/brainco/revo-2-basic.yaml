@@ -24,6 +24,10 @@ sources:
     url: https://brainco-cloud-us.s3.us-east-1.amazonaws.com/static/website/revo2/downloads/Revo-2-Product-Manual-V2.1EN.pdf
     type: vendor
     retrieved: 2026-12-10
+  robostore_com:
+    url: https://robostore.com/products/brainco-revo-2-bionic-dexterous-hand.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   dof:
     - value: 11
@@ -128,6 +132,13 @@ prices:
     seller: Knoxlabs
     availability: unknown
     note: Per hand; US freight and customs of $2,220 per hand added at checkout
+  - amount: 6680
+    currency: USD
+    source: robostore_com
+    quote: '"title":"Basic \/ Left","price":"6680.00"'
+    seller: RoboStore
+    availability: unknown
+    note: 'One hand, left or right at the same price; RoboStore''s ''BrainCo Revo 2 Bionic Dexterous Hand'', Basic option'
 actuators:
   - label: coreless motors
     where: 6 active joints

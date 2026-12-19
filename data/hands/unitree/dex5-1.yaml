@@ -19,6 +19,14 @@ sources:
     url: https://www.unitree.com/Dex5-1
     type: vendor
     retrieved: 2026-12-10
+  robostore_com_2:
+    url: https://robostore.com/products/unitree-dex5-1.json
+    type: reseller
+    retrieved: 2026-12-18
+  usrobotstore_com:
+    url: https://www.usrobotstore.com/products/unitree-5-finger-dexterous-hand-20-dof-dex5-1-dex5-1p-compatible-with-unitree-h2.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   dof:
     - value: 20
@@ -120,6 +128,34 @@ prices:
     seller: RoboStore
     availability: out_of_stock
     note: listed price; the same page says the hands are not yet available for purchase. Dex5-1P is listed at $29,000.00
+    config: Dex5-1
+  - amount: 29000
+    currency: USD
+    source: robostore_com_2
+    quantity: 1
+    quote: '"title":"Dex5-1P (Pressure Sensitive) \/ Left","price":"29000.00"'
+    seller: RoboStore
+    availability: out_of_stock
+    config: Dex5-1P
+    note: Pressure-sensitive version; one hand, left or right at the same price
+  - amount: 16450
+    currency: USD
+    source: usrobotstore_com
+    quantity: 1
+    quote: '"title":"Left \/ Without Sensing Dex5-1","price":"16450.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: Dex5-1
+    note: One hand, left or right at the same price
+  - amount: 23500
+    currency: USD
+    source: usrobotstore_com
+    quantity: 1
+    quote: '"title":"Left \/ With Sensing Dex5-1P","price":"23500.00"'
+    seller: US Robot Store
+    availability: unknown
+    config: Dex5-1P
+    note: One hand, left or right at the same price
 actuators:
   - label: micro force-controlled composite transmission joints
     count: 12

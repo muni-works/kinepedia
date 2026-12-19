@@ -20,6 +20,10 @@ sources:
     url: https://store.agibot.com/products/omnihand-2025-w-tactile?variant=42529194672171
     type: vendor
     retrieved: 2026-12-10
+  robostore_com:
+    url: https://robostore.com/products/agilink-omnihand-3-dexterous-hand.json
+    type: reseller
+    retrieved: 2026-12-18
 specs:
   mass_g:
     - value: 550
@@ -132,6 +136,13 @@ prices:
     seller: AGIBOT Store
     availability: in_stock
     note: One hand; shipping $500–$3000 extra
+  - amount: 6999
+    currency: USD
+    source: robostore_com
+    quote: '"title":"Left","price":"6999.00"'
+    seller: RoboStore
+    availability: unknown
+    note: 'One hand, left or right at the same price; listed as ''AGILINK OmniHand 3 Dexterous Hand (with Tactile)'''
 sensors:
   - part: sensors/tactile-sensor
     label: Sensor Array 300+ tactile points
